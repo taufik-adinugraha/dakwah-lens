@@ -25,6 +25,14 @@ export type MediaVideo = {
 
 export const MEDIA_VIDEOS: MediaVideo[] = [
   {
+    youtubeId: "ukdmzbrLGms",
+    title: "Tahukah Kamu? Seleksi CPNS",
+    blurb:
+      "Seleksi CPNS 2026 diperkirakan diikuti sekitar 3 juta orang untuk sekitar 154 ribu formasi. Kenapa jalan pintas berbayar itu penipuan, dan kenapa takdir bukan alasan untuk tidak berusaha.",
+    about: "Tahukah Kamu?",
+    shape: "vertical",
+  },
+  {
     youtubeId: "jGSlhTQlZBc",
     title: "Apa Itu Dakwah-Lens?",
     blurb:
