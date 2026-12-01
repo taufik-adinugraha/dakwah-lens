@@ -9,7 +9,8 @@ import { localeAlternates } from "@/lib/seo";
 
 /**
  * The weekly videos (owner 2026-11-25), embedded from YouTube with the
- * privacy-enhanced player. The list is src/lib/media-videos.ts.
+ * privacy-enhanced player. The list is src/lib/media-videos.ts: the channel's
+ * YouTube feed (read at most once an hour), with its curated entries on top.
  */
 
 export async function generateMetadata({
@@ -98,7 +99,7 @@ export default async function MediaVideoPage({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("MediaVideo");
-  const videos = mediaVideos();
+  const videos = await mediaVideos();
 
   return (
     <div className="relative isolate overflow-hidden bg-paper font-body">
