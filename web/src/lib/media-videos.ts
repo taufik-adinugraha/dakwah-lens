@@ -25,6 +25,22 @@ export type MediaVideo = {
 
 export const MEDIA_VIDEOS: MediaVideo[] = [
   {
+    youtubeId: "G0N9sTKBaCg",
+    title: "Tahukah Kamu? Mikroplastik",
+    blurb:
+      "Partikel plastik sudah ditemukan di darah 17 dari 22 orang sehat. Dari mana datangnya, kenapa kresek daur ulang tidak untuk membungkus makanan siap santap, dan amal kecil yang Allah syukuri.",
+    about: "Tahukah Kamu?",
+    shape: "vertical",
+  },
+  {
+    youtubeId: "HLKk9377fh8",
+    title: "Kenapa Kiblat Pernah Menghadap Baitul Maqdis?",
+    blurb:
+      "Setelah hijrah, selama 16 bulan Nabi ﷺ dan para sahabat salat menghadap Baitul Maqdis. Kenapa kiblat sempat ke sana, bagaimana para sahabat berputar di tengah salat, dan pelajaran tentang bersegera menjalankan perintah Allah.",
+    about: "Sirah Singkat",
+    shape: "vertical",
+  },
+  {
     youtubeId: "ukdmzbrLGms",
     title: "Tahukah Kamu? Seleksi CPNS",
     blurb:
