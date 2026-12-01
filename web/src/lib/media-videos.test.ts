@@ -1,0 +1,188 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import {
+  CURATED,
+  FEED_SIZE,
+  type FeedEntry,
+  firstParagraph,
+  fromFeed,
+  mediaVideos,
+  mergeVideos,
+  mondayWib,
+  parseFeed,
+} from "@/lib/media-videos";
+import { clearCache } from "@/lib/stale-while-revalidate";
+
+// 2026-12-01: every new video needed a code change and a deploy (owner: "everytime we add new video we
+// need to restart the server?"). The Galeri now reads the channel's YouTube feed. The entries below
+// copy the feed's real markup (fetched 1 Dec 2026), trimmed.
+function entry(id: string, title: string, link: string, published: string, description: string): string {
+  return `<entry>
+  <id>yt:video:${id}</id>
+  <yt:videoId>${id}</yt:videoId>
+  <yt:channelId>UCKVgUgirFlpWDYbTECkNmXw</yt:channelId>
+  <title>${title}</title>
+  <link rel="alternate" href="${link}"/>
+  <author><name>Dakwah Lens</name></author>
+  <published>${published}</published>
+  <media:group>
+   <media:title>${title}</media:title>
+   <media:description>${description}</media:description>
+  </media:group>
+ </entry>`;
+}
+
+const FEED = `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <title>Dakwah Lens</title>
+ ${entry(
+   "AAAAAAAAAA1",
+   "Kenapa Hujan &amp; Banjir? | Sirah Singkat",
+   "https://www.youtube.com/shorts/AAAAAAAAAA1",
+   "2026-12-07T18:30:00+00:00",
+   "Paragraf pertama, dengan &quot;kutipan&quot;.\n\nParagraf kedua.",
+ )}
+ ${entry(
+   "BBBBBBBBBB2",
+   "Tahukah Kamu? Garam Laut",
+   "https://www.youtube.com/shorts/BBBBBBBBBB2",
+   "2026-12-02T03:00:00+00:00",
+   "Satu paragraf saja.",
+ )}
+ ${entry(
+   "CCCCCCCCCC3",
+   "Kajian Panjang",
+   "https://www.youtube.com/watch?v=CCCCCCCCCC3",
+   "2026-12-03T10:00:00+00:00",
+   "",
+ )}
+ ${entry("bad", "Rusak", "https://www.youtube.com/shorts/bad", "2026-12-03T10:00:00+00:00", "")}
+</feed>`;
+
+const fe = (id: string, over: Partial<FeedEntry> = {}): FeedEntry => ({
+  youtubeId: id,
+  title: `Video ${id}`,
+  published: "2026-12-02T03:00:00+00:00",
+  link: `https://www.youtube.com/shorts/${id}`,
+  description: "",
+  ...over,
+});
+
+describe("parseFeed", () => {
+  it("reads each video in the feed's order, decodes entities, skips a malformed id", () => {
+    const got = parseFeed(FEED);
+    expect(got.map((e) => e.youtubeId)).toEqual(["AAAAAAAAAA1", "BBBBBBBBBB2", "CCCCCCCCCC3"]);
+    expect(got[0].title).toBe("Kenapa Hujan & Banjir? | Sirah Singkat");
+    expect(got[0].description).toBe('Paragraf pertama, dengan "kutipan".\n\nParagraf kedua.');
+    expect(got[0].link).toBe("https://www.youtube.com/shorts/AAAAAAAAAA1");
+    expect(got[2].published).toBe("2026-12-03T10:00:00+00:00");
+  });
+
+  it("does not take the channel's own title for a video's", () => {
+    expect(parseFeed(FEED).every((e) => e.title !== "Dakwah Lens")).toBe(true);
+  });
+});
+
+describe("fromFeed", () => {
+  const [sirah, tahukah, wide] = parseFeed(FEED);
+
+  it("a series after ' | ' becomes the label and leaves the title", () => {
+    const v = fromFeed(sirah);
+    expect(v.title).toBe("Kenapa Hujan & Banjir?");
+    expect(v.about).toBe("Sirah Singkat");
+    expect(v.week).toBeUndefined();
+    expect(v.blurb).toBe('Paragraf pertama, dengan "kutipan".');
+    expect(v.shape).toBe("vertical");
+  });
+
+  it("'Tahukah Kamu?' at the start is the label and stays in the title", () => {
+    const v = fromFeed(tahukah);
+    expect(v.title).toBe("Tahukah Kamu? Garam Laut");
+    expect(v.about).toBe("Tahukah Kamu?");
+  });
+
+  it("a video with no series gets the week it was published, and a /watch link is wide", () => {
+    const v = fromFeed(wide);
+    expect(v.about).toBeUndefined();
+    expect(v.week).toBe("2026-11-30");
+    expect(v.shape).toBe("wide");
+    expect(v.blurb).toBe("");
+  });
+});
+
+describe("mondayWib", () => {
+  it("counts the week in WIB: Sunday 18:30 UTC is already Monday in Jakarta", () => {
+    expect(mondayWib("2026-12-07T18:30:00+00:00")).toBe("2026-12-07");
+    expect(mondayWib("2026-12-06T16:59:00+00:00")).toBe("2026-11-30");
+    expect(mondayWib("not a date")).toBeUndefined();
+  });
+});
+
+describe("firstParagraph", () => {
+  it("cuts a long paragraph at a full stop, or at a word with an ellipsis", () => {
+    const long = `${"Kalimat pertama yang cukup panjang untuk mengisi ruang. ".repeat(6)}Akhir.`;
+    const cut = firstParagraph(long, 120);
+    expect(cut.length).toBeLessThanOrEqual(120);
+    expect(cut.endsWith(".")).toBe(true);
+    expect(firstParagraph("a ".repeat(100) + "b", 50).endsWith("…")).toBe(true);
+  });
+});
+
+describe("mergeVideos", () => {
+  const curated = [
+    { youtubeId: "BBBBBBBBBB2", title: "Kurasi", blurb: "Teks kurasi.", about: "Label", shape: "vertical" as const },
+    { youtubeId: "OLDOLDOLD01", title: "Lama", blurb: "", week: "2026-11-23", shape: "vertical" as const },
+  ];
+
+  it("keeps the feed's order and puts a curated entry in place of the feed's text", () => {
+    const got = mergeVideos(parseFeed(FEED), curated, []);
+    expect(got.map((v) => v.youtubeId)).toEqual(["AAAAAAAAAA1", "BBBBBBBBBB2", "CCCCCCCCCC3"]);
+    expect(got[1].title).toBe("Kurasi");
+  });
+
+  it("a short feed is the whole channel: a curated video missing from it was taken down", () => {
+    const got = mergeVideos(parseFeed(FEED), curated, []);
+    expect(got.some((v) => v.youtubeId === "OLDOLDOLD01")).toBe(false);
+  });
+
+  it("a full feed is only the latest uploads: older curated videos follow it", () => {
+    const full = Array.from({ length: FEED_SIZE }, (_, i) => fe(`FULLFEED${String(i).padStart(3, "0")}`));
+    const got = mergeVideos(full, curated, []);
+    expect(got).toHaveLength(FEED_SIZE + 2);
+    expect(got.at(-1)?.youtubeId).toBe("OLDOLDOLD01");
+  });
+
+  it("leaves out a hidden upload", () => {
+    const got = mergeVideos(parseFeed(FEED), curated, ["CCCCCCCCCC3"]);
+    expect(got.map((v) => v.youtubeId)).not.toContain("CCCCCCCCCC3");
+  });
+});
+
+describe("mediaVideos", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    clearCache();
+  });
+
+  it("serves the feed, merged with the curated list", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(FEED, { status: 200 })));
+    const got = await mediaVideos();
+    expect(got[0].youtubeId).toBe("AAAAAAAAAA1");
+  });
+
+  it("shows the curated list, not an error, when YouTube cannot be reached", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("network down"); }));
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const got = await mediaVideos();
+    expect(got.map((v) => v.youtubeId)).toEqual(CURATED.map((v) => v.youtubeId));
+  });
+
+  it("treats an empty or failed answer as unreachable", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("<feed></feed>", { status: 200 })));
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    expect((await mediaVideos()).length).toBe(CURATED.length);
+    clearCache();
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 404 })));
+    expect((await mediaVideos()).length).toBe(CURATED.length);
+  });
+});
