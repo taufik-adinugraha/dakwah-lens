@@ -185,6 +185,25 @@ class ClaudeCalls:
         return json.loads(text), msg
 
 
+def warm_sdk_models() -> None:
+    """Build the Anthropic SDK's lazily defined pydantic models now, in this thread.
+
+    95 of its response types are built on first use, and pydantic's `model_rebuild()` is not
+    thread-safe. On 2026-12-04 the first recluster in a fresh worker (right after a deploy)
+    lost one of ten survey shards: two shard threads rebuilt `Message` at the same moment
+    and one died in `delattr` ("type object 'Message' has no attribute
+    '__pydantic_core_schema__'"). Takes about 0.02 s; a no-op once they are built."""
+    import inspect
+
+    import anthropic.types as types
+    import pydantic
+
+    for obj in vars(types).values():
+        is_model = inspect.isclass(obj) and issubclass(obj, pydantic.BaseModel)
+        if is_model and not obj.__pydantic_complete__:
+            obj.model_rebuild(raise_errors=False)
+
+
 def make_client() -> Any:
     import anthropic
 
@@ -586,6 +605,7 @@ def run_weekly(result: ReclusterResult | None = None, client: Any | None = None)
 
     lines = sample_lines(posts)
     shards = shard(lines, SURVEY_SHARDS)
+    warm_sdk_models()  # before the threads: see its docstring
     with ThreadPoolExecutor(SURVEY_PARALLEL) as ex:
         reports = list(ex.map(lambda sh: _survey(calls, sh, len(posts)), shards))
     failed = sum(r is None for r in reports)
