@@ -229,12 +229,13 @@ celery_app.conf.update(
         # Claude theme + sentiment + opportunity labels and the weekly Claude recluster
         # (operator decision 2026-11-01; workers/claude_jobs.py). The batch
         # is submitted at 00:00 WIB and applied by the poll once it ends
-        # (most batches end within the hour). On Tuesday, Thursday and
-        # Saturday (Thursday only until 2026-11-28) the poll starts the
+        # (most batches end within the hour). Every day since 2026-12-04 (Tue,
+        # Thu, Sat from 2026-11-28, Thursday only before) the poll starts the
         # recluster as soon as that day's batch is applied; the 06:00 WIB
         # entry is the fallback if it has not run by then (the task runs
-        # at most once per day). ~$2.45 a recluster. Costs ride on the promotional Claude
-        # credit (ANTHROPIC_LABELING_API_KEY), not the IDR budget.
+        # at most once per day). ~$2.45 a recluster. Claude's cost rides on the promotional
+        # credit (ANTHROPIC_LABELING_API_KEY), not the IDR budget; the embeddings the
+        # recluster makes on OpenAI (~$0.05 a run, estimated) do count toward it.
         "claude-label-daily": {
             "task": "api.workers.claude_jobs.label_daily_submit",
             "schedule": crontab(minute=0, hour=0),
@@ -245,9 +246,8 @@ celery_app.conf.update(
         },
         "claude-recluster-weekly": {
             "task": "api.workers.claude_jobs.recluster_weekly",
-            # Tue, Thu, Sat in Celery's crontab (Sun=0); claude_jobs.RECLUSTER_DAYS
-            # holds the same days for the poll.
-            "schedule": crontab(minute=0, hour=6, day_of_week="2,4,6"),
+            # Every day; claude_jobs.RECLUSTER_DAYS holds the same days for the poll.
+            "schedule": crontab(minute=0, hour=6),
             "kwargs": {"fallback": True},
         },
         # Insights briefing generation — PAUSED 2026-05-23 for cost.
@@ -319,11 +319,16 @@ celery_app.conf.update(
         # Trending overlay — daily 12:00 WIB. Complements the weekly
         # curated X sweep (49 fixed keywords on Wed 22:00) by catching
         # news-cycle topics that emerge mid-week. Sources are free
-        # (Google Trends ID + News RSS + YouTube Data API); Gemini
-        # Flash-Lite filters for da'wah-relevance; surviving keywords
-        # fan out to X + YouTube scrapes.
+        # (Google Trends ID + News RSS + YouTube Data API); Claude Sonnet 5.5
+        # scores them for da'wah-relevance (Haiku 5.5 until 2026-12-04, Gemini
+        # Flash-Lite before); the best keywords fan out to YouTube searches.
         #
-        # Cost at current caps (PER_SOURCE_LIMIT=40, TOTAL_KEEP_LIMIT=10,
+        # Since 2026-12-04: at most 20 keywords × 200 videos (YT_LIMIT), about
+        # 8,200 units of YouTube's free 10,000 a day; the filter costs about
+        # $0.04 a run, and labelling the extra posts ~$0.0005 each, both on the
+        # Claude credit. The figures below describe the X-era task:
+        #
+        # Cost at the 2026-06 caps (PER_SOURCE_LIMIT=40, TOTAL_KEEP_LIMIT=10,
         # X_LIMIT=100, YT_LIMIT=200, dialed back 2026-06-15 from KEEP=20):
         #   X: 10 kw × ~82 items × 30d × $0.0004 ≈ $10/mo realistic
         #      ($12/mo ceiling at 100% utilization). Apify history shows

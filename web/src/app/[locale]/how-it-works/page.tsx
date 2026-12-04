@@ -987,24 +987,27 @@ function ModelsTable({ t }: { t: T }) {
  * subscriptions) is public at /transparency.
  *
  *   · Claude Sonnet 5.5 — `ingest_runs` task_name claude_label_batch +
- *     claude_recluster_weekly (cost_usd on the row). Last 7 nights = $7.49
- *     ($0.93-1.38 a night for 1,647-2,692 posts) + the Thursday recluster
- *     $2.48 = $9.98 → × 30/7 ≈ $42.76 a month. Since 2026-11-28 the
- *     recluster runs Tue/Thu/Sat (owner): $7.49 + 3 × $2.48 = $14.93 a
- *     week → × 30/7 ≈ $63.99 a month. It runs on
- *     ANTHROPIC_LABELING_API_KEY, an org funded by a promotional Claude
- *     credit, not on the IDR cap (AGENTS.md); it is still counted in the
- *     total below so the figure stays conservative.
+ *     claude_recluster_weekly (cost_usd on the row), read 2026-12-04. Last 7
+ *     nights = $8.82 (17,039 posts, $0.00052 each). The recluster averages
+ *     $2.43 a run (three runs, $2.30-2.56) and runs every day since
+ *     2026-12-04 (owner; Tue/Thu/Sat from 2026-11-28): 7 × $2.43 = $17.0.
+ *     Estimated for the extra trending posts (about 850 a day, 20 keywords
+ *     instead of 10): $3.1 a week. ($8.82 + $17.0 + $3.1) × 30/7 ≈ $124 a
+ *     month. It runs on ANTHROPIC_LABELING_API_KEY, an org funded by a
+ *     promotional Claude credit, not on the IDR cap (AGENTS.md): the total
+ *     row counts it, the budget bar does not.
  *   · OpenAI embeddings — `usage_events` provider openai, operation
- *     embedding, last 30 days: $0.71 (844 events: the Thursday recluster
- *     and query embeddings). The one-off corpus re-embeds of 2026-11-06
- *     ($0.25) are not run-rate.
+ *     embedding: $0.36 in the last 7 days with three reclusters; estimated
+ *     × 7/3 for a daily recluster, so about $3.6 a month at most. Paid from
+ *     the IDR budget (estimated, not measured yet). The one-off corpus
+ *     re-embeds of 2026-11-06 ($0.25) are not run-rate.
  *   · Claude Haiku 5.5 + Sonnet 5.5 (web, lib/claude.ts, since 2026-11-26)
  *     — estimated from Gemini's own call volume while it worked (May-July
- *     2026, usage_events): ~191 reranks/month × 4.4K tokens, ~30 trending
- *     filters × (2.8K in + 2.3K out), ~70 query expansions, a handful of
- *     kajian/flyers ≈ $0.2/month. Replace with the measured rate after a
- *     month of anthropic rows with these operations.
+ *     2026, usage_events): ~191 reranks/month × 4.4K tokens, ~70 query
+ *     expansions, a handful of kajian/flyers ≈ $0.2/month, plus the trending
+ *     filter on Sonnet 5.5 (5.7K in + 3.2K out, $0.043 on 2026-12-04) ×
+ *     30 ≈ $1.3/month. Replace with the measured rate after a month of
+ *     anthropic rows with these operations. Same credit as the labels.
  *   · Gemini — the last non-labelling call (trending_filter) is 2026-07-27;
  *     its prepaid credit ran out then: $0.
  *   · YouTube / RSS — usage_events cost 0 (free quota / no API).
@@ -1019,23 +1022,25 @@ function ModelsTable({ t }: { t: T }) {
  */
 function MonthlyCost({ t }: { t: T }) {
   const USD_TO_IDR = 18_000;
-  const rows = [
+  const rows: Array<{ provider: string; use: string; monthly: number; note: string; credit?: boolean }> = [
     {
       provider: "Anthropic Claude Sonnet 5.5 (labels + topics)",
       use: t("cost_claude55_use"),
-      monthly: 63.99,
+      monthly: 123.9,
+      credit: true,
       note: t("cost_active"),
     },
     {
       provider: "OpenAI embeddings",
       use: t("cost_openai_use"),
-      monthly: 0.71,
+      monthly: 3.6,
       note: t("cost_openai_note"),
     },
     {
       provider: "Anthropic Claude Haiku 5.5 + Sonnet 5.5 (web)",
       use: t("cost_claude_web_use"),
-      monthly: 0.2,
+      monthly: 1.5,
+      credit: true,
       note: t("cost_claude_web_note"),
     },
     {
@@ -1075,10 +1080,13 @@ function MonthlyCost({ t }: { t: T }) {
   const total = rows.reduce((s, r) => s + r.monthly, 0);
   const totalIDR = total * USD_TO_IDR;
   // Total operating budget cap = IDR 1.5-2M / month; the bar uses the upper
-  // end. Covers server + API (AGENTS.md "Cost discipline").
+  // end. Covers server + API (AGENTS.md "Cost discipline"). Rows paid from
+  // the promotional Claude credit are outside the cap, so the bar leaves
+  // them out (the caveat below says so); the total row counts everything.
+  const paid = rows.reduce((s, r) => s + (r.credit ? 0 : r.monthly), 0);
   const capIDR = 2_000_000;
   const cap = Math.round(capIDR / USD_TO_IDR);
-  const usedPct = Math.min(100, (total / cap) * 100);
+  const usedPct = Math.min(100, (paid / cap) * 100);
 
   return (
     <section className="border-t border-hairline py-14 sm:py-20">
@@ -1137,7 +1145,7 @@ function MonthlyCost({ t }: { t: T }) {
               {t("cost_budget_title")}
             </p>
             <p className="font-mono text-xs text-ink-muted">
-              ${total.toFixed(2)} / ${cap} · Rp {Math.round(capIDR / 1000).toLocaleString("id-ID")}K
+              ${paid.toFixed(2)} / ${cap} · Rp {Math.round(capIDR / 1000).toLocaleString("id-ID")}K
             </p>
           </div>
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-paper-deep">
