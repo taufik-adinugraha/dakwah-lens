@@ -1,7 +1,8 @@
 """Daily trending-topic discovery for the ad-hoc ingest overlay.
 
-Three free, official signals merged into one candidate pool, then filtered
-by Claude Haiku 5.5 (Gemini Flash-Lite until 2026-11-26) for da'wah-relevance:
+Three free, official signals merged into one candidate pool, then scored
+by Claude Sonnet 5.5 (Haiku 5.5 until 2026-12-04, Gemini Flash-Lite until
+2026-11-26) for da'wah-relevance; the best-scored topics are kept:
 
   1. **Google Trends Indonesia** — what people are searching for right now.
      Official Google RSS endpoint, no auth, decade-stable.
@@ -21,7 +22,8 @@ Output: a deduplicated list of short keyword strings (e.g.
 ['halal oktober', 'gibran wisata', 'gizi anak']) ready to feed into
 the existing scrape pipeline as ad-hoc Apify queries.
 
-Cost: ~$0.05/mo for the filter call (~3K tokens in + ~2.5K out per day on Haiku 5.5).
+Cost: ~$1.30/mo for the filter call (~5.7K tokens in + ~3.2K out per day on
+Sonnet 5.5, $0.043 measured on 2026-12-04).
 """
 
 from __future__ import annotations
@@ -29,7 +31,7 @@ from __future__ import annotations
 import json
 import re
 from dataclasses import dataclass
-from typing import Literal
+from typing import Any, Literal
 
 import anthropic
 import feedparser
@@ -48,11 +50,13 @@ GOOGLE_TRENDS_RSS_FALLBACK = (
 GOOGLE_NEWS_RSS = "https://news.google.com/rss?gl=ID&hl=id&ceid=ID:id"
 YOUTUBE_API = "https://www.googleapis.com/youtube/v3/videos"
 
-# Claude Haiku 5.5 since 2026-11-26, on the web's key (`anthropic_api_key`), never the nightly
-# labelling key. Gemini Flash-Lite before; its prepaid credit ran out around 2026-07-27 (the
-# last `trending_filter` usage row), and since then every run fell back to `_heuristic_keywords`.
-FILTER_MODEL = "claude-haiku-5-5"
-FILTER_MAX_TOKENS = 8000
+# Claude Sonnet 5.5 since 2026-12-04 (owner: spend the unused Claude credit on better trending
+# posts), on the web's key (`anthropic_api_key`), never the nightly labelling key. Haiku 5.5 from
+# 2026-11-26, Gemini Flash-Lite before; Gemini's prepaid credit ran out around 2026-07-27 (the
+# last Gemini `trending_filter` usage row) and every run fell back to `_heuristic_keywords` until
+# 2026-11-26. Sonnet thinks at its default here; it has no "thinking off" setting.
+FILTER_MODEL = "claude-sonnet-5-5"
+FILTER_MAX_TOKENS = 16_000
 
 # Per-source pull cap. Too many candidates wastes model tokens; too few
 # starves the merger. 40 each = ~120 candidates → ~6K-token prompt.
@@ -67,7 +71,14 @@ PER_SOURCE_LIMIT = 40
 # after one day at the new cap showed ~5× X spend ($0.05 → $0.25) for
 # marginal extra signal — halving keeps the cost-vs-coverage ratio
 # closer to the prior baseline while still 25% wider than the original 8.
-TOTAL_KEEP_LIMIT = 10
+# Back to 20 on 2026-12-04: X is paused (YouTube only, free quota), and the labels run on the
+# Claude credit. 20 × 4 search calls × 100 units ≈ 8,200 units/day of YouTube's free 10,000.
+TOTAL_KEEP_LIMIT = 20
+
+# The model scores every candidate 0-10; a keyword below this is not worth a search. Before
+# 2026-12-04 the first 10 "keep" answers in list order won (Google Trends, then YouTube, then
+# Google News), so on most days the news headlines at the end were never reached.
+MIN_SCORE = 4
 
 
 @dataclass(frozen=True)
@@ -195,7 +206,17 @@ will down-rank truly irrelevant content. The cost of a wrong-skip is
 missing a real social signal; the cost of a wrong-keep is one cheap
 extra scrape.
 
-Return ONLY valid JSON: a list of {keyword, keep, reason} objects in input
+3. Give a `score` from 0 to 10: how much a da'i in Indonesia would want material on this
+   topic this week. 8-10: a live public issue (justice, faith, family, youth, economy,
+   disaster, public policy, harm). 4-7: a social angle, but narrow or weak. 0-3: thin, one-off
+   or only entertainment; set keep to false.
+
+If several candidates are about the same story, keep only the clearest one and set keep to
+false on the rest. Judge every candidate, from every source, by the same scale. A song title
+(lyrics, "lirik", a drama name), a product or an exam/calendar lookup with no social issue
+behind it is not a topic: keep false.
+
+Return ONLY valid JSON: a list of {keyword, keep, score, reason} objects in input
 order. `reason` should be 3-8 words explaining the judgment ("layoff
 debate", "K-pop fandom", "stadium tragedy", "athlete transfer", etc.).
 """
@@ -286,10 +307,39 @@ def _heuristic_keywords(candidates: list[Candidate]) -> list[str]:
     return kept
 
 
+def select_keywords(items: list[dict[str, Any]]) -> tuple[list[str], list[dict[str, str]]]:
+    """From the model's answers: the best-scored keywords (best first, at most
+    TOTAL_KEEP_LIMIT, MIN_SCORE and up, deduplicated), and the ones it skipped.
+    Ties keep the model's input order (the sort is stable)."""
+    scored: list[tuple[int, str]] = []
+    skipped: list[dict[str, str]] = []
+    for item in items:
+        kw = (item.get("keyword") or "").strip()
+        if not kw:
+            continue
+        score = int(item.get("score") or 0)
+        if not item.get("keep") or score < MIN_SCORE:
+            skipped.append({"kw": kw, "reason": item.get("reason", "")})
+            continue
+        scored.append((score, kw))
+    scored.sort(key=lambda x: -x[0])
+    seen: set[str] = set()
+    kept: list[str] = []
+    for _, kw in scored:
+        if kw.lower() in seen:
+            continue
+        seen.add(kw.lower())
+        kept.append(kw)
+        if len(kept) >= TOTAL_KEEP_LIMIT:
+            break
+    return kept, skipped
+
+
 def filter_with_llm(candidates: list[Candidate]) -> list[str]:
-    """Send merged candidates to Claude Haiku 5.5 for keyword extraction
-    and da'wah-relevance filtering. Returns the deduplicated keep-list — or,
-    if the model is unavailable (no key / rate-limit / outage), falls back to
+    """Send merged candidates to Claude Sonnet 5.5 for keyword extraction and
+    da'wah-relevance scoring. Returns the best-scored keywords (MIN_SCORE and
+    up, at most TOTAL_KEEP_LIMIT, best first), deduplicated — or, if the
+    model is unavailable (no key / rate-limit / outage), falls back to
     `_heuristic_keywords` so the fetch keeps flowing instead of going dark."""
     if not candidates:
         return []
@@ -316,9 +366,10 @@ def filter_with_llm(candidates: list[Candidate]) -> list[str]:
                     "properties": {
                         "keyword": {"type": "string"},
                         "keep": {"type": "boolean"},
+                        "score": {"type": "integer"},
                         "reason": {"type": "string"},
                     },
-                    "required": ["keyword", "keep", "reason"],
+                    "required": ["keyword", "keep", "score", "reason"],
                     "additionalProperties": False,
                 },
             }
@@ -328,14 +379,13 @@ def filter_with_llm(candidates: list[Candidate]) -> list[str]:
     }
 
     try:
-        # Haiku 5.5 rejects a custom temperature; thinking off at low effort (a filter, not
-        # an essay). One JSON object per candidate (~120) fits well inside FILTER_MAX_TOKENS.
+        # Low effort: a filter, not an essay. One JSON object per candidate (~120) fits well
+        # inside FILTER_MAX_TOKENS.
         resp = client.messages.create(
             model=FILTER_MODEL,
             max_tokens=FILTER_MAX_TOKENS,
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": user_prompt}],
-            thinking={"type": "disabled"},
             output_config={
                 "effort": "low",
                 "format": {"type": "json_schema", "schema": response_schema},
@@ -359,25 +409,7 @@ def filter_with_llm(candidates: list[Candidate]) -> list[str]:
         text = "".join(b.text for b in resp.content if getattr(b, "type", "") == "text")
         parsed = json.loads(text or "{}").get("items", [])
 
-        # Dedupe by lowercase keyword. Preserve first-seen order so the
-        # top-scoring source-merge order roughly reflects priority.
-        seen: set[str] = set()
-        kept: list[str] = []
-        skipped: list[dict[str, str]] = []
-        for item in parsed:
-            kw = (item.get("keyword") or "").strip()
-            if not kw:
-                continue
-            if not item.get("keep"):
-                skipped.append({"kw": kw, "reason": item.get("reason", "")})
-                continue
-            kw_lower = kw.lower()
-            if kw_lower in seen:
-                continue
-            seen.add(kw_lower)
-            kept.append(kw)
-            if len(kept) >= TOTAL_KEEP_LIMIT:
-                break
+        kept, skipped = select_keywords(parsed)
 
         log.info(
             "trending.filter.done",

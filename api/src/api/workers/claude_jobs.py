@@ -2,11 +2,12 @@
 
   label_daily_submit   00:00 WIB daily   submit the theme + sentiment batch
   label_batch_poll     every 10 min      apply batches that have ended; after
-                                         a Tuesday, Thursday or Saturday batch
-                                         is applied, start the recluster
-  recluster_weekly     Tue, Thu, Sat     after that batch (or at 06:00 WIB as
+                                         the day's batch is applied, start the
+                                         recluster
+  recluster_weekly     daily             after that batch (or at 06:00 WIB as
                                          a fallback, if it has not run yet).
-                                         Thursday only until 2026-11-28; the
+                                         Thursday only until 2026-11-28, then
+                                         Tue, Thu, Sat until 2026-12-04; the
                                          task keeps its name (kill switch and
                                          ingest_runs rows use it)
 
@@ -34,10 +35,10 @@ from api.workers.celery_app import celery_app
 log = structlog.get_logger()
 
 WIB = ZoneInfo("Asia/Jakarta")
-# The recluster days, as datetime.weekday() (Mon=0): Tuesday, Thursday, Saturday (owner
-# 2026-11-28: "add also on saturday and tuesday"; Thursday alone before). Keep in step with
-# the "claude-recluster-weekly" beat entry in celery_app.py (crontab counts Sun=0: "2,4,6").
-RECLUSTER_DAYS = frozenset({1, 3, 5})
+# The recluster days, as datetime.weekday() (Mon=0): every day since 2026-12-04 (owner: use the
+# unused Claude credit). Tue, Thu, Sat from 2026-11-28, Thursday alone before. Keep in step with
+# the "claude-recluster-weekly" beat entry in celery_app.py (no day_of_week: every day).
+RECLUSTER_DAYS = frozenset(range(7))
 LABEL_TASK = "claude_label_batch"
 RECLUSTER_TASK = "claude_recluster_weekly"
 

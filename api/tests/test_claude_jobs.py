@@ -326,23 +326,23 @@ def test_poll_leaves_a_running_batch_and_fails_an_all_error_batch(monkeypatch, t
     assert fin["status"] == "failed" and fin["items_stored"] == 0
 
 
-# ─── Tuesday / Thursday / Saturday trigger ───────────────────────────
+# ─── the recluster trigger (every day since 2026-12-04) ──────────────
 
 
 @pytest.mark.parametrize(
     ("started_at", "triggers"),
     [
         # 00:00 WIB is 17:00 UTC the day before.
-        ("2026-11-29T17:00:05+00:00", False),  # Mon 30 Nov
+        ("2026-11-29T17:00:05+00:00", True),  # Mon 30 Nov
         ("2026-11-30T17:00:05+00:00", True),  # Tue 1 Dec
-        ("2026-12-01T17:00:05+00:00", False),  # Wed
+        ("2026-12-01T17:00:05+00:00", True),  # Wed
         ("2026-12-02T17:00:05+00:00", True),  # Thu
-        ("2026-12-03T17:00:05+00:00", False),  # Fri
+        ("2026-12-03T17:00:05+00:00", True),  # Fri
         ("2026-12-04T17:00:05+00:00", True),  # Sat
-        ("2026-12-05T17:00:05+00:00", False),  # Sun
+        ("2026-12-05T17:00:05+00:00", True),  # Sun
     ],
 )
-def test_poll_starts_the_recluster_after_tue_thu_sat_batches(monkeypatch, started_at, triggers):
+def test_poll_starts_the_recluster_after_every_batch(monkeypatch, started_at, triggers):
     from api.workers import claude_jobs as jobs
 
     monkeypatch.setattr(jobs.settings, "anthropic_labeling_api_key", "k")
@@ -371,7 +371,7 @@ def test_fallback_schedule_runs_on_the_same_days_as_the_poll():
     entry = celery_app.conf.beat_schedule["claude-recluster-weekly"]
     # crontab counts Sunday as 0, datetime.weekday() counts Monday as 0.
     cron_days = {(d - 1) % 7 for d in entry["schedule"].day_of_week}
-    assert cron_days == set(jobs.RECLUSTER_DAYS) == {1, 3, 5}
+    assert cron_days == set(jobs.RECLUSTER_DAYS) == set(range(7))
     assert entry["schedule"].hour == {6} and entry["kwargs"] == {"fallback": True}
 
 
