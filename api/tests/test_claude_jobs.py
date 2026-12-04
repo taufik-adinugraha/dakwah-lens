@@ -764,3 +764,22 @@ def test_the_switch_restores_the_floor_and_the_score_ranking(monkeypatch):
     first, second = ct._corpus_day_order()
     assert "coalesce(social_posts.dawah_opportunity" in _sql(first)
     assert _sql(second) == "social_posts.posted_at DESC"
+
+
+def test_sdk_models_are_built_before_the_survey_threads():
+    """pydantic's model_rebuild() is not thread-safe: the SDK's lazy models must be built
+    before the parallel survey shards start (one shard died of it on 2026-12-04)."""
+    import inspect
+
+    import anthropic.types as types
+    import pydantic
+
+    from api.services import claude_recluster as cr
+
+    cr.warm_sdk_models()
+    models = [
+        o for o in vars(types).values() if inspect.isclass(o) and issubclass(o, pydantic.BaseModel)
+    ]
+    assert models and all(m.__pydantic_complete__ for m in models)
+    src = inspect.getsource(cr.run_weekly)
+    assert src.index("warm_sdk_models()") < src.index("ThreadPoolExecutor(")
