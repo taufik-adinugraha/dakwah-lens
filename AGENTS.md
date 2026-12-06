@@ -182,6 +182,20 @@ Why: every miss these pipelines produced came from a hand-made run. The per-run 
 
 ---
 
+### Social media comment replies (owner 2026-12-06)
+
+**[COMMENT REPLIES]** When handling viewer comments on the Dakwah-Lens YouTube, Instagram, TikTok and Facebook videos, post replies without showing drafts first: short, casual, warm Indonesian, no AI template. Rules:
+- Not every comment gets a reply: skip promos, judol (online gambling) spam, anything unrelated to the video, and unclear, political or argument-baiting comments.
+- One reply per account on a video. No back-and-forth, and no replies to sub-comments.
+- At most 100 replies per video.
+- If someone asks whether this is an AI, or probes with odd questions, ignore it: no reply.
+- Never blame victims; any fact in a reply comes from the video's sources. Complaints, corrections and questions needing a religious ruling: ask the owner first.
+- This covers replies only, not deleting, hiding, blocking or posting videos. Verify the acting account before posting.
+
+Why: the owner wants replies handled without back-and-forth. Memory: `feedback_reply_viewer_comments`.
+
+---
+
 ## How to use this section
 
 When taking ANY operator-facing action that touches briefings, flyers, audio rendering, deploys, or commits:
