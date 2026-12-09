@@ -189,6 +189,7 @@ Why: every miss these pipelines produced came from a hand-made run. The per-run 
 - One reply per account on a video. No back-and-forth, and no replies to sub-comments.
 - At most 100 replies per video.
 - If someone asks whether this is an AI, or probes with odd questions, ignore it: no reply.
+- **Hard rule: read sarcasm first.** A sarcastic or joking comment (😏, "bozzz", irony such as "Orang desa gak pake dolar") means the commenter already knows the fact. Never answer it with an explanation or a "Betul, tapi…" correction: that reads as lecturing. Either a short, light, playful line in the same tone, or no reply. (Owner 9 Dec 2026.)
 - Never blame victims; any fact in a reply comes from the video's sources. Complaints, corrections and questions needing a religious ruling: ask the owner first.
 - This covers replies only, not deleting, hiding, blocking or posting videos. Verify the acting account before posting.
 
