@@ -23,6 +23,7 @@
     "discussions": "Discussions",
     "kitab": "Kitab Library",
     "doa": "Du'a Library",
+    "kosakata": "Qur'an Vocabulary",
     "belajar": "Learn",
     "briefs_library": "Brief catalog",
     "pustaka_kajian": "Pustaka Kajian",
@@ -333,6 +334,8 @@
   },
   "Kitab": {
     "page_title": "Kitab Library",
+    "meta_title": "Kitab Library: Search the Qur'an and Hadith with Their Sources",
+    "meta_description": "Search daleel in the Qur'an, Sahih al-Bukhari, Sahih Muslim, Riyad as-Salihin, Tafsir Ibn Kathir, and classical fiqh, sirah, and akhlak kitabs. Every citation links to its source.",
     "id_translation_notice": "The Qur'an, Sahih Muslim, and seven classical kitabs (Aqidat al-'Awam, Thalathat al-Usul, Nashaihul Ibad, Adab al-'Alim wa al-Muta'allim, Bidayatul Hidayah, Fath al-Qarib, Shama'il al-Muhammadiyyah) are available in Bahasa Indonesia (manual translation). Other hadith collections (Bukhari, Riyad as-Salihin, Bulugh al-Maram) and Tafsir Ibn Kathir ship in English. The remaining classical kitabs (Al-Umm, Al-Bidayah wan-Nihayah, Fiqh as-Sunnah, Fath al-Mu'in, Sirah Ibn Hisham, Hayat as-Sahabah) are Arabic-only for now — translations are being curated.",
     "badge": "Verified library",
     "title": "Every citation, traceable to its source",
@@ -2100,6 +2103,7 @@
   },
   "PustakaKajian": {
     "page_title": "Pustaka Kajian",
+    "meta_description": "Kajian, Friday khutbah, and kultum published by the Dakwah-Lens community, each with daleel from a reference kitab.",
     "page_subtitle": "Ready-to-deliver kajian published by the community — khutbah Jumat, kultum, and kajian umum, all grounded in verified daleel.",
     "empty_title": "No kajian published yet.",
     "empty_subtitle": "When someone publishes their kajian, it'll appear here."
@@ -2545,6 +2549,8 @@
     "page_title_new": "Create a Da'wah Flyer",
     "page_title_mine": "My Flyers",
     "page_title_public": "Public Flyer Gallery",
+    "meta_title_public": "Da'wah Flyers to Share: Short Messages with Daleel",
+    "meta_description_public": "Da'wah flyers to share on WhatsApp and social media: one short message with daleel from a reference kitab, from Dakwah-Lens briefings and from the community.",
     "subtitle_new": "Compose a 1080×1080 flyer for stories, statuses, or group shares. Pick a layout + photo + message, we handle the rest.",
     "subtitle_mine": "Flyers you've created. Click to view large or download.",
     "subtitle_public": "Flyers the dakwah-lens community has published. Free to reuse.",
@@ -2653,8 +2659,8 @@
     "error_cta_insights": "Open Briefing"
   },
   "KhutbahKultum": {
-    "meta_title": "This Week's Friday Khutbah & Kultum Scripts",
-    "meta_description": "A Friday khutbah and a kultum every week, one per theme, drawn from the issues the ummah is talking about. Every daleel is retrieved from a reference kitab, with its Arabic text.",
+    "meta_title": "Friday Khutbah Examples & Short Kultum Scripts, Latest Week",
+    "meta_description": "Complete Friday khutbah scripts (first and second sermon) and short kultum, one per theme, published every week. Qur'an and hadith daleel retrieved from reference kitabs, with the Arabic text.",
     "eyebrow": "Ready-to-use scripts",
     "heading": "Friday Khutbah & Kultum",
     "intro": "Complete scripts for the Friday minbar and for kultum, one per theme, built from the past week's conversations. Every daleel is retrieved from a reference kitab, never invented.",

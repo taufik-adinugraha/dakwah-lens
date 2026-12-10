@@ -277,9 +277,16 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Kitab" });
+  // Search results (`?q=`) are views of this page: canonical stays /kitab.
+  // Before 2026-12-11 the page had no description of its own and showed the
+  // site tagline in search results.
+  const title = t("meta_title");
+  const description = t("meta_description");
   return {
-    title: t("page_title"),
+    title,
+    description,
     alternates: localeAlternates({ locale, canonicalPath: "/kitab" }),
+    openGraph: { title, description, type: "website" },
   };
 }
 

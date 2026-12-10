@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { db, schema } from "@/db";
 import { localeAlternates } from "@/lib/seo";
+import { hasPublishedKajian } from "@/lib/pustaka-kajian";
 
 const PAGE_LIMIT = 50;
 
@@ -14,8 +15,13 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/pustaka-kajian">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "PustakaKajian" });
+  // Empty hub = thin page: kept out of the index (and the sitemap) until
+  // the first kajian is published (lib/pustaka-kajian).
+  const empty = !(await hasPublishedKajian());
   return {
     title: t("page_title"),
+    description: t("meta_description"),
+    robots: empty ? { index: false, follow: true } : undefined,
     alternates: localeAlternates({ locale, canonicalPath: "/pustaka-kajian" }),
   };
 }

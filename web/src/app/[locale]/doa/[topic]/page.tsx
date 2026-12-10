@@ -6,7 +6,18 @@ import { BookOpen } from "lucide-react";
 import { ForestWash } from "@/components/ForestWash";
 import { Link } from "@/i18n/navigation";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
-import { TOPICS, getTopic, duasForTopic, corpusLabel } from "@/lib/doa";
+import { breadcrumbSchema } from "@/lib/seo-schema";
+import {
+  TOPICS,
+  getTopic,
+  duasForTopic,
+  corpusLabel,
+  duaAnchor,
+  hrCitation,
+  sourcesOf,
+  joinId,
+  type Topic,
+} from "@/lib/doa";
 
 /**
  * A du'a topic page — the ranking target of the Halaman Doa track.
@@ -25,15 +36,32 @@ export function generateStaticParams() {
 
 type Props = { params: Promise<{ locale: string; topic: string }> };
 
+/**
+ * Title + description, built from the topic's own data: the query people
+ * type ("Doa Minta Rezeki"), how many du'a the page holds, and which kitab
+ * they come from. "dari Hadits" is in the title because readers add it to
+ * the query ("doa minta rezeki dari hadits") and most competing pages carry
+ * no source at all.
+ */
+function topicSeo(t: Topic) {
+  const duas = duasForTopic(t.slug);
+  const n = duas.length;
+  const sources = sourcesOf(duas);
+  const named =
+    sources.length > 2 ? `${sources.slice(0, 2).join(", ")}, dll.` : joinId(sources);
+  return {
+    title: `${t.query}: ${n} Doa Arab, Latin dan Artinya dari Hadits`,
+    description:
+      `${n} doa ${t.lead}: tulisan Arab, bacaan latin dan artinya, ` +
+      `masing-masing dengan nomor haditsnya (${named}).`,
+  };
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, topic } = await params;
   const t = getTopic(topic);
   if (!t) return { title: { absolute: "Dakwah-Lens" } };
-  const n = duasForTopic(topic).length;
-  const title = `${t.query} — ${n} Doa Arab, Latin, dan Artinya`;
-  const description =
-    `Kumpulan ${n} doa ${t.lead}, lengkap dengan tulisan Arab, latin, ` +
-    `dan terjemahan Indonesia. Setiap doa disertai rujukan haditsnya.`;
+  const { title, description } = topicSeo(t);
   return {
     title,
     description,
@@ -59,23 +87,35 @@ export default async function DoaTopicPage({ params }: Props) {
   const others = TOPICS.filter((x) => x.slug !== topic);
 
   // CollectionPage + ItemList: this is a curated set of works, not one article.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: t.query,
-    inLanguage: "id",
-    url: `${SITE_URL}/id/doa/${topic}`,
-    isPartOf: { "@type": "WebSite", name: "Dakwah-Lens", url: SITE_URL },
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: duas.length,
-      itemListElement: duas.map((d, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name: d.citation,
-      })),
+  // Each item points at its own anchor on this page: there are no per-du'a
+  // pages (docs/doa-pages-plan.md §3).
+  const url = `${SITE_URL}/id/doa/${topic}`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: t.query,
+      description: topicSeo(t).description,
+      inLanguage: "id",
+      url,
+      isPartOf: { "@type": "WebSite", name: "Dakwah-Lens", url: SITE_URL },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: duas.length,
+        itemListElement: duas.map((d, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: `${t.query} (${hrCitation(d)})`,
+          url: `${url}#${duaAnchor(d)}`,
+        })),
+      },
     },
-  };
+    breadcrumbSchema([
+      { name: "Dakwah-Lens", url: `${SITE_URL}/id` },
+      { name: "Kumpulan Doa Harian", url: `${SITE_URL}/id/doa` },
+      { name: t.query, url },
+    ]),
+  ];
 
   return (
     <div className="relative isolate overflow-hidden bg-paper font-body text-ink">
@@ -88,8 +128,11 @@ export default async function DoaTopicPage({ params }: Props) {
       />
 
       <article className="mx-auto max-w-3xl px-5 py-14 sm:py-20">
+        {/* Visible twin of the BreadcrumbList above: back to the index. */}
         <p className="font-mono text-xs uppercase tracking-widest text-ink/50">
-          Pustaka Doa
+          <Link href="/doa" className="hover:text-forest">
+            Pustaka Doa
+          </Link>
         </p>
         <h1 className="mt-3 font-display text-3xl leading-tight text-ink sm:text-4xl">
           {t.query}
@@ -107,7 +150,11 @@ export default async function DoaTopicPage({ params }: Props) {
             collapse siblings. Index-suffixed. */}
         <ol className="mt-10 space-y-10">
           {duas.map((d, i) => (
-            <li key={`${d.citation}-${i}`} className="border-t border-ink/10 pt-8">
+            <li
+              key={`${d.citation}-${i}`}
+              id={duaAnchor(d)}
+              className="scroll-mt-24 border-t border-ink/10 pt-8"
+            >
               <p
                 dir="rtl"
                 lang="ar"

@@ -20,8 +20,10 @@ import {
   leadParagraph,
   sectionTitle,
   splitCitation,
+  WEEK_HOOK,
 } from "@/lib/khutbah-kultum";
-import { localeAlternates } from "@/lib/seo";
+import { localeAlternates, SITE_URL } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/seo-schema";
 import { paletteFor } from "@/lib/theme-group-palette";
 import { parseWeekParam } from "@/lib/week-filter";
 
@@ -58,9 +60,8 @@ type Card = {
 };
 
 // A khutbah without take-home steps (most rows before 2026-09) is
-// summarised by its first paragraph about the week, not its opening
-// formula ("Marilah kita buka khutbah siang ini dengan …").
-const WEEK_HOOK = /\bpekan\b|\bminggu ini\b|\bthis week\b/i;
+// summarised by its first paragraph about the week (WEEK_HOOK), not its
+// opening formula ("Marilah kita buka khutbah siang ini dengan …").
 
 function toCard(b: KhutbahKultumBriefing, tab: Tab, locale: string): Card | null {
   const body = locale === "en" && b.summaryMdEn ? b.summaryMdEn : b.summaryMd;
@@ -161,9 +162,47 @@ export default async function KhutbahKultumPage({
     { key: "kultum", label: t("tab_kultum"), Icon: MessageSquareText },
   ];
 
+  // Structured data (the page had none): the cards as an ItemList of their
+  // /d/{slug}/{tab} pages, plus a breadcrumb. Built from the same cards the
+  // page renders, so it can't list a script the reader doesn't see.
+  const pageUrl = `${SITE_URL}/${locale}/khutbah-kultum`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: t("heading"),
+      description: t("meta_description"),
+      inLanguage: locale,
+      url: pageUrl,
+      isPartOf: { "@type": "WebSite", name: "Dakwah-Lens", url: SITE_URL },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: weekly.length + special.length,
+        itemListElement: [...weekly, ...special].map((c, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: c.title
+            ? `${cardLabels.untitled}: ${c.title} (${c.label})`
+            : `${cardLabels.untitled} (${c.label})`,
+          url: `${SITE_URL}/${locale}${c.href}`,
+        })),
+      },
+    },
+    breadcrumbSchema([
+      { name: "Dakwah-Lens", url: `${SITE_URL}/${locale}` },
+      { name: t("heading"), url: pageUrl },
+    ]),
+  ];
+
   return (
     <div className="relative isolate overflow-hidden bg-paper font-body">
       <ForestWash />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
         <header className="max-w-2xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-forest">
