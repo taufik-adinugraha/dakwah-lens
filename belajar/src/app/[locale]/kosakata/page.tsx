@@ -3,11 +3,13 @@ import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ForestGlow } from "@/components/ForestGlow";
+import { JsonLd } from "@/components/JsonLd";
 import { KosakataTabs } from "@/components/kosakata/KosakataTabs";
 import { ClipButton, ClipPageStatus, ClipPlayerProvider } from "@/components/library/ClipButton";
 import { MixedText } from "@/components/library/MixedText";
 import { Link } from "@/i18n/navigation";
 import { kosakataPathListed } from "@/lib/features";
+import { listSetLd } from "@/lib/jsonld";
 import { kosakataIndex } from "@/lib/kosakata";
 import { listAddress, MILESTONES, PAGE_SIZE, pageCount, pageOfRank, pageRows, parsePage, percent, rowVoice, searchRows } from "@/lib/kosakata-core";
 import { kosakataHref, kosakataWordHref } from "@/lib/routes";
@@ -33,7 +35,9 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[lo
   const to = Math.min(address.page * PAGE_SIZE, total);
   return {
     // One title per page of the list: the same title on 49 pages is what a crawler files as duplicates.
-    title: address.page === 1 ? t("title") : ts("kosakata_list_title", { from, to }),
+    // The first page names what people search for ("kata yang paling sering muncul dalam Al-Qur'an"); before
+    // 2026-12-11 it was the bare heading, "Kosakata Al-Qur'an".
+    title: address.page === 1 ? ts("kosakata_list_title_first", { to }) : ts("kosakata_list_title", { from, to }),
     description: ts("kosakata_list", { from, to, total }),
     alternates: alternatesFor(locale, `${kosakataHref()}?hal=${address.page}`),
   };
@@ -65,6 +69,17 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
 
   return (
     <div className="relative isolate">
+      {/* A page of the list is a set of terms; a search is not a page to describe (it is noindex). */}
+      {found ? null : (
+        <JsonLd
+          data={listSetLd(
+            locale,
+            t("title"),
+            page,
+            shown.map((r) => ({ rank: r.rank, ar: r.ar, translit: r.translit, meaning: locale === "en" ? r.en : r.id })),
+          )}
+        />
+      )}
       <ForestGlow />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
         <h1 className="text-balance font-display text-3xl font-medium tracking-[-0.015em] sm:text-4xl">

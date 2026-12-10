@@ -258,15 +258,29 @@ describe("a title and a description of its own, for every page of the sitemap", 
 
   it("a list page says which words it holds; a word page the word and its meaning", async () => {
     const second = await meta(list, { locale: "id" }, { hal: "2" });
-    expect(titleOf(second)).toBe("Kosakata Al-Qur'an: kata ke-101 sampai ke-200");
+    expect(titleOf(second)).toBe("Kosakata Al-Qur'an: kata ke-101 sampai ke-200 dan artinya");
     expect(second.description).toMatch(/kata ke-101 sampai ke-200 dari 4\.832/);
     const last = await meta(list, { locale: "id" }, { hal: "49" });
-    expect(titleOf(last)).toBe("Kosakata Al-Qur'an: kata ke-4.801 sampai ke-4.832");
-    expect(titleOf(await meta(list, { locale: "id" }, { hal: "1" }))).toBe(MSG.id.Kosakata.title);
+    expect(titleOf(last)).toBe("Kosakata Al-Qur'an: kata ke-4.801 sampai ke-4.832 dan artinya");
+    expect(titleOf(await meta(list, { locale: "id" }, { hal: "1" }))).toBe(
+      "Kosakata Al-Qur'an: 100 kata yang paling sering muncul dan artinya",
+    );
     const first = await meta(word, { locale: "id", rank: "1" });
-    expect(titleOf(first)).toBe("min (مِن): kata ke-1 dalam Al-Qur'an");
+    expect(titleOf(first)).toBe("Arti min (مِن) dalam Al-Qur'an: kata ke-1");
     expect(first.description).toContain("dari; di antara");
     expect(first.description).toMatch(/3\.226 kali/);
+  });
+
+  it("titles say what the page answers: a surah and an ayah word by word, a lesson word's meaning", async () => {
+    expect(titleOf(await meta(surah, { locale: "id", surah: "al-fatihah" }))).toBe("Surah Al-Fatihah: arti per kata dan bahasa Arabnya");
+    expect(titleOf(await meta(ayah, { locale: "id", surah: "al-fatihah", ayah: "1" }))).toBe("Al-Fatihah ayat 1: arti per kata");
+    const rabb = LIBRARY.lexicon.find((l) => l.id === "rabb")!;
+    expect(titleOf(await meta(lexeme, { locale: "id", id: "rabb" }))).toBe(`${rabb.translit} (${rabb.lemma_ar}): arti dan penjelasan kata dalam Al-Qur'an`);
+    // English mirrors every new title key (its pages are noindex, but they render the same keys).
+    for (const key of ["surah_title", "ayah_title", "kosakata_list_title_first", "lexeme_title"] as const) {
+      expect(MSG.en.Seo[key], key).toBeTruthy();
+      expect(MSG.id.Seo[key], key).toBeTruthy();
+    }
   });
 
   it("an ayah's description is its translation's, which differs from ayah to ayah", async () => {

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { JsonLd } from "@/components/JsonLd";
 import { MixedText } from "@/components/library/MixedText";
 import { SharafPanel, sharafTokens } from "@/components/library/SharafPanel";
 import { SourcesDisclosure } from "@/components/library/SourceList";
@@ -12,6 +13,7 @@ import { publishedSurahs, visibleSurahs } from "@/lib/features";
 import { getLexeme, LIBRARY, parseLoc, rootFor, TERMS } from "@/lib/library";
 import { ayahHref, lexemeHref } from "@/lib/routes";
 import { lexemeIndexable } from "@/lib/indexing";
+import { lexemeTermLd } from "@/lib/jsonld";
 import { lexemeSurahsOf } from "@/lib/lexemes";
 import { NOINDEX, shorten } from "@/lib/seo";
 import { alternatesFor } from "@/lib/share";
@@ -29,8 +31,11 @@ export async function generateMetadata({
   const { locale, id } = await params;
   const l = getLexeme(id);
   if (!l) return { title: "—" };
+  const ts = await getTranslations({ locale, namespace: "Seo" });
   return {
-    title: `${l.translit} (${l.lemma_ar})`,
+    // Was the bare `translit (ar)`; now says what the page answers ("arti … dalam Al-Qur'an"), and still
+    // differs from the same word's page of the frequency list (Seo.kosakata_word_title carries the rank).
+    title: ts("lexeme_title", { translit: l.translit, ar: l.lemma_ar }),
     // The entry opens with the lemma's core meaning, which differs from one entry to the next.
     description: shorten(`${l.translit} (${l.lemma_ar}): ${l.meaning}`),
     alternates: alternatesFor(locale, lexemeHref(l.id)),
@@ -75,8 +80,18 @@ export default async function LexemePage({ params }: PageProps<"/[locale]/kosaka
     ),
   );
 
+  const tk = await getTranslations("Kosakata");
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+      <JsonLd
+        data={lexemeTermLd(locale, tk("title"), {
+          id: lex.id,
+          ar: lex.lemma_ar,
+          translit: lex.translit,
+          meaning: shorten(lex.meaning, 300),
+        })}
+      />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-sm font-semibold text-forest">{t("eyebrow")}</p>

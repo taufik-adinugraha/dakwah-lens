@@ -36,7 +36,8 @@ export async function generateMetadata({
   // publishes surahs (BELAJAR_SURAHS) is answered per request by the proxy's X-Robots-Tag header and by
   // the sitemap (lib/indexing.ts), which follow it with no rebuild.
   return {
-    title: s.name_id,
+    // "Surah Al-Fatihah: arti per kata …", the words people search with; was the bare name until 2026-12-11.
+    title: t("surah_title", { name: s.name_id }),
     description: t("surah", { name: s.name_id, ayat: s.ayat.length }),
     alternates: alternatesFor(locale, surahHref(s.slug)),
   };
