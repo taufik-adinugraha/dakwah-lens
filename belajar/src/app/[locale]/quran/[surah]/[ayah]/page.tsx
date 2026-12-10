@@ -67,7 +67,9 @@ export async function generateMetadata({
   // prerendered, BELAJAR_SURAHS is read per request): the proxy's X-Robots-Tag header and the sitemap
   // follow the switch (lib/indexing.ts).
   const description = to("lesson_description", { translation: translationExcerpt(a.translation.text) });
-  const meta: Metadata = { title: `${s.name_id} ${ayah}`, description, alternates: alternatesFor(locale, path) };
+  const ts = await getTranslations({ locale, namespace: "Seo" });
+  // "Al-Fatihah ayat 1: arti per kata"; was "Al-Fatihah 1" until 2026-12-11.
+  const meta: Metadata = { title: ts("ayah_title", { name: s.name_id, ayah: a.ayah }), description, alternates: alternatesFor(locale, path) };
   // Share preview (og:*, twitter:*) only for a lesson that may be shared: the one check,
   // lib/share.ts lessonShareable. Its card is this folder's og/route.ts.
   if (!lessonShareable(s.slug)) return meta;

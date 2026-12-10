@@ -3,6 +3,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { JsonLd } from "@/components/JsonLd";
 import { ClipButton, ClipPlayerProvider } from "@/components/library/ClipButton";
 import { ClipNote } from "@/components/library/ClipNote";
 import { MixedText } from "@/components/library/MixedText";
@@ -13,6 +14,7 @@ import { kosakataWordsIndexed } from "@/lib/features";
 import { kosakataIndex, kosakataWord } from "@/lib/kosakata";
 import { pageOfRank, parseRank, placeOf, wordClip } from "@/lib/kosakata-core";
 import { kosakataHref, kosakataWordHref, lexemeHref } from "@/lib/routes";
+import { wordTermLd } from "@/lib/jsonld";
 import { NOINDEX } from "@/lib/seo";
 import { alternatesFor } from "@/lib/share";
 
@@ -60,9 +62,18 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
     [...new Set(cited.map((loc) => String(parseAyahLoc(loc)?.surah)))].map((s) => [s, names[s]]),
   );
   const place = placeOf(word.voice.loc);
+  const row = rows[rank - 1];
 
   return (
     <AyahDialogProvider names={surahNames}>
+      <JsonLd
+        data={wordTermLd(locale, t("title"), {
+          rank,
+          ar: row.ar,
+          translit: row.translit,
+          meaning: locale === "en" ? row.en : row.id,
+        })}
+      />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <Link
           href={`${kosakataHref()}?hal=${pageOfRank(rank)}`}
