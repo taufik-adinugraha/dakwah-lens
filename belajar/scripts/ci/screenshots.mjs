@@ -421,24 +421,35 @@ async function visitCountChecks(page, vp) {
     await page.goto(url, { waitUntil: "networkidle" });
     if (!(await until(page, async () => sent.length > 0, 5_000))) fail(`${url} sent no count`);
     if (sent.length !== 1) fail(`${url} sent ${sent.length} counts: ${sent.join(" ")}`);
-    if (JSON.stringify(JSON.parse(sent[0])) !== JSON.stringify(want)) fail(`${url} sent ${sent[0]}, expected ${JSON.stringify(want)}`);
+    const got = JSON.parse(sent[0]);
+    // `source: "direct?"` = Chromium may or may not treat reopening the address already shown as a reload
+    // (CI, 11 Dec 2026: Playwright's goto to the same URL came through as a fresh navigation), so the
+    // source is either absent or "direct"; every other field must match exactly.
+    if (want.source === "direct?") {
+      if (got.source !== undefined && got.source !== "direct") fail(`${url} sent source ${got.source}, expected none or direct`);
+      const { source: _g, ...gotRest } = got;
+      const { source: _w, ...wantRest } = want;
+      if (JSON.stringify(gotRest) !== JSON.stringify(wantRest)) fail(`${url} sent ${sent[0]}, expected ${JSON.stringify(wantRest)} (+ optional source direct)`);
+      return;
+    }
+    if (JSON.stringify(got) !== JSON.stringify(want)) fail(`${url} sent ${sent[0]}, expected ${JSON.stringify(want)}`);
   };
   await page.route(BEACON, onBeacon);
   try {
     await page.goto(HUB, { waitUntil: "networkidle" });
     await page.evaluate((k) => localStorage.removeItem(k), KEY);
     const [konsep, whole] = [await row("konsep"), await row("semua")];
-    await visit(HUB, { section: "hub", firstToday: true, firstEver: true, firstTodayAll: true, firstEverAll: true, arrival: "other" });
-    await visit(HUB, { section: "hub", firstToday: false, firstEver: false, firstTodayAll: false, firstEverAll: false, arrival: "other" });
+    await visit(HUB, { section: "hub", firstToday: true, firstEver: true, firstTodayAll: true, firstEverAll: true, arrival: "other", source: "direct?" });
+    await visit(HUB, { section: "hub", firstToday: false, firstEver: false, firstTodayAll: false, firstEverAll: false, arrival: "other", source: "direct?" });
     // A fresh navigation with no referrer is an arrival, so it names its source (direct), last. The two
-    // visits to HUB above open the address already shown, which Chromium treats as a reload: no source.
+    // visits to HUB above reopen the address already shown: a reload (no source) or a fresh navigation (direct).
     await visit(KONSEP, { section: "konsep", firstToday: true, firstEver: true, firstTodayAll: false, firstEverAll: false, arrival: "other", source: "direct" });
     // The next day: a visitor of the day again, and no longer a new one.
     await page.evaluate((k) => {
       const kept = JSON.parse(localStorage.getItem(k));
       localStorage.setItem(k, JSON.stringify({ ...kept, day: "2000-01-01" }));
     }, KEY);
-    await visit(KONSEP, { section: "konsep", firstToday: true, firstEver: false, firstTodayAll: true, firstEverAll: false, arrival: "other" });
+    await visit(KONSEP, { section: "konsep", firstToday: true, firstEver: false, firstTodayAll: true, firstEverAll: false, arrival: "other", source: "direct?" });
     // A mistyped address is in no section.
     sent.length = 0;
     await page.goto(`${BASE}/belajar/id/alamat-keliru`, { waitUntil: "networkidle" });
