@@ -6,9 +6,47 @@ import {
   firstSermon,
   khutbahSteps,
   leadParagraph,
+  scriptMetaDescription,
   sectionTitle,
   splitCitation,
 } from "./khutbah-kultum";
+
+describe("scriptMetaDescription", () => {
+  // The live opening of /d/2026-12-10-ekonomi-bisnis/khutbah (trimmed): the
+  // old description was this takwa reminder, the same on every khutbah.
+  const KHUTBAH = `#### Khutbah Pertama
+
+إِنَّ الْحَمْدَ لِلّٰهِ، نَحْمَدُهُ وَنَسْتَعِيْنُهُ
+
+Ma'asyiral muslimin rahimakumullah, marilah kita tingkatkan ketakwaan kita kepada Allah Subhanahu wa Ta'ala, dengan menjalankan apa yang diperintahkan dan menjauhi apa yang dilarang-Nya.
+
+Pekan ini kita membaca kabar perajin tahu di Subang yang terjepit kenaikan harga kedelai, sementara cicilan dan kebutuhan rumah tangga tidak ikut turun.
+
+#### Khutbah Kedua
+
+Pekan ini juga kita diingatkan tentang hal lain yang cukup panjang untuk lolos syarat enam puluh huruf.`;
+
+  it("skips the formula and leads with the paragraph about the week", () => {
+    const d = scriptMetaDescription(KHUTBAH, "khutbah");
+    expect(d).toMatch(/^Pekan ini kita membaca kabar perajin tahu/);
+    expect(d!.length).toBeLessThanOrEqual(155);
+  });
+
+  it("reads the first sermon only", () => {
+    const noWeekInFirst = KHUTBAH.replace(/Pekan ini kita membaca[^\n]*\n/, "");
+    expect(scriptMetaDescription(noWeekInFirst, "khutbah") ?? "").not.toMatch(
+      /diingatkan/,
+    );
+  });
+
+  it("strips a kultum's vocative", () => {
+    const d = scriptMetaDescription(
+      "Jamaah yang saya hormati, pekan ini kita mendengar kabar dari para pembuat makanan yang terjepit harga bahan baku.",
+      "kultum",
+    );
+    expect(d).toMatch(/^Pekan ini kita mendengar kabar/);
+  });
+});
 
 // Shapes lifted from the 2026-10-08 batch (out_*.md), trimmed.
 const KHUTBAH_NUMBERED = `#### Khutbah Pertama

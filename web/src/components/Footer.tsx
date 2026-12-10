@@ -8,6 +8,14 @@ import { SOCIAL_ACCOUNTS, SOCIAL_ICON_PATHS } from "@/lib/social-accounts";
 import { I18nText } from "./I18nText";
 
 /**
+ * The Belajar app's Qur'an vocabulary list (its own Next app, routed by
+ * Caddy, so a plain <a>, never the locale-aware Link or next/link). Always
+ * the Indonesian list: only /belajar/id is indexed, the English list 404s
+ * unless BELAJAR_KOSAKATA_EN is on.
+ */
+const KOSAKATA_LIST_HREF = "/belajar/id/kosakata?hal=1";
+
+/**
  * Site footer — redesigned 2026-07 alongside the landing ("serene
  * spiritual minimalism"): deep warm-ink ground (not blue-slate), the
  * REAL brand logo (same asset as the header, on a small paper chip so
@@ -97,6 +105,17 @@ export async function Footer() {
               </FooterLink>
               <FooterLink href="/kitab">{tNav("kitab")}</FooterLink>
               <FooterLink href="/doa">{tNav("doa")}</FooterLink>
+              {/* Belajar is a separate app (plain <a>, full page load). The
+                  list is indexed in Indonesian only and must be linked by
+                  page (`?hal=1`): the bare /kosakata redirects to the
+                  learning path. This gives the list a link from every page
+                  of the main site. */}
+              <a
+                href={KOSAKATA_LIST_HREF}
+                className="w-fit text-white/75 transition hover:text-white"
+              >
+                {tNav("kosakata")}
+              </a>
               <a
                 href={sectionLink("#donate")}
                 className="w-fit font-semibold text-emerald-300 transition hover:text-emerald-200"

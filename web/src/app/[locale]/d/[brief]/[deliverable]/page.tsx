@@ -31,6 +31,7 @@ import {
   getBriefingBySlug,
 } from "@/lib/briefing-data";
 import { isBriefingListed } from "@/lib/briefing-listing";
+import { scriptMetaDescription } from "@/lib/khutbah-kultum";
 import { Article } from "../../../m/[id]/Article";
 import { extractMahasiswaContent } from "@/lib/flyer/content";
 import { ShareButton } from "./ShareButton";
@@ -99,8 +100,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Arabic-script daleel runs removed, trimmed to ~155 chars at a word
   // boundary. Previously every deliverable page inherited the generic site
   // tagline — a long-tail SEO + click-through miss.
+  // A khutbah / kultum leads with the paragraph its library card shows
+  // (lib/khutbah-kultum scriptMetaDescription), not its opening formula.
   const description = section
-    ? deliverableMetaDescription(section.body)
+    ? ((deliverable === "khutbah" || deliverable === "kultum"
+        ? scriptMetaDescription(section.body, deliverable)
+        : null) ?? deliverableMetaDescription(section.body))
     : undefined;
   return {
     title,

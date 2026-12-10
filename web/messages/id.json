@@ -23,6 +23,7 @@
     "discussions": "Diskusi",
     "kitab": "Pustaka Kitab",
     "doa": "Pustaka Doa",
+    "kosakata": "Kosakata Al-Qur'an",
     "belajar": "Belajar",
     "briefs_library": "Katalog Kajian",
     "pustaka_kajian": "Pustaka Kajian",
@@ -333,6 +334,8 @@
   },
   "Kitab": {
     "page_title": "Pustaka Kitab",
+    "meta_title": "Pustaka Kitab: Cari Ayat Al-Qur'an dan Hadits beserta Rujukannya",
+    "meta_description": "Cari dalil di Al-Qur'an, Sahih al-Bukhari, Sahih Muslim, Riyadhus Shalihin, Tafsir Ibnu Katsir, serta kitab fiqh, sirah, dan akhlak klasik. Setiap kutipan tertaut ke sumber aslinya.",
     "id_translation_notice": "Al-Qur'an, Sahih Muslim, dan tujuh kitab klasik (Aqidat al-'Awam, Thalathat al-Usul, Nashaihul Ibad, Adab al-'Alim wa al-Muta'allim, Bidayatul Hidayah, Fath al-Qarib, Syamail al-Muhammadiyyah) sudah tersedia dalam Bahasa Indonesia (terjemah manual). Kitab hadits lainnya (Bukhari, Riyad as-Salihin, Bulugh al-Maram) dan Tafsir Ibn Katsir tersedia dalam bahasa Inggris. Kitab klasik lainnya (Al-Umm, Al-Bidayah wan-Nihayah, Fiqh as-Sunnah, Fath al-Mu'in, Sirah Ibn Hisyam, Hayat as-Sahabah) untuk sementara hanya dalam bahasa Arab — terjemah sedang dikurasi.",
     "badge": "Pustaka Terverifikasi",
     "title": "Setiap kutipan dapat Anda telusuri sampai ke sumber aslinya",
@@ -2100,6 +2103,7 @@
   },
   "PustakaKajian": {
     "page_title": "Pustaka Kajian",
+    "meta_description": "Kajian, khutbah Jumat, dan kultum yang diterbitkan komunitas Dakwah-Lens, masing-masing dengan dalil dari kitab rujukan.",
     "page_subtitle": "Kajian siap pakai yang dipublikasikan komunitas — khutbah Jumat, kultum, dan kajian umum, semua berakar pada dalil terverifikasi.",
     "empty_title": "Belum ada kajian yang dipublikasikan.",
     "empty_subtitle": "Saat seseorang menerbitkan kajiannya, akan muncul di sini."
@@ -2545,6 +2549,8 @@
     "page_title_new": "Buat Flyer Dakwah",
     "page_title_mine": "Flyer Saya",
     "page_title_public": "Galeri Flyer Publik",
+    "meta_title_public": "Flyer Dakwah Siap Bagikan: Pesan Singkat dengan Dalil",
+    "meta_description_public": "Flyer dakwah untuk dibagikan di WhatsApp dan media sosial: satu pesan singkat dengan dalil dari kitab rujukan, dari briefing Dakwah-Lens dan dari komunitas.",
     "subtitle_new": "Susun flyer 1080×1080 untuk di-share ke story, status, atau grup. Pilih layout + foto + isi pesan, sisanya kami susun.",
     "subtitle_mine": "Flyer yang sudah Anda buat. Klik untuk lihat besar atau download.",
     "subtitle_public": "Flyer publik yang dibuat komunitas dakwah-lens. Boleh dipakai ulang.",
@@ -2653,8 +2659,8 @@
     "error_cta_insights": "Buka Briefing"
   },
   "KhutbahKultum": {
-    "meta_title": "Naskah Khutbah Jumat & Kultum Pekan Ini",
-    "meta_description": "Naskah khutbah Jumat dan kultum setiap pekan, satu per tema, berangkat dari isu yang ramai dibicarakan umat. Dalil diambil dari kitab rujukan, lengkap dengan teks Arabnya.",
+    "meta_title": "Contoh Naskah Khutbah Jumat Terbaru & Kultum Singkat",
+    "meta_description": "Contoh naskah khutbah Jumat lengkap (khutbah pertama dan kedua) dan kultum singkat, satu per tema, terbit setiap pekan. Dalil Al-Qur'an dan hadits diambil dari kitab rujukan, dengan teks Arabnya.",
     "eyebrow": "Naskah siap pakai",
     "heading": "Khutbah Jumat & Kultum",
     "intro": "Naskah lengkap untuk mimbar Jumat dan kultum, satu per tema, disusun dari percakapan umat sepekan terakhir. Setiap dalil diambil dari kitab rujukan, bukan dikarang.",

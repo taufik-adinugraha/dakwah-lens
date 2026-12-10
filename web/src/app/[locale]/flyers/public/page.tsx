@@ -72,9 +72,13 @@ export async function generateMetadata({
 }: PageProps<"/[locale]/flyers/public">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "UserFlyers" });
+  const title = t("meta_title_public");
+  const description = t("meta_description_public");
   return {
-    title: t("page_title_public"),
+    title,
+    description,
     alternates: localeAlternates({ locale, canonicalPath: "/flyers/public" }),
+    openGraph: { title, description, type: "website" },
   };
 }
 

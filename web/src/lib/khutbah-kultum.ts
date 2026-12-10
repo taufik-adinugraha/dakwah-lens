@@ -147,6 +147,26 @@ function foldArabic(s: string): string {
 
 const CLOSING_FORMULA = /بارك\s*الله\s*لي\s*ولكم|اقول\s*قولي\s*هذا/;
 
+/** A paragraph about the week, preferred over the first eligible one when
+ *  summarising a khutbah: a khutbah's first paragraphs are takwa reminders
+ *  that read the same every Friday. */
+export const WEEK_HOOK = /\bpekan\b|\bminggu ini\b|\bthis week\b/i;
+
+/** Meta description of a khutbah or kultum page: the paragraph the library
+ *  card would show (first sermon only for a khutbah), clipped for a search
+ *  snippet. Before this, every khutbah page's description began "Khutbah
+ *  Pertama Ma'asyiral muslimin rahimakumullah, marilah kita tingkatkan
+ *  ketakwaan …" — identical openings that describe none of them. Null when
+ *  no paragraph qualifies; the caller falls back to the generic builder. */
+export function scriptMetaDescription(
+  body: string,
+  kind: "khutbah" | "kultum",
+  max = 155,
+): string | null {
+  const scope = kind === "khutbah" ? firstSermon(body) : body;
+  return leadParagraph(scope, { max, prefer: WEEK_HOOK });
+}
+
 /** The first sermon only — everything before the second sermon, which is
  *  announced by "Khutbah Kedua" (an H4 heading or a bold-only line) or,
  *  when unannounced, starts after the first sermon's closing formula
