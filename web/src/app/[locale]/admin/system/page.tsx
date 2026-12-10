@@ -72,13 +72,13 @@ export default async function SystemOverviewPage() {
       .select({ pviews24h: count() })
       .from(schema.pageViews)
       .where(
-        sql`occurred_at >= now() - interval '24 hours' AND path NOT LIKE '/admin%' AND path NOT LIKE '/api%'`,
+        sql`occurred_at >= now() - interval '24 hours' AND path NOT LIKE '/admin%' AND path NOT LIKE '/api%' AND is_bot = false`,
       ),
     db
       .select({ uniqSessions30d: sql<number>`COUNT(DISTINCT session_id)::int` })
       .from(schema.pageViews)
       .where(
-        sql`occurred_at >= now() - interval '30 days' AND path NOT LIKE '/admin%' AND path NOT LIKE '/api%'`,
+        sql`occurred_at >= now() - interval '30 days' AND path NOT LIKE '/admin%' AND path NOT LIKE '/api%' AND is_bot = false`,
       ),
     // Calendar-month API spend (date_trunc), NOT a rolling 30-day
     // window — so it lines up with the manual-cost allocation below
@@ -396,7 +396,7 @@ export default async function SystemOverviewPage() {
         <StatTile
           label="Sessions · 30d"
           value={uniqSessions30d.toLocaleString("en-US")}
-          hint="unique visitor sessions"
+          hint="unique visitor sessions · bots excluded"
           accent="emerald"
         />
         <StatTile
@@ -411,6 +411,7 @@ export default async function SystemOverviewPage() {
         <StatTile
           label="Page views · 24h"
           value={pviews24h.toLocaleString("en-US")}
+          hint="bots excluded"
         />
         <StatTile
           label="API cost (other than Apify)"

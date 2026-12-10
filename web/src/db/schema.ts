@@ -713,6 +713,17 @@ export const pageViews = pgTable(
     // indonesia_timur). NULL when geoip lookup fails or the visitor is
     // outside Indonesia. The IP itself is never stored — PDP §15.
     region: text("region"),
+    // Where an arrival came from (api/alembic/versions/20261211_1000_page_views_sources_and_bots.py),
+    // set on the first page of a visit only. `refHost` is the referrer's host and nothing more (UU PDP);
+    // `source` is a bucket from web/src/lib/visit-source.ts (NULL = not an arrival). `referer` above is
+    // no longer written: a server action's Referer is always the page itself.
+    refHost: text("ref_host"),
+    utmSource: text("utm_source"),
+    utmMedium: text("utm_medium"),
+    utmCampaign: text("utm_campaign"),
+    source: text("source"),
+    // From the user agent (web/src/lib/bot-agent.ts). Bot rows are kept, flagged; visitor numbers skip them.
+    isBot: boolean("is_bot").notNull().default(false),
   },
   (table) => [
     index("ix_page_views_occurred_at").on(table.occurredAt),

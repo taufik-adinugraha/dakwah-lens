@@ -392,7 +392,9 @@ async function standaloneNextCheck(page, vp) {
  * body holds a section, four yes-or-no answers and where the view came from (one of three words), and
  * nothing else. A page in no section sends nothing. Then (operator 2026-11-08): an arrival from the main
  * site is told from any other, the homepage button's tag counts only with that referrer, the next page of a
- * visit is no arrival, and ?kunjungan=tidak leaves a browser out until ?kunjungan=ya.
+ * visit is no arrival, and ?kunjungan=tidak leaves a browser out until ?kunjungan=ya. Then (operator
+ * 2026-12-11): the first page of a visit that is an arrival also names its source, one word last in the body
+ * (src/lib/visit-source.ts), and it reaches belajar_visit_sources; no other page names one.
  */
 async function visitCountChecks(page, vp) {
   const fail = (m) => {
@@ -428,7 +430,9 @@ async function visitCountChecks(page, vp) {
     const [konsep, whole] = [await row("konsep"), await row("semua")];
     await visit(HUB, { section: "hub", firstToday: true, firstEver: true, firstTodayAll: true, firstEverAll: true, arrival: "other" });
     await visit(HUB, { section: "hub", firstToday: false, firstEver: false, firstTodayAll: false, firstEverAll: false, arrival: "other" });
-    await visit(KONSEP, { section: "konsep", firstToday: true, firstEver: true, firstTodayAll: false, firstEverAll: false, arrival: "other" });
+    // A fresh navigation with no referrer is an arrival, so it names its source (direct), last. The two
+    // visits to HUB above open the address already shown, which Chromium treats as a reload: no source.
+    await visit(KONSEP, { section: "konsep", firstToday: true, firstEver: true, firstTodayAll: false, firstEverAll: false, arrival: "other", source: "direct" });
     // The next day: a visitor of the day again, and no longer a new one.
     await page.evaluate((k) => {
       const kept = JSON.parse(localStorage.getItem(k));
@@ -449,32 +453,43 @@ async function visitCountChecks(page, vp) {
 
     // Where a visit came from. Playwright's goto `referer` is what document.referrer shows on the page it opens.
     const whole2 = await row("semua");
+    // Arrivals from the main site by source (migrations/0005_visit_sources.sql), over all days.
+    const sourceRow = (source) =>
+      new Promise((done, reject) => {
+        const query = `select coalesce(sum(arrivals),0) from belajar_visit_sources where source = '${source}'`;
+        execFile("docker", ["run", "--rm", "--network", "host", "postgres:16-alpine", "psql", "postgres://smoke:smoke@127.0.0.1:5432/smoke", "-tAc", query], (err, stdout) => (err ? reject(err) : done(Number(stdout.trim()))));
+      });
+    const fromMain = await sourceRow("main");
     const TAG = "?utm_source=dakwah-lens&utm_medium=hero";
     const arrival = async (url, options) => {
       sent.length = 0;
       await page.goto(url, { waitUntil: "networkidle", ...options });
       if (!(await until(page, async () => sent.length > 0, 5_000))) fail(`${url} sent no count`);
-      return JSON.parse(sent[0]).arrival;
+      return JSON.parse(sent[0]);
     };
-    const wantArrival = async (url, options, want) => {
+    // `wantSource` is the arrival's source bucket (src/lib/visit-source.ts), or undefined for a page that is
+    // no arrival. The utm tag wins over the referrer, so the button's tag says `main` even from nowhere.
+    const wantArrival = async (url, options, want, wantSource) => {
       const got = await arrival(url, options);
-      if (got !== want) fail(`${url} (referer ${options?.referer ?? "none"}) reported arrival ${got}, expected ${want}`);
+      if (got.arrival !== want) fail(`${url} (referer ${options?.referer ?? "none"}) reported arrival ${got.arrival}, expected ${want}`);
+      if (got.source !== wantSource) fail(`${url} (referer ${options?.referer ?? "none"}) reported source ${got.source}, expected ${wantSource}`);
     };
-    await wantArrival(`${HUB}${TAG}`, { referer: `${BASE}/id` }, "hero");
-    await wantArrival(HUB, { referer: `${BASE}/en/briefings` }, "main");
+    await wantArrival(`${HUB}${TAG}`, { referer: `${BASE}/id` }, "hero", "main");
+    await wantArrival(HUB, { referer: `${BASE}/en/briefings` }, "main", "main");
     // A copied address that still holds the tag, opened from nowhere, is no click on the button.
-    await wantArrival(`${HUB}${TAG}`, undefined, "other");
+    await wantArrival(`${HUB}${TAG}`, undefined, "other", "main");
     // From a page of Belajar itself is no arrival from the main site. (No two visits in a row share an address:
     // Chromium treats opening the address already shown as a reload, which is never an arrival.)
-    await wantArrival(KONSEP, { referer: `${BASE}/belajar/id/quran` }, "other");
+    await wantArrival(KONSEP, { referer: `${BASE}/belajar/id/quran` }, "other", undefined);
     // The next page of a visit is not an arrival, whatever the referrer still says.
-    await wantArrival(HUB, { referer: `${BASE}/id` }, "main");
+    await wantArrival(HUB, { referer: `${BASE}/id` }, "main", "main");
     sent.length = 0;
     // The hub's own card, in <main>: the first such link in the page is the closed Menu's row, which is hidden.
     await page.locator('main a[href$="/id/konsep"]').first().click();
     if (!(await until(page, async () => sent.length > 0, 5_000))) fail("the next page of a visit sent no count");
-    const next = JSON.parse(sent[0]).arrival;
-    if (next !== "other") fail(`the next page of a visit reported arrival ${next}, expected other`);
+    const next = JSON.parse(sent[0]);
+    if (next.arrival !== "other") fail(`the next page of a visit reported arrival ${next.arrival}, expected other`);
+    if (next.source !== undefined) fail(`the next page of a visit reported source ${next.source}, expected none`);
 
     // Leaving a browser out: nothing is sent, on this page or the next, until it asks to be counted again.
     const OPT_OUT_KEY = "belajar:v1:kunjungan-tidak";
@@ -487,7 +502,7 @@ async function visitCountChecks(page, vp) {
     await quiet(`${HUB}?kunjungan=tidak`);
     await quiet(KONSEP);
     if ((await page.evaluate((k) => localStorage.getItem(k), OPT_OUT_KEY)) !== "1") fail("the choice to be left out was not kept");
-    await wantArrival(`${HUB}?kunjungan=ya`, undefined, "other");
+    await wantArrival(`${HUB}?kunjungan=ya`, undefined, "other", "direct");
     if ((await page.evaluate((k) => localStorage.getItem(k), OPT_OUT_KEY)) !== null) fail("?kunjungan=ya did not clear the choice");
 
     // In the table: seven page views of the module (five arrivals' first pages, the next page of one visit,
@@ -497,6 +512,10 @@ async function visitCountChecks(page, vp) {
       return n[0] === whole2[0] + 7 && n[3] === whole2[3] + 3 && n[4] === whole2[4] + 1;
     }, 8_000);
     if (!now2) fail(`semua went from ${whole2} to ${await row("semua")}; expected 7 more views, 3 more from the main site, 1 more through the button`);
+    // And by source: four arrivals named `main` (the button's tag counts with or without the referrer). Only
+    // `main` is read here: a `direct` from before whole2 may still be landing.
+    const sourced = await until(page, async () => (await sourceRow("main")) === fromMain + 4, 8_000);
+    if (!sourced) fail(`belajar_visit_sources main went from ${fromMain} to ${await sourceRow("main")}; expected 4 more`);
     console.log(`${vp} visit counts: arrivals told apart, the next page is no arrival, a browser can be left out`);
   } finally {
     await page.unroute(BEACON, onBeacon);
