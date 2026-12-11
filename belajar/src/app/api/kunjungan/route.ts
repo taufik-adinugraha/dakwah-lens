@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { ARRIVALS, VISIT_SECTIONS, WHOLE_MODULE } from "@/components/visits/visit-count";
 import { db } from "@/db";
+import { foldSource } from "@/lib/visit-source";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,9 @@ const Body = z.object({
   firstEverAll: z.boolean(),
   // A page opened before the arrival existed (cached script) sends none: that is "other".
   arrival: z.enum(ARRIVALS).default("other"),
+  // The arrival's source bucket (migrations/0005_visit_sources.sql), on the first page of a visit only. Any
+  // string the list does not hold is counted as `other` (foldSource), never stored as sent.
+  source: z.string().max(40).optional(),
 });
 
 const one = (yes: boolean) => (yes ? 1 : 0);
@@ -22,8 +26,10 @@ const one = (yes: boolean) => (yes ? 1 : 0);
  * Counts one page view of Belajar (migrations/0003_visit_counts.sql): which section, and whether it was the
  * browser's first view of it today or ever, in the section's row and the module's. Where it came from
  * (migrations/0004_visit_arrivals.sql) is one word, turned into two numbers: from_main for a visit that came from
- * the main site, and from_hero of those through the homepage's button. Nothing about who sent it is read or
- * kept. A visitor never waits on this and never sees it fail.
+ * the main site, and from_hero of those through the homepage's button. The first page of a visit also names
+ * its source, one word from a fixed list (migrations/0005_visit_sources.sql), added to that day's row in
+ * belajar_visit_sources. Nothing about who sent it is read or kept. A visitor never waits on this and never
+ * sees it fail.
  */
 export async function POST(req: Request) {
   const length = Number(req.headers.get("content-length") ?? "0");
@@ -52,6 +58,15 @@ export async function POST(req: Request) {
                     from_hero = belajar_visit_counts.from_hero + excluded.from_hero`;
     } catch {
       // A count is not worth an error.
+    }
+    if (v.source !== undefined) {
+      const source = foldSource(v.source);
+      try {
+        await sql`insert into belajar_visit_sources (source, arrivals) values (${source}, 1)
+                  on conflict (day, source) do update set arrivals = belajar_visit_sources.arrivals + 1`;
+      } catch {
+        // Nor is a source.
+      }
     }
   }
   return new NextResponse(null, { status: 204 });

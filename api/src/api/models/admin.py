@@ -604,7 +604,25 @@ class PageView(Base):
     without storing IPs."""
 
     referer: Mapped[str | None] = mapped_column(Text)
+    """No longer written (2026-12-11): it was always the page itself."""
+
     user_agent: Mapped[str | None] = mapped_column(Text)
+    region: Mapped[str | None] = mapped_column(String(32), index=True)
+    """IP-derived region bucket; the IP itself is never stored (PDP §15)."""
+
+    # Where an arrival came from (migration 20261211_1000), first page of a
+    # visit only. Host-level, never the full referrer or its query (UU PDP).
+    ref_host: Mapped[str | None] = mapped_column(String(255))
+    utm_source: Mapped[str | None] = mapped_column(String(64))
+    utm_medium: Mapped[str | None] = mapped_column(String(64))
+    utm_campaign: Mapped[str | None] = mapped_column(String(64))
+    source: Mapped[str | None] = mapped_column(String(80))
+    """Bucket from web/src/lib/visit-source.ts; NULL = not an arrival."""
+
+    is_bot: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=text("false")
+    )
+    """From the user agent (web/src/lib/bot-agent.ts). Kept, flagged."""
 
 
 class TermsVersion(Base):

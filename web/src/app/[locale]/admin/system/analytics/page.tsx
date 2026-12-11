@@ -9,6 +9,7 @@ import {
   StatTile,
 } from "../_ui";
 import { BriefBars, DailyBars, HourlyBars, StackedBar } from "./Bars.client";
+import { VisitorSources } from "./VisitorSources";
 
 /**
  * Shared exclusion filter for analytics queries. We strip:
@@ -18,10 +19,16 @@ import { BriefBars, DailyBars, HourlyBars, StackedBar } from "./Bars.client";
  * Both are internal traffic that would otherwise inflate "page views" and
  * distort the top-pages ranking. The data is still in `page_views` (we
  * filter on read, not write) so we can revisit later if needed.
+ *
+ * And bots (2026-12-11): `is_bot` is set from the user agent at insert
+ * (web/src/lib/bot-agent.ts) and was backfilled for older rows. About 97%
+ * of the rows were crawlers and our own headless Chromium; every visitor
+ * number on this page counts people only.
  */
 const EXCLUDE_PATHS = sql`
   path NOT LIKE '/admin%'
   AND path NOT LIKE '/api%'
+  AND is_bot = false
 `;
 
 // The 8 Indonesia region buckets — used to filter the region chart
@@ -94,7 +101,6 @@ export default async function AnalyticsPage() {
     topPaths,
     perDay,
     perHour,
-    topReferers,
     // ── Brief generation metrics ──
     [
       { briefsTotal = 0, briefsReal = 0 } = { briefsTotal: 0, briefsReal: 0 },
@@ -141,6 +147,7 @@ export default async function AnalyticsPage() {
       WHERE occurred_at >= now() - interval '7 days'
         AND path NOT LIKE '/admin%'
         AND path NOT LIKE '/api%'
+        AND is_bot = false
       GROUP BY path
       ORDER BY hits DESC
       LIMIT 12
@@ -156,6 +163,7 @@ export default async function AnalyticsPage() {
       WHERE occurred_at >= now() - interval '14 days'
         AND path NOT LIKE '/admin%'
         AND path NOT LIKE '/api%'
+        AND is_bot = false
       GROUP BY day
       ORDER BY day
     `) as unknown as Promise<
@@ -178,23 +186,12 @@ export default async function AnalyticsPage() {
       WHERE occurred_at >= now() - interval '24 hours'
         AND path NOT LIKE '/admin%'
         AND path NOT LIKE '/api%'
+        AND is_bot = false
       GROUP BY hour
       ORDER BY hour
     `) as unknown as Promise<
       Array<{ hour: string; hits: number; uniques: number }>
     >,
-    db.execute(sql`
-      SELECT referer, COUNT(*)::int AS hits
-      FROM page_views
-      WHERE referer IS NOT NULL
-        AND referer NOT LIKE '%localhost%'
-        AND occurred_at >= now() - interval '30 days'
-        AND path NOT LIKE '/admin%'
-        AND path NOT LIKE '/api%'
-      GROUP BY referer
-      ORDER BY hits DESC
-      LIMIT 8
-    `) as unknown as Promise<Array<{ referer: string; hits: number }>>,
     db
       .select({
         briefsTotal: sql<number>`COUNT(*)::int`,
@@ -269,6 +266,7 @@ export default async function AnalyticsPage() {
       WHERE occurred_at >= now() - interval '7 days'
         AND path NOT LIKE '/admin%'
         AND path NOT LIKE '/api%'
+        AND is_bot = false
       GROUP BY COALESCE(locale, 'unknown')
       ORDER BY sessions DESC
     `) as unknown as Promise<Array<{ locale: string; sessions: number }>>,
@@ -290,6 +288,7 @@ export default async function AnalyticsPage() {
       WHERE occurred_at >= now() - interval '7 days'
         AND path NOT LIKE '/admin%'
         AND path NOT LIKE '/api%'
+        AND is_bot = false
       GROUP BY country
       ORDER BY sessions DESC
     `) as unknown as Promise<Array<{ country: string; sessions: number }>>,
@@ -304,6 +303,7 @@ export default async function AnalyticsPage() {
       WHERE occurred_at >= now() - interval '7 days'
         AND path NOT LIKE '/admin%'
         AND path NOT LIKE '/api%'
+        AND is_bot = false
         AND region IN ('jabodetabek','jawa_barat','jawa_tengah_diy','jawa_timur',
                        'sumatera','kalimantan','sulawesi','indonesia_timur')
       GROUP BY region
@@ -327,6 +327,7 @@ export default async function AnalyticsPage() {
       WHERE occurred_at >= now() - interval '7 days'
         AND path NOT LIKE '/admin%'
         AND path NOT LIKE '/api%'
+        AND is_bot = false
         AND user_agent IS NOT NULL
         AND user_agent !~* '(bot|spider|crawler|preview|yandex|baidu|wget|curl|python-|node-fetch|httpx|axios)'
       GROUP BY device
@@ -368,7 +369,7 @@ export default async function AnalyticsPage() {
     <>
       <PageHeader
         title="Web analytics"
-        subtitle="Page views, sessions, and brief-generation activity — excludes /admin so internal navigation doesn't skew the numbers."
+        subtitle="Page views, sessions, visitor sources and brief-generation activity — people only: /admin and bots are left out."
       />
 
       <HelpCallout>
@@ -389,8 +390,10 @@ export default async function AnalyticsPage() {
         <p>
           <strong>Filter:</strong> page-view stats below exclude{" "}
           <code>/admin/*</code> and <code>/api/*</code> so superadmin
-          navigation here doesn&apos;t inflate the user-traffic numbers. The
-          raw rows are still in the <code>page_views</code> table.
+          navigation here doesn&apos;t inflate the user-traffic numbers, and
+          bots (<code>is_bot</code>, set from the user agent: crawlers, link
+          previews, headless Chromium). The raw rows, bots included, are
+          still in the <code>page_views</code> table.
         </p>
       </HelpCallout>
 
@@ -649,7 +652,7 @@ export default async function AnalyticsPage() {
         )}
       </Card>
 
-      <div className="mt-6 grid gap-4 lg:grid-cols-[2fr_1fr]">
+      <div className="mt-6">
         <Card title="Daily traffic (last 14 days)">
           {Array.isArray(perDay) && perDay.length > 0 ? (
             <DailyBars rows={perDay} />
@@ -657,30 +660,13 @@ export default async function AnalyticsPage() {
             <EmptyState title="No traffic yet" hint="Visit a few pages to populate this." />
           )}
         </Card>
+      </div>
 
-        <Card title="Top referrers (30d)" hint="external only">
-          {Array.isArray(topReferers) && topReferers.length > 0 ? (
-            <ul className="space-y-1.5 text-sm">
-              {topReferers.map((r) => (
-                <li
-                  key={r.referer}
-                  className="flex items-center justify-between gap-2"
-                >
-                  <span className="truncate text-slate-700">{r.referer}</span>
-                  <span className="shrink-0 tabular-nums text-slate-500">
-                    {r.hits}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-xs text-slate-500">
-              No external referrers in the last 30 days. (The Referer header
-              is set by the browser when someone clicks a link from another
-              site to land here.)
-            </p>
-          )}
-        </Card>
+      {/* Visitor sources (2026-12-11). Replaces "Top referrers", which read
+          the `referer` column: a server action's Referer is the page
+          itself, so it only ever listed our own addresses. */}
+      <div className="mt-6">
+        <VisitorSources />
       </div>
 
       <Card title="Top pages (7 days)" hint={`${topPaths.length} routes · /admin excluded`}>

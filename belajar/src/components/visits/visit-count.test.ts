@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { ARRIVALS, arrivalOf, countVisit, HERO_UTM, jakartaDay, optOutRequest, parseVisitMemory, sectionOf, viewOnly, VISIT_SECTIONS, WHOLE_MODULE } from "./visit-count";
+import { foldSource, visitSourceOf, VISIT_SOURCES } from "@/lib/visit-source";
+
+import { ARRIVALS, arrivalOf, countVisit, HERO_UTM, jakartaDay, optOutRequest, parseVisitMemory, sectionOf, viewOnly, VISIT_SECTIONS, WHOLE_MODULE, withSource } from "./visit-count";
 
 describe("sectionOf: which part of Belajar a page is in", () => {
   it.each([
@@ -105,6 +107,42 @@ describe("countVisit: what a view reports", () => {
     const longest = JSON.stringify({ section: "kosakata-bertahap", firstToday: false, firstEver: false, firstTodayAll: false, firstEverAll: false, arrival: "other" });
     expect(longest.length).toBeLessThan(160);
     for (const section of VISIT_SECTIONS) for (const arrival of ARRIVALS) expect(JSON.stringify(countVisit(null, section, DAY, arrival).report).length).toBeLessThan(200);
+  });
+
+  it("stays under the limit with the longest source added too", () => {
+    const longestSource = [...VISIT_SOURCES].sort((a, b) => b.length - a.length)[0];
+    for (const section of VISIT_SECTIONS)
+      for (const arrival of ARRIVALS) expect(JSON.stringify(withSource(viewOnly(section, arrival), longestSource)).length).toBeLessThan(180);
+  });
+});
+
+describe("withSource: the arrival's source on the report", () => {
+  const DAY = "2026-12-11";
+  it("adds the bucket last, so the body's keys keep their order", () => {
+    const { report } = countVisit(null, "hub", DAY, "main");
+    const sent = withSource(report, "social:instagram");
+    expect(Object.keys(sent)).toEqual([...Object.keys(report), "source"]);
+    expect(sent.source).toBe("social:instagram");
+  });
+
+  it("adds nothing when the page is no arrival", () => {
+    const { report } = countVisit(null, "hub", DAY);
+    expect(withSource(report, null)).toEqual(report);
+    expect("source" in withSource(report, null)).toBe(false);
+  });
+
+  it("only ever sends one word of the list, never a host", () => {
+    const from = (referrer: string, search = "") => {
+      const s = visitSourceOf({ referrer, search, app: "belajar", navigationType: "navigate" });
+      return s ? foldSource(s.source) : null;
+    };
+    expect(from("https://www.example.org/x")).toBe("other");
+    expect(from("https://l.instagram.com/")).toBe("social:instagram");
+    expect(from("", "?utm_source=share&utm_medium=whatsapp")).toBe("social:whatsapp");
+    expect(from("", "?utm_source=share&utm_medium=share")).toBe("share");
+    expect(from("https://dakwah-lens.id/id", "?utm_source=dakwah-lens&utm_medium=hero")).toBe("main");
+    expect(from("https://dakwah-lens.id/belajar/id/quran")).toBeNull();
+    for (const r of ["", "https://www.google.com/", "https://unknown.example/", "android-app://com.google.android.youtube/"]) expect(VISIT_SOURCES).toContain(from(r));
   });
 });
 

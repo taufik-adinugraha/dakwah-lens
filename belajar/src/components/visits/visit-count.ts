@@ -5,6 +5,7 @@
  * Nothing that could tell two visitors apart leaves the browser. The browser remembers which sections it was
  * already counted for, and reports only yes or no: is this its first view of this section today, or ever?
  */
+import type { VisitSourceBucket } from "@/lib/visit-source";
 
 /**
  * The parts of Belajar a visit is counted for. They are the only values the route accepts.
@@ -79,7 +80,18 @@ export type VisitReport = {
   firstEverAll: boolean;
   /** Where this page view came from. */
   arrival: Arrival;
+  /**
+   * The arrival's source bucket (migrations/0005_visit_sources.sql; operator 2026-12-11: "Where visitors come
+   * from"), only on the first page of a visit that is an arrival: a fresh navigation from outside Belajar.
+   * One word from VISIT_SOURCES (src/lib/visit-source.ts), never a host. Absent on every other page view.
+   */
+  source?: VisitSourceBucket;
 };
+
+/** The report with the arrival's source added last (absent when there is none), so the body's key order is fixed. */
+export function withSource(report: VisitReport, source: VisitSourceBucket | null): VisitReport {
+  return source ? { ...report, source } : report;
+}
 
 /** What the browser remembers. */
 export type VisitMemory = { day: string; today: string[]; ever: string[] };
