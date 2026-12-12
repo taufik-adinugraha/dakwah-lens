@@ -706,8 +706,16 @@ export const pageViews = pgTable(
     locale: text("locale"),
     userId: uuid("user_id"),
     sessionId: text("session_id"),
+    // The tracking request's own Referer, i.e. our page (server action).
     referer: text("referer"),
     userAgent: text("user_agent"),
+    // Where a visit came from, first page of a visit only (see
+    // lib/entry-source.ts): the other site's host, and the utm_* tags of
+    // the link. Only the host is kept, never the other site's full URL.
+    entryReferrer: text("entry_referrer"),
+    utmSource: text("utm_source"),
+    utmMedium: text("utm_medium"),
+    utmCampaign: text("utm_campaign"),
     // IP-derived Indonesian region bucket (jabodetabek / jawa_barat /
     // jawa_tengah_diy / jawa_timur / sumatera / kalimantan / sulawesi /
     // indonesia_timur). NULL when geoip lookup fails or the visitor is

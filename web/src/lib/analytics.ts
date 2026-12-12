@@ -17,6 +17,7 @@ import { cookies, headers } from "next/headers";
 
 import { auth } from "@/auth";
 import { db, schema } from "@/db";
+import { sanitizeEntrySource } from "@/lib/entry-source";
 import { resolveRegion } from "@/lib/geolocation";
 
 const SESSION_COOKIE = "dlens_session";
@@ -27,6 +28,9 @@ const SESSION_COOKIE_MAX_AGE_S = 60 * 60 * 24 * 365;
 export async function trackPageView(input: {
   path: string;
   locale?: string;
+  /** First page of a visit only: where it came from. Sent by the browser,
+   *  so it is re-checked here (sanitizeEntrySource). */
+  entry?: unknown;
 }): Promise<void> {
   try {
     const jar = await cookies();
@@ -49,15 +53,22 @@ export async function trackPageView(input: {
     // itself is NEVER passed beyond this scope — only the region code
     // is persisted (PDP §15: personal-data minimisation).
     const region = resolveRegion(hdrs);
+    const entry = sanitizeEntrySource(input.entry);
 
     await db.insert(schema.pageViews).values({
       path: input.path,
       locale: input.locale ?? null,
       userId: session?.user?.id ?? null,
       sessionId,
+      // A server action's Referer is our own page, not the other site:
+      // that is in entryReferrer.
       referer: hdrs.get("referer") ?? null,
       userAgent: hdrs.get("user-agent")?.slice(0, 500) ?? null,
       region,
+      entryReferrer: entry?.referrerHost ?? null,
+      utmSource: entry?.utmSource ?? null,
+      utmMedium: entry?.utmMedium ?? null,
+      utmCampaign: entry?.utmCampaign ?? null,
     });
   } catch (err) {
     console.warn("[analytics] page view track failed:", err);

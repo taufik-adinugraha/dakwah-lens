@@ -604,7 +604,20 @@ class PageView(Base):
     without storing IPs."""
 
     referer: Mapped[str | None] = mapped_column(Text)
+    """The Referer header of the tracking request: our own page, since the view is
+    sent by a server action. Use `entry_referrer` for where a visit came from."""
+
     user_agent: Mapped[str | None] = mapped_column(Text)
+
+    entry_referrer: Mapped[str | None] = mapped_column(String(255))
+    """Host of the other site the visitor came from (`l.instagram.com`), first page
+    of a visit only; NULL when typed in, internal, or the browser sent none."""
+
+    utm_source: Mapped[str | None] = mapped_column(String(100))
+    """`utm_*` tags of the link the visit started from, first page only."""
+
+    utm_medium: Mapped[str | None] = mapped_column(String(100))
+    utm_campaign: Mapped[str | None] = mapped_column(String(100))
 
 
 class TermsVersion(Base):
