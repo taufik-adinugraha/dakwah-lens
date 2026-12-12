@@ -1,7 +1,7 @@
 """Weekly topic recluster by Claude — the automated twin of the manual
 `scripts/cluster_topics/run.sh` + `inject.sh` flow (operator decision
-2026-11-01: Thursday, after the 00:00 WIB label batch is applied; every day
-since 2026-12-04, workers/claude_jobs.RECLUSTER_DAYS).
+2026-11-01: Thursday, after the 00:00 WIB label batch is applied; Monday and
+Thursday since 2026-12-12, workers/claude_jobs.RECLUSTER_DAYS; every day 12-04..12-11).
 Each run reads the same rolling 7-day window, whatever the day.
 
 Same corpus, same rules, same gate, same assignment as the manual run;

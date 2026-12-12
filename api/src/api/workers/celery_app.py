@@ -4,7 +4,7 @@ Two roles:
 - **Worker** — runs the `api.workers.ingest` tasks (one per platform + topic
   clustering) when triggered by beat or by manual `delay()` calls.
 - **Beat** — fires the schedule below: ingest every 6 hours, recluster topics
-  every 24 hours, so the `/insights/[platform]` pages stay fresh without any
+  on Monday and Thursday, so the `/insights/[platform]` pages stay fresh without any
   manual CLI runs.
 
 Run locally with:
@@ -229,8 +229,9 @@ celery_app.conf.update(
         # Claude theme + sentiment + opportunity labels and the weekly Claude recluster
         # (operator decision 2026-11-01; workers/claude_jobs.py). The batch
         # is submitted at 00:00 WIB and applied by the poll once it ends
-        # (most batches end within the hour). Every day since 2026-12-04 (Tue,
-        # Thu, Sat from 2026-11-28, Thursday only before) the poll starts the
+        # (most batches end within the hour). On Monday and Thursday since
+        # 2026-12-12 (every day from 2026-12-04, Tue, Thu, Sat from 2026-11-28,
+        # Thursday only before) the poll starts the
         # recluster as soon as that day's batch is applied; the 06:00 WIB
         # entry is the fallback if it has not run by then (the task runs
         # at most once per day). ~$2.45 a recluster. Claude's cost rides on the promotional
@@ -246,8 +247,8 @@ celery_app.conf.update(
         },
         "claude-recluster-weekly": {
             "task": "api.workers.claude_jobs.recluster_weekly",
-            # Every day; claude_jobs.RECLUSTER_DAYS holds the same days for the poll.
-            "schedule": crontab(minute=0, hour=6),
+            # Mon + Thu (crontab: Sunday = 0); claude_jobs.RECLUSTER_DAYS holds the same days.
+            "schedule": crontab(minute=0, hour=6, day_of_week="1,4"),
             "kwargs": {"fallback": True},
         },
         # Insights briefing generation — PAUSED 2026-05-23 for cost.
