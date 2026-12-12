@@ -35,10 +35,11 @@ from api.workers.celery_app import celery_app
 log = structlog.get_logger()
 
 WIB = ZoneInfo("Asia/Jakarta")
-# The recluster days, as datetime.weekday() (Mon=0): every day since 2026-12-04 (owner: use the
-# unused Claude credit). Tue, Thu, Sat from 2026-11-28, Thursday alone before. Keep in step with
-# the "claude-recluster-weekly" beat entry in celery_app.py (no day_of_week: every day).
-RECLUSTER_DAYS = frozenset(range(7))
+# The recluster days, as datetime.weekday() (Mon=0): Monday and Thursday since 2026-12-12
+# (owner: "from everyday into 2 times a week"). Every day from 2026-12-04, Tue, Thu, Sat from
+# 2026-11-28, Thursday alone before. Keep in step with the "claude-recluster-weekly" beat entry
+# in celery_app.py (crontab day_of_week "1,4": crontab counts Sunday as 0).
+RECLUSTER_DAYS = frozenset({0, 3})
 LABEL_TASK = "claude_label_batch"
 RECLUSTER_TASK = "claude_recluster_weekly"
 
