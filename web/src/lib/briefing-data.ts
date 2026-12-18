@@ -20,6 +20,7 @@ import {
 import { extractMahasiswaContent } from "@/lib/flyer/content";
 import { occasionWeeks, weekRangeUtc, wibWeekOf } from "@/lib/week-filter";
 import { briefingListedSql } from "@/lib/briefing-listing";
+import { cached } from "@/lib/stale-while-revalidate";
 
 /**
  * Strip word-count annotations the LLM echoes back from the prompt's
@@ -1305,8 +1306,22 @@ export type GroupVolume = {
  * /groups/lainnya scopes them. Non-canonical labels are excluded.
  * Returns a Map with every BRIEFING_GROUPS key initialized to a zero
  * record so the UI always has 14 entries.
+ *
+ * Kept for an hour in the in-process cache (2026-12-18): the count reads
+ * ~37k rows of a 2.6 GB table that does not fit the 2 GB VM's memory, so it
+ * took ~3.75 s from disk (0.44 s warm) on every /briefings visit. A trend
+ * chip an hour old is fine; the briefing cards themselves stay live (~50 ms)
+ * so a newly saved briefing shows at once.
  */
 export async function getGroupVolumes7d(): Promise<Map<string, GroupVolume>> {
+  return cached("briefings:volumes7d", loadGroupVolumes7d, {
+    ttlMs: GROUP_VOLUMES_TTL_MS,
+  });
+}
+
+const GROUP_VOLUMES_TTL_MS = 3_600_000;
+
+async function loadGroupVolumes7d(): Promise<Map<string, GroupVolume>> {
   const rows = await db
     .select({
       themeGroup: schema.socialPosts.themeGroup,

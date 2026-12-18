@@ -80,6 +80,22 @@ export async function register() {
         console.warn(
           `[radar] warm-up failed (the first visit will load the figures): ${msg}`,
         );
+      })
+      .then(() => {
+        // 4. The /briefings hub's 7-day trend chips (~3.75 s cold), after
+        //    radar so the heavy reads still run one at a time.
+        const hubStarted = Date.now();
+        return import("./lib/briefing-data")
+          .then(({ getGroupVolumes7d }) => getGroupVolumes7d())
+          .then(() => {
+            console.info(`[briefings] volumes warmed in ${Date.now() - hubStarted} ms`);
+          });
+      })
+      .catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.warn(
+          `[briefings] warm-up failed (the first visit will load the volumes): ${msg}`,
+        );
       });
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
