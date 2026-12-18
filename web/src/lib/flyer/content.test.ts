@@ -473,6 +473,18 @@ describe("stripNarratorIntro — word-initial transliterated ayn (2026-09-17)", 
     expect(pick(waQul)).toMatch(/^Dan katakanlah:/);
   });
 
+  it("never strips a Qur'an verse, whose colons and quotes are the verse's own speech (2026-12-18)", () => {
+    const pickQ = (t: string) => pickDaleelTranslation({ translation_id: t, corpus: "quran" }, "id", {});
+    const q5811 =
+      'Hai orang-orang beriman apabila dikatakan kepadamu: "Berlapang-lapanglah dalam majlis", maka lapangkanlah niscaya Allah akan memberi kelapangan untukmu. Dan apabila dikatakan: "Berdirilah kamu", maka berdirilah, niscaya Allah akan meninggikan orang-orang yang beriman di antaramu dan orang-orang yang diberi ilmu pengetahuan beberapa derajat. Dan Allah Maha Mengetahui apa yang kamu kerjakan.';
+    expect(pickQ(q5811)).toBe(q5811);
+    const q4215 =
+      'Maka karena itu serulah (mereka kepada agama ini) dan tetaplah sebagaimana diperintahkan kepadamu dan janganlah mengikuti hawa nafsu mereka dan katakanlah: "Aku beriman kepada semua Kitab yang diturunkan Allah dan aku diperintahkan supaya berlaku adil di antara kamu. Allah-lah Tuhan kami dan Tuhan kamu. Bagi kami amal-amal kami dan bagi kamu amal-amal kamu. Tidak ada pertengkaran antara kami dan kamu, Allah mengumpulkan antara kita dan kepada-Nya-lah kembali (kita)".';
+    expect(pickQ(q4215)).toMatch(/^Maka karena itu serulah/);
+    // The same text without a corpus keeps the old hadith-oriented strip.
+    expect(pick(q5811)).toMatch(/^Berlapang-lapanglah/);
+  });
+
   it("still strips a hadith narrator intro that is NOT a qul command", () => {
     const h =
       'Abu Hurairah meriwayatkan: Rasulullah ﷺ bersabda: "Barangsiapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam. Barangsiapa beriman kepada Allah dan hari akhir, hendaklah ia memuliakan tetangganya."';
