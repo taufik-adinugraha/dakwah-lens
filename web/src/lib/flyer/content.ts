@@ -392,7 +392,10 @@ function stripNarratorIntro(text: string): string {
 }
 
 export function pickDaleelTranslation(
-  daleel: { translation_id?: string | null; translation_en?: string | null } | null | undefined,
+  daleel:
+    | { translation_id?: string | null; translation_en?: string | null; corpus?: string | null }
+    | null
+    | undefined,
   locale: string,
   options: DaleelTranslationOptions = {},
 ): string {
@@ -464,7 +467,14 @@ export function pickDaleelTranslation(
   // line-start / paired rules miss when a classic-kitab section is
   // split mid-way. Previously duplicated here, which risked the two
   // paths drifting apart.
-  const text = stripNarratorIntro(cleaned);
+  // A Qur'an translation has no narrator to strip. Its colons and quotes
+  // are the verse's own speech ("apabila dikatakan kepadamu: \"…\"",
+  // "katakanlah: \"…\""), so the strip sliced verses mid-ayah: on
+  // 2026-12-18 QS. Al-Mujaadila 11 printed from `Berlapang-lapanglah dalam
+  // majlis", …` and QS. Asy-Syura 15 lost "serulah … tetaplah … katakanlah"
+  // and opened on "Aku beriman…" with no speaker. _QUL_OPENER_RE only
+  // covered verses that START with "Katakanlah".
+  const text = daleel.corpus === "quran" ? cleaned : stripNarratorIntro(cleaned);
   if (text.length <= cutThreshold) return text;
 
   // Split into sentences — period / exclam / question, plus em-dash
