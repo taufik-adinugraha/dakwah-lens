@@ -20,7 +20,7 @@ already paid for — and `claude_recluster_weekly` stops the recluster.
 from __future__ import annotations
 
 import asyncio
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -40,8 +40,20 @@ WIB = ZoneInfo("Asia/Jakarta")
 # 2026-11-28, Thursday alone before. Keep in step with the "claude-recluster-weekly" beat entry
 # in celery_app.py (crontab day_of_week "1,4": crontab counts Sunday as 0).
 RECLUSTER_DAYS = frozenset({0, 3})
+# Monday only until the labelling credit renews on 2027-01-09 (owner 2026-12-23: "switch
+# clustering to mondays only until 9 jan"). The Thursday runs of 24 and 31 Dec and 7 Jan are
+# skipped, about $7; from Thursday 14 Jan the days above apply again without a deploy. The beat
+# entry stays as it is: changing its crontab makes beat start a recluster at once.
+MONDAY_ONLY_FROM, MONDAY_ONLY_UNTIL = date(2026, 12, 24), date(2027, 1, 9)
 LABEL_TASK = "claude_label_batch"
 RECLUSTER_TASK = "claude_recluster_weekly"
+
+
+def _recluster_due(day: date) -> bool:
+    """Is a scheduled recluster due on this WIB day?"""
+    if MONDAY_ONLY_FROM <= day < MONDAY_ONLY_UNTIL and day.weekday() != 0:
+        return False
+    return day.weekday() in RECLUSTER_DAYS
 
 
 def _no_key(job: str) -> bool:
@@ -95,7 +107,7 @@ def label_batch_poll() -> dict[str, Any]:
             },
         )
         submitted = datetime.fromisoformat(a.started_at).astimezone(WIB)
-        if submitted.weekday() in RECLUSTER_DAYS:
+        if _recluster_due(submitted.date()):
             recluster_weekly.delay()
     return {"applied": [a.batch_id for a in applied]}
 
@@ -139,9 +151,13 @@ def recluster_weekly(self: Any, fallback: bool = False) -> dict[str, Any]:
         return {"disabled": True}
     if _no_key(RECLUSTER_TASK):
         return {"skipped": "no key"}
+    today = datetime.now(WIB).date()
+    if fallback and not _recluster_due(today):  # a run started by hand is not held back
+        log.info("claude_recluster.not_due", day=today.isoformat())
+        return {"skipped": f"not due on {today.isoformat()}"}
     from api.services import claude_recluster
 
-    day = datetime.now(WIB).date().isoformat()
+    day = today.isoformat()
     task_id = self.request.id or "manual"
     if not _claim_day(day, task_id):
         log.info("claude_recluster.already_ran", day=day, fallback=fallback)

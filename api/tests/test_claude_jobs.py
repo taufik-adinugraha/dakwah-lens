@@ -340,6 +340,12 @@ def test_poll_leaves_a_running_batch_and_fails_an_all_error_batch(monkeypatch, t
         ("2026-12-03T17:00:05+00:00", False),  # Fri
         ("2026-12-04T17:00:05+00:00", False),  # Sat
         ("2026-12-05T17:00:05+00:00", False),  # Sun
+        # Monday only until the credit renews on 9 Jan 2027.
+        ("2026-12-23T17:00:05+00:00", False),  # Thu 24 Dec
+        ("2026-12-27T17:00:05+00:00", True),  # Mon 28 Dec
+        ("2027-01-06T17:00:05+00:00", False),  # Thu 7 Jan
+        ("2027-01-10T17:00:05+00:00", True),  # Mon 11 Jan
+        ("2027-01-13T17:00:05+00:00", True),  # Thu 14 Jan
     ],
 )
 def test_poll_starts_the_recluster_on_monday_and_thursday(monkeypatch, started_at, triggers):
@@ -373,6 +379,38 @@ def test_fallback_schedule_runs_on_the_same_days_as_the_poll():
     cron_days = {(d - 1) % 7 for d in entry["schedule"].day_of_week}
     assert cron_days == set(jobs.RECLUSTER_DAYS) == {0, 3}
     assert entry["schedule"].hour == {6} and entry["kwargs"] == {"fallback": True}
+
+
+@pytest.mark.parametrize(
+    ("now", "held_back"),
+    [
+        (datetime(2026, 12, 23, 23, 0, tzinfo=UTC), True),  # Thu 24 Dec 06:00 WIB
+        (datetime(2026, 12, 27, 23, 0, tzinfo=UTC), False),  # Mon 28 Dec
+        (datetime(2027, 1, 13, 23, 0, tzinfo=UTC), False),  # Thu 14 Jan
+    ],
+)
+def test_fallback_skips_thursdays_until_the_credit_renews(monkeypatch, now, held_back):
+    from api.workers import claude_jobs as jobs
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return now.astimezone(tz)
+
+    monkeypatch.setattr(jobs, "datetime", Clock)
+    monkeypatch.setattr(jobs, "is_task_enabled", lambda *a: True)
+    monkeypatch.setattr(jobs.settings, "anthropic_labeling_api_key", "k")
+    claims: list[str] = []
+    monkeypatch.setattr(jobs, "_claim_day", lambda day, task_id: bool(claims.append(day)))
+
+    out = jobs.recluster_weekly.run(fallback=True)
+    assert out["skipped"].startswith("not due" if held_back else "already ran")
+    assert bool(claims) is not held_back
+
+    # A run started by hand goes ahead on any day (here it stops at the claim).
+    claims.clear()
+    jobs.recluster_weekly.run()
+    assert claims == [now.astimezone(jobs.WIB).date().isoformat()]
 
 
 # ─── recluster helpers ───────────────────────────────────────────────
