@@ -4,6 +4,7 @@ import { sql } from "drizzle-orm";
 
 import { db } from "@/db";
 import { BRIEFING_GROUPS, briefingSlug, extractDeliverableSection } from "@/lib/briefing-data";
+import { EDITION_WINDOW_HOURS } from "@/lib/briefing-edition";
 import { briefingListedSql } from "@/lib/briefing-listing";
 import { sectionTitle } from "@/lib/khutbah-kultum";
 import { LANDING_TTL_MS } from "@/lib/landing-data";
@@ -31,10 +32,10 @@ export function weekKhutbahOf(rows: KhutbahRow[]): WeekKhutbah[] {
 }
 
 /**
- * The newest weekly edition only: the newest listed theme briefing and the ones saved in the 96
- * hours before it (the same window as `EDITION_WINDOW_HOURS` in briefing-edition.ts, so a theme
- * repaired two days later stays in its edition). From 31 December 2026 an edition has five themes, not all 14, so "the latest
- * briefing of each theme" would mix last week's khutbah with this week's.
+ * The newest weekly edition only (the rule of briefing-edition.ts): the newest listed theme
+ * briefing and the ones saved in the hours before it. From 31 December 2026 an edition has five
+ * themes, not all 14, so "the latest briefing of each theme" would mix last week's khutbah with
+ * this week's.
  */
 async function loadWeekKhutbah(): Promise<WeekKhutbah[]> {
   const rows = (await db.execute(sql`
@@ -47,7 +48,7 @@ async function loadWeekKhutbah(): Promise<WeekKhutbah[]> {
       ORDER BY theme_group, generated_at DESC
     )
     SELECT * FROM latest
-    WHERE generated_at >= (SELECT max(generated_at) FROM latest) - interval '96 hours'
+    WHERE generated_at >= (SELECT max(generated_at) FROM latest) - make_interval(hours => ${EDITION_WINDOW_HOURS}::int)
   `)) as unknown as Array<{ theme_group: string; generated_at: Date | string; summary_md: string | null }>;
   return weekKhutbahOf(
     rows.map((r) => ({
