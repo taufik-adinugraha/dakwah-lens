@@ -4,6 +4,7 @@ import Image from "next/image";
 
 import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
+import { ATLAS_URL } from "@/lib/atlas";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileNav } from "./MobileNav";
 import { UserMenu } from "./UserMenu";
@@ -27,6 +28,9 @@ export async function Header() {
     ...(user
       ? [{ href: `/${locale}/dashboard`, label: t("dashboard") }]
       : []),
+    // Atlas Dunia Islam (owner 2026-12-25: "not as a small feature"): static files that Caddy
+    // serves under /atlas/, so a plain link with a full page load, like Belajar below.
+    { href: ATLAS_URL, label: t("atlas") },
     { href: `/${locale}/briefings`, label: t("insights") },
     { href: `/${locale}/khutbah-kultum`, label: t("khutbah_kultum") },
     { href: `/${locale}/discussions`, label: t("discussions") },
@@ -90,7 +94,7 @@ export async function Header() {
               page scrolled sideways. Tablets get the hamburger instead;
               whitespace-nowrap keeps two-word labels on one line, and the
               logo is shrink-0 so an overflow can never squash it. */}
-          <nav className="hidden items-center gap-5 whitespace-nowrap text-sm font-medium text-ink-muted lg:flex xl:gap-7">
+          <nav className={`hidden items-center gap-5 whitespace-nowrap text-sm font-medium text-ink-muted lg:flex ${user ? "" : "xl:gap-7"}`}>
             {/* Below xl the Dashboard link yields its ~100px (it is also
                 in the UserMenu for approved users): signed in at 1024px,
                 six items squeezed the logo to a sliver. */}
@@ -102,6 +106,10 @@ export async function Header() {
                 {t("dashboard")}
               </Link>
             )}
+            {/* Atlas Dunia Islam: static files under /atlas/ (Caddy), so a plain <a>. */}
+            <a href={ATLAS_URL} className="hover:text-ink transition">
+              {t("atlas")}
+            </a>
             <Link href="/briefings" className="hover:text-ink transition">
               {t("insights")}
             </Link>
@@ -111,12 +119,14 @@ export async function Header() {
             >
               {t("khutbah_kultum")}
             </Link>
-            <Link
-              href="/discussions"
-              className="hover:text-ink transition"
-            >
-              {t("discussions")}
-            </Link>
+            {/* With Atlas in the row and someone signed in, eight labels are
+                wider than the header at both 1024px and 1280px. Diskusi gives
+                way there; it stays in the phone menu and the footer. */}
+            {!user && (
+              <Link href="/discussions" className="hover:text-ink transition">
+                {t("discussions")}
+              </Link>
+            )}
             <Link href="/kitab" className="hover:text-ink transition">
               {t("kitab")}
             </Link>

@@ -20,7 +20,9 @@ type HeroCoverage = {
 };
 
 /**
- * Landing hero — serene spiritual minimalism (2026-07 redesign).
+ * The dakwah part of the home page — serene spiritual minimalism (2026-07 redesign).
+ * It was the page's first screen until 2026-12-25, when the owner gave that place to the globe
+ * of Atlas Dunia Islam (AtlasHero.tsx); its text and its three doors are unchanged.
  *
  * One idea per screen: an eyebrow, a single serif-display headline with a
  * lone forest-green accent clause, one line of body, one primary action
@@ -61,10 +63,10 @@ export function Hero({
         ) : null}
 
         <Reveal delay={70}>
-          <h1 className="mt-5 text-balance font-display text-[clamp(2.25rem,5.5vw,4rem)] font-medium leading-[1.05] tracking-[-0.02em] text-ink">
+          <h2 className="mt-5 text-balance font-display text-[clamp(2.25rem,5.5vw,4rem)] font-medium leading-[1.05] tracking-[-0.02em] text-ink">
             {t("hero_headline_lead")}{" "}
             <span className="text-forest">{t("hero_headline_accent")}</span>
-          </h1>
+          </h2>
         </Reveal>
 
         <Reveal delay={150}>

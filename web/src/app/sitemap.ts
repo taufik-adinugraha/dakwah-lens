@@ -4,6 +4,7 @@ import { sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { briefingSlug } from "@/lib/briefing-data";
 import { briefingListedSql } from "@/lib/briefing-listing";
+import { ATLAS_URL } from "@/lib/atlas";
 import { SITE_URL } from "@/lib/seo";
 import { DOA_LIBRARY_UPDATED, TOPICS } from "@/lib/doa";
 import { publishedKajianForSitemap } from "@/lib/pustaka-kajian";
@@ -115,6 +116,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: alternates(path, true),
     });
   }
+
+  // 1a) Atlas Dunia Islam: one static page outside Next (deploy/Caddyfile), Indonesian only.
+  entries.push({ url: `${SITE_URL}${ATLAS_URL}`, changeFrequency: "weekly", priority: 0.9 });
 
   // 1b) Du'a topic pages — evergreen, Indonesian-only, fully static.
   // `hasEn: false` so no English alternate is asserted; the pages also pin
