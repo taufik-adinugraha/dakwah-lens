@@ -8,7 +8,9 @@ import { db, schema } from "@/db";
 import { localeAlternates } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo-schema";
-import { AtlasHero } from "@/components/landing/AtlasHero";
+import { FirstScreen } from "@/components/landing/FirstScreen";
+import { NewVideos } from "@/components/landing/NewVideos";
+import { KhutbahList } from "@/components/landing/KhutbahList";
 import { AtlasRooms } from "@/components/landing/AtlasRooms";
 import { Hero } from "@/components/landing/Hero";
 import { InsightsPreview } from "@/components/landing/InsightsPreview";
@@ -19,6 +21,8 @@ import { ForWhom } from "@/components/landing/ForWhom";
 import { Support } from "@/components/landing/Support";
 import { ACTIVE_SOCIAL_PLATFORMS } from "@/lib/ingest-status";
 import { getLandingCoverage, getLandingInsights } from "@/lib/landing-data";
+import { getWeekKhutbah } from "@/lib/landing-khutbah";
+import { newestVideos } from "@/lib/media-videos";
 import { formatPanggilan } from "@/lib/panggilan";
 import type { UserProfile } from "@/db/schema";
 
@@ -31,13 +35,14 @@ type Coverage = {
 
 
 /**
- * Landing page — 2026-07 "serene spiritual minimalism" redesign.
+ * Landing page. Since 2026-12-26 it opens as the front of the whole site: the globe and four doors
+ * (FirstScreen), the newest videos, this week's khutbah and the atlas's buildings. What follows is
+ * the 2026-07 "serene spiritual minimalism" page about the dakwah material.
  *
  * One design language throughout (see components/landing/): warm paper
  * ground, ink text, a single forest-green accent, Fraunces display over
- * Inter body, hairline separators, and subtle reveal motion. The page's
- * one job is to move visitors into the public Insights with zero
- * friction — every section either shows live value or removes a doubt.
+ * Inter body, hairline separators, and subtle reveal motion. Every
+ * section either shows live value or removes a doubt.
  */
 export async function generateMetadata({
   params,
@@ -74,15 +79,20 @@ export default async function LandingPage({
   // chose marketing-view. Safe to start the heavier rendering work.
   setRequestLocale(locale);
 
-  // The two data reads come from lib/landing-data.ts, which keeps them for an
+  // The two figures come from lib/landing-data.ts, which keeps them for an
   // hour: the post count scans the whole table (~3 s), and this page used to
   // run it on every visit. Do not put a query for either back in this file.
-  const [tLanding, tDaleel, tDonate, counts, insights] = await Promise.all([
+  // The khutbah titles and the video feed are kept for an hour too; both
+  // come back empty when their source fails, and the page opens without them.
+  const [tLanding, tNav, tDaleel, tDonate, counts, insights, videos, khutbah] = await Promise.all([
     getTranslations("Landing"),
+    getTranslations("Nav"),
     getTranslations("Daleel"),
     getTranslations("Donate"),
     getLandingCoverage(),
     getLandingInsights(),
+    newestVideos(4),
+    getWeekKhutbah(),
   ]);
   const coverage: Coverage = {
     ...counts,
@@ -116,7 +126,9 @@ export default async function LandingPage({
   return (
     <div className="bg-paper font-body">
       <JsonLd data={[organizationSchema(), websiteSchema()]} />
-      <AtlasHero t={tLanding} locale={locale} />
+      <FirstScreen t={tLanding} tNav={tNav} locale={locale} videos={videos} khutbah={khutbah[0]} />
+      <NewVideos t={tLanding} videos={videos} />
+      <KhutbahList t={tLanding} khutbah={khutbah} />
       <AtlasRooms t={tLanding} />
       <Hero t={tLanding} locale={locale} viewer={viewer} coverage={coverage} />
       <InsightsPreview t={tLanding} locale={locale} insights={insights} />

@@ -20,7 +20,7 @@ describe("the home page globe", () => {
     expect(at("baitulmaqdis", 1150)?.on).toBeUndefined();
     expect(at("baitulmaqdis", 1187)?.on).toBe(1);
   });
-  it("gives every caption time to be read, and never drops a large city's", () => {
+  it("gives every event time to be seen, and never drops a large city's", () => {
     const ev = pickEvents(data.ev, data.places);
     for (let i = 1; i < ev.length; i++) expect(ev[i][0] - ev[i - 1][0]).toBeGreaterThanOrEqual(22);
     expect(ev.some((e) => e[0] === 1258 && e[2] === "Baghdad runtuh")).toBe(true);

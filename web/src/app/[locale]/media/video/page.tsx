@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { ForestWash } from "@/components/ForestWash";
 import { Link } from "@/i18n/navigation";
-import { mediaVideos, type MediaVideo } from "@/lib/media-videos";
+import { mediaVideos, watchUrl, type MediaVideo } from "@/lib/media-videos";
 import { localeAlternates } from "@/lib/seo";
 
 /**
@@ -51,9 +51,6 @@ function VideoCard({
   watch: string;
 }) {
   const vertical = video.shape === "vertical";
-  const watchUrl = vertical
-    ? `https://www.youtube.com/shorts/${video.youtubeId}`
-    : `https://www.youtube.com/watch?v=${video.youtubeId}`;
   return (
     <li className="flex flex-col overflow-hidden rounded-2xl border border-hairline bg-white shadow-sm">
       <div
@@ -80,7 +77,7 @@ function VideoCard({
           {video.blurb}
         </p>
         <a
-          href={watchUrl}
+          href={watchUrl(video)}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-semibold text-forest hover:underline"

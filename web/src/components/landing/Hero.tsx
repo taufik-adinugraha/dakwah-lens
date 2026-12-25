@@ -22,7 +22,7 @@ type HeroCoverage = {
 /**
  * The dakwah part of the home page — serene spiritual minimalism (2026-07 redesign).
  * It was the page's first screen until 2026-12-25, when the owner gave that place to the globe
- * of Atlas Dunia Islam (AtlasHero.tsx); its text and its three doors are unchanged.
+ * of Atlas Dunia Islam (now FirstScreen.tsx); its text and its three doors are unchanged.
  *
  * One idea per screen: an eyebrow, a single serif-display headline with a
  * lone forest-green accent clause, one line of body, one primary action

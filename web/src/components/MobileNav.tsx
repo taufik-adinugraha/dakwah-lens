@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 
+import { SiteLink } from "./SiteLink";
+
 /**
  * Mobile + tablet hamburger menu. Renders nothing on `lg+` screens — the
  * desktop nav in `Header.tsx` handles those. On smaller screens, the
@@ -17,9 +19,7 @@ import { Menu, X } from "lucide-react";
  */
 
 export type MobileNavItem = {
-  /** Absolute URL with locale prefix baked in. Always rendered as a
-   *  plain `<a>` so cross-page hash links (e.g. /en#donate) scroll
-   *  natively after navigation — same pattern as Header desktop. */
+  /** Path without a locale, as SiteLink takes it. */
   href: string;
   label: string;
 };
@@ -67,9 +67,9 @@ export function MobileNav({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={openLabel}
-        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-muted transition hover:bg-paper-deep lg:hidden"
+        className="-ml-2.5 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-paper-deep lg:hidden"
       >
-        <Menu className="h-5 w-5" />
+        <Menu className="h-6 w-6" />
       </button>
 
       {open &&
@@ -92,21 +92,21 @@ export function MobileNav({
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label={closeLabel}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-muted transition hover:bg-paper-deep"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink-muted transition hover:bg-paper-deep"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
               <nav className="flex flex-col gap-1 px-3 pb-6">
                 {items.map((item) => (
-                  <a
+                  <SiteLink
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className="rounded-lg px-3 py-3 text-base font-medium text-ink-muted transition hover:bg-paper-deep"
                   >
                     {item.label}
-                  </a>
+                  </SiteLink>
                 ))}
               </nav>
             </div>
