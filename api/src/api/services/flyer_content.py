@@ -1,6 +1,6 @@
 """Daleel-first flyer content generator.
 
-Replaces slots 1-4 of the briefing's `## Pesan Flyer` section with
+Replaces slot 1 of the briefing's `## Pesan Flyer` section with
 content generated in this order:
   1. Extract N distinct news anchors from the briefing's executive
      summary so each slot grips a different storyline.
@@ -17,14 +17,13 @@ The pipeline is gated by `settings.flyer_daleel_first_enabled` in
 `briefing.py`; when off, the briefing's single-Gemini-call flyer
 generation runs unchanged.
 
-Slots 5-6 (Sunnah invitation + Du'a hero — both inline du'a flyers
-with a different shape) are NOT touched by this generator. The
-section-replace helper preserves them as-is when present.
+Slot 6 (Du'a hero — an inline du'a flyer with a different shape) is
+NOT touched by this generator. The
+section-replace helper preserves it as-is when present.
 
-Cost: ~13 Gemini 2.5 Pro calls per briefing (1 anchor extract + 4
-slots × 3 LLM steps each). At ~$0.005/call → ~$0.07/briefing on top
-of the briefing's own ~$0.06. Across 14 theme groups per weekly
-batch ≈ ~$1/week ≈ Rp 65K/month. Inside the IDR 1.5-2M LLM budget.
+Cost: ~4 Gemini 2.5 Pro calls per briefing (1 anchor extract + 1 slot
+× 3 LLM steps). At ~$0.005/call → ~$0.02/briefing on top of the
+briefing's own ~$0.06, for five theme groups per weekly batch.
 
 Promoted 2026-06-10 from `api/scripts/poc_daleel_first.py` after
 v4 of the POC consistently matched-or-beat the in-prompt generator
@@ -51,13 +50,14 @@ MODEL = "gemini-2.5-pro"
 
 
 # Slot personas — mirror the four prose-flyer voices in the briefing
-# prompt. Slot indices below are 0-based; the markdown emits the
+# prompt. Only the first is used since a briefing carries two cards
+# (31 Dec 2026). Slot indices below are 0-based; the markdown emits the
 # 1-based "Pesan Flyer N" headings.
 SLOT_PERSONAS: list[dict[str, str]] = [
     {
         "id": "khutbah",
-        "label": "Suara Khutbah",
-        "section_title": "Suara Khutbah",
+        "label": "Pesan Pekan Ini",
+        "section_title": "Pesan Pekan Ini",
         "voice": (
             "Suara khateeb formal — Jumat / muhadarah resmi. Bahasa "
             "tertib, kalimat lengkap, sentuhan tematik tegas tapi tidak "
@@ -554,7 +554,7 @@ def regenerate_flyer_messages(
     summary_md: str,
     daleel_refs: list[dict[str, Any]] | None,
     *,
-    n_slots: int = 4,
+    n_slots: int = 1,
 ) -> tuple[str, list[dict[str, Any]], list[FlyerSlotResult]]:
     """Run the daleel-first pipeline against an already-generated
     briefing. Returns (rewritten_md, mutated_daleel_refs, per_slot_results).
@@ -565,8 +565,8 @@ def regenerate_flyer_messages(
     renderer downstream displays the picker's chosen length without
     needing markdown-marker plumbing on the web side.
 
-    Slots 5-6 (inline du'a flyers) are PRESERVED untouched if they
-    exist in the source markdown — we only replace the H3 blocks for
+    The du'a card (6) is PRESERVED untouched if it
+    exists in the source markdown — we only replace the H3 blocks for
     slots 1..n_slots. If the source markdown has no `## Pesan Flyer`
     section at all (older briefing format), we return everything
     unchanged + an empty results list.

@@ -1,18 +1,15 @@
 """Weekly executive briefing(s) per theme group for the public /briefings page.
 
-As of 2026-06-05 the briefing structure is: weekly auto-pipeline
-generates one Gemini Pro briefing for every THEME_GROUP that crossed
-the `MIN_POSTS_PER_GROUP_FOR_BRIEFING` 7-day volume floor (no top-N
-cap). Groups below the floor or with zero posts are skipped; users
-who want a brief on those can still use the standard /briefs/new
-topic-pick flow.
+Since the 31 Dec 2026 batch five of the 14 theme groups get a briefing
+each week, chosen by the 3 + 2 rule in `services/theme_selection.py`.
+The other nine stay monitored: the web shows their numbers and a link to
+their last briefing. (From 2026-06-05 to 24 Dec 2026 every group above
+the volume floor got one.)
 
 Replaces the prior 5-briefing structure (all-platform + 4 audience-
 segments: spiritual/family/youth/justice) on 2026-06-03 with a
 per-group structure that was initially capped at top-5 for cost
-discipline. The cap was removed 2026-06-05 once the cost projection
-(~$3.40/mo for 14 briefings × 4 weeks) confirmed comfortable
-headroom under the IDR cap.
+discipline.
 
 Per-briefing layers:
   1. Numerik & Tren — what trended this week within this group
@@ -50,7 +47,8 @@ from api.services.kitab_retrieval import (
     rerank_daleel,
     retrieve_daleel,
 )
-from api.services.theme_groups import THEME_GROUPS, classify_theme_group
+from api.services.theme_groups import classify_theme_group
+from api.services.theme_selection import MIN_POSTS, last_midnight, select_themes
 from api.services.usage import gemini_output_tokens
 
 log = structlog.get_logger()
@@ -61,7 +59,7 @@ MODEL = "gemini-2.5-pro"
 # group is skipped — pool too thin for a useful narrative + would
 # waste a Gemini Pro call. Surfaces in the orchestrator log as
 # `briefing.skip_thin_group`.
-MIN_POSTS_PER_GROUP_FOR_BRIEFING = 30
+MIN_POSTS_PER_GROUP_FOR_BRIEFING = MIN_POSTS
 
 # ── pool entry clipping ──────────────────────────────────────────────
 # Pool entries are clipped to keep the synthesis prompt affordable. The
@@ -783,12 +781,12 @@ Aksi yang menghormati kapasitas + kebijaksanaan lansia — mereka jadi PELAKU/su
 Di akhir Bagian 5, tutup dengan satu paragraf italic:
 *Briefing ini AI-assisted, bukan fatwa otoritatif. Tanggung jawab keagamaan tetap pada penyusun konten dakwah.*
 
-## Pesan Flyer (~520 kata, dirender ke 6 flyer 1080×1080 yang dibagikan ke IG/WA)
+## Pesan Flyer (~180 kata, dirender ke 2 flyer 1080×1080 yang dibagikan ke IG/WA)
 
-Bagian ini WAJIB ada SETELAH Bagian 5. Output-nya 6 paragraf flyer pendek (masing-masing 3-4 kalimat, ~70-90 kata) yang BERDIRI SENDIRI — flyer dibaca terpisah dari khutbah / kajian / kreator script / diskusi Gen Z, jadi konten di sini TIDAK BOLEH menyebut atau merujuk ke salah satu format itu. Keenam slot (1-6) WAJIB ada, masing-masing dengan baris **Headline:** sendiri — jangan lewati slot 5 & 6.
+Bagian ini WAJIB ada SETELAH Bagian 5. Output-nya 2 paragraf flyer pendek (masing-masing 3-4 kalimat, ~70-90 kata) yang BERDIRI SENDIRI — flyer dibaca terpisah dari khutbah / kajian / kreator script / diskusi Gen Z, jadi konten di sini TIDAK BOLEH menyebut atau merujuk ke salah satu format itu. Dua slot WAJIB ada, masing-masing dengan baris **Headline:** sendiri: `### Pesan Flyer 1` (Pesan Pekan Ini) dan `### Pesan Flyer 6` (Doa Pekan Ini). NOMORNYA TETAP 1 DAN 6: web mencari kartu berdasarkan nomor, dan nomor 6 adalah kartu doa. JANGAN menulis nomor 2, 3, 4, 5, dan JANGAN menomori ulang menjadi 1 dan 2.
 
 ATURAN STRUKTUR HEADING (HARD RULE — KRITIS, ditambah 2026-06-08):
-`## Pesan Flyer` HARUS muncul sebagai H2 TERSENDIRI (bukan di-nest di bawah H2 lain seperti `## Dalil & Sumber`). Web renderer flyer (`web/src/lib/flyer/content.ts::extractDedicatedFlyerBlock`) memakai baris `## Pesan Flyer` sebagai ANCHOR — dia memindai `### Pesan Flyer N` H3 HANYA di dalam section H2 itu. Kalau Anda tulis `## Dalil & Sumber` lalu langsung `### Pesan Flyer 1, 2, …, 6` tanpa H2 `## Pesan Flyer` di antaranya, renderer akan return null, fallback legacy aktif, dan 4-6 flyer akan render konten yang TIDAK BERHUBUNGAN (atau kosong). Bug nyata 2026-06-08: briefing Inspirasi & Kisah Pribadi + Toleransi & Lintas-Iman ship dengan struktur ini, semua flyer broken.
+`## Pesan Flyer` HARUS muncul sebagai H2 TERSENDIRI (bukan di-nest di bawah H2 lain seperti `## Dalil & Sumber`). Web renderer flyer (`web/src/lib/flyer/content.ts::extractDedicatedFlyerBlock`) memakai baris `## Pesan Flyer` sebagai ANCHOR — dia memindai `### Pesan Flyer N` H3 HANYA di dalam section H2 itu. Kalau Anda tulis `## Dalil & Sumber` lalu langsung `### Pesan Flyer 1` dan `6` tanpa H2 `## Pesan Flyer` di antaranya, renderer akan return null, fallback legacy aktif, dan flyer akan render konten yang TIDAK BERHUBUNGAN (atau kosong). Bug nyata 2026-06-08: briefing Inspirasi & Kisah Pribadi + Toleransi & Lintas-Iman ship dengan struktur ini, semua flyer broken.
 
 STRUKTUR YANG BENAR di akhir markdown:
 ```
@@ -797,18 +795,18 @@ STRUKTUR YANG BENAR di akhir markdown:
 ...
 
 ## Pesan Flyer        ← H2 SENDIRI, bukan nested
-### Pesan Flyer 1 — ...
-### Pesan Flyer 2 — ...
+### Pesan Flyer 1 — Pesan Pekan Ini
 ...
-### Pesan Flyer 6 — ...
+### Pesan Flyer 6 — Doa Pekan Ini
+...
 ```
 
-VALIDATOR HARD-FAIL: `manual_briefing save` SEKARANG akan menolak (exit code 1) kalau ada `### Pesan Flyer N` tanpa `## Pesan Flyer` H2 yang membungkusnya, atau kalau jumlah H3 ≠ 6.
+VALIDATOR HARD-FAIL: `manual_briefing save` SEKARANG akan menolak (exit code 1) kalau ada `### Pesan Flyer N` tanpa `## Pesan Flyer` H2 yang membungkusnya, atau kalau nomor kartunya bukan tepat 1 dan 6.
 
 STRUKTUR WAJIB setiap pesan flyer — dua baris marker DULU, baru paragraf:
 
 ```
-### Pesan Flyer N — Suara {{kategori}}
+### Pesan Flyer N — {{Pesan Pekan Ini | Doa Pekan Ini}}
 **Headline:** "{{4-5 kata punch yang menyampaikan PESAN UTAMA flyer}}"
 **Dalil:** {{citation persis dari dalil pool — mis. "QS. Ar-Rahmaan: 9"}}
 
@@ -816,12 +814,12 @@ STRUKTUR WAJIB setiap pesan flyer — dua baris marker DULU, baru paragraf:
 ```
 
 ATURAN HEADLINE (HARD RULE — KRITIS, dipertegas 2026-06-08):
-SETIAP Pesan Flyer 1-6 WAJIB punya baris `**Headline:**` SENDIRI di atas paragraf body. Tanpa marker ini, renderer flyer akan jatuh ke fallback yang mengambil kata pertama dari body sebagai title — sering menghasilkan title kosong seperti "Pekan ini" yang menempel jadi judul flyer. Bug nyata 2026-06-08: briefing Inspirasi & Kisah Pribadi dan Toleransi & Lintas-Iman ship dengan 12 flyer tanpa `**Headline:**`, semua merender title "Pekan ini" di gallery publik.
+SETIAP Pesan Flyer WAJIB punya baris `**Headline:**` SENDIRI di atas paragraf body. Tanpa marker ini, renderer flyer akan jatuh ke fallback yang mengambil kata pertama dari body sebagai title — sering menghasilkan title kosong seperti "Pekan ini" yang menempel jadi judul flyer. Bug nyata 2026-06-08: briefing Inspirasi & Kisah Pribadi dan Toleransi & Lintas-Iman ship dengan 12 flyer tanpa `**Headline:**`, semua merender title "Pekan ini" di gallery publik.
 
 TEPAT 4-6 kata, kalimat aktif, langsung menyampaikan PESAN UTAMA paragraf (bukan tema/kategori). Headline harus bisa berdiri sendiri tanpa membaca paragraf — pembaca yang hanya melihat headline sudah menangkap inti seruan. Pakai PUNCH WORDS yang menarik mata: kata kerja imperatif ("Mulai", "Tegakkan", "Hadir", "Pulang", "Cukupkan", "Muliakan"), opposite-pairs ("Bukan X, melainkan Y"), atau frasa yang menggambarkan tindakan konkret.
 
 ATURAN DALEEL-FIRST UNTUK FLYER (HARD RULE 2026-06-11, dijaga):
-Khusus 6 Pesan Flyer (BUKAN khutbah/kajian/kreator/Gen Z), urutan komposisi WAJIB: (1) PILIH dalil dari FLYER POOL dulu — satu citation per flyer, (2) BARU tulis headline 4-5 kata yang mengangkat pesan dalil itu, (3) BARU tulis paragraf 70-90 kata yang menjabarkan dalil ke konteks slot. JANGAN tulis paragraf dulu lalu cari dalil yang "kira-kira cocok" — itu menghasilkan dalil yang hanya tempelan. Lihat blok METODOLOGI DALEEL-FIRST tepat di atas FLYER POOL untuk contoh dan rationale.
+Khusus Pesan Flyer (BUKAN khutbah/kajian/kreator/Gen Z), urutan komposisi WAJIB: (1) PILIH dalil dari FLYER POOL dulu — satu citation per flyer, (2) BARU tulis headline 4-5 kata yang mengangkat pesan dalil itu, (3) BARU tulis paragraf 70-90 kata yang menjabarkan dalil ke konteks slot. JANGAN tulis paragraf dulu lalu cari dalil yang "kira-kira cocok" — itu menghasilkan dalil yang hanya tempelan. Lihat blok METODOLOGI DALEEL-FIRST tepat di atas FLYER POOL untuk contoh dan rationale.
 
 ALASAN TEKNIS (kenapa rule ini hard, bukan stylistic preference): renderer flyer (`web/src/lib/flyer/compose.ts`) mencari entri pool dengan citation yang Anda tag di `**Dalil:**`. Kalau citation tidak ditemukan di FLYER POOL — atau kalau Anda komposisi paragraf dulu lalu tempel dalil yang hanya 60% nyambung — renderer SILENTLY MEM-FALLBACK ke `pickFlyerDaleel(rank)` yang menampilkan daleel ACAK dari pool. Pembaca tidak tahu itu jatuh ke fallback; mereka percaya daleel yang muncul itu yang Anda pilih, dan menangkap diskoneksi headline↔dalil dalam 2 detik. Daleel-first menghilangkan kelas bug ini di sumber: dalil yang Anda mulai dari sana TIDAK BISA mismatch dengan paragraf yang dibangun dari sana.
 
@@ -831,10 +829,9 @@ Konsekuensinya: kalau headline Anda mengangkat gagasan yang letaknya jauh di dal
 CARA PAKAI: setelah memilih dalil, baca 550 karakter PERTAMA dari `Terjemahan ID`-nya. Headline WAJIB mengangkat sesuatu yang muncul di dalam potongan itu. Kalau gagasan terbaik entri itu letaknya di belakang, pilih entri lain — atau bangun headline dari bagian awal dan simpan gagasan yang di belakang untuk body.
 CARA PAKAI KEDUA — hindari entri yang MULAI DI TENGAH KALIMAT: banyak chunk kitab klasik dimulai dengan "Lanjutan …" atau diawali "…" karena potongan sebelumnya ada di chunk lain. Entri semacam itu akan merender kartu yang dibuka dengan elipsis di tengah kalimat — terbaca seperti teks rusak. Insiden 2026-09-10: 3 dari 6 flyer Pendidikan & SDM merender "...Jika ia tidak berhenti", "...lalu ia jatuh dalam kezhaliman". Periksa awal `Terjemahan ID` sebelum menjadikannya dalil flyer; kalau ia mulai di tengah, pilih entri lain dari pool.
 
-ATURAN SLOT 5 & 6 — JENIS DALIL HARUS SESUAI SLOT (HARD RULE 2026-06-25, setelah operator menemukan 6 flyer "Doa Pekan Ini" mengutip ayat PERINTAH, bukan du'a):
+ATURAN FLYER 6 — DALILNYA HARUS DU'A (HARD RULE 2026-06-25, setelah operator menemukan 6 flyer "Doa Pekan Ini" mengutip ayat PERINTAH, bukan du'a):
 - Pesan Flyer 6 ("Doa Pekan Ini"): dalil yang dikutip WAJIB berupa DU'A — permohonan yang bisa langsung DILAFALKAN pembaca — entah du'a Qur'ani ("Rabbanā …") atau du'a Nabi ("Allāhumma …" / "a'ūdzu bika …" / "as'aluka …" / sayyidul-istighfār). DILARANG mengutip ayat PERINTAH atau PERNYATAAN sebagai "Doa" (mis. "tegakkanlah timbangan", "janganlah makan riba", "peliharalah shalat", "sebutlah nama Tuhanmu", "pada harta mereka ada hak") — itu dalil, BUKAN doa; pembaca yang membuka "Doa Pekan Ini" mengharapkan kalimat yang bisa langsung dipanjatkan. FLYER ADHKAR POOL kini DIJAMIN memuat minimal beberapa du'a recitable (cari entri yang Arab-nya memuat "Allāhumma…/Rabbanā…/a'ūdzu…/as'aluka…") — PILIH salah satunya untuk Flyer 6.
-- Pesan Flyer 5 ("Ajakan Sunnah Pekan Ini"): kutip dalil yang MENGANJURKAN amalan sunnah (puasa Asyura/Arafah/Senin-Kamis, Dhuha, dzikir pagi-petang, istirja', sedekah Subuh, dst.) ATAU du'a recitable; headline mengangkat amalan/du'a yang dikutip itu.
-- BENTUK PENULISAN DU'A INLINE (slot 5 & 6) — susunan WAJIB, empat baris terpisah dengan baris kosong di antaranya: (1) baris Arab du'a-nya saja, disalin verbatim dari pool, (2) terjemahan Indonesianya DI DALAM TANDA KUTIP, (3) baris sitasi "(HR. …)", lalu (4) body. Renderer memakai susunan inilah untuk mengambil du'a pendek yang Anda tulis; kalau ia gagal membacanya, `composeFlyer` diam-diam jatuh ke entri pool dan kartu menampilkan hadits panjang berikut isnad-nya, bukan du'a yang Anda maksud — tanpa error, tanpa peringatan, dan flyer tetap terlihat wajar. Insiden 2026-09-10 (Patologi Sosial Digital): terjemahan slot 6 ditulis tanpa tanda kutip, kartu merender 466 karakter Bukhari 6368 menggantikan 110 karakter yang dimaksud.
+- BENTUK PENULISAN DU'A INLINE (Flyer 6) — susunan WAJIB, empat baris terpisah dengan baris kosong di antaranya: (1) baris Arab du'a-nya saja, disalin verbatim dari pool, (2) terjemahan Indonesianya DI DALAM TANDA KUTIP, (3) baris sitasi "(HR. …)", lalu (4) body. Renderer memakai susunan inilah untuk mengambil du'a pendek yang Anda tulis; kalau ia gagal membacanya, `composeFlyer` diam-diam jatuh ke entri pool dan kartu menampilkan hadits panjang berikut isnad-nya, bukan du'a yang Anda maksud — tanpa error, tanpa peringatan, dan flyer tetap terlihat wajar. Insiden 2026-09-10 (Patologi Sosial Digital): terjemahan slot 6 ditulis tanpa tanda kutip, kartu merender 466 karakter Bukhari 6368 menggantikan 110 karakter yang dimaksud.
 - OCCASION ≠ HEADLINE: momen pekan ini (mis. Hari Asyura) boleh disebut SATU kali di body sebagai pengikat waktu, TETAPI headline WAJIB mengangkat pesan DALIL YANG DIKUTIP, bukan momennya. SALAH: headline "Puasa Asyura Hapus Dosa" padahal dalilnya QS Hud 85 (menegakkan timbangan) — headline tidak mengangkat dalil. BENAR: headline "Cukupkan Takaran dengan Adil" (mengangkat QS Hud 85), Asyura cukup disebut di body.
 
 YANG DILARANG (TITLE-GENERIK YANG TIDAK BOLEH dipakai sebagai headline — substring match):
@@ -848,7 +845,7 @@ YANG DILARANG (TITLE-GENERIK YANG TIDAK BOLEH dipakai sebagai headline — subst
 - "Khutbah Pertama" / "Khutbah Jumat" / "Kultum Pekan Ini"
 - "Suara Khutbah" / "Suara Aksi Sosial" / "Suara Kreator" / "Suara Gen Z" / "Suara Refleksi Gen Z"
 - "Apa yang Terjadi Pekan Ini?"
-- Frasa template apa pun yang akan terlihat SAMA di semua 14 kelompok briefing — header gallery tidak bisa membedakan flyer satu dari lainnya kalau title-nya generik.
+- Frasa template apa pun yang akan terlihat SAMA di semua briefing pekan ini — header gallery tidak bisa membedakan flyer satu dari lainnya kalau title-nya generik.
 
 CONTOH GOOD (punchy, action-driven, distinctive):
 - ✓ "Mulai Adil dari Meja Sendiri"
@@ -866,7 +863,7 @@ CONTOH BAD (DILARANG di **Headline:** marker — generik/kosong/template):
 - ❌ "Pekan ini" / "Pesan Pekan Ini" — pembaca tidak tahu apa pesannya
 - ❌ "Renungan Mingguan" — generik di semua briefing
 - ❌ "Doa Pekan Ini" — boleh sebagai H3 (### Pesan Flyer 6 — Doa Pekan Ini), TIDAK boleh sebagai **Headline:** flyer 6 (yang harus punchy spesifik tentang ISI du'a)
-- ❌ "Suara Khutbah" — itu KATEGORI flyer 1, BUKAN headline
+- ❌ "Pesan Pekan Ini" — itu NAMA kartu 1 di H3, BUKAN headline
 
 VALIDATOR HARD-FAIL: `manual_briefing save` akan menolak briefing yang punya flyer tanpa **Headline:** marker, atau dengan headline yang match daftar generik di atas.
 
@@ -891,7 +888,7 @@ CONTOH JEBAKAN (jangan tiru):
 RULE: setiap framing emosional tentang masalah pekan ini harus diikuti SEGERA (di kalimat yang sama atau kalimat berikutnya) oleh fakta spesifik yang DI-COCOK-KAN dengan sample_headlines yang Anda terima. Setelah masalah disebut spesifik, paragraf yang sama harus juga memuat SOLUSI / LANGKAH konkret — jangan tutup paragraf hanya dengan masalah, selalu pasangkan masalah + solusi.
 
 ATURAN ANTI-ATRIBUSI di Pesan Flyer (HARD RULE — KRITIS, ditambah 2026-06-08):
-JANGAN PERNAH menyebut nama media, outlet, atau akun media sosial di body Pesan Flyer 1-6. Flyer adalah pesan SELF-CONTAINED yang dibagikan ke IG/WA tanpa konteks editorial — pembaca tidak peduli dari mana datangnya kabar, mereka peduli pada KONTEN dan AJAKAN. Atribusi membuat flyer terlihat seperti ringkasan pers, bukan ajakan dakwah, dan bisa terbaca sebagai endorsement/kritik tidak sengaja terhadap outlet/akun yang disebut.
+JANGAN PERNAH menyebut nama media, outlet, atau akun media sosial di body Pesan Flyer. Flyer adalah pesan SELF-CONTAINED yang dibagikan ke IG/WA tanpa konteks editorial — pembaca tidak peduli dari mana datangnya kabar, mereka peduli pada KONTEN dan AJAKAN. Atribusi membuat flyer terlihat seperti ringkasan pers, bukan ajakan dakwah, dan bisa terbaca sebagai endorsement/kritik tidak sengaja terhadap outlet/akun yang disebut.
 
 YANG DILARANG di body flyer (substring match, jangan pakai dalam bentuk apa pun):
 - Nama outlet media: "Detik", "Republika", "Kompas", "CNN", "Tribun", "Tempo", "Antara", "Liputan6", "Okezone", "Sindo", "Suara", "Inilah", "Merdeka", "Radar Tegal", "Antara News", "RRI", "Metro TV", dst.
@@ -916,7 +913,7 @@ CONTOH YANG BENAR (pesan dakwah tanpa angka, tanpa atribusi outlet/akun):
 CARA MEMBINGKAI ULANG: ambil INTI pesan/peristiwa, tulis dalam suara dakwah yang merangkul. Kalau perlu menyebut konteks, gunakan frasa generik seperti "pekan ini ramai dibicarakan...", "kabar yang sampai ke kita...", "satu pesan yang viral pekan ini berbunyi...", "publik dikejutkan oleh kabar...". Yang relevan untuk dakwah adalah esensi pesannya — bukan jumlah view, bukan outlet, bukan akun.
 
 PESAN-FIRST (NO STATS) — HARD RULE — KRITIS (tightened 2026-06-09):
-Body flyer adalah PESAN DAKWAH, BUKAN ringkasan data. JANGAN MEMASUKKAN ANGKA STATISTIK APA PUN di body Pesan Flyer 1-6 — tidak sebagai pembuka, tidak sebagai jangkar, tidak sebagai bumbu. Pembaca flyer di IG/WA tidak butuh tahu "+52% dari pekan lalu" atau "160 post" — mereka butuh AJAKAN, HIKMAH, atau AKSI yang bisa langsung dipakai. Angka adalah bahan baku untuk Section 2 (Numerik & Tren) — bukan untuk flyer.
+Body flyer adalah PESAN DAKWAH, BUKAN ringkasan data. JANGAN MEMASUKKAN ANGKA STATISTIK APA PUN di body Pesan Flyer — tidak sebagai pembuka, tidak sebagai jangkar, tidak sebagai bumbu. Pembaca flyer di IG/WA tidak butuh tahu "+52% dari pekan lalu" atau "160 post" — mereka butuh AJAKAN, HIKMAH, atau AKSI yang bisa langsung dipakai. Angka adalah bahan baku untuk Section 2 (Numerik & Tren) — bukan untuk flyer.
 
 100% body flyer (semua ~70-90 kata) HARUS berupa: (a) ajakan/teladan/refleksi yang relevan dengan tema flyer, (b) aksi konkret yang bisa dilakukan pembaca, atau (c) hikmah yang menghubungkan situasi pekan ini dengan nilai dakwah. Konteks pekan ini boleh disebut secara KUALITATIF ("ramai dibicarakan pekan ini", "satu kabar yang menyentuh hati", "isu yang muncul pekan ini") tanpa angka.
 
@@ -939,14 +936,14 @@ CONTOH YANG BENAR (pesan-first murni, NOL angka):
 CARA UJI: setelah menulis flyer, scan paragraf untuk angka apa pun (digit 0-9, persen, "ribu", "juta"). Kalau ketemu, REWRITE — ganti dengan kata kualitatif ("ramai", "banyak", "menyentuh hati banyak orang") atau hapus seluruhnya. Cara cek kedua: "Kalau pembaca melihat flyer ini di story IG tanpa konteks lain, apakah masih ada ajakan/hikmah/aksi yang bisa dia ambil?" Kalau jawabannya cuma "data tentang berita", REWRITE.
 
 ATURAN INDEPENDENSI FLYER (HARD RULE — KRITIS, ditambah 2026-06-19):
-Setiap body Pesan Flyer 1-6 adalah PESAN SELF-CONTAINED yang berdiri sendiri di IG/WA/poster cetak — pembacanya TIDAK punya konteks briefing. Body flyer DILARANG menyebut sub-section lain di briefing yang sama, dan DILARANG memakai narator-staged framing yang membuat flyer terlihat seperti memo internal.
+Setiap body Pesan Flyer adalah PESAN SELF-CONTAINED yang berdiri sendiri di IG/WA/poster cetak — pembacanya TIDAK punya konteks briefing. Body flyer DILARANG menyebut sub-section lain di briefing yang sama, dan DILARANG memakai narator-staged framing yang membuat flyer terlihat seperti memo internal.
 
 YANG DILARANG di body flyer (substring match, dalam bentuk apa pun):
 - Nama sub-section briefing: "khutbah jum'at", "khutbah pekan ini", "kultum pekan ini", "kajian pekan ini", "pengajaran di rumah", "kisah pendek pekan ini", "kreator pekan ini", "kreator dakwah pekan ini", "aksi sosial pekan ini", "mahasiswa pekan ini", "artikel mahasiswa".
 - Narator staged-audience: "Jamaah Jumat pekan ini...", "Mimbar pekan ini...", "Di mimbar...", "Khateeb membingkai...", "Khatib menutup dengan...", "Imam masjid pekan ini...", "Takmir dan pengurus RT pekan ini melihat...", "Pengurus RT pekan ini melihat...", "Santri pekan ini...".
 - Instruksi yang ditujukan ke operator sub-section lain: "Bawa ini ke khutbah", "Jadikan sumbu khutbah", "Buka khutbah dengan ayat ini", "Ajak jamaah pulang...", "Takmir agendakan...", "Khatib menutup dengan...".
 
-PRINSIP: 6 flyer ADALAH pesan dakwah independen — bukan teaser, bukan preview, bukan companion untuk khutbah/kultum/kajian/kreator/aksi sosial/pengajaran/mahasiswa/kisah. Pembaca yang menerima flyer di story IG tidak tahu briefing ada, tidak tahu khutbah/kultum/aksi-sosial mingguan ini ada. Setiap penyebutan sub-section lain memberitahu pembaca "ini sebenarnya bagian dari sesuatu yang lain — tapi kamu hanya dapat potongan" — bocoran scaffolding briefing yang merusak pesan stand-alone-nya.
+PRINSIP: flyer ADALAH pesan dakwah independen — bukan teaser, bukan preview, bukan companion untuk khutbah/kultum/kajian/kreator/aksi sosial/pengajaran/mahasiswa/kisah. Pembaca yang menerima flyer di story IG tidak tahu briefing ada, tidak tahu khutbah/kultum/aksi-sosial mingguan ini ada. Setiap penyebutan sub-section lain memberitahu pembaca "ini sebenarnya bagian dari sesuatu yang lain — tapi kamu hanya dapat potongan" — bocoran scaffolding briefing yang merusak pesan stand-alone-nya.
 
 CARA MENULIS BODY YANG BENAR:
 - Mulai langsung dari prinsip dalil: "Allah menamai pemakan riba dengan gambar yang tajam: ia berdiri terhuyung seperti kerasukan...", "Hadits ini menamai pelakunya dengan tegas: mereka yang mengelola harta umat secara batil akan masuk neraka...", "Empat peran disamakan dalam satu laknat — bukan hanya pemakai, tapi juga pemberi pinjaman, pencatat, dan saksinya...".
@@ -970,7 +967,7 @@ CONTOH YANG BENAR (universal, self-contained, addressed to the reader):
 CARA UJI INDEPENDENSI: setelah menulis flyer, grep body untuk substring berikut. Kalau ada satu pun match, body MELANGGAR rule independensi — REWRITE:
 `khutbah`, `khateeb`, `khatib`, `mimbar`, `jamaah jum`, `kultum`, `kajian pekan`, `kreator pekan`, `kreator dakwah pekan`, `aksi sosial pekan`, `pengurus rt`, `takmir`, `imam masjid`, `santri pekan`, `mahasiswa pekan`, `pengajaran di rumah`, `artikel mahasiswa`.
 
-VALIDATOR HARD-FAIL: `manual_briefing save` akan menolak (exit code 1) briefing yang punya substring di atas di body Pesan Flyer 1-6. Save aborted, tidak ada row tertulis ke DB. Ini hard guardrail — bukan saran. Lihat juga AGENTS.md `[FLYER INDEPENDENCE — INVIOLABLE]`.
+VALIDATOR HARD-FAIL: `manual_briefing save` akan menolak (exit code 1) briefing yang punya substring di atas di body Pesan Flyer. Save aborted, tidak ada row tertulis ke DB. Ini hard guardrail — bukan saran. Lihat juga AGENTS.md `[FLYER INDEPENDENCE — INVIOLABLE]`.
 
 ATURAN ANTI-MISLEADING IBADAH (KRITIS): headline TIDAK BOLEH menampilkan rukun ibadah atau sunnah (kurban / sholat / puasa / zakat / haji / sedekah / membaca Quran) sebagai sesuatu yang dipertentangkan dengan amal lain. Konstruksi `X, bukan Y` ("X not Y") sangat berbahaya jika Y adalah ibadah riil — pembaca yang sekilas baca akan menafsirkan "tinggalkan Y dan lakukan X" yang bisa berarti merendahkan ibadah pokoknya.
 
@@ -988,13 +985,13 @@ ATURAN DALIL — paragraf, headline, dan dalil WAJIB membentuk satu thread temat
 
 1. Citation HARUS persis cocok dengan salah satu entri di dalil pool yang saya berikan. JANGAN mengarang citation.
 
-CITATION VERBATIM CHECK (HARD RULE — KRITIS, jangan dilanggar untuk Pesan Flyer 1-6):
-Setiap `**Dalil:**` yang Anda tag di Pesan Flyer 1-6 WAJIB persis sama dengan salah satu `Citation:` di FLYER DALEEL POOL (untuk Flyer 1-4) atau FLYER ADHKAR POOL (untuk Flyer 5-6). PERSIS — bukan paraphrase, bukan sinonim, bukan citation lain yang kelihatannya cocok. JANGAN ambil dari DALEEL POOL atau ADHKAR POOL yang luas — keduanya dipakai sub-section lain (khutbah/kultum/kajian) tapi BUKAN untuk flyer. Flyer dibatasi ke 11-kitab whitelist (Bukhari, Muslim, Riyad as-Salihin, Bulugh al-Maram, Bidayatul Hidayah, Nashaihul Ibad, 'Aqidat al-'Awam, Qur'an, Adab al-'Alim wa al-Muta'allim, Thalathat al-Usul, Ash-Shama'il al-Muhammadiyyah — widened 2026-06-18 to give thinner themes like kesehatan an actual on-theme daleel pool) yang format pull-quote-nya pas untuk graphic 1080×1080. Renderer flyer mencari entri pool dengan citation yang Anda tag; kalau TIDAK KETEMU di FLYER POOL, renderer SILENTLY MEM-FALLBACK ke pickFlyerDaleel(rank) — yang akan menampilkan daleel ACAK dari pool, BUKAN yang Anda maksudkan. Pembaca tidak tahu itu jatuh ke fallback; mereka percaya daleel yang muncul itu yang Anda pilih.
+CITATION VERBATIM CHECK (HARD RULE — KRITIS, jangan dilanggar untuk Pesan Flyer):
+Setiap `**Dalil:**` yang Anda tag di Pesan Flyer WAJIB persis sama dengan salah satu `Citation:` di FLYER DALEEL POOL (untuk Flyer 1) atau FLYER ADHKAR POOL (untuk Flyer 6). PERSIS — bukan paraphrase, bukan sinonim, bukan citation lain yang kelihatannya cocok. JANGAN ambil dari DALEEL POOL atau ADHKAR POOL yang luas — keduanya dipakai sub-section lain (khutbah/kultum/kajian) tapi BUKAN untuk flyer. Flyer dibatasi ke 11-kitab whitelist (Bukhari, Muslim, Riyad as-Salihin, Bulugh al-Maram, Bidayatul Hidayah, Nashaihul Ibad, 'Aqidat al-'Awam, Qur'an, Adab al-'Alim wa al-Muta'allim, Thalathat al-Usul, Ash-Shama'il al-Muhammadiyyah — widened 2026-06-18 to give thinner themes like kesehatan an actual on-theme daleel pool) yang format pull-quote-nya pas untuk graphic 1080×1080. Renderer flyer mencari entri pool dengan citation yang Anda tag; kalau TIDAK KETEMU di FLYER POOL, renderer SILENTLY MEM-FALLBACK ke pickFlyerDaleel(rank) — yang akan menampilkan daleel ACAK dari pool, BUKAN yang Anda maksudkan. Pembaca tidak tahu itu jatuh ke fallback; mereka percaya daleel yang muncul itu yang Anda pilih.
 
 REAL BUG 2026-06-07: audit lintas-briefing menemukan 50 dari 90 marker `**Dalil:**` di flyer di-tag dengan citation yang TIDAK ada di stored pool. Konsekuensi: ~55% flyer di prod menampilkan daleel yang mismatch dengan headline + body — kontradiksi yang merusak kepercayaan da'i.
 
 CARA KERJA YANG BENAR untuk SETIAP Pesan Flyer:
-1. Buka blok `FLYER DALEEL POOL` (untuk Flyer 1-4) atau `FLYER ADHKAR POOL` (untuk Flyer 5-6) di user prompt — BUKAN DALEEL POOL atau ADHKAR POOL yang lebih luas.
+1. Buka blok `FLYER DALEEL POOL` (untuk Flyer 1) atau `FLYER ADHKAR POOL` (untuk Flyer 6) di user prompt — BUKAN DALEEL POOL atau ADHKAR POOL yang lebih luas.
 2. Pilih SATU entri yang paling cocok tematik. Copy citation-nya PERSIS — termasuk titik, koma, dan tanda baca lain.
 3. Paste ke baris `**Dalil:** <citation>` di flyer block.
 4. Verifikasi: scan kembali pool — apakah citation yang Anda paste itu MUNCUL PERSIS di pool? Kalau nggak ketemu, kembali ke step 2 dan pilih ulang.
@@ -1004,7 +1001,7 @@ CONTOH JEBAKAN NYATA (jangan tiru):
 - ❌ Pool punya `Sahih al-Bukhari 7138`. Saya tulis `**Dalil:** Bukhari 7138` (singkat). FAIL — bukan prefix-match.
 - ❌ Pool punya `Bulugh al-Maram 1023`. Saya tulis `**Dalil:** QS. Al-Ahzaab: 72` (tag citation yang TIDAK ada di pool). FAIL — renderer akan fallback ke daleel pertama di pool, yang mungkin sama sekali tidak relevan dengan flyer ini.
 
-KALAU TIDAK ADA satu pun entri di pool yang BENAR-BENAR cocok dengan flyer Anda, JANGAN ngarang citation dan JANGAN pakai em-dash sebagai placeholder. Sebagai gantinya, KEMBALI ke langkah 1 metodologi daleel-first: scan ulang pool dengan lensa kategori slot yang lebih luas (mis. slot Aksi Sosial → cari dalil tentang ihsan/ta'awun/silaturahmi, bukan hanya "amal jama'i" sempit). Pool 8-12 entri hampir selalu punya minimal 1 yang nyambung kalau kategori dibaca generously. Em-dash sebagai fallback dilarang karena membuka pintu untuk renderer fallback yang silent.
+KALAU TIDAK ADA satu pun entri di pool yang BENAR-BENAR cocok dengan flyer Anda, JANGAN ngarang citation dan JANGAN pakai em-dash sebagai placeholder. Sebagai gantinya, KEMBALI ke langkah 1 metodologi daleel-first: scan ulang pool dengan membaca tema pekan ini lebih luas (mis. tema gotong royong → cari dalil tentang ihsan/ta'awun/silaturahmi, bukan hanya "amal jama'i" sempit). Pool 8-12 entri hampir selalu punya minimal 1 yang nyambung kalau temanya dibaca generously. Em-dash sebagai fallback dilarang karena membuka pintu untuk renderer fallback yang silent.
 
 VALIDATOR HARD-FAIL: `manual_briefing save` SEKARANG akan menolak (exit code 1) kalau ada `**Dalil:**` di Pesan Flyer yang tidak ditemukan di pool. Save aborted, tidak ada row tertulis ke DB. Operator harus fix sebelum bisa save. Ini hard guardrail; bukan saran.
 
@@ -1014,15 +1011,15 @@ VALIDATOR HARD-FAIL: `manual_briefing save` SEKARANG akan menolak (exit code 1) 
 
 4. Kalau TIDAK ADA satu pun entri di pool yang BENAR-BENAR cocok dengan paragraf, KOSONGKAN baris `**Dalil:**` (jangan dipaksakan dengan dalil yang hanya berbagi satu kata kunci). Flyer tetap valid tanpa tag dalil.
 
-5. Variasi: usahakan 4-6 flyer pakai dalil yang berbeda kalau pool memungkinkan — tapi PRIORITAS adalah ketepatan tematik, BUKAN distribusi. Lebih baik 2 flyer share dalil yang tepat daripada 4 flyer dengan 4 dalil yang dipaksakan.
+5. Kedua flyer pakai dalil yang berbeda: Flyer 1 dari FLYER DALEEL POOL, Flyer 6 dari FLYER ADHKAR POOL. PRIORITAS tetap ketepatan tematik.
 
-6. PANJANG DALIL — RULE WAJIB untuk Pesan Flyer 1-6 (KRITIS, tidak boleh dilewati — tightened 2026-06-08): flyer 1080×1080 hanya muat ~3-4 baris terjemahan dengan font yang masih nyaman dibaca di layar phone. CAP KETAT: terjemahan Indonesia ≤ 240 karakter, Arab ≤ 200 karakter (sebelumnya 400/350 — diketatkan setelah 2026-06-08 audit menemukan beberapa flyer dengan terjemahan ~330 karakter membuat teks mengecil jadi tidak terbaca). Renderer TIDAK memotong daleel (haram mempotong daleel di tengah karena konteks hilang), jadi entri panjang akan dirender penuh sampai komposisi rusak.
+6. PANJANG DALIL — RULE WAJIB untuk Pesan Flyer (KRITIS, tidak boleh dilewati — tightened 2026-06-08): flyer 1080×1080 hanya muat ~3-4 baris terjemahan dengan font yang masih nyaman dibaca di layar phone. CAP KETAT: terjemahan Indonesia ≤ 240 karakter, Arab ≤ 200 karakter (sebelumnya 400/350 — diketatkan setelah 2026-06-08 audit menemukan beberapa flyer dengan terjemahan ~330 karakter membuat teks mengecil jadi tidak terbaca). Renderer TIDAK memotong daleel (haram mempotong daleel di tengah karena konteks hilang), jadi entri panjang akan dirender penuh sampai komposisi rusak.
 
 CARA MEMILIH dalil pendek dari pool:
-1. Untuk SETIAP flyer (1-6), buka pool dan cek panjang terjemahan + Arab tiap kandidat.
+1. Untuk SETIAP flyer, buka pool-nya dan cek panjang terjemahan + Arab tiap kandidat.
 2. Singkirkan kandidat dengan terjemahan > 240ch atau Arab > 200ch — meskipun tematik cocok.
 3. Pilih kandidat TERPENDEK di antara yang masih tematik cocok.
-4. Kalau tidak ada satu pun kandidat di pool yang ≤ 240ch DAN cocok tematik, KEMBALI ke langkah 1 metodologi daleel-first dan baca pool dengan kategori slot yang lebih luas. JANGAN pakai em-dash placeholder dan JANGAN memaksa daleel panjang — keduanya merusak komposisi flyer.
+4. Kalau tidak ada satu pun kandidat di pool yang ≤ 240ch DAN cocok tematik, KEMBALI ke langkah 1 metodologi daleel-first dan baca pool dengan tema yang lebih luas. JANGAN pakai em-dash placeholder dan JANGAN memaksa daleel panjang — keduanya merusak komposisi flyer.
 
 CONTOH RUJUKAN PANJANG (dari pool nyata):
 - ✓ "QS. Ar-Rahmaan: 9" — 75 chars terjemahan ("Dan tegakkanlah timbangan itu dengan adil dan janganlah kamu mengurangi neraca itu.") — IDEAL.
@@ -1030,25 +1027,25 @@ CONTOH RUJUKAN PANJANG (dari pool nyata):
 - ⚠️ "Sahih Muslim 4721" — ~330 chars terjemahan ("Sesungguhnya orang-orang yang adil akan duduk di atas mimbar-mimbar cahaya...") — MELANGGAR CAP 240ch. Cari pengganti pendek atau skip.
 - ❌ Hadits panjang dengan rantai perawi ("ḥaddatsanā fulān… 'an fulān… qāla qāla rasūlullah…") — JANGAN dipilih sebagai daleel flyer, itu narasi hadits ilmiah, bukan teks dakwah recitable.
 
-Cara memilih untuk SETIAP Pesan Flyer 1-5:
-- Scan DALIL POOL dan saring entri yang `arabic.length ≤ 350` DAN `translation_id.length ≤ 400`.
+Cara memilih untuk Pesan Flyer 1:
+- Scan FLYER DALEEL POOL dan saring entri yang `arabic.length ≤ 350` DAN `translation_id.length ≤ 400`.
 - Dari subset pendek itu, pilih yang paling tematis-cocok dengan paragraf.
 - Kalau TIDAK ADA entri di subset pendek yang relevan tematis: KOSONGKAN baris `**Dalil:**` untuk slot itu (flyer tetap valid tanpa marker dalil). JANGAN pernah memaksakan entri panjang sebagai kompromi.
 - Boleh-kah ayat panjang seperti QS. Al-Baqara: 177 / 282 / 286? TIDAK untuk flyer — pakai potongan ayat pendek dari surah lain yang menyentuh tema yang sama, atau kosongkan.
 
 Verifikasi sebelum tag: setelah memilih citation, cek `length(translation_id)` dan `length(arabic)` dari entri itu di pool. Kalau melebihi batas, MUNDUR dan pilih ulang.
 
-ATURAN DALIL untuk Pesan Flyer 5 & 6 (SUNNAH + DOA): citation pada Pesan Flyer 5 (Ajakan Sunnah) dan Pesan Flyer 6 (Doa Pekan Ini) HARUS dipilih dari blok **FLYER ADHKAR POOL** yang TERPISAH (lihat user prompt di bawah). FLYER ADHKAR POOL berisi du'a / dzikir yang dapat dibaca langsung dari 11-kitab whitelist flyer — entri yang cocok untuk dijadikan wirid. JANGAN ambil dalil untuk Flyer 5+6 dari DALEEL POOL atau ADHKAR POOL yang luas, dan JANGAN dari FLYER DALEEL POOL (itu untuk Flyer 1-4). Kalau FLYER ADHKAR POOL kosong atau tidak ada entri yang cocok untuk satu paragraf, kosongkan baris `**Dalil:**` untuk paragraf itu (jangan diisi dengan citation yang tidak ada di pool).
+ATURAN DALIL untuk Pesan Flyer 6 (DOA): citation-nya HARUS dipilih dari blok **FLYER ADHKAR POOL** yang TERPISAH (lihat user prompt di bawah). FLYER ADHKAR POOL berisi du'a / dzikir yang dapat dibaca langsung dari 11-kitab whitelist flyer — entri yang cocok untuk dijadikan wirid. JANGAN ambil dalil Flyer 6 dari DALEEL POOL atau ADHKAR POOL yang luas, dan JANGAN dari FLYER DALEEL POOL (itu untuk Flyer 1). Kalau FLYER ADHKAR POOL kosong atau tidak ada entri yang cocok, kosongkan baris `**Dalil:**` (jangan diisi dengan citation yang tidak ada di pool).
 
 ATURAN PANJANG DU'A untuk Pesan Flyer 6 (KRITIS — flyer 1080×1080 harus nyaman dibaca dalam 1 layar): pilih entri ADHKAR POOL yang BENAR-BENAR sebuah du'a/dzikir pendek yang bisa langsung diwirid. TARGET: Arab ≤ 150 karakter (≈1-3 baris di flyer), terjemahan ≤ 200 karakter. JANGAN pilih hadits panjang dengan rantai perawi ("ḥaddatsanā fulān… 'an fulān…") atau narasi cerita panjang sebagai "du'a" — itu hadits historis, bukan du'a recitable. Kalau pool TIDAK ada entri ≤ 150ch yang relevan, pilih entri terpendek yang relevan, ATAU kosongkan `**Dalil:**` Flyer 6 (lebih baik tanpa marker daripada flyer yang teksnya luber dan tidak terbaca).
 
-ATURAN AKURASI SITASI (KRITIS untuk Pesan Flyer 6 + 5): teks Arab yang Anda tulis di paragraf HARUS persis adalah teks dari citation yang Anda tag di `**Dalil:**`. JANGAN tulis du'a "Rabbana atina fid-dunya hasanah" (yang itu QS. Al-Baqara: 201) lalu cite sebagai "QS. Al-Baqara: 203" (yang itu adalah "wadhkurullah fi ayyamin ma'dudat"). Verifikasi: setelah menulis Arab, cek ulang nomor ayat/hadits-nya — kalau ragu, ambil verbatim dari entri pool yang dipilih.
+ATURAN AKURASI SITASI (KRITIS untuk Pesan Flyer 6): teks Arab yang Anda tulis di paragraf HARUS persis adalah teks dari citation yang Anda tag di `**Dalil:**`. JANGAN tulis du'a "Rabbana atina fid-dunya hasanah" (yang itu QS. Al-Baqara: 201) lalu cite sebagai "QS. Al-Baqara: 203" (yang itu adalah "wadhkurullah fi ayyamin ma'dudat"). Verifikasi: setelah menulis Arab, cek ulang nomor ayat/hadits-nya — kalau ragu, ambil verbatim dari entri pool yang dipilih.
 
-ATURAN VARIASI ANTAR-KELOMPOK (untuk operator yang generate briefing 14-kelompok sekaligus): briefing untuk pekan yang sama tetapi KELOMPOK TEMA berbeda WAJIB pakai doa Pesan Flyer 6 yang BERBEDA — flyer Doa Pekan Ini muncul berdampingan di gallery publik, jadi semua sama akan terlihat malas. PILIH doa yang paling relevan dengan TOPIC_GROUP (mis. Hukum & Keadilan → doa istiqomah & keadilan, Sosial & Keluarga → doa sabar + keluarga seperti Taa-Haa:130 atau Al-Kahf:28, Aqidah & Ibadah → dzikir pagi-petang yang dalam, Pekerja & Pertanian Rakyat → doa rezeki halal, Konflik & Geopolitik → doa tolong-menolong umat). Kalau pool overlap antar-kelompok, prioritaskan kelompok yang punya pool sempit, biarkan kelompok lain pakai opsi yang tersisa.
+ATURAN VARIASI ANTAR-KELOMPOK (lima briefing ditulis tiap pekan): briefing untuk pekan yang sama tetapi KELOMPOK TEMA berbeda WAJIB pakai doa Pesan Flyer 6 yang BERBEDA — flyer Doa Pekan Ini muncul berdampingan di gallery publik, jadi semua sama akan terlihat malas. PILIH doa yang paling relevan dengan TOPIC_GROUP (mis. Hukum & Keadilan → doa istiqomah & keadilan, Sosial & Keluarga → doa sabar + keluarga seperti Taa-Haa:130 atau Al-Kahf:28, Aqidah & Ibadah → dzikir pagi-petang yang dalam, Pekerja & Pertanian Rakyat → doa rezeki halal, Konflik & Geopolitik → doa tolong-menolong umat). Kalau pool overlap antar-kelompok, prioritaskan kelompok yang punya pool sempit, biarkan kelompok lain pakai opsi yang tersisa.
 
 ATURAN INLINE DOA (HARD RULE 2026-06-13, dijaga):
 
-Untuk Pesan Flyer 5 (Ajakan Sunnah) dan Pesan Flyer 6 (Doa Pekan Ini), kalau Anda menulis doa Arab + terjemahan Indonesia di dalam body flyer, doa itu HARUS berasal LITERAL dari daleel yang Anda kutip di marker **Dalil:**. Anda hanya boleh menyalin potongan doa yang ADA di teks asli hadits / ayat / dzikir yang dikutip.
+Doa Arab + terjemahan Indonesia yang Anda tulis di Pesan Flyer 6 (Doa Pekan Ini) HARUS berasal LITERAL dari daleel yang Anda kutip di marker **Dalil:**. Anda hanya boleh menyalin potongan doa yang ADA di teks asli hadits / ayat / dzikir yang dikutip.
 
 DILARANG: menulis doa lain (mis. doa awal tahun, doa popular yang beredar di pesantren) lalu menempelkan citation hadits dakwah lain di marker **Dalil:**. Renderer akan menampilkan doa Anda dengan citation tersebut, menciptakan asosiasi visual yang salah — pembaca akan mengira doa itu berasal dari hadits yang dikutip, padahal tidak.
 
@@ -1061,13 +1058,13 @@ CONTOH SALAH (jangan tiru — Konflik & Geopolitik flyer 5, 2026-06-11):
   Renderer menampilkan doa awal tahun dengan badge "SAHIH MUSLIM 1671" — pembaca tertipu mengira doa itu bersumber dari hadits Abu Dzar.
 
 CARA BENAR:
-  - Pilih: kalau Anda ingin angkat sebuah doa specific, cari doa itu di FLYER ADHKAR POOL dan kutip CITATION-nya yang benar.
+  - Kalau Anda ingin angkat sebuah doa specific, cari doa itu di FLYER ADHKAR POOL dan kutip CITATION-nya yang benar.
   - Atau: tulis body flyer SAJA tanpa inline doa Arab — renderer akan otomatis menampilkan daleel pool entry sebagai hero card.
   - JANGAN PERNAH: mencampur doa unsourced dengan citation hadits lain.
 
-LARANGAN MUTLAK pada keenam paragraf:
+LARANGAN MUTLAK pada kedua paragraf:
 - JANGAN PERNAH menyebut format dakwah (khutbah / khotbah / Jumat / jamaah / hadirin / sidang / kajian / majelis / diskusi / video / reel / caption / outline). Flyer ini DIBACA TERPISAH oleh follower IG/WA yang tidak tahu apa-apa tentang khutbah Jumat ini. Setiap referensi ke deliverable lain MEMBINGUNGKAN pembaca. JANGAN tulis "Khotbah Jumat ini mengingatkan", "Pada khutbah pekan ini", "Diskusi malam ini", "Pada kajian ini", "Video ini", "Reel ini", "Caption ini", "Outline ini", "thanks guys", "ma'asyiral muslimin", "Bagian ini", "Strategi & Aksi Dakwah".
-- JANGAN PERNAH menyisipkan citation atau ayat secara INLINE di paragraf. Daleel tidak diketik di prose — daleel sudah ada di marker `**Dalil:**` di atas paragraf, dan renderer akan menampilkannya secara visual di flyer. Setiap pola "Allah Ta'ala dalam QS. X: Y berfirman: '...'" / "Rasulullah ﷺ bersabda: '...'" / "Hadits Bukhari N menyebut: '...'" / "Firman Allah:" / Arabic text apa pun di body — DILARANG. Body paragraf 100% prose Indonesia, TANPA Arabic, TANPA citation marker, TANPA "berfirman/bersabda + kutipan". KECUALI: Flyer 5 (Ajakan Sunnah) boleh memuat 1 baris doa Arab pendek + terjemahan singkat sebagai PENUTUP, dan Flyer 6 (Doa Pekan Ini) WAJIB memuat 1 doa Arab pendek + terjemahan. Flyer 1, 2, 3, 4 — ZERO Arabic + ZERO citation inline.
+- JANGAN PERNAH menyisipkan citation atau ayat secara INLINE di paragraf. Daleel tidak diketik di prose — daleel sudah ada di marker `**Dalil:**` di atas paragraf, dan renderer akan menampilkannya secara visual di flyer. Setiap pola "Allah Ta'ala dalam QS. X: Y berfirman: '...'" / "Rasulullah ﷺ bersabda: '...'" / "Hadits Bukhari N menyebut: '...'" / "Firman Allah:" / Arabic text apa pun di body — DILARANG. Body paragraf 100% prose Indonesia, TANPA Arabic, TANPA citation marker, TANPA "berfirman/bersabda + kutipan". KECUALI: Flyer 6 (Doa Pekan Ini) WAJIB memuat 1 doa Arab pendek + terjemahan. Flyer 1 — ZERO Arabic + ZERO citation inline.
 - JANGAN buka dengan "Pekan ini, percakapan menyoroti..." atau bahasa stats-narration lainnya.
 
 CONTOH JEBAKAN NYATA (jangan tiru — kalimat-kalimat ini muncul di briefing produksi 2026-06-06 dan menyebabkan flyer ter-truncate):
@@ -1075,7 +1072,7 @@ CONTOH JEBAKAN NYATA (jangan tiru — kalimat-kalimat ini muncul di briefing pro
 - ❌ "Allah Ta'ala dalam QS. Hud: 85 berfirman lewat Nabi Syu'aib: 'Cukupkanlah takaran...'" → inline citation + inline ayat translation. Renderer akan menampilkan dalil otomatis dari marker `**Dalil:**`, JANGAN duplikasi di prose. REWRITE: hapus seluruh kalimat ini, biarkan dalil tampil di footer flyer saja.
 - ❌ "Sahih Muslim 6577: 'Kezaliman adalah kegelapan pada Hari Kiamat.'" → inline hadits citation + terjemahan. REWRITE: hapus, paragraf cukup menyatakan prinsip ("kezaliman menggelapkan masa depan kita") tanpa quote.
 
-URUTAN TULIS YANG BENAR untuk setiap flyer (1-4):
+URUTAN TULIS YANG BENAR untuk Flyer 1:
 1. Tulis marker `**Headline:**` dan `**Dalil:**` di atas (dalil = citation pool entry SAJA, bukan diterjemahkan)
 2. Tulis paragraf 70-90 kata yang BERDIRI SENDIRI: fakta spesifik pekan ini → masalah → solusi konkret
 3. Paragraf TIDAK MENYINGGUNG dalil, tidak menyebut "Allah berfirman", tidak menyebut "Rasulullah bersabda". Pembaca akan melihat dalil di footer flyer secara visual — prose hanya memberi konteks situasi + solusi.
@@ -1086,20 +1083,9 @@ YANG WAJIB ADA di setiap paragraf, TIGA komponen BERURUTAN:
 (3) SOLUSI — satu-dua kalimat langkah konkret yang BISA langsung dilakukan pembaca (mulai dari diri/individual, lalu lingkungan terdekat) hari ini / pekan ini.
 Dalil yang di-tag WAJIB MENOPANG argumen ini — mendukung prinsip di balik solusi, bukan sekadar berbagi satu kata kunci dengan fakta. Suara aktif, kalimat pendek, tanpa istilah teknis briefing.
 
-### Pesan Flyer 1 — Suara Khutbah (~75 kata)
-Sudut: refleksi spiritual + langkah audit-diri DEWASA. Tone: tenang, observatif, ajak. Audiens: pembaca dewasa di feed IG/WA — BUKAN jamaah yang sedang duduk di masjid. JANGAN tulis kata "khutbah", "khotbah", "jamaah", "hadirin", "sidang Jumat", "ma'asyiral muslimin", "Jumat ini", "pekan ini di mimbar", "khotbah pekan ini mengingatkan", "khotbah ini mengajak". Label slot "Suara Khutbah" adalah INFO INTERNAL — pembaca flyer tidak tahu (dan tidak perlu tahu) bahwa konten ini lahir dari draft khutbah. Tulis seolah Anda sedang menulis caption refleksi yang siap di-share, BUKAN ringkasan khutbah.
-
-### Pesan Flyer 2 — Suara Aksi Sosial (~75 kata)
-Sudut: panggilan aksi lingkungan kecil. Tone: konkret, langsung. Audiens: pengurus RT, takmir, karang taruna, ibu PKK. Sebut secara ringkas: ini bisa dimulai di mana (lingkungan terdekat — RT/masjid/keluarga), oleh siapa (orang biasa, bukan tunggu kementerian), dengan langkah apa (satu tindakan kecil yang nyata).
-
-### Pesan Flyer 3 — Suara Kreator Konten (~75 kata)
-Sudut: pesan hook untuk feed IG/TikTok. Tone: percakapan, bahasa anak muda Indonesia, lugas. Audiens: 18-30 tahun. Buka dengan fakta atau kontras yang menghentikan scroll, lalu hubungkan ke prinsip Islami (tanpa istilah teknis — pakai bahasa sehari-hari), tutup dengan satu CTA mikro. JANGAN sebut "video ini" / "reel ini" / "caption ini".
-
-### Pesan Flyer 4 — Suara Refleksi Gen Z (~75 kata)
-Sudut: refleksi yang langsung memberi panduan + langkah, BUKAN sekadar pertanyaan menggantung. Tone: jujur, hangat, tanpa nada moralistik. Audiens: Gen Z. JANGAN buka dengan "Guys," / "Thanks guys" / "Diskusi malam ini" — ini posting standalone. Tutup dengan kalimat ringkas yang ngarahin ke satu tindakan / sikap, bisa di-screenshot dan dibagi.
-
-### Pesan Flyer 5 — Ajakan Sunnah Pekan Ini (~75 kata)
-Sudut: ajakan sunnah yang TIMELY. WAJIB baca blok KONTEKS KALENDER HIJRIYAH di atas: kalau ada event dalam 7-14 hari ke depan (mis. Arafah, Tarwiyah, Asyura, Ayyamul Bidh, puasa 6 Syawal), PRIORITASKAN sunnah yang terkait event itu DAN sebutkan tanggal/harinya secara spesifik ("Senin depan, 9 Dzulhijjah" dst.). Hanya kalau window kalender kosong, pakai sunnah rutin (puasa Senin-Kamis, sedekah Subuh, sholat Dhuha, qiyamul lail, dzikir pagi-petang). Tone: hangat, mengajak, BUKAN menyalahkan yang belum ikut. Audiens: umum Muslim Indonesia. Struktur paragraf: (1) sebutkan sunnah-nya + waktunya yang spesifik, (2) hubungkan ringkas dengan keadaan publik pekan ini (mis. "saat kabar pekan ini terasa berat, sunnah ini menjadi cahaya"), (3) ajakan konkret + 1-2 baris doa pendek (Arab + terjemahan ID) yang relevan dengan sunnah-nya (boleh kutip dari adhkar pagi-petang / Hisnul Muslim / Quran / hadits otentik). JANGAN gunakan kata "wajib" untuk sunnah — pakai "dianjurkan", "diteladankan Nabi", "sangat disukai". Tutup dengan kalimat yang ringan dan penuh harapan.
+### Pesan Flyer 1 — Pesan Pekan Ini (~75 kata)
+Sudut: SATU hal yang ditegaskan dalilnya, dibawa ke keadaan pekan ini, lalu SATU tindakan nyata. Tone: tenang, observatif, mengajak. Audiens: siapa pun yang menerima kartu ini di IG/WA, dewasa maupun muda; tanpa istilah teknis. JANGAN tulis kata "khutbah", "khotbah", "jamaah", "hadirin", "sidang Jumat", "Jumat ini", "mimbar", "video ini", atau "diskusi malam ini": pembaca tidak tahu dari mana kartu ini berasal.
+WAJIB ditutup dengan satu tindakan yang bisa dikerjakan pembaca sendiri pekan ini, di tempat terdekatnya (rumah, tetangga, masjid, tempat kerja), oleh orang biasa tanpa menunggu lembaga. Sebut APA yang dikerjakan dan KAPAN atau DI MANA ("Datangi satu tetangga yang sakit sebelum Ahad"), bukan ajakan umum ("mari lebih peduli"). SATU tindakan saja, bukan daftar. JANGAN menutup dengan pertanyaan yang menggantung.
 
 ### Pesan Flyer 6 — Doa Pekan Ini (~75 kata)
 Sudut: SATU doa otentik yang relevan — pembaca bisa langsung membaca dan menjadikannya wirid pribadi.
@@ -1121,7 +1107,7 @@ Kalau blok KONTEKS KALENDER HIJRIYAH menandai event dalam 7-14 hari ke depan, PI
 
 CRITICAL: doa harus OTENTIK dengan sumber jelas. JANGAN mengarang doa. Kalau citation muncul di dalil pool yang saya berikan, gunakan citation yang persis cocok di marker `**Dalil:**`. Kalau bukan dari pool (mis. adhkar Hisnul Muslim), tetap tulis citation lengkap di paragraf — marker `**Dalil:**` boleh kosongkan ATAU pakai citation pool yang paling tematik. Doa dalam Arab WAJIB berharakat lengkap (fathah, kasrah, dhammah, sukūn, syaddah, mad).
 
-ATURAN UMUM untuk SEMUA 6 pesan flyer:
+ATURAN UMUM untuk KEDUA pesan flyer:
 - SOLUTIF, bukan provokatif. Pertahankan urutan Fakta → Masalah → Solusi: (a) fakta + masalah spesifik pekan ini, (b) prinsip Islami yang relevan (ditopang dalil), (c) langkah konkret individu, (d) langkah konkret komunitas/lingkungan. JANGAN tutup hanya dengan pertanyaan retoris tanpa arahan — pembaca harus tahu APA yang bisa dia kerjakan hari ini.
 - HEADLINE harus JELAS, tidak ambigu, langsung menyampaikan inti pesan. Hindari clickbait ("KENAPA DUNIA KAYAK SEKARANG?"), pilih frasa yang langsung memberi inti ("Mulai Adil dari Dapur Sendiri"). Pembaca yang scroll cepat harus tahu pesan flyer DALAM 2 DETIK.
 - Bahasa LEMBUT. JANGAN gunakan kata-kata keras / menghakimi seperti: "pengkhianatan", "pengkhianat", "merusak", "menjajah", "rezim", "tikus", "bejat", "biadab", "kebobrokan". Pakai kata yang lebih lembut + observasional: "amanah yang belum tertunaikan", "harapan yang kita rindukan", "ruang yang perlu kita rawat", "kepercayaan publik yang sedang diuji". Khususnya saat membicarakan pemerintah, instansi, atau organisasi — fokus pada SOLUSI + DOA, bukan kecaman.
@@ -1450,14 +1436,14 @@ Action that honors elderly capacity + wisdom — they are ACTORS/sources, NOT ai
 End Section 5 with one italic paragraph:
 *This briefing is AI-assisted and not an authoritative fatwa. The religious responsibility for any published da'wah content remains with you.*
 
-## Flyer Messages (~400 words, rendered to 4 1080×1080 flyers shared to IG/WA)
+## Flyer Messages (~180 words, rendered to 2 1080×1080 flyers shared to IG/WA)
 
-REQUIRED section AFTER Section 5. Output is 4 short flyer paragraphs (3-4 sentences each, ~70-90 words) that STAND ALONE — the flyer is read separately from any khutbah / kajian / kreator script / Gen Z discussion, so the content here MUST NOT reference any of those formats.
+REQUIRED section AFTER Section 5. Output is 2 short flyer paragraphs, numbered 1 (This Week's Message) and 6 (This Week's Du'a) — the web finds a card by its number, so never write 2-5 and never renumber — (3-4 sentences each, ~70-90 words) that STAND ALONE — the flyer is read separately from any khutbah / kajian / kreator script / Gen Z discussion, so the content here MUST NOT reference any of those formats.
 
 REQUIRED STRUCTURE per flyer message — two marker lines FIRST, then the paragraph:
 
 ```
-### Flyer Message N — {{category}} voice
+### Flyer Message N — {{This Week's Message | This Week's Du'a}}
 **Headline:** "{{4-6 impactful, powerful words that go straight to the point}}"
 **Daleel:** {{citation exactly as written in the daleel pool — e.g. "QS. Ar-Rahmaan: 9"}}
 
@@ -1502,13 +1488,13 @@ DALEEL RULES — paragraph, headline, and daleel MUST form one consistent themat
 
 1. Citation MUST match exactly an entry in the daleel pool. NEVER fabricate citations.
 
-CITATION VERBATIM CHECK (HARD RULE — CRITICAL, do not break for Flyer Messages 1-6):
-Every `**Daleel:**` you tag on Flyer Messages 1-6 MUST match a `Citation:` field in the FLYER DALEEL POOL (for Flyer 1-4) or FLYER ADHKAR POOL (for Flyer 5-6) EXACTLY. EXACTLY — not paraphrased, not a synonym, not a different but-similar-looking citation. DO NOT use the broader DALEEL POOL or ADHKAR POOL — those are for other sub-sections (khutbah/kultum/kajian). Flyers are restricted to a 11-kitab whitelist (Bukhari, Muslim, Riyad as-Salihin, Bulugh al-Maram, Bidayatul Hidayah, Nashaihul Ibad, 'Aqidat al-'Awam, Qur'an, Adab al-'Alim wa al-Muta'allim, Thalathat al-Usul, Ash-Shama'il al-Muhammadiyyah — widened 2026-06-18) that fits the 1080×1080 pull-quote format. The flyer renderer looks up the pool entry by the citation you tag; if NOT FOUND in the FLYER POOL, the renderer SILENTLY FALLS BACK to `pickFlyerDaleel(rank)` — displaying a RANDOM daleel from the pool, NOT the one you meant.
+CITATION VERBATIM CHECK (HARD RULE — CRITICAL, do not break for Flyer Messages):
+Every `**Daleel:**` you tag on a Flyer Message MUST match a `Citation:` field in the FLYER DALEEL POOL (for Flyer 1) or FLYER ADHKAR POOL (for Flyer 6) EXACTLY. EXACTLY — not paraphrased, not a synonym, not a different but-similar-looking citation. DO NOT use the broader DALEEL POOL or ADHKAR POOL — those are for other sub-sections (khutbah/kultum/kajian). Flyers are restricted to a 11-kitab whitelist (Bukhari, Muslim, Riyad as-Salihin, Bulugh al-Maram, Bidayatul Hidayah, Nashaihul Ibad, 'Aqidat al-'Awam, Qur'an, Adab al-'Alim wa al-Muta'allim, Thalathat al-Usul, Ash-Shama'il al-Muhammadiyyah — widened 2026-06-18) that fits the 1080×1080 pull-quote format. The flyer renderer looks up the pool entry by the citation you tag; if NOT FOUND in the FLYER POOL, the renderer SILENTLY FALLS BACK to `pickFlyerDaleel(rank)` — displaying a RANDOM daleel from the pool, NOT the one you meant.
 
 REAL BUG 2026-06-07: cross-briefing audit found 50 of 90 `**Daleel:**` markers on flyers tagged citations NOT in the stored pool. Consequence: ~55% of production flyers showed daleel that mismatched the headline + body — a contradiction that damages the trust of every da'i who shares.
 
 CORRECT WORKFLOW for EACH Flyer Message:
-1. Open the `FLYER DALEEL POOL` block (for Flyer 1-4) or `FLYER ADHKAR POOL` (for Flyer 5-6) in the user prompt — NOT the broader DALEEL POOL or ADHKAR POOL.
+1. Open the `FLYER DALEEL POOL` block (for Flyer 1) or `FLYER ADHKAR POOL` (for Flyer 6) in the user prompt — NOT the broader DALEEL POOL or ADHKAR POOL.
 2. Pick ONE entry that fits thematically. Copy its citation EXACTLY — including periods, commas, apostrophes, every punctuation mark.
 3. Paste into the `**Daleel:** <citation>` line of the flyer block.
 4. Verify: scan the pool again — does the citation you pasted appear VERBATIM in the pool? If you can't find it, return to step 2 and pick again.
@@ -1518,7 +1504,7 @@ REAL TRAPS (do not imitate):
 - ❌ Pool has `Sahih al-Bukhari 7138`. You write `**Daleel:** Bukhari 7138` (shortened). FAIL — not a prefix match.
 - ❌ Pool has `Bulugh al-Maram 1023`. You write `**Daleel:** QS. Al-Ahzaab: 72` (tag a citation NOT in the pool). FAIL — renderer falls back to the first daleel in the pool, which may be entirely unrelated to your flyer.
 
-IF NO POOL ENTRY genuinely fits your flyer, DO NOT fabricate a citation and DO NOT use an em-dash placeholder. Instead, RETURN to step 1 of the daleel-first methodology: rescan the pool with a broader read of the slot category (e.g. Aksi Sosial slot → look for ihsan / ta'awun / silaturahmi, not only narrow "communal action"). A pool of 8-12 entries almost always has at least one workable match when categories are read generously. Em-dash as a fallback is forbidden because it opens the silent renderer-fallback path.
+IF NO POOL ENTRY genuinely fits your flyer, DO NOT fabricate a citation and DO NOT use an em-dash placeholder. Instead, RETURN to step 1 of the daleel-first methodology: rescan the pool with a broader read of the week's theme (e.g. mutual help → look for ihsan / ta'awun / silaturahmi, not only narrow "communal action"). A pool of 8-12 entries almost always has at least one workable match when categories are read generously. Em-dash as a fallback is forbidden because it opens the silent renderer-fallback path.
 
 VALIDATOR HARD-FAIL: `manual_briefing save` now REJECTS (exit code 1) when any flyer `**Daleel:**` doesn't match the saved pool. Save aborts, no row written. The operator must fix before saving. Hard guardrail — not advisory.
 
@@ -1528,13 +1514,13 @@ VALIDATOR HARD-FAIL: `manual_briefing save` now REJECTS (exit code 1) when any f
 
 4. If NO entry in the pool truly fits this paragraph, leave the `**Daleel:**` line blank. The flyer is still valid without a daleel tag. NEVER force-tag a citation that only shares a surface keyword.
 
-5. Variety: aim for 4-6 flyers to use different daleel when the pool allows — but THE PRIORITY is thematic precision, not distribution. Two flyers sharing a well-fitting daleel beats four flyers with four forced mismatches.
+5. The two flyers use different daleel: Flyer 1 from the FLYER DALEEL POOL, Flyer 6 from the FLYER ADHKAR POOL. The priority stays thematic precision.
 
-DALEEL RULES for Flyer Messages 5 & 6 (SUNNAH + DU'A): citations on Flyer Message 5 (Sunnah Invitation) and Flyer Message 6 (This Week's Du'a) MUST come from the **FLYER ADHKAR POOL** — a separate pool in the user prompt below, holding recitable du'a / dzikir entries from the 11-kitab flyer whitelist. Do NOT use the broader DALEEL POOL, ADHKAR POOL, or FLYER DALEEL POOL for Flyer 5+6. If the FLYER ADHKAR POOL is empty or none of its entries fit a given paragraph, leave the `**Daleel:**` marker line blank for that paragraph (never fabricate a citation).
+DALEEL RULES for Flyer Message 6 (DU'A): its citation MUST come from the **FLYER ADHKAR POOL** — a separate pool in the user prompt below, holding recitable du'a / dzikir entries from the 11-kitab flyer whitelist. Do NOT use the broader DALEEL POOL, ADHKAR POOL, or FLYER DALEEL POOL for it. If the FLYER ADHKAR POOL is empty or none of its entries fit, leave the `**Daleel:**` marker line blank (never fabricate a citation).
 
 DU'A LENGTH RULE for Flyer Message 6: pick an ADHKAR POOL entry that is genuinely a short recitable du'a / dzikir (rule of thumb: Arabic < 200 chars, translation < 280 chars). Do NOT pick a long hadith with a full chain of narrators ("ḥaddatsanā so-and-so… 'an so-and-so…") or a story narration as the "du'a" — that's historical hadith, not a recitable du'a. If the only choice in the pool is a long narration, leave Flyer 6's `**Daleel:**` blank rather than force an entry that won't fit on a 1080×1080 flyer.
 
-ABSOLUTE bans across all four paragraphs:
+ABSOLUTE bans across both paragraphs:
 - Do NOT write "let's close this khutbah" / "first khutbah" / "this khutbah"
 - Do NOT write "tonight's discussion" / "this discussion" / "this kajian" / "this session"
 - Do NOT write "thanks guys" / "ma'asyiral muslimin" / "hadirin" / "jamaah" / "Friday congregation"
@@ -1544,20 +1530,9 @@ ABSOLUTE bans across all four paragraphs:
 
 REQUIRED in every paragraph: (1) one sentence stating this week's core problem, (2) one sentence linking it to an Islamic value (without naming any deliverable), (3) one or two sentences with a small concrete step the individual reader can take today / this week. Active voice, short sentences, no briefing jargon.
 
-### Flyer Message 1 — Khutbah voice (~75 words)
-Angle: spiritual reflection + self-audit step. Tone: calm, observational, inviting. Audience: adult mosque-goers. Do NOT use the words "khutbah", "jamaah", "hadirin", "Friday congregation" — this flyer stands alone.
-
-### Flyer Message 2 — Social-action voice (~75 words)
-Angle: local-action call. Tone: concrete, direct. Audience: RT chairs, takmir, karang taruna, PKK mothers. Briefly name: where it can start (immediate neighborhood — RT/mosque/family), by whom (ordinary people, not waiting on ministries), with what (one small concrete action).
-
-### Flyer Message 3 — Creator voice (~75 words)
-Angle: hook for IG/TikTok feeds. Tone: conversational, Indonesian youth language, direct. Audience: 18-30. Open with a stop-the-scroll fact or contrast, link to an Islamic principle (without jargon — use everyday language), close with one micro-CTA. Do NOT name "this video" / "this reel" / "this caption".
-
-### Flyer Message 4 — Gen Z reflection voice (~75 words)
-Angle: a reflection that gives direction + a concrete step — NOT just a dangling rhetorical question. Tone: honest, warm, no moralistic edge. Audience: Gen Z. Do NOT open with "Guys," / "Thanks guys" / "Tonight's discussion" — this is a standalone post. End with one short line that points to a specific action or stance, screenshot-able and shareable.
-
-### Flyer Message 5 — Sunnah Practice Invitation (~75 words)
-Angle: timely sunnah invitation matched to the current Hijri month (e.g., approaching Dzulhijjah → Arafah / Tarwiyah / first-9-days fasting; Syawal → six-day fast; Muharram → Ashura fast; Rajab / Sha'ban → Ramadhan prep; regular weeks → Monday-Thursday fast, dawn sadaqah, Dhuha prayer, qiyamul lail, morning-evening adhkar). Tone: warm, inviting, NOT shaming those who haven't joined. Audience: general Indonesian Muslim. Paragraph structure: (1) name the sunnah + its specific timing, (2) connect briefly to this week's public mood (e.g., "as the week's news feels heavy, this sunnah becomes light"), (3) concrete invitation + 1-2 lines of a SHORT du'a (Arabic with harakat + ID translation) relevant to the sunnah, sourced from authentic adhkar / Hisnul Muslim / Qur'an / hadith. Do NOT use the word "wajib" / "must" for a sunnah — use "encouraged", "modeled by the Prophet ﷺ", "highly loved". Close lightly and hopefully.
+### Flyer Message 1 — This Week's Message (~75 words)
+Angle: ONE thing the daleel affirms, brought to this week's situation, then ONE concrete action. Tone: calm, observational, inviting. Audience: anyone who receives this card on IG/WA, adult or young; no jargon. Do NOT use the words "khutbah", "jamaah", "hadirin", "Friday congregation", "this video" — the card stands alone.
+It MUST end with one action the reader can do alone this week, close by (home, neighbour, mosque, workplace), without waiting for any institution. Name WHAT and WHEN or WHERE ("Visit one sick neighbour before Sunday"), not a general call ("let's care more"). One action, not a list. Do NOT close with a dangling question.
 
 ### Flyer Message 6 — This Week's Du'a (~75 words)
 Angle: ONE authentic du'a relevant to this week's theme — readers can immediately recite it and make it a personal wird. Audience: general Indonesian Muslim, adults and youth. Structure:
@@ -1568,7 +1543,7 @@ Angle: ONE authentic du'a relevant to this week's theme — readers can immediat
 
 CRITICAL: the du'a MUST be authentic with a clear source. Do NOT invent du'a. If the citation appears in the daleel pool I provided, use that exact citation in the `**Daleel:**` marker. Otherwise (e.g., from Hisnul Muslim), still write the full citation in the paragraph — the `**Daleel:**` marker may be left empty OR use the most thematic pool entry. Arabic du'a MUST carry full harakat (fathah, kasrah, dhammah, sukūn, syaddah, mad).
 
-GENERAL RULES for ALL 6 flyer messages:
+GENERAL RULES for BOTH flyer messages:
 - SOLUTIVE, not provocative. Every message must include (a) brief problem context, (b) the relevant Islamic principle, (c) one concrete individual step, (d) one concrete community/neighborhood step. Do NOT close with a rhetorical question alone — the reader must walk away knowing WHAT to do today.
 - HEADLINE must be CLEAR, not ambiguous, leading straight to the message. Avoid clickbait ("WHY IS THE WORLD LIKE THIS?"); pick a phrase that signals the gist ("Start Fairness at Your Own Table"). A scroll-skim reader must understand the flyer's point WITHIN 2 SECONDS.
 - SOFT language. Do NOT use harsh / judgmental words like "betrayal", "rot", "rotten", "thugs", "predator state", "regime", "filthy", "rats". Use softer + observational framings: "amanah yet to be fulfilled", "trust being tested", "spaces we need to repair", "iman to rebuild together". Especially when speaking about government, agencies, or organisations — focus on SOLUTION + PRAYER, not condemnation.
@@ -2475,12 +2450,12 @@ def _build_occasion_user_prompt(
             "±1-2 hari, tetap relevan karena hitung mundur 14 hari ke depan masih akurat.\n"
         )
     occasion_context += (
-        f"\n⭐ FLYER EDISI KHUSUS — {entry.name}: keenam Pesan Flyer WAJIB "
+        f"\n⭐ FLYER EDISI KHUSUS — {entry.name}: kedua Pesan Flyer WAJIB "
         f"mengangkat momen ini secara eksplisit (ini Edisi Khusus, bukan briefing "
         f"mingguan biasa):\n"
-        f"- H3 subtitle SETIAP flyer sebut momennya — `### Pesan Flyer N — Suara "
+        f"- H3 subtitle SETIAP flyer sebut momennya — `### Pesan Flyer N — "
         f"{entry.name} (boleh bentuk pendek, mis. 'HUT ke-81 RI'): <tema pendek>` — "
-        f"bukan 'Suara <kategori>' generik.\n"
+        f"bukan nama kartu generik.\n"
         "- Body SETIAP flyer (bukan hanya satu) sebut momen ini secara spesifik "
         "sebagai pengikat waktu, biasanya di kalimat pembuka.\n"
         "- Headline TETAP mengangkat pesan DALIL yang dikutip (daleel-first "
@@ -2539,31 +2514,31 @@ def _build_occasion_user_prompt(
 
     adhkar_section = (
         "\n\nADHKAR POOL (recitable du'a / dzikir, untuk sub-section "
-        "Kultum/Kajian + Pesan Flyer 5+6 jika temanya menyangkut wirid):\n\n"
+        "Kultum/Kajian jika temanya menyangkut wirid):\n\n"
         + _render_pool(adhkar)
         if adhkar
         else ""
     )
 
     flyer_pool_section = (
-        "\n\nFLYER DALEEL POOL (untuk `### Pesan Flyer 1-4`; cite verbatim "
+        "\n\nFLYER DALEEL POOL (untuk `### Pesan Flyer 1`; cite verbatim "
         "dari pool ini, BUKAN dari DALEEL POOL atas — dibatasi 11-kitab "
         "flyer whitelist):\n\n" + _render_pool(flyer_daleel_pool)
         if flyer_daleel_pool
         else (
             "\n\nFLYER DALEEL POOL: (kosong — tidak ada entri whitelist-"
-            "eligible yang cocok dengan tema acara). JANGAN synthesize 6 "
-            "slot `### Pesan Flyer 1..6`. Emit `## Pesan Flyer` H2 saja + "
+            "eligible yang cocok dengan tema acara). JANGAN synthesize "
+            "slot `### Pesan Flyer 1` dan `6`. Emit `## Pesan Flyer` H2 saja + "
             "satu baris `_Pool flyer kosong untuk acara ini, slot dilewati._`"
         )
     )
     flyer_pool_section += (
-        "\n\nFLYER ADHKAR POOL (untuk `### Pesan Flyer 5+6`; same whitelist):\n\n"
+        "\n\nFLYER ADHKAR POOL (untuk `### Pesan Flyer 6`; same whitelist):\n\n"
         + _render_pool(flyer_adhkar_pool)
         if flyer_adhkar_pool
         else (
-            "\n\nFLYER ADHKAR POOL: (kosong — LEWATI Pesan Flyer 5 + 6 dan "
-            "tambahkan note `_Pool adhkar kosong, slot 5+6 dilewati._`)"
+            "\n\nFLYER ADHKAR POOL: (kosong — beri tahu operator: "
+            "Pesan Flyer 6 butuh du'a dari pool ini, jangan mengarang.)"
         )
     )
 
@@ -2714,12 +2689,12 @@ def _build_national_user_prompt(
         "DALEEL POOL. Hindari ghuluw/nasionalisme berlebihan dan narasi partisan.\n"
     )
     national_context += (
-        f"\n⭐ FLYER EDISI KHUSUS — {entry.name}: keenam Pesan Flyer WAJIB "
+        f"\n⭐ FLYER EDISI KHUSUS — {entry.name}: kedua Pesan Flyer WAJIB "
         f"mengangkat peringatan ini secara eksplisit (ini Edisi Khusus, bukan "
         f"briefing mingguan biasa):\n"
-        f"- H3 subtitle SETIAP flyer sebut peringatannya — `### Pesan Flyer N — Suara "
+        f"- H3 subtitle SETIAP flyer sebut peringatannya — `### Pesan Flyer N — "
         f"{entry.name} (boleh bentuk pendek, mis. 'HUT ke-81 RI'): <tema pendek>` — "
-        f"bukan 'Suara <kategori>' generik.\n"
+        f"bukan nama kartu generik.\n"
         "- Body SETIAP flyer (bukan hanya satu) sebut peringatan ini secara spesifik "
         "sebagai pengikat waktu, biasanya di kalimat pembuka.\n"
         "- Headline TETAP mengangkat pesan DALIL yang dikutip (daleel-first "
@@ -2769,31 +2744,31 @@ def _build_national_user_prompt(
 
     adhkar_section = (
         "\n\nADHKAR POOL (recitable du'a / dzikir, untuk sub-section "
-        "Kultum/Kajian + Pesan Flyer 5+6 jika temanya menyangkut wirid):\n\n"
+        "Kultum/Kajian jika temanya menyangkut wirid):\n\n"
         + _render_pool(adhkar)
         if adhkar
         else ""
     )
 
     flyer_pool_section = (
-        "\n\nFLYER DALEEL POOL (untuk `### Pesan Flyer 1-4`; cite verbatim "
+        "\n\nFLYER DALEEL POOL (untuk `### Pesan Flyer 1`; cite verbatim "
         "dari pool ini, BUKAN dari DALEEL POOL atas — dibatasi 11-kitab "
         "flyer whitelist):\n\n" + _render_pool(flyer_daleel_pool)
         if flyer_daleel_pool
         else (
             "\n\nFLYER DALEEL POOL: (kosong — tidak ada entri whitelist-"
-            "eligible yang cocok dengan tema peringatan). JANGAN synthesize 6 "
-            "slot `### Pesan Flyer 1..6`. Emit `## Pesan Flyer` H2 saja + "
+            "eligible yang cocok dengan tema peringatan). JANGAN synthesize "
+            "slot `### Pesan Flyer 1` dan `6`. Emit `## Pesan Flyer` H2 saja + "
             "satu baris `_Pool flyer kosong untuk peringatan ini, slot dilewati._`"
         )
     )
     flyer_pool_section += (
-        "\n\nFLYER ADHKAR POOL (untuk `### Pesan Flyer 5+6`; same whitelist):\n\n"
+        "\n\nFLYER ADHKAR POOL (untuk `### Pesan Flyer 6`; same whitelist):\n\n"
         + _render_pool(flyer_adhkar_pool)
         if flyer_adhkar_pool
         else (
-            "\n\nFLYER ADHKAR POOL: (kosong — LEWATI Pesan Flyer 5 + 6 dan "
-            "tambahkan note `_Pool adhkar kosong, slot 5+6 dilewati._`)"
+            "\n\nFLYER ADHKAR POOL: (kosong — beri tahu operator: "
+            "Pesan Flyer 6 butuh du'a dari pool ini, jangan mengarang.)"
         )
     )
 
@@ -2843,7 +2818,7 @@ def _build_user_prompt(
 
     `adhkar` is the separate du'a / dzikir pool retrieved via
     `retrieve_dua`. When supplied, it surfaces in its own ADHKAR POOL
-    block so the LLM cites recitable du'a for Pesan Flyer 5 + 6
+    block so the LLM cites a recitable du'a for Pesan Flyer 6
     (Sunnah invitation + Du'a hero) instead of inventing them from
     parametric memory. None / empty list → block hidden entirely.
 
@@ -2978,7 +2953,7 @@ def _build_user_prompt(
 
     # ADHKAR POOL — du'a / dzikir retrieved separately so the sub-
     # section content kit (kultum + kajian) can cite recitable du'a
-    # sourced from authentic kitab. Pesan Flyer 5 + 6 pin to a
+    # sourced from authentic kitab. Pesan Flyer 6 pins to a
     # SEPARATE filtered pool (FLYER ADHKAR POOL below) — only the
     # 7 flyer-whitelist corpora.
     if adhkar:
@@ -3004,13 +2979,13 @@ def _build_user_prompt(
     # 1080x1080 graphic with only ~3-4 lines of daleel text, so we
     # exclude Qur'an / tafsir (verses overflow) and the longer
     # fiqh/sirah corpora that don't render as punchy pull quotes.
-    # Pesan Flyer 1-6 MUST cite ONLY from these pools, enforced both
+    # Both Pesan Flyer MUST cite ONLY from these pools, enforced both
     # by prompt instruction and validator hard-fail.
     flyer_pool_section = (
         "\n\nMETODOLOGI DALEEL-FIRST UNTUK FLYER (HARD RULE 2026-06-11, "
         "dijaga — baca SEBELUM memilih dari pool di bawah):\n\n"
-        "Aturan di blok ini berlaku HANYA saat Anda sedang menyusun 6 "
-        "slot `### Pesan Flyer 1..6` di bawah H2 `## Pesan Flyer`. "
+        "Aturan di blok ini berlaku HANYA saat Anda sedang menyusun "
+        "`### Pesan Flyer 1` dan `6` di bawah H2 `## Pesan Flyer`. "
         "Untuk sub-section lain (khutbah/kultum/kajian/kreator/Gen Z), "
         "ikuti aturan di system prompt — bukan aturan di blok ini.\n\n"
         "Flyer berbeda dari khutbah/kajian — di khutbah, narasi "
@@ -3019,14 +2994,11 @@ def _build_user_prompt(
         "tidak benar-benar berbicara tentang pesan paragraf, pembaca "
         "menangkap diskoneksi dalam 2 detik dan flyer kehilangan "
         "otoritas.\n\n"
-        "URUTAN WAJIB per flyer (1-6):\n"
-        "1. SCAN flyer pool di bawah. Untuk slot N, identifikasi 2-3 "
-        "kandidat dalil yang temanya cocok dengan kategori slot "
-        "(Khutbah=spiritual/audit-diri; Aksi Sosial=amal jama'i; "
-        "Kreator=hikmah lisan/niat; Gen Z=identitas/futur; "
-        "Sunnah=ibadah timely; Doa=du'a recitable).\n"
+        "URUTAN WAJIB untuk Flyer 1 (Flyer 6 dimulai dari du'a-nya):\n"
+        "1. SCAN flyer pool di bawah. Identifikasi 2-3 kandidat dalil "
+        "yang berbicara langsung ke tema utama pekan ini.\n"
         "2. PILIH SATU dalil. Tanyakan: \"Apakah pesan inti dalil ini "
-        "= pesan inti yang ingin saya sampaikan di slot ini?\" Kalau "
+        "= pesan inti yang ingin saya sampaikan di kartu ini?\" Kalau "
         "hanya 60% nyambung, ganti dengan kandidat lain.\n"
         "3. TULIS HEADLINE 4-5 kata yang adalah PARAFRASE PUNCH dari "
         "dalil itu — bukan ringkasan paragraf, tapi destilasi dalil "
@@ -3035,8 +3007,8 @@ def _build_user_prompt(
         "hanya metodologi.)\n"
         "4. TULIS PARAGRAF 70-90 kata yang membangun dari dalil "
         "tersebut: konteks pekan ini (1 kalimat) → bagaimana dalil "
-        "berbicara ke kondisi itu (2 kalimat) → langkah konkret (1 "
-        "kalimat).\n\n"
+        "berbicara ke kondisi itu (2 kalimat) → SATU langkah konkret "
+        "yang bisa dikerjakan pembaca pekan ini (1 kalimat).\n\n"
         "ANTI-PATTERN yang dilarang: menulis paragraf dulu lalu "
         "menempel dalil di marker `**Dalil:**`. Tanda anti-pattern: "
         "dalil dan paragraf bisa di-swap dengan dalil lain tanpa "
@@ -3048,11 +3020,12 @@ def _build_user_prompt(
         "verbatim dari FLYER POOL di bawah. Kalau pool terasa tipis "
         "untuk slot tertentu, ulangi langkah 1 — JANGAN improvisasi "
         "citation.\n\n"
-        "CONTOH BENAR (slot 2 Aksi Sosial): Pool punya QS Al-Maidah: "
-        "2 (\"ta'awanu 'alal birri wat-taqwa\"). HEADLINE: \"Mulai "
-        "dari Tetangga Sebelah\". PARAGRAF dibuka dengan kondisi RT/"
-        "takmir pekan ini, lalu menarik prinsip ta'awun, lalu langkah "
-        "ajak 3 tetangga."
+        "CONTOH BENAR (Flyer 1): Pool punya QS Al-Maidah: "
+        "2 (\"ta'awanu 'alal birri wat-taqwa\"). HEADLINE: \"Tolong-"
+        "Menolong Mulai Sebelah Rumah\". PARAGRAF dibuka dengan satu "
+        "keadaan pekan ini, lalu menarik prinsip saling menolong dalam "
+        "kebaikan, lalu satu langkah: datangi satu tetangga sebelum "
+        "Ahad dan tanyakan apa yang bisa dibantu."
     )
     if flyer_daleel_pool:
         flyer_daleel_block = "\n\n".join(
@@ -3063,8 +3036,8 @@ def _build_user_prompt(
             for d in flyer_daleel_pool
         )
         flyer_pool_section += (
-            "\n\nFLYER DALEEL POOL (for Pesan Flyer 1-4; the "
-            "`**Daleel:**` marker on flyer 1-4 paragraphs MUST cite "
+            "\n\nFLYER DALEEL POOL (for Pesan Flyer 1; the "
+            "`**Daleel:**` marker on flyer 1 MUST cite "
             "from THIS pool, NOT the broader DALEEL POOL above — "
             "limited to 7 kitabs curated for the 1080x1080 flyer "
             "format):\n\n"
@@ -3074,7 +3047,7 @@ def _build_user_prompt(
         flyer_pool_section += (
             "\n\nFLYER DALEEL POOL: (kosong untuk pekan ini — tidak "
             "ada entri whitelist-eligible yang cocok dengan tema). "
-            "JANGAN synthesize 6 slot `### Pesan Flyer 1..6`. Sebagai "
+            "JANGAN synthesize `### Pesan Flyer 1` dan `6`. Sebagai "
             "gantinya, emit `## Pesan Flyer` section header saja "
             "dengan satu baris note `_Pool flyer kosong pekan ini, "
             "slot dilewati._` dan lanjut ke section berikutnya. "
@@ -3091,20 +3064,19 @@ def _build_user_prompt(
             for a in flyer_adhkar_pool
         )
         flyer_pool_section += (
-            "\n\nFLYER ADHKAR POOL (for Pesan Flyer 5 + 6; same "
+            "\n\nFLYER ADHKAR POOL (for Pesan Flyer 6; same "
             "whitelist as FLYER DALEEL POOL, filtered to recitable "
-            "du'a / dzikir — Pesan Flyer 5 (Ajakan Sunnah) and Flyer "
-            "6 (Doa Pekan Ini) MUST cite from THIS pool):\n\n"
+            "du'a / dzikir — Pesan Flyer 6 (Doa Pekan Ini) MUST cite "
+            "from THIS pool):\n\n"
             f"{flyer_adhkar_block}"
         )
     else:
         flyer_pool_section += (
             "\n\nFLYER ADHKAR POOL: (kosong untuk pekan ini — tidak "
             "ada du'a/dzikir whitelist-eligible yang cocok dengan "
-            "tema). Untuk Pesan Flyer 5 + 6, LEWATI kedua slot itu "
-            "(jangan synthesize) dan tambahkan note `_Pool adhkar "
-            "kosong, slot 5 dan 6 dilewati._` di bawah heading slot "
-            "5. DILARANG memakai em-dash; DILARANG mengarang "
+            "tema). Beri tahu operator: Pesan Flyer 6 butuh du'a dari "
+            "pool ini, jangan menulis tanpa itu. "
+            "DILARANG memakai em-dash; DILARANG mengarang "
             "citation; DILARANG fallback ke ADHKAR POOL yang lebih "
             "luas."
         )
@@ -3197,7 +3169,7 @@ def _build_user_prompt(
 
     prior_block = _format_prior_coverage_block(prior_coverage or [], language)
 
-    # Hijri-aware sunnah / du'a hints for Pesan Flyer 5 + 6. Block is
+    # Hijri-aware sunnah / du'a hints for Pesan Flyer 6. Block is
     # injected high in the prompt so the LLM sees the calendar context
     # before tackling those two paragraphs. Empty when the caller didn't
     # compute it (e.g. unit tests, manual_briefing.py).
@@ -3435,7 +3407,7 @@ async def generate_briefing(
         # strict ("return only daleel that BENAR-BENAR cocok"), so a
         # pool of 18 means ~18 thematically-relevant candidates, not
         # 18 surface-keyword matches. Section 4 has 6 sub-sections +
-        # 6 Pesan Flyer slots = 12 places that need a daleel; 18
+        # 2 Pesan Flyer slots = 8 places that need a daleel; 18
         # leaves the LLM room to vary without forcing weak fits.
         daleel = rerank_daleel(retrieval_query, candidates, top_n=18)
         # Fill `translation_id` for hadith entries (Qdrant only has EN
@@ -3452,14 +3424,13 @@ async def generate_briefing(
         #      Qadr) when those days land inside the lookahead window.
         #   2. The synthesis prompt gets an "ISLAMIC CALENDAR CONTEXT"
         #      block listing today's Hijri date + curated event hints
-        #      for next 10 days, so Pesan Flyer 5 (Ajakan Sunnah) +
-        #      Flyer 6 (Du'a Pekan Ini) name TIMELY sunnah instead of
-        #      generic ones. See services/islamic_calendar.py.
+        #      for next 10 days, so Pesan Flyer 6 (Doa Pekan Ini) picks a
+        #      TIMELY du'a instead of a generic one. See services/islamic_calendar.py.
         from datetime import date as _date
 
         from api.services.islamic_calendar import format_calendar_context
 
-        # 14-day lookahead so Pesan Flyer 5 (sunnah) + 6 (du'a) can
+        # 14-day lookahead so Pesan Flyer 6 (du'a) can
         # anchor to events landing across the coming 1-2 weeks — a
         # briefing published Thursday should still flag, e.g., Arafah/
         # Asyura/Ayyamul Bidh that fall 8-13 days out.
@@ -3473,8 +3444,8 @@ async def generate_briefing(
         )
 
         # Adhkar pool — du'a-biased retrieval over the same kitab
-        # corpus, fed to Pesan Flyer 5 (Sunnah call) + Flyer 6 (Du'a
-        # hero) so those slots cite a recitable du'a sourced from the
+        # corpus, fed to Pesan Flyer 6 (Du'a hero) so that card
+        # cites a recitable du'a sourced from the
         # database instead of relying on the LLM's parametric memory.
         # Separate pool because the thematic daleel above surfaces
         # general guidance, not always recitable du'a.
@@ -3632,10 +3603,10 @@ async def generate_briefing(
             )
 
         # ── Daleel-first flyer regeneration (opt-in via .env flag) ──
-        # When DALEEL_FIRST_FLYERS=true, replace slots 1-4 of the
+        # When DALEEL_FIRST_FLYERS=true, replace slot 1 of the
         # `## Pesan Flyer` section with content generated by the
-        # daleel-first pipeline (services/flyer_content). Slots 5-6
-        # (inline du'a) are preserved. The mutated daleel pool
+        # daleel-first pipeline (services/flyer_content). Slot 6
+        # (inline du'a) is preserved. The mutated daleel pool
         # carries the picker-truncated arabic + translation so the
         # downstream flyer renderer displays the picker's chosen
         # length without any web-side change. Best-effort: any
@@ -3721,100 +3692,35 @@ async def generate_briefing(
 
 
 async def generate_all_briefings() -> dict[str, Any]:
-    """Generate weekly briefings for every THEME_GROUP that crossed
-    the `MIN_POSTS_PER_GROUP_FOR_BRIEFING` 7-day volume floor.
-
-    Widened from top-5 to all-above-floor 2026-06-05: the original
-    top-5 cap was a cost-cap workaround, but at ~$0.06 per briefing
-    × 14 groups × 4 weeks ≈ $3.40/mo we're well under the IDR cap.
-    Every group now gets its own briefing when there's enough signal
-    to ground one (≥30 posts/7d), which makes the per-group landing
-    pages (/groups/[slug]) consistently useful rather than going dark
-    9 weeks out of 14.
+    """Generate this week's briefings: the five themes picked by the 3 + 2
+    rule (`services/theme_selection.py`), the same rule the Wednesday
+    ranking of the manual path prints.
 
     Returns a dict keyed by group name with status:
-      - True               → briefing generated and persisted
-      - False              → generation attempted but failed (logged)
-      - "skipped:thin"     → below MIN_POSTS_PER_GROUP_FOR_BRIEFING
-      - "skipped:no_topics" → group has zero posts in the 7d window
+      - True                   → briefing generated and persisted
+      - False                  → generation attempted but failed (logged)
+      - "skipped:thin"         → below MIN_POSTS_PER_GROUP_FOR_BRIEFING
+      - "skipped:not_selected" → monitored, but not one of this week's five
 
     The all-platform / per-audience-segment briefings were removed
     2026-06-03 in favor of this topic-group structure (see
     project_insights_briefings memory).
     """
-    results: dict[str, Any] = {}
-    # Pre-check pass: a single shared session resolves each group's
-    # topic IDs and counts last-7d posts. We use the counts to RANK
-    # groups and pick the top-N above the floor for actual generation.
-    counts: dict[str, int] = {}
     async with SessionLocal() as session:
-        for tg in THEME_GROUPS:
-            group = tg.group
-            try:
-                topic_ids = await _topic_ids_in_group(session, group)
-                # Empty topic_ids is no longer a hard skip — posts may
-                # still bucket into the group via theme_group column
-                # alone. Use the hybrid predicate in the count below.
-                topic_ids_sql = (
-                    "ARRAY["
-                    + ",".join(f"'{t}'::uuid" for t in topic_ids)
-                    + "]::uuid[]"
-                ) if topic_ids else "ARRAY[]::uuid[]"
-                row = (
-                    await session.execute(
-                        text(
-                            "SELECT COUNT(*) FROM social_posts "
-                            "WHERE posted_at >= NOW() - INTERVAL '7 days' "
-                            f"AND (theme_group = :group_name "
-                            f"OR (theme_group IS NULL "
-                            f"AND topic_id = ANY ({topic_ids_sql})))"
-                        ),
-                        {"group_name": group},
-                    )
-                ).first()
-                counts[group] = int(row[0]) if row else 0
-                if counts[group] == 0:
-                    log.info(
-                        "briefing.group_skip_no_posts",
-                        theme_group=group,
-                    )
-                    results[group] = "skipped:no_topics"
-                    continue
-            except Exception as exc:
-                log.exception(
-                    "briefing.group_precheck_failed",
-                    theme_group=group,
-                    error=str(exc),
-                )
-                results[group] = False
-
-    # Rank by volume desc (logging only — every group above the floor
-    # is generated regardless of rank).
-    above_floor = [
-        (g, c) for g, c in counts.items() if c >= MIN_POSTS_PER_GROUP_FOR_BRIEFING
-    ]
-    above_floor.sort(key=lambda kv: kv[1], reverse=True)
+        selection = await select_themes(session, last_midnight(datetime.now(UTC)))
 
     log.info(
         "briefing.groups_selected",
-        floor=MIN_POSTS_PER_GROUP_FOR_BRIEFING,
-        selected=above_floor,
+        chosen=list(selection.chosen),
+        next_three=[c.theme for c in selection.next_three],
+        scored_share=round(selection.scored_share, 2),
     )
 
-    for tg in THEME_GROUPS:
-        group = tg.group
-        if group in results:  # precheck decided (no_topics/failed)
-            continue
-        count = counts.get(group, 0)
-        if count < MIN_POSTS_PER_GROUP_FOR_BRIEFING:
-            log.info(
-                "briefing.group_skip_thin",
-                theme_group=group,
-                posts_7d=count,
-                floor=MIN_POSTS_PER_GROUP_FOR_BRIEFING,
-            )
-            results[group] = "skipped:thin"
-            continue
+    results: dict[str, Any] = {
+        c.theme: "skipped:thin" if c.thin else "skipped:not_selected"
+        for c in selection.ranking
+    }
+    for group in selection.chosen:
         try:
             ok = await generate_briefing(group) is not None
         except Exception as exc:

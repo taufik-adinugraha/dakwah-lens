@@ -623,7 +623,7 @@ function BriefPipeline({ t }: { t: T }) {
  * Different from BriefPipeline (which describes the on-demand user-created
  * brief flow). Insights briefings are public, long-form analyst reports:
  * 6 markdown sections (Section 5 carries 8 ready-to-use deliverables) plus
- * 6 flyer messages and 1 campus poster per briefing. See
+ * 2 flyer messages and 1 campus poster per briefing. See
  * services/briefing.py for the prompt + stats, scripts/manual_briefing.py
  * for the current manual operator flow, and /briefings/[id] for the
  * public viewer.
@@ -684,7 +684,7 @@ function InsightsBriefingPipeline({ t, locale }: { t: T; locale: string }) {
 /**
  * "What's inside one briefing" — visual breakdown of the 6 markdown
  * sections (with Section 5 expanded into its 8 ready-to-use deliverables)
- * plus the 6 flyer messages and the campus poster the web renders alongside.
+ * plus the 2 flyer messages and the campus poster the web renders alongside.
  *
  * Section order and word ranges mirror the real briefings: 7 H2s
  * (Ringkasan Eksekutif, Numerik & Tren, Tema Utama, Poin Kunci, Strategi &
@@ -873,18 +873,18 @@ function BriefingAnatomy({ t, locale }: { t: T; locale: string }) {
         <ul className="mt-5 grid gap-x-8 gap-y-5 sm:grid-cols-2">
           <li className="border-t border-hairline pt-4">
             <p className="text-[13px] font-semibold text-ink">
-              {t("anatomy_flyer_general_title")}
+              {t("anatomy_flyer_message_title")}
             </p>
             <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-              {t("anatomy_flyer_general_body")}
+              {t("anatomy_flyer_message_body")}
             </p>
           </li>
           <li className="border-t border-hairline pt-4">
             <p className="text-[13px] font-semibold text-ink">
-              {t("anatomy_flyer_genz_title")}
+              {t("anatomy_flyer_dua_title")}
             </p>
             <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-              {t("anatomy_flyer_genz_body")}
+              {t("anatomy_flyer_dua_body")}
             </p>
           </li>
         </ul>

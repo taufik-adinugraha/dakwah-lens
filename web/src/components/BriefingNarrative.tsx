@@ -12,6 +12,7 @@ import {
 import type { DaleelRef } from "@/db/schema";
 import { wrapInlineArabic } from "@/lib/inline-arabic";
 import type { BriefingNumbers } from "@/lib/briefing-numbers";
+import { flyerVariantsIn } from "@/lib/flyer/content";
 import { BriefDeliverableCards } from "./BriefDeliverableCards";
 import {
   BriefNumbersInfographic,
@@ -32,7 +33,7 @@ const SECTION_4_HEADINGS_EN = ["da'wah strategies & actions", "dawah strategies 
 /** The `## Pesan Flyer` / `## Flyer Messages` section is INPUT for the
  *  PNG flyer renderer (see `extractDedicatedFlyerMessage` in
  *  `flyer/content.ts`) — it should not also be rendered as plain
- *  markdown text in the briefing body, otherwise the same 4 messages
+ *  markdown text in the briefing body, otherwise the same messages
  *  show twice (once as PNGs via `BriefFlyerSection`, once as text
  *  below). Strip it before any rendering. Case-insensitive H2 match;
  *  the section runs to EOF (the prompt puts it last). */
@@ -130,7 +131,7 @@ export function BriefingNarrative({
   numbersLabels?: NumbersLabels & { showText: string };
   daleelRefs: DaleelRef[] | null;
   /** Du'a / dzikir pool retrieved alongside the thematic daleel. The
-   *  Sunnah-call (Pesan Flyer 5) + Du'a hero (Flyer 6) cite from this
+   *  Du'a hero (Pesan Flyer 6; Flyer 5 too on older briefings) cites from this
    *  pool. Surfaced in the same "Dalil yang dirujuk" chip list as
    *  daleelRefs (de-duped by citation) so a reader can click any
    *  cited passage — thematic OR sunnah/du'a — from one place. */
@@ -301,7 +302,10 @@ export function BriefingNarrative({
                         labels={posterLabels}
                       />
                     )}
-                    <BriefFlyerSection briefId={briefId} />
+                    <BriefFlyerSection
+                      briefId={briefId}
+                      variants={flyerVariantsIn(text)}
+                    />
                   </>
                 )}
               </>

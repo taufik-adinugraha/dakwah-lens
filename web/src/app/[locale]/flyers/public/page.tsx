@@ -6,9 +6,12 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { auth } from "@/auth";
 import { MonthPickerPager } from "@/components/MonthPickerPager";
 import { db, schema } from "@/db";
+import { withoutOlderEditions } from "@/lib/briefing-edition";
 import { briefingListedSql } from "@/lib/briefing-listing";
 import { Link } from "@/i18n/navigation";
-import { briefingSlug, FIQH_GROUP, TAFSIR_GROUP } from "@/lib/briefing-data";
+import { BRIEFING_GROUPS, briefingSlug } from "@/lib/briefing-data";
+import { isTwoCardSet, type FlyerVariant } from "@/lib/flyer/cards";
+import { flyerVariantsIn } from "@/lib/flyer/content";
 import {
   monthRangeUtc,
   parseMonthParam,
@@ -25,30 +28,16 @@ import { FlyerGrid } from "../FlyerGrid";
 export const revalidate = 60;
 
 // 6 per page (was 30) so the gallery is browsable in shorter scroll
-// chunks. With the typical 30-card "this week" default still rendering
-// fully in one view via 5 segments × 6 variants, this matters most for
-// archive (month-filtered) browsing.
+// chunks: three briefings of two cards, or one older briefing of six.
 const PAGE_SIZE = 6;
 
 /**
- * Subset of /api/briefings/{slug}/flyer variants we surface in
- * the public gallery. Skips `poster` (Mahasiswa-only, A4 portrait —
- * doesn't fit the 1080×1080 share-tile model) and `genz-a`/`genz-b`
- * since they're already covered by the segment-specific briefings.
- *
- * UPDATE: actually include all 6 share variants so the gallery shows
- * the FULL share-pack the briefing pipeline produces.
+ * Card names in the public gallery. A briefing contributes the cards it has
+ * (flyerVariantsIn): six on older briefings, two from 31 December 2026, where
+ * card 1 is TWO_CARD_MESSAGE_LABEL. The Mahasiswa poster is left out: A4
+ * portrait doesn't fit the 1080×1080 share-tile model.
  */
-const SYSTEM_VARIANTS = [
-  "general-a",
-  "general-b",
-  "genz-a",
-  "genz-b",
-  "sunnah-a",
-  "sunnah-b",
-] as const;
-
-const VARIANT_LABEL: Record<(typeof SYSTEM_VARIANTS)[number], string> = {
+const VARIANT_LABEL: Record<FlyerVariant, string> = {
   "general-a": "Khutbah",
   "general-b": "Aksi Sosial",
   "genz-a": "Hook Konten",
@@ -56,6 +45,7 @@ const VARIANT_LABEL: Record<(typeof SYSTEM_VARIANTS)[number], string> = {
   "sunnah-a": "Ajakan Sunnah",
   "sunnah-b": "Doa Pekan Ini",
 };
+const TWO_CARD_MESSAGE_LABEL = "Pesan Pekan Ini";
 
 const SEGMENT_LABEL_ID: Record<string, string> = {
   all: "Umum",
@@ -132,56 +122,57 @@ export default async function PublicFlyersPage({
   }));
 
   // ── Briefings to render ───────────────────────────────────────
-  // Default (no month selected): the most-recent briefing per segment
-  // — keeps this-week's drop on top and caps cards at ~30. Picking a
-  // month switches to archive mode and pulls every briefing within
-  // that WIB month.
-  let briefingRows: Array<{
+  // Default (no month selected): the newest weekly edition plus the
+  // latest occasion editions. Picking a month switches to archive mode
+  // and pulls every listed briefing within that WIB month.
+  //
+  // `flyer_md` is the briefing from its `## Pesan Flyer` heading on, a few
+  // KB instead of ~100 KB, to see which cards it has. Without that heading
+  // it is the whole text, so the parser decides either way.
+  type BriefingRow = {
     id: string;
     generated_at: Date;
     segment: string | null;
     occasion_slug: string | null;
-  }>;
+    flyer_md: string;
+  };
+  const flyerMd = sql`substr(summary_md, greatest(strpos(summary_md, ${"\n## Pesan Flyer"}), 1)) AS flyer_md`;
+  let briefingRows: BriefingRow[];
   if (selectedMonth) {
     const { startUtc, endUtc } = monthRangeUtc(
       selectedMonth.year,
       selectedMonth.month,
     );
     briefingRows = (await db.execute(sql`
-      SELECT id, generated_at, theme_group AS segment, occasion_slug
+      SELECT id, generated_at, theme_group AS segment, occasion_slug, ${flyerMd}
       FROM briefings
       WHERE generated_at >= ${startUtc.toISOString()}
         AND generated_at <  ${endUtc.toISOString()}
         AND ${briefingListedSql()}
       ORDER BY generated_at DESC, theme_group NULLS FIRST
-    `)) as unknown as Array<{
-      id: string;
-      generated_at: Date;
-      segment: string | null;
-      occasion_slug: string | null;
-    }>;
+    `)) as unknown as BriefingRow[];
   } else {
-    briefingRows = (await db.execute(sql`
-      SELECT DISTINCT ON (theme_group) id, generated_at, theme_group AS segment, occasion_slug
+    const latestPerTheme = (await db.execute(sql`
+      SELECT DISTINCT ON (theme_group) id, generated_at, theme_group AS segment, occasion_slug, ${flyerMd}
       FROM briefings
       WHERE ${briefingListedSql()}
       ORDER BY theme_group NULLS FIRST, generated_at DESC
-    `)) as unknown as Array<{
-      id: string;
-      generated_at: Date;
-      segment: string | null;
-      occasion_slug: string | null;
-    }>;
+    `)) as unknown as BriefingRow[];
+    briefingRows = withoutOlderEditions(
+      latestPerTheme.map((r) => ({
+        ...r,
+        themeGroup: r.segment,
+        generatedAt: new Date(r.generated_at),
+        occasionSlug: r.occasion_slug,
+      })),
+      BRIEFING_GROUPS,
+    );
   }
 
-  const systemFlyers = briefingRows
-    // Fiqh Pekan Ini + Tafsir Pekan Ini (report-never-rule / tadabbur
-    // tracks) have NO flyers — their flyer render endpoint 404s, so skip
-    // them or their 6 variant cards sort to the top (newest) and fill
-    // page 1 with broken images (Fiqh: operator-reported 2026-08-01;
-    // Tafsir: operator-reported 2026-08-11 — same class, was missed here).
-    .filter((b) => b.segment !== FIQH_GROUP && b.segment !== TAFSIR_GROUP)
-    .flatMap((b) => {
+  // Fiqh Pekan Ini + Tafsir Pekan Ini have no flyers, so they add nothing
+  // here. Never list a card a briefing doesn't have: its picture address
+  // answers 404 and page 1 fills with broken images (2026-08-01, 08-11).
+  const systemFlyers = briefingRows.flatMap((b) => {
     const generatedAt = new Date(b.generated_at);
     // Occasion briefings (15th-track: asyura-1448, ramadan-1448-w2, ...)
     // resolve via occasion_slug; weekly briefings via slugified theme
@@ -191,15 +182,19 @@ export default async function PublicFlyersPage({
     const segmentRaw = b.segment ?? "all";
     const slug = briefingSlug(generatedAt, b.segment, b.occasion_slug);
     const segLabel = SEGMENT_LABEL_ID[segmentRaw] ?? segmentRaw;
-    return SYSTEM_VARIANTS.map((v) => ({
+    const variants = flyerVariantsIn(b.flyer_md);
+    const twoCards = isTwoCardSet(variants);
+    const cardLabel = (v: FlyerVariant) =>
+      twoCards && v === "general-a" ? TWO_CARD_MESSAGE_LABEL : VARIANT_LABEL[v];
+    return variants.map((v) => ({
       id: `system:${b.id}:${v}`,
-      headline: `${VARIANT_LABEL[v]} — ${segLabel}`,
+      headline: `${cardLabel(v)} — ${segLabel}`,
       visibility: "public" as const,
       createdAt: generatedAt.toISOString(),
       kind: "system" as const,
       // Drives the gallery's Type + Topic filters. User flyers leave
       // these undefined (they have no fixed type/segment).
-      typeLabel: VARIANT_LABEL[v],
+      typeLabel: cardLabel(v),
       topicLabel: segLabel,
       pngUrl: `/api/briefings/${slug}/flyer?variant=${v}&lang=${langParam}`,
     }));

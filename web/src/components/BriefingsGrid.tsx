@@ -30,11 +30,13 @@ import { Link } from "@/i18n/navigation";
 import { localeAwareFormat } from "@/lib/date-id";
 import { slugifyGroup } from "@/lib/dashboard-metrics";
 import {
-  BRIEFING_GROUPS,
   briefingSlug,
+  themesByVolume,
   type GroupVolume,
   type LatestBriefing,
+  type ThemeBriefing,
 } from "@/lib/briefing-data";
+import { BRIEFING_LISTED_DAYS } from "@/lib/briefing-listing";
 
 /**
  * Per-group visual tone — tailwind classes for the card bg gradient,
@@ -160,25 +162,29 @@ const DEFAULT_THEME = GROUP_THEME["Lainnya"];
 const STALE_DAYS = 5;
 
 /**
- * The /briefings hub's focal element — all 14 THEME_GROUPS rendered as
- * colorful cards sorted by 7d post volume descending, each linking to
- * the latest briefing for that group.
+ * The /briefings hub's focal element: the newest weekly edition as colorful
+ * cards sorted by 7d post volume, then every monitored theme without a
+ * briefing in that edition as one line of numbers.
  *
  * Card content: per-group color tone + glyph, group label, 7d post
- * count, and a trend chip showing +/- vs the prior 7d window. Groups
- * that don't have a briefing yet still link to /briefings/[slug] (the
- * detail route handles a no-briefing-yet placeholder); we never bounce
- * to /groups/[slug] from this surface — that's the data-exploration
- * page, not the briefing destination.
+ * count, and a trend chip showing +/- vs the prior 7d window. A line has
+ * the same numbers plus the date of the theme's last briefing, linked by
+ * its dated address, which keeps opening after the listing window. Cards
+ * and that link go to the briefing; only the theme name on a line goes to
+ * /groups/[slug], the room with the theme's topics and posts. While the
+ * newest edition holds all 14 themes there are no lines.
  *
  * Redesign log:
+ *   2026-12-26 — five briefings a week from 31 December: cards for the
+ *     newest edition only, the other themes as number lines.
  *   2026-06-08 — uniform compact grid sorted by volume, replaced 5-card
  *     preview text layout.
  *   2026-06-06 — per-group tones + glyphs + 7d-delta chip; every card
  *     now points at the briefing route (no more statistic-page detour).
  */
 export async function BriefingsGrid({
-  briefings,
+  edition,
+  latest,
   volumes,
   occasion,
   fiqh,
@@ -186,11 +192,14 @@ export async function BriefingsGrid({
   national,
   locale,
 }: {
-  briefings: Map<string, LatestBriefing>;
+  /** The newest weekly edition, by theme (getThemeBriefings). */
+  edition: Map<string, ThemeBriefing>;
+  /** Every theme's last briefing, whatever its age. */
+  latest: Map<string, ThemeBriefing>;
   volumes: Map<string, GroupVolume>;
   /** Latest 15th-track Islamic-calendar occasion briefing
    *  (theme_group = 'Acara Kalender Islam'). When non-null, rendered
-   *  in the "Edisi Khusus" row above the 14-theme grid with the
+   *  in the "Edisi Khusus" row above the theme grid with the
    *  yellow gold-tone palette. NULL when no (fresh) occasion briefing
    *  exists — the card simply doesn't render. */
   occasion: LatestBriefing | null;
@@ -222,13 +231,22 @@ export async function BriefingsGrid({
   // eslint-disable-next-line react-hooks/purity
   const nowMs = Date.now();
 
-  // Sort by 7d volume desc; ties fall back to canonical reading order.
-  const sortedGroups = [...BRIEFING_GROUPS].sort((a, b) => {
-    const va = volumes.get(a)?.current ?? 0;
-    const vb = volumes.get(b)?.current ?? 0;
-    if (vb !== va) return vb - va;
-    return BRIEFING_GROUPS.indexOf(a) - BRIEFING_GROUPS.indexOf(b);
-  });
+  const themes = themesByVolume(volumes);
+  const editionThemes = themes.filter((theme) => edition.has(theme));
+  const otherThemes = themes.filter((theme) => !edition.has(theme));
+
+  const fullDate = (d: Date) =>
+    localeAwareFormat(d, locale, {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: "Asia/Jakarta",
+    });
+  // The day the batch began: it can finish after midnight.
+  const editionStart = [...edition.values()].reduce<Date | null>(
+    (first, b) => (first && first <= b.generatedAt ? first : b.generatedAt),
+    null,
+  );
 
   return (
     <section className="pb-10 sm:pb-14">
@@ -236,7 +254,9 @@ export async function BriefingsGrid({
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-forest-tint px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-forest">
-              {t("hub_briefings_eyebrow")}
+              {otherThemes.length > 0 && editionStart
+                ? t("hub_edition_label", { date: fullDate(editionStart) })
+                : t("hub_briefings_eyebrow")}
             </span>
             <h2 className="mt-2 text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               {t("hub_briefings_title")}
@@ -253,9 +273,8 @@ export async function BriefingsGrid({
 
         {/* ── Edisi Khusus — the four non-weekly tracks (Acara
             Kalender Islam + Fiqh Pekan Ini + Tafsir Pekan Ini + Acara
-            Nasional), lightly separated from the 14 news themes below.
-            The whole row disappears when no card exists, so the
-            14-grid layout is untouched in that state. */}
+            Nasional), lightly separated from the news themes below.
+            The whole row disappears when no card exists. */}
         {(occasion || fiqh || tafsir || national) && (
           <div className="mb-8">
             <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-faint">
@@ -553,31 +572,23 @@ export async function BriefingsGrid({
           </div>
         )}
 
+        {editionThemes.length === 0 && (
+          <p className="rounded-xl border border-dashed border-hairline bg-paper-deep/60 px-4 py-5 text-sm text-ink-muted">
+            {t("hub_edition_empty", { days: BRIEFING_LISTED_DAYS })}
+          </p>
+        )}
+
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {sortedGroups.map((group) => {
-            const brief = briefings.get(group);
+          {editionThemes.map((group) => {
+            const brief = edition.get(group)!;
             const vol = volumes.get(group);
             const current = vol?.current ?? 0;
-            const deltaPct = vol?.deltaPct ?? null;
-            const groupSlug = slugifyGroup(group);
-            // Every card lands on the briefing route. If a briefing
-            // exists, use the date-stamped slug for direct latest-edition
-            // load; otherwise fall through to the bare group-slug, which
-            // the /briefings/[id] route resolves to "latest for this
-            // group" or renders a friendly "awaiting first briefing"
-            // placeholder. Never link to /groups/[slug] from here.
-            const href = brief
-              ? `/briefings/${briefingSlug(brief.generatedAt, brief.themeGroup, brief.occasionSlug)}`
-              : `/briefings/${groupSlug}`;
-            const ageDays = brief
-              ? Math.max(
-                  0,
-                  Math.floor(
-                    (nowMs - brief.generatedAt.getTime()) / 86_400_000,
-                  ),
-                )
-              : null;
-            const isStale = ageDays !== null && ageDays > STALE_DAYS;
+            const href = `/briefings/${briefingSlug(brief.generatedAt, group)}`;
+            const ageDays = Math.max(
+              0,
+              Math.floor((nowMs - brief.generatedAt.getTime()) / 86_400_000),
+            );
+            const isStale = ageDays > STALE_DAYS;
             const theme = isStale
               ? DEFAULT_THEME
               : (GROUP_THEME[group] ?? DEFAULT_THEME);
@@ -598,58 +609,22 @@ export async function BriefingsGrid({
                       {/* Age badge — "3d" / "1d" / "0d". Slate when fresh,
                           amber when stale (>STALE_DAYS) so readers spot
                           weeks that missed their Sunday refresh. */}
-                      {ageDays !== null && (
-                        <span
-                          className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold tabular-nums ${
-                            isStale
-                              ? "bg-amber-100 text-amber-800"
-                              : "bg-paper-deep text-ink-muted"
-                          }`}
-                          title={t("hub_card_age_tooltip", { n: ageDays })}
-                        >
-                          <Clock className="h-2.5 w-2.5" />
-                          {ageDays}d
-                        </span>
-                      )}
-                      {/* Trend chip — +N% / -N% vs prior 7d. "Baru" when
-                          the group went from zero baseline to current
-                          activity (deltaPct === null with current > 0).
-                          Hidden entirely when there's no signal in either
-                          window so we don't show a meaningless "—". */}
-                      {(current > 0 || (vol?.previous ?? 0) > 0) && (
                       <span
-                        className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${
-                          deltaPct === null
-                            ? "bg-forest-tint text-forest"
-                            : deltaPct > 0
-                              ? "bg-forest-tint text-forest"
-                              : deltaPct < 0
-                                ? "bg-rose-100 text-rose-800"
-                                : "bg-paper-deep text-ink-muted"
+                        className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold tabular-nums ${
+                          isStale
+                            ? "bg-amber-100 text-amber-800"
+                            : "bg-paper-deep text-ink-muted"
                         }`}
-                        title={t("hub_card_delta_tooltip")}
+                        title={t("hub_card_age_tooltip", { n: ageDays })}
                       >
-                        {deltaPct === null ? (
-                          <>
-                            {t("hub_card_delta_new")}
-                          </>
-                        ) : deltaPct > 0 ? (
-                          <>
-                            <TrendingUp className="h-2.5 w-2.5" />+{deltaPct}%
-                          </>
-                        ) : deltaPct < 0 ? (
-                          <>
-                            <TrendingDown className="h-2.5 w-2.5" />
-                            {deltaPct}%
-                          </>
-                        ) : (
-                          <>
-                            <Minus className="h-2.5 w-2.5" />
-                            0%
-                          </>
-                        )}
+                        <Clock className="h-2.5 w-2.5" />
+                        {ageDays}d
                       </span>
-                    )}
+                      <TrendChip
+                        volume={vol}
+                        tooltip={t("hub_card_delta_tooltip")}
+                        newLabel={t("hub_card_delta_new")}
+                      />
                     </div>
                   </div>
                   <h3 className="mt-3 line-clamp-2 text-sm font-bold leading-snug text-ink">
@@ -666,9 +641,7 @@ export async function BriefingsGrid({
                   <div
                     className={`mt-3 inline-flex items-center gap-1 text-[11px] font-semibold transition group-hover:gap-1.5 ${theme.iconText}`}
                   >
-                    {brief
-                      ? t("hub_card_cta")
-                      : t("hub_card_no_briefing_yet")}
+                    {t("hub_card_cta")}
                     <ArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" />
                   </div>
                 </Link>
@@ -676,7 +649,119 @@ export async function BriefingsGrid({
             );
           })}
         </ul>
+
+        {/* ── The monitored themes without a briefing in this edition:
+            one line of numbers each, busiest first. */}
+        {otherThemes.length > 0 && (
+          <div className="mt-10">
+            <h3 className="font-display text-lg font-medium tracking-[-0.015em] text-ink sm:text-xl">
+              {t("hub_other_themes_title")}
+            </h3>
+            <p className="mt-1 max-w-2xl text-pretty text-sm leading-relaxed text-ink-muted">
+              {t("hub_other_themes_body")}
+            </p>
+            <ul className="mt-4 divide-y divide-hairline border-y border-hairline">
+              {otherThemes.map((group) => {
+                const vol = volumes.get(group);
+                const last = latest.get(group);
+                const theme = GROUP_THEME[group] ?? DEFAULT_THEME;
+                const Icon = theme.Icon;
+                return (
+                  <li
+                    key={group}
+                    className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-1 py-3 sm:grid-cols-[auto_minmax(0,1fr)_13rem_17rem]"
+                  >
+                    <span
+                      className={`row-span-3 inline-flex h-8 w-8 items-center justify-center self-start rounded-full sm:row-span-1 sm:self-center ${theme.iconBg} ${theme.iconText}`}
+                    >
+                      <Icon className="h-4 w-4" aria-hidden />
+                    </span>
+                    <Link
+                      href={`/groups/${slugifyGroup(group)}`}
+                      className="text-sm font-semibold text-ink underline-offset-4 transition hover:text-forest hover:underline"
+                    >
+                      {group}
+                    </Link>
+                    <p className="flex items-center gap-1.5">
+                      <span className="text-sm font-bold tabular-nums text-ink">
+                        {nf.format(vol?.current ?? 0)}
+                      </span>
+                      <span className="text-[11px] text-ink-faint">
+                        {t("hub_card_volume_unit")}
+                      </span>
+                      <TrendChip
+                        volume={vol}
+                        tooltip={t("hub_card_delta_tooltip")}
+                        newLabel={t("hub_card_delta_new")}
+                      />
+                    </p>
+                    {last ? (
+                      <Link
+                        href={`/briefings/${briefingSlug(last.generatedAt, group)}`}
+                        className="group inline-flex items-center gap-1 text-xs font-semibold text-forest transition hover:text-forest-hover sm:justify-self-end"
+                      >
+                        {t("last_briefing", { date: fullDate(last.generatedAt) })}
+                        <ArrowRight className="h-3 w-3 shrink-0 transition group-hover:translate-x-0.5" />
+                      </Link>
+                    ) : (
+                      <span className="text-xs text-ink-faint sm:justify-self-end">
+                        {t("hub_card_no_briefing_yet")}
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
+  );
+}
+
+/** +N% / -N% vs the prior 7 days. "Baru" when the theme went from zero
+ *  baseline to current activity (deltaPct === null with current > 0). Nothing
+ *  at all when neither window has a post, so we never show a meaningless
+ *  "—". */
+function TrendChip({
+  volume,
+  tooltip,
+  newLabel,
+}: {
+  volume: GroupVolume | undefined;
+  tooltip: string;
+  newLabel: string;
+}) {
+  if (!volume || (volume.current === 0 && volume.previous === 0)) return null;
+  const { deltaPct } = volume;
+  return (
+    <span
+      className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${
+        deltaPct === null || deltaPct > 0
+          ? "bg-forest-tint text-forest"
+          : deltaPct < 0
+            ? "bg-rose-100 text-rose-800"
+            : "bg-paper-deep text-ink-muted"
+      }`}
+      title={tooltip}
+    >
+      {deltaPct === null ? (
+        newLabel
+      ) : deltaPct > 0 ? (
+        <>
+          <TrendingUp className="h-2.5 w-2.5" />+{deltaPct}%
+        </>
+      ) : deltaPct < 0 ? (
+        <>
+          <TrendingDown className="h-2.5 w-2.5" />
+          {deltaPct}%
+        </>
+      ) : (
+        <>
+          <Minus className="h-2.5 w-2.5" />
+          0%
+        </>
+      )}
+    </span>
   );
 }

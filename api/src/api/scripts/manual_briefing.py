@@ -947,8 +947,9 @@ async def cmd_save(group_arg: str, markdown_path: str) -> None:
             if hit is None:
                 unresolved.append(w)
                 continue
-            # Pesan Flyer 5+6 (idx 4, 5 — 0-based) pin to the adhkar pool;
-            # 1-4 pin to the daleel pool.
+            # `flyer_index` is the card's number minus one. Card 6 (5-6 in
+            # older briefings) pins to the adhkar pool, card 1 to the daleel
+            # pool.
             if isinstance(flyer_idx, int) and flyer_idx in (4, 5):
                 refetched_adhkar.append(hit)
             else:
@@ -1024,7 +1025,7 @@ async def cmd_save(group_arg: str, markdown_path: str) -> None:
         sys.stderr.write(
             "\n✗ SAVE BLOCKED — flyer section is structurally malformed. "
             "The web renderer needs a top-level `## Pesan Flyer` H2 "
-            "containing exactly 6 `### Pesan Flyer N` H3 blocks. "
+            "containing exactly `### Pesan Flyer 1` and `### Pesan Flyer 6`. "
             "Without it, the renderer silently falls back to legacy "
             "extraction and ships unrelated content as the flyer body.\n\n"
         )
@@ -1033,8 +1034,8 @@ async def cmd_save(group_arg: str, markdown_path: str) -> None:
         sys.stderr.write(
             "\n  Fix: add `## Pesan Flyer` as its own H2 line "
             "(separate from `## Dalil & Sumber`) directly above the "
-            "first `### Pesan Flyer 1` block, and ensure all 6 blocks "
-            "live under it.\n\n"
+            "`### Pesan Flyer 1` block, and keep the numbers 1 and 6 "
+            "for the two cards under it.\n\n"
             "  Save aborted. No row written.\n"
         )
         raise SystemExit(1)
@@ -1045,7 +1046,7 @@ async def cmd_save(group_arg: str, markdown_path: str) -> None:
     # extracting body's first words → all rendered as title "Pekan
     # ini"). Generic template headlines like "Pesan Pekan Ini" / "Doa
     # Pekan Ini" / "Renungan Mingguan" are equally forbidden because
-    # they look identical across all 14 briefings in the IG gallery.
+    # they look identical across all briefings in the IG gallery.
     headline_warnings = [
         w for w in heuristic_warnings
         if w.get("kind") == "flyer_headline_missing_or_generic"
@@ -1053,7 +1054,7 @@ async def cmd_save(group_arg: str, markdown_path: str) -> None:
     if headline_warnings:
         sys.stderr.write(
             "\n✗ SAVE BLOCKED — flyer headline(s) are MISSING or GENERIC. "
-            "Each Pesan Flyer 1-6 needs a `**Headline:** \"...\"` line "
+            "Each Pesan Flyer needs a `**Headline:** \"...\"` line "
             "right under its H3 heading with a punchy 4-6 word title. "
             "Without a marker the renderer falls back to extracting the "
             "first words of the body (real bug: 12 flyers rendered with "
@@ -1271,7 +1272,8 @@ async def cmd_apply_swaps(group_arg: str, swaps_file: str | None) -> None:
          "to": "QS. Al-Hajj: 30"},
         ...
       ]
-    `flyer_index` is 0-based — Pesan Flyer N → index N-1.
+    `flyer_index` is the card's number minus one, not its position:
+    Pesan Flyer 1 → 0, Pesan Flyer 6 → 5.
     """
     from sqlalchemy import desc, select, update
 
@@ -2012,7 +2014,7 @@ async def cmd_list_occasions(lookahead_days: int = 14) -> None:
 #
 # Gregorian-calendar sibling of the Islamic occasion pipeline above.
 # Same 7-section shape + full weekly deliverable set (khutbah + 8 sub-
-# sections + 6 flyers), but Sections 2+3 are Gregorian-framed and the
+# sections + 2 flyers), but Sections 2+3 are Gregorian-framed and the
 # briefing is composed through an Islamic da'wah lens (syukur, persatuan,
 # peran ulama-santri, amanah) with a hard anti-ghuluw guard. Manual-only
 # (no cron), same discipline as the occasion + weekly + fiqh paths.

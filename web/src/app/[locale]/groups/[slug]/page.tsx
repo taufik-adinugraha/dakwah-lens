@@ -15,7 +15,8 @@ import { ArrowRight, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { db, schema } from "@/db";
 import { classifyThemeGroup, GROUP_BY_SLUG } from "@/lib/dashboard-metrics";
-import { briefingSlug, getLatestBriefing } from "@/lib/briefing-data";
+import { briefingSlug, getThemeBriefings } from "@/lib/briefing-data";
+import { localeAwareFormat } from "@/lib/date-id";
 import { localeAlternates } from "@/lib/seo";
 import { I18nText } from "@/components/I18nText";
 import { GroupPostsFilter, type GroupPost } from "./GroupPostsFilter";
@@ -28,14 +29,13 @@ const PAGE_SIZE = 25;
 /**
  * Lightweight landing for one of the 14 THEME_GROUPS.
  *
- * Surfaces what's discussable about a group when the auto-pipeline
- * hasn't generated a full Gemini Pro briefing for it this week
- * (only the top-5 groups by 7d post volume get auto-briefings).
+ * The room of a theme, also in the weeks it gets no briefing (since
+ * 31 December 2026 five of the 14 themes are picked each week).
  * Reader sees:
- *   - the group's topics (Gemini-discovered, classified into this
- *     group via the THEME_GROUPS regex)
+ *   - this week's briefing, or else the last one with its date
+ *   - the group's topics (classified into this group via the
+ *     THEME_GROUPS regex)
  *   - up to 25 recent posts pulled from those topics
- *   - a link to the full briefing if one DOES happen to exist
  *
  * No LLM call here — pure SQL over existing tables. Cheap.
  */
@@ -205,12 +205,12 @@ export default async function GroupLandingPage({
     ]),
   );
 
-  // 4. Optional: if this group DID get a briefing this week, surface a
-  //    CTA banner so the reader doesn't miss it.
-  const latestBriefing = await getLatestBriefing(group);
-  const briefingHref = latestBriefing
-    ? `/briefings/${briefingSlug(latestBriefing.generatedAt, latestBriefing.themeGroup)}`
-    : null;
+  // 4. The theme's briefing: the newest edition's, or else its last one
+  //    with the date, however old (the dated address keeps opening). No
+  //    banner for a theme that never had one.
+  const themeBriefings = await getThemeBriefings();
+  const isThisWeek = themeBriefings.edition.has(group);
+  const lastBriefing = themeBriefings.latest.get(group) ?? null;
 
   const sortedTopics = [...groupTopics]
     .map((topic) => ({
@@ -260,17 +260,28 @@ export default async function GroupLandingPage({
           </p>
         </header>
 
-        {briefingHref && (
+        {lastBriefing && (
           <Link
-            href={briefingHref}
+            href={`/briefings/${briefingSlug(lastBriefing.generatedAt, group)}`}
             className="group mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border border-hairline bg-forest-tint p-5 transition hover:border-forest"
           >
             <div className="min-w-0 flex-1">
               <h2 className="font-display text-base font-medium tracking-[-0.015em] text-ink sm:text-lg">
-                {t("group_briefing_available_title")}
+                {isThisWeek
+                  ? t("group_briefing_available_title")
+                  : t("last_briefing", {
+                      date: localeAwareFormat(lastBriefing.generatedAt, locale, {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                        timeZone: "Asia/Jakarta",
+                      }),
+                    })}
               </h2>
               <p className="mt-1 text-sm leading-[1.7] text-ink-muted">
-                {t("group_briefing_available_body")}
+                {isThisWeek
+                  ? t("group_briefing_available_body")
+                  : t("group_last_briefing_body")}
               </p>
             </div>
             <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest transition group-hover:text-forest-hover">

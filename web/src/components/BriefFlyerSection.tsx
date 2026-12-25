@@ -11,12 +11,17 @@ import {
   Sparkles,
 } from "lucide-react";
 
+import { isTwoCardSet, type FlyerVariant } from "@/lib/flyer/cards";
+
 /* eslint-disable @next/next/no-img-element */
 
 /**
- * "Flyer Dakwah" section — 6 shareable 1080×1080 PNGs per briefing.
+ * "Flyer Dakwah" section — the shareable 1080×1080 PNGs of one briefing.
  *
- * Each flyer is a different angle on the same week:
+ * Shows the cards the briefing has (lib/flyer/cards.ts). From 31 December
+ * 2026 that is two: "Pesan Pekan Ini" (general-a, ends on one action) and
+ * "Doa Pekan Ini" (sunnah-b). Older briefings have six, each a different
+ * angle on the same week:
  *   - Variant A (umum)    → Khutbah tagline + actionable steps
  *   - Variant B (umum)    → Aksi Sosial campaign + small-action framing
  *   - Variant A (modern)  → Kreator HOOK slogan + body
@@ -24,39 +29,32 @@ import {
  *   - Variant A (sunnah)  → Ajakan ibadah sunnah pekan ini + short du'a
  *   - Variant B (sunnah)  → Doa pekan ini (Arabic hero + ID translation)
  *
- * Each uses a different daleel from the retrieval pool so the six
+ * Each uses a different daleel from the retrieval pool so they
  * don't repeat. No segment / "for Gen Z" labels — the design itself
  * carries the tone.
  */
-type Variant =
-  | "general-a"
-  | "general-b"
-  | "genz-a"
-  | "genz-b"
-  | "sunnah-a"
-  | "sunnah-b";
-
-const VARIANTS: Variant[] = [
-  "general-a",
-  "general-b",
-  "genz-a",
-  "genz-b",
-  "sunnah-a",
-  "sunnah-b",
-];
-
-export function BriefFlyerSection({ briefId }: { briefId: string }) {
+export function BriefFlyerSection({
+  briefId,
+  variants,
+}: {
+  briefId: string;
+  /** The cards in this briefing's markdown (flyerVariantsIn). */
+  variants: FlyerVariant[];
+}) {
   const locale = useLocale();
   const t = useTranslations("Briefing");
   const lang = locale === "en" ? "en" : "id";
 
-  // Previews are heavy (6 × 1080² PNGs) and visually dominate the
+  // Previews are heavy (1080² PNGs) and visually dominate the
   // page. Default-collapsed lets users keep their place in the brief
   // until they explicitly want to look at the flyers.
   const [expanded, setExpanded] = useState(false);
-  const [zoomed, setZoomed] = useState<Variant | null>(null);
+  const [zoomed, setZoomed] = useState<FlyerVariant | null>(null);
 
-  const flyerUrl = (v: Variant) =>
+  if (variants.length === 0) return null;
+
+  const twoCards = isTwoCardSet(variants);
+  const flyerUrl = (v: FlyerVariant) =>
     `/api/briefings/${briefId}/flyer?variant=${v}&lang=${lang}`;
 
   return (
@@ -71,7 +69,7 @@ export function BriefFlyerSection({ briefId }: { briefId: string }) {
             {t("brief_flyer_section_title")}
           </h2>
           <p className="mt-1 max-w-xl text-sm leading-relaxed text-slate-600">
-            {t("brief_flyer_section_body")}
+            {t("brief_flyer_section_body", { count: variants.length })}
           </p>
         </div>
       </div>
@@ -89,19 +87,19 @@ export function BriefFlyerSection({ briefId }: { briefId: string }) {
         )}
         {expanded
           ? t("brief_flyer_section_hide")
-          : t("brief_flyer_section_show")}
+          : t("brief_flyer_section_show", { count: variants.length })}
       </button>
 
       {expanded && (
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {VARIANTS.map((v) => (
+          {variants.map((v) => (
             <FlyerCard
               key={v}
               variant={v}
               previewUrl={flyerUrl(v)}
               downloadName={`dakwah-lens_${briefId}_flyer-${v}.png`}
-              title={t(`brief_flyer_${cardKey(v)}_title`)}
-              body={t(`brief_flyer_${cardKey(v)}_body`)}
+              title={t(`brief_flyer_${cardKey(v, twoCards)}_title`)}
+              body={t(`brief_flyer_${cardKey(v, twoCards)}_body`)}
               openLabel={t("brief_flyer_open_large")}
               downloadLabel={t("brief_flyer_download_short")}
               loadingLabel={t("brief_flyer_loading")}
@@ -114,7 +112,7 @@ export function BriefFlyerSection({ briefId }: { briefId: string }) {
       {zoomed && (
         <ZoomOverlay
           src={flyerUrl(zoomed)}
-          alt={t(`brief_flyer_${cardKey(zoomed)}_title`)}
+          alt={t(`brief_flyer_${cardKey(zoomed, twoCards)}_title`)}
           closeLabel={t("brief_flyer_close")}
           onClose={() => setZoomed(null)}
         />
@@ -124,15 +122,17 @@ export function BriefFlyerSection({ briefId }: { briefId: string }) {
 }
 
 function cardKey(
-  v: Variant,
+  v: FlyerVariant,
+  twoCards: boolean,
 ):
+  | "weekly_message"
   | "general_a"
   | "general_b"
   | "modern_a"
   | "modern_b"
   | "sunnah_a"
   | "sunnah_b" {
-  if (v === "general-a") return "general_a";
+  if (v === "general-a") return twoCards ? "weekly_message" : "general_a";
   if (v === "general-b") return "general_b";
   if (v === "genz-a") return "modern_a";
   if (v === "genz-b") return "modern_b";
@@ -151,7 +151,7 @@ function FlyerCard({
   loadingLabel,
   onZoom,
 }: {
-  variant: Variant;
+  variant: FlyerVariant;
   previewUrl: string;
   downloadName: string;
   title: string;

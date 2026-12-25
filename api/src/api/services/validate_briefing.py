@@ -10,7 +10,7 @@ Two passes — context-aware:
   2. Per-flyer paragraph ↔ daleel alignment — Gemini Flash-Lite scores
      whether the daleel tagged on each Pesan Flyer paragraph actually
      addresses the paragraph's theme + suggests a replacement from
-     the pool when it doesn't. ~$0.0001 per call × 6 flyers = negligible.
+     the pool when it doesn't. ~$0.0001 per call × 2 flyers = negligible.
      ONLY runs in the AUTO pipeline. The manual path (which uses
      Claude-in-chat as the writer) does the same judgment in chat —
      no API-LLM call out from the script — per the project rule
@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import json
 import re
+from functools import partial
 from typing import Any, Literal, TypedDict
 
 import structlog
@@ -204,7 +205,7 @@ def scan_poin_kunci_missing_dalil(markdown: str) -> list[BriefingWarning]:
 
 
 def scan_pesan_flyer_inline_arabic(markdown: str) -> list[BriefingWarning]:
-    """Pesan Flyer 1-4 paragraphs must be 100% Indonesian prose. Inline
+    """Pesan Flyer 1 (1-4 in older briefings) must be 100% Indonesian prose. Inline
     Arabic in the body breaks `trimToSentences` (citation lead-in
     truncates the prose) and clutters the 1080×1080 layout."""
     warnings: list[BriefingWarning] = []
@@ -221,8 +222,8 @@ def scan_pesan_flyer_inline_arabic(markdown: str) -> list[BriefingWarning]:
     )
     for i, h3 in enumerate(h3_iter):
         slot = int(h3.group(1))
-        if slot >= 5:
-            continue  # Flyers 5 + 6 explicitly allow Arabic du'a inline.
+        if slot >= FIRST_ADHKAR_CARD:
+            continue  # The du'a card explicitly allows Arabic inline.
         body_start = h3.end()
         body_end = h3_iter[i + 1].start() if i + 1 < len(h3_iter) else len(section)
         body = section[body_start:body_end]
@@ -246,7 +247,7 @@ def scan_pesan_flyer_inline_arabic(markdown: str) -> list[BriefingWarning]:
                     "where": f"Pesan Flyer {slot}",
                     "message": (
                         f"body contains {len(arabic_chars)} Arabic chars inline "
-                        f"— flyer 1-4 bodies must be 100% Indonesian prose. "
+                        f"— this flyer's body must be 100% Indonesian prose. "
                         f"Daleel goes in the **Dalil:** marker only; renderer "
                         f"surfaces it visually below the message."
                     ),
@@ -263,7 +264,7 @@ _HARAKAT_RE = re.compile(r"[ً-ْٰٓ-ٕ]")
 
 
 def scan_pesan_flyer_dua_unvoweled(markdown: str) -> list[BriefingWarning]:
-    """Recitable Arabic in Pesan Flyer slots (du'a in 5+6, ayat lead-ins)
+    """Recitable Arabic in Pesan Flyer slots (du'a in 6, ayat lead-ins)
     MUST be fully voweled (syakl) or the reader can't recite it correctly.
     dua_library.json historically held ~123 unvoweled entries (voweled
     2026-08-06); the composer copies du'a verbatim, so a bare library row
@@ -421,7 +422,7 @@ _DELIVERABLE_WORD_TARGETS: list[tuple[str, tuple[int, int]]] = [
     (r"^###\s+Mahasiswa\b", (900, 1200)),
     (r"^###\s+Aksi\s+Sosial(?:\s+(?:&|dan)\s+Khidmah(?:\s+Umat)?)?\b", (600, 900)),
 ]
-# Pesan Flyer 1-6 each target ~75 words. We use a 50-word floor to
+# Each Pesan Flyer targets ~75 words. We use a 50-word floor to
 # avoid flagging the legitimate Flyer 6 du'a-only slot (short prose +
 # Arabic du'a that gets stripped by the word-count regex).
 _FLYER_SLOT_TARGETS: tuple[int, int] = (50, 100)
@@ -489,7 +490,7 @@ def scan_deliverable_word_counts(markdown: str) -> list[BriefingWarning]:
                         )
                     break
 
-    # Pesan Flyer slots. Same structure but a single floor for all 6.
+    # Pesan Flyer slots. Same structure but a single floor for every card.
     pf = _section_slice(markdown, r"Pesan\s+Flyer")
     if pf:
         body = markdown[pf[0] : pf[1]]
@@ -966,8 +967,15 @@ def _norm_citation(s: str) -> str:
 # The header has to come AFTER the `## Pesan Flyer` H2 section start —
 # inline citations elsewhere in the briefing (Khutbah/Kultum/Kajian)
 # are NOT looked up by the flyer renderer and don't need to match the
-# pool. Only the 6 Pesan Flyer Dalil markers do.
+# pool. Only the Pesan Flyer Dalil markers do.
 _FLYER_SECTION_RE = re.compile(r"##\s+Pesan\s+Flyer\b", re.IGNORECASE)
+
+# The cards a briefing carries since 31 Dec 2026: 1 = Pesan Pekan Ini,
+# 6 = Doa Pekan Ini. They keep their old numbers because the web finds a card
+# by its number (and cards 5-6 cite the adhkar pool); briefings up to
+# 24 Dec 2026 carry 1-6 and are never rewritten.
+FLYER_CARDS: tuple[int, ...] = (1, 6)
+FIRST_ADHKAR_CARD = 5
 _FLYER_HEADER_RE = re.compile(
     r"###\s+Pesan\s+Flyer\s+(\d+)\b", re.IGNORECASE
 )
@@ -1359,7 +1367,14 @@ def scan_flyer_headline_quality(markdown: str) -> list[BriefingWarning]:
     return warnings
 
 
-def scan_flyer_section_structure(markdown: str) -> list[BriefingWarning]:
+def flyer_numbers(markdown: str) -> tuple[int, ...]:
+    """The numbers of the flyer cards a briefing carries, in order."""
+    return tuple(int(h.group(1)) for h in _FLYER_HEADER_RE.finditer(markdown))
+
+
+def scan_flyer_section_structure(
+    markdown: str, flyer_cards: tuple[int, ...] = FLYER_CARDS
+) -> list[BriefingWarning]:
     """The web flyer renderer (web/src/lib/flyer/content.ts
     ::extractDedicatedFlyerBlock) requires a top-level `## Pesan Flyer`
     (or `## Flyer Messages`) H2 section as the anchor — it scans only
@@ -1375,8 +1390,9 @@ def scan_flyer_section_structure(markdown: str) -> list[BriefingWarning]:
     This validator catches that shape before save. Two failure modes:
       (a) No `## Pesan Flyer` H2 line exists at all but H3 blocks do —
           renderer will silently fall back.
-      (b) Wrong number of `### Pesan Flyer N` H3 blocks — should be
-          exactly 6 (slots 1-6).
+      (b) Wrong cards: a new briefing carries exactly `FLYER_CARDS`
+          (1 and 6), in that order, with those numbers. An edit of an
+          older briefing passes the cards it already has (1-6).
     """
     warnings: list[BriefingWarning] = []
     h2_match = _FLYER_H2_LINE_RE.search(markdown)
@@ -1410,22 +1426,22 @@ def scan_flyer_section_structure(markdown: str) -> list[BriefingWarning]:
     # at all. This is a legitimate state (no whitelist-eligible daleel
     # for the theme this week → no flyers ship; renderer just falls back
     # to the dashboard's "no flyer this week" empty state). So treat 0
-    # H3 blocks as valid; reject only partial 1-5 (incomplete set risks
-    # blank-card renders).
-    if h2_match and h3_headers and len(h3_headers) != 6:
+    # H3 blocks as valid; reject any other set of numbers.
+    cards = flyer_numbers(markdown)
+    if h2_match and cards and cards != flyer_cards:
         warnings.append(
             {
                 "kind": "flyer_section_malformed",
                 "severity": "high",
                 "where": "## Pesan Flyer",
                 "message": (
-                    f"`## Pesan Flyer` section contains "
-                    f"{len(h3_headers)} `### Pesan Flyer N` H3 blocks "
-                    f"— expected either exactly 6 (one per slot 1-6) or "
-                    f"0 + the documented skip note (when FLYER POOL is "
-                    f"empty for the week). The flyer renderer iterates "
-                    f"slots 0-5 and will render blank cards for missing "
-                    f"slots or ignore extras."
+                    f"`## Pesan Flyer` carries the cards {list(cards)}, "
+                    f"expected {list(flyer_cards)}. A new briefing has exactly "
+                    f"two: `### Pesan Flyer 1` (Pesan Pekan Ini) and "
+                    f"`### Pesan Flyer 6` (Doa Pekan Ini), or none + the "
+                    f"documented skip note when the FLYER POOL is empty. Keep "
+                    f"the numbers 1 and 6: the web finds a card by its "
+                    f"number, and card 6 cites the adhkar pool."
                 ),
             }
         )
@@ -1717,9 +1733,8 @@ def scan_flyer_specificity(markdown: str) -> list[BriefingWarning]:
     `[NO OVERCLAIMING]` rule pushes against. Past audits (2026-06-08
     and 2026-06-18 batches) caught these post-hoc and required regenerate.
 
-    Slot 5 (Ajakan Sunnah) + Slot 6 (Doa Pekan Ini) are NOT auto-exempt —
-    they should be substantive too. If a sunnah/doa flyer doesn't
-    reference news at all, it passes naturally. If it tries to anchor
+    Card 6 (Doa Pekan Ini) is NOT auto-exempt — it should be substantive
+    too. If it doesn't reference news at all, it passes naturally. If it tries to anchor
     on a generic framing ("ada beberapa kabar..."), it fails and the
     composer must rewrite.
 
@@ -1730,7 +1745,7 @@ def scan_flyer_specificity(markdown: str) -> list[BriefingWarning]:
     if not blocks:
         return warnings
 
-    for i, blk in enumerate(blocks, start=1):
+    for blk in blocks:
         body = blk.get("body", "")
         if not body:
             continue
@@ -1743,7 +1758,7 @@ def scan_flyer_specificity(markdown: str) -> list[BriefingWarning]:
                     {
                         "kind": "flyer_generic_framing",
                         "severity": "high",
-                        "where": f"Pesan Flyer {i}: {blk.get('title', '')[:60]}",
+                        "where": f"Pesan Flyer {blk['n']}: {blk['title'][:60]}",
                         "message": (
                             f"{label}: '{m.group(0)}'. Flyer body must "
                             f"name the actual headline (location, role, "
@@ -1776,8 +1791,8 @@ def scan_flyer_dalil_in_pool(
       - Locate the `## Pesan Flyer` section header. Below it, find every
         `### Pesan Flyer N` block.
       - For each block, extract the `**Dalil:** X` line.
-      - Flyers 1-4 cite from `daleel_pool`. Flyers 5-6 cite from
-        `adhkar_pool`. If a flyer cites a citation that isn't in its
+      - Flyer 1 cites from `daleel_pool`. Flyer 6 cites from
+        `adhkar_pool` (1-4 and 5-6 in older briefings). If a flyer cites a citation that isn't in its
         designated pool (case-insensitive, prefix-tolerant), flag it
         at severity=high.
 
@@ -1792,7 +1807,7 @@ def scan_flyer_dalil_in_pool(
     daleel_norms = {_norm_citation(d.get("citation", "")) for d in (daleel_pool or [])}
     adhkar_norms = {_norm_citation(d.get("citation", "")) for d in (adhkar_pool or [])}
     # Combined pool — accept either daleel or adhkar match. Slot
-    # discipline (flyer 5/6 must be adhkar) is enforced separately by
+    # discipline (flyer 6 must be adhkar) is enforced separately by
     # the renderer; for the "citation exists at all" check, either
     # pool is fine.
     all_norms = daleel_norms | adhkar_norms
@@ -1898,12 +1913,15 @@ def scan_dangling_citations(markdown: str) -> list[BriefingWarning]:
 
 def _parse_flyer_blocks(
     markdown: str,
-) -> list[dict[str, str]]:
+) -> list[dict[str, Any]]:
     """Pull every `### Pesan Flyer N` block out of the briefing.
 
-    Returns a list of `{title, body, citation}` dicts. `citation` is
-    the value of the `**Daleel:**` marker (may be empty for Flyer 5/6
-    that didn't find a matching adhkar entry).
+    Returns a list of `{n, title, body, citation}` dicts. `n` is the
+    number in the heading, NOT the position: a two-card briefing holds
+    1 and 6, and everything downstream (adhkar pool, swap tool, web
+    address) goes by the number. `citation` is the value of the
+    `**Daleel:**` marker (may be empty for a du'a card that didn't find
+    a matching adhkar entry).
     """
     # Locate the `## Pesan Flyer` H2 section.
     h2_match = re.search(r"^##\s+Pesan\s+Flyer\b", markdown, flags=re.MULTILINE)
@@ -1917,7 +1935,7 @@ def _parse_flyer_blocks(
     )
     section = markdown[section_start:section_end]
 
-    blocks: list[dict[str, str]] = []
+    blocks: list[dict[str, Any]] = []
     # Capture each `### Pesan Flyer N — …` block + its body up to the
     # next H3 (or section end).
     h3_iter = list(re.finditer(r"^###\s+(.+)$", section, flags=re.MULTILINE))
@@ -1938,7 +1956,15 @@ def _parse_flyer_blocks(
         citation = ""
         if daleel_match:
             citation = daleel_match.group(1).strip().strip("\"'")
-        blocks.append({"title": title, "body": body, "citation": citation})
+        number = re.match(r"Pesan\s+Flyer\s+(\d+)", title, flags=re.IGNORECASE)
+        blocks.append(
+            {
+                "n": int(number.group(1)) if number else i + 1,
+                "title": title,
+                "body": body,
+                "citation": citation,
+            }
+        )
     return blocks
 
 
@@ -2181,20 +2207,23 @@ def check_flyer_daleel_alignment(
     MISMATCH cases and for blocks where the citation doesn't resolve
     to any pool entry.
 
-    Flyer 5 + 6 search the adhkar pool; Flyer 1-4 search the daleel
-    pool. Empty citations are reported separately as "missing_daleel"
-    with low severity (Flyer 5/6 are allowed to skip when no adhkar
-    fits).
+    Flyer 6 (5-6 in older briefings) searches the adhkar pool, the rest
+    the daleel pool. Empty citations are reported separately as
+    "missing_daleel" with low severity (Flyer 6 is allowed to skip when
+    no adhkar fits).
     """
     warnings: list[BriefingWarning] = []
     blocks = _parse_flyer_blocks(markdown)
     if not blocks:
         return warnings
 
-    for idx, b in enumerate(blocks):
-        flyer_label = f"Pesan Flyer {idx + 1}"
-        # Flyer 5 + 6 pin to adhkar pool, the rest to daleel pool.
-        pool = adhkar_pool if idx >= 4 and adhkar_pool else daleel_pool
+    for b in blocks:
+        flyer_label = f"Pesan Flyer {b['n']}"
+        pool = (
+            adhkar_pool
+            if b["n"] >= FIRST_ADHKAR_CARD and adhkar_pool
+            else daleel_pool
+        )
         citation = b["citation"]
 
         if not citation:
@@ -2278,7 +2307,7 @@ def check_flyer_daleel_alignment(
                     )
                 )
                 + suggestion,
-                "flyer_index": idx,
+                "flyer_index": b["n"] - 1,
                 "current_citation": citation,
             }
             if has_real_replacement and replacement:
@@ -2350,14 +2379,12 @@ def apply_daleel_autofixes(
         return markdown, []
 
     # Locate flyer blocks via the same parser the alignment check uses.
-    blocks = _parse_flyer_blocks(markdown)
-    if not blocks:
-        return markdown, []
+    blocks = {b["n"] - 1: b for b in _parse_flyer_blocks(markdown)}
 
     md = markdown
     applied: list[dict[str, str]] = []
     for idx, w in by_idx.items():
-        if idx < 0 or idx >= len(blocks):
+        if idx not in blocks:
             continue
         current = w["current_citation"]
         replacement = w["suggested_citation"]
@@ -2706,6 +2733,7 @@ def validate_briefing(
     flyer_daleel_pool: list[dict[str, Any]] | None = None,
     flyer_adhkar_pool: list[dict[str, Any]] | None = None,
     llm_judgments: bool = False,
+    flyer_cards: tuple[int, ...] = FLYER_CARDS,
 ) -> list[BriefingWarning]:
     """Run all validators. Never raises — failures inside individual
     passes are logged and the pass returns no warnings for that
@@ -2719,6 +2747,10 @@ def validate_briefing(
     flyer citing a non-whitelist corpus fails the in-pool check.
     Backwards-compatible: when omitted, those checks fall back to
     the broader pools (the pre-2026-06-09 behaviour).
+
+    `flyer_cards` — which card numbers the briefing must carry. Leave it
+    for anything new; an edit of a briefing from before 31 Dec 2026
+    passes `flyer_numbers(old_markdown)`.
 
     `llm_judgments` gates the API-LLM-based passes:
       - False (default, manual flow): only regex/heuristic checks
@@ -2757,7 +2789,10 @@ def validate_briefing(
         (scan_pengajaran_voice, "pengajaran_voice_check_failed"),
         (scan_preacher_anda, "preacher_anda_check_failed"),
         (scan_firman_hadith_mismatch, "firman_hadith_check_failed"),
-        (scan_flyer_section_structure, "flyer_section_structure_check_failed"),
+        (
+            partial(scan_flyer_section_structure, flyer_cards=flyer_cards),
+            "flyer_section_structure_check_failed",
+        ),
         (scan_flyer_outlet_handle, "flyer_outlet_handle_check_failed"),
         (scan_flyer_headline_quality, "flyer_headline_quality_check_failed"),
         (scan_flyer_independence, "flyer_independence_check_failed"),

@@ -1,6 +1,6 @@
 """Hijri-calendar awareness for the briefing synthesis pipeline.
 
-Pesan Flyer 5 (Ajakan Sunnah) and Flyer 6 (Du'a Pekan Ini) are
+Pesan Flyer 6 (Doa Pekan Ini) and the content kit's closing steps are
 supposed to surface ibadah sunnah and du'a that are TIMELY for the
 week the briefing publishes. Without injecting a real Hijri-date
 anchor into the synthesis prompt, the LLM falls back on its
@@ -72,7 +72,7 @@ class HijriEvent:
 
 # Curated registry — kept tight to universally-agreed Sunni mainstream
 # practices. Each entry carries the prompt-facing sunnah + du'a hint so
-# the LLM gets concrete handles to write Pesan Flyer 5 + 6 against,
+# the LLM gets concrete handles to write Pesan Flyer 6 against,
 # rather than re-deriving them from memory.
 EVENT_REGISTRY: tuple[HijriEvent, ...] = (
     # ── Dzulhijjah ────────────────────────────────────────────────
@@ -335,7 +335,7 @@ def upcoming_events(
 def _always_on_weekly_hint(today: date) -> str:
     """Hints that apply EVERY week regardless of Hijri date — folded
     into the prompt when no high-impact event lands in the window so
-    Pesan Flyer 5 still has concrete sunnah handles to write against.
+    the content kit still has concrete sunnah handles to write against.
     """
     return (
         "Sunnah pekanan (selalu relevan): puasa sunnah Senin dan Kamis, "
@@ -356,7 +356,7 @@ def format_calendar_context(
 
     `prompt_block` is a multi-line markdown-ish block dropped into the
     user prompt near the top, so the LLM reads it BEFORE tackling
-    Pesan Flyer 5 + 6.
+    Pesan Flyer 6.
 
     `hijri_short_context` is a one-line summary fed to `retrieve_dua`
     as `hijri_context=` — biases the embedding query so the adhkar
@@ -386,8 +386,8 @@ def format_calendar_context(
 
     # ── prompt block ──────────────────────────────────────────────
     lines: list[str] = [
-        "KONTEKS KALENDER HIJRIYAH (untuk Pesan Flyer 5 — Ajakan Sunnah "
-        "dan Pesan Flyer 6 — Doa Pekan Ini):",
+        "KONTEKS KALENDER HIJRIYAH (untuk Pesan Flyer 6 — Doa Pekan Ini, dan "
+        "untuk ajakan sunnah di kultum/kajian/aksi sosial):",
         "",
         f"- Hari ini ({today.isoformat()}) = {h_today.label_id}.",
         f"- Lookahead {lookahead_days} hari ke depan:",
@@ -431,11 +431,11 @@ def format_calendar_context(
     lines.extend(
         [
             "",
-            "INSTRUKSI: Pesan Flyer 5 (Ajakan Sunnah) HARUS menyebut sunnah "
-            "yang TIMELY dengan event di atas — jangan tulis sunnah generik "
-            "kalau ada event spesifik yang jatuh di window ini. Pesan Flyer "
-            "6 (Doa Pekan Ini) HARUS pilih doa yang sesuai konteks event "
-            "tersebut. Ambil daleel dari ADHKAR POOL di bawah; kalau tidak "
+            "INSTRUKSI: Pesan Flyer 6 (Doa Pekan Ini) HARUS pilih doa yang "
+            "sesuai konteks event di atas, kalau ada. Ajakan sunnah di "
+            "kultum/kajian/aksi sosial HARUS menyebut sunnah yang TIMELY — "
+            "jangan tulis sunnah generik kalau ada event spesifik yang jatuh "
+            "di window ini. Ambil daleel dari ADHKAR POOL di bawah; kalau tidak "
             "ada entri yang persis cocok, sebutkan citation lengkap pada "
             "paragraf dan boleh kosongkan marker **Dalil:**.",
         ]

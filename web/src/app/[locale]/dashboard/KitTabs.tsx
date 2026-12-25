@@ -9,13 +9,14 @@ import { BriefFlyerSection } from "@/components/BriefFlyerSection";
 import { MahasiswaPosterCard } from "@/components/MahasiswaPosterCard";
 
 import type { KitSegmentData } from "@/lib/dashboard-metrics";
+import type { FlyerVariant } from "@/lib/flyer/cards";
 
 /**
  * Two-level tab switcher for the Dakwah Kit tab.
  *
- * Top row — one tab per group briefing emitted by the weekly
- * auto-pipeline (up to 5 of the 14 THEME_GROUPS, picked by 7d post
- * volume). Tab labels mirror the group label verbatim ("Hukum &
+ * Top row — one tab per briefing of the newest weekly edition (five of
+ * the 14 THEME_GROUPS from 31 December 2026), plus Fiqh, Tafsir and
+ * occasion editions. Tab labels mirror the group label verbatim ("Hukum &
  * Keadilan", "Aqidah & Ibadah") so the dashboard taxonomy matches
  * the /briefings surface. Switches drive the inner content; URL is
  * not touched (no router.push) so a user can compare groups without
@@ -198,6 +199,7 @@ export function KitTabs({
           <StrategiPane
             briefSlug={seg.briefSlug}
             strategiMarkdown={seg.sections.strategi}
+            flyerVariants={seg.strategi.flyerVariants}
             labels={labels}
             locale={locale}
           />
@@ -253,7 +255,7 @@ function SelectControl({
  *     modal flow, PDF download, and Bagikan share buttons.
  *   - `<MahasiswaPosterCard>` for the Mahasiswa campus poster image
  *     (1080×1080 PNG with download + zoom).
- *   - `<BriefFlyerSection>` for the 6 share-ready flyer PNGs.
+ *   - `<BriefFlyerSection>` for the briefing's share-ready flyer PNGs.
  *
  * Why we duplicate-render (vs link out to /briefings/{slug}):
  * the dashboard is the "operator console" — users come here to
@@ -272,6 +274,7 @@ function SelectControl({
 function StrategiPane({
   briefSlug,
   strategiMarkdown,
+  flyerVariants,
   labels,
   locale,
 }: {
@@ -280,6 +283,8 @@ function StrategiPane({
    *  — passed straight through to BriefDeliverableCards which parses
    *  the H3 sub-sections into individual cards. */
   strategiMarkdown: string;
+  /** The flyer cards this briefing has. */
+  flyerVariants: FlyerVariant[];
   labels: Labels;
   locale: string;
 }) {
@@ -313,7 +318,7 @@ function StrategiPane({
         locale={locale === "en" ? "en" : "id"}
         labels={labels.poster}
       />
-      <BriefFlyerSection briefId={briefSlug} />
+      <BriefFlyerSection briefId={briefSlug} variants={flyerVariants} />
     </div>
   );
 }

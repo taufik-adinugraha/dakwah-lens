@@ -11,7 +11,7 @@ type LandingT = Awaited<ReturnType<typeof getTranslations<"Landing">>>;
 
 /**
  * Live Insights preview — the "show value instantly" section. Real rows
- * from the database (latest briefing per theme_group + busiest live
+ * from the database (the newest edition's briefings + busiest live
  * topics), a quiet editorial list rather than product-y cards. When the
  * corpus is empty (fresh install, dev DB) the section renders nothing:
  * an empty shell would undermine the exact proof it exists to give.
@@ -51,10 +51,7 @@ export function InsightsPreview({
             </p>
             <ol className="mt-4 divide-y divide-hairline border-y border-hairline">
               {briefings.map((b, i) => (
-                <li key={b.id}>
-                  {/* Route resolves date+group SLUGS (briefingSlug), not
-                      raw row UUIDs — linking the id 404s (operator hit
-                      this live 2026-07-06). */}
+                <li key={b.themeGroup}>
                   <Link
                     href={`/briefings/${briefingSlug(b.generatedAt, b.themeGroup)}`}
                     className="group flex items-baseline gap-5 py-4 transition"

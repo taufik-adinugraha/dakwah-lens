@@ -1,4 +1,5 @@
 import type { DaleelRef } from "@/db/schema";
+import { FLYER_VARIANTS, type FlyerVariant } from "./cards";
 import type { DeliverableSlug } from "./design";
 import { smartTruncateTranslation } from "./translation-fit";
 
@@ -1052,6 +1053,16 @@ export function extractDedicatedFlyerBlock(
   const daleelCitation = daleelMatch?.[1]?.trim();
 
   return { headline, daleelCitation, body, rawBody: bodyMd.trim() };
+}
+
+/** The cards a briefing has, by number: six on briefings up to 24 December
+ *  2026, the numbers 1 and 6 after. Asks the same parser the picture is drawn
+ *  from, so a card listed here renders and a missing one is never shown. */
+export function flyerVariantsIn(markdown: string): FlyerVariant[] {
+  return FLYER_VARIANTS.filter(
+    (_, slot) =>
+      extractDedicatedFlyerBlock(markdown, slot as FlyerMessageSlot) !== null,
+  );
 }
 
 /** Convenience wrapper for callers that only need the message body —
