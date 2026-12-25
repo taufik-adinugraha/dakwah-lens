@@ -256,6 +256,9 @@ const COLLECTION_NAMES: Record<KitabCorpus, string> = {
   hs: "hayat_as_sahabah",
 };
 
+/** How many kitab one can search on /kitab. */
+export const KITAB_COUNT = Object.keys(COLLECTION_NAMES).length;
+
 // MUST match the model used in `api/src/api/scripts/embed_quran.py`,
 // `embed_hadith.py`, `embed_tafsir.py`. One env var drives every embed
 // + retrieval path so the vector dimensions always match.

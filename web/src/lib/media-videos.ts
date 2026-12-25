@@ -241,20 +241,55 @@ async function loadFeed(): Promise<MediaVideo[]> {
   return mergeVideos(feed);
 }
 
-/**
- * The list for /media/video. The feed is read at most once an hour
- * (stale-while-revalidate.ts: a visitor gets the last copy at once and a new
- * one is fetched behind the visit). When YouTube cannot be reached and no copy
- * is held yet, the page shows CURATED instead of an error.
- */
+/** The feed, read at most once an hour (stale-while-revalidate.ts: a visitor gets the last copy at
+ *  once and a new one is fetched behind the visit). Fails when YouTube cannot be reached and no
+ *  copy is held yet. */
+function feedVideos(): Promise<MediaVideo[]> {
+  return cached("media:videos", loadFeed, {
+    ttlMs: MEDIA_FEED_TTL_MS,
+    maxStaleMs: 7 * 24 * 3_600_000,
+  });
+}
+
+/** The list for /media/video. When there is no feed, the page shows CURATED instead of an error. */
 export async function mediaVideos(): Promise<MediaVideo[]> {
   try {
-    return await cached("media:videos", loadFeed, {
-      ttlMs: MEDIA_FEED_TTL_MS,
-      maxStaleMs: 7 * 24 * 3_600_000,
-    });
+    return await feedVideos();
   } catch (err) {
     console.warn(`[media] YouTube feed unavailable, showing the curated list: ${err instanceof Error ? err.message : String(err)}`);
     return curatedVideos();
   }
+}
+
+/**
+ * The newest `n` uploads, for the home page. Empty when there is no feed: CURATED is not "the
+ * newest". The home page does not wait for YouTube longer than `waitMs`; a feed that comes later
+ * is there for the next visitor.
+ */
+export async function newestVideos(n: number, waitMs = 1_500): Promise<MediaVideo[]> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const late = new Promise<MediaVideo[]>((done) => {
+    timer = setTimeout(() => done([]), waitMs);
+  });
+  const feed = feedVideos().catch(() => []);
+  return (await Promise.race([feed, late]).finally(() => clearTimeout(timer))).slice(0, n);
+}
+
+/** The video's own page on YouTube. */
+export function watchUrl({ youtubeId, shape }: MediaVideo): string {
+  return shape === "vertical"
+    ? `https://www.youtube.com/shorts/${youtubeId}`
+    : `https://www.youtube.com/watch?v=${youtubeId}`;
+}
+
+/**
+ * The cover the owner designed, as YouTube keeps it. YouTube has no upright picture of it: every
+ * size is wide, with the upright cover whole in the middle, so an upright box with object-cover
+ * shows the cover (405x720 of hq720, 270x480 of sddefault). A 5:9 box and not 9:16: exactly at the
+ * cover's edge a dark line of what lies beside it shows. `oar2.jpg` is upright but is a
+ * frame of the video, not the cover. sddefault has black bars around a wide video, hq720 has none.
+ */
+export function coverUrl({ youtubeId, shape }: MediaVideo, size: "small" | "large"): string {
+  const name = size === "small" && shape === "vertical" ? "sddefault" : "hq720";
+  return `https://i.ytimg.com/vi/${youtubeId}/${name}.jpg`;
 }

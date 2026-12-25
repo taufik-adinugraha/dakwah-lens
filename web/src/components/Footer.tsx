@@ -111,6 +111,7 @@ export async function Footer() {
               <FooterLink href="/kitab">{tNav("kitab")}</FooterLink>
               <FooterLink href="/discussions">{tNav("discussions")}</FooterLink>
               <FooterLink href="/doa">{tNav("doa")}</FooterLink>
+              <FooterLink href="/media">{tNav("media_library")}</FooterLink>
               {/* Belajar is a separate app (plain <a>, full page load). The
                   list is indexed in Indonesian only and must be linked by
                   page (`?hal=1`): the bare /kosakata redirects to the

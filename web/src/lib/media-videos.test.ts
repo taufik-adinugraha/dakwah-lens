@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  coverUrl,
   CURATED,
   FEED_SIZE,
   type FeedEntry,
@@ -9,7 +10,9 @@ import {
   mediaVideos,
   mergeVideos,
   mondayWib,
+  newestVideos,
   parseFeed,
+  watchUrl,
 } from "@/lib/media-videos";
 import { clearCache } from "@/lib/stale-while-revalidate";
 
@@ -184,5 +187,46 @@ describe("mediaVideos", () => {
     clearCache();
     vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 404 })));
     expect((await mediaVideos()).length).toBe(CURATED.length);
+  });
+});
+
+describe("newestVideos (the home page)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    clearCache();
+  });
+
+  it("is the feed's first few", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(FEED, { status: 200 })));
+    expect((await newestVideos(2)).map((v) => v.youtubeId)).toEqual(["AAAAAAAAAA1", "BBBBBBBBBB2"]);
+  });
+
+  it("is empty without the feed: the curated list is not the newest", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("network down"); }));
+    expect(await newestVideos(4)).toEqual([]);
+  });
+
+  it("does not hold the page for a slow YouTube, and has the feed for the next visitor", async () => {
+    let answer: (r: Response) => void = () => {};
+    vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>((done) => { answer = done; })));
+    expect(await newestVideos(4, 5)).toEqual([]);
+    answer(new Response(FEED, { status: 200 }));
+    expect(await newestVideos(4)).toHaveLength(3);
+  });
+});
+
+describe("a video's addresses", () => {
+  const upright = { youtubeId: "AAAAAAAAAA1", title: "", blurb: "", shape: "vertical" as const };
+  const wide = { ...upright, shape: "wide" as const };
+
+  it("a Short opens as a Short, a wide video on its watch page", () => {
+    expect(watchUrl(upright)).toBe("https://www.youtube.com/shorts/AAAAAAAAAA1");
+    expect(watchUrl(wide)).toBe("https://www.youtube.com/watch?v=AAAAAAAAAA1");
+  });
+
+  it("the small cover never has black bars: a wide video takes the size without them", () => {
+    expect(coverUrl(upright, "small")).toBe("https://i.ytimg.com/vi/AAAAAAAAAA1/sddefault.jpg");
+    expect(coverUrl(upright, "large")).toBe("https://i.ytimg.com/vi/AAAAAAAAAA1/hq720.jpg");
+    expect(coverUrl(wide, "small")).toBe("https://i.ytimg.com/vi/AAAAAAAAAA1/hq720.jpg");
   });
 });
