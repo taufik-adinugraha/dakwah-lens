@@ -42,6 +42,11 @@ declare module "@auth/core/jwt" {
 const googleConfigured =
   !!process.env.GOOGLE_CLIENT_ID && !!process.env.GOOGLE_CLIENT_SECRET;
 
+/** Accounts an admin has rejected or blocked can't sign in, and an open session ends. */
+function isShutOut(status: string): boolean {
+  return status === "blocked" || status === "rejected";
+}
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
   adapter: DrizzleAdapter(db, {
     usersTable: schema.users,
@@ -114,6 +119,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           // signinAction reroutes there.
           throw new CredentialsSignin("email_unverified");
         }
+        if (isShutOut(user.status)) throw new CredentialsSignin("account_blocked");
 
         return {
           id: user.id,
@@ -143,10 +149,12 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           : adminEmail && email === adminEmail
             ? "admin"
             : null;
-      if (!targetRole) return;
+      // An account needs no approval by an admin (2026-12-26: approval only ever opened the custom
+      // briefings). Google has confirmed the address, so the account is active at once; an account
+      // with a password becomes active when its email is confirmed (verifyEmailAction).
       await db
         .update(schema.users)
-        .set({ status: "approved", role: targetRole })
+        .set({ status: "approved", ...(targetRole && { role: targetRole }) })
         .where(eq(schema.users.email, email));
     },
   },
@@ -176,6 +184,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           .where(eq(schema.users.id, token.sub))
           .limit(1);
         if (fresh) {
+          // Null ends the session: "Block" in /admin/users shuts the account out everywhere.
+          if (isShutOut(fresh.status)) return null;
           token.status = fresh.status;
           token.role = fresh.role;
           token.onboarded = !!fresh.onboardedAt;

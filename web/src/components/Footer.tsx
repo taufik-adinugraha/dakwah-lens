@@ -1,10 +1,8 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 
-import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
 import { ATLAS_URL } from "@/lib/atlas";
-import { marketingSectionLink } from "@/lib/marketing-href";
 import { SOCIAL_ACCOUNTS, SOCIAL_ICON_PATHS } from "@/lib/social-accounts";
 import { I18nText } from "./I18nText";
 
@@ -26,17 +24,11 @@ const KOSAKATA_LIST_HREF = "/belajar/id/kosakata?hal=1";
  * nav layouts.
  */
 export async function Footer() {
-  const [t, tNav, session, locale] = await Promise.all([
+  const [t, tNav, locale] = await Promise.all([
     getTranslations("Footer"),
     getTranslations("Nav"),
-    auth(),
     getLocale(),
   ]);
-  const sectionLink = marketingSectionLink(
-    session?.user?.status === "approved",
-    locale,
-  );
-
   return (
     <footer className="relative mt-16 bg-[#161511] font-body text-white">
       <div className="mx-auto max-w-6xl px-6 py-14">
@@ -91,20 +83,9 @@ export async function Footer() {
             <div className="mt-4 flex flex-col gap-2.5 text-sm">
               {/* Static files under /atlas/ (Caddy), so a plain <a>. */}
               <a href={ATLAS_URL} className="w-fit text-white/75 transition hover:text-white">
-                Atlas Dunia Islam
+                {tNav("atlas")}
               </a>
-              <a
-                href={sectionLink("#insights")}
-                className="w-fit text-white/75 transition hover:text-white"
-              >
-                {tNav("insights")}
-              </a>
-              <a
-                href={sectionLink("#how-it-works")}
-                className="w-fit text-white/75 transition hover:text-white"
-              >
-                {tNav("how_it_works")}
-              </a>
+              <FooterLink href="/briefings">{tNav("dakwah_kit")}</FooterLink>
               <FooterLink href="/khutbah-kultum">
                 {tNav("khutbah_kultum")}
               </FooterLink>
@@ -123,8 +104,10 @@ export async function Footer() {
               >
                 {tNav("kosakata")}
               </a>
+              <FooterLink href="/how-it-works">{tNav("how_it_works")}</FooterLink>
+              {/* A plain <a>: the App Router does not scroll to an anchor on another page. */}
               <a
-                href={sectionLink("#donate")}
+                href={`/${locale}#donate`}
                 className="w-fit font-semibold text-emerald-300 transition hover:text-emerald-200"
               >
                 {tNav("donate")}

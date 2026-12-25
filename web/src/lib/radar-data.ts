@@ -4,7 +4,7 @@
  *
  * Why (2026-11-26): /radar took 5 to 10 s to open and /radar/youtube 16 s, the
  * same on a second visit seconds later. The pages ask for `revalidate = 300`,
- * but the locale layout reads the session cookie (PendingApprovalBanner →
+ * but the locale layout reads the session cookie (Header →
  * auth()), so every page renders on every request and that setting never
  * applies. /radar/<platform> counts every post the platform ever had, one query
  * after the other (the distinct-author count alone is ~7 s on YouTube). The

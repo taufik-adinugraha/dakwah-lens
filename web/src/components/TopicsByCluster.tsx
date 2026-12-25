@@ -3,21 +3,13 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Bell,
-  BookmarkPlus,
   ChevronRight,
-  Lock,
-  ScrollText,
-  Sparkles,
   TrendingDown,
   TrendingUp,
   X,
 } from "lucide-react";
 import clsx from "clsx";
 
-import { Link } from "@/i18n/navigation";
 import {
   CLUSTER_TONES,
   type DrilldownConfig,
@@ -277,40 +269,14 @@ function TopicModal({
           </div>
         </div>
 
-        <div className="border-t border-slate-100 bg-gradient-to-br from-slate-50 to-emerald-50/40 px-6 py-5">
-          <div className="flex items-center gap-2">
-            <Lock className="h-4 w-4 text-emerald-700" />
-            <p className="text-sm font-semibold text-slate-900">
-              {t("topic_signin_title")}
-            </p>
-          </div>
-          <p className="mt-1.5 text-pretty text-xs leading-relaxed text-slate-600">
-            {t("topic_signin_body")}
-          </p>
-
-          <ul className="mt-3 grid grid-cols-1 gap-1.5 text-xs sm:grid-cols-2">
-            <Perk icon={ScrollText} label={t("topic_signin_perk_daleel")} />
-            <Perk icon={Sparkles} label={t("topic_signin_perk_brief")} />
-            <Perk icon={BookmarkPlus} label={t("topic_signin_perk_watchlist")} />
-            <Perk icon={Bell} label={t("topic_signin_perk_alerts")} />
-          </ul>
-
-          <div className="mt-4 flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <button
-              type="button"
-              onClick={onClose}
-              className="text-xs font-medium text-slate-500 hover:text-slate-900"
-            >
-              {t("topic_close")}
-            </button>
-            <Link
-              href="/login"
-              className="group inline-flex h-10 items-center justify-center gap-1.5 rounded-full bg-slate-900 px-4 text-sm font-semibold text-white shadow transition hover:bg-slate-800"
-            >
-              {t("topic_signin_button")}
-              <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
-            </Link>
-          </div>
+        <div className="border-t border-slate-100 px-6 py-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="text-xs font-medium text-slate-500 hover:text-slate-900"
+          >
+            {t("topic_close")}
+          </button>
         </div>
       </div>
     </div>
@@ -347,20 +313,5 @@ function Stat({
       </p>
       <p className="text-[10px] text-slate-500">{hint}</p>
     </div>
-  );
-}
-
-function Perk({
-  icon: Icon,
-  label,
-}: {
-  icon: typeof ArrowUpRight;
-  label: string;
-}) {
-  return (
-    <li className="inline-flex items-center gap-1.5 text-slate-700">
-      <Icon className="h-3.5 w-3.5 text-emerald-600" />
-      {label}
-    </li>
   );
 }

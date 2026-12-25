@@ -64,7 +64,6 @@ describe("briefingListedSql", () => {
 const LISTING_USES: Array<[string, number]> = [
   ["./briefing-data.ts", 11],
   ["./discussions-data.ts", 1],
-  ["./dashboard-metrics.ts", 3],
   ["../app/[locale]/flyers/public/page.tsx", 3],
   ["../app/sitemap.ts", 1],
 ];
@@ -76,9 +75,9 @@ describe("every briefing listing applies the listing window", () => {
     expect(src.match(/briefingListedSql\(/g)?.length ?? 0).toBe(n);
   });
 
-  // The hub, the theme rooms and the landing page have no query of their own:
+  // The hub and the theme rooms have no query of their own:
   // they take the newest edition from one loader, which applies the rule.
-  it("the hub, the theme rooms and the landing page take the edition from getThemeBriefings", () => {
+  it("the hub and the theme rooms take the edition from getThemeBriefings", () => {
     const read = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
     expect(read("./briefing-data.ts")).toMatch(
       /newestEdition\(latest, BRIEFING_GROUPS\)\.filter\(\(b\) => isBriefingListed\(b\)\)/,
@@ -86,7 +85,6 @@ describe("every briefing listing applies the listing window", () => {
     for (const rel of [
       "../app/[locale]/briefings/page.tsx",
       "../app/[locale]/groups/[slug]/page.tsx",
-      "./landing-data.ts",
     ]) {
       expect(read(rel), rel).toMatch(/getThemeBriefings\(\)/);
       expect(read(rel), rel).not.toMatch(/FROM briefings|schema\.briefings/);

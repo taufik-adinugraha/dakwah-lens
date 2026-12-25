@@ -8,7 +8,7 @@ import {
   PageHeader,
   StatTile,
 } from "../_ui";
-import { BriefBars, DailyBars, HourlyBars, StackedBar } from "./Bars.client";
+import { DailyBars, HourlyBars, StackedBar } from "./Bars.client";
 import { VisitorSources } from "./VisitorSources";
 
 /**
@@ -93,6 +93,15 @@ const COUNTRY_COLORS: Record<string, string> = {
   unknown: "bg-slate-300",
 };
 
+const PART_LABELS: Record<string, string> = {
+  home: "Home page",
+  atlas: "Islamic World Atlas",
+  video: "Videos and media",
+  kit: "Da'wah material (briefings, khutbah, flyers, discussions)",
+  kitab: "Kitab & du'a",
+  other: "Other pages",
+};
+
 export default async function AnalyticsPage() {
   const [
     [{ sessions7d = 0 } = { sessions7d: 0 }],
@@ -101,24 +110,7 @@ export default async function AnalyticsPage() {
     topPaths,
     perDay,
     perHour,
-    // ── Brief generation metrics ──
-    [
-      { briefsTotal = 0, briefsReal = 0 } = { briefsTotal: 0, briefsReal: 0 },
-    ],
-    [
-      {
-        creatorsAll = 0,
-        avgPerCreatorAll = 0,
-      } = { creatorsAll: 0, avgPerCreatorAll: 0 },
-    ],
-    [
-      {
-        brief_success_7d: briefSuccess7d = 0,
-        brief_errors_7d: briefErrors7d = 0,
-      } = { brief_success_7d: 0, brief_errors_7d: 0 },
-    ],
-    briefsPerDay,
-    topCreators,
+    parts,
     localeSplit,
     countrySplit,
     regionSplit,
@@ -192,70 +184,26 @@ export default async function AnalyticsPage() {
     `) as unknown as Promise<
       Array<{ hour: string; hits: number; uniques: number }>
     >,
-    db
-      .select({
-        briefsTotal: sql<number>`COUNT(*)::int`,
-        // Only count "real" briefs (those backed by an LLM call); the
-        // placeholder rows are deterministic stubs from before instrumentation.
-        briefsReal: sql<number>`COUNT(*) FILTER (WHERE is_placeholder = false)::int`,
-      })
-      .from(schema.briefs),
-    db
-      .select({
-        creatorsAll: sql<number>`COUNT(DISTINCT user_id) FILTER (WHERE is_placeholder = false)::int`,
-        avgPerCreatorAll: sql<number>`COALESCE(
-          (COUNT(*) FILTER (WHERE is_placeholder = false))::float
-          / NULLIF(COUNT(DISTINCT user_id) FILTER (WHERE is_placeholder = false), 0),
-          0
-        )`,
-      })
-      .from(schema.briefs),
-    // 7-day brief-generation error rate. Successes come from `briefs`
-    // (real ones only, exclude placeholders); failures come from
-    // `brief_errors` which is populated by `generateBriefAction` on
-    // every error path. Error rate = errors / (errors + successes).
+    // Visits by part of the site: the same parts as the home page's doors. Belajar is a separate app
+    // that keeps its own anonymous counts, so it isn't in page_views.
     db.execute(sql`
       SELECT
-        (
-          SELECT COUNT(*)::int FROM briefs
-          WHERE is_placeholder = false
-            AND created_at >= now() - interval '7 days'
-        ) AS brief_success_7d,
-        (
-          SELECT COUNT(*)::int FROM brief_errors
-          WHERE created_at >= now() - interval '7 days'
-        ) AS brief_errors_7d
-    `) as unknown as Promise<
-      Array<{ brief_success_7d: number; brief_errors_7d: number }>
-    >,
-    db.execute(sql`
-      SELECT
-        DATE_TRUNC('day', created_at)::date AS day,
-        COUNT(*)::int AS briefs,
-        COUNT(DISTINCT user_id)::int AS creators
-      FROM briefs
-      WHERE is_placeholder = false
-        AND created_at >= now() - interval '14 days'
-      GROUP BY day
-      ORDER BY day
-    `) as unknown as Promise<
-      Array<{ day: string; briefs: number; creators: number }>
-    >,
-    db.execute(sql`
-      SELECT
-        u.id AS user_id,
-        COALESCE(u.name, u.email) AS label,
-        COUNT(b.id)::int AS briefs
-      FROM briefs b
-      JOIN users u ON u.id = b.user_id
-      WHERE b.is_placeholder = false
-        AND b.created_at >= now() - interval '30 days'
-      GROUP BY u.id, u.name, u.email
-      ORDER BY briefs DESC
-      LIMIT 8
-    `) as unknown as Promise<
-      Array<{ user_id: string; label: string; briefs: number }>
-    >,
+        CASE
+          WHEN path = '/' THEN 'home'
+          WHEN path ~ '^/atlas(/|$)' THEN 'atlas'
+          WHEN path ~ '^/media(/|$)' THEN 'video'
+          WHEN path ~ '^/(briefings|d|khutbah-kultum|flyers|m|discussions)(/|$)' THEN 'kit'
+          WHEN path ~ '^/(kitab|doa)(/|$)' THEN 'kitab'
+          ELSE 'other'
+        END AS part,
+        COUNT(*)::int AS hits,
+        COUNT(DISTINCT session_id)::int AS uniques
+      FROM page_views
+      WHERE occurred_at >= now() - interval '30 days'
+        AND ${EXCLUDE_PATHS}
+      GROUP BY part
+      ORDER BY uniques DESC, hits DESC
+    `) as unknown as Promise<Array<{ part: string; hits: number; uniques: number }>>,
     // Locale split — which language do real visitors prefer? Counts
     // DISTINCT sessions per locale across the last 7 days, excluding
     // /admin and /api so superadmin navigation doesn't dominate.
@@ -369,7 +317,7 @@ export default async function AnalyticsPage() {
     <>
       <PageHeader
         title="Web analytics"
-        subtitle="Page views, sessions, visitor sources and brief-generation activity — people only: /admin and bots are left out."
+        subtitle="Page views, sessions, visitor sources and which parts of the site are used. People only: /admin and bots are left out."
       />
 
       <HelpCallout>
@@ -669,6 +617,28 @@ export default async function AnalyticsPage() {
         <VisitorSources />
       </div>
 
+      <Card title="Parts of the site (30 days)" hint="Belajar Al-Qur'an keeps its own counts and isn't shown here">
+        {parts.length > 0 ? (
+          <ul className="space-y-3">
+            {parts.map((p) => (
+              <li key={p.part}>
+                <div className="flex items-baseline justify-between gap-3 text-sm">
+                  <span className="text-slate-800">{PART_LABELS[p.part] ?? p.part}</span>
+                  <span className="tabular-nums text-slate-500">
+                    {p.uniques.toLocaleString()} sessions · {p.hits.toLocaleString()} views
+                  </span>
+                </div>
+                <div className="mt-1 h-2 overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-full rounded-full bg-brand-500" style={{ width: `${(p.uniques / parts[0].uniques) * 100}%` }} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <EmptyState title="No views yet" hint="Browse the site once to see your first row." />
+        )}
+      </Card>
+
       <Card title="Top pages (7 days)" hint={`${topPaths.length} routes · /admin excluded`}>
         {Array.isArray(topPaths) && topPaths.length > 0 ? (
           <table className="w-full text-sm max-md:block max-md:overflow-x-auto">
@@ -699,106 +669,12 @@ export default async function AnalyticsPage() {
           <EmptyState title="No views yet" hint="Browse the site once to see your first row." />
         )}
       </Card>
-
-      {/* ─────────── Brief generation ─────────── */}
-      <section className="mt-10">
-        <h2 className="mb-3 text-base font-semibold tracking-tight text-slate-900 sm:text-lg">
-          Brief generation
-        </h2>
-        <p className="mb-4 text-xs text-slate-500">
-          Counts <strong>real</strong> briefs only (LLM-backed). Placeholder
-          briefs from before the API instrumentation are excluded.
-        </p>
-
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <StatTile
-            label="Briefs · all-time"
-            value={briefsReal.toLocaleString()}
-            hint={
-              briefsTotal !== briefsReal
-                ? `+${briefsTotal - briefsReal} placeholder`
-                : undefined
-            }
-          />
-          <StatTile
-            label="Total creators · all-time"
-            value={creatorsAll.toLocaleString()}
-          />
-          <StatTile
-            label="Avg briefs / creator"
-            value={
-              creatorsAll > 0
-                ? Number(avgPerCreatorAll).toFixed(1)
-                : "—"
-            }
-            hint="all-time, real only"
-            accent="brand"
-          />
-          <StatTile
-            label="Brief gen error rate · 7d"
-            value={
-              briefSuccess7d + briefErrors7d > 0
-                ? `${((briefErrors7d / (briefSuccess7d + briefErrors7d)) * 100).toFixed(1)}%`
-                : "—"
-            }
-            hint={
-              briefSuccess7d + briefErrors7d > 0
-                ? `${briefErrors7d} fail / ${briefSuccess7d + briefErrors7d} attempts`
-                : "no attempts in last 7d"
-            }
-            accent={
-              briefSuccess7d + briefErrors7d === 0
-                ? undefined
-                : briefErrors7d / (briefSuccess7d + briefErrors7d) >= 0.2
-                  ? "rose"
-                  : briefErrors7d / (briefSuccess7d + briefErrors7d) >= 0.05
-                    ? "amber"
-                    : "emerald"
-            }
-          />
-        </div>
-
-        <div className="mt-6 grid gap-4 lg:grid-cols-[2fr_1fr]">
-          <Card title="Briefs per day (last 14 days)">
-            {Array.isArray(briefsPerDay) && briefsPerDay.length > 0 ? (
-              <BriefBars rows={briefsPerDay} />
-            ) : (
-              <EmptyState
-                title="No briefs yet"
-                hint="Once an approved user generates a real brief, the bars light up here."
-              />
-            )}
-          </Card>
-
-          <Card title="Top creators (30d)" hint="real briefs only">
-            {Array.isArray(topCreators) && topCreators.length > 0 ? (
-              <ul className="space-y-1.5 text-sm">
-                {topCreators.map((c) => (
-                  <li
-                    key={c.user_id}
-                    className="flex items-center justify-between gap-2"
-                  >
-                    <span className="truncate text-slate-700">{c.label}</span>
-                    <span className="shrink-0 tabular-nums text-slate-500">
-                      {c.briefs}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-xs text-slate-500">
-                No real briefs generated in the last 30 days.
-              </p>
-            )}
-          </Card>
-        </div>
-      </section>
     </>
   );
 }
 
-// DailyBars + BriefBars moved to ./Bars.client.tsx — they're client
-// components now because of the hover-tooltip state. Server side just
+// DailyBars moved to ./Bars.client.tsx — it's a client
+// component now because of the hover-tooltip state. Server side just
 // hands them the data fetched above.
 
 /**

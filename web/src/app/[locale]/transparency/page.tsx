@@ -9,10 +9,8 @@ import {
   Scale,
 } from "lucide-react";
 
-import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
 import { db, schema } from "@/db";
-import { marketingSectionLink } from "@/lib/marketing-href";
 import { localeAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -34,15 +32,8 @@ export default async function TransparencyPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [t, session] = await Promise.all([
-    getTranslations("Transparency"),
-    auth(),
-  ]);
+  const t = await getTranslations("Transparency");
   const idLocale = locale === "id" ? "id-ID" : "en-US";
-  const donateHref = marketingSectionLink(
-    session?.user?.status === "approved",
-    locale,
-  )("#donate");
 
   // 2026-06-10: API usage is no longer counted in the public-facing
   // "total spend" + monthly breakdown — same scoping the admin Costs
@@ -164,7 +155,7 @@ export default async function TransparencyPage({
 
       <DonationsList donations={recentDonations} t={t} idLocale={idLocale} />
 
-      <ClosingCTA t={t} donateHref={donateHref} />
+      <ClosingCTA t={t} donateHref={`/${locale}#donate`} />
     </>
   );
 }

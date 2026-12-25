@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { and, desc, eq, ne } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { BookmarkCheck, ExternalLink } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import { auth } from "@/auth";
 import { db, schema } from "@/db";
 import { CitationShare } from "@/components/CitationShare";
+import { SAVED_KINDS, type SavedKind } from "@/lib/saved";
 
 export const dynamic = "force-dynamic";
 
@@ -40,36 +41,16 @@ export default async function SavedPage({
   const t = await getTranslations({ locale, namespace: "Saved" });
   const tInsights = await getTranslations({ locale, namespace: "Briefing" });
 
-  // Brief generation is admin-only while the feature is experimental
-  // (2026-05-23). Non-admin users can't reach the brief detail pages,
-  // so we hide the brief filter chip + brief items from the list.
-  const canAccessBriefs =
-    session.user.role === "admin" || session.user.role === "superadmin";
-
-  const allowedKinds = canAccessBriefs
-    ? ["kitab", "brief", "post"]
-    : ["kitab", "post"];
-
-  const kindFilter =
-    typeof sp.kind === "string" && allowedKinds.includes(sp.kind)
-      ? sp.kind
-      : null;
+  const kindFilter = SAVED_KINDS.find((k) => k === sp.kind) ?? null;
 
   const rows = await db
     .select()
     .from(schema.bookmarks)
     .where(
-      kindFilter
-        ? and(
-            eq(schema.bookmarks.userId, session.user.id),
-            eq(schema.bookmarks.kind, kindFilter),
-          )
-        : and(
-            eq(schema.bookmarks.userId, session.user.id),
-            // Drop brief bookmarks from the list view for non-admin
-            // users — the links would 302 to /briefings anyway.
-            ...(canAccessBriefs ? [] : [ne(schema.bookmarks.kind, "brief")]),
-          ),
+      and(
+        eq(schema.bookmarks.userId, session.user.id),
+        inArray(schema.bookmarks.kind, kindFilter ? [kindFilter] : [...SAVED_KINDS]),
+      ),
     )
     .orderBy(desc(schema.bookmarks.createdAt))
     .limit(200);
@@ -91,11 +72,7 @@ export default async function SavedPage({
           <KindChip
             href="/saved"
             label={t("kind_all")}
-            count={
-              counts.kitab +
-              (canAccessBriefs ? counts.brief : 0) +
-              counts.post
-            }
+            count={counts.kitab + counts.post}
             active={!kindFilter}
           />
           <KindChip
@@ -104,14 +81,6 @@ export default async function SavedPage({
             count={counts.kitab}
             active={kindFilter === "kitab"}
           />
-          {canAccessBriefs && (
-            <KindChip
-              href="/saved?kind=brief"
-              label={t("kind_brief")}
-              count={counts.brief}
-              active={kindFilter === "brief"}
-            />
-          )}
           <KindChip
             href="/saved?kind=post"
             label={t("kind_post")}
@@ -138,15 +107,6 @@ export default async function SavedPage({
                     locale={locale}
                   />
                 )}
-                {r.kind === "brief" && (
-                  <BriefSaveCard
-                    refId={r.refId}
-                    payload={r.payload as Record<string, string>}
-                    createdAt={r.createdAt}
-                    locale={locale}
-                    label={tInsights("posts_open_source")}
-                  />
-                )}
                 {r.kind === "post" && (
                   <PostSaveCard
                     payload={r.payload as Record<string, string | null>}
@@ -164,18 +124,13 @@ export default async function SavedPage({
   );
 }
 
-async function getKindCounts(
-  userId: string,
-): Promise<{ kitab: number; brief: number; post: number }> {
+async function getKindCounts(userId: string): Promise<Record<SavedKind, number>> {
   const all = await db
     .select({ kind: schema.bookmarks.kind })
     .from(schema.bookmarks)
     .where(eq(schema.bookmarks.userId, userId));
-  const c = { kitab: 0, brief: 0, post: 0 };
-  for (const r of all) {
-    if (r.kind in c) (c as Record<string, number>)[r.kind] += 1;
-  }
-  return c;
+  const count = (kind: SavedKind) => all.filter((r) => r.kind === kind).length;
+  return { kitab: count("kitab"), post: count("post") };
 }
 
 function KindChip({
@@ -244,47 +199,6 @@ function KitabSaveCard({
         translation={payload.translation ?? ""}
         citation={payload.citation ?? ""}
       />
-    </>
-  );
-}
-
-function BriefSaveCard({
-  refId,
-  payload,
-  createdAt,
-  locale,
-  label,
-}: {
-  refId: string;
-  payload: Record<string, string>;
-  createdAt: Date;
-  locale: string;
-  label: string;
-}) {
-  return (
-    <>
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-2 py-0.5 font-semibold uppercase tracking-wider text-brand-700">
-          <BookmarkCheck className="h-3 w-3" /> brief
-        </span>
-        <span className="text-slate-400">
-          {new Date(createdAt).toLocaleDateString(locale, {
-            timeZone: "Asia/Jakarta",
-          })}
-        </span>
-      </div>
-      <p className="mt-2 text-sm font-semibold text-slate-900">
-        {payload.topic_title}
-      </p>
-      <p className="mt-0.5 text-xs text-slate-500">
-        {payload.segment} · {payload.tone}
-      </p>
-      <Link
-        href={`/briefs/${refId}`}
-        className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-700 hover:underline"
-      >
-        {label} <ExternalLink className="h-3 w-3" />
-      </Link>
     </>
   );
 }

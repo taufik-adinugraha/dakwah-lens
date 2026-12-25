@@ -21,14 +21,15 @@
  *  - Two material changes on the same day — append `b`, `c`, ….
  */
 
-export const TERMS_VERSION = "2026-05-19";
+export const TERMS_VERSION = "2026-12-26";
 
 /** Display date in ISO; the page renders it via Intl.DateTimeFormat for
  *  the locale's natural format. Keep in sync with TERMS_VERSION's base
  *  date — they only diverge when you append a same-day suffix. */
-export const TERMS_UPDATED_AT = new Date("2026-05-19T00:00:00Z");
+export const TERMS_UPDATED_AT = new Date("2026-12-26T00:00:00Z");
 
 /** One-sentence summary of what changed. Used as the default email
  *  subject / banner copy so the admin doesn't have to write from scratch.
  *  Empty string allowed for the initial/baseline version. */
-export const TERMS_CHANGELOG = "";
+export const TERMS_CHANGELOG =
+  "Custom briefings and the Flyer Builder have closed; an account now keeps your saved items and discussions, and the weekly briefings stay free and open to everyone.";

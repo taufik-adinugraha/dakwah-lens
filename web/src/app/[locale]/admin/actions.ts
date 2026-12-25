@@ -173,9 +173,9 @@ export async function demoteToUserAction(formData: FormData): Promise<void> {
  * Permanent removal
  *
  * Hard-deletes the user row. The FK chain (accounts.userId,
- * sessions.userId, briefs.userId, etc.) is configured with
+ * sessions.userId, bookmarks.userId, etc.) is configured with
  * onDelete: "cascade", so the user's OAuth links, active sessions,
- * and generated briefs all go with them. Notifies the user by email
+ * and saved items all go with them. Notifies the user by email
  * before the delete fires so the address is still readable.
  *
  * Use sparingly — block (reversible) or reject (status flip) is
@@ -252,14 +252,14 @@ function removalEmailHtml(
     greeting: `Assalamu'alaikum, ${escapeHtml(greetingName)}.`,
     heading: "Akun Anda telah dihapus",
     paragraphs: [
-      `Akun Anda di Dakwah-Lens (<strong>${escapeHtml(email)}</strong>) telah dihapus oleh administrator. Semua kajian dan data akun Anda ikut terhapus.`,
+      `Akun Anda di Dakwah-Lens (<strong>${escapeHtml(email)}</strong>) telah dihapus oleh administrator. Semua simpanan dan data akun Anda ikut terhapus.`,
       "Bila Anda yakin ini kesalahan, silakan hubungi kami dan akan kami tinjau kembali.",
     ],
     cta: { label: "Hubungi kami", url: contactUrl },
     secondary: {
       heading: "English",
       paragraphs: [
-        `Your Dakwah-Lens account (<strong>${escapeHtml(email)}</strong>) has been removed by an administrator. All briefs and account data have been deleted.`,
+        `Your Dakwah-Lens account (<strong>${escapeHtml(email)}</strong>) has been removed by an administrator. Your saved items and account data have been deleted.`,
         `If you believe this was a mistake, please <a href="${contactUrl}" style="color:#047857;font-weight:600;">contact us</a> and we'll review.`,
       ],
     },
@@ -273,13 +273,13 @@ function removalEmailText(
 ): string {
   return `Assalamu'alaikum, ${greetingName}.
 
-Akun Anda di Dakwah-Lens (${email}) telah dihapus oleh administrator. Semua brief dan data akun Anda ikut terhapus.
+Akun Anda di Dakwah-Lens (${email}) telah dihapus oleh administrator. Semua simpanan dan data akun Anda ikut terhapus.
 
 Bila Anda yakin ini kesalahan, silakan hubungi kami di ${contactUrl} dan kami akan tinjau.
 
 ---
 
-Your Dakwah-Lens account has been removed by an administrator. All briefs and account data have been deleted. If you believe this was a mistake, please contact us at ${contactUrl}.
+Your Dakwah-Lens account has been removed by an administrator. Your saved items and account data have been deleted. If you believe this was a mistake, please contact us at ${contactUrl}.
 
 — Tim Dakwah-Lens`;
 }

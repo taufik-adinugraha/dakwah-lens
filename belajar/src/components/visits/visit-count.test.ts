@@ -215,13 +215,13 @@ describe("optOutRequest: leaving a browser out of the counts", () => {
   });
 });
 
-describe("the homepage button's tag", () => {
-  const web = join(__dirname, "..", "..", "..", "..", "web", "src", "components", "landing", "Hero.tsx");
+describe("the tag of the homepage's Belajar section", () => {
+  const web = join(__dirname, "..", "..", "..", "..", "web", "src", "components", "landing", "BelajarWords.tsx");
   // Checked where the repo is complete (CI checks out all of it), like the logo test in header-menu.test.ts.
-  it.skipIf(!existsSync(web))("is the one Belajar looks for", () => {
-    const hero = readFileSync(web, "utf8");
-    const link = /href=\{`\/belajar\/\$\{locale\}\?([^`]+)`\}\s+data-hero-belajar/.exec(hero)?.[1];
-    expect(link).toBeTruthy();
-    expect(Object.fromEntries(new URLSearchParams(link))).toEqual(HERO_UTM);
+  it.skipIf(!existsSync(web))("is the one Belajar looks for, on both buttons", () => {
+    const source = readFileSync(web, "utf8");
+    const tag = /const TAG = "([^"]+)";/.exec(source)?.[1];
+    expect(Object.fromEntries(new URLSearchParams(tag))).toEqual(HERO_UTM);
+    expect(source.match(/href=\{`\/belajar\/[^`?]*\?\$\{TAG\}`\}/g)).toHaveLength(2);
   });
 });

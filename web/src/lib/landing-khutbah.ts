@@ -7,8 +7,11 @@ import { BRIEFING_GROUPS, briefingSlug, extractDeliverableSection } from "@/lib/
 import { EDITION_WINDOW_HOURS } from "@/lib/briefing-edition";
 import { briefingListedSql } from "@/lib/briefing-listing";
 import { sectionTitle } from "@/lib/khutbah-kultum";
-import { LANDING_TTL_MS } from "@/lib/landing-data";
 import { cached } from "@/lib/stale-while-revalidate";
+
+/** How long the titles are kept before they are read again. A briefing is saved a few times a week,
+ *  so an hour is invisible to a visitor. */
+const LANDING_TTL_MS = 60 * 60 * 1000;
 
 /** The home page names at most this many khutbah; the rest are in /khutbah-kultum. */
 const MAX_KHUTBAH = 5;
@@ -59,8 +62,8 @@ async function loadWeekKhutbah(): Promise<WeekKhutbah[]> {
   );
 }
 
-/** Kept for as long as the page's other figures (landing-data.ts): the query reads whole briefings.
- *  Without a database the page still opens, without a khutbah on it. */
+/** Kept for an hour, because the query reads whole briefings; instrumentation.ts asks once at boot,
+ *  so the first visit after a deploy doesn't wait for it. Without a database the page still opens, without a khutbah on it. */
 export async function getWeekKhutbah(): Promise<WeekKhutbah[]> {
   try {
     return await cached("landing:khutbah", loadWeekKhutbah, { ttlMs: LANDING_TTL_MS });

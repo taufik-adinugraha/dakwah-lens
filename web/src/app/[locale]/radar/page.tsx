@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 // `revalidate` alone never cached this page: the locale layout reads the
-// session cookie (PendingApprovalBanner → auth()), which renders every page
+// session cookie (Header → auth()), which renders every page
 // per request. The figures are kept in lib/radar-data.ts instead (15 min,
 // rebuilt behind a visit, loaded at boot). Measured 2026-11-26: 5-10 s per
 // visit before. The export stays for the day the layout stops being dynamic.

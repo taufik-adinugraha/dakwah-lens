@@ -5,12 +5,10 @@ import { useTranslations } from "next-intl";
 import {
   BookmarkCheck,
   ChevronDown,
-  LayoutDashboard,
+  GraduationCap,
   LogOut,
   MessagesSquare,
-  ScrollText,
   ShieldCheck,
-  Sparkles,
   UserCircle2,
 } from "lucide-react";
 import clsx from "clsx";
@@ -21,14 +19,11 @@ import { signOutAction } from "@/app/auth-actions";
 type Props = {
   email: string;
   name?: string | null;
-  status: string;
   role: string;
 };
 
-export function UserMenu({ email, name, status, role }: Props) {
+export function UserMenu({ email, name, role }: Props) {
   const t = useTranslations("Nav");
-  const tAuth = useTranslations("Auth");
-  const tBriefs = useTranslations("Briefs");
   const tAdmin = useTranslations("Admin");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -57,7 +52,6 @@ export function UserMenu({ email, name, status, role }: Props) {
     .map((s) => s[0]?.toUpperCase() ?? "")
     .join("");
 
-  const approved = status === "approved";
   const isAdmin = role === "admin" || role === "superadmin";
   const isSuperadmin = role === "superadmin";
 
@@ -94,57 +88,30 @@ export function UserMenu({ email, name, status, role }: Props) {
               {name ?? email.split("@")[0]}
             </p>
             <p className="mt-0.5 truncate text-xs text-slate-500">{email}</p>
-            <div className="mt-2 flex flex-wrap items-center gap-1">
-              <StatusPill status={status} />
-              {role !== "user" && <RolePill role={role} />}
-            </div>
+            {role !== "user" && (
+              <div className="mt-2">
+                <RolePill role={role} />
+              </div>
+            )}
           </div>
 
           <div className="p-1.5">
-            {approved && (
-              <>
-                <Link
-                  href="/dashboard"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
-                >
-                  <LayoutDashboard className="h-4 w-4 text-brand-600" />
-                  Dashboard
-                </Link>
-                <Link
-                  href="/saved"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
-                >
-                  <BookmarkCheck className="h-4 w-4 text-brand-600" />
-                  {t("saved")}
-                </Link>
-              </>
-            )}
-            {/* Brief creation is admin-only while the feature is
-                experimental — non-admin approved users can still
-                reach /dashboard and /briefings but won't see entry
-                points to brief generation here. */}
-            {isAdmin && (
-              <>
-                <Link
-                  href="/briefs/new"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
-                >
-                  <Sparkles className="h-4 w-4 text-brand-600" />
-                  {tBriefs("list_create")}
-                </Link>
-                <Link
-                  href="/briefs"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
-                >
-                  <ScrollText className="h-4 w-4 text-brand-600" />
-                  {tBriefs("nav_my_briefs")}
-                </Link>
-              </>
-            )}
+            <Link
+              href="/dashboard"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
+            >
+              <GraduationCap className="h-4 w-4 text-brand-600" />
+              {t("dashboard")}
+            </Link>
+            <Link
+              href="/saved"
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
+            >
+              <BookmarkCheck className="h-4 w-4 text-brand-600" />
+              {t("saved")}
+            </Link>
             {isAdmin && (
               <Link
                 href="/admin/users"
@@ -175,16 +142,6 @@ export function UserMenu({ email, name, status, role }: Props) {
                 System
               </Link>
             )}
-            {!approved && (
-              <Link
-                href="/briefings"
-                onClick={() => setOpen(false)}
-                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
-              >
-                <Sparkles className="h-4 w-4 text-brand-600" />
-                {tAuth("pending_button")}
-              </Link>
-            )}
             <form action={signOutAction}>
               <button
                 type="submit"
@@ -198,20 +155,6 @@ export function UserMenu({ email, name, status, role }: Props) {
         </div>
       )}
     </div>
-  );
-}
-
-function StatusPill({ status }: { status: string }) {
-  const tone =
-    status === "approved"
-      ? "bg-emerald-50 text-emerald-700 ring-emerald-100"
-      : status === "pending"
-        ? "bg-amber-50 text-amber-700 ring-amber-100"
-        : "bg-rose-50 text-rose-700 ring-rose-100";
-  return (
-    <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ring-1 ${tone}`}>
-      {status}
-    </span>
   );
 }
 

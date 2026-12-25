@@ -6,12 +6,10 @@ import { z } from "zod";
 
 import { auth } from "@/auth";
 import { db, schema } from "@/db";
-
-const KINDS = ["kitab", "brief", "post"] as const;
-type Kind = (typeof KINDS)[number];
+import { SAVED_KINDS, type SavedKind } from "@/lib/saved";
 
 const ToggleSchema = z.object({
-  kind: z.enum(KINDS),
+  kind: z.enum(SAVED_KINDS),
   ref_id: z.string().trim().min(1).max(512),
   payload: z.record(z.string(), z.unknown()).default({}),
   note: z.string().trim().max(2000).optional(),
@@ -23,9 +21,9 @@ const ToggleSchema = z.object({
  * resulting state so the client can flip its icon without refetching.
  *
  * `payload` is a snapshot of the saved item — arabic+translation+
- * citation for a kitab hit, summary fields for a brief, text snippet
- * for a post. Stored on the bookmark row itself so saved items still
- * render if the original source is later deleted.
+ * citation for a kitab hit, text snippet for a post. Stored on the
+ * bookmark row itself so saved items still render if the original
+ * source is later deleted.
  */
 export async function toggleBookmark(
   input: z.infer<typeof ToggleSchema>,
@@ -78,7 +76,7 @@ export async function toggleBookmark(
  * Anonymous users get an empty map.
  */
 export async function getSavedFlags(
-  kind: Kind,
+  kind: SavedKind,
   refIds: string[],
 ): Promise<Record<string, boolean>> {
   if (refIds.length === 0) return {};

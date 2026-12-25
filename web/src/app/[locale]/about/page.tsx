@@ -4,9 +4,7 @@ import Image from "next/image";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowUpRight } from "lucide-react";
 
-import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
-import { marketingSectionLink } from "@/lib/marketing-href";
 import { localeAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -25,11 +23,7 @@ export default async function AboutPage({
 }: PageProps<"/[locale]/about">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, session] = await Promise.all([getTranslations("About"), auth()]);
-  const donateHref = marketingSectionLink(
-    session?.user?.status === "approved",
-    locale,
-  )("#donate");
+  const t = await getTranslations("About");
 
   return (
     <div className="relative isolate overflow-hidden bg-paper font-body">
@@ -39,7 +33,7 @@ export default async function AboutPage({
       <Supervisor t={t} />
       <Legacy t={t} />
       <Daleel t={t} />
-      <CTA t={t} donateHref={donateHref} />
+      <CTA t={t} donateHref={`/${locale}#donate`} />
     </div>
   );
 }

@@ -9,7 +9,7 @@ import {
 /**
  * Header strip with a month-picker dropdown + pagination controls.
  * Pure server-side rendering — selection navigates to a new URL with
- * the updated query string. Used by /briefs and /flyers/mine.
+ * the updated query string. Used by /flyers/public.
  */
 export function MonthPickerPager({
   baseHref,
@@ -21,11 +21,10 @@ export function MonthPickerPager({
   labels,
   extraParams,
 }: {
-  /** Path WITHOUT query string — e.g. "/briefs" or "/flyers/mine". The
-   *  picker preserves it and only swaps `?month=...&page=...`. */
-  baseHref: "/briefs" | "/flyers/mine" | "/flyers/public";
-  /** Distinct (year, month) tuples that have at least one row for this
-   *  user. Newest first. The "All time" option is always prepended. */
+  /** Path WITHOUT query string. The picker preserves it and only swaps
+   *  `?month=...&page=...`. */
+  baseHref: string;
+  /** Distinct (year, month) tuples that have at least one row. Newest first. The "All time" option is always prepended. */
   monthsAvailable: Array<{ year: number; month: number }>;
   selectedMonth: { year: number; month: number } | null;
   page: number;
@@ -43,7 +42,7 @@ export function MonthPickerPager({
     prev: string;
     next: string;
   };
-  /** Other active filters (e.g. type / source / topic) to PRESERVE across
+  /** Other active filters (e.g. type / topic) to PRESERVE across
    *  month-picker + pagination navigation. Falsy values are dropped. Without
    *  this, paging or switching month silently resets the active filter. */
   extraParams?: Record<string, string | undefined>;
