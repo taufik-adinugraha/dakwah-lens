@@ -55,7 +55,8 @@ export function LocaleSwitcher() {
             title={name}
             aria-label={`Switch to ${name}`}
             className={clsx(
-              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 transition",
+              // the ::after makes the tap area 44px high without a taller pill
+              "relative inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 transition after:absolute after:inset-x-0 after:-inset-y-2.5",
               active
                 ? "bg-forest text-paper shadow"
                 : "text-ink-muted hover:text-ink",

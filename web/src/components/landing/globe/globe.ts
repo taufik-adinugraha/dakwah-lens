@@ -62,7 +62,7 @@ export function placeState(p: GlobePlace, y: number): GlobeState | null {
   return null;
 }
 
-/** Captions need time to be read: large cities first, then whatever still fits at least
+/** Events need time to be seen: large cities first, then whatever still fits at least
  *  `gap` years away from the ones already chosen. */
 export function pickEvents(ev: GlobeEvent[], places: GlobePlace[], gap = 22): GlobeEvent[] {
   const big = new Set(places.filter((p) => p.g).map((p) => p.i));
@@ -94,8 +94,8 @@ export function pathAt(y: number): [number, number] {
   return [at(1), at(2)];
 }
 
-/** For how many years after its own year a caption stays. */
-const CAPTION_YEARS = 3;
+/** For how many years after an event the years pass slowly. */
+const EVENT_YEARS = 3;
 const D = Math.PI / 180;
 const HUE = ["#e0a83e", "#7fb56b", "#d4714a", "#46aaa2", "#b07ab0", "#d8c27a", "#6f9bd6"];
 const vec = (lo: number, la: number): [number, number, number] => {
@@ -124,21 +124,17 @@ type Land = { n: number; a: number; b: number; p: [number, number, number]; ar: 
 export type GlobeOptions = {
   /** square element; the two canvases are put in it and taken out again on destroy */
   stage: HTMLElement;
-  /** the strip of years, or null to leave it out */
-  strip: HTMLCanvasElement | null;
   data: GlobeData;
   earthUrl: string;
   /** no motion by itself (prefers-reduced-motion) */
   calm: boolean;
   onYear: (year: number) => void;
-  onEvent: (e: GlobeEvent | null) => void;
   onPlaying: (on: boolean) => void;
   onPick: (id: string) => void;
   /** the first full frame is on the canvas */
   onReady: () => void;
 };
 export type GlobeHandle = {
-  setYear: (y: number) => void;
   play: (on: boolean) => void;
   destroy: () => void;
 };
@@ -202,7 +198,7 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
   let lonOff = 0, latOff = 0, spin = 0, touched = -1e9, hold = 0, rewind: { from: number; t: number } | null = null;
   let m: number[] = [];
   let hits: [number, number, string][] = [];
-  let shown: GlobeEvent | null = null;
+  let eventYear = -Infinity;
   let raf = 0, prev = performance.now(), last = 0;
 
   const proj = (v: readonly number[]) => [
@@ -330,38 +326,6 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
     }
   }
 
-  /* the strip of years: every city is a bar, gold while its light is on */
-  const s2 = o.strip?.getContext("2d") ?? null;
-  const lane = new Map<string, number>(), ends: number[] = [];
-  for (const p of data.places.filter((q) => q.e == null && q.a != null).sort((a, b) => a.a! - b.a!)) {
-    let i = ends.findIndex((e) => e + 14 < p.a!);
-    if (i < 0) i = ends.push(0) - 1;
-    ends[i] = p.b ?? 1999;
-    lane.set(p.i, i);
-  }
-  let sw = 0, sh = 0;
-  function strip() {
-    if (!s2 || !o.strip || sw < 40) return;
-    const y = Math.round(year), h = (sh - 15) / ends.length, tx = (q: number) => 7 + ((q - YEAR_MIN) / (YEAR_MAX - YEAR_MIN)) * (sw - 14);
-    s2.setTransform(dpr, 0, 0, dpr, 0, 0); s2.clearRect(0, 0, sw, sh);
-    for (const p of data.places) {
-      const i = lane.get(p.i);
-      if (i == null) continue;
-      const on = !!placeState(p, y)?.on, cut = [p.a!, ...(p.q ?? []).flat(), p.b ?? YEAR_MAX + 6];
-      s2.globalAlpha = on ? 1 : 0.3; s2.fillStyle = on ? "#b07a14" : "#0e5a3c";
-      for (let j = 0; j < cut.length; j += 2) {
-        const x = tx(cut[j]), e = Math.min(sw, tx(cut[j + 1]));
-        s2.fillRect(x, i * h + 0.5, Math.max(2, e - x - 1), Math.max(1.5, h - 1.5));
-      }
-    }
-    s2.globalAlpha = 1; s2.fillStyle = "#1b1a17"; s2.fillRect(tx(year) - 1, 0, 2, sh - 14);
-    s2.fillStyle = "#5c5a52"; s2.font = `11.5px ${sans}`; s2.textBaseline = "alphabetic";
-    for (let q = 600; q <= YEAR_MAX; q += sw < 420 ? 300 : 100) {
-      const w = s2.measureText(String(q)).width;
-      s2.fillText(String(q), Math.max(0, Math.min(sw - w, tx(q) - w / 2)), sh - 1);
-    }
-  }
-
   const setYear = (y: number) => {
     year = Math.max(YEAR_MIN, Math.min(YEAR_MAX, y));
     dirty = true;
@@ -369,12 +333,6 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
     if (n === lastYear) return;
     lastYear = n;
     o.onYear(n);
-  };
-  const say = (e: GlobeEvent | null) => { if (e !== shown) { shown = e; o.onEvent(e); } };
-  const nearest = (y: number) => {
-    let b: GlobeEvent | null = null;
-    for (const e of data.ev) if (e[0] <= y && y - e[0] <= CAPTION_YEARS) b = e;
-    return b;
   };
   const setPlaying = (on: boolean) => { if (on !== playing) { playing = on; o.onPlaying(on); } };
 
@@ -392,15 +350,13 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
         if (u >= 1) rewind = null;
       } else if (year >= YEAR_MAX) {
         hold += dt;
-        if (hold > 3) { hold = 0; rewind = { from: YEAR_MAX, t: 0 }; say(null); }
+        if (hold > 3) { hold = 0; rewind = { from: YEAR_MAX, t: 0 }; }
       } else {
-        // Time nearly stands still while a line can be read: a caption never stays on for
-        // more than a few years, or "1295, Baghdad runtuh" would be wrong history.
+        // Time nearly stands still at an event (a city lights up or goes dark), long enough to see it.
         const y0 = year;
-        setYear(year + dt * (shown && year - shown[0] < CAPTION_YEARS ? CAPTION_YEARS / 2.6 : 15));
+        setYear(year + dt * (year >= eventYear && year - eventYear < EVENT_YEARS ? EVENT_YEARS / 2.6 : 15));
         const e = events.find((q) => q[0] > y0 && q[0] <= year);
-        if (e) { say(e); setYear(e[0]); }
-        else if (shown && (year < shown[0] || year - shown[0] >= CAPTION_YEARS)) say(null);
+        if (e) { eventYear = e[0]; setYear(eventYear); }
       }
     }
     if (spin) { lonOff += spin * dt; spin *= Math.pow(0.03, dt); if (Math.abs(spin) < 0.5) spin = 0; dirty = true; }
@@ -412,10 +368,8 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
       dirty = true;
     }
     if (dirty || (!o.calm && now - last > 70)) {
-      const wasDirty = dirty;
       last = now; dirty = false;
       draw(now);
-      if (wasDirty) strip();
       if (!ready && textured) { ready = true; o.onReady(); }
     }
   }
@@ -459,11 +413,10 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
     size = Math.min(o.stage.clientWidth, o.stage.clientHeight); dpr = Math.min(2, window.devicePixelRatio || 1);
     for (const c of [ball, map]) { c.width = c.height = Math.round(size * dpr); }
     R = size * 0.47; cx = cy = size / 2;
-    if (o.strip) { sw = o.strip.clientWidth; sh = o.strip.clientHeight; o.strip.width = Math.round(sw * dpr); o.strip.height = Math.round(sh * dpr); }
     dirty = true;
   };
   const ro = new ResizeObserver(measure);
-  ro.observe(o.stage); if (o.strip) ro.observe(o.strip);
+  ro.observe(o.stage);
   const io = new IntersectionObserver((q) => { seen = q[q.length - 1].isIntersecting; prev = performance.now(); }, { rootMargin: "80px" });
   io.observe(o.stage);
   void document.fonts?.ready.then(() => { dirty = true; });
@@ -484,11 +437,10 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
   img.src = o.earthUrl;
 
   measure(); setYear(YEAR_START);
-  if (o.calm) say(nearest(YEAR_START)); else setPlaying(true);
+  if (!o.calm) setPlaying(true);
   raf = requestAnimationFrame(tick);
 
   return {
-    setYear: (y) => { setPlaying(false); rewind = null; setYear(y); say(nearest(Math.round(year))); touched = performance.now(); },
     play: (on) => { if (on && year >= YEAR_MAX) setYear(YEAR_MIN); hold = 0; rewind = null; setPlaying(on); },
     destroy: () => {
       alive = false; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect();
