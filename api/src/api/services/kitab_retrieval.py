@@ -137,7 +137,7 @@ def _looks_like_supplication(arabic: str) -> bool:
 
 # Universal, recitable, flyer-eligible du'a used as a FLOOR for the du'a
 # pool: theme-biased embedding frequently returns only command/principle
-# ayat for a theme (justice, riba, leadership…), leaving slot 5/6
+# ayat for a theme (justice, riba, leadership…), leaving card 6
 # ("Doa Pekan Ini") with no actual supplication to cite. We top the pool
 # up from this set so a recitable du'a is ALWAYS available. (Root fix
 # 2026-06-25 after the operator caught 6 "Doa" flyers citing command ayat.)
@@ -1988,8 +1988,8 @@ def retrieve_dua(
 
     Returns the same DaleelRef shape as `retrieve_daleel`. The pool
     is meant to be passed to the LLM as an ADHKAR_POOL alongside the
-    regular thematic DALEEL_POOL, and the Pesan Flyer 5 + 6 paragraphs
-    are instructed to cite from this pool.
+    regular thematic DALEEL_POOL, and the Pesan Flyer 6 paragraph
+    is instructed to cite from this pool.
     """
     if not theme.strip():
         return []
@@ -1997,7 +1997,7 @@ def retrieve_dua(
     parts = [
         f"doa, dzikir, dan ibadah sunnah tentang {theme}",
         "memohon kepada Allah, dzikir pagi dan petang, perlindungan, hidayah, ampunan, tazkiyatun nafs",
-        # Sunnah practice hadith — Flyer 5 (Ajakan Sunnah) needs the
+        # Sunnah practice hadith — the kultum and kajian need the
         # hadith that ESTABLISHES the practice (Arafah / Tarwiyah /
         # Asyura / Senin-Kamis fasting, sedekah pagi, sholat Dhuha,
         # qiyamul lail, baca Surat Al-Kahfi Jumat, dll.) — not only
@@ -2081,7 +2081,7 @@ def retrieve_dua(
                     citation=normalized.get("citation"),
                 )
                 continue
-            # Harakat gate — du'a in Pesan Flyer 5 + 6 is meant to be
+            # Harakat gate — the du'a in Pesan Flyer 6 is meant to be
             # READ ALOUD by the audience. Without harakat the text
             # can't be pronounced by non-Arabs, defeating the purpose
             # of the flyer. Riyad as-Salihin entries are seeded
@@ -2102,7 +2102,7 @@ def retrieve_dua(
     result = all_hits[:limit]
 
     # Du'a FLOOR: guarantee the pool carries actual recitable supplications
-    # for slot 5/6, not just harakat'd command verses. Top up from the
+    # for card 6, not just harakat'd command verses. Top up from the
     # canonical set (exact-citation refetch) until we have at least
     # _MIN_DUA_SUPPLICATIONS — but only when the theme-biased retrieval
     # came up short, so on-theme du'a still win when they exist.

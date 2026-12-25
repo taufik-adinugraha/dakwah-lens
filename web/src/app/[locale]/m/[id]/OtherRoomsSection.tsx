@@ -34,11 +34,9 @@ export async function OtherRoomsSection({
   locale: string;
 }) {
   const t = await getTranslations("OtherRooms");
-  // 13 = the 14 weekly theme groups minus the current room. (Was 8 — a
-  // legacy cap from before the 4-segment → 14-group migration, which left
-  // the rail showing only ~half the week's other rooms.) The query orders
-  // by generated_at DESC over a 90-day window, so the 13 newest are this
-  // week's siblings; older editions don't bleed in.
+  // At most 13, newest first: this week's other rooms lead. An edition has
+  // five themes from 31 December 2026 (14 before), so last week's rooms
+  // follow while they are still listed; every card carries its date.
   const rooms = await getOtherMahasiswaRooms(currentSlug, 13);
   if (rooms.length === 0) return null;
 

@@ -5,9 +5,9 @@ import { ArrowRight, CirclePlay, Info } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 
-// Always render on demand — this page queries `insights_summaries` for
-// each of 5 segments via getAllLatestBriefings(). Static pre-rendering
-// at `next build` time has no DB available and would fail.
+// Always render on demand — this page queries `briefings` through
+// getThemeBriefings(). Static pre-rendering at `next build` time has no DB
+// available and would fail.
 export const dynamic = "force-dynamic";
 import { auth } from "@/auth";
 import { eq } from "drizzle-orm";
@@ -16,20 +16,21 @@ import { BriefingsGrid } from "@/components/BriefingsGrid";
 import { localeAlternates } from "@/lib/seo";
 import { DigestOptInPrompt } from "@/components/DigestOptInPrompt";
 import {
-  getAllLatestBriefings,
   getGroupVolumes7d,
   getLatestFiqhBriefing,
   getLatestNationalBriefing,
   getLatestOccasionBriefing,
   getLatestTafsirBriefing,
+  getThemeBriefings,
 } from "@/lib/briefing-data";
 import { WatchedRoomsNudge } from "./WatchedRoomsNudge";
 
 /**
  * /briefings — the briefings hub.
  *
- * The page is intentionally minimal: a small hero, the 5 weekly
- * briefings as a grid (the actual product), an optional digest opt-in
+ * The page is intentionally minimal: a small hero, the newest weekly
+ * edition as a grid (the actual product) with the other monitored themes
+ * as number lines below it, an optional digest opt-in
  * for signed-in users, an "Explore raw data" link to /radar
  * (where the trending/sentiment/category/per-platform widgets live),
  * and a footer CTA for anonymous visitors.
@@ -64,9 +65,9 @@ export default async function InsightsPage({
   // why they got bounced (was previously silent, see audit 2026-05-26).
   const showBriefsAdminNotice = sp.notice === "briefs-admin-only";
 
-  const [briefings, volumes, occasion, fiqh, tafsir, national, session] =
+  const [themeBriefings, volumes, occasion, fiqh, tafsir, national, session] =
     await Promise.all([
-      getAllLatestBriefings(),
+      getThemeBriefings(),
       getGroupVolumes7d(),
       getLatestOccasionBriefing(),
       getLatestFiqhBriefing(),
@@ -134,7 +135,8 @@ export default async function InsightsPage({
       <WatchedRoomsNudge />
 
       <BriefingsGrid
-        briefings={briefings}
+        edition={themeBriefings.edition}
+        latest={themeBriefings.latest}
         volumes={volumes}
         occasion={occasion}
         fiqh={fiqh}

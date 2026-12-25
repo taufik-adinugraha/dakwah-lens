@@ -3,7 +3,12 @@ import "server-only";
 import { and, count, eq, sql } from "drizzle-orm";
 
 import { db, schema } from "@/db";
-import { briefingListedSql } from "@/lib/briefing-listing";
+import {
+  getGroupVolumes7d,
+  getThemeBriefings,
+  themesByVolume,
+  type ThemeBriefing,
+} from "@/lib/briefing-data";
 import { cached } from "@/lib/stale-while-revalidate";
 
 /** How long the landing page's figures are kept before they are read again.
@@ -15,20 +20,19 @@ import { cached } from "@/lib/stale-while-revalidate";
 export const LANDING_TTL_MS = 60 * 60 * 1000;
 
 /** Lightweight rows for the landing "live Insights preview" — the
- *  redesign's proof that the product is real: latest briefing per
- *  theme_group (newest few) + the busiest live discussion topics. Kept
- *  deliberately skinny (no summary markdown) so the landing stays
- *  fast; the heavy lifting lives on /briefings.
+ *  redesign's proof that the product is real: the newest edition's
+ *  briefings + the busiest live discussion topics. Kept deliberately
+ *  skinny (no summary markdown) so the landing stays fast; the heavy
+ *  lifting lives on /briefings.
  *
  *  Note the vocabulary split this project keeps strict: a "theme" (aka
- *  theme_group) is one of the 14 fixed briefing categories; a "topic" is
+ *  theme_group) is one of the 14 fixed theme categories; a "topic" is
  *  a reclustered discussion cluster from the `topics` table (e.g. "TPPU
  *  Febrie Adriansyah"). The busiest-list below is TOPICS, not themes. */
-export type LandingBriefing = {
-  id: string;
-  themeGroup: string;
-  generatedAt: Date;
-};
+export type LandingBriefing = ThemeBriefing;
+
+/** One weekly edition. */
+const LANDING_BRIEFINGS = 5;
 
 export type LandingTopic = {
   label: string;
@@ -83,34 +87,9 @@ async function loadCoverage(): Promise<LandingCoverage> {
 }
 
 async function loadInsights(): Promise<LandingInsights> {
-  const [briefingRows, topicRows] = await Promise.all([
-    // Latest briefing per theme_group, ranked by that group's 7d post
-    // volume (NOT recency — the weekly batch publishes low-volume
-    // groups last, so "newest 4" would surface exactly the least-busy
-    // themes; operator caught this on 2026-07-06). DISTINCT ON keeps
-    // one row per group; the volume join picks the 4 biggest.
-    db.execute(sql`
-      SELECT latest.id, latest.theme_group, latest.generated_at
-      FROM (
-        SELECT DISTINCT ON (theme_group)
-          id, theme_group, generated_at
-        FROM briefings
-        WHERE theme_group IS NOT NULL AND occasion_slug IS NULL
-          AND ${briefingListedSql()}
-        ORDER BY theme_group, generated_at DESC
-      ) latest
-      LEFT JOIN (
-        SELECT theme_group, COUNT(*) AS vol
-        FROM social_posts
-        WHERE posted_at >= now() - interval '7 days'
-          AND theme_group IS NOT NULL
-        GROUP BY theme_group
-      ) v ON v.theme_group = latest.theme_group
-      ORDER BY COALESCE(v.vol, 0) DESC
-      LIMIT 4
-    `) as unknown as Promise<
-      Array<{ id: string; theme_group: string; generated_at: string }>
-    >,
+  const [{ edition }, volumes, topicRows] = await Promise.all([
+    getThemeBriefings(),
+    getGroupVolumes7d(),
     // Busiest live topics from the topics table, skipping the synthetic
     // catch-all bucket — it's real but reads as noise on a landing page.
     // No date filter: the topics table is a single current set rebuilt on
@@ -126,11 +105,12 @@ async function loadInsights(): Promise<LandingInsights> {
   ]);
 
   return {
-    briefings: (Array.isArray(briefingRows) ? briefingRows : []).map((r) => ({
-      id: r.id,
-      themeGroup: r.theme_group,
-      generatedAt: new Date(r.generated_at),
-    })),
+    // The newest edition only, busiest theme first (NOT newest first: the
+    // batch saves in no particular order). Last week's themes stay out even
+    // while they are still listed.
+    briefings: themesByVolume(volumes)
+      .flatMap((theme) => edition.get(theme) ?? [])
+      .slice(0, LANDING_BRIEFINGS),
     topics: (Array.isArray(topicRows) ? topicRows : []).map((r) => ({
       label: r.label,
       postCount: Number(r.post_count),

@@ -10,6 +10,11 @@
  * `getBriefingBySlug` does not apply this rule, so links people shared
  * or saved keep working. Nothing is deleted.
  *
+ * Since 2026-12-26 the /briefings hub and the theme rooms also give the date
+ * of, and a link to, the last briefing of a theme that is not in the newest
+ * edition, whatever its age (`getThemeBriefings`): with five themes a week a
+ * theme can go weeks without one. The page behind it still says `noindex`.
+ *
  * Applies to every track (weekly themes, Fiqh, Tafsir, occasion and
  * national editions). One exception: an occasion edition saved more
  * than `BRIEFING_LISTED_DAYS` ahead of its event stays listed until the

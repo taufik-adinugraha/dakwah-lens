@@ -19,7 +19,8 @@ import {
 } from "@/lib/dashboard-metrics";
 import { extractMahasiswaContent } from "@/lib/flyer/content";
 import { occasionWeeks, weekRangeUtc, wibWeekOf } from "@/lib/week-filter";
-import { briefingListedSql } from "@/lib/briefing-listing";
+import { newestEdition } from "@/lib/briefing-edition";
+import { briefingListedSql, isBriefingListed } from "@/lib/briefing-listing";
 import { cached } from "@/lib/stale-while-revalidate";
 
 /**
@@ -463,8 +464,9 @@ export type LatestBriefing = {
 /** Most-recent AI-narrated executive briefing for a given group label.
  *
  *  Pass the canonical THEME_GROUPS label ("Hukum & Keadilan", etc.).
- *  Returns null when no row exists yet (briefing job hasn't fired,
- *  or this group wasn't in the auto-pipeline's top-5 this week).
+ *  Returns null when no listed row exists (no briefing yet, or the last
+ *  one is older than the listing window). For "which themes are in this
+ *  week's edition" use getThemeBriefings.
  *
  *  Legacy 4-segment briefings (segment in {"spiritual","family",...})
  *  are no longer reachable through this entry point — they remain in
@@ -1131,29 +1133,46 @@ export async function getLatestTafsirBriefing(): Promise<LatestBriefing | null> 
  *  occasions — see getLatestNationalBriefing above. */
 export const NATIONAL_GROUP = "Acara Nasional";
 
+/** A theme briefing's date and address, without its text. */
+export type ThemeBriefing = { themeGroup: string; generatedAt: Date };
+
 /**
- * Fetch the latest briefing per group in one batch. Returns a Map
- * keyed by group label — only groups that have ever been briefed
- * appear as keys (the auto-pipeline generates briefings for the
- * top-5 by 7d post volume; the other 9 groups stay empty until
- * their volume earns them a slot in a future week).
+ * The weekly theme briefings as the hub, the theme rooms and the landing
+ * page need them:
+ *   - `edition`: the briefings of the newest weekly batch that are still
+ *     listed (rule: lib/briefing-edition.ts). Five from 31 December 2026,
+ *     all 14 before.
+ *   - `latest`: every theme's last briefing, whatever its age. A theme that
+ *     is not picked for weeks still shows its last date, and the link still
+ *     opens: getBriefingBySlug does not apply the listing window.
  *
- * Used by /briefings to render the 14-group grid: groups with an
- * entry get a "Read briefing" CTA, groups without get an "Explore
- * topics & posts" CTA pointing at /groups/[slug].
+ * Reads no briefing text, so it is one light query on
+ * ix_briefings_theme_group and runs live: a newly saved briefing shows at
+ * once.
  */
-export async function getAllLatestBriefings(): Promise<
-  Map<string, LatestBriefing>
-> {
-  const rows = await Promise.all(
-    BRIEFING_GROUPS.map((group) => getLatestBriefing(group)),
-  );
-  const out = new Map<string, LatestBriefing>();
-  BRIEFING_GROUPS.forEach((group, i) => {
-    const row = rows[i];
-    if (row) out.set(group, row);
-  });
-  return out;
+export async function getThemeBriefings(): Promise<{
+  edition: Map<string, ThemeBriefing>;
+  latest: Map<string, ThemeBriefing>;
+}> {
+  const rows = (await db.execute(sql`
+    SELECT DISTINCT ON (theme_group) theme_group, generated_at
+    FROM briefings
+    WHERE theme_group IN (${sqlList(BRIEFING_GROUPS)})
+      AND occasion_slug IS NULL
+    ORDER BY theme_group, generated_at DESC
+  `)) as unknown as Array<{ theme_group: string; generated_at: Date | string }>;
+  const latest = rows.map((r) => ({
+    themeGroup: r.theme_group,
+    generatedAt: new Date(r.generated_at),
+  }));
+  const byTheme = (list: ThemeBriefing[]) =>
+    new Map(list.map((b) => [b.themeGroup, b]));
+  return {
+    edition: byTheme(
+      newestEdition(latest, BRIEFING_GROUPS).filter((b) => isBriefingListed(b)),
+    ),
+    latest: byTheme(latest),
+  };
 }
 
 /** Occasion tracks that carry a Khutbah Jumat + Kultum (alongside the 14
@@ -1296,6 +1315,12 @@ export type GroupVolume = {
   deltaPct: number | null;
 };
 
+/** The 14 themes, busiest first (7-day posts); ties in canonical order. */
+export function themesByVolume(volumes: Map<string, GroupVolume>): string[] {
+  const posts = (theme: string) => volumes.get(theme)?.current ?? 0;
+  return [...BRIEFING_GROUPS].sort((a, b) => posts(b) - posts(a));
+}
+
 /**
  * 7d post volume per theme group + a same-length comparison against
  * days 8-14 ago, so the /briefings hub can show "X posts · ▲12%" trend
@@ -1378,10 +1403,8 @@ export type BriefingNavigation = {
  *
  * Strategy: peer briefings are scoped to the SAME WIB date as the
  * current brief — that's the cleanest definition of "this edition"
- * given the weekly Thursday cron may drift by minutes. Up to 5 peers
- * exist per edition (the auto-pipeline picks top-5 groups by 7d
- * post volume). For prev/next we strictly compare `generated_at`
- * of the SAME group.
+ * given the weekly Thursday batch may drift by minutes. For prev/next
+ * we strictly compare `generated_at` of the SAME group.
  */
 export async function getBriefingNavigation(
   currentGroup: string,

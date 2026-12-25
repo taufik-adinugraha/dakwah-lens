@@ -33,6 +33,7 @@ from sqlalchemy import select, update
 from api.db import SessionLocal
 from api.models.admin import Briefing
 from api.services.validate_briefing import (
+    flyer_numbers,
     format_warnings_for_stderr,
     validate_briefing,
 )
@@ -70,6 +71,9 @@ async def update_briefing_md(briefing_id: str, markdown_path: str, *, skip_valid
                     daleel_pool=(row.daleel_refs or []),
                     adhkar_pool=(row.adhkar_refs or []),
                     llm_judgments=False,
+                    # An edit keeps the cards the briefing has: 1-6 up to
+                    # 24 Dec 2026, 1 and 6 after that.
+                    flyer_cards=flyer_numbers(row.summary_md),
                 )
             except Exception as exc:
                 sys.stderr.write(f"⚠ validator threw (non-fatal): {exc}\n")

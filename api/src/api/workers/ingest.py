@@ -489,20 +489,19 @@ def send_weekly_digest() -> dict[str, object]:
 
 @celery_app.task(name="api.workers.ingest.generate_briefings")
 def generate_briefings() -> dict[str, object]:
-    """Generate weekly briefings — one per THEME_GROUP that crossed the
-    `MIN_POSTS_PER_GROUP_FOR_BRIEFING` volume floor in the last 7 days.
+    """Generate the week's briefings — the five THEME_GROUPs picked by the
+    3 + 2 rule (`services/theme_selection.py`). Off the schedule since the
+    briefings are composed by hand (see `celery_app.py`).
 
     Each briefing grounds its `daleel` paragraph in passages retrieved
     from Qdrant — the LLM is constrained to cite only those (PRD §12).
 
     Runs Thursday 05:00 WIB (one hour after the 04:00 Gemini topic-
-    discovery pass so the LLM sees the freshest theme labels). Up to
-    14 Gemini 2.5 Pro calls + 14 OpenAI embedding calls per run; cost
-    scales to ~$0.30-0.85 per cycle (~$3.40/month at ~$0.06 per
-    briefing × 14 × 4 weeks).
+    discovery pass so the LLM sees the freshest theme labels). Five
+    Gemini 2.5 Pro calls + five OpenAI embedding calls per run, at ~$0.06
+    per briefing ≈ $0.30 a week.
 
     Renamed from `generate_insights_summary` 2026-06-05 (Scope C).
-    Widened from top-5 to all-above-floor 2026-06-05.
     """
     if not is_task_enabled("generate_briefings", "all"):
         log.info("pipeline.disabled", task="generate_briefings")

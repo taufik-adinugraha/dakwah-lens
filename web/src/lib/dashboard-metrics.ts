@@ -14,7 +14,10 @@
 import { and, count, desc, eq, gte, isNotNull, sql } from "drizzle-orm";
 
 import { db, schema } from "@/db";
+import { withoutOlderEditions } from "@/lib/briefing-edition";
 import { briefingListedSql } from "@/lib/briefing-listing";
+import type { FlyerVariant } from "@/lib/flyer/cards";
+import { flyerVariantsIn } from "@/lib/flyer/content";
 import { currentWeekStartUtc } from "@/lib/user-flyer/quota";
 
 /* ─────────────────────────────────────────────────────────────
@@ -1427,8 +1430,8 @@ export async function getActiveDiscussionRooms(
  * Pre-2026-06-03 this was a fixed list of 5 audience-segments
  * (all + spiritual/family/youth/justice). Since the topic-group
  * migration the `segment` field carries a THEME_GROUPS label
- * (e.g. "Hukum & Keadilan") and the auto-pipeline emits up to 5
- * group briefings per week (top-N by post volume). The dashboard
+ * (e.g. "Hukum & Keadilan") and a weekly edition holds five of the
+ * 14 themes from 31 December 2026 (all 14 before). The dashboard
  * KitTabs now renders the tab strip dynamically from this list
  * instead of a hardcoded enum.
  * ───────────────────────────────────────────────────────────── */
@@ -1462,6 +1465,8 @@ export type KitSegmentData = {
     posterQuestion: string | null;
     posterHref: string | null;
     flyers: FlyerMessage[];
+    /** The share-ready flyer cards this briefing has. */
+    flyerVariants: FlyerVariant[];
   };
 };
 
@@ -1510,9 +1515,10 @@ function pickSection(md: string, candidates: readonly string[]): string {
 }
 
 /**
- * Load the latest briefing per group (the top-5 the auto-pipeline
- * picked this week) and structure each into the 5 H2 sections + the
- * parsed Strategi block for the kit-card grid.
+ * Load the newest weekly edition's briefings, plus the latest Fiqh,
+ * Tafsir and occasion briefing, and structure each into the H2 sections
+ * + the parsed Strategi block for the kit-card grid. The tabs carry no
+ * date, so last week's themes are left out.
  *
  * Returns rows ORDERED BY generated_at DESC. The dashboard KitTabs
  * renders the strip dynamically — there's no hardcoded enum or
@@ -1546,7 +1552,15 @@ export async function getKitSegments(): Promise<KitSegmentData[]> {
   // briefing surfaces as the default tab. Within a single Thursday
   // cron firing all rows share a generated_at within minutes, so
   // ties fall back to alphabetical for stability week-over-week.
-  const sortedRows = [...rows].sort((a, b) => {
+  const current = withoutOlderEditions(
+    rows.map((r) => ({
+      ...r,
+      themeGroup: r.segment,
+      generatedAt: new Date(r.generated_at),
+    })),
+    ALL_GROUP_LABELS,
+  );
+  const sortedRows = current.sort((a, b) => {
     const dt = new Date(b.generated_at).getTime() - new Date(a.generated_at).getTime();
     return dt !== 0 ? dt : a.segment.localeCompare(b.segment);
   });
@@ -1616,7 +1630,13 @@ export async function getKitSegments(): Promise<KitSegmentData[]> {
       briefSlug,
       generatedAt: row.generated_at,
       sections,
-      strategi: { kits, posterQuestion, posterHref, flyers },
+      strategi: {
+        kits,
+        posterQuestion,
+        posterHref,
+        flyers,
+        flyerVariants: flyerVariantsIn(md),
+      },
     });
   }
 

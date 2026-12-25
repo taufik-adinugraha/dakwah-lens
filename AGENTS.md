@@ -20,6 +20,7 @@ Read the PRD (`Dakwah-Lens_PRD_v0.4.pdf`) for full product context. Owner: Sukse
 | Rerank / query expansion / comment moderation | Claude Haiku 5.5 since 2026-11-26 (`web/src/lib/claude.ts`), each with its rule/cosine fallback. Gemini Flash-Lite before; its prepaid credit ran out around 2026-07-27 and these ran on fallbacks until the switch |
 | Score in the topic corpus | Off (`OPPORTUNITY_SHAPES_CORPUS` in `scripts/cluster_topics.py`): the 0.4 floor would keep only 7% of Teknologi, 13% of Ekonomi, 18% of Pemerintahan, 23% of Pendidikan, 30% of Lingkungan and 36% of Kesehatan posts on Claude's scores (18,553 posts, 2026-11-03). Turning it on is an operator decision |
 | On-demand kajian synthesis, Flyer Builder text, web hadith translation | Claude Sonnet 5.5 since 2026-11-26 (`web/src/lib/claude.ts`; structured outputs, server-side refusal fallback), Gemini 2.5 Pro as fallback (credit gone) |
+| Weekly briefings | Five of the 14 themes each week since the 31 Dec 2026 batch, chosen by the 3 + 2 rule in `services/theme_selection.py` (3 public-affairs themes + 2 faith-and-life themes, by useful posts × growth; a theme briefed twice in a row rests), plus Fiqh and Tafsir. `python -m api.scripts.select_themes` prints the ranking on Wednesday; the owner confirms or swaps. All 14 themes stay labelled and monitored: the hub shows the other nine as number lines. Two flyer cards per briefing, numbers 1 and 6 |
 | Vector store | Self-hosted Qdrant in docker compose |
 | Hosting | IDCloudHost VPS (Indonesia residency per UU PDP §27/2022) |
 | Auth | NextAuth.js (email + Google OAuth) |
@@ -69,7 +70,7 @@ These rules are also persisted in operator memory (`~/.claude/projects/<this-pro
 
 **[EXPLICIT NO-RENDER GATE]** When the user says "don't render / answer first," that gate holds ALL subsequent turns until an explicit action verb. Confirmation of diagnosis ≠ consent to render. ASK before any render. Memory: `feedback_explicit_no_render`.
 
-**[FLYER DALEEL-FIRST — INVIOLABLE]** Pesan Flyer blocks (slots 1-6) MUST be composed daleel-first:
+**[FLYER DALEEL-FIRST — INVIOLABLE]** Pesan Flyer blocks MUST be composed daleel-first. Since 31 Dec 2026 a briefing has two: `### Pesan Flyer 1 — Pesan Pekan Ini` (FLYER DALEEL POOL, ends with one concrete action) and `### Pesan Flyer 6 — Doa Pekan Ini` (FLYER ADHKAR POOL). They keep their old numbers because the web and the swap tool find a card by its number; briefings up to 24 Dec 2026 have six and are never rewritten.
 1. Pick daleel verbatim from FLYER POOL (11-kitab whitelist: Bukhari, Muslim, Riyad as-Salihin, Bulugh al-Maram, Bidayatul Hidayah, Nashaihul Ibad, 'Aqidat al-'Awam, Qur'an, Adab al-'Alim wa al-Muta'allim, Thalathat al-Usul, Ash-Shama'il al-Muhammadiyyah).
 2. Headline (4-5 words) lifts the daleel's specific message.
 3. Body (70-90 words) builds FROM the daleel's principle into the slot's category.
@@ -81,7 +82,7 @@ DO NOT:
 
 DO at save-time when citation mismatches the current pool: swap to the nearest semantically-fitting pool entry (preserves daleel-first), or regenerate just that flyer body using current pool as daleel-first input. Memory: `feedback_flyer_daleel_first`. Other sub-sections (Khutbah, Kultum, Kajian, Kisah Pendek, Mahasiswa Artikel, etc.) use message-first ordering.
 
-**[FLYER INLINE DU'A POOL MATCH]** Pesan Flyer 5+6 inline du'a MUST literally come from the cited daleel — never pair a popular du'a with an unrelated citation. Memory: `feedback_flyer_inline_dua_pool_match`.
+**[FLYER INLINE DU'A POOL MATCH]** The Pesan Flyer 6 inline du'a MUST literally come from the cited daleel — never pair a popular du'a with an unrelated citation. Memory: `feedback_flyer_inline_dua_pool_match`.
 
 **[FLYER INDEPENDENCE — INVIOLABLE]** A Pesan Flyer body is **self-contained**: it is its own message, not a teaser/preview/companion for any other deliverable.
 
@@ -125,6 +126,8 @@ Memory: `feedback_fact_check_news_paraphrase`. Live enforcement: briefing.py SYS
 **[NO POST COUNTS IN FLYER BODY]** Never echo internal analytics (X postingan, Y juta view) in audience-facing flyer prose. Memory: `feedback_dakwah_no_post_count_in_flyer`.
 
 ### Briefing structure
+
+**[FIVE THEMES A WEEK, CHOSEN BY THE RULE]** (owner 2026-12-26) The Thursday batch writes five theme briefings, not 14. On Wednesday show the owner the five picks and the next three from `select_themes`; write only what the owner confirms. Never pick themes by hand or by feeling, and never drop a theme from monitoring. The rule lives once, in `services/theme_selection.py`; the run folder is made by `python3 ~/.dakwah/briefing_toolkit/new_batch.py <YYYYMMDD>`. Why: owner 2026-12-25, "I also want to simplify the briefings part, it has 14 themes generated weekly, maybe we can shorten into top 5 only". Memory: `feedback_thursday_briefing_reminder`.
 
 **[BRIEFING SECTION SPLIT]** Keep numbers and daleel out of the "Tema Utama & Pola" narrative section. Themes are pure narrative. Memory: `feedback_briefing_section_split`.
 
