@@ -85,6 +85,12 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+      // The home page globe's pictures and history (public/atlas-globe): they change only
+      // when the atlas does, and Next serves public/ with max-age=0 by default.
+      {
+        source: "/atlas-globe/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
+      },
     ];
   },
 };

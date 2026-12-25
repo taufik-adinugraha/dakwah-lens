@@ -42,7 +42,7 @@ export function InsightsPreview({
         <Lede>{t("insights_body")}</Lede>
       </Reveal>
 
-      <div className="mt-12 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-16">
         {/* Latest briefings — editorial index list */}
         {briefings.length > 0 && (
           <Reveal delay={80}>

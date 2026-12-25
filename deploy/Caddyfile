@@ -49,6 +49,29 @@ dakwah-lens.id, www.dakwah-lens.id {
         reverse_proxy localhost:3200
     }
 
+    # /atlas/ — Atlas Dunia Islam (the globe on the home page opens it). A
+    # static app of its own, about 100 MB of 3D lands and buildings, so it is
+    # on disk and not in the repo: built and sent by the owner's atlas folder
+    # (tools/situs.py, tools/kirim_situs.sh). `atlas` is a link to the newest
+    # upload, so a new version appears in one step.
+    redir /atlas /atlas/ permanent
+    handle /atlas/* {
+        route {
+            uri strip_prefix /atlas
+            root * /srv/dakwah-lens/data/atlas
+            # The page and its scripts are asked for again each time (a 304
+            # when unchanged); lands, buildings and pictures may stay a day.
+            header Cache-Control "no-cache"
+            @heavy {
+                path /terrain/* /ruang/* /data/* /img/* /font/* /vendor/*
+                file
+            }
+            header @heavy Cache-Control "public, max-age=86400"
+            header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+            file_server
+        }
+    }
+
     # Everything else — Next.js owns every public route, including
     # /api/auth/* (NextAuth) and /api/admin/attachments/* (uploads).
     # FastAPI is reachable only inside the dakwah docker network at

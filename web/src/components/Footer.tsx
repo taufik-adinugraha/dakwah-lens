@@ -3,6 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
+import { ATLAS_URL } from "@/lib/atlas";
 import { marketingSectionLink } from "@/lib/marketing-href";
 import { SOCIAL_ACCOUNTS, SOCIAL_ICON_PATHS } from "@/lib/social-accounts";
 import { I18nText } from "./I18nText";
@@ -88,6 +89,10 @@ export async function Footer() {
               {t("section_product")}
             </p>
             <div className="mt-4 flex flex-col gap-2.5 text-sm">
+              {/* Static files under /atlas/ (Caddy), so a plain <a>. */}
+              <a href={ATLAS_URL} className="w-fit text-white/75 transition hover:text-white">
+                Atlas Dunia Islam
+              </a>
               <a
                 href={sectionLink("#insights")}
                 className="w-fit text-white/75 transition hover:text-white"
@@ -104,6 +109,7 @@ export async function Footer() {
                 {tNav("khutbah_kultum")}
               </FooterLink>
               <FooterLink href="/kitab">{tNav("kitab")}</FooterLink>
+              <FooterLink href="/discussions">{tNav("discussions")}</FooterLink>
               <FooterLink href="/doa">{tNav("doa")}</FooterLink>
               {/* Belajar is a separate app (plain <a>, full page load). The
                   list is indexed in Indonesian only and must be linked by
