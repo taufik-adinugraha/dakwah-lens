@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
-import { ATLAS_URL } from "@/lib/atlas";
+import { atlasUrl } from "@/lib/atlas";
 import type { WeekKhutbah } from "@/lib/landing-khutbah";
 import type { MediaVideo } from "@/lib/media-videos";
 import { AtlasGlobe } from "./AtlasGlobe";
@@ -45,7 +45,7 @@ export function FirstScreen({
             {t.rich("home_lede", { wide })}
           </p>
           <a
-            href={ATLAS_URL}
+            href={atlasUrl(locale)}
             className="group mt-6 hidden h-[50px] items-center gap-2.5 whitespace-nowrap rounded-full bg-forest px-[1.625rem] font-semibold text-paper transition hover:bg-forest-hover lg:inline-flex lg:[@media(max-height:760px)]:mt-4 lg:[@media(max-height:760px)]:h-[46px]"
           >
             {t("home_atlas_cta")}
@@ -58,7 +58,7 @@ export function FirstScreen({
         >
           {/* On a phone the button is a small one beside the globe. */}
           <a
-            href={ATLAS_URL}
+            href={atlasUrl(locale)}
             aria-label={t("home_atlas_cta")}
             className="absolute -right-[4.25rem] bottom-1 inline-flex h-11 items-center gap-1.5 rounded-full bg-forest px-[0.8125rem] text-[15px] font-semibold text-paper transition hover:bg-forest-hover lg:hidden"
           >

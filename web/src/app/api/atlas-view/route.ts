@@ -1,5 +1,5 @@
 import { trackPageView } from "@/lib/analytics";
-import { atlasView } from "@/lib/atlas-view";
+import { atlasLocale, atlasView } from "@/lib/atlas-view";
 
 /**
  * Atlas Dunia Islam is a static page outside this app (Caddy serves it), so it cannot call the
@@ -17,6 +17,6 @@ export async function POST(req: Request): Promise<Response> {
   } catch {
     // not JSON: nothing to store
   }
-  if (view) await trackPageView({ ...view, locale: "id" });
+  if (view) await trackPageView({ ...view, locale: atlasLocale(req.headers.get("referer")) });
   return new Response(null, { status: 204 });
 }

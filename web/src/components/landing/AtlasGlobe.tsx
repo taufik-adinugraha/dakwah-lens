@@ -1,9 +1,10 @@
 "use client";
 
 import { Pause, Play } from "lucide-react";
+import { useLocale } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-import { ATLAS_URL } from "@/lib/atlas";
+import { atlasUrl } from "@/lib/atlas";
 import { YEAR_START, type GlobeData, type GlobeHandle } from "./globe/globe";
 
 type Labels = {
@@ -25,6 +26,7 @@ type Labels = {
  * in the same box, for a link next to the globe.
  */
 export function AtlasGlobe({ labels, children }: { labels: Labels; children?: ReactNode }) {
+  const locale = useLocale();
   const stage = useRef<HTMLDivElement | null>(null);
   const globe = useRef<GlobeHandle | null>(null);
   const [year, setYear] = useState(YEAR_START);
@@ -46,7 +48,7 @@ export function AtlasGlobe({ labels, children }: { labels: Labels; children?: Re
         calm: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
         onYear: setYear,
         onPlaying: setPlaying,
-        onPick: (id) => window.location.assign(`${ATLAS_URL}#${id}`),
+        onPick: (id) => window.location.assign(atlasUrl(locale, id)),
         onReady: () => setLive(true),
       });
     };
@@ -62,7 +64,7 @@ export function AtlasGlobe({ labels, children }: { labels: Labels; children?: Re
       globe.current?.destroy();
       globe.current = null;
     };
-  }, []);
+  }, [locale]);
 
   return (
     <div className="grid min-h-0 place-items-center py-1 [container-type:size] lg:py-3.5">

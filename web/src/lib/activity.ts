@@ -121,9 +121,10 @@ export function linkActivity(
     const platform = PLATFORMS.find(([shape]) => shape.test(url.hostname));
     return { event: "out", target: platform ? platform[1] : url.hostname };
   }
-  // The atlas has one address; the place comes after the #.
-  const place = url.pathname === "/atlas/" && /^#[\w-]{2,40}$/.test(url.hash) ? url.hash.slice(1) : "";
-  const to = pageOf(url.pathname) + place;
+  // The atlas has one address a language; the place comes after the #.
+  const path = url.pathname.replace(/^\/atlas\/en\//, "/atlas/");
+  const place = path === "/atlas/" && /^#[\w-]{2,40}$/.test(url.hash) ? url.hash.slice(1) : "";
+  const to = pageOf(path) + place;
   if (to === pageOf(here.pathname) || to.startsWith("/api/")) return null;
   return { event: "open", target: `${link.zone ?? "page"}:${to}` };
 }

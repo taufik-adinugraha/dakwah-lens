@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
 import { ACTIVITY_FROM } from "@/lib/activity";
-import { ATLAS_URL } from "@/lib/atlas";
+import { atlasUrl } from "@/lib/atlas";
 import { localeAwareFormat } from "@/lib/date-id";
 import { SOCIAL_ACCOUNTS, SOCIAL_ICON_PATHS } from "@/lib/social-accounts";
 import { I18nText } from "./I18nText";
@@ -95,7 +95,7 @@ export async function Footer() {
             </p>
             <div className="mt-4 flex flex-col gap-2.5 text-sm">
               {/* Static files under /atlas/ (Caddy), so a plain <a>. */}
-              <a href={ATLAS_URL} className="w-fit text-white/75 transition hover:text-white">
+              <a href={atlasUrl(locale)} className="w-fit text-white/75 transition hover:text-white">
                 {tNav("atlas")}
               </a>
               <FooterLink href="/briefings">{tNav("dakwah_kit")}</FooterLink>

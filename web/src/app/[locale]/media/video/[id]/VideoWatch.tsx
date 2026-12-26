@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { SiteLink } from "@/components/SiteLink";
 import { useSeriesName, VideoCover, VideoOffer } from "@/components/VideoCover";
 import { Link } from "@/i18n/navigation";
-import { ATLAS_URL } from "@/lib/atlas";
+import { atlasUrl } from "@/lib/atlas";
 import { halfWatched, nextVideos } from "@/lib/next-video";
 import { changeVideoRecord, useVideoRecord } from "@/lib/use-stored";
 import { uploadDay, type VideoCard, videoPath, watchUrl } from "@/lib/video";
@@ -78,7 +78,7 @@ export function VideoWatch({ video, blurb, videos }: { video: VideoCard; blurb: 
             <ExternalLink aria-hidden className="h-4 w-4 shrink-0" />
           </a>
           {video.place && (
-            <SiteLink href={`${ATLAS_URL}#${video.place.id}`} className={ACTION}>
+            <SiteLink href={atlasUrl(locale, video.place.id)} className={ACTION}>
               {t("atlas_place", { place: video.place.name })}
               <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
             </SiteLink>

@@ -3,6 +3,11 @@ import { arrivalToSend, type ArrivalInput } from "@/lib/page-view-arrival";
 /** `baghdad-3d` (a land) or `ruang-qibli` (a building), the atlas's own addresses. */
 const PLACE = /^([a-z]{2,24}-3d|ruang-[a-z]{2,24})$/;
 
+/** The language of the atlas page that reports: the English one lives under /atlas/en/. */
+export function atlasLocale(referer: string | null): "id" | "en" {
+  return referer && URL.canParse(referer) && new URL(referer).pathname.startsWith("/atlas/en/") ? "en" : "id";
+}
+
 /**
  * What the static atlas page sends when it is opened or when someone goes into a place, turned
  * into the page view we store. Untrusted input: anything unexpected gives null, nothing is stored.
