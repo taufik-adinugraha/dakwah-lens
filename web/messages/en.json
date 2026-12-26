@@ -1442,7 +1442,7 @@
     "s1_item_4": "Anonymous page-view rows: which path you visited (locale-stripped, e.g. `/briefings/x`, never with query strings), referer, user-agent string, locale, an httpOnly session cookie ID, and your user_id if signed in. Used for analytics; never sold, never enriched.",
     "s1_item_5": "Cost / usage events: which paid API call was made, how much it cost, when. No user content goes into this table.",
     "s1_item_6": "If you sign in with Google: the Google-issued account ID, profile name, and avatar URL. We store no Google access tokens beyond what NextAuth needs to keep your session valid.",
-    "s1_item_7": "Counts in the Belajar module, per day: how many browsers and page views each section had, how many browsers came for the first time, how many visits came from the main Dakwah-Lens site, and how many times each Qur'an vocabulary (Kosakata) test was tried and passed. Numbers only, with no name, account, IP address or cookie, so they can't show who visited. Your own browser remembers which sections it was already counted for. Your learning progress isn't sent to us, because it stays in your browser. The same goes for the list of places you have visited in the atlas.",
+    "s1_item_7": "Counts in the Belajar module, per day: how many browsers and page views each section had, how many browsers came for the first time, how many visits came from the main Dakwah-Lens site, and how many times each Qur'an vocabulary (Kosakata) test was tried and passed. Numbers only, with no name, account, IP address or cookie, so they can't show who visited. Your own browser remembers which sections it was already counted for. Your learning progress isn't sent to us, because it stays in your browser. The same goes for the places you have visited in the atlas and the briefings you have opened.",
     "s1_item_8": "Videos: which videos you watch here, how far you got and whether you finished, is kept in your browser only. All we record is that the page was opened, as with any other page. Their cover pictures come from YouTube. Once you press play, YouTube's player is loaded, and from then on YouTube's privacy rules apply.",
     "s2_title": "What we never keep.",
     "s2_p1": "Calling these out explicitly because the usual web defaults capture them, and we don't:",
@@ -1998,6 +1998,14 @@
     "video_clear_ask": "Delete the whole video record in this browser?",
     "video_clear_yes": "Yes, delete",
     "video_clear_no": "Cancel",
+    "briefing_title": "This week's da'wah material",
+    "briefing_count": "You have opened {count} of {total} briefings",
+    "briefing_empty": "Khutbah, kultum, kajian and stories, new every Thursday (in Indonesian). The ones you open get a tick here.",
+    "briefing_parts": "{count, plural, one {# part opened} other {# parts opened}}",
+    "briefing_opened": "opened",
+    "briefing_before": "From earlier weeks",
+    "briefing_all": "All da'wah material",
+    "briefing_khutbah": "Khutbah & Kultum",
     "lessons_title": "{surah} lessons",
     "lessons_count": "{done} of {total} ayahs done",
     "ayah_done": "Ayah {n}, done",
@@ -2013,7 +2021,7 @@
     "saved_kitab": "Kitab passage",
     "saved_post": "Post",
     "saved_empty": "Nothing yet. In <link>{kitab}</link>, press the bookmark on a passage you want to read again.",
-    "where_kept": "Your words, videos, lessons and places are kept in this browser only. On another phone or browser the record starts from zero."
+    "where_kept": "Your words, videos, briefings, lessons and places are kept in this browser only. On another phone or browser the record starts from zero."
   },
   "Flyers": {
     "page_title_public": "Flyer Gallery",

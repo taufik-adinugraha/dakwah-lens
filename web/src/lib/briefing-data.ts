@@ -900,6 +900,12 @@ export function briefingSlug(
   return `${y}-${m}-${d}-${tail}`;
 }
 
+/** What a briefing is called in a list: its occasion ("Isra Mikraj 1448"), or its theme. */
+export function briefingName(b: { themeGroup: string | null; headlineStats?: unknown }): string {
+  const occasion = (b.headlineStats as { occasion_name?: unknown } | null | undefined)?.occasion_name;
+  return typeof occasion === "string" && occasion ? occasion : (b.themeGroup ?? "Briefing");
+}
+
 
 /** Days an occasion card keeps showing AFTER its event date has passed. */
 const OCCASION_VISIBLE_DAYS_AFTER = 5;
@@ -1105,6 +1111,9 @@ export async function getLatestTafsirBriefing(): Promise<LatestBriefing | null> 
  *  occasions — see getLatestNationalBriefing above. */
 export const NATIONAL_GROUP = "Acara Nasional";
 
+/** The 15th track's label: occasions of the Islamic calendar. */
+const ISLAMIC_OCCASION_GROUP = "Acara Kalender Islam";
+
 /** A theme briefing's date and address, without its text. */
 export type ThemeBriefing = { themeGroup: string; generatedAt: Date };
 
@@ -1147,11 +1156,50 @@ export async function getThemeBriefings(): Promise<{
   };
 }
 
+export type BriefingLink = { slug: string; name: string };
+
+/**
+ * What the /briefings hub offers now, as links: the newest edition's themes, then the newest
+ * listed Fiqh, Tafsir, calendar and national editions. Reads no briefing text.
+ */
+export async function getCurrentBriefings(): Promise<BriefingLink[]> {
+  const [{ edition }, special] = await Promise.all([
+    getThemeBriefings(),
+    db.execute(sql`
+      SELECT DISTINCT ON (theme_group)
+        theme_group, generated_at, occasion_slug, headline_stats->>'occasion_name' AS occasion_name,
+        headline_stats->>'gregorian_date' AS gregorian_date
+      FROM briefings
+      WHERE theme_group IN (${sqlList([FIQH_GROUP, TAFSIR_GROUP, ISLAMIC_OCCASION_GROUP, NATIONAL_GROUP])})
+        AND ${briefingListedSql()}
+      ORDER BY theme_group, generated_at DESC
+    `) as unknown as Promise<
+      Array<{
+        theme_group: string;
+        generated_at: Date | string;
+        occasion_slug: string | null;
+        occasion_name: string | null;
+        gregorian_date: string | null;
+      }>
+    >,
+  ]);
+  const themes = [...edition.values()].sort((a, b) => a.themeGroup.localeCompare(b.themeGroup, "id"));
+  return [
+    ...themes.map((b) => ({ slug: briefingSlug(b.generatedAt, b.themeGroup), name: b.themeGroup })),
+    ...special
+      .filter((r) => isOccasionStillFeatured({ gregorian_date: r.gregorian_date }))
+      .map((r) => ({
+        slug: briefingSlug(new Date(r.generated_at), r.theme_group, r.occasion_slug),
+        name: briefingName({ themeGroup: r.theme_group, headlineStats: r }),
+      })),
+  ];
+}
+
 /** Occasion tracks that carry a Khutbah Jumat + Kultum (alongside the 14
  *  weekly themes): Islamic-calendar and national occasions. Fiqh /
  *  Tafsir publish articles only and are left out of the library. */
 const KHUTBAH_KULTUM_OCCASION_GROUPS: readonly string[] = [
-  "Acara Kalender Islam",
+  ISLAMIC_OCCASION_GROUP,
   NATIONAL_GROUP,
 ];
 

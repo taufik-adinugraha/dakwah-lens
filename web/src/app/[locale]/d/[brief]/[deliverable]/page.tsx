@@ -18,6 +18,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import { localeAwareFormat } from "@/lib/date-id";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
+import { BriefingOpened } from "@/components/BriefingOpened";
 import { JsonLd } from "@/components/JsonLd";
 import {
   articleSchema,
@@ -26,6 +27,8 @@ import {
   faqSchemaFromSection,
 } from "@/lib/seo-schema";
 import {
+  briefingName,
+  briefingSlug,
   DELIVERABLE_HEADING_PATTERNS,
   extractDeliverableSection,
   getBriefingBySlug,
@@ -202,6 +205,11 @@ export default async function DeliverablePage({ params }: Props) {
   return (
     <main className="min-h-screen bg-paper-deep">
       <JsonLd data={jsonLd} />
+      <BriefingOpened
+        slug={briefingSlug(row.generatedAt, row.themeGroup, row.occasionSlug)}
+        name={briefingName(row)}
+        part={deliverable}
+      />
       <section
         className="relative overflow-hidden"
         style={{

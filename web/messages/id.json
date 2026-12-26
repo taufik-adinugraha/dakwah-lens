@@ -1442,7 +1442,7 @@
     "s1_item_4": "Baris page-view anonim: jalur yang Anda kunjungi (tanpa prefix locale, misalnya `/briefings/x`, tidak pernah dengan query string), referer, string user-agent, locale, ID cookie sesi httpOnly, dan user_id jika sedang masuk. Untuk analitik; tidak pernah dijual, tidak pernah diperkaya.",
     "s1_item_5": "Event biaya / penggunaan: panggilan API berbayar mana yang dilakukan, berapa biayanya, kapan. Tidak ada konten pengguna yang masuk tabel ini.",
     "s1_item_6": "Jika Anda masuk dengan Google: ID akun Google, nama profil, dan URL avatar. Kami tidak menyimpan access token Google selain yang dibutuhkan NextAuth untuk menjaga sesi Anda tetap valid.",
-    "s1_item_7": "Hitungan di modul Belajar, per hari: berapa browser dan berapa halaman dibuka di tiap bagian, berapa browser yang baru pertama kali datang, berapa kunjungan yang datang dari situs utama Dakwah-Lens, dan berapa kali tiap tes Kosakata Al-Qur'an dicoba dan lulus. Hanya angka, tanpa nama, akun, alamat IP, atau cookie, jadi tidak bisa menunjukkan siapa yang berkunjung. Browser Anda sendiri yang mengingat bagian mana yang sudah dihitung. Progres belajar Anda tidak dikirim ke kami, karena tersimpan di browser Anda. Begitu juga daftar tempat yang sudah Anda datangi di atlas.",
+    "s1_item_7": "Hitungan di modul Belajar, per hari: berapa browser dan berapa halaman dibuka di tiap bagian, berapa browser yang baru pertama kali datang, berapa kunjungan yang datang dari situs utama Dakwah-Lens, dan berapa kali tiap tes Kosakata Al-Qur'an dicoba dan lulus. Hanya angka, tanpa nama, akun, alamat IP, atau cookie, jadi tidak bisa menunjukkan siapa yang berkunjung. Browser Anda sendiri yang mengingat bagian mana yang sudah dihitung. Progres belajar Anda tidak dikirim ke kami, karena tersimpan di browser Anda. Begitu juga daftar tempat yang sudah Anda datangi di atlas dan briefing yang sudah Anda buka.",
     "s1_item_8": "Video: video mana yang Anda tonton di sini, sampai menit ke berapa, dan sudah selesai atau belum, hanya tersimpan di browser Anda. Yang kami catat hanya bahwa halamannya dibuka, seperti halaman lain. Gambar sampulnya diambil dari YouTube. Begitu Anda menekan tombol putar, pemutar YouTube dimuat, dan sejak itu berlaku aturan privasi YouTube.",
     "s2_title": "Yang tidak pernah kami simpan.",
     "s2_p1": "Kami sebutkan eksplisit karena default web biasanya menangkap hal-hal ini, dan kami tidak:",
@@ -1998,6 +1998,14 @@
     "video_clear_ask": "Hapus semua catatan video di browser ini?",
     "video_clear_yes": "Ya, hapus",
     "video_clear_no": "Batal",
+    "briefing_title": "Bahan dakwah pekan ini",
+    "briefing_count": "{count} dari {total} briefing sudah Anda buka",
+    "briefing_empty": "Khutbah, kultum, kajian, dan cerita, terbit tiap Kamis. Yang sudah Anda buka akan bertanda di sini.",
+    "briefing_parts": "{count} bagian dibuka",
+    "briefing_opened": "sudah dibuka",
+    "briefing_before": "Dari pekan sebelumnya",
+    "briefing_all": "Semua bahan dakwah",
+    "briefing_khutbah": "Khutbah & Kultum",
     "lessons_title": "Pelajaran {surah}",
     "lessons_count": "{done} dari {total} ayat selesai",
     "ayah_done": "Ayat {n}, selesai",
@@ -2013,7 +2021,7 @@
     "saved_kitab": "Kutipan kitab",
     "saved_post": "Postingan",
     "saved_empty": "Belum ada. Di <link>{kitab}</link>, tekan tanda bookmark pada kutipan yang ingin Anda baca lagi.",
-    "where_kept": "Catatan kata, video, pelajaran, dan tempat hanya ada di browser ini. Di HP atau browser lain, catatannya mulai dari nol."
+    "where_kept": "Catatan kata, video, briefing, pelajaran, dan tempat hanya ada di browser ini. Di HP atau browser lain, catatannya mulai dari nol."
   },
   "Flyers": {
     "page_title_public": "Galeri Flyer",

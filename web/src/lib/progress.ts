@@ -7,15 +7,16 @@ import {
 
 /**
  * What a visitor has done, read from this browser. Belajar (belajar/src/hooks), the atlas
- * (hitung.js) and the videos' pages (video-record.ts) keep it in localStorage on the same address,
- * so the progress page can read it without sending anything: the privacy page promises that it
- * stays in the browser. Anything malformed counts as no progress.
+ * (hitung.js), the videos' pages (video-record.ts) and the briefings' (briefing-record.ts) keep it
+ * in localStorage on the same address, so the progress page can read it without sending anything:
+ * the privacy page promises that it stays in the browser. Anything malformed counts as no progress.
  */
 export const PROGRESS_KEYS = {
   words: "belajar:v1:kosakata-bertahap",
   lessons: "belajar:v1:progress",
   atlas: "atlas:v1:dikunjungi",
   videos: "video:v1:ditonton",
+  briefings: "briefing:v1:dibuka",
 } as const;
 
 /** What the first level alone gives: a hundred words, and their share of the Qur'an in percent. */

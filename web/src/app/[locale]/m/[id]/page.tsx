@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowLeft, MessageSquareQuote } from "lucide-react";
 
+import { BriefingOpened } from "@/components/BriefingOpened";
 import { Link } from "@/i18n/navigation";
-import { getBriefingBySlug } from "@/lib/briefing-data";
+import { briefingName, briefingSlug, getBriefingBySlug } from "@/lib/briefing-data";
 import { isBriefingListed } from "@/lib/briefing-listing";
 import { localeAwareFormat } from "@/lib/date-id";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
@@ -171,6 +172,11 @@ export default async function MahasiswaArticlePage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-paper-deep">
+      <BriefingOpened
+        slug={briefingSlug(brief.generatedAt, brief.themeGroup, brief.occasionSlug)}
+        name={briefingName(brief)}
+        part="genz"
+      />
       {jsonLd && (
         <script
           type="application/ld+json"
