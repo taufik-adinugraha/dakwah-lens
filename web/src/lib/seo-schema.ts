@@ -98,6 +98,27 @@ export function articleSchema(opts: {
   };
 }
 
+/** A video on a page of its own. The player is YouTube's; the video's author is the channel. */
+export function videoSchema(opts: {
+  url: string;
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  /** ISO time of the upload. */
+  uploadDate: string;
+  youtubeId: string;
+}): Json {
+  const { youtubeId, ...rest } = opts;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    ...rest,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${youtubeId}`,
+    inLanguage: "id",
+    publisher: PUBLISHER,
+  };
+}
+
 export function breadcrumbSchema(
   items: Array<{ name: string; url: string }>,
 ): Json {

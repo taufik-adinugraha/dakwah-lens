@@ -13,9 +13,9 @@ export function JsonLd({
   return (
     <script
       type="application/ld+json"
-      // JSON.stringify escapes </script> sequences as needed; content is
-      // built from our own DB, not user input.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      // "<" is escaped so no text in it can close the script: a video's
+      // title and description come from YouTube, not from our own DB.
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
 }

@@ -5,7 +5,9 @@ import { db, schema } from "@/db";
 import { briefingSlug } from "@/lib/briefing-data";
 import { briefingListedSql } from "@/lib/briefing-listing";
 import { ATLAS_URL } from "@/lib/atlas";
+import { mediaVideos } from "@/lib/media-videos";
 import { SITE_URL } from "@/lib/seo";
+import { videoPath } from "@/lib/video";
 import { DOA_LIBRARY_UPDATED, TOPICS } from "@/lib/doa";
 
 // Render at request time against the live DB. (As a build-time static
@@ -118,7 +120,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 1a) Atlas Dunia Islam: one static page outside Next (deploy/Caddyfile), Indonesian only.
   entries.push({ url: `${SITE_URL}${ATLAS_URL}`, changeFrequency: "weekly", priority: 0.9 });
 
-  // 1b) Du'a topic pages — evergreen, Indonesian-only, fully static.
+  // 1b) One page per video: Indonesian title and text, so no English alternate (as the du'a pages).
+  for (const v of await mediaVideos()) {
+    entries.push({
+      url: `${SITE_URL}/id${videoPath(v.youtubeId)}`,
+      lastModified: new Date(v.published),
+      changeFrequency: "monthly",
+      priority: 0.7,
+      alternates: alternates(videoPath(v.youtubeId), false),
+    });
+  }
+
+  // 1c) Du'a topic pages — evergreen, Indonesian-only, fully static.
   // `hasEn: false` so no English alternate is asserted; the pages also pin
   // their canonical to /id (see lib/seo `canonicalLocale`). lastmod is the
   // date the library last changed (lib/doa DOA_LIBRARY_UPDATED, pinned to

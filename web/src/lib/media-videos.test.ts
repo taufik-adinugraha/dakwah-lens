@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
-  coverUrl,
   CURATED,
   FEED_SIZE,
   type FeedEntry,
@@ -9,12 +8,13 @@ import {
   fromFeed,
   mediaVideos,
   mergeVideos,
-  mondayWib,
   newestVideos,
   parseFeed,
-  watchUrl,
+  videoCards,
 } from "@/lib/media-videos";
 import { clearCache } from "@/lib/stale-while-revalidate";
+import { coverUrl, SERIES, uploadDay, watchUrl } from "@/lib/video";
+import atlas from "../../public/atlas-globe/dunia.json";
 
 // 2026-12-01: every new video needed a code change and a deploy (owner: "everytime we add new video we
 // need to restart the server?"). The Galeri now reads the channel's YouTube feed. The entries below
@@ -89,35 +89,41 @@ describe("parseFeed", () => {
 describe("fromFeed", () => {
   const [sirah, tahukah, wide] = parseFeed(FEED);
 
-  it("a series after ' | ' becomes the label and leaves the title", () => {
+  it("a series after ' | ' leaves the title", () => {
     const v = fromFeed(sirah);
     expect(v.title).toBe("Kenapa Hujan & Banjir?");
-    expect(v.about).toBe("Sirah Singkat");
-    expect(v.week).toBeUndefined();
+    expect(v.series).toBe("sirah");
+    expect(v.about).toBeUndefined();
+    expect(v.published).toBe("2026-12-07T18:30:00+00:00");
     expect(v.blurb).toBe('Paragraf pertama, dengan "kutipan".');
     expect(v.shape).toBe("vertical");
   });
 
-  it("'Tahukah Kamu?' at the start is the label and stays in the title", () => {
-    const v = fromFeed(tahukah);
-    expect(v.title).toBe("Tahukah Kamu? Garam Laut");
-    expect(v.about).toBe("Tahukah Kamu?");
+  it("and so does a series at the start of it", () => {
+    expect(fromFeed(tahukah)).toMatchObject({ title: "Garam Laut", series: "tahukah" });
+    expect(fromFeed(fe("DT4FA5fBk98", { title: "Sirah Singkat: Gajah" }))).toMatchObject({ title: "Gajah", series: "sirah" });
   });
 
-  it("a video with no series gets the week it was published, and a /watch link is wide", () => {
+  it("knows the channel's other series, and shows the name of one it doesn't know", () => {
+    const named = (title: string) => fromFeed(fe("AAAAAAAAAA1", { title }));
+    expect(named("Bulan | Nikmat Mana yang Kamu Dustakan?").series).toBe("nikmat");
+    expect(named("Banjir | Kabar Pekan Ini").series).toBe("kabar");
+    expect(named("Fez | Cahaya yang Berpindah")).toMatchObject({ title: "Fez", about: "Cahaya yang Berpindah" });
+  });
+
+  it("a video with no series is news, and a /watch link is wide", () => {
     const v = fromFeed(wide);
+    expect(v.series).toBe("kabar");
     expect(v.about).toBeUndefined();
-    expect(v.week).toBe("2026-11-30");
     expect(v.shape).toBe("wide");
     expect(v.blurb).toBe("");
   });
 });
 
-describe("mondayWib", () => {
-  it("counts the week in WIB: Sunday 18:30 UTC is already Monday in Jakarta", () => {
-    expect(mondayWib("2026-12-07T18:30:00+00:00")).toBe("2026-12-07");
-    expect(mondayWib("2026-12-06T16:59:00+00:00")).toBe("2026-11-30");
-    expect(mondayWib("not a date")).toBeUndefined();
+describe("uploadDay", () => {
+  it("is the day in Indonesia: Sunday 18:30 UTC is already Monday in Jakarta", () => {
+    expect(uploadDay("2026-12-06T18:30:00+00:00", "id")).toBe("7 Desember 2026");
+    expect(uploadDay("2026-12-06T16:59:00+00:00", "en")).toBe("6 December 2026");
   });
 });
 
@@ -132,9 +138,10 @@ describe("firstParagraph", () => {
 });
 
 describe("mergeVideos", () => {
+  const old = { series: "kabar", published: "2026-11-23T00:00:00+00:00", shape: "vertical" } as const;
   const curated = [
-    { youtubeId: "BBBBBBBBBB2", title: "Kurasi", blurb: "Teks kurasi.", about: "Label", shape: "vertical" as const },
-    { youtubeId: "OLDOLDOLD01", title: "Lama", blurb: "", week: "2026-11-23", shape: "vertical" as const },
+    { ...old, youtubeId: "BBBBBBBBBB2", title: "Kurasi", blurb: "Teks kurasi." },
+    { ...old, youtubeId: "OLDOLDOLD01", title: "Lama", blurb: "" },
   ];
 
   it("keeps the feed's order and puts a curated entry in place of the feed's text", () => {
@@ -158,6 +165,38 @@ describe("mergeVideos", () => {
   it("leaves out a hidden upload", () => {
     const got = mergeVideos(parseFeed(FEED), curated, ["CCCCCCCCCC3"]);
     expect(got.map((v) => v.youtubeId)).not.toContain("CCCCCCCCCC3");
+  });
+});
+
+describe("CURATED, the whole catalogue", () => {
+  it("has the channel's 33 videos of 26 Dec 2026, each once, newest first", () => {
+    const ids = CURATED.map((v) => v.youtubeId);
+    expect(ids.length).toBeGreaterThanOrEqual(33);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(id).toMatch(/^[A-Za-z0-9_-]{11}$/);
+    const times = CURATED.map((v) => Date.parse(v.published));
+    expect(times).toEqual([...times].sort((a, b) => b - a));
+  });
+
+  it("gives each a series, a title without its name, and a short blurb", () => {
+    for (const v of CURATED) {
+      expect(SERIES, v.youtubeId).toContain(v.series);
+      expect(v.title, v.youtubeId).not.toMatch(/^Tahukah Kamu|^Sirah Singkat| \| /);
+      expect(v.blurb.length, v.youtubeId).toBeGreaterThan(40);
+      expect(v.blurb.length, v.youtubeId).toBeLessThanOrEqual(280);
+    }
+  });
+
+  it("names only places the atlas has", () => {
+    const places = new Set(atlas.places.map((p) => p.i));
+    const named = CURATED.flatMap((v) => (v.place ? [v.place.id] : []));
+    expect(named.length).toBeGreaterThan(0);
+    for (const id of named) expect(places, id).toContain(id);
+  });
+
+  it("goes to the browser without the blurbs", () => {
+    expect(videoCards(CURATED)).toHaveLength(CURATED.length);
+    expect(videoCards(CURATED).every((v) => !("blurb" in v) && v.title)).toBe(true);
   });
 });
 
@@ -216,7 +255,7 @@ describe("newestVideos (the home page)", () => {
 });
 
 describe("a video's addresses", () => {
-  const upright = { youtubeId: "AAAAAAAAAA1", title: "", blurb: "", shape: "vertical" as const };
+  const upright = { youtubeId: "AAAAAAAAAA1", shape: "vertical" as const };
   const wide = { ...upright, shape: "wide" as const };
 
   it("a Short opens as a Short, a wide video on its watch page", () => {

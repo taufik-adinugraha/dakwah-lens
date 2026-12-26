@@ -7,7 +7,7 @@ import { routing } from "@/i18n/routing";
 
 const intl = createIntlMiddleware(routing);
 
-const PROTECTED_PREFIXES = ["/dashboard", "/admin"];
+const PROTECTED_PREFIXES = ["/admin"];
 
 /**
  * Pages that were retired on 2026-12-26 (owner: "retire custom briefings, including custom flyer

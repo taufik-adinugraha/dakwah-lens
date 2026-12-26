@@ -15,6 +15,8 @@ import { usePathname, useRouter } from "@/i18n/navigation";
  *
  * Hidden on routes where "back" makes no sense:
  *   - the locale home page (`/`) — there's nothing before it in-app
+ *   - pages with a back link of their own at the top (OWN_BACK_LINK): on a
+ *     phone this button lay right on it
  *
  * `usePathname()` from next-intl returns the path WITHOUT the locale
  * prefix, so the checks compare against unprefixed paths.
@@ -23,11 +25,13 @@ import { usePathname, useRouter } from "@/i18n/navigation";
  * (e.g. the page was opened from a shared link in a fresh tab), going
  * "back" would leave the site — so we route home instead.
  */
+const OWN_BACK_LINK = /^\/(login(\/reset)?|media\/video(\/.+)?|d\/[^/]+\/.+|m\/[^/]+)$/;
+
 export function BackButton({ label }: { label: string }) {
   const pathname = usePathname();
   const router = useRouter();
 
-  if (pathname === "/") return null;
+  if (pathname === "/" || OWN_BACK_LINK.test(pathname)) return null;
 
   const onClick = () => {
     if (typeof window !== "undefined" && window.history.length > 1) {

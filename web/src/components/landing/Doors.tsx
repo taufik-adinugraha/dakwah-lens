@@ -7,7 +7,8 @@ import { KOSAKATA_FIRST, KOSAKATA_WORDS } from "@/lib/belajar";
 import { DUAS, hrCitation } from "@/lib/doa";
 import { KITAB_COUNT } from "@/lib/kitab-retrieval";
 import type { WeekKhutbah } from "@/lib/landing-khutbah";
-import { coverUrl, type MediaVideo } from "@/lib/media-videos";
+import type { MediaVideo } from "@/lib/media-videos";
+import { coverUrl } from "@/lib/video";
 
 type LandingT = Awaited<ReturnType<typeof getTranslations<"Landing">>>;
 type NavT = Awaited<ReturnType<typeof getTranslations<"Nav">>>;

@@ -6,15 +6,16 @@ import {
 } from "./belajar";
 
 /**
- * What a learner has done, read from this browser. Belajar (belajar/src/hooks) and the atlas
- * (hitung.js) keep it in localStorage on the same address as this site, so the progress page can
- * read it without sending anything: the privacy page promises that learning progress stays in the
- * browser. Anything malformed counts as no progress.
+ * What a visitor has done, read from this browser. Belajar (belajar/src/hooks), the atlas
+ * (hitung.js) and the videos' pages (video-record.ts) keep it in localStorage on the same address,
+ * so the progress page can read it without sending anything: the privacy page promises that it
+ * stays in the browser. Anything malformed counts as no progress.
  */
 export const PROGRESS_KEYS = {
   words: "belajar:v1:kosakata-bertahap",
   lessons: "belajar:v1:progress",
   atlas: "atlas:v1:dikunjungi",
+  videos: "video:v1:ditonton",
 } as const;
 
 /** What the first level alone gives: a hundred words, and their share of the Qur'an in percent. */
@@ -35,7 +36,8 @@ export type WordProgress = {
   started: boolean;
 };
 
-function record(raw: string | null): Record<string, unknown> {
+/** A stored JSON object; anything else is an empty one. */
+export function record(raw: string | null): Record<string, unknown> {
   if (!raw) return {};
   try {
     const v: unknown = JSON.parse(raw);
