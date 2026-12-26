@@ -9,8 +9,9 @@
  *    endpoint waits ~1-2s for Puppeteer to launch Chromium for the first
  *    time. Triggering the launch at boot means the browser is already
  *    running by the time the first request arrives.
- * 2. The home page's khutbah titles (lib/landing-khutbah.ts), then
- * 3. the /radar figures and the /briefings trend counts.
+ * 2. The home page's khutbah titles (lib/landing-khutbah.ts) and the texts
+ *    of the /briefings hub (lib/briefing-hub.ts), then
+ * 3. the /radar figures.
  *
  * Why `void` (fire-and-forget)? We don't want a bad Chromium install to
  * block the server from starting — flyer endpoints are non-critical, so
@@ -59,6 +60,18 @@ export async function register() {
         console.info(`[landing] khutbah titles warmed in ${Date.now() - started} ms`);
       })
       .then(() => {
+        const hubStarted = Date.now();
+        return import("./lib/briefing-hub")
+          .then(({ warmBriefingHub }) => warmBriefingHub())
+          .then(() => {
+            console.info(`[briefings] hub warmed in ${Date.now() - hubStarted} ms`);
+          });
+      })
+      .catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.warn(`[briefings] warm-up failed (the first visit will load the hub): ${msg}`);
+      })
+      .then(() => {
         // Imported here, not above: a radar module that fails to load must
         // not cost the landing page its warm-up.
         const radarStarted = Date.now();
@@ -72,22 +85,6 @@ export async function register() {
         const msg = err instanceof Error ? err.message : String(err);
         console.warn(
           `[radar] warm-up failed (the first visit will load the figures): ${msg}`,
-        );
-      })
-      .then(() => {
-        // 4. The /briefings hub's 7-day trend chips (~3.75 s cold), after
-        //    radar so the heavy reads still run one at a time.
-        const hubStarted = Date.now();
-        return import("./lib/briefing-data")
-          .then(({ getGroupVolumes7d }) => getGroupVolumes7d())
-          .then(() => {
-            console.info(`[briefings] volumes warmed in ${Date.now() - hubStarted} ms`);
-          });
-      })
-      .catch((err: unknown) => {
-        const msg = err instanceof Error ? err.message : String(err);
-        console.warn(
-          `[briefings] warm-up failed (the first visit will load the volumes): ${msg}`,
         );
       });
   } catch (err) {

@@ -21,7 +21,6 @@ import { extractMahasiswaContent } from "@/lib/flyer/content";
 import { occasionWeeks, weekRangeUtc, wibWeekOf } from "@/lib/week-filter";
 import { newestEdition } from "@/lib/briefing-edition";
 import { briefingListedSql, isBriefingListed } from "@/lib/briefing-listing";
-import { cached } from "@/lib/stale-while-revalidate";
 
 /**
  * Strip word-count annotations the LLM echoes back from the prompt's
@@ -460,50 +459,6 @@ export type LatestBriefing = {
    *  Kalender Islam'. Used by briefingSlug to build the share URL. */
   occasionSlug: string | null;
 };
-
-/** Most-recent AI-narrated executive briefing for a given group label.
- *
- *  Pass the canonical THEME_GROUPS label ("Hukum & Keadilan", etc.).
- *  Returns null when no listed row exists (no briefing yet, or the last
- *  one is older than the listing window). For "which themes are in this
- *  week's edition" use getThemeBriefings.
- *
- *  Legacy 4-segment briefings (segment in {"spiritual","family",...})
- *  are no longer reachable through this entry point — they remain in
- *  the DB but the web app surfaces only the new group structure since
- *  2026-06-03. */
-export async function getLatestBriefing(
-  group: string,
-): Promise<LatestBriefing | null> {
-  const [row] = await db
-    .select({
-      generatedAt: schema.briefings.generatedAt,
-      periodStart: schema.briefings.periodStart,
-      periodEnd: schema.briefings.periodEnd,
-      summaryMd: schema.briefings.summaryMd,
-      summaryMdEn: schema.briefings.summaryMdEn,
-      headlineStats: schema.briefings.headlineStats,
-      model: schema.briefings.model,
-      themeGroup: schema.briefings.themeGroup,
-      daleelRefs: schema.briefings.daleelRefs,
-      adhkarRefs: schema.briefings.adhkarRefs,
-      occasionSlug: schema.briefings.occasionSlug,
-    })
-    .from(schema.briefings)
-    .where(and(eq(schema.briefings.themeGroup, group), briefingListedSql()))
-    .orderBy(desc(schema.briefings.generatedAt))
-    .limit(1);
-  if (!row) return null;
-  return {
-    ...row,
-    summaryMd: stripWordCountAnnotations(row.summaryMd) as string,
-    summaryMdEn: stripWordCountAnnotations(row.summaryMdEn),
-    headlineStats: row.headlineStats as LatestBriefing["headlineStats"],
-    daleelRefs: (row.daleelRefs as schema.DaleelRef[] | null) ?? null,
-    adhkarRefs: (row.adhkarRefs as schema.DaleelRef[] | null) ?? null,
-    occasionSlug: row.occasionSlug ?? null,
-  };
-}
 
 /** Section-4 deliverable slugs that map H3 sub-headings to URL keys.
  *  The matcher pattern is the same one used by
@@ -949,111 +904,6 @@ function isOccasionStillFeatured(headlineStats: unknown): boolean {
 }
 
 
-/**
- * Latest Islamic-calendar occasion briefing (15th-track) — the one
- * whose `generated_at` is most recent across rows where
- * `occasion_slug IS NOT NULL AND theme_group = 'Acara Kalender
- * Islam'`. Returns null when no occasion briefing has been saved yet.
- *
- * The theme_group filter was added alongside the 18th-track "Acara
- * Nasional" briefings (national/civic occasions) — both tracks set
- * `occasion_slug`, so filtering on `occasion_slug IS NOT NULL` alone
- * would let a fresher national row leak into this Islamic-calendar
- * query (and vice versa in getLatestNationalBriefing below).
- *
- * The /briefings hub renders this row as a FEATURED first card
- * (yellow tone, distinct from the 14 weekly themes) so operators
- * and audience see the upcoming Islamic-calendar event front-and-
- * center the moment a briefing for it lands.
- */
-export async function getLatestOccasionBriefing(): Promise<
-  LatestBriefing | null
-> {
-  const [row] = await db
-    .select({
-      generatedAt: schema.briefings.generatedAt,
-      periodStart: schema.briefings.periodStart,
-      periodEnd: schema.briefings.periodEnd,
-      summaryMd: schema.briefings.summaryMd,
-      summaryMdEn: schema.briefings.summaryMdEn,
-      headlineStats: schema.briefings.headlineStats,
-      model: schema.briefings.model,
-      themeGroup: schema.briefings.themeGroup,
-      daleelRefs: schema.briefings.daleelRefs,
-      adhkarRefs: schema.briefings.adhkarRefs,
-      occasionSlug: schema.briefings.occasionSlug,
-    })
-    .from(schema.briefings)
-    .where(sql`occasion_slug IS NOT NULL AND theme_group = 'Acara Kalender Islam' AND ${briefingListedSql()}`)
-    .orderBy(desc(schema.briefings.generatedAt))
-    .limit(1);
-  if (!row) return null;
-  // Stop featuring the card once the event is >5 days past (see
-  // isOccasionStillFeatured) — the briefing itself stays reachable.
-  if (!isOccasionStillFeatured(row.headlineStats)) return null;
-  return {
-    ...row,
-    summaryMd: stripWordCountAnnotations(row.summaryMd) as string,
-    summaryMdEn: stripWordCountAnnotations(row.summaryMdEn),
-    headlineStats: row.headlineStats as LatestBriefing["headlineStats"],
-    daleelRefs: (row.daleelRefs as schema.DaleelRef[] | null) ?? null,
-    adhkarRefs: (row.adhkarRefs as schema.DaleelRef[] | null) ?? null,
-    occasionSlug: row.occasionSlug ?? null,
-  };
-}
-
-/**
- * Latest national/civic-occasion briefing (18th-track: Kemerdekaan RI,
- * Hari Pahlawan, Hari Kesaktian Pancasila, etc.) — the one whose
- * `generated_at` is most recent across rows where `theme_group =
- * 'Acara Nasional' AND occasion_slug IS NOT NULL`. Returns null when
- * no national briefing has been saved yet.
- *
- * Mirrors getLatestOccasionBriefing's shape/structure exactly; the
- * two are kept as separate queries (rather than one shared helper)
- * so each can filter its own theme_group explicitly and neither can
- * accidentally surface the other track's row.
- *
- * The /briefings hub renders this row alongside the occasion/fiqh/
- * tafsir cards in the "Edisi Khusus" row (red/rose "merah-putih"
- * tone, distinct from the Islamic-calendar occasion's gold).
- */
-export async function getLatestNationalBriefing(): Promise<
-  LatestBriefing | null
-> {
-  const [row] = await db
-    .select({
-      generatedAt: schema.briefings.generatedAt,
-      periodStart: schema.briefings.periodStart,
-      periodEnd: schema.briefings.periodEnd,
-      summaryMd: schema.briefings.summaryMd,
-      summaryMdEn: schema.briefings.summaryMdEn,
-      headlineStats: schema.briefings.headlineStats,
-      model: schema.briefings.model,
-      themeGroup: schema.briefings.themeGroup,
-      daleelRefs: schema.briefings.daleelRefs,
-      adhkarRefs: schema.briefings.adhkarRefs,
-      occasionSlug: schema.briefings.occasionSlug,
-    })
-    .from(schema.briefings)
-    .where(sql`theme_group = ${NATIONAL_GROUP} AND occasion_slug IS NOT NULL AND ${briefingListedSql()}`)
-    .orderBy(desc(schema.briefings.generatedAt))
-    .limit(1);
-  if (!row) return null;
-  // Stop featuring the card once the event is >5 days past (see
-  // isOccasionStillFeatured) — the briefing itself stays reachable.
-  if (!isOccasionStillFeatured(row.headlineStats)) return null;
-  return {
-    ...row,
-    summaryMd: stripWordCountAnnotations(row.summaryMd) as string,
-    summaryMdEn: stripWordCountAnnotations(row.summaryMdEn),
-    headlineStats: row.headlineStats as LatestBriefing["headlineStats"],
-    daleelRefs: (row.daleelRefs as schema.DaleelRef[] | null) ?? null,
-    adhkarRefs: (row.adhkarRefs as schema.DaleelRef[] | null) ?? null,
-    occasionSlug: row.occasionSlug ?? null,
-  };
-}
-
 /** All 14 THEME_GROUPS labels in canonical reading order. The
  *  cross-platform "all" briefing was removed 2026-06-03; navigation
  *  is now group-keyed. */
@@ -1073,12 +923,6 @@ export const FIQH_GROUP = "Fiqh Pekan Ini";
  *  occasion_slug to fall back on). */
 export const FIQH_SLUG = "fiqh-pekan-ini";
 
-/** Latest fiqh briefing for the hub's "Edisi Khusus" card. Null until
- *  the first edition is saved — the card renders only when non-null. */
-export async function getLatestFiqhBriefing(): Promise<LatestBriefing | null> {
-  return getLatestBriefing(FIQH_GROUP);
-}
-
 /** Reserved 17th-track theme_group for the weekly tafsir briefing
  *  (4 news-anchored tadabbur articles over a picked anchor ayat each,
  *  Ibn Kathir single-source — no flyers/poster). Same reserved-label
@@ -1093,12 +937,6 @@ export const TAFSIR_GROUP = "Tafsir Pekan Ini";
  *  occasion_slug to fall back on). */
 export const TAFSIR_SLUG = "tafsir-pekan-ini";
 
-/** Latest tafsir briefing for the hub's "Edisi Khusus" card. Null until
- *  the first edition is saved — the card renders only when non-null. */
-export async function getLatestTafsirBriefing(): Promise<LatestBriefing | null> {
-  return getLatestBriefing(TAFSIR_GROUP);
-}
-
 /** Reserved 18th-track theme_group for national/civic-occasion
  *  briefings (Kemerdekaan RI, Hari Pahlawan, Hari Kesaktian Pancasila,
  *  etc.) — the full weekly deliverable set (khutbah + 8 sub-sections +
@@ -1108,7 +946,7 @@ export async function getLatestTafsirBriefing(): Promise<LatestBriefing | null> 
  *  not in BRIEFING_GROUPS, so the 14-grid + volume queries never see
  *  it, and no /groups page exists for it. Rows carry a non-null
  *  `occasion_slug` (e.g. 'kemerdekaan-2026') just like Islamic
- *  occasions — see getLatestNationalBriefing above. */
+ *  occasions. */
 export const NATIONAL_GROUP = "Acara Nasional";
 
 /** The 15th track's label: occasions of the Islamic calendar. */
@@ -1158,40 +996,57 @@ export async function getThemeBriefings(): Promise<{
 
 export type BriefingLink = { slug: string; name: string };
 
+/** The newest listed edition of each track that follows its own dates, without its text. */
+export type SpecialBriefing = {
+  themeGroup: string;
+  generatedAt: Date;
+  slug: string;
+  name: string;
+  /** The event's day, for the calendar and national editions. */
+  gregorianDate: string | null;
+};
+
+/** Fiqh, Tafsir, and the calendar and national editions while their event is near. */
+export async function getSpecialBriefings(): Promise<SpecialBriefing[]> {
+  const rows = (await db.execute(sql`
+    SELECT DISTINCT ON (theme_group)
+      theme_group, generated_at, occasion_slug, headline_stats->>'occasion_name' AS occasion_name,
+      headline_stats->>'gregorian_date' AS gregorian_date
+    FROM briefings
+    WHERE theme_group IN (${sqlList([FIQH_GROUP, TAFSIR_GROUP, ISLAMIC_OCCASION_GROUP, NATIONAL_GROUP])})
+      AND ${briefingListedSql()}
+    ORDER BY theme_group, generated_at DESC
+  `)) as unknown as Array<{
+    theme_group: string;
+    generated_at: Date | string;
+    occasion_slug: string | null;
+    occasion_name: string | null;
+    gregorian_date: string | null;
+  }>;
+  return rows
+    .filter((r) => isOccasionStillFeatured({ gregorian_date: r.gregorian_date }))
+    .map((r) => {
+      const generatedAt = new Date(r.generated_at);
+      return {
+        themeGroup: r.theme_group,
+        generatedAt,
+        slug: briefingSlug(generatedAt, r.theme_group, r.occasion_slug),
+        name: briefingName({ themeGroup: r.theme_group, headlineStats: r }),
+        gregorianDate: r.gregorian_date,
+      };
+    });
+}
+
 /**
  * What the /briefings hub offers now, as links: the newest edition's themes, then the newest
  * listed Fiqh, Tafsir, calendar and national editions. Reads no briefing text.
  */
 export async function getCurrentBriefings(): Promise<BriefingLink[]> {
-  const [{ edition }, special] = await Promise.all([
-    getThemeBriefings(),
-    db.execute(sql`
-      SELECT DISTINCT ON (theme_group)
-        theme_group, generated_at, occasion_slug, headline_stats->>'occasion_name' AS occasion_name,
-        headline_stats->>'gregorian_date' AS gregorian_date
-      FROM briefings
-      WHERE theme_group IN (${sqlList([FIQH_GROUP, TAFSIR_GROUP, ISLAMIC_OCCASION_GROUP, NATIONAL_GROUP])})
-        AND ${briefingListedSql()}
-      ORDER BY theme_group, generated_at DESC
-    `) as unknown as Promise<
-      Array<{
-        theme_group: string;
-        generated_at: Date | string;
-        occasion_slug: string | null;
-        occasion_name: string | null;
-        gregorian_date: string | null;
-      }>
-    >,
-  ]);
+  const [{ edition }, special] = await Promise.all([getThemeBriefings(), getSpecialBriefings()]);
   const themes = [...edition.values()].sort((a, b) => a.themeGroup.localeCompare(b.themeGroup, "id"));
   return [
     ...themes.map((b) => ({ slug: briefingSlug(b.generatedAt, b.themeGroup), name: b.themeGroup })),
-    ...special
-      .filter((r) => isOccasionStillFeatured({ gregorian_date: r.gregorian_date }))
-      .map((r) => ({
-        slug: briefingSlug(new Date(r.generated_at), r.theme_group, r.occasion_slug),
-        name: briefingName({ themeGroup: r.theme_group, headlineStats: r }),
-      })),
+    ...special.map((b) => ({ slug: b.slug, name: b.name })),
   ];
 }
 
@@ -1321,83 +1176,6 @@ export async function getKhutbahKultumBriefings(
       summaryMdEn: stripWordCountAnnotations(r.summary_md_en),
       headlineStats: r.headline_stats,
     }));
-}
-
-export type GroupVolume = {
-  /** Posts in the last 7 days. */
-  current: number;
-  /** Posts in days 8-14 ago (the prior 7d window). */
-  previous: number;
-  /**
-   * Percent change current vs previous. NULL when previous is 0 (can't
-   * divide); +Infinity when current grew from a zero baseline.
-   */
-  deltaPct: number | null;
-};
-
-/** The 14 themes, busiest first (7-day posts); ties in canonical order. */
-export function themesByVolume(volumes: Map<string, GroupVolume>): string[] {
-  const posts = (theme: string) => volumes.get(theme)?.current ?? 0;
-  return [...BRIEFING_GROUPS].sort((a, b) => posts(b) - posts(a));
-}
-
-/**
- * 7d post volume per theme group + a same-length comparison against
- * days 8-14 ago, so the /briefings hub can show "X posts · ▲12%" trend
- * chips alongside each card. Single SQL pass with two FILTER clauses —
- * one round-trip, no separate prior-period query.
- *
- * Legacy NULL-theme rows are folded into Lainnya to match how
- * /groups/lainnya scopes them. Non-canonical labels are excluded.
- * Returns a Map with every BRIEFING_GROUPS key initialized to a zero
- * record so the UI always has 14 entries.
- *
- * Kept for an hour in the in-process cache (2026-12-18): the count reads
- * ~37k rows of a 2.6 GB table that does not fit the 2 GB VM's memory, so it
- * took ~3.75 s from disk (0.44 s warm) on every /briefings visit. A trend
- * chip an hour old is fine; the briefing cards themselves stay live (~50 ms)
- * so a newly saved briefing shows at once.
- */
-export async function getGroupVolumes7d(): Promise<Map<string, GroupVolume>> {
-  return cached("briefings:volumes7d", loadGroupVolumes7d, {
-    ttlMs: GROUP_VOLUMES_TTL_MS,
-  });
-}
-
-const GROUP_VOLUMES_TTL_MS = 3_600_000;
-
-async function loadGroupVolumes7d(): Promise<Map<string, GroupVolume>> {
-  const rows = await db
-    .select({
-      themeGroup: schema.socialPosts.themeGroup,
-      current: sql<number>`COUNT(*) FILTER (WHERE posted_at >= now() - interval '7 days')::int`,
-      previous: sql<number>`COUNT(*) FILTER (WHERE posted_at >= now() - interval '14 days' AND posted_at < now() - interval '7 days')::int`,
-    })
-    .from(schema.socialPosts)
-    .where(sql`posted_at >= now() - interval '14 days'`)
-    .groupBy(schema.socialPosts.themeGroup);
-
-  const out = new Map<string, GroupVolume>();
-  for (const g of BRIEFING_GROUPS) {
-    out.set(g, { current: 0, previous: 0, deltaPct: null });
-  }
-  for (const r of rows) {
-    const key = r.themeGroup ?? LAINNYA_GROUP;
-    const existing = out.get(key);
-    if (!existing) continue;
-    existing.current += Number(r.current);
-    existing.previous += Number(r.previous);
-  }
-  // Compute deltaPct now that totals are settled.
-  for (const v of out.values()) {
-    v.deltaPct =
-      v.previous === 0
-        ? v.current === 0
-          ? 0
-          : null // grew from zero baseline — surface as "new"
-        : Math.round(((v.current - v.previous) / v.previous) * 100);
-  }
-  return out;
 }
 
 export type BriefingNavLink = {

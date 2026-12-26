@@ -62,7 +62,7 @@ describe("briefingListedSql", () => {
 // briefing queries in that file that are listings (direct-link getters like
 // getBriefingBySlug, saved items and admin views are deliberately exempt).
 const LISTING_USES: Array<[string, number]> = [
-  ["./briefing-data.ts", 12],
+  ["./briefing-data.ts", 9],
   ["./discussions-data.ts", 1],
   ["../app/[locale]/flyers/public/page.tsx", 3],
   ["../app/sitemap.ts", 1],

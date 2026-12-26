@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { usePathname, useRouter } from "@/i18n/navigation";
 
@@ -18,6 +19,9 @@ import { usePathname, useRouter } from "@/i18n/navigation";
  *   - pages with a back link of their own at the top (OWN_BACK_LINK): on a
  *     phone this button lay right on it
  *
+ * On a phone or tablet it goes out of the way while the reader scrolls down (it lay on the links
+ * underneath) and comes back on the way up.
+ *
  * `usePathname()` from next-intl returns the path WITHOUT the locale
  * prefix, so the checks compare against unprefixed paths.
  *
@@ -30,6 +34,18 @@ const OWN_BACK_LINK = /^\/(login(\/reset)?|media\/video(\/.+)?|d\/[^/]+\/.+|m\/[
 export function BackButton({ label }: { label: string }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setAway(y > last && y > 80);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   if (pathname === "/" || OWN_BACK_LINK.test(pathname)) return null;
 
@@ -47,7 +63,9 @@ export function BackButton({ label }: { label: string }) {
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="fixed left-4 top-20 z-40 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white shadow-lg shadow-ink/25 transition hover:bg-forest sm:left-6"
+      className={`fixed left-4 top-20 z-40 inline-flex h-9 w-9 items-center justify-center rounded-full bg-ink text-white shadow-lg shadow-ink/25 transition hover:bg-forest sm:left-6 ${
+        away ? "max-lg:pointer-events-none max-lg:opacity-0" : ""
+      }`}
     >
       <ArrowLeft className="h-4 w-4" />
     </button>
