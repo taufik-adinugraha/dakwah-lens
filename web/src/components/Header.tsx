@@ -62,14 +62,15 @@ export async function Header() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* For everyone, signed in or not. The five names keep their room: below xl its words
-              give way to the picture alone, and below lg it is in the phone menu. */}
+          {/* For everyone, signed in or not. On a phone it stands here with its words as well as in
+              the menu (owner 2026-12-27); only below 340px, and between lg and xl, where the five
+              names need the room, does the picture stand alone. */}
           <Link
             href={progress.href}
-            className="hidden h-11 min-w-11 items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold text-forest transition hover:text-forest-hover lg:inline-flex xl:mr-2 xl:text-[15px]"
+            className="inline-flex h-11 min-w-11 items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold text-forest transition hover:text-forest-hover xl:mr-2 xl:text-[15px]"
           >
             <TrendingUp aria-hidden className="h-[18px] w-[18px]" />
-            <span className="max-xl:sr-only">{progress.label}</span>
+            <span className="max-[339px]:sr-only lg:max-xl:sr-only">{progress.label}</span>
           </Link>
           <LocaleSwitcher />
           {user?.email && (
