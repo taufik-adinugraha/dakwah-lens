@@ -7,6 +7,7 @@ import { briefingListedSql } from "@/lib/briefing-listing";
 import { ATLAS_URL } from "@/lib/atlas";
 import { mediaVideos } from "@/lib/media-videos";
 import { SITE_URL } from "@/lib/seo";
+import { ENGLISH_ON } from "@/i18n/routing";
 import { videoPath } from "@/lib/video";
 import { DOA_LIBRARY_UPDATED, TOPICS } from "@/lib/doa";
 
@@ -48,13 +49,13 @@ const WEEKLY_DELIVERABLES = [
 const FIQH_DELIVERABLES = ["artikel-1", "artikel-2", "artikel-3", "artikel-4"];
 const TAFSIR_DELIVERABLES = ["tafsir-1", "tafsir-2", "tafsir-3", "tafsir-4"];
 
-/** hreflang alternates. `en` is only asserted when an English body exists. */
+/** hreflang alternates. `en` is only asserted when an English body exists and English is on. */
 function alternates(path: string, hasEn: boolean) {
   const languages: Record<string, string> = {
     id: `${SITE_URL}/id${path}`,
     "x-default": `${SITE_URL}/id${path}`,
   };
-  if (hasEn) languages.en = `${SITE_URL}/en${path}`;
+  if (ENGLISH_ON && hasEn) languages.en = `${SITE_URL}/en${path}`;
   return { languages };
 }
 

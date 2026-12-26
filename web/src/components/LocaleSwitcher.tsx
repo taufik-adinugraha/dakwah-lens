@@ -5,7 +5,7 @@ import { useTransition } from "react";
 import clsx from "clsx";
 
 import { usePathname, useRouter } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { ENGLISH_ON, routing } from "@/i18n/routing";
 
 /** Flag + short label per locale. Flags render as native emoji on macOS /
  *  iOS / Android out of the box; modern Windows + ChromeOS via Segoe UI
@@ -25,6 +25,9 @@ export function LocaleSwitcher() {
   const router = useRouter();
   const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
+
+  // One language, nothing to choose (i18n/routing.ts).
+  if (!ENGLISH_ON) return null;
 
   return (
     <div

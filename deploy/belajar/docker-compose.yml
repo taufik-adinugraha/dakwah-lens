@@ -38,6 +38,9 @@ services:
     environment:
       TZ: Asia/Jakarta
       NODE_OPTIONS: --max-old-space-size=192
+      # Indonesian only for now (owner, 2026-12-26): /belajar/en/… goes to /belajar/id/…
+      # Turn it on again together with ENGLISH_ON in web/src/i18n/routing.ts.
+      BELAJAR_ENGLISH: "off"
     ports:
       # Host Caddy proxies dakwah-lens.id/belajar* here. Loopback only.
       - "127.0.0.1:3200:3000"
