@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
-  ArrowRight,
   ArrowUpRight,
   Flame,
   Info,
@@ -13,7 +12,6 @@ import {
 import clsx from "clsx";
 
 import { Link } from "@/i18n/navigation";
-import { auth } from "@/auth";
 import { I18nText } from "@/components/I18nText";
 import { TopicsByCluster } from "@/components/TopicsByCluster";
 import { PlatformStoriesFilter } from "./PlatformStoriesFilter";
@@ -110,8 +108,6 @@ export default async function PlatformDrilldownPage({
 
   // Fetch real ingested data; null if nothing has been scraped for this
   // platform yet, in which case all sections fall back to mock content.
-  // `session` gates the "Apply for Full Access" CTA at the page bottom —
-  // signed-in users have already converted, so they don't need that pitch.
   //
   // Per-platform secondary signals fetched in parallel:
   //   - YouTube: BOTH — rising videos (24h Δ, the only platform we
@@ -124,12 +120,10 @@ export default async function PlatformDrilldownPage({
   //
   // Which panels each platform gets is decided in lib/radar-data.ts, and the
   // figures are kept there (15 min, rebuilt behind a visit, loaded at boot):
-  // they are all-time totals, ~16 s of queries on YouTube (2026-11-26). The
-  // session is per visitor and is read here, never cached.
-  const [live, session, { risingVideos, topEngaged, themeGroupReach }] =
+  // they are all-time totals, ~16 s of queries on YouTube (2026-11-26).
+  const [live, { risingVideos, topEngaged, themeGroupReach }] =
     await Promise.all([
       getCachedPlatformInsights(platform, filters),
-      auth(),
       getCachedPlatformExtras(platform),
     ]);
 
@@ -195,8 +189,6 @@ export default async function PlatformDrilldownPage({
         />
       )}
       <TopStories config={config} t={t} live={live} platform={platform} />
-      {/* Apply-for-Full-Access CTA hidden (2026-05-23). */}
-      {false && !session?.user && <CTA t={t} />}
     </>
   );
 }
@@ -814,30 +806,6 @@ function TopStories({
             {t("data_note")}
           </div>
         )}
-      </div>
-    </section>
-  );
-}
-
-function CTA({ t }: { t: T }) {
-  return (
-    <section className="py-16 sm:py-24">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="relative isolate overflow-hidden rounded-2xl bg-forest px-6 py-12 text-center text-paper sm:px-12">
-          <h2 className="text-balance font-display text-2xl font-medium tracking-[-0.015em] sm:text-3xl">
-            {t("cta_title")}
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-pretty text-sm leading-[1.7] text-paper/80 sm:text-base">
-            {t("cta_body")}
-          </p>
-          <Link
-            href="/login"
-            className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-paper px-6 text-sm font-semibold text-forest transition hover:bg-paper-deep"
-          >
-            {t("cta_button")}
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
       </div>
     </section>
   );

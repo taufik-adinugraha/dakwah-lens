@@ -7,11 +7,16 @@ import { Reveal } from "./Reveal";
 
 type LandingT = Awaited<ReturnType<typeof getTranslations<"Landing">>>;
 
-/** This week's khutbah, by title. The briefings are written in Indonesian only, hence lang="id". */
+/** The week's da'wah material, by the titles of its khutbah: one per theme, and the page behind each
+ *  leads to the rest of that theme. The briefings are written in Indonesian only, hence lang="id". */
 export function KhutbahList({ t, khutbah }: { t: LandingT; khutbah: WeekKhutbah[] }) {
   if (khutbah.length === 0) return null;
   return (
-    <HubSection title={t("khutbah_title")} more={{ href: "/khutbah-kultum", label: t("khutbah_all") }}>
+    <HubSection
+      title={t("kit_title")}
+      lede={t("kit_lede")}
+      more={{ href: "/briefings", label: t("kit_all") }}
+    >
       <Reveal as="ul" className="border-t border-hairline">
         {khutbah.map((k) => (
           <li key={k.href} lang="id" className="border-b border-hairline">

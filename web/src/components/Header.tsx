@@ -55,8 +55,7 @@ export async function Header() {
             hamburger. whitespace-nowrap keeps two-word labels on one line, and the logo is shrink-0
             so an overflow can never squash it (on a narrow phone it may give way a little). */}
         <nav className="mx-auto hidden items-center gap-[1.125rem] whitespace-nowrap text-sm font-medium text-ink-muted lg:flex xl:gap-[min(2.2vw,2.25rem)] xl:text-[15px]">
-          {/* Below xl the Dashboard link yields its ~100px (it is also in the UserMenu for
-              approved users). */}
+          {/* Below xl this link yields its ~100px (it is also in the UserMenu). */}
           {user && (
             <Link href="/dashboard" className="hidden py-3 transition hover:text-ink xl:inline">
               {t("dashboard")}
@@ -72,12 +71,7 @@ export async function Header() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <LocaleSwitcher />
           {user?.email && (
-            <UserMenu
-              email={user.email}
-              name={user.name}
-              status={user.status ?? "pending"}
-              role={user.role ?? "user"}
-            />
+            <UserMenu email={user.email} name={user.name} role={user.role ?? "user"} />
           )}
           {/* Anonymous-visitor login button intentionally hidden 2026-06-06
               while signups are paused / product is admin-only. The /login

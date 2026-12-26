@@ -33,8 +33,8 @@ export type Arrival = (typeof ARRIVALS)[number];
 const BASE_PATH = "/belajar";
 
 /**
- * The homepage button's link carries these two (web/src/components/landing/Hero.tsx; a test reads that file,
- * so the two cannot drift apart). Both must be there, with a referrer on the main site, to count as `hero`:
+ * The links of the homepage's Belajar section carry these two (web/src/components/landing/BelajarWords.tsx; a
+ * test reads that file, so the two cannot drift apart). Both must be there, with a referrer on the main site, to count as `hero`:
  * a copied address that still holds them, opened from a chat, is not a click on the button.
  */
 export const HERO_UTM = { utm_source: "dakwah-lens", utm_medium: "hero" } as const;

@@ -6,6 +6,7 @@ import type { WeekKhutbah } from "@/lib/landing-khutbah";
 import type { MediaVideo } from "@/lib/media-videos";
 import { AtlasGlobe } from "./AtlasGlobe";
 import { Doors } from "./Doors";
+import { SocialLinks } from "./SocialLinks";
 
 type LandingT = Awaited<ReturnType<typeof getTranslations<"Landing">>>;
 type NavT = Awaited<ReturnType<typeof getTranslations<"Nav">>>;
@@ -50,6 +51,7 @@ export function FirstScreen({
             {t("home_atlas_cta")}
             <ArrowRight aria-hidden className="h-[18px] w-[18px] transition group-hover:translate-x-0.5" />
           </a>
+          <SocialLinks className="-ml-3 mt-4 hidden lg:flex lg:[@media(max-height:760px)]:mt-2" />
         </div>
         <AtlasGlobe
           labels={{ picture: t("atlas_picture"), play: t("atlas_play"), pause: t("atlas_pause") }}
@@ -63,6 +65,9 @@ export function FirstScreen({
             Atlas
             <ArrowRight aria-hidden className="h-[15px] w-[15px]" />
           </a>
+          {/* The logos stand in the free strip right of the globe, above that button. They share the
+              globe's height, so on a short phone they stand closer instead of on the text above. */}
+          <SocialLinks className="absolute -right-[3.75rem] bottom-[3.375rem] flex-col lg:hidden [&_a]:h-[clamp(1.875rem,calc((100cqh-3.5rem)/4),2.75rem)]" />
         </AtlasGlobe>
       </div>
       <Doors t={t} tNav={tNav} locale={locale} videos={videos} khutbah={khutbah} />

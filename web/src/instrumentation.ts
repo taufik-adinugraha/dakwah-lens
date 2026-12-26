@@ -9,9 +9,8 @@
  *    endpoint waits ~1-2s for Puppeteer to launch Chromium for the first
  *    time. Triggering the launch at boot means the browser is already
  *    running by the time the first request arrives.
- * 2. The landing page's figures (lib/landing-data.ts). The post count scans
- *    the whole table (~3 s), and the figures are kept for an hour, so the
- *    first visit after a deploy would otherwise be the one that pays.
+ * 2. The home page's khutbah titles (lib/landing-khutbah.ts), then
+ * 3. the /radar figures and the /briefings trend counts.
  *
  * Why `void` (fire-and-forget)? We don't want a bad Chromium install to
  * block the server from starting — flyer endpoints are non-critical, so
@@ -42,28 +41,22 @@ export async function register() {
       );
     });
 
-  // Landing figures. Fire-and-forget like the above, and guarded harder:
+  // The home page's titles. Fire-and-forget like the above, and guarded harder:
   // `register()` must finish before the server takes requests, so nothing
   // here may be awaited past the import, and a failed import or a database
   // that is not up yet must never stop the server from starting. The first
-  // visitor then loads the figures instead, as before this existed.
+  // visitor then loads them instead, as before this existed.
   //
   // 3. The /radar pages' figures (lib/radar-data.ts, ~5 s for /radar and up to
-  //    ~16 s per platform page uncached). They start only after the landing
-  //    figures are done, and radar-data loads one page at a time, so the boot
+  //    ~16 s per platform page uncached). They start only after the home
+  //    page's titles are done, and radar-data loads one page at a time, so the boot
   //    never runs heavy reads side by side on the 2 GB VM.
   try {
-    const { warmLanding } = await import("./lib/landing-data");
+    const { getWeekKhutbah } = await import("./lib/landing-khutbah");
     const started = Date.now();
-    void warmLanding()
+    void getWeekKhutbah() // never rejects: without a database it is an empty list
       .then(() => {
-        console.info(`[landing] figures warmed in ${Date.now() - started} ms`);
-      })
-      .catch((err: unknown) => {
-        const msg = err instanceof Error ? err.message : String(err);
-        console.warn(
-          `[landing] warm-up failed (the first visit will load the figures): ${msg}`,
-        );
+        console.info(`[landing] khutbah titles warmed in ${Date.now() - started} ms`);
       })
       .then(() => {
         // Imported here, not above: a radar module that fails to load must

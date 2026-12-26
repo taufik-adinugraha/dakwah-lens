@@ -26,7 +26,6 @@ export function AtlasRooms({ t }: { t: LandingT }) {
       title={t("atlas_rooms_title")}
       lede={t("atlas_rooms_lede")}
       more={{ href: ATLAS_ROOMS_URL, label: t("atlas_rooms_all") }}
-      className="pb-16 sm:pb-24"
     >
       <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-6">
         {DOORS.map((d, i) => (

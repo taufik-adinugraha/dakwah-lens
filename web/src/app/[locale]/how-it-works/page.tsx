@@ -37,7 +37,6 @@ export default async function HowItWorksPage({
       <DiscoveryStrategy t={t} />
       <PlatformStrategy t={t} />
       <InsightsBriefingPipeline t={t} locale={locale} />
-      <BriefPipeline t={t} />
       <ModelsTable t={t} />
       <MonthlyCost t={t} />
       <KitabCorpus t={t} />
@@ -104,7 +103,7 @@ function TLDR({ t }: { t: T }) {
         {/* The credibility-anchor callout — visually distinct from the
          * facets above so the reader's eye locks on the daleel-retrieval
          * guarantee. Matches the green/ShieldCheck idiom used on the
-         * /kitab and onboarding "we don't hallucinate" surfaces. */}
+         * /kitab "we don't hallucinate" surface. */}
         <div className="mt-8 flex items-start gap-3 rounded-xl bg-forest-tint p-4 sm:p-5">
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
           <div>
@@ -181,7 +180,6 @@ function StackGrid({ t }: { t: T }) {
       items: [
         { name: "OpenAI Embeddings", role: t("stack_ai_openai") },
         { name: "Anthropic Claude", role: t("stack_ai_anthropic") },
-        { name: "Gemini 2.5 Pro", role: t("stack_ai_gemini") },
         { name: "trafilatura", role: t("stack_ai_trafilatura") },
       ],
     },
@@ -279,7 +277,7 @@ function SystemDiagram({ t }: { t: T }) {
 
           {/* Tier 4: third-party */}
           <DiagramTier label={t("system_tier_external")}>
-            <DiagramBox title="LLM providers" sub="OpenAI · Gemini · Anthropic" />
+            <DiagramBox title="LLM providers" sub="OpenAI · Anthropic" />
             <DiagramBox title={t("system_scrapers")} sub="YouTube API · RSS" />
             <DiagramBox title="Resend" sub={t("system_resend_role")} />
           </DiagramTier>
@@ -363,7 +361,7 @@ function IngestStatusNote({ t }: { t: T }) {
 
 /**
  * Numbered editorial stage list — shared by the three pipeline sections
- * (ingestion, insights briefing, on-demand brief). Fraunces tabular
+ * (ingestion, insights briefing). Fraunces tabular
  * indices + hairline dividers instead of the old step-badge card grid.
  */
 function StageList({
@@ -571,57 +569,10 @@ function PlatformStrategy({ t }: { t: T }) {
   );
 }
 
-function BriefPipeline({ t }: { t: T }) {
-  const stages = [
-    {
-      title: t("brief_stage_1_title"),
-      module: "app/[locale]/briefs/new",
-      body: t("brief_stage_1_body"),
-    },
-    {
-      title: t("brief_stage_2_title"),
-      module: "lib/kitab-retrieval.ts",
-      body: t("brief_stage_2_body"),
-    },
-    {
-      title: t("brief_stage_3_title"),
-      module: "Qdrant: all kitab collections",
-      body: t("brief_stage_3_body"),
-    },
-    {
-      title: t("brief_stage_4_title"),
-      module: "lib/llm.ts → generateJson()",
-      body: t("brief_stage_4_body"),
-    },
-    {
-      title: t("brief_stage_5_title"),
-      module: "Zod validation → briefs table",
-      body: t("brief_stage_5_body"),
-    },
-  ];
-
-  return (
-    <section className="border-t border-hairline py-14 sm:py-20">
-      <div className="mx-auto max-w-4xl px-6">
-        <SectionHeader
-          title={t("brief_title")}
-          subtitle={t("brief_subtitle")}
-        />
-        <StageList stages={stages} />
-        <div className="mt-8 max-w-3xl rounded-xl border border-hairline bg-paper-deep p-4 text-xs leading-relaxed text-ink-muted">
-          <strong className="text-ink">{t("brief_callout_strong")}</strong>{" "}
-          {t("brief_callout_body")}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /**
  * Weekly insights briefings pipeline.
  *
- * Different from BriefPipeline (which describes the on-demand user-created
- * brief flow). Insights briefings are public, long-form analyst reports:
+ * Insights briefings are public, long-form analyst reports:
  * 6 markdown sections (Section 5 carries 8 ready-to-use deliverables) plus
  * 2 flyer messages and 1 campus poster per briefing. See
  * services/briefing.py for the prompt + stats, scripts/manual_briefing.py
@@ -913,20 +864,6 @@ function ModelsTable({ t }: { t: T }) {
       where: t("models_haiku_where"),
     },
     {
-      name: "Claude Sonnet 5.5 (web)",
-      id: "claude-sonnet-5-5",
-      role: t("models_writer_role"),
-      why: t("models_writer_why"),
-      where: t("models_writer_where"),
-    },
-    {
-      name: "Gemini 2.5 Pro",
-      id: "gemini-2.5-pro",
-      role: t("models_pro_role"),
-      why: t("models_pro_why"),
-      where: t("models_pro_where"),
-    },
-    {
       name: "OpenAI text-embedding-3-large",
       id: "text-embedding-3-large",
       role: t("models_embedding_role"),
@@ -1001,15 +938,12 @@ function ModelsTable({ t }: { t: T }) {
  *     × 7/3 for a daily recluster, so about $3.6 a month at most. Paid from
  *     the IDR budget (estimated, not measured yet). The one-off corpus
  *     re-embeds of 2026-11-06 ($0.25) are not run-rate.
- *   · Claude Haiku 5.5 + Sonnet 5.5 (web, lib/claude.ts, since 2026-11-26)
- *     — estimated from Gemini's own call volume while it worked (May-July
- *     2026, usage_events): ~191 reranks/month × 4.4K tokens, ~70 query
- *     expansions, a handful of kajian/flyers ≈ $0.2/month, plus the trending
- *     filter on Sonnet 5.5 (5.7K in + 3.2K out, $0.043 on 2026-12-04) ×
- *     30 ≈ $1.3/month. Replace with the measured rate after a month of
- *     anthropic rows with these operations. Same credit as the labels.
- *   · Gemini — the last non-labelling call (trending_filter) is 2026-07-27;
- *     its prepaid credit ran out then: $0.
+ *   · Claude Haiku 5.5 (web, lib/claude.ts) + Sonnet 5.5 (trending filter)
+ *     — the trending filter on Sonnet 5.5 (5.7K in + 3.2K out, $0.043 on
+ *     2026-12-04) × 30 ≈ $1.3/month; kitab query expansion and comment
+ *     moderation on Haiku 5.5 are a few cents. The custom briefings, the
+ *     Flyer Builder and the daleel rerank ended on 2026-12-26. Same credit
+ *     as the labels.
  *   · YouTube / RSS — usage_events cost 0 (free quota / no API).
  *   · Apify — token blank since 2026-11-13, daily reconcile switched off
  *     (app_settings pipeline:reconcile_apify_costs:all = disabled); the
@@ -1037,17 +971,11 @@ function MonthlyCost({ t }: { t: T }) {
       note: t("cost_openai_note"),
     },
     {
-      provider: "Anthropic Claude Haiku 5.5 + Sonnet 5.5 (web)",
+      provider: "Anthropic Claude Haiku 5.5 + Sonnet 5.5 (search, comments, trends)",
       use: t("cost_claude_web_use"),
-      monthly: 1.5,
+      monthly: 1.3,
       credit: true,
       note: t("cost_claude_web_note"),
-    },
-    {
-      provider: "Gemini 2.5 Pro",
-      use: t("cost_gemini_use"),
-      monthly: 0,
-      note: t("cost_gemini_note"),
     },
     {
       provider: "YouTube Data API",
@@ -1276,7 +1204,6 @@ function Observability({ t }: { t: T }) {
   const tables = [
     { name: "social_posts", role: t("obs_social_posts") },
     { name: "topics", role: t("obs_topics") },
-    { name: "briefs", role: t("obs_briefs") },
     { name: "usage_events", role: t("obs_usage_events") },
     { name: "system_metrics", role: t("obs_system_metrics") },
     { name: "ingest_runs", role: t("obs_ingest_runs") },
@@ -1317,7 +1244,6 @@ function Tradeoffs({ t }: { t: T }) {
     { q: t("tradeoff_3_q"), a: t("tradeoff_3_a") },
     { q: t("tradeoff_4_q"), a: t("tradeoff_4_a") },
     { q: t("tradeoff_5_q"), a: t("tradeoff_5_a") },
-    { q: t("tradeoff_6_q"), a: t("tradeoff_6_a") },
   ];
   return (
     <section className="border-t border-hairline py-14 sm:py-20">

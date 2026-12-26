@@ -27,7 +27,7 @@ export function LoginForm({
 }) {
   const t = useTranslations("Auth");
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl") ?? "/";
+  const callbackUrl = searchParams.get("callbackUrl") ?? "/dashboard";
   // Banner triggered after the user clicks the verification link.
   const justVerified = searchParams.get("verified") === "1";
   // Context the visitor was bounced here from — currently only `bookmark`

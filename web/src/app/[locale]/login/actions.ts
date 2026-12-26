@@ -1,7 +1,7 @@
 "use server";
 
 import { AuthError } from "next-auth";
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { hash } from "bcrypt-ts";
 import { z } from "zod";
 
@@ -88,7 +88,7 @@ const SigninSchema = z.object({
 });
 
 export type SignupResult =
-  | { ok: true; pending: boolean; needsVerification: boolean; email: string }
+  | { ok: true; needsVerification: boolean; email: string }
   | { ok: false; error: string };
 
 /** Errored sign-in returns this. Successful sign-in throws a redirect (handled by Next). */
@@ -137,7 +137,6 @@ export async function signupAction(formData: FormData): Promise<SignupResult> {
       : adminEmail && email === adminEmail
         ? "admin"
         : "user";
-  const autoApproved = role !== "user";
 
   // Always create unverified — even bootstrap admin/superadmin accounts
   // verify their email before they can sign in. emailVerified=NULL until
@@ -147,7 +146,8 @@ export async function signupAction(formData: FormData): Promise<SignupResult> {
     name,
     email,
     passwordHash,
-    status: autoApproved ? "approved" : "pending",
+    // Active once the email is confirmed (verifyEmailAction); no admin approval.
+    status: "pending",
     role,
   });
 
@@ -155,7 +155,6 @@ export async function signupAction(formData: FormData): Promise<SignupResult> {
 
   return {
     ok: true,
-    pending: !autoApproved,
     needsVerification: true,
     email,
   };
@@ -268,7 +267,12 @@ export async function verifyEmailAction(
   if (!consumed) return { ok: false, error: "error_verify_invalid" };
   await db
     .update(schema.users)
-    .set({ emailVerified: new Date(), updatedAt: new Date() })
+    .set({
+      emailVerified: new Date(),
+      updatedAt: new Date(),
+      // Confirming the email makes the account active; a blocked one stays blocked.
+      status: sql`case when ${schema.users.status} = 'pending' then 'approved' else ${schema.users.status} end`,
+    })
     .where(eq(schema.users.email, consumed));
   return { ok: true };
 }
@@ -472,6 +476,9 @@ export async function signinAction(
       }
       if (code === "oauth_only_account") {
         return { ok: false, error: "error_oauth_only_account" };
+      }
+      if (code === "account_blocked") {
+        return { ok: false, error: "error_account_blocked" };
       }
       // Wrong password (authorize returned null) falls through to here.
       return { ok: false, error: "error_invalid_credentials" };

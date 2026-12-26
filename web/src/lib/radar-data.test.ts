@@ -127,10 +127,11 @@ describe("the pages read through the cache", () => {
     expect(RADAR).not.toMatch(/getOverviewInsights|getTopIssues\(|Distribution7d\(|ByPlatform7d\(/);
   });
 
-  it("/radar/<platform> asks radar-data, and reads the session itself", () => {
+  // It read the session for the "apply for access" box until 2026-12-26; now it is the same
+  // for every visitor.
+  it("/radar/<platform> asks radar-data", () => {
     expect(PLATFORM).toMatch(/getCachedPlatformInsights\(platform, filters\)/);
     expect(PLATFORM).toMatch(/getCachedPlatformExtras\(platform\)/);
-    expect(PLATFORM).toMatch(/auth\(\)/);
     expect(PLATFORM).not.toMatch(/getPlatformInsights\(|getRisingVideos\(|getTopEngagedPosts\(|getThemeGroupReachDelta\(/);
   });
 

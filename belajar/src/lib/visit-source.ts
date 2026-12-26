@@ -12,7 +12,7 @@
  *   profile bio:   ?utm_source=<instagram|tiktok|youtube|facebook>&utm_medium=bio
  *   a post:        ?utm_source=<network>&utm_medium=social&utm_campaign=<video-slug>
  *   Belajar → main site:  utm_source=belajar&utm_medium=referral&utm_campaign=<placement> (belajar/src/lib/mainSite.ts)
- *   homepage → Belajar:   utm_source=dakwah-lens&utm_medium=hero (web/src/components/landing/Hero.tsx)
+ *   homepage → Belajar:   utm_source=dakwah-lens&utm_medium=hero (web/src/components/landing/BelajarWords.tsx)
  *   Belajar's share button: utm_source=share&utm_medium=<whatsapp|share> (belajar/src/lib/share.ts)
  */
 

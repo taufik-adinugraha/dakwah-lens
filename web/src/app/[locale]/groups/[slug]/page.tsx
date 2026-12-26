@@ -465,22 +465,6 @@ export default async function GroupLandingPage({
           />
         </section>
 
-        {/* Encourage on-demand briefing via the topic-pick brief flow. */}
-        <section className="mt-12 border-t border-hairline pt-8">
-          <h2 className="font-display text-base font-medium tracking-[-0.015em] text-ink sm:text-lg">
-            {t("group_brief_cta_title")}
-          </h2>
-          <p className="mt-1 max-w-xl text-sm leading-[1.7] text-ink-muted">
-            {t("group_brief_cta_body")}
-          </p>
-          <Link
-            href="/briefs/new"
-            className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-semibold text-paper transition hover:bg-forest-hover"
-          >
-            {t("group_brief_cta_button")}
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </section>
       </div>
     </section>
   );

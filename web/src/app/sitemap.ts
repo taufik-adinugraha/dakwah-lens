@@ -7,7 +7,6 @@ import { briefingListedSql } from "@/lib/briefing-listing";
 import { ATLAS_URL } from "@/lib/atlas";
 import { SITE_URL } from "@/lib/seo";
 import { DOA_LIBRARY_UPDATED, TOPICS } from "@/lib/doa";
-import { publishedKajianForSitemap } from "@/lib/pustaka-kajian";
 
 // Render at request time against the live DB. (As a build-time static
 // route the briefing query ran in the Docker build container, which has
@@ -25,7 +24,6 @@ const STATIC_PATHS = [
   "/privacy",
   "/terms",
   "/contact",
-  // /pustaka-kajian is listed below, only while it holds a published kajian.
   "/discussions",
   "/flyers/public",
   "/media",
@@ -141,33 +139,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
       alternates: alternates(`/doa/${t.slug}`, false),
     });
-  }
-
-  // 1c) Pustaka Kajian — the hub and every published kajian, but only once
-  // there is one: an empty hub is noindexed (lib/pustaka-kajian), and a
-  // noindexed URL in the sitemap is "Submitted URL marked noindex".
-  try {
-    const kajian = await publishedKajianForSitemap();
-    if (kajian.length > 0) {
-      entries.push({
-        url: `${SITE_URL}/id/pustaka-kajian`,
-        ...(kajian[0].publishedAt ? { lastModified: kajian[0].publishedAt } : {}),
-        changeFrequency: "weekly",
-        priority: 0.6,
-        alternates: alternates("/pustaka-kajian", true),
-      });
-      for (const k of kajian) {
-        entries.push({
-          url: `${SITE_URL}/id/pustaka-kajian/${k.id}`,
-          ...(k.publishedAt ? { lastModified: k.publishedAt } : {}),
-          changeFrequency: "monthly",
-          priority: 0.6,
-          alternates: alternates(`/pustaka-kajian/${k.id}`, true),
-        });
-      }
-    }
-  } catch {
-    // Same rule as the briefings: a DB hiccup drops this block, not the file.
   }
 
   // 2) Every LISTED briefing's deliverable pages.

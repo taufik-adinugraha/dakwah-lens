@@ -49,7 +49,7 @@ export default async function SystemOverviewPage() {
     fxRow,
     [{ totalUsers = 0 } = { totalUsers: 0 }],
     [{ totalPosts = 0 } = { totalPosts: 0 }],
-    [{ totalBriefs = 0 } = { totalBriefs: 0 }],
+    [{ totalBriefings = 0 } = { totalBriefings: 0 }],
     [{ pviews24h = 0 } = { pviews24h: 0 }],
     [{ uniqSessions30d = 0 } = { uniqSessions30d: 0 }],
     [{ usd: apiThisMonthUsd = 0 } = { usd: 0 }],
@@ -58,7 +58,6 @@ export default async function SystemOverviewPage() {
     latestMetric,
     latestIngest,
     // ── Inputs for the Needs Attention engine ──
-    [{ pendingUsers = 0 } = { pendingUsers: 0 }],
     [{ recentFailures = 0 } = { recentFailures: 0 }],
     [{ unreadInbox = 0 } = { unreadInbox: 0 }],
     [{ zeroResultRuns24h = 0 } = { zeroResultRuns24h: 0 }],
@@ -67,7 +66,7 @@ export default async function SystemOverviewPage() {
     getUsdToIdrRow(),
     db.select({ totalUsers: count() }).from(schema.users),
     db.select({ totalPosts: count() }).from(schema.socialPosts),
-    db.select({ totalBriefs: count() }).from(schema.briefs),
+    db.select({ totalBriefings: count() }).from(schema.briefings),
     db
       .select({ pviews24h: count() })
       .from(schema.pageViews)
@@ -123,14 +122,6 @@ export default async function SystemOverviewPage() {
       .from(schema.ingestRuns)
       .orderBy(desc(schema.ingestRuns.startedAt))
       .limit(1),
-    db
-      .select({ pendingUsers: count() })
-      .from(schema.users)
-      // Mirrors /admin/users: bucket by status alone. The email_verified
-      // column is NULL for every Google-OAuth user (DrizzleAdapter never
-      // writes it), so guarding on it would hide most genuine pending
-      // signups from this alert.
-      .where(sql`status = 'pending'`),
     db
       .select({ recentFailures: count() })
       .from(schema.ingestRuns)
@@ -238,12 +229,12 @@ export default async function SystemOverviewPage() {
     });
   }
   // Critical — config
-  if (!process.env.ANTHROPIC_API_KEY && !process.env.GEMINI_API_KEY) {
+  if (!process.env.ANTHROPIC_API_KEY) {
     issues.push({
-      severity: "critical",
-      title: "No brief-generator LLM configured",
+      severity: "medium",
+      title: "ANTHROPIC_API_KEY is not set",
       hint:
-        "Set ANTHROPIC_API_KEY (primary, Claude Sonnet 5.5) or GEMINI_API_KEY (fallback) in .env. Without either, /briefs/new errors out.",
+        "Set it in .env. Without it, kitab query expansion and comment moderation run on their rule-based fallbacks.",
     });
   }
   if (!process.env.OPENAI_API_KEY) {
@@ -251,7 +242,7 @@ export default async function SystemOverviewPage() {
       severity: "critical",
       title: "OPENAI_API_KEY missing",
       hint:
-        "Qur'an retrieval needs OpenAI embeddings. Without it, briefs fall back to the curated 12-verse keyword library.",
+        "Qur'an retrieval needs OpenAI embeddings. Without it, kitab search and the briefings cannot retrieve passages.",
     });
   }
   // Critical — budget
@@ -306,13 +297,6 @@ export default async function SystemOverviewPage() {
       hint:
         "Successful runs returning empty results usually mean a scraper " +
         "silently broke. Check /admin/system/pipeline → per-platform health to spot which one.",
-    });
-  }
-  if (Number(pendingUsers) > 0) {
-    issues.push({
-      severity: "medium",
-      title: `${pendingUsers} user${Number(pendingUsers) === 1 ? "" : "s"} pending approval`,
-      hint: "Review at /admin/users — each pending account is blocked from generating briefs.",
     });
   }
   if (Number(unreadInbox) > 0) {
@@ -405,8 +389,8 @@ export default async function SystemOverviewPage() {
           accent="brand"
         />
         <StatTile
-          label="Briefs generated"
-          value={Number(totalBriefs).toLocaleString("en-US")}
+          label="Weekly briefings"
+          value={Number(totalBriefings).toLocaleString("en-US")}
         />
         <StatTile
           label="Page views · 24h"

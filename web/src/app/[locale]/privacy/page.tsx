@@ -147,7 +147,6 @@ function SectionList({ t }: { t: T }) {
             <li>{t("s2_item_1")}</li>
             <li>{t("s2_item_2")}</li>
             <li>{t("s2_item_3")}</li>
-            <li>{t("s2_item_4")}</li>
           </ul>
         </div>
       ),
@@ -186,10 +185,6 @@ function SectionList({ t }: { t: T }) {
             <li>
               <strong>{t("s4_p_openai_label")}</strong>{" "}
               — {t("s4_p_openai_body")}
-            </li>
-            <li>
-              <strong>{t("s4_p_gemini_label")}</strong>{" "}
-              — {t("s4_p_gemini_body")}
             </li>
             <li>
               <strong>{t("s4_p_anthropic_label")}</strong>{" "}

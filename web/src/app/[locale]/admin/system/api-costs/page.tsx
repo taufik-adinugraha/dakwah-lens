@@ -179,8 +179,8 @@ export default async function ApiCostsPage() {
         </p>
         <p>
           <strong>Providers tracked:</strong> OpenAI (Qur&apos;an embeddings),
-          Gemini (brief synthesis + daleel rerank), Anthropic (nightly labels,
-          weekly topics + brief synthesis fallback), Apify (X / Instagram / TikTok), YouTube Data
+          Gemini (off since the credit ran out), Anthropic (nightly labels,
+          topics, trending keywords, kitab search, moderation), Apify (X / Instagram / TikTok), YouTube Data
           API (quota units), RSS (free — volume tracking only), and{" "}
           Resend (transactional email — verification + password reset).
           Resend&apos;s free tier covers 3,000 emails/month, so cost rows show
@@ -289,7 +289,7 @@ export default async function ApiCostsPage() {
         ) : (
           <EmptyState
             title="No usage logged yet"
-            hint="Generate a brief or run an ingest task to see your first event."
+            hint="Run an ingest task to see your first event."
           />
         )}
       </Card>

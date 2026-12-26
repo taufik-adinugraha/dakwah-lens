@@ -14,7 +14,6 @@ import { FlashToast } from "@/components/FlashToast";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { PageTracker } from "@/components/PageTracker";
-import { PendingApprovalBanner } from "@/components/PendingApprovalBanner";
 import { popFlash } from "@/lib/flash";
 import { readDeployStatus } from "@/lib/deploy-status";
 import "../globals.css";
@@ -61,10 +60,8 @@ export function generateStaticParams() {
 // No `export const dynamic = "force-dynamic"` here — it's incompatible
 // with `generateStaticParams()` above (Next.js 16 throws on the
 // contradiction, surfacing as a generic "server error" on any page
-// using this layout). The layout is dynamic anyway because
-// `PendingApprovalBanner` → `auth()` → `cookies()`, which auto-opts the
-// route into dynamic rendering. The pending-banner staleness we saw
-// earlier was likely just a browser cache; a hard refresh resolves it.
+// using this layout). The layout is dynamic anyway: `Header` → `auth()` →
+// `cookies()` opts every route into dynamic rendering.
 
 export async function generateMetadata({
   params,
@@ -114,7 +111,6 @@ export default async function RootLayout({
     >
       <body className="relative min-h-full bg-white text-ink">
         <NextIntlClientProvider>
-          <PendingApprovalBanner />
           <Header />
           <BackButton label={tApp("back")} />
           <ActiveNotice locale={locale} />

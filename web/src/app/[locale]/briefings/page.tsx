@@ -1,7 +1,7 @@
 import { ForestWash } from "@/components/ForestWash";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowRight, CirclePlay, Info } from "lucide-react";
+import { ArrowRight, CirclePlay } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 
@@ -31,9 +31,8 @@ import { WatchedRoomsNudge } from "./WatchedRoomsNudge";
  * The page is intentionally minimal: a small hero, the newest weekly
  * edition as a grid (the actual product) with the other monitored themes
  * as number lines below it, an optional digest opt-in
- * for signed-in users, an "Explore raw data" link to /radar
- * (where the trending/sentiment/category/per-platform widgets live),
- * and a footer CTA for anonymous visitors.
+ * for signed-in users, and an "Explore raw data" link to /radar
+ * (where the trending/sentiment/category/per-platform widgets live).
  *
  * Briefings-first redesign 2026-05-23 — previously the page led with
  * one big "overall-view" hero and buried the 4 segment briefings as
@@ -53,18 +52,11 @@ export async function generateMetadata({
 
 export default async function InsightsPage({
   params,
-  searchParams,
 }: PageProps<"/[locale]/briefings">) {
   const { locale } = await params;
-  const sp = await searchParams;
   setRequestLocale(locale);
 
   const t = await getTranslations("Briefing");
-  // Proxy.ts redirects non-admin users hitting /briefs/* here with
-  // `?notice=briefs-admin-only` — render a small banner so they know
-  // why they got bounced (was previously silent, see audit 2026-05-26).
-  const showBriefsAdminNotice = sp.notice === "briefs-admin-only";
-
   const [themeBriefings, volumes, occasion, fiqh, tafsir, national, session] =
     await Promise.all([
       getThemeBriefings(),
@@ -89,27 +81,6 @@ export default async function InsightsPage({
   return (
     <div className="relative isolate overflow-hidden bg-paper font-body text-ink">
       <ForestWash />
-      {showBriefsAdminNotice && (
-        <div className="mx-auto mt-4 max-w-3xl px-4 sm:px-6">
-          <div className="flex items-start gap-3 border border-hairline bg-paper-deep px-4 py-3 text-sm leading-relaxed text-ink">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-ink-faint" />
-            <div>
-              <p className="font-semibold">
-                {t("briefs_admin_only_title")}
-              </p>
-              <p className="mt-0.5 text-ink-muted">
-                {t("briefs_admin_only_body")}{" "}
-                <Link
-                  href="/contact"
-                  className="font-semibold text-forest underline hover:text-forest-hover"
-                >
-                  {t("briefs_admin_only_link")}
-                </Link>
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
       <section className="pt-14 pb-10 sm:pt-20 sm:pb-12">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-ink-faint">
@@ -182,34 +153,6 @@ export default async function InsightsPage({
         </div>
       </section>
 
-      {/* Footer "Apply for Full Access" CTA hidden (2026-05-23) —
-          signups paused while the brief feature is admin-only and
-          experimental. Anonymous visitors can still browse insights
-          without needing the upsell. */}
-      {false && !session?.user && (
-        <section className="pb-20 sm:pb-28">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6">
-            <div className="bg-forest px-6 py-12 text-center text-paper sm:px-12">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-paper/60">
-                {t("cta_eyebrow_optional")}
-              </p>
-              <h2 className="mt-6 text-balance font-display text-2xl font-medium tracking-[-0.015em] sm:text-3xl">
-                {t("cta_title_optional")}
-              </h2>
-              <p className="mx-auto mt-3 max-w-xl text-pretty text-sm leading-[1.7] text-paper/80 sm:text-base">
-                {t("cta_body_optional")}
-              </p>
-              <Link
-                href="/login"
-                className="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-paper px-6 text-sm font-semibold text-forest transition hover:bg-paper-deep"
-              >
-                {t("cta_button")}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
     </div>
   );
 }

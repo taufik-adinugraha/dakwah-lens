@@ -10,7 +10,7 @@ import { ConfirmForm } from "../_ConfirmForm";
 import { AddFeedForm } from "./AddFeedForm";
 
 /**
- * Display labels for region codes. Keep aligned with the onboarding
+ * Display labels for region codes. They match the old sign-up
  * `loc_*` keys so the same vocabulary is used user-side and admin-side.
  */
 const REGION_LABELS: Record<string, string> = {

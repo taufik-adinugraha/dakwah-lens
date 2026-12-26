@@ -4,9 +4,10 @@ import { useEffect, useState, useTransition } from "react";
 import { Bookmark, BookmarkCheck } from "lucide-react";
 
 import { toggleBookmark } from "@/app/[locale]/saved/actions";
+import type { SavedKind } from "@/lib/saved";
 
 /**
- * Generic save-toggle pill. Used on /kitab citations, /briefs, and
+ * Generic save-toggle pill. Used on /kitab citations and
  * social-post listings. The `payload` snapshot is what gets persisted
  * — so a saved kitab still renders nicely even if the corpus is
  * re-embedded or removed.
@@ -26,7 +27,7 @@ export function BookmarkButton({
   initialSaved,
   signedIn,
 }: {
-  kind: "kitab" | "brief" | "post";
+  kind: SavedKind;
   refId: string;
   payload: Record<string, unknown>;
   initialSaved: boolean;

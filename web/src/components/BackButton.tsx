@@ -15,8 +15,6 @@ import { usePathname, useRouter } from "@/i18n/navigation";
  *
  * Hidden on routes where "back" makes no sense:
  *   - the locale home page (`/`) — there's nothing before it in-app
- *   - `/onboarding` — onboarding is mandatory; a back affordance there
- *     would imply it can be dismissed
  *
  * `usePathname()` from next-intl returns the path WITHOUT the locale
  * prefix, so the checks compare against unprefixed paths.
@@ -29,7 +27,7 @@ export function BackButton({ label }: { label: string }) {
   const pathname = usePathname();
   const router = useRouter();
 
-  if (pathname === "/" || pathname.startsWith("/onboarding")) return null;
+  if (pathname === "/") return null;
 
   const onClick = () => {
     if (typeof window !== "undefined" && window.history.length > 1) {

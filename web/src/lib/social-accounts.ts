@@ -18,7 +18,8 @@ export type SocialPlatform = keyof typeof SOCIAL_ICON_PATHS;
  * order the footer shows them. The footer links and the Organization
  * `sameAs` in `seo-schema.ts` read this list. The handles printed on the
  * flyer PNGs live in `flyer/layouts/decor.tsx` and must name these same
- * accounts.
+ * accounts. Facebook has two of the same name: 61597085406596 is the Page the videos go up on,
+ * 61590429377695 the old personal profile with its copies archived (corrected 2026-12-26).
  */
 export const SOCIAL_ACCOUNTS: readonly {
   platform: SocialPlatform;
@@ -39,7 +40,7 @@ export const SOCIAL_ACCOUNTS: readonly {
   {
     platform: "facebook",
     name: "Facebook",
-    url: "https://www.facebook.com/profile.php?id=61590429377695",
+    url: "https://www.facebook.com/profile.php?id=61597085406596",
   },
   {
     platform: "tiktok",

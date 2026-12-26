@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 /**
- * Daily-traffic + briefs-per-day bar charts with hover tooltips.
+ * Daily-traffic bar charts with hover tooltips.
  *
  * Layout note (matches the prior server-rendered version): outer flex
  * is `h-40 items-stretch` so each column receives the full row height.
@@ -300,62 +300,6 @@ export function HourlyBars({
           </div>
         </div>
       )}
-    </div>
-  );
-}
-
-export function BriefBars({
-  rows,
-}: {
-  rows: Array<{ day: string; briefs: number; creators: number }>;
-}) {
-  const [active, setActive] = useState<number | null>(null);
-  const max = Math.max(...rows.map((r) => r.briefs), 1);
-
-  return (
-    <div className="flex h-40 items-stretch gap-1.5">
-      {rows.map((r, i) => {
-        const pct = (r.briefs / max) * 100;
-        const cpct = (r.creators / max) * 100;
-        const day = new Date(r.day).toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-        });
-        const isActive = active === i;
-        return (
-          <div
-            key={r.day}
-            className="relative flex flex-1 flex-col items-center"
-            onMouseEnter={() => setActive(i)}
-            onMouseLeave={() => setActive((cur) => (cur === i ? null : cur))}
-          >
-            <div className="flex w-full flex-1 flex-col-reverse">
-              <div
-                className={`w-full rounded-sm transition-colors ${isActive ? "bg-emerald-300" : "bg-emerald-200"}`}
-                style={{ height: `${pct}%` }}
-              />
-              <div
-                className={`-mb-px w-full rounded-sm opacity-90 transition-colors ${isActive ? "bg-emerald-700" : "bg-emerald-600"}`}
-                style={{ height: `${cpct}%` }}
-              />
-            </div>
-            <p className="mt-1 text-[9px] text-slate-500">{day}</p>
-            {isActive && (
-              <ChartTooltip>
-                <p className="font-semibold text-white">{day}</p>
-                <p>
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-300" />{" "}
-                  Briefs: <span className="tabular-nums">{r.briefs.toLocaleString()}</span>
-                </p>
-                <p>
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-700" />{" "}
-                  Creators: <span className="tabular-nums">{r.creators.toLocaleString()}</span>
-                </p>
-              </ChartTooltip>
-            )}
-          </div>
-        );
-      })}
     </div>
   );
 }
