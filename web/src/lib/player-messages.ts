@@ -8,10 +8,22 @@ export const PLAYER_ORIGIN = "https://www.youtube-nocookie.com";
 
 /** YouTube's numbers for the player's state. */
 export const ENDED = 0;
+export const PLAYING = 1;
 export const PAUSED = 2;
 
 /** The message that makes the player start telling. */
 export const LISTENING = JSON.stringify({ event: "listening", id: 1, channel: "widget" });
+
+/** Takes YouTube's captions off the picture. Our videos carry their words in the picture itself, and
+ *  many visitors have captions on for all of YouTube, so every line stood there twice. It only works
+ *  while the video plays; the player's own CC button brings them back. */
+export const CAPTIONS_OFF = JSON.stringify({
+  event: "command",
+  func: "unloadModule",
+  args: ["captions"],
+  id: 1,
+  channel: "widget",
+});
 
 /** The player of one video; `start` in seconds, `origin` is this site's, which gets the messages. */
 export function playerUrl(youtubeId: string, start: number, origin: string): string {

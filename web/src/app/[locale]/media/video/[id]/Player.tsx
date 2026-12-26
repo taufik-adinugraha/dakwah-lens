@@ -6,7 +6,16 @@ import { useEffect, useRef, useState } from "react";
 
 import { VideoCover } from "@/components/VideoCover";
 import { Link } from "@/i18n/navigation";
-import { ENDED, LISTENING, PAUSED, PLAYER_ORIGIN, playerNews, playerUrl } from "@/lib/player-messages";
+import {
+  CAPTIONS_OFF,
+  ENDED,
+  LISTENING,
+  PAUSED,
+  PLAYER_ORIGIN,
+  PLAYING,
+  playerNews,
+  playerUrl,
+} from "@/lib/player-messages";
 import { changeVideoRecord } from "@/lib/use-stored";
 import { coverUrl, type VideoCard, videoPath } from "@/lib/video";
 import { clock, watchedTo } from "@/lib/video-record";
@@ -94,6 +103,7 @@ function Frame({ video, start, onEnd }: { video: VideoCard; start: number; onEnd
     let second = start;
     let length = 0;
     let saved = start;
+    let captions = video.shape !== "wide"; // only the vertical videos always carry their words in the picture
     const save = (done = false) => {
       if (second === saved && !done) return;
       saved = second;
@@ -115,6 +125,10 @@ function Frame({ video, start, onEnd }: { video: VideoCard; start: number; onEnd
       clearInterval(hello);
       if (news.length) length = news.length;
       if (news.second !== undefined) second = news.second;
+      if (captions && news.state === PLAYING) {
+        captions = false;
+        player.contentWindow?.postMessage(CAPTIONS_OFF, PLAYER_ORIGIN);
+      }
       if (news.state === ENDED) {
         save(true);
         ended.current();
@@ -136,7 +150,7 @@ function Frame({ video, start, onEnd }: { video: VideoCard; start: number; onEnd
       document.removeEventListener("visibilitychange", leave);
       save();
     };
-  }, [video.youtubeId, start]);
+  }, [video.youtubeId, video.shape, start]);
 
   return (
     <iframe
