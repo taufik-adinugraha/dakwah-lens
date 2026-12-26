@@ -478,3 +478,26 @@ describe("proxy: X-Robots-Tag for what must stay out of the index", () => {
     }
   });
 });
+
+describe("proxy: English off on the live site (BELAJAR_ENGLISH=off; owner, 2026-12-26)", () => {
+  const before = process.env.BELAJAR_ENGLISH;
+  afterEach(() => {
+    if (before === undefined) delete process.env.BELAJAR_ENGLISH;
+    else process.env.BELAJAR_ENGLISH = before;
+  });
+
+  it("sends every English address to the same page in Indonesian, with its query", () => {
+    process.env.BELAJAR_ENGLISH = "off";
+    for (const path of ["", "/quran/al-fatihah/1", "/waris/hitung", "/kosakata/rahim"]) {
+      expect(landing(`/belajar/en${path}`), path).toBe(`307 /belajar/id${path}`);
+      expect(landing(`/belajar/id${path}`), path).not.toMatch(/^30\d /);
+    }
+    const res = proxy(new NextRequest("http://127.0.0.1:3200/belajar/en/kosakata?q=rahma", { nextConfig: { basePath: "/belajar" } }));
+    expect(new URL(res.headers.get("location")!).search).toBe("?q=rahma");
+  });
+
+  it("keeps the English pages without the switch", () => {
+    delete process.env.BELAJAR_ENGLISH;
+    expect(landing("/belajar/en/quran/al-fatihah/1")).toBe("/belajar/en/quran/al-fatihah/1");
+  });
+});

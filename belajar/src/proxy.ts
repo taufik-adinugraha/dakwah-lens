@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import createIntlMiddleware from "next-intl/middleware";
 
 import { routing } from "@/i18n/routing";
-import { kosakataEnglishOn, kosakataPathListed, reachableSurahs, warisSwitchOn } from "@/lib/features";
+import { englishOff, kosakataEnglishOn, kosakataPathListed, reachableSurahs, warisSwitchOn } from "@/lib/features";
 import { indexingRuntime, noindexReason } from "@/lib/indexing";
 import { kosakataPathHref, SURAH_SLUGS } from "@/lib/routes";
 import { NOINDEX_HEADER } from "@/lib/seo";
@@ -67,6 +67,8 @@ const NOT_FOUND = "/_tersembunyi";
  * of the index is answered with an X-Robots-Tag header (withRobots below; lib/indexing.ts says which).
  */
 export default function proxy(request: NextRequest) {
+  const indonesian = englishAway(request);
+  if (indonesian) return indonesian;
   const response = intl(request);
   const hidden = hiddenNow();
   const locale =
@@ -76,6 +78,18 @@ export default function proxy(request: NextRequest) {
   const url = request.nextUrl.clone();
   url.pathname = `/${locale}${NOT_FOUND}`;
   return NextResponse.rewrite(url);
+}
+
+/**
+ * While English is off (BELAJAR_ENGLISH=off, lib/features.ts): an /en address goes to the same page in
+ * Indonesian, query and all; null for any other request. Whatever is hidden there is still hidden: the
+ * redirected request comes back through the proxy.
+ */
+function englishAway(request: NextRequest): NextResponse | null {
+  if (!englishOff() || !/^\/en(?=\/|$)/.test(request.nextUrl.pathname)) return null;
+  const url = request.nextUrl.clone();
+  url.pathname = `/id${url.pathname.slice("/en".length)}`;
+  return NextResponse.redirect(url, 307);
 }
 
 /**

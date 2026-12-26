@@ -46,6 +46,17 @@ export function kosakataEnglishOn(): boolean {
 }
 
 /**
+ * BELAJAR_ENGLISH — `=off` sends every /en address to the same page in Indonesian (src/proxy.ts), with a
+ * temporary redirect. The live site has it off for now (owner, 2026-12-26: "temporarily disable language
+ * selection in the app, all in bahasa only"), set in deploy/belajar/docker-compose.yml beside the main
+ * site's own switch (ENGLISH_ON, web/src/i18n/routing.ts); turn both together. Any other value, or none,
+ * keeps the English pages: CI's containers run without the line, so their checks go on as before.
+ */
+export function englishOff(): boolean {
+  return process.env.BELAJAR_ENGLISH === "off";
+}
+
+/**
  * BELAJAR_KOSAKATA_BERTAHAP — whether Kosakata opens on its learning path (operator, 2026-11-03;
  * docs/belajar-plan.md L38). The pages answer at /kosakata/bertahap either way, so the operator can try
  * them on the live site. `=on` adds the tabs on the list, sends bare /kosakata to the path (src/proxy.ts)

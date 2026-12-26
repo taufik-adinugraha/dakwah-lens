@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { ENGLISH_ON } from "@/i18n/routing";
+
 /**
  * Canonical public origin for absolute URLs in SEO surfaces
  * (metadataBase, sitemap, robots, OG images). Override per-env with
@@ -19,7 +21,8 @@ const LOCALES = ["id", "en"] as const;
  * page's own path for a self-referential canonical, or a different path to
  * dedup a duplicate route onto its canonical home (e.g. `/briefings/{slug}`
  * → `/d/{slug}`). `hasEn` asserts the English hreflang only when an English
- * version actually exists (most briefings are Indonesian-only).
+ * version actually exists (most briefings are Indonesian-only), and never while
+ * the site is Indonesian only (ENGLISH_ON, i18n/routing.ts).
  */
 export function localeAlternates(opts: {
   locale: string;
@@ -28,7 +31,7 @@ export function localeAlternates(opts: {
   canonicalLocale?: (typeof LOCALES)[number];
 }): Metadata["alternates"] {
   const { locale, canonicalPath, canonicalLocale } = opts;
-  const hasEn = opts.hasEn ?? true;
+  const hasEn = ENGLISH_ON && (opts.hasEn ?? true);
   const abs = (l: string, p: string) => `${SITE_URL}/${l}${p}`;
 
   const languages: Record<string, string> = {

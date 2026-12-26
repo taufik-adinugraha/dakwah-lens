@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 import { auth } from "@/auth";
-import { routing } from "@/i18n/routing";
+import { englishAway, routing } from "@/i18n/routing";
 
 const intl = createIntlMiddleware(routing);
 
@@ -73,6 +73,14 @@ function rewriteLegacyInsightsPath(stripped: string): string | null {
 
 export default auth((req) => {
   const { pathname, search } = req.nextUrl;
+
+  // English is off for now (i18n/routing.ts): the same page in Indonesian, query and all. Temporary
+  // (307), so neither browsers nor search engines forget the English address.
+  const indonesian = englishAway(pathname);
+  if (indonesian) {
+    return NextResponse.redirect(new URL(indonesian + search, req.nextUrl), 307);
+  }
+
   const stripped = stripLocale(pathname);
 
   // Legacy /insights/* → /briefings or /radar or /groups (Scope C).
