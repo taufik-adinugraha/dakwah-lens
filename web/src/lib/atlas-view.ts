@@ -1,7 +1,7 @@
 import { arrivalToSend, type ArrivalInput } from "@/lib/page-view-arrival";
 
-/** `baghdad-3d` (a land) or `ruang-qibli` (a building), the atlas's own addresses. */
-const PLACE = /^([a-z]{2,24}-3d|ruang-[a-z]{2,24})$/;
+/** `baghdad-3d` (a land), `ruang-qibli` (a building) or `bola-ibnu-battutah` (a journey), the atlas's own addresses. */
+const PLACE = /^([a-z]{2,24}-3d|ruang-[a-z]{2,24}|bola-[a-z]{2,20}(-[a-z]{1,20}){0,4})$/;
 
 /**
  * What the static atlas page sends when it is opened or when someone goes into a place, turned
