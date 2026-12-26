@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { atlasView } from "./atlas-view";
+import { atlasLocale, atlasView } from "./atlas-view";
 
 describe("atlasView", () => {
   it("counts an opening with where it came from", () => {
@@ -21,5 +21,13 @@ describe("atlasView", () => {
   });
   it("stores nothing for anything else", () => {
     for (const bad of [null, "x", {}, { at: 3 }, { at: "../admin" }, { at: "ruang-" }, { at: "a".repeat(400) + "-3d" }]) expect(atlasView(bad)).toBeNull();
+  });
+});
+
+describe("atlasLocale", () => {
+  it("knows the English atlas by the page that reports", () => {
+    expect(atlasLocale("https://dakwah-lens.id/atlas/en/")).toBe("en");
+    expect(atlasLocale("https://dakwah-lens.id/atlas/")).toBe("id");
+    for (const none of [null, "", "x", "https://dakwah-lens.id/en"]) expect(atlasLocale(none)).toBe("id");
   });
 });

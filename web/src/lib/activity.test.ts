@@ -80,6 +80,8 @@ describe("linkActivity", () => {
     });
     expect(press("https://dakwah-lens.id/en/kitab?q=sabar#x")).toEqual({ event: "open", target: "page:/kitab" });
     expect(press("https://dakwah-lens.id/atlas/#baghdad-3d")?.target).toBe("page:/atlas/baghdad-3d");
+    expect(press("https://dakwah-lens.id/atlas/en/#baghdad-3d")?.target, "the English atlas is the same place").toBe("page:/atlas/baghdad-3d");
+    expect(press("https://dakwah-lens.id/atlas/en/")?.target).toBe("page:/atlas/");
     expect(press("https://dakwah-lens.id/id/briefings#top")).toBeNull();
     expect(press("https://dakwah-lens.id/en/briefings", "header"), "the language switch").toBeNull();
   });

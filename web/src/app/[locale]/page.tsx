@@ -51,7 +51,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
       <JsonLd data={[organizationSchema(), websiteSchema()]} />
       <FirstScreen t={t} tNav={tNav} locale={locale} videos={videos} khutbah={khutbah[0]} />
       <NewVideos t={t} videos={videos} />
-      <AtlasRooms t={t} />
+      <AtlasRooms t={t} locale={locale} />
       <BelajarWords t={t} locale={locale} />
       <KhutbahList t={t} khutbah={khutbah} />
       <KitabDoa t={t} locale={locale} />

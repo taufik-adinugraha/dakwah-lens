@@ -4,7 +4,7 @@ import Image from "next/image";
 
 import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
-import { ATLAS_URL } from "@/lib/atlas";
+import { atlasUrl } from "@/lib/atlas";
 import { LocaleSwitcher } from "./LocaleSwitcher";
 import { MobileNav } from "./MobileNav";
 import { SiteLink } from "./SiteLink";
@@ -26,7 +26,7 @@ export async function Header() {
   const user = session?.user;
 
   const parts = [
-    { href: ATLAS_URL, label: t("atlas") },
+    { href: atlasUrl(locale), label: t("atlas") },
     { href: "/media/video", label: t("video") },
     { href: "/briefings", label: t("dakwah_kit") },
     { href: `/belajar/${locale}`, label: t("belajar") },

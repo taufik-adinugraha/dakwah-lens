@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, type ReactNode } from "react";
 
-import { ATLAS_URL } from "@/lib/atlas";
+import { atlasUrl } from "@/lib/atlas";
 import type { BriefingLink } from "@/lib/briefing-data";
 import { atlasVisits, ayahsDone, FIRST_LEVEL, PROGRESS_KEYS, wordProgress } from "@/lib/progress";
 import { useStored } from "@/lib/use-stored";
@@ -141,7 +141,7 @@ export function ProgressBoard({ videos, briefings }: { videos: VideoCard[]; brie
               {places.slice(0, PLACES_SHOWN).map((p) => (
                 <li key={p.at}>
                   <a
-                    href={`${ATLAS_URL}#${p.at}`}
+                    href={atlasUrl(locale, p.at)}
                     className="inline-flex min-h-9 items-center rounded-full border border-hairline bg-paper px-3.5 text-sm transition hover:border-forest hover:text-forest"
                   >
                     {p.name}
@@ -151,7 +151,7 @@ export function ProgressBoard({ videos, briefings }: { videos: VideoCard[]; brie
             </ul>
           )}
           <div className="mt-auto pt-6">
-            <Go href={ATLAS_URL}>{t("atlas_open")}</Go>
+            <Go href={atlasUrl(locale)}>{t("atlas_open")}</Go>
           </div>
         </section>
       </div>

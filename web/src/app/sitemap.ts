@@ -4,7 +4,7 @@ import { sql } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { briefingSlug } from "@/lib/briefing-data";
 import { briefingListedSql } from "@/lib/briefing-listing";
-import { ATLAS_URL } from "@/lib/atlas";
+import { atlasUrl } from "@/lib/atlas";
 import { mediaVideos } from "@/lib/media-videos";
 import { SITE_URL } from "@/lib/seo";
 import { videoPath } from "@/lib/video";
@@ -117,8 +117,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // 1a) Atlas Dunia Islam: one static page outside Next (deploy/Caddyfile), Indonesian only.
-  entries.push({ url: `${SITE_URL}${ATLAS_URL}`, changeFrequency: "weekly", priority: 0.9 });
+  // 1a) Atlas Dunia Islam: a static page outside Next (deploy/Caddyfile), one address per language.
+  const atlas = { id: `${SITE_URL}${atlasUrl("id")}`, en: `${SITE_URL}${atlasUrl("en")}` };
+  for (const url of [atlas.id, atlas.en])
+    entries.push({ url, changeFrequency: "weekly", priority: 0.9, alternates: { languages: { ...atlas, "x-default": atlas.id } } });
 
   // 1b) One page per video: Indonesian title and text, so no English alternate (as the du'a pages).
   for (const v of await mediaVideos()) {
