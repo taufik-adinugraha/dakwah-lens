@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { PLAYER_ORIGIN, playerNews, playerUrl } from "@/lib/player-messages";
+import { CAPTIONS_OFF, PLAYER_ORIGIN, playerNews, playerUrl } from "@/lib/player-messages";
 
 const frame = {} as MessageEventSource;
 const from = (data: unknown, over = {}) => ({ origin: PLAYER_ORIGIN, source: frame, data, ...over });
@@ -42,5 +42,15 @@ describe("playerUrl", () => {
       start: "65",
     });
     expect(new URL(playerUrl("DT4FA5fBk98", 0, "https://dakwah-lens.id")).searchParams.has("start")).toBe(false);
+  });
+});
+
+it("the captions message is the one YouTube's player understands", () => {
+  expect(JSON.parse(CAPTIONS_OFF)).toEqual({
+    event: "command",
+    func: "unloadModule",
+    args: ["captions"],
+    id: 1,
+    channel: "widget",
   });
 });
