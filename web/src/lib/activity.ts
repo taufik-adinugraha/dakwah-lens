@@ -9,8 +9,8 @@
 
 /**
  * Counting starts here. The privacy page promises that a change in what we collect is announced two
- * weeks before it begins, so nothing is sent or stored earlier, and until then the site shows a
- * notice (components/ActiveNotice.tsx).
+ * weeks before it begins, so nothing is sent or stored earlier, and until then the footer
+ * says so beside the privacy link (components/Footer.tsx).
  */
 export const ACTIVITY_FROM = Date.parse("2027-01-09T00:00:00+07:00");
 

@@ -2,7 +2,9 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
+import { ACTIVITY_FROM } from "@/lib/activity";
 import { ATLAS_URL } from "@/lib/atlas";
+import { localeAwareFormat } from "@/lib/date-id";
 import { SOCIAL_ACCOUNTS, SOCIAL_ICON_PATHS } from "@/lib/social-accounts";
 import { I18nText } from "./I18nText";
 
@@ -29,6 +31,17 @@ export async function Footer() {
     getTranslations("Nav"),
     getLocale(),
   ]);
+  // The privacy page promises two weeks' notice in the app before a change in what we collect. The
+  // owner wanted no bar above the page (2026-12-26), so it stands beside the privacy link.
+  const privacyChanges =
+    new Date().getTime() < ACTIVITY_FROM &&
+    t("privacy_changes", {
+      date: localeAwareFormat(new Date(ACTIVITY_FROM), locale, {
+        timeZone: "Asia/Jakarta",
+        day: "numeric",
+        month: "long",
+      }),
+    });
   return (
     <footer data-zone="footer" className="relative mt-16 bg-[#161511] font-body text-white">
       <div className="mx-auto max-w-6xl px-6 py-14">
@@ -123,7 +136,14 @@ export async function Footer() {
             <div className="mt-4 flex flex-col gap-2.5 text-sm">
               <FooterLink href="/about">{t("organization")}</FooterLink>
               <FooterLink href="/contact">{t("contact")}</FooterLink>
-              <FooterLink href="/privacy">{t("privacy")}</FooterLink>
+              <span className="flex flex-wrap items-baseline gap-x-2">
+                <FooterLink href="/privacy">{t("privacy")}</FooterLink>
+                {privacyChanges && (
+                  <Link href="/privacy#aktivitas" className="text-xs text-white/55 transition hover:text-white">
+                    {privacyChanges}
+                  </Link>
+                )}
+              </span>
               <FooterLink href="/terms">{t("terms")}</FooterLink>
             </div>
           </div>
