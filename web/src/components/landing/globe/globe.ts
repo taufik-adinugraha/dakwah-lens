@@ -43,6 +43,9 @@ export type GlobeData = {
 
 export type GlobeState = { on?: 1; off?: 1; mark?: number; age: number };
 
+/** The two holy cities: their names come before every other name. */
+const HOLY = new Set(["makkah", "madinah"]);
+
 /** Is this place's light on in year y? `age` = years since it changed. */
 export function placeState(p: GlobePlace, y: number): GlobeState | null {
   if (p.e != null) {
@@ -331,11 +334,10 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
 
     const boxes: number[][] = [], dots: number[][] = [];
     const over = (b: number[], q: number[]) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1];
-    // the name of a large city, and any name on a phone, may cross another light's glow, never its
-    // dot: Makkah and Madinah stand among so many lights that they had no name, or hardly any would fit
-    const clash = (b: number[], tight = false) =>
-      boxes.some((q) => over(b, q)) ||
-      dots.some(([x, y1, on]) => over(b, tight ? [x - 4, y1 - 4, x + 4, y1 + 4] : [x - 9, y1 - (on ? 24 : 9), x + 9, y1 + 9]));
+    // any name on a phone may cross another light's glow, never its dot, or hardly any would fit
+    const crossed = (b: number[], tight = false) =>
+      dots.filter(([x, y1, on]) => over(b, tight ? [x - 4, y1 - 4, x + 4, y1 + 4] : [x - 9, y1 - (on ? 24 : 9), x + 9, y1 + 9])).length;
+    const clash = (b: number[], tight = false) => boxes.some((q) => over(b, q)) || crossed(b, tight) > 0;
     const P: { t: Spot; s: GlobeState; q: number[] }[] = [];
     hits = [];
     for (const t of spots) {
@@ -355,8 +357,9 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
       if (!s.mark) dots.push([q[0], q[1], s.on ?? 0]);
       hits.push([q[0], q[1], t.p.i]);
     }
-    // large cities first, then the names that already stand there, then the newest light
-    const rank = (x: { t: Spot; s: GlobeState }) => (x.t.p.g ? 3 : 0) + (x.t.side != null ? 2 : 0) + (x.s.on ? 1 : 0);
+    // Makkah and Madinah first, then the large cities, then the names that already stand there, then
+    // the newest light
+    const rank = (x: { t: Spot; s: GlobeState }) => (HOLY.has(x.t.p.i) ? 9 : x.t.p.g ? 3 : 0) + (x.t.side != null ? 2 : 0) + (x.s.on ? 1 : 0);
     P.sort((a, b) => rank(b) - rank(a) || a.s.age - b.s.age);
     let left = small ? 8 : 26;
     for (const { t: { p }, t, s, q } of P) {
@@ -368,11 +371,18 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
       g.font = font;
       const w = g.measureText(text).width, d = 12 * k;
       const tries = [[d, 0], [-w - d, 0], [-w / 2, 19 * k], [-w / 2, -(s.on ? 42 : 18) * k]];
-      for (const i of had == null ? [0, 1, 2, 3] : [had, ...[0, 1, 2, 3].filter((j) => j !== had)]) {
-        const [dx, dy] = tries[i], x = q[0] + dx, yy = q[1] + dy;
-        const b = [x - 3, yy - 9, x + w + 3, yy + 9];
+      const box = (i: number) => { const x = q[0] + tries[i][0], yy = q[1] + tries[i][1]; return [x - 3, yy - 9, x + w + 3, yy + 9]; };
+      let sides = had == null ? [0, 1, 2, 3] : [had, ...[0, 1, 2, 3].filter((j) => j !== had)];
+      // a large city's name may cross a few lights, where it crosses the fewest: around Makkah, Madinah
+      // and Kairo the lights stand so close that no side is ever free. It moves only for a clear gain
+      if (p.g) {
+        const n = [0, 1, 2, 3].map((i) => crossed(box(i), true) - (i === had ? 2.5 : 0));
+        sides = sides.filter((i) => crossed(box(i), true) <= 4).sort((i, j) => n[i] - n[j]);
+      }
+      for (const i of sides) {
+        const [dx, dy] = tries[i], x = q[0] + dx, yy = q[1] + dy, b = box(i);
         // a name near the rim that already stands there may stay a little longer
-        if (Math.hypot(Math.max(Math.abs(x - cx), Math.abs(x + w - cx)), yy - cy) > R * (i === had ? 1.01 : 0.99) || clash(b, small || !!p.g)) continue;
+        if (Math.hypot(Math.max(Math.abs(x - cx), Math.abs(x + w - cx)), yy - cy) > R * (i === had ? 1.01 : 0.99) || (p.g ? boxes.some((o) => over(b, o)) : clash(b, small))) continue;
         boxes.push(b);
         t.side = i;
         const color = s.on ? "#fff3d2" : "#ffc4ae";
