@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
-  ArrowLeft,
   BookOpen,
   BookOpenText,
   HandHeart,
@@ -18,6 +17,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import { localeAwareFormat } from "@/lib/date-id";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
+import { PageBack } from "@/components/BackButton";
 import { BriefingOpened } from "@/components/BriefingOpened";
 import { JsonLd } from "@/components/JsonLd";
 import {
@@ -140,6 +140,7 @@ export default async function DeliverablePage({ params }: Props) {
 
   setRequestLocale(locale);
   const t = await getTranslations("Briefing");
+  const tApp = await getTranslations("App");
 
   const row = await getBriefingBySlug(brief);
   if (!row) notFound();
@@ -191,7 +192,7 @@ export default async function DeliverablePage({ params }: Props) {
       section: row.themeGroup,
     }),
     breadcrumbSchema([
-      { name: "Beranda", url: `${SITE_URL}/${locale}` },
+      { name: "Home", url: `${SITE_URL}/${locale}` },
       { name: "Briefing", url: `${SITE_URL}/${locale}/briefings` },
       {
         name: row.themeGroup ?? "Briefing",
@@ -228,13 +229,19 @@ export default async function DeliverablePage({ params }: Props) {
         />
 
         <div className="relative z-10 mx-auto max-w-3xl px-5 pt-10 pb-16 sm:px-8 sm:pt-12 sm:pb-20">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.15em] text-white/80 transition hover:text-white"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
+          {/* On paper (the PDF is this page printed) the address stands here instead of the buttons. */}
+          <p className="hidden text-sm font-bold text-white/85 print:block">
             dakwah-lens.id
-          </Link>
+          </p>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 print:hidden">
+            <PageBack label={tApp("back")} />
+            <Link
+              href="/briefings"
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-white/85 underline-offset-4 transition hover:text-white hover:underline"
+            >
+              {t("brief_nav_view_all")}
+            </Link>
+          </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-2">
             <span

@@ -55,7 +55,7 @@ export async function GET(request: Request): Promise<NextResponse> {
       : `<h1>Tidak dapat diproses</h1>
          <p>Link berhenti berlangganan ini sudah kedaluwarsa atau tidak valid. Anda mungkin sudah berhenti berlangganan sebelumnya.</p>`
   }
-  <p><a href="/">Kembali ke beranda →</a></p>
+  <p><a href="/">Kembali ke Home →</a></p>
 </div></body></html>`;
   return new NextResponse(html, {
     status: 200,

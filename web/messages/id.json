@@ -1298,7 +1298,7 @@
     "footer_signin_link": "Buat akun",
     "footer_signup_prompt": "Sudah memiliki akun?",
     "footer_signup_link": "Masuk",
-    "back_home": "Kembali ke beranda",
+    "back_home": "Kembali ke Home",
     "error_invalid_credentials": "Email atau password tidak tepat.",
     "error_email_not_registered": "Email ini belum terdaftar. Silakan buat akun terlebih dahulu.",
     "error_oauth_only_account": "Akun ini terdaftar melalui Google. Silakan masuk dengan tombol Google di atas.",
@@ -1384,7 +1384,7 @@
     "cta_title": "Doa, masukan, atau kolaborasi — kami terbuka untuk ketiganya.",
     "cta_body": "Jika yang kami hadirkan bermanfaat bahkan untuk satu da'i yang sedang menyiapkan dakwah berikutnya — proyek ini sudah lebih dari sepadan. Doakan kami. Beritahu di mana kami keliru. Bantu di tempat yang Anda bisa.",
     "cta_donate": "Dukung kerja ini",
-    "cta_explore": "Kembali ke beranda"
+    "cta_explore": "Kembali ke Home"
   },
   "Terms": {
     "page_title": "Ketentuan penggunaan",
@@ -1427,7 +1427,7 @@
     "closing_translation": "Dan hanya kepada Allah-lah taufiq itu.",
     "closing_body": "Kami memohon kepada Allah agar menerima pekerjaan ini sebagai amal jariyah yang kecil, mengampuni di mana kami keliru, dan memberkahi siapa pun — pengguna, kontributor, donatur, pendoa — yang membawanya lebih jauh dari yang kami sanggup.",
     "closing_cta_about": "Baca tentang kami",
-    "closing_cta_home": "Kembali ke beranda"
+    "closing_cta_home": "Kembali ke Home"
   },
   "Privacy": {
     "page_title": "Privasi",
@@ -1502,7 +1502,7 @@
     "closing_translation": "Dan sungguh, Allah Maha Mensyukuri lagi Maha Penyantun.",
     "closing_body": "Kami memperlakukan data yang Anda titipkan seperti kami ingin data kami diperlakukan — diam-diam, secukupnya, dengan keseriusan sebuah amanah. Kalau Anda menemukan kami kurang, mohon beritahu.",
     "closing_cta_terms": "Baca ketentuan",
-    "closing_cta_home": "Kembali ke beranda",
+    "closing_cta_home": "Kembali ke Home",
     "s1_item_9": "Mulai 9 Januari 2027, yang Anda lakukan di halaman: tautan yang ditekan, video yang mulai diputar atau ditonton sampai selesai, file yang di-download, bahwa sesuatu disalin atau dibagikan, pencarian kitab yang tidak menemukan hasil, berapa lama sebuah halaman dibaca, dan di atlas: cerita, peristiwa, dan jalan-jalan yang dibuka, serta suara yang dinyalakan. Setiap baris berisi nama tindakannya, halamannya, bahasanya, waktunya, dan nomor acak dari cookie analitik. Tidak ada nama, akun, alamat IP, kata yang Anda ketik, atau teks yang Anda salin. Gunanya agar kami tahu bagian mana yang membantu dan mana yang perlu diperbaiki."
   },
   "Transparency": {
@@ -1539,7 +1539,7 @@
     "hero_title": "Di balik layar: bagaimana Dakwah-Lens dibangun.",
     "hero_subtitle": "Stack AI yang tidak sederhana, dikemas dalam monorepo yang ringkas. Halaman ini menelusuri setiap lapisan — layanan, model, alur data, dan keputusan di baliknya.",
     "hero_cta_github": "Baca source di GitHub",
-    "hero_cta_back": "Kembali ke beranda",
+    "hero_cta_back": "Kembali ke Home",
     "tldr_label": "Ringkasan",
     "tldr_arch_label": "Arsitektur",
     "tldr_arch_body": "Monorepo — frontend Next.js 16 + backend FastAPI/Celery berbagi satu Postgres. Qdrant menyimpan embedding kitab; Redis menjadi broker Celery.",
@@ -1908,7 +1908,7 @@
     "notfound_title": "Halaman tidak ditemukan.",
     "notfound_body": "URL yang Anda buka mungkin sudah pindah atau salah ketik. Briefing mingguan dan pustaka kitab tetap bisa diakses langsung.",
     "notfound_cta_insights": "Buka Briefing",
-    "notfound_cta_home": "Ke beranda",
+    "notfound_cta_home": "Ke Home",
     "error_title": "Terjadi error sementara.",
     "error_body": "Halaman ini gagal dimuat karena masalah di server kami. Coba muat ulang — kalau masih error, kabari tim kami dengan kode di bawah.",
     "error_digest_label": "Kode error",
