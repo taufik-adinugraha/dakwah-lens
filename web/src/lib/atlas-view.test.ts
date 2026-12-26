@@ -19,7 +19,11 @@ describe("atlasView", () => {
     expect(atlasView({ at: "baghdad-3d" })?.path).toBe("/atlas/baghdad-3d");
     expect(atlasView({ at: "ruang-qibli" })?.path).toBe("/atlas/ruang-qibli");
   });
+  it("counts a journey on the globe by name", () => {
+    expect(atlasView({ at: "bola-ibnu-battutah" })?.path).toBe("/atlas/bola-ibnu-battutah");
+    expect(atlasView({ at: "bola-kopi" })?.path).toBe("/atlas/bola-kopi");
+  });
   it("stores nothing for anything else", () => {
-    for (const bad of [null, "x", {}, { at: 3 }, { at: "../admin" }, { at: "ruang-" }, { at: "a".repeat(400) + "-3d" }]) expect(atlasView(bad)).toBeNull();
+    for (const bad of [null, "x", {}, { at: 3 }, { at: "../admin" }, { at: "ruang-" }, { at: "bola-" }, { at: "bola-a/b" }, { at: "a".repeat(400) + "-3d" }]) expect(atlasView(bad)).toBeNull();
   });
 });
