@@ -30,7 +30,7 @@ export async function Footer() {
     getLocale(),
   ]);
   return (
-    <footer className="relative mt-16 bg-[#161511] font-body text-white">
+    <footer data-zone="footer" className="relative mt-16 bg-[#161511] font-body text-white">
       <div className="mx-auto max-w-6xl px-6 py-14">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-8">
           {/* Brand block */}

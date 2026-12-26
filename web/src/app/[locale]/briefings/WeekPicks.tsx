@@ -17,7 +17,7 @@ export function WeekPicks({ t, hub }: { t: T; hub: BriefingHub }) {
   const { khutbah, kultum, kisah } = hub;
   if (!khutbah && !kultum && !kisah) return null;
   return (
-    <section className="pb-6 sm:pb-9">
+    <section data-zone="picks" className="pb-6 sm:pb-9">
       <HubHeading title={t("hub_picks")} more={{ href: "/khutbah-kultum", label: t("hub_all_scripts") }} />
       <div className={`grid gap-4 ${khutbah && kultum ? "lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]" : ""}`}>
         {khutbah && <KhutbahCard t={t} khutbah={khutbah} />}

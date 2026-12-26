@@ -19,6 +19,7 @@ import { TafsirResult } from "./TafsirResult";
 import { KitabCorpusSelector } from "./KitabCorpusSelector";
 import { KitabTranslationBody } from "./KitabTranslationBody";
 import { KitabSearchInput } from "@/components/KitabSearchInput";
+import { TrackOnce } from "@/components/TrackOnce";
 import { localeAlternates } from "@/lib/seo";
 import { DUAS } from "@/lib/doa";
 
@@ -630,6 +631,7 @@ function Results({
         {hits.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-hairline bg-paper-deep/60 p-10 text-center text-sm text-ink-faint">
             {t("results_empty")}
+            <TrackOnce event="search_empty" target="kitab" />
           </div>
         ) : (
           <>

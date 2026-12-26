@@ -17,6 +17,7 @@ import {
   playerUrl,
 } from "@/lib/player-messages";
 import { changeVideoRecord } from "@/lib/use-stored";
+import { track } from "@/lib/track";
 import { coverUrl, type VideoCard, videoPath } from "@/lib/video";
 import { clock, watchedTo } from "@/lib/video-record";
 
@@ -103,6 +104,7 @@ function Frame({ video, start, onEnd }: { video: VideoCard; start: number; onEnd
     let second = start;
     let length = 0;
     let saved = start;
+    let counted = false;
     let captions = video.shape !== "wide"; // only the vertical videos always carry their words in the picture
     const save = (done = false) => {
       if (second === saved && !done) return;
@@ -125,12 +127,17 @@ function Frame({ video, start, onEnd }: { video: VideoCard; start: number; onEnd
       clearInterval(hello);
       if (news.length) length = news.length;
       if (news.second !== undefined) second = news.second;
+      if (!counted && news.state === PLAYING) {
+        counted = true;
+        track("video_play", video.youtubeId);
+      }
       if (captions && news.state === PLAYING) {
         captions = false;
         player.contentWindow?.postMessage(CAPTIONS_OFF, PLAYER_ORIGIN);
       }
       if (news.state === ENDED) {
         save(true);
+        track("video_end", video.youtubeId);
         ended.current();
       } else if (news.state === PAUSED || Math.abs(second - saved) >= SAVE_EVERY) {
         save();

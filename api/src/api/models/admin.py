@@ -19,6 +19,8 @@ Tables in this module:
                             (VPS at IDCloudHost, domain renewal, etc).
   - `page_views`          — every request to a Next.js page route, signed-in
                             or anonymous. Source for the "Analytics" tab.
+  - `activity_events`     — what visitors do on a page (links, videos,
+                            downloads, reading time). Same tab.
 
 All tables are write-heavy but read in aggregate, so we index on the time
 column + the natural filter (provider, platform, path). Retention isn't
@@ -34,8 +36,10 @@ from sqlalchemy import (
     DateTime,
     Float,
     ForeignKey,
+    Identity,
     Index,
     Integer,
+    SmallInteger,
     String,
     Text,
     UniqueConstraint,
@@ -623,6 +627,27 @@ class PageView(Base):
         Boolean, nullable=False, server_default=text("false")
     )
     """From the user agent (web/src/lib/bot-agent.ts). Kept, flagged."""
+
+
+class ActivityEvent(Base):
+    """One thing a visitor did on a page (migration 20261226_1500). Written by
+    web/src/app/api/activity/route.ts, which holds the whitelist. No user id,
+    IP or user agent."""
+
+    __tablename__ = "activity_events"
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    occurred_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=text("now()"), index=True
+    )
+    event: Mapped[str] = mapped_column(String(24), nullable=False)
+    target: Mapped[str | None] = mapped_column(String(220))
+    path: Mapped[str] = mapped_column(String(220), nullable=False)
+    locale: Mapped[str | None] = mapped_column(String(8))
+    session_id: Mapped[str | None] = mapped_column(String(64))
+    """The same anonymous cookie value as page_views.session_id."""
+    seconds: Mapped[int | None] = mapped_column(SmallInteger)
+    """Only for event `read`: how long the page was in front of the reader."""
 
 
 class TermsVersion(Base):

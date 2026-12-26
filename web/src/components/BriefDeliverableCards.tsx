@@ -26,7 +26,9 @@ import {
 } from "lucide-react";
 import ReactMarkdown, { type Components } from "react-markdown";
 
+import { fileKind } from "@/lib/activity";
 import { wrapInlineArabic } from "@/lib/inline-arabic";
+import { track } from "@/lib/track";
 
 /**
  * Section 4 of the briefing ("Strategi & Aksi Dakwah") is no longer rendered
@@ -684,6 +686,7 @@ function CardShareButton({ url, title }: { url: string; title: string }) {
         if (navigator.share) {
           try {
             await navigator.share({ title, url: fullUrl });
+            track("share", "device");
             return;
           } catch {
             /* user cancel — fall through to clipboard */
@@ -697,6 +700,7 @@ function CardShareButton({ url, title }: { url: string; title: string }) {
           }
         }
         setCopied(true);
+        track("copy", "link");
         window.setTimeout(() => setCopied(false), 1800);
       }}
       className="inline-flex h-7 items-center gap-1 rounded-full border border-slate-200 bg-white/90 px-2.5 text-xs font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-white"
@@ -790,6 +794,7 @@ function DeliverableModal({
       document.body.removeChild(ta);
     }
     setCopyOk(true);
+    track("copy", "text");
     window.setTimeout(() => setCopyOk(false), 1800);
   }
 
@@ -798,6 +803,7 @@ function DeliverableModal({
     // Puppeteer route that already serves the /d/{slug}/{deliverable}
     // share pages.
     if (pdfUrl) {
+      track("download", fileKind(pdfUrl));
       window.location.href = pdfUrl;
       return;
     }

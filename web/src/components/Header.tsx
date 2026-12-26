@@ -35,7 +35,7 @@ export async function Header() {
   const progress = { href: "/dashboard", label: t("dashboard") };
 
   return (
-    <header className="sticky top-0 z-30 w-full border-b border-hairline bg-paper/85 font-body backdrop-blur-md">
+    <header data-zone="header" className="sticky top-0 z-30 w-full border-b border-hairline bg-paper/85 font-body backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[92.5rem] items-center justify-between gap-3 px-4 lg:gap-4 lg:px-[clamp(1.5rem,3.2vw,3rem)]">
         <MobileNav items={[...parts, progress]} openLabel={t("open_menu")} closeLabel={t("close_menu")} />
 

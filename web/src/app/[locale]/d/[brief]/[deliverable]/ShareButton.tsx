@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { Check, Download, Loader2, Share2 } from "lucide-react";
 
+import { fileKind } from "@/lib/activity";
+import { track } from "@/lib/track";
+
 /** Share + Download row for the standalone share / article pages.
  *  Share uses native navigator.share() with clipboard fallback;
  *  Download fetches a server-rendered PDF (via the Puppeteer pipeline
@@ -24,6 +27,7 @@ export function ShareButton({
     if (navigator.share) {
       try {
         await navigator.share({ title, url });
+        track("share", "device");
         return;
       } catch {
         /* user cancel — fall through to clipboard */
@@ -37,12 +41,14 @@ export function ShareButton({
       }
     }
     setCopied(true);
+    track("copy", "link");
     window.setTimeout(() => setCopied(false), 1800);
   }
 
   async function onDownload() {
     if (!pdfUrl) return;
     setDownloading(true);
+    track("download", fileKind(pdfUrl));
     try {
       // Open in a new tab; the server route sends a
       // `Content-Disposition: attachment` so most browsers save

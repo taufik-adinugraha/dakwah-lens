@@ -8,6 +8,7 @@ import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/seo";
 import { ActiveNotice } from "@/components/ActiveNotice";
 import { BackButton } from "@/components/BackButton";
+import { ActivityTracker } from "@/components/ActivityTracker";
 import { BackToTop } from "@/components/BackToTop";
 import { DeployOverlay } from "@/components/DeployOverlay";
 import { FlashToast } from "@/components/FlashToast";
@@ -127,6 +128,7 @@ export default async function RootLayout({
           <Footer />
           <BackToTop label={tApp("back_to_top")} />
           <PageTracker locale={locale} />
+          <ActivityTracker />
           <FlashToast initial={flash} />
           {deployStatus && <DeployOverlay initialStatus={deployStatus} />}
         </NextIntlClientProvider>

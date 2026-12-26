@@ -112,7 +112,7 @@ export default async function BriefingsPage({ params }: PageProps<"/[locale]/bri
         <WeekPicks t={t} hub={hub} />
 
         {hub.themes.length > 0 && (
-          <section className="py-6 sm:py-9">
+          <section data-zone="themes" className="py-6 sm:py-9">
             <HubHeading title={t("hub_themes", { count: hub.themes.length })} />
             <ul className="border-b border-hairline">
               {hub.themes.map((theme) => (

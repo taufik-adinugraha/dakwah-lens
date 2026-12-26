@@ -13,6 +13,7 @@ import {
   timestamp,
   integer,
   bigint,
+  smallint,
   uuid,
   primaryKey,
   uniqueIndex,
@@ -730,6 +731,24 @@ export const pageViews = pgTable(
     index("ix_page_views_path").on(table.path),
     index("ix_page_views_region").on(table.region),
   ],
+);
+
+/** One thing a visitor did on a page (owner 2026-12-26). What may be stored: lib/activity.ts. */
+export const activityEvents = pgTable(
+  "activity_events",
+  {
+    id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+    occurredAt: timestamp("occurred_at", { withTimezone: true }).notNull().default(sql`now()`),
+    event: text("event").notNull(),
+    target: text("target"),
+    path: text("path").notNull(),
+    locale: text("locale"),
+    /** The anonymous cookie value of page_views. No user id, IP or user agent. */
+    sessionId: text("session_id"),
+    /** Only for `read`: how long the page was in front of the reader. */
+    seconds: smallint("seconds"),
+  },
+  (table) => [index("ix_activity_events_occurred_at").on(table.occurredAt)],
 );
 
 /**
