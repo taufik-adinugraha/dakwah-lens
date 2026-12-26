@@ -6,6 +6,7 @@ import { auth } from "@/auth";
 import { ForestWash } from "@/components/ForestWash";
 import { SiteLink } from "@/components/SiteLink";
 import { db, schema } from "@/db";
+import { getCurrentBriefings } from "@/lib/briefing-data";
 import { mediaVideos, videoCards } from "@/lib/media-videos";
 import { formatPanggilan } from "@/lib/panggilan";
 import { SAVED_KINDS, savedTitle } from "@/lib/saved";
@@ -21,9 +22,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/dashboar
 }
 
 /**
- * What the visitor has learned, watched, visited and saved, and nothing else (owner 2026-12-26:
- * "simplify the page for login user, mainly to track progress"): the media figures are on /radar,
- * the week's material on /briefings.
+ * What the visitor has learned, watched, opened, visited and saved, and nothing else (owner
+ * 2026-12-26: "simplify the page for login user, mainly to track progress"): the media figures are
+ * on /radar.
  *
  * It opens for everyone. The progress comes from this browser, never from our server
  * (lib/progress.ts); only the name and the saved items belong to an account, and only somebody who
@@ -34,10 +35,15 @@ export default async function ProgressPage({ params }: PageProps<"/[locale]/dash
   setRequestLocale(locale);
 
   const session = await auth();
-  const [t, tNav, videos, account] = await Promise.all([
+  const [t, tNav, videos, briefings, account] = await Promise.all([
     getTranslations("Progress"),
     getTranslations("Nav"),
     mediaVideos(),
+    // Without them the part keeps its links; the rest of the page needs no database.
+    getCurrentBriefings().catch((err) => {
+      console.warn(`[progress] no briefings: ${err instanceof Error ? err.message : String(err)}`);
+      return [];
+    }),
     session?.user?.id ? accountOf(session.user.id) : null,
   ]);
   const name =
@@ -52,7 +58,7 @@ export default async function ProgressPage({ params }: PageProps<"/[locale]/dash
           {t("title")}
         </h1>
 
-        <ProgressBoard videos={videoCards(videos)} />
+        <ProgressBoard videos={videoCards(videos)} briefings={briefings} />
 
         {account && (
           <section className="mt-5 rounded-2xl border border-hairline bg-white p-5 sm:p-7">

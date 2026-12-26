@@ -5,9 +5,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { useMemo, type ReactNode } from "react";
 
 import { ATLAS_URL } from "@/lib/atlas";
+import type { BriefingLink } from "@/lib/briefing-data";
 import { atlasVisits, ayahsDone, FIRST_LEVEL, PROGRESS_KEYS, wordProgress } from "@/lib/progress";
 import { useStored } from "@/lib/use-stored";
 import type { VideoCard } from "@/lib/video";
+import { BriefingProgress } from "./BriefingProgress";
 import { VideoProgress } from "./VideoProgress";
 
 /** The surah whose lessons are open to everyone. */
@@ -29,7 +31,7 @@ function Go({ href, className = BUTTON, children }: { href: string; className?: 
   );
 }
 
-export function ProgressBoard({ videos }: { videos: VideoCard[] }) {
+export function ProgressBoard({ videos, briefings }: { videos: VideoCard[]; briefings: BriefingLink[] }) {
   const t = useTranslations("Progress");
   const locale = useLocale();
   const nf = new Intl.NumberFormat(locale);
@@ -95,6 +97,8 @@ export function ProgressBoard({ videos }: { videos: VideoCard[] }) {
       </section>
 
       <VideoProgress videos={videos} visits={places} />
+
+      <BriefingProgress week={briefings} />
 
       <div className="mt-5 grid gap-5 md:grid-cols-2">
         <section className={`${CARD} flex flex-col`}>

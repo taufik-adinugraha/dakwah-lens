@@ -7,7 +7,10 @@ import { Link } from "@/i18n/navigation";
 import { GROUP_BY_SLUG } from "@/lib/dashboard-metrics";
 import { localeAwareFormatDateTime } from "@/lib/date-id";
 import { BriefingNarrative } from "@/components/BriefingNarrative";
+import { BriefingOpened } from "@/components/BriefingOpened";
 import {
+  briefingName,
+  briefingSlug,
   getBriefingBySlug,
   getBriefingNavigation,
 } from "@/lib/briefing-data";
@@ -144,6 +147,11 @@ export async function BriefDetailContent({
 
   return (
     <section className="pt-10 pb-16 sm:pt-14 sm:pb-20">
+      <BriefingOpened
+        slug={briefingSlug(brief.generatedAt, brief.themeGroup, brief.occasionSlug)}
+        name={briefingName(brief)}
+        part={initialDeliverable}
+      />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* Header block. */}
         <header className="border-b border-slate-200 pb-6">
