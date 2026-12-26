@@ -53,7 +53,7 @@ function paragraphs(body: string): string[] {
     .filter(Boolean);
 }
 
-function stripInlineMarkdown(s: string): string {
+export function stripInlineMarkdown(s: string): string {
   return s
     .replace(/\*\*([^*\n]+)\*\*/g, "$1")
     .replace(/\*([^*\n]+)\*/g, "$1")
@@ -66,6 +66,17 @@ function stripInlineMarkdown(s: string): string {
 
 function capitalize(s: string): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
+/** Whole sentences from the start of `s`, as many as fit in `max`; the first one always. */
+export function openingSentences(s: string, max: number): string {
+  const sentences = s.match(/[^.!?]+(?:[.!?]+["”’)]*(?=\s|$)|[.!?]+|$)/g) ?? [s];
+  let out = "";
+  for (const one of sentences) {
+    if (out && (out + one).trimEnd().length > max) break;
+    out += one;
+  }
+  return out.trim();
 }
 
 /** Clip at a word boundary and close with an ellipsis. */
@@ -421,8 +432,25 @@ function lastSentence(text: string): string {
  *  du'a (`opensAsDua`) unless it is cited as Qur'an or introduced as a
  *  reported saying ("Rasulullah ﷺ bersabda: «اللهم إني أحرج …»"). */
 export function daleelCitations(body: string, max = 3): string[] {
+  return daleelPassages(body, max).map((p) => p.cite);
+}
+
+/** One cited passage as the section prints it: nothing is shortened. */
+export type DaleelPassage = {
+  cite: string;
+  arabic: string;
+  /** The printed translation, without its quotation marks; null when none follows the Arabic. */
+  translation: string | null;
+};
+
+// A printed translation: a quoted line, or one led by its citation
+// (`**QS. An-Nisaa: 36** — "Sembahlah Allah …"`).
+const TRANSLATION = /^(?:[^"“]{0,160}[—–:]\s*)?["“]([\s\S]+)["”]/;
+
+/** The passages behind `daleelCitations`, in the same order and by the same rules. */
+export function daleelPassages(body: string, max = 3): DaleelPassage[] {
   const bs = blocks(body);
-  const out: string[] = [];
+  const out: DaleelPassage[] = [];
   const boldOnly = (b: Block | undefined) =>
     b?.kind === "bold" ? b.text.slice(2, -2).trim() : null;
 
@@ -455,7 +483,11 @@ export function daleelCitations(body: string, max = 3): string[] {
 
     const reported = intro !== undefined && REPORTS.test(introSentence);
     if (!cite.startsWith("QS.") && !reported && opensAsDua(bs[i].text)) continue;
-    if (!out.includes(cite)) out.push(cite);
+    if (out.some((p) => p.cite === cite)) continue;
+
+    const said = after?.kind === "bold" ? bs[i + 2] : after;
+    const line = said?.kind === "prose" ? stripInlineMarkdown(said.text.split("\n")[0]) : "";
+    out.push({ cite, arabic: bs[i].text, translation: line.match(TRANSLATION)?.[1].trim() ?? null });
   }
   return out;
 }

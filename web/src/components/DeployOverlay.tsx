@@ -145,6 +145,8 @@ export function DeployOverlay({
             <span
               className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-forest-tint px-3 py-1 text-xs font-semibold tabular-nums text-forest"
               aria-label={t("elapsed_label", { time: elapsedLabel })}
+              // The server and the browser read the clock at different moments.
+              suppressHydrationWarning
             >
               <Clock className="h-3.5 w-3.5" aria-hidden />
               {t("elapsed_label", { time: elapsedLabel })}

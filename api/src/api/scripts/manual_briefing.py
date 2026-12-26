@@ -40,6 +40,11 @@ Subcommands:
       Persist a Claude-supplied hadith ID translation to the
       `hadith_translations_id` cache so future runs are free SELECTs.
 
+  hub-pick <group> <khutbah|kultum|kisah> [--quote "..."]
+      Put that briefing's khutbah, kultum or kisah on top of /briefings as
+      the pick of the week. Run after the batch is saved: a re-save writes
+      a new row and drops the pick.
+
   list / clear / apply-swaps / dump-occasion / save-occasion /
   list-occasions — unchanged from prior flows.
 
@@ -79,6 +84,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -1393,6 +1399,70 @@ async def cmd_apply_swaps(group_arg: str, swaps_file: str | None) -> None:
 # ──────────────────────────────────────────────────────────────────
 # Subcommand: list
 # ──────────────────────────────────────────────────────────────────
+
+
+# ──────────────────────────────────────────────────────────────────
+# Subcommand: hub-pick — the picks of the week on /briefings
+# ──────────────────────────────────────────────────────────────────
+
+HUB_PICK_KINDS = ("khutbah", "kultum", "kisah")
+
+
+def _hub_pick_title(md: str, kind: str, quote: str | None) -> str:
+    """The title of the briefing's khutbah, kultum or kisah. SystemExit when the
+    section has no title or does not say `quote` word for word: the page would
+    then drop the quote without a word (web/src/lib/briefing-hub.ts)."""
+    m = re.search(
+        rf'^### +{kind}\b[^\n"“]*["“]([^\n]+?)["”][ \t]*\n(.*?)(?=^###? |\Z)',
+        md,
+        re.IGNORECASE | re.MULTILINE | re.DOTALL,
+    )
+    if m is None:
+        raise SystemExit(f"This briefing has no titled {kind} section.")
+    body = " ".join(m[2].replace("*", "").split())
+    if quote and quote not in body:
+        raise SystemExit(
+            f"The {kind} does not say this word for word (leave out bold and italic marks): {quote!r}"
+        )
+    return m[1]
+
+
+async def cmd_hub_pick(group_arg: str, kind: str, quote: str | None) -> None:
+    """Pick the newest briefing of a group for one card on /briefings. One pick
+    per kind: the same kind is cleared on the other briefings of the batch."""
+    from sqlalchemy import desc, select
+
+    from api.services.theme_selection import BATCH_SPAN
+
+    group = _resolve_group(group_arg)
+    weekly = [tg.group for tg in THEME_GROUPS]
+    async with SessionLocal() as session:
+        rows = (
+            await session.scalars(
+                select(Briefing)
+                .where(Briefing.theme_group.in_(weekly), Briefing.occasion_slug.is_(None))
+                .order_by(desc(Briefing.generated_at))
+                .limit(2 * len(weekly))
+            )
+        ).all()
+        batch = [r for r in rows if rows[0].generated_at - r.generated_at <= BATCH_SPAN]
+        chosen = next((r for r in batch if r.theme_group == group), None)
+        if chosen is None:
+            raise SystemExit(f"'{group}' is not in the newest batch.")
+        title = _hub_pick_title(chosen.summary_md, kind, quote)
+        for r in batch:
+            stats = dict(r.headline_stats)
+            picks = {k: v for k, v in (stats.pop("hub_pick", None) or {}).items() if k != kind}
+            if r is chosen:
+                picks[kind] = {"quote": quote} if quote else {}
+            if picks:
+                stats["hub_pick"] = picks
+            if stats != r.headline_stats:
+                r.headline_stats = stats
+        await session.commit()
+    sys.stderr.write(
+        f"✓ {kind} of the week: \"{title}\" ({group}). The page shows it within ten minutes.\n"
+    )
 
 
 async def cmd_list() -> None:
@@ -3685,6 +3755,17 @@ def main() -> None:
     p_save.add_argument("group", help=group_help)
     p_save.add_argument("markdown_file", help="Path to Claude's reply (.md)")
 
+    p_pick = sub.add_parser(
+        "hub-pick", help="Choose the khutbah, kultum or kisah of the week on /briefings."
+    )
+    p_pick.add_argument("group", help=group_help)
+    p_pick.add_argument("kind", choices=HUB_PICK_KINDS)
+    p_pick.add_argument(
+        "--quote",
+        default=None,
+        help="A passage of that section, word for word. Default: its opening sentences.",
+    )
+
     sub.add_parser("list", help="Show the most-recent briefing per group.")
 
     p_clear = sub.add_parser(
@@ -3888,6 +3969,8 @@ def main() -> None:
         )
     elif args.cmd == "save":
         asyncio.run(cmd_save(args.group, args.markdown_file))
+    elif args.cmd == "hub-pick":
+        asyncio.run(cmd_hub_pick(args.group, args.kind, args.quote))
     elif args.cmd == "list":
         asyncio.run(cmd_list())
     elif args.cmd == "clear":

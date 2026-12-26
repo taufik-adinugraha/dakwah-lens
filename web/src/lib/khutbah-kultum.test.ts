@@ -3,9 +3,11 @@ import { describe, expect, it } from "vitest";
 import {
   clipWords,
   daleelCitations,
+  daleelPassages,
   firstSermon,
   khutbahSteps,
   leadParagraph,
+  openingSentences,
   scriptMetaDescription,
   sectionTitle,
   splitCitation,
@@ -519,5 +521,28 @@ describe("splitCitation", () => {
       name: "Tafsir Ibn Kathir — QS. Al-Hajj: 54",
       locator: null,
     });
+  });
+});
+
+describe("daleelPassages", () => {
+  const ar = "وَٱتَّقُوا۟ ٱللَّهَ ٱلَّذِى تَسَآءَلُونَ بِهِۦ وَٱلْأَرْحَامَ";
+
+  it("keeps the translation, whether the citation stands before the verse or after it", () => {
+    const want = { cite: "QS. An-Nisaa: 1", arabic: ar, translation: "Dan bertakwalah kepada Allah." };
+    expect(daleelPassages(`Pengantar.\n\n${ar}\n\n**QS. An-Nisaa: 1** — "Dan bertakwalah kepada Allah."`)).toEqual([want]);
+    expect(daleelPassages(`**QS. An-Nisaa: 1**\n\n${ar}\n\n"Dan bertakwalah kepada Allah."`)).toEqual([want]);
+  });
+
+  it("does not take the next paragraph for a translation", () => {
+    const [got] = daleelPassages(`**QS. An-Nisaa: 1**\n\n${ar}\n\nHadirin, dalam satu ayat ini ada dua perintah.`);
+    expect(got.translation).toBeNull();
+  });
+});
+
+describe("openingSentences", () => {
+  it("stops at a whole sentence, and never before the first", () => {
+    const s = 'Satu kalimat pendek. "Dua, dengan kutipan." Tiga yang tidak muat lagi di sini.';
+    expect(openingSentences(s, 50)).toBe('Satu kalimat pendek. "Dua, dengan kutipan."');
+    expect(openingSentences(s, 5)).toBe("Satu kalimat pendek.");
   });
 });
