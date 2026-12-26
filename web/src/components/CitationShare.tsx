@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Check, Copy, Share2 } from "lucide-react";
 
+import { track } from "@/lib/track";
+
 /**
  * Per-citation share affordance. Two buttons:
  *  - WhatsApp share (deep link → wa.me with pre-filled message)
@@ -29,6 +31,7 @@ export function CitationShare({
   const waUrl = `https://wa.me/?text=${encodeURIComponent(formatted)}`;
 
   async function copy() {
+    track("copy", "daleel");
     try {
       await navigator.clipboard.writeText(formatted);
       setCopied(true);

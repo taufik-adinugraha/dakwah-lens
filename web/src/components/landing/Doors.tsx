@@ -40,7 +40,7 @@ export function Doors({
 }) {
   const nf = new Intl.NumberFormat(locale);
   return (
-    <div className="grid h-[clamp(256px,42svh,330px)] auto-rows-[minmax(0,1fr)] grid-cols-2 max-lg:[@media(max-height:700px)]:h-[clamp(212px,37svh,256px)] lg:h-[clamp(178px,29svh,270px)] lg:grid-cols-4">
+    <div data-zone="doors" className="grid h-[clamp(256px,42svh,330px)] auto-rows-[minmax(0,1fr)] grid-cols-2 max-lg:[@media(max-height:700px)]:h-[clamp(212px,37svh,256px)] lg:h-[clamp(178px,29svh,270px)] lg:grid-cols-4">
       <Door
         href="/media/video"
         name={tNav("video")}

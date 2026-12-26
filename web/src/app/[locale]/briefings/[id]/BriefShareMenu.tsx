@@ -9,6 +9,8 @@ import {
   Share2,
 } from "lucide-react";
 
+import { track } from "@/lib/track";
+
 /**
  * Share popover for a /briefings/[id] page.
  *
@@ -70,6 +72,7 @@ export function BriefShareMenu({
 
   const flash = (which: "link" | "markdown") => {
     setCopied(which);
+    track("copy", which);
     setTimeout(() => setCopied(null), 1800);
   };
 

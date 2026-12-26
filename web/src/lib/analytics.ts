@@ -24,11 +24,11 @@ import { cookies, headers } from "next/headers";
 
 import { auth } from "@/auth";
 import { db, schema } from "@/db";
+import { SESSION_COOKIE } from "@/lib/analytics-cookie";
 import { isBotUserAgent } from "@/lib/bot-agent";
 import { resolveRegion } from "@/lib/geolocation";
 import { arrivalColumns, type ArrivalInput } from "@/lib/page-view-arrival";
 
-const SESSION_COOKIE = "dlens_session";
 // 1 year — long enough that repeat visitors get attributed to one session
 // without identifying them.
 const SESSION_COOKIE_MAX_AGE_S = 60 * 60 * 24 * 365;

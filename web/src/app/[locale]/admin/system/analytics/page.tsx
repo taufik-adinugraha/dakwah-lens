@@ -9,6 +9,8 @@ import {
   StatTile,
 } from "../_ui";
 import { DailyBars, HourlyBars, StackedBar } from "./Bars.client";
+import { Activity } from "./Activity";
+import { PART_LABELS, PART_OF_PATH } from "./parts";
 import { VisitorSources } from "./VisitorSources";
 
 /**
@@ -93,15 +95,6 @@ const COUNTRY_COLORS: Record<string, string> = {
   unknown: "bg-slate-300",
 };
 
-const PART_LABELS: Record<string, string> = {
-  home: "Home page",
-  atlas: "Islamic World Atlas",
-  video: "Videos and media",
-  kit: "Da'wah material (briefings, khutbah, flyers, discussions)",
-  kitab: "Kitab & du'a",
-  other: "Other pages",
-};
-
 export default async function AnalyticsPage() {
   const [
     [{ sessions7d = 0 } = { sessions7d: 0 }],
@@ -184,18 +177,10 @@ export default async function AnalyticsPage() {
     `) as unknown as Promise<
       Array<{ hour: string; hits: number; uniques: number }>
     >,
-    // Visits by part of the site: the same parts as the home page's doors. Belajar is a separate app
-    // that keeps its own anonymous counts, so it isn't in page_views.
+    // Visits by part of the site.
     db.execute(sql`
       SELECT
-        CASE
-          WHEN path = '/' THEN 'home'
-          WHEN path ~ '^/atlas(/|$)' THEN 'atlas'
-          WHEN path ~ '^/media(/|$)' THEN 'video'
-          WHEN path ~ '^/(briefings|d|khutbah-kultum|flyers|m|discussions)(/|$)' THEN 'kit'
-          WHEN path ~ '^/(kitab|doa)(/|$)' THEN 'kitab'
-          ELSE 'other'
-        END AS part,
+        ${PART_OF_PATH} AS part,
         COUNT(*)::int AS hits,
         COUNT(DISTINCT session_id)::int AS uniques
       FROM page_views
@@ -615,6 +600,11 @@ export default async function AnalyticsPage() {
           itself, so it only ever listed our own addresses. */}
       <div className="mt-6">
         <VisitorSources />
+      </div>
+
+      {/* What people do on a page (2026-12-26): links, videos, downloads, shares, reading, the atlas. */}
+      <div className="mt-6">
+        <Activity />
       </div>
 
       <Card title="Parts of the site (30 days)" hint="Belajar Al-Qur'an keeps its own counts and isn't shown here">

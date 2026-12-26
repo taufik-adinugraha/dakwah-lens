@@ -4,7 +4,9 @@
     "tagline": "See what your ummah needs — before they ask.",
     "description": "AI-powered media intelligence platform for Indonesian da'i. Free forever.",
     "back_to_top": "Back to top",
-    "back": "Back"
+    "back": "Back",
+    "privacy_notice": "Our privacy policy changes on {date}.",
+    "privacy_notice_link": "Read"
   },
   "Deploy": {
     "deploying_title": "App update in progress",
@@ -1443,11 +1445,11 @@
     "s1_item_1": "Account: your name, email, password (stored as a one-way bcrypt hash — never as plain text), email-verified timestamp, account status (pending / approved / blocked), and role.",
     "s1_item_2": "Items you save: the kitab passages and posts you bookmark.",
     "s1_item_3": "From older accounts: the answers given in the welcome wizard (panggilan, age range, region, role, audience, focus topics, language preference), and the briefs and flyers created back then. Those features closed in December 2026 and collect nothing new. We keep the old data until you ask us to delete it.",
-    "s1_item_4": "Anonymous page-view rows: which path you visited (locale-stripped, e.g. `/briefings/x`, never with query strings), referer, user-agent string, locale, an httpOnly session cookie ID, and your user_id if signed in. Used for analytics; never sold, never enriched.",
+    "s1_item_4": "Anonymous page-view rows: which path you visited (locale-stripped, e.g. `/briefings/x`, never with query strings), the name of the site you came from (e.g. google.com) with its campaign tags, user-agent string, rough region, locale, an httpOnly session cookie ID, and your user_id if signed in. Used for analytics; never sold, never enriched.",
     "s1_item_5": "Cost / usage events: which paid API call was made, how much it cost, when. No user content goes into this table.",
     "s1_item_6": "If you sign in with Google: the Google-issued account ID, profile name, and avatar URL. We store no Google access tokens beyond what NextAuth needs to keep your session valid.",
     "s1_item_7": "Counts in the Belajar module, per day: how many browsers and page views each section had, how many browsers came for the first time, how many visits came from the main Dakwah-Lens site, and how many times each Qur'an vocabulary (Kosakata) test was tried and passed. Numbers only, with no name, account, IP address or cookie, so they can't show who visited. Your own browser remembers which sections it was already counted for. Your learning progress isn't sent to us, because it stays in your browser. The same goes for the places you have visited in the atlas and the briefings you have opened.",
-    "s1_item_8": "Videos: which videos you watch here, how far you got and whether you finished, is kept in your browser only. All we record is that the page was opened, as with any other page. Their cover pictures come from YouTube. Once you press play, YouTube's player is loaded, and from then on YouTube's privacy rules apply.",
+    "s1_item_8": "Videos: which videos you watch here, how far you got and whether you finished, is kept in your browser only. All we record is that the page was opened and, from 9 January 2027, that the video was started or watched to the end (see the next point). Their cover pictures come from YouTube. Once you press play, YouTube's player is loaded, and from then on YouTube's privacy rules apply.",
     "s2_title": "What we never keep.",
     "s2_p1": "Calling these out explicitly because the usual web defaults capture them, and we don't:",
     "s2_item_1": "Your IP address. We never log it, never store it in a database column, never pass it to a third party.",
@@ -1489,7 +1491,7 @@
     "s7_title": "How long we keep things.",
     "s7_p1": "Default retention by data type:",
     "s7_item_1": "Account and everything kept in it: until you delete it, or until you ask us to delete the whole account.",
-    "s7_item_2": "Page-view rows: 18 months, then truncated. You can ask us to scrub yours sooner.",
+    "s7_item_2": "Page-view rows and rows of actions on a page: 18 months, then deleted. You can ask for yours to be removed sooner.",
     "s7_item_3": "Email verification + password-reset tokens: deleted on use, or after 24 hours / 1 hour respectively (whichever comes first).",
     "s7_item_4": "Cost / usage events: kept indefinitely for budgeting and audit, but contains no personal data — only API metadata.",
     "s7_item_5": "Belajar counts: kept indefinitely. They are only numbers per section, per test and per day, not personal data.",
@@ -1501,7 +1503,8 @@
     "closing_translation": "Indeed, Allah is appreciative and forbearing.",
     "closing_body": "We treat the data you trust to us the way we'd want our own treated — quietly, minimally, and with the seriousness of an amanah. If you find a place where we fell short, please tell us.",
     "closing_cta_terms": "Read the terms",
-    "closing_cta_home": "Back to home"
+    "closing_cta_home": "Back to home",
+    "s1_item_9": "From 9 January 2027, what you do on a page: links pressed, videos started or watched to the end, files downloaded, that something was copied or shared, kitab searches that found nothing, how long a page was read, and in the atlas: the stories, events and walks opened, and sound switched on. Each row holds the name of the action, the page, the language, the time and the random number from the analytics cookie. No name, account, IP address, words you typed or text you copied. It tells us which parts help and which need work."
   },
   "Transparency": {
     "page_title": "Transparency",
