@@ -132,6 +132,7 @@ function SectionList({ t }: { t: T }) {
             <li>{t("s1_item_5")}</li>
             <li>{t("s1_item_6")}</li>
             <li>{t("s1_item_7")}</li>
+            <li>{t("s1_item_8")}</li>
           </ul>
         </div>
       ),

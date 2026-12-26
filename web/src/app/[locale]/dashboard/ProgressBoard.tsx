@@ -2,40 +2,18 @@
 
 import { ArrowRight, Check } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { useMemo, type ReactNode } from "react";
 
 import { ATLAS_URL } from "@/lib/atlas";
 import { atlasVisits, ayahsDone, FIRST_LEVEL, PROGRESS_KEYS, wordProgress } from "@/lib/progress";
+import { useStored } from "@/lib/use-stored";
+import type { VideoCard } from "@/lib/video";
+import { VideoProgress } from "./VideoProgress";
 
 /** The surah whose lessons are open to everyone. */
 const SURAH = { slug: "al-fatihah", name: "Al-Fatihah", ayahs: 7 };
 /** The latest places shown by name. */
 const PLACES_SHOWN = 6;
-
-function subscribe(changed: () => void) {
-  window.addEventListener("storage", changed);
-  // Back from Belajar or the atlas in the same tab: the page may come out of the browser's memory.
-  window.addEventListener("pageshow", changed);
-  return () => {
-    window.removeEventListener("storage", changed);
-    window.removeEventListener("pageshow", changed);
-  };
-}
-
-/** One localStorage value: undefined on the server and in the first render, when it isn't known yet. */
-function useStored(key: string): string | null | undefined {
-  return useSyncExternalStore<string | null | undefined>(
-    subscribe,
-    () => {
-      try {
-        return window.localStorage.getItem(key);
-      } catch {
-        return null; // blocked storage
-      }
-    },
-    () => undefined,
-  );
-}
 
 const CARD = "rounded-2xl border border-hairline bg-white p-5 sm:p-7";
 const BUTTON =
@@ -51,7 +29,7 @@ function Go({ href, className = BUTTON, children }: { href: string; className?: 
   );
 }
 
-export function ProgressBoard() {
+export function ProgressBoard({ videos }: { videos: VideoCard[] }) {
   const t = useTranslations("Progress");
   const locale = useLocale();
   const nf = new Intl.NumberFormat(locale);
@@ -115,6 +93,8 @@ export function ProgressBoard() {
           )}
         </div>
       </section>
+
+      <VideoProgress videos={videos} visits={places} />
 
       <div className="mt-5 grid gap-5 md:grid-cols-2">
         <section className={`${CARD} flex flex-col`}>

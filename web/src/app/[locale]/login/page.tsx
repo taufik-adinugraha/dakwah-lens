@@ -1,16 +1,13 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ArrowLeft, Bookmark, TrendingUp } from "lucide-react";
+import { ArrowLeft, Bookmark } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import { ForestWash } from "@/components/ForestWash";
 import { LoginForm } from "@/components/LoginForm";
 
-const WHY = [
-  { key: "save", Icon: Bookmark },
-  { key: "progress", Icon: TrendingUp },
-] as const;
+const WHY = [{ key: "save", Icon: Bookmark }] as const;
 
 export async function generateMetadata({
   params,
@@ -42,8 +39,8 @@ export default async function LoginPage({
 
         <div className="mt-3 grid items-center gap-x-16 gap-y-7 lg:mt-6 lg:grid-cols-[minmax(0,1fr)_26rem]">
           {/* What an account is for (owner 2026-12-26: "how we explain what this login used for?").
-              It claims only what an account does today: saved items follow the account; learning
-              progress stays in the browser (lib/progress.ts), and the page says so. */}
+              It claims only what an account does today: saved items follow the account. The progress
+              page opens without one. */}
           <div>
             <h1 className="text-balance font-display text-[clamp(1.875rem,4.5vw,3rem)] font-semibold leading-[1.1] tracking-[-0.018em]">
               {t("why_title")}

@@ -1,7 +1,7 @@
 /**
- * The videos shown on /media/video, newest first, embedded with the
- * privacy-enhanced player (youtube-nocookie.com, allowed by frame-src in
- * next.config.ts).
+ * The videos of /media/video, newest first. Each has a page of its own there,
+ * played with the privacy-enhanced player (youtube-nocookie.com, allowed by
+ * frame-src in next.config.ts).
  *
  * Since 2026-12-01 the list comes from the Dakwah-Lens channel's public
  * YouTube feed, so a new upload appears by itself within an hour, with no
@@ -9,38 +9,31 @@
  * server?"). Before that every video was typed in below and needed a deploy.
  *
  * From the feed, each video gets:
- *   - its title; a series label after " | " ("… | Sirah Singkat") or at the
- *     start ("Tahukah Kamu? …") becomes the card's small label;
+ *   - its title; a series named after " | " ("… | Sirah Singkat") or at the
+ *     start ("Tahukah Kamu? …") leaves the title and becomes its `series`.
+ *     Without one it is news ("kabar");
  *   - its description's first paragraph as the blurb;
- *   - the Monday of the week it was published (WIB) when it has no label;
  *   - vertical when YouTube links it as a Short.
  *
- * CURATED below is optional: an entry there replaces what the feed says about
- * that video (a better title or blurb, the week it is about, a label such as
- * "Tentang Dakwah-Lens"). It is also the whole list when YouTube cannot be
- * reached. HIDDEN keeps an upload off the page. Both still need a deploy.
+ * CURATED below replaces what the feed says about a video: a better title or
+ * blurb, another series, its place in the atlas, its topics. It is also the
+ * whole list when YouTube cannot be reached. HIDDEN keeps an upload off the
+ * page. Both still need a deploy.
  *
- * The feed holds a channel's latest 15 uploads. While it holds fewer, it is
- * the whole channel, so a curated video missing from it was taken down and is
- * not shown. Once it is full, older curated videos are listed after it.
+ * The feed holds a channel's latest 15 uploads, so a video that is not in
+ * CURATED leaves the site when 15 newer ones are up: add each new video here
+ * within about two weeks. Older curated videos are listed after the feed.
+ * While the feed holds fewer than 15 it is the whole channel, and a curated
+ * video missing from it was taken down and is not shown.
  *
  * The videos are in Indonesian, so the title and blurb are not translated.
  */
 import { cached } from "@/lib/stale-while-revalidate";
+import { type Series, type VideoCard, YOUTUBE_ID } from "@/lib/video";
 
-export type MediaVideo = {
-  /** YouTube video id, 11 characters. */
-  youtubeId: string;
-  title: string;
+export type MediaVideo = VideoCard & {
   /** One or two sentences: what the video explains. */
   blurb: string;
-  /** Monday of the week the video is about, YYYY-MM-DD. A video about the site itself (no week)
-   *  leaves it out and names its subject in `about` instead. */
-  week?: string;
-  /** For a video about Dakwah-Lens or Belajar, or a series, rather than a week's news: the card's small label. */
-  about?: string;
-  /** Vertical (Shorts, 9:16) or wide (16:9). */
-  shape: "vertical" | "wide";
 };
 
 /** The Dakwah-Lens channel, youtube.com/@dakwahlens. */
@@ -53,19 +46,298 @@ export const MEDIA_FEED_TTL_MS = 60 * 60 * 1000;
 /** YouTube returns a channel's latest 15 uploads; fewer means the feed is the whole channel. */
 export const FEED_SIZE = 15;
 
-/** Series named at the start of a title rather than after " | ". */
-const TITLE_PREFIX_SERIES = ["Tahukah Kamu?"];
+/** How a series' name begins, after " | " in a title or at its start. */
+const SERIES_NAMES: Array<[Series, string]> = [
+  ["sirah", "Sirah"],
+  ["tahukah", "Tahukah Kamu?"],
+  ["nikmat", "Nikmat Mana"],
+  ["kabar", "Kabar Pekan Ini"],
+];
+const seriesNamed = (label: string) => SERIES_NAMES.find(([, name]) => label.startsWith(name))?.[0];
+/** A series named at the start of a title rather than after " | ". */
+const TITLE_PREFIX = /^(Tahukah Kamu\?|Sirah Singkat:)\s+/;
 
 /** Uploads to keep off the page (a test upload, a video withdrawn from the site). */
 export const HIDDEN: string[] = [];
 
+/** Places of the atlas that more than one video is about. */
+const MAKKAH = { id: "makkah", name: "Makkah" };
+const MADINAH = { id: "madinah", name: "Madinah" };
+
 export const CURATED: MediaVideo[] = [
   {
+    youtubeId: "IdojE6VOaMk",
+    title: "Para Paman Nabi: Bisakah Nabi Memberi Hidayah?",
+    blurb:
+      "Putra-putra Abdul Muthalib satu keluarga, tetapi jalannya berbeda-beda: Abu Thalib, Abu Lahab, Hamzah, dan Al-'Abbas. Bisakah seorang nabi memberi hidayah kepada pamannya sendiri?",
+    series: "sirah",
+    published: "2026-12-25T22:56:10+00:00",
+    place: MAKKAH,
+    topics: ["quraisy"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "W927M4I_sTE",
+    title: "Hajar Aswad Pernah Hilang Hampir 22 Tahun",
+    blurb:
+      "Dari 317 sampai 339 Hijriah, Hajar Aswad tidak ada di Ka'bah. Siapa yang mengambilnya, dan bagaimana batu itu bisa kembali?",
+    series: "tahukah",
+    published: "2026-12-24T22:31:13+00:00",
+    place: { id: "ahsa", name: "al-Ahsa" },
+    topics: ["makkah", "kabah"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "hNg2lK8Keyg",
+    title: "Keluar Rumah Harus Panjat Tangga, Ada Apa di Nganjuk?",
+    blurb:
+      "Di Nganjuk, sepasang lansia harus memanjat tangga untuk keluar dari rumahnya, karena jalannya ditutup kayu. Pada 23 Desember 2026 kedua pihak sepakat batas tanahnya diukur ulang, dan soal lebar jalan ternyata ada haditsnya.",
+    series: "kabar",
+    published: "2026-12-23T23:49:03+00:00",
+    shape: "vertical",
+  },
+  {
+    youtubeId: "0YrEbdSHzrI",
+    title: "Perisai yang Tak Pernah Kamu Lihat: Medan Magnet Bumi",
+    blurb:
+      "Medan magnet lahir dari lautan besi cair di inti Bumi, dan melindungi kita dari angin Matahari. Tak terlihat dan tak terasa, tapi sejak kita lahir tak sedetik pun ia berhenti.",
+    series: "nikmat",
+    published: "2026-12-22T22:41:19+00:00",
+    topics: ["bumi"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "yGLFYV_H1u8",
+    title: "Madinah Dulu Bernama Yatsrib: Kenapa Diganti?",
+    blurb:
+      "Nama Yatsrib sudah tercatat lebih dari 1.000 tahun sebelum hijrah, dan di Al-Qur'an hanya muncul sekali. Dari mana nama itu, dan kenapa diganti menjadi Madinah?",
+    series: "sirah",
+    published: "2026-12-21T22:34:35+00:00",
+    place: MADINAH,
+    topics: ["hijrah"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "zCy5CPyz9g0",
+    title: "Harta Viking di Swedia Bertuliskan Nama Allah",
+    blurb:
+      "Di sebuah ladang di Pulau Gotland terkubur sekitar 14.000 keping koin, hampir semuanya dirham, uang perak dari negeri Muslim. Siapa yang membawanya ke Swedia, dan mengapa ditinggalkan?",
+    series: "tahukah",
+    published: "2026-12-20T22:44:13+00:00",
+    place: { id: "gotland", name: "Gotland" },
+    shape: "vertical",
+  },
+  {
+    youtubeId: "XzYGk9qYcZY",
+    title: "Label Premium, Isinya Beras Patah",
+    blurb:
+      "Beras berlabel premium dari Bangkalan, Madura, ternyata mutunya di bawah medium setelah diuji di laboratorium, kata Polda Jawa Timur. Bagaimana mengenali beras yang sesuai labelnya, dan bagaimana menjual barang yang ada kekurangannya?",
+    series: "kabar",
+    published: "2026-12-19T22:46:44+00:00",
+    topics: ["dagang"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "024Uq2NxWF4",
+    title: "Hatimu Bisa Tumbuh Lagi, Walau Lebih dari Separuhnya Diangkat",
+    blurb:
+      "Pada pendonor yang memberikan lebih dari separuh hatinya, sisanya membesar hampir dua kali lipat dalam sekitar 10 hari. Karena itu, satu hati bisa dibagi untuk dua orang.",
+    series: "nikmat",
+    published: "2026-12-18T22:39:33+00:00",
+    topics: ["tubuh"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "dDKx0Le3Ri4",
+    title: "2 Juta Liter Sehari, Kenapa Air Zamzam Tidak Habis?",
+    blurb:
+      "Di musim haji, air Zamzam yang diminum bisa mencapai 2 juta liter sehari. Dari mana airnya diisi ulang, bagaimana pengambilannya dijaga, dan kisah Siti Hajar yang tetap berlari.",
+    series: "tahukah",
+    published: "2026-12-17T22:28:19+00:00",
+    place: MAKKAH,
+    topics: ["kabah"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "DT4FA5fBk98",
+    title: "Gajah yang Menolak Masuk Makkah",
+    blurb:
+      "Gajah yang dibawa untuk merobohkan Ka'bah justru berlutut, dan tak mau melangkah ke Makkah. Kisah Abrahah, Abdul Muthalib, dan burung-burung dalam surah Al-Fil.",
+    series: "sirah",
+    published: "2026-12-16T22:02:08+00:00",
+    place: MAKKAH,
+    topics: ["kabah", "quraisy"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "x8Dixa5VpeE",
+    title: "Saat Layar Jadi Pengasuh: Peringatan dari RSJ Menur Surabaya",
+    blurb:
+      "RSJ Menur Surabaya mencatat 590 kasus terkait pornografi pada pasien anak dan remaja, dari Januari sampai Oktober 2026. Bagaimana semua ini bermula, dan apa yang bisa dilakukan keluarga?",
+    series: "kabar",
+    published: "2026-12-15T22:20:15+00:00",
+    topics: ["anak"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "h7EywuMKuyw",
+    title: "Apa yang Terjadi Jika Bulan Hilang?",
+    blurb:
+      "Tanpa Bulan, pasang-surut laut akan jauh lebih kecil. Padahal pasang-surut yang membuat air laut keluar-masuk hutan bakau, dan ada makhluk laut yang mengikuti irama Bulan.",
+    series: "nikmat",
+    published: "2026-12-14T22:21:19+00:00",
+    topics: ["bumi"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "awvIMchx85A",
+    title: "Madinah di Utara, Kenapa Hijrah ke Selatan Dulu?",
+    blurb:
+      "Madinah ada di utara Makkah, tapi Nabi ﷺ dan Abu Bakar justru berjalan ke selatan dulu, ke Gua Tsur. Tiga malam bersembunyi, menyusuri pesisir Laut Merah, lalu tiba di Quba.",
+    series: "sirah",
+    published: "2026-12-13T22:18:53+00:00",
+    place: MADINAH,
+    topics: ["hijrah"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "SQcd5WKlrgE",
+    title: "Umur 11, Imam Bukhari Membetulkan Gurunya",
+    blurb:
+      "Umur 11 tahun, Imam Bukhari berani membetulkan gurunya yang keliru menyebut satu nama perawi. Lalu perjalanannya mencari hadits, sampai lahir Shahih Bukhari yang ia susun selama 16 tahun.",
+    series: "tahukah",
+    published: "2026-12-12T20:42:14+00:00",
+    place: { id: "bukhara", name: "Bukhara" },
+    shape: "vertical",
+  },
+  {
+    youtubeId: "t4T-5oMqmiY",
+    title: "Jembatan Itu Hanyut Lagi: Desa-desa di Gayo, Aceh Terputus Banjir Bandang",
+    blurb:
+      "Jembatan darurat di Ketol, Aceh Tengah, hanyut lagi pada 8 Desember 2026, dan desa-desa di seberangnya kembali terputus. Kenapa jembatan yang baru dibangun bisa hanyut, dan bagaimana warga saling menolong?",
+    series: "kabar",
+    published: "2026-12-11T22:28:48+00:00",
+    topics: ["banjir"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "rjJJORA_0NQ",
+    title: "Ginjalmu Menyaring ±9 Galon Cairan dari Darah Setiap Hari",
+    blurb:
+      "Ginjal menyaring sekitar 9 galon cairan dari darah setiap hari, tapi yang jadi air seni cuma 1-2 liter. Ke mana sisanya, dan apa jadinya kalau kedua ginjal gagal?",
+    series: "nikmat",
+    published: "2026-12-10T13:59:37-08:00",
+    topics: ["tubuh"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "AA0UPPxqB_s",
+    title: "4 Bulan Suci, Kenapa Rajab Menyendiri?",
+    blurb:
+      "Tiga dari empat bulan suci berurutan, sedangkan Rajab sendirian. Kenapa, dan apa yang bisa kita lakukan di bulan ini?",
+    series: "tahukah",
+    published: "2026-12-09T13:52:39-08:00",
+    shape: "vertical",
+  },
+  {
+    youtubeId: "mmoRcinDZsk",
+    title: "3 Hari Tanpa Tahu-Tempe di Jakarta? Kenapa Kedelai Makin Mahal",
+    blurb:
+      "Para pelaku usaha tahu dan tempe di Jakarta berencana mogok produksi 14-16 Desember 2026. Kenapa kedelai makin mahal, dan apa yang bisa kita lakukan sebagai pembeli dan penjual?",
+    series: "kabar",
+    published: "2026-12-08T16:30:58-08:00",
+    topics: ["dagang"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "ydmq1LWzM20",
+    title: "Hijrah Pertama Bukan ke Madinah: Kenapa ke Habasyah?",
+    blurb:
+      "Hijrah pertama umat Islam menyeberangi Laut Merah ke Habasyah, negeri seorang raja Nasrani. Kenapa ke sana, dan bacaan apa yang membuat sang raja menangis?",
+    series: "sirah",
+    published: "2026-12-07T13:05:02-08:00",
+    place: { id: "habasyah", name: "Habasyah" },
+    topics: ["hijrah", "quraisy"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "KL1FdMQRWvg",
+    title: "Otakmu Cuma 2% Berat Badan, Tapi Pakai Seperlima Oksigen Tubuhmu",
+    blurb:
+      "Kita bernapas lebih dari 17.000 kali sehari, bahkan saat tidur, tanpa pernah menghitungnya. Bagaimana oksigen diantar sampai ke otak, dan dari mana asalnya?",
+    series: "nikmat",
+    published: "2026-12-06T23:07:35-08:00",
+    topics: ["tubuh"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "5aXVJrpdC9A",
+    title: "Benarkah Kerusuhan Papua Dipicu Satu Kabar Bohong? Periksa Dulu, Baru Teruskan",
+    blurb:
+      "Polisi menduga kerusuhan di sejumlah daerah di Papua dipicu kabar bohong tentang 18 mahasiswa. Kenapa kabar bohong begitu mudah menyebar, dan apa yang perlu ditanyakan sebelum meneruskannya?",
+    series: "kabar",
+    published: "2026-12-05T16:06:31-08:00",
+    shape: "vertical",
+  },
+  {
+    youtubeId: "btgI1_fCp7A",
+    title: "Ke Mana Rasulullah ﷺ Setiap Sabtu?",
+    blurb:
+      "Setiap Sabtu, ada satu tempat yang didatangi Rasulullah ﷺ. Di mana tempatnya, dan kenapa harinya disebut Sabtu?",
+    series: "tahukah",
+    published: "2026-12-04T14:50:07-08:00",
+    place: MADINAH,
+    topics: ["masjid"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "al8jJcFvw0s",
+    title: "Batang Kurma yang Menangis di Masjid Nabawi",
+    blurb:
+      "Saat Rasulullah ﷺ naik ke mimbar yang baru, batang kurma di dekat tempat beliau biasa berkhutbah terdengar menangis seperti anak kecil. Kenapa kayu itu menangis?",
+    series: "tahukah",
+    published: "2026-12-03T02:33:03-08:00",
+    place: MADINAH,
+    topics: ["masjid"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "Snz-SSqQBNE",
+    title: "Emas di Ujung Nyawa: Tragedi Tambang Ilegal Pongkor",
+    blurb:
+      "Pada 23 November 2026, 27 penambang terjebak di dua lubang tambang emas ilegal di Pongkor, Bogor, saat sungai meluap. Apa yang membuat mereka mau turun ke sana, dan kenapa lubang terus digali?",
+    series: "kabar",
+    published: "2026-12-01T18:31:07-08:00",
+    shape: "vertical",
+  },
+  {
+    youtubeId: "7kezAvEc6K8",
+    title: "Menonton, atau Menolong? Saat Bullying di Depan Kita",
+    blurb:
+      "Seorang siswi di Kota Malang meninggal dunia pada 25 November 2026, setelah diduga dianiaya. Apa yang bisa kita lakukan saat melihat bullying di depan mata, terutama bila tak berdaya menghentikannya?",
+    series: "kabar",
+    published: "2026-12-01T18:16:06-08:00",
+    topics: ["anak"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "PB-QxrMh8Jw",
+    title: "Hari Guru: Seumur Hidup, Bukan Setahun Sekali",
+    blurb:
+      "Seorang guru honorer madrasah di Sukabumi diberitakan berjalan kaki sekitar 12 km setiap hari untuk mengajar. Apa yang membuat para guru bertahan, dan bagaimana kita memuliakan mereka?",
+    series: "kabar",
+    published: "2026-12-01T17:48:28-08:00",
+    topics: ["anak"],
+    shape: "vertical",
+  },
+  {
     youtubeId: "G0N9sTKBaCg",
-    title: "Tahukah Kamu? Mikroplastik",
+    title: "Partikel Plastik Ditemukan di Darah Manusia",
     blurb:
       "Partikel plastik sudah ditemukan di darah 17 dari 22 orang sehat. Dari mana datangnya, kenapa kresek daur ulang tidak untuk membungkus makanan siap santap, dan amal kecil yang Allah syukuri.",
-    about: "Tahukah Kamu?",
+    series: "kabar",
+    published: "2026-11-30T18:30:04-08:00",
+    topics: ["alam"],
     shape: "vertical",
   },
   {
@@ -73,15 +345,19 @@ export const CURATED: MediaVideo[] = [
     title: "Kenapa Kiblat Pernah Menghadap Baitul Maqdis?",
     blurb:
       "Setelah hijrah, selama 16 bulan Nabi ﷺ dan para sahabat salat menghadap Baitul Maqdis. Kenapa kiblat sempat ke sana, bagaimana para sahabat berputar di tengah salat, dan pelajaran tentang bersegera menjalankan perintah Allah.",
-    about: "Sirah Singkat",
+    series: "sirah",
+    published: "2026-11-30T17:59:11-08:00",
+    place: { id: "baitulmaqdis", name: "Baitul Maqdis" },
+    topics: ["kabah", "madinah"],
     shape: "vertical",
   },
   {
     youtubeId: "ukdmzbrLGms",
-    title: "Tahukah Kamu? Seleksi CPNS",
+    title: "Seleksi CPNS: 1 dari 20 yang Lolos",
     blurb:
       "Seleksi CPNS 2026 diperkirakan diikuti sekitar 3 juta orang untuk sekitar 154 ribu formasi. Kenapa jalan pintas berbayar itu penipuan, dan kenapa takdir bukan alasan untuk tidak berusaha.",
-    about: "Tahukah Kamu?",
+    series: "kabar",
+    published: "2026-11-29T22:40:27-08:00",
     shape: "vertical",
   },
   {
@@ -89,7 +365,8 @@ export const CURATED: MediaVideo[] = [
     title: "Apa Itu Dakwah-Lens?",
     blurb:
       "Apa yang dibutuhkan umat pekan ini, dan apa dalilnya? Cara Dakwah-Lens membaca berita, memilahnya ke 14 tema, dan menerbitkan briefing setiap Kamis dengan 8 bahan siap pakai, dalilnya diambil dari kitab.",
-    about: "Tentang Dakwah-Lens",
+    series: "tentang",
+    published: "2026-11-26T04:01:01-08:00",
     shape: "vertical",
   },
   {
@@ -97,7 +374,8 @@ export const CURATED: MediaVideo[] = [
     title: "Berapa Kata di Dalam Al-Qur'an?",
     blurb:
       "Al-Qur'an memuat lebih dari 77.000 kata, tapi kata dasarnya hanya 4.832, dan 60 kata yang paling sering muncul sudah mencakup separuhnya. Cara mulai memahaminya di Belajar, 10 kata sekali belajar.",
-    about: "Tentang Belajar",
+    series: "tahukah",
+    published: "2026-11-26T03:31:34-08:00",
     shape: "vertical",
   },
   {
@@ -105,7 +383,9 @@ export const CURATED: MediaVideo[] = [
     title: "Kenapa Banjir Datang di Akhir Tahun?",
     blurb:
       "Banjir sudah datang, padahal puncak musim hujan secara umum baru Desember sampai Februari. Kenapa hujan datang di akhir tahun, kenapa arus yang tampak tenang bisa menyeret kita, dan doa Rasulullah ﷺ saat hujan membawa bahaya.",
-    week: "2026-11-23",
+    series: "kabar",
+    published: "2026-11-25T01:08:59-08:00",
+    topics: ["banjir"],
     shape: "vertical",
   },
   {
@@ -113,12 +393,12 @@ export const CURATED: MediaVideo[] = [
     title: "Kenapa Badak Jawa Mau Dipindah?",
     blurb:
       "Badak Jawa tinggal kurang dari seratus ekor, semuanya di Ujung Kulon. Kenapa ada wacana memindahkan sebagian, kenapa banyak yang menolak, dan pesan Islam tentang menjaga satwa.",
-    week: "2026-11-23",
+    series: "kabar",
+    published: "2026-11-25T01:00:24-08:00",
+    topics: ["alam"],
     shape: "vertical",
   },
 ];
-
-const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 
 /** One video as the feed describes it. */
 export type FeedEntry = {
@@ -152,26 +432,18 @@ export function parseFeed(xml: string): FeedEntry[] {
   for (const block of xml.split("<entry>").slice(1)) {
     const entry = block.split("</entry>")[0];
     const youtubeId = tag(entry, "yt:videoId");
-    if (!YOUTUBE_ID.test(youtubeId)) continue;
+    const published = tag(entry, "published");
+    if (!YOUTUBE_ID.test(youtubeId) || Number.isNaN(Date.parse(published))) continue;
     const link = /<link rel="alternate" href="([^"]+)"/.exec(entry)?.[1] ?? "";
     out.push({
       youtubeId,
       title: tag(entry, "title"),
-      published: tag(entry, "published"),
+      published,
       link: decodeXml(link),
       description: tag(entry, "media:description"),
     });
   }
   return out;
-}
-
-/** Monday of the week (in WIB, UTC+7, no daylight saving) that holds `iso`, as YYYY-MM-DD. */
-export function mondayWib(iso: string): string | undefined {
-  const t = Date.parse(iso);
-  if (Number.isNaN(t)) return undefined;
-  const wib = new Date(t + 7 * 3_600_000);
-  const back = (wib.getUTCDay() + 6) % 7;
-  return new Date(wib.getTime() - back * 86_400_000).toISOString().slice(0, 10);
 }
 
 /** The description's first paragraph, no longer than `max` characters, cut at a sentence or a word. */
@@ -184,22 +456,18 @@ export function firstParagraph(description: string, max = 280): string {
   return `${head.slice(0, head.lastIndexOf(" "))}…`;
 }
 
-/** A card from the feed alone, for a video CURATED does not describe. */
+/** A video from the feed alone, for one CURATED does not describe. */
 export function fromFeed(e: FeedEntry): MediaVideo {
-  let title = e.title;
-  let about: string | undefined;
-  const bar = title.lastIndexOf(" | ");
-  if (bar > 0) {
-    about = title.slice(bar + 3).trim();
-    title = title.slice(0, bar).trim();
-  } else {
-    about = TITLE_PREFIX_SERIES.find((s) => title.startsWith(s));
-  }
+  const bar = e.title.lastIndexOf(" | ");
+  const label = bar > 0 ? e.title.slice(bar + 3).trim() : (TITLE_PREFIX.exec(e.title)?.[1] ?? "");
+  const series = seriesNamed(label);
   return {
     youtubeId: e.youtubeId,
-    title,
+    title: bar > 0 ? e.title.slice(0, bar).trim() : e.title.replace(TITLE_PREFIX, ""),
     blurb: firstParagraph(e.description),
-    ...(about ? { about } : { week: mondayWib(e.published) }),
+    series: series ?? "kabar",
+    ...(label && !series ? { about: label } : {}),
+    published: e.published,
     shape: e.link.includes("/shorts/") ? "vertical" : "wide",
   };
 }
@@ -275,21 +543,11 @@ export async function newestVideos(n: number, waitMs = 1_500): Promise<MediaVide
   return (await Promise.race([feed, late]).finally(() => clearTimeout(timer))).slice(0, n);
 }
 
-/** The video's own page on YouTube. */
-export function watchUrl({ youtubeId, shape }: MediaVideo): string {
-  return shape === "vertical"
-    ? `https://www.youtube.com/shorts/${youtubeId}`
-    : `https://www.youtube.com/watch?v=${youtubeId}`;
-}
-
-/**
- * The cover the owner designed, as YouTube keeps it. YouTube has no upright picture of it: every
- * size is wide, with the upright cover whole in the middle, so an upright box with object-cover
- * shows the cover (405x720 of hq720, 270x480 of sddefault). A 5:9 box and not 9:16: exactly at the
- * cover's edge a dark line of what lies beside it shows. `oar2.jpg` is upright but is a
- * frame of the video, not the cover. sddefault has black bars around a wide video, hq720 has none.
- */
-export function coverUrl({ youtubeId, shape }: MediaVideo, size: "small" | "large"): string {
-  const name = size === "small" && shape === "vertical" ? "sddefault" : "hq720";
-  return `https://i.ytimg.com/vi/${youtubeId}/${name}.jpg`;
+/** The list for the browser: without the blurbs, which only a video's own page shows. */
+export function videoCards(videos: MediaVideo[]): VideoCard[] {
+  return videos.map((v) => {
+    const card: VideoCard & { blurb?: string } = { ...v };
+    delete card.blurb;
+    return card;
+  });
 }
