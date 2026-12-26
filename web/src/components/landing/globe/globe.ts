@@ -119,7 +119,16 @@ void main(){
  float aa=clamp((1.-d)*R,0.,1.);gl_FragColor=vec4(k*aa,aa);
 }`;
 
-type Land = { n: number; a: number; b: number; p: [number, number, number]; ar: number; r: Float32Array[] };
+type Land = { n: number; a: number; b: number; p: [number, number, number]; ar: number; r: Float32Array[]; v: number };
+type Spot = { p: GlobePlace; v: [number, number, number]; s: GlobeState | null; on: number; off: number; mark: number; ageOn: number; ageOff: number; side: number | null };
+/** A name on the globe: how much of it is seen (v), and the drawing in which it was last wanted. */
+type Label = { v: number; seen: number; text: string; font: string; color: string; alpha: number; spot?: Spot; dx: number; dy: number; at?: number[]; to?: number[] };
+
+/** Years a second: a quiet stretch, and right after an event. Everything that the years change
+ *  fades in and out, and names keep their place: at 15 years a second with hard switches the
+ *  globe flickered so much that it made one dizzy (operator 2026-12-27). */
+export const PACE = 7, PACE_EVENT = 1.15;
+const smooth = (v: number) => v * v * (3 - 2 * v);
 
 export type GlobeOptions = {
   /** square element; the two canvases are put in it and taken out again on destroy */
@@ -171,7 +180,7 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
 
   const { data } = o;
   const lands: Land[] = data.lands.map(([n, a, b, p, ar, rings]) => ({
-    n, a, b, ar, p: vec(p[0], p[1]),
+    n, a, b, ar, v: 0, p: vec(p[0], p[1]),
     r: rings.map((q) => {
       const pts: [number, number][] = [];
       let x = 0, y = 0;
@@ -186,7 +195,7 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
       return new Float32Array(out);
     }),
   }));
-  const spots = data.places.map((p) => ({ p, v: vec(p.c[0], p.c[1]) }));
+  const spots: Spot[] = data.places.map((p) => ({ p, v: vec(p.c[0], p.c[1]), s: null, on: 0, off: 0, mark: 0, ageOn: 0, ageOff: 0, side: null }));
   const events = pickEvents(data.ev, data.places);
 
   const css = getComputedStyle(o.stage);
@@ -195,11 +204,19 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
 
   let year = YEAR_START, lastYear = NaN, playing = false, dirty = true, alive = true, seen = true, ready = false;
   let size = 0, dpr = 1, R = 1, cx = 0, cy = 0;
-  let lonOff = 0, latOff = 0, spin = 0, touched = -1e9, hold = 0, rewind: { from: number; t: number } | null = null;
+  let lonOff = 0, latOff = 0, spin = 0, touched = -1e9, hold = 0, rewind: { from: number; t: number; e: number } | null = null;
   let m: number[] = [];
   let hits: [number, number, string][] = [];
   let eventYear = -Infinity;
   let raf = 0, prev = performance.now(), last = 0;
+  // fading: something is still on its way to what this year wants; step: seconds since the last drawing
+  let fading = false, step = 0, turn = 0, pace = 0;
+  const labels = new Map<string, Label>();
+  const toward = (v: number, to: number, s = 0.7) => {
+    if (o.calm || v === to) return to;
+    fading = true;
+    return v < to ? Math.min(to, v + step / s) : Math.max(to, v - step / s);
+  };
 
   const proj = (v: readonly number[]) => [
     cx + (m[0] * v[0] + m[2] * v[2]) * R,
@@ -227,7 +244,8 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
     }
     return any;
   };
-  const lamp = (x: number, y: number, s: GlobeState, big: boolean, now: number, k: number) => {
+  const lamp = (x: number, y: number, s: GlobeState, big: boolean, now: number, k: number, alpha: number) => {
+    g.globalAlpha = alpha;
     const px = (x - cx) / R, py = (y - cy) / R, t = px * px + py * py;
     let ux = px * t, uy = -(1 - t) + py * t;
     const q = Math.hypot(ux, uy) || 1;
@@ -248,12 +266,45 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
       g.strokeStyle = `rgba(255,150,115,${0.95 * f})`; g.lineWidth = 1.8; g.beginPath(); g.arc(x, y, 5 * k, 0, 7); g.stroke();
       if (s.age < 12) { g.lineWidth = 2; g.strokeStyle = `rgba(255,140,105,${1 - s.age / 12})`; g.beginPath(); g.arc(x, y, (26 - s.age * 1.6) * k, 0, 7); g.stroke(); }
     } else {
-      g.globalAlpha = s.mark ?? 1; g.fillStyle = "#fff4d8"; g.beginPath(); g.moveTo(x, y - 5); g.lineTo(x + 4.5, y); g.lineTo(x, y + 5); g.lineTo(x - 4.5, y); g.closePath(); g.fill(); g.globalAlpha = 1;
+      g.fillStyle = "#fff4d8"; g.beginPath(); g.moveTo(x, y - 5); g.lineTo(x + 4.5, y); g.lineTo(x, y + 5); g.lineTo(x - 4.5, y); g.closePath(); g.fill();
     }
+    g.globalAlpha = 1;
+  };
+
+  const want = (key: string, l: Omit<Label, "v" | "seen">) => {
+    const had = labels.get(key);
+    if (had) Object.assign(had, l, { seen: turn, at: had.at ?? l.at });
+    else labels.set(key, { ...l, v: 0, seen: turn });
+  };
+  /** Names come and go softly; one that must move fades there and appears here. */
+  const drawLabels = () => {
+    g.textBaseline = "middle"; g.textAlign = "left"; g.lineJoin = "round";
+    for (const [key, l] of labels) {
+      const on = l.seen === turn;
+      l.v = toward(l.v, on ? 1 : 0, on ? 0.55 : 0.4);
+      if (l.v <= 0) { labels.delete(key); continue; }
+      let q: number[];
+      if (l.spot) { q = proj(l.spot.v); if (q[2] < 0.06) continue; }
+      else {
+        const a = l.at!, b = l.to!, e = o.calm ? 1 : 1 - Math.exp(-step * 2.2);
+        if (Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1e-3) l.at = b;
+        else { const c = a.map((v, i) => v + (b[i] - v) * e), h = Math.hypot(...c); l.at = c.map((v) => v / h); fading = true; }
+        q = proj(l.at!);
+        if (q[2] < 0.2) continue;
+      }
+      const x = q[0] + l.dx, y = q[1] + l.dy;
+      g.globalAlpha = smooth(l.v) * l.alpha; g.font = l.font;
+      g.lineWidth = l.spot ? 3.5 : 3; g.strokeStyle = l.spot ? "rgba(5,24,26,.82)" : "rgba(6,26,26,.6)"; g.strokeText(l.text, x, y);
+      g.fillStyle = l.color; g.fillText(l.text, x, y);
+    }
+    g.globalAlpha = 1;
   };
 
   function draw(now: number) {
-    const [plon, plat] = pathAt(year);
+    fading = false; turn++;
+    // on the way back to the beginning the map goes there in one step; only the number runs
+    const shown = rewind ? YEAR_MIN : year, from = pathAt(YEAR_MAX), to = pathAt(YEAR_MIN);
+    const [plon, plat] = rewind ? [from[0] + (to[0] - from[0]) * rewind.e, from[1] + (to[1] - from[1]) * rewind.e] : pathAt(year);
     const lon = plon + lonOff, lat = Math.max(-60, Math.min(70, plat + latOff));
     const ca = Math.cos(lon * D), sa = Math.sin(lon * D), cb = Math.cos(lat * D), sb = Math.sin(lat * D);
     m = [ca, 0, -sa, -sb * sa, cb, -sb * ca, cb * sa, sb, cb * ca];
@@ -263,67 +314,98 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, size, size);
-    const y = Math.round(year), small = size < 480, k = small ? 0.72 : 1;
-    const L = lands.filter((f) => f.a <= y && f.b >= y);
+    const y = Math.round(shown), small = size < 480, k = small ? 0.72 : 1;
+    const L: Land[] = [];
     g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip(); g.lineJoin = "round";
-    for (const f of L) {
-      if (!trace(f)) continue;
-      const c = HUE[data.names[f.n][1]] ?? HUE[0];
-      g.globalAlpha = 0.46; g.fillStyle = c; g.fill("evenodd");
-      g.globalAlpha = 0.9; g.strokeStyle = c; g.lineWidth = 1.1; g.stroke();
+    for (const f of lands) {
+      const on = f.a <= y && f.b >= y;
+      if (!on && !f.v) continue;
+      f.v = toward(f.v, on ? 1 : 0, 0.9);
+      if (on) L.push(f);
+      if (f.v < 0.01 || !trace(f)) continue;
+      const c = HUE[data.names[f.n][1]] ?? HUE[0], v = smooth(f.v);
+      g.globalAlpha = 0.46 * v; g.fillStyle = c; g.fill("evenodd");
+      g.globalAlpha = 0.9 * v; g.strokeStyle = c; g.lineWidth = 1.1; g.stroke();
     }
     g.globalAlpha = 1; g.restore();
 
-    const boxes: number[][] = [];
-    const clash = (b: number[]) => boxes.some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]);
-    const P: { p: GlobePlace; s: GlobeState; q: number[] }[] = [];
+    const boxes: number[][] = [], dots: number[][] = [];
+    const over = (b: number[], q: number[]) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1];
+    // the name of a large city, and any name on a phone, may cross another light's glow, never its
+    // dot: Makkah and Madinah stand among so many lights that they had no name, or hardly any would fit
+    const clash = (b: number[], tight = false) =>
+      boxes.some((q) => over(b, q)) ||
+      dots.some(([x, y1, on]) => over(b, tight ? [x - 4, y1 - 4, x + 4, y1 + 4] : [x - 9, y1 - (on ? 24 : 9), x + 9, y1 + 9]));
+    const P: { t: Spot; s: GlobeState; q: number[] }[] = [];
     hits = [];
-    for (const { p, v } of spots) {
-      const s = placeState(p, y);
-      if (!s) continue;
-      const q = proj(v);
+    for (const t of spots) {
+      const s = (t.s = placeState(t.p, y));
+      // rings and beams grow with the fraction of the year, without steps
+      if (s?.on) t.ageOn = Math.max(0, s.age + shown - y);
+      if (s?.off) t.ageOff = Math.max(0, s.age + shown - y);
+      t.on = toward(t.on, s?.on ? 1 : 0); t.off = toward(t.off, s?.off ? 1 : 0); t.mark = toward(t.mark, s?.mark ?? 0);
+      if (!s && !t.on && !t.off && !t.mark) continue;
+      const q = proj(t.v);
       if (q[2] < 0.06) continue;
-      P.push({ p, s, q });
-      // on a phone a name may cross another light's glow, never its dot, or hardly any would fit
-      boxes.push(small ? [q[0] - 4, q[1] - 4, q[0] + 4, q[1] + 4] : [q[0] - 9, q[1] - (s.on ? 24 : 9), q[0] + 9, q[1] + 9]);
-      hits.push([q[0], q[1], p.i]);
+      if (t.off) lamp(q[0], q[1], { off: 1, age: t.ageOff }, !!t.p.g, now, k, smooth(t.off));
+      if (t.mark) lamp(q[0], q[1], { mark: 1, age: 0 }, !!t.p.g, now, k, t.mark * 0.7);
+      if (t.on) lamp(q[0], q[1], { on: 1, age: t.ageOn }, !!t.p.g, now, k, smooth(t.on));
+      if (!s) continue;
+      P.push({ t, s, q });
+      if (!s.mark) dots.push([q[0], q[1], s.on ?? 0]);
+      hits.push([q[0], q[1], t.p.i]);
     }
-    for (const { p, s, q } of P) lamp(q[0], q[1], s, !!p.g, now, k);
-    P.sort((a, b) => (b.p.g ?? 0) - (a.p.g ?? 0) || (b.s.on ?? 0) - (a.s.on ?? 0) || a.s.age - b.s.age);
-    g.textBaseline = "middle"; g.textAlign = "left"; g.lineJoin = "round";
+    // large cities first, then the names that already stand there, then the newest light
+    const rank = (x: { t: Spot; s: GlobeState }) => (x.t.p.g ? 3 : 0) + (x.t.side != null ? 2 : 0) + (x.s.on ? 1 : 0);
+    P.sort((a, b) => rank(b) - rank(a) || a.s.age - b.s.age);
     let left = small ? 8 : 26;
-    for (const { p, s, q } of P) {
-      if (!left) break;
-      if (s.mark && small) continue;
-      const t = p.o && y < p.o[0] ? p.o[1] : p.n;
-      g.font = `${s.on ? 600 : 500} ${small ? 12 : 13.5}px ${sans}`;
-      const w = g.measureText(t).width, d = 12 * k;
-      const tries = [[q[0] + d, q[1]], [q[0] - w - d, q[1]], [q[0] - w / 2, q[1] + 19 * k], [q[0] - w / 2, q[1] - (s.on ? 42 : 18) * k]];
-      for (const [x, yy] of tries) {
+    for (const { t: { p }, t, s, q } of P) {
+      const had = t.side;
+      t.side = null;
+      if (!left || s.mark) continue;
+      const text = p.o && y < p.o[0] ? p.o[1] : p.n;
+      const font = `${s.on ? 600 : 500} ${small ? 12 : 13.5}px ${sans}`;
+      g.font = font;
+      const w = g.measureText(text).width, d = 12 * k;
+      const tries = [[d, 0], [-w - d, 0], [-w / 2, 19 * k], [-w / 2, -(s.on ? 42 : 18) * k]];
+      for (const i of had == null ? [0, 1, 2, 3] : [had, ...[0, 1, 2, 3].filter((j) => j !== had)]) {
+        const [dx, dy] = tries[i], x = q[0] + dx, yy = q[1] + dy;
         const b = [x - 3, yy - 9, x + w + 3, yy + 9];
-        if (Math.hypot(Math.max(Math.abs(x - cx), Math.abs(x + w - cx)), yy - cy) > R * 0.99 || clash(b)) continue;
+        // a name near the rim that already stands there may stay a little longer
+        if (Math.hypot(Math.max(Math.abs(x - cx), Math.abs(x + w - cx)), yy - cy) > R * (i === had ? 1.01 : 0.99) || clash(b, small || !!p.g)) continue;
         boxes.push(b);
-        g.lineWidth = 3.5; g.strokeStyle = "rgba(5,24,26,.82)"; g.strokeText(t, x, yy);
-        g.fillStyle = s.on ? "#fff3d2" : s.off ? "#ffc4ae" : "#eef0e4"; g.fillText(t, x, yy);
+        t.side = i;
+        const color = s.on ? "#fff3d2" : "#ffc4ae";
+        want(`${p.i}/${i}${color}${text}`, { spot: t, dx, dy, text, font, color, alpha: 1 });
         hits.push([x + w / 2, yy, p.i]); left--;
         break;
       }
     }
-    if (small) return;
-    const lit = new Set(P.map((q) => q.p.n));
-    for (const f of L) {
-      const [name] = data.names[f.n], px = Math.sqrt(f.ar) * D * R;
-      if (px < 34 || lit.has(name)) continue;
-      const q = proj(f.p);
-      if (q[2] < 0.35) continue;
-      const z = Math.max(12.5, Math.min(19, px / 6.5));
-      g.font = `italic 500 ${z}px ${serif}`;
-      const w = g.measureText(name).width, b = [q[0] - w / 2 - 3, q[1] - z * 0.6, q[0] + w / 2 + 3, q[1] + z * 0.6];
-      if (w > px * 2.1 || clash(b)) continue;
-      boxes.push(b);
-      g.lineWidth = 3; g.strokeStyle = "rgba(6,26,26,.6)"; g.strokeText(name, b[0] + 3, q[1]);
-      g.fillStyle = "#fbf6e6"; g.fillText(name, b[0] + 3, q[1]);
+    for (const t of spots) if (!t.s) t.side = null;
+    if (!small) {
+      const lit = new Set(P.filter((x) => !x.s.mark).map((x) => x.t.p.n)), nth: Record<number, number> = {};
+      const keys = L.map((f) => { nth[f.n] = (nth[f.n] ?? 0) + 1; return { f, key: `n${f.n}#${nth[f.n]}` }; });
+      const held = (key: string) => (labels.get(key)?.v ?? 0) > 0.3;
+      for (const { f, key } of [...keys.filter((x) => held(x.key)), ...keys.filter((x) => !held(x.key))]) {
+        // a name that is written stays until it is clearly too small
+        const [name] = data.names[f.n], px = Math.sqrt(f.ar) * D * R, h = held(key) ? 0.8 : 1;
+        if (px < 34 * h || lit.has(name)) continue;
+        const q = proj(f.p);
+        if (q[2] < (h < 1 ? 0.25 : 0.35)) continue;
+        const z = Math.round(Math.max(12.5, Math.min(19, px / 6.5)) * 2) / 2, font = `italic 500 ${z}px ${serif}`;
+        g.font = font;
+        const w = g.measureText(name).width, b = [q[0] - w / 2 - 3, q[1] - z * 0.6, q[0] + w / 2 + 3, q[1] + z * 0.6];
+        if (w > (px * 2.1) / h || clash(b)) continue;
+        boxes.push(b);
+        const had = labels.get(key);
+        if (had) {
+          const c = proj(had.at!);
+          if (Math.hypot(c[0] - q[0], c[1] - q[1]) > Math.max(70, px * 0.6)) { labels.delete(key); labels.set(`${key}~${turn}`, { ...had, to: had.at, seen: 0 }); }
+        }
+        want(key, { at: f.p, to: f.p, dx: -w / 2, dy: 0, text: name, font, color: "#fbf6e6", alpha: 1 });
+      }
     }
+    drawLabels();
   }
 
   const setYear = (y: number) => {
@@ -334,7 +416,7 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
     lastYear = n;
     o.onYear(n);
   };
-  const setPlaying = (on: boolean) => { if (on !== playing) { playing = on; o.onPlaying(on); } };
+  const setPlaying = (on: boolean) => { if (on !== playing) { playing = on; pace = 0; o.onPlaying(on); } };
 
   function tick(now: number) {
     if (!alive) return;
@@ -346,15 +428,17 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
       if (rewind) {
         rewind.t += dt / 3.2;
         const u = Math.min(1, rewind.t), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+        rewind.e = e;
         setYear(rewind.from + (YEAR_MIN - rewind.from) * e);
         if (u >= 1) rewind = null;
       } else if (year >= YEAR_MAX) {
         hold += dt;
-        if (hold > 3) { hold = 0; rewind = { from: YEAR_MAX, t: 0 }; }
+        if (hold > 3) { hold = 0; rewind = { from: YEAR_MAX, t: 0, e: 0 }; }
       } else {
         // Time nearly stands still at an event (a city lights up or goes dark), long enough to see it.
         const y0 = year;
-        setYear(year + dt * (year >= eventYear && year - eventYear < EVENT_YEARS ? EVENT_YEARS / 2.6 : 15));
+        pace += ((year >= eventYear && year - eventYear < EVENT_YEARS ? PACE_EVENT : PACE) - pace) * (1 - Math.exp(-dt * 4));
+        setYear(year + dt * pace);
         const e = events.find((q) => q[0] > y0 && q[0] <= year);
         if (e) { eventYear = e[0]; setYear(eventYear); }
       }
@@ -367,8 +451,8 @@ export function mountGlobe(o: GlobeOptions): GlobeHandle | null {
       if (Math.abs(lonOff) < 0.05 && Math.abs(latOff) < 0.05) lonOff = latOff = 0;
       dirty = true;
     }
-    if (dirty || (!o.calm && now - last > 70)) {
-      last = now; dirty = false;
+    if (dirty || fading || (!o.calm && now - last > 70)) {
+      step = Math.min(0.1, (now - last) / 1000); last = now; dirty = false;
       draw(now);
       if (!ready && textured) { ready = true; o.onReady(); }
     }
