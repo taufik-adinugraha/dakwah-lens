@@ -4,9 +4,7 @@
     "tagline": "See what your ummah needs — before they ask.",
     "description": "AI-powered media intelligence platform for Indonesian da'i. Free forever.",
     "back_to_top": "Back to top",
-    "back": "Back",
-    "privacy_notice": "Our privacy policy changes on {date}.",
-    "privacy_notice_link": "Read"
+    "back": "Back"
   },
   "Deploy": {
     "deploying_title": "App update in progress",
@@ -358,6 +356,7 @@
     "organization": "About Us",
     "contact": "Contact",
     "privacy": "Privacy",
+    "privacy_changes": "changes on {date}",
     "terms": "Terms",
     "section_product": "Product",
     "section_info": "More",

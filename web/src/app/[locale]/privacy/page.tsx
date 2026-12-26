@@ -133,7 +133,7 @@ function SectionList({ t }: { t: T }) {
             <li>{t("s1_item_6")}</li>
             <li>{t("s1_item_7")}</li>
             <li>{t("s1_item_8")}</li>
-            {/* The site-wide notice links here (components/ActiveNotice.tsx). */}
+            {/* The footer's note about the change links here. */}
             <li id="aktivitas" className="scroll-mt-28">
               {t("s1_item_9")}
             </li>

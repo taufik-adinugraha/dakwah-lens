@@ -4,9 +4,7 @@
     "tagline": "Pahami apa yang sedang dibutuhkan umat — sebelum mereka bertanya.",
     "description": "Platform media intelligence berbasis AI untuk para da'i di Indonesia. Gratis selamanya.",
     "back_to_top": "Kembali ke atas",
-    "back": "Kembali",
-    "privacy_notice": "Kebijakan privasi kami berubah mulai {date}.",
-    "privacy_notice_link": "Lihat"
+    "back": "Kembali"
   },
   "Deploy": {
     "deploying_title": "Aplikasi sedang diperbarui",
@@ -358,6 +356,7 @@
     "organization": "Tentang Kami",
     "contact": "Kontak",
     "privacy": "Privasi",
+    "privacy_changes": "berubah mulai {date}",
     "terms": "Ketentuan",
     "section_product": "Produk",
     "section_info": "Link",

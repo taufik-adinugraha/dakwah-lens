@@ -35,7 +35,7 @@ export function FirstScreen({
 }) {
   const wide = (chunks: React.ReactNode) => <span className="hidden lg:inline">{chunks}</span>;
   return (
-    <section className="grid h-[calc(100svh-65px-var(--notice,0px))] max-h-[860px] min-h-[570px] grid-rows-[minmax(0,1fr)_auto] bg-[radial-gradient(56rem_40rem_at_70%_38%,#ffffff,transparent_70%),linear-gradient(#f5f3ec,#fbfaf6)] lg:max-h-[1040px] lg:min-h-[560px]">
+    <section className="grid h-[calc(100svh-65px)] max-h-[860px] min-h-[570px] grid-rows-[minmax(0,1fr)_auto] bg-[radial-gradient(56rem_40rem_at_70%_38%,#ffffff,transparent_70%),linear-gradient(#f5f3ec,#fbfaf6)] lg:max-h-[1040px] lg:min-h-[560px]">
       <div className="mx-auto grid min-h-0 w-full max-w-[92.5rem] grid-cols-1 grid-rows-[auto_minmax(0,1fr)] px-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)] lg:grid-rows-1 lg:gap-x-6 lg:px-[clamp(1.5rem,3.2vw,3rem)]">
         <div className="pt-4 max-lg:[@media(max-height:700px)]:pt-3 lg:self-center lg:py-4">
           <h1 className="font-display text-[clamp(2rem,9.6vw,3.2rem)] font-semibold leading-none tracking-[-0.018em] text-ink lg:text-[clamp(2.6rem,5.1vw,5rem)] lg:leading-[0.98]">
