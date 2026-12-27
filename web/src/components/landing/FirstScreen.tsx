@@ -54,7 +54,7 @@ export function FirstScreen({
           <SocialLinks className="-ml-3 mt-4 hidden lg:flex lg:[@media(max-height:760px)]:mt-2" />
         </div>
         <AtlasGlobe
-          labels={{ picture: t("atlas_picture"), play: t("atlas_play"), pause: t("atlas_pause") }}
+          labels={{ picture: t("atlas_picture"), play: t("atlas_play"), pause: t("atlas_pause"), era: t("atlas_era") }}
         >
           {/* On a phone the button is a small one beside the globe. */}
           <a
