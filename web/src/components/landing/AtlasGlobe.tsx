@@ -11,6 +11,8 @@ type Labels = {
   picture: string;
   play: string;
   pause: string;
+  /** what stands after the running year ("M"), so that a first-time visitor reads the number as a year */
+  era: string;
 };
 
 /**
@@ -97,8 +99,9 @@ export function AtlasGlobe({ labels, children }: { labels: Labels; children?: Re
           >
             {playing ? <Pause aria-hidden className="h-5 w-5 fill-current" strokeWidth={0} /> : <Play aria-hidden className="h-5 w-5 translate-x-px fill-current" strokeWidth={0} />}
           </button>
-          <span className="font-display text-2xl font-semibold leading-none tracking-tight text-ink tabular-nums lining-nums lg:text-[2rem]">
+          <span className="font-display text-2xl font-semibold whitespace-nowrap leading-none tracking-tight text-ink tabular-nums lining-nums lg:text-[2rem]">
             {year}
+            <span className="ml-1 text-sm font-medium tracking-normal text-ink-muted lg:ml-1.5 lg:text-lg">{labels.era}</span>
           </span>
         </div>
         {children}
