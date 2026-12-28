@@ -2,6 +2,7 @@ import { sql } from "drizzle-orm";
 
 import { db } from "@/db";
 import { Card, HelpCallout, PageHeader, StatTile } from "../_ui";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 /**
  * Accounts and what they save. Aggregates only: every query counts, none selects a row keyed to one
@@ -26,6 +27,7 @@ type Totals = {
 };
 
 export default async function AccountsPage() {
+  await requireSystemAccess();
   const [totalsRows, savedRows] = (await Promise.all([
     db.execute(sql`
       SELECT

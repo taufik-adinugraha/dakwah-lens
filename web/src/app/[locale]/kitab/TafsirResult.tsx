@@ -78,7 +78,7 @@ export function TafsirResult({
             <div className="mt-3 space-y-3 rounded-xl border border-violet-100 bg-violet-50/30 p-3 sm:p-4">
               {fullCommentaryAr && (
                 <p
-                  className="text-right font-amiri text-base leading-loose text-ink"
+                  className="text-right font-arabic text-base leading-loose text-ink"
                   dir="rtl"
                   lang="ar"
                 >

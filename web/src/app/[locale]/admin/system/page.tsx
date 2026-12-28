@@ -6,7 +6,6 @@ import {
 } from "lucide-react";
 import { count, desc, sql } from "drizzle-orm";
 
-import { auth } from "@/auth";
 import { db, schema } from "@/db";
 import { getUsdToIdrRow } from "@/lib/settings";
 import { updateFxRate } from "./actions";
@@ -17,6 +16,7 @@ import {
   StatTile,
   formatRelative,
 } from "./_ui";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 // ── Thresholds ───────────────────────────────────────────────────────
 const BUDGET_CAP_IDR = 1_000_000; // PRD §13 monthly cap
@@ -41,8 +41,8 @@ type Issue = {
 export default async function SystemOverviewPage() {
   // Layout already gated admin/superadmin; we only need the role to
   // decide whether to show the FX-rate editor (superadmin-only write).
-  const session = await auth();
-  const isSuperadmin = session?.user?.role === "superadmin";
+  const session = await requireSystemAccess();
+  const isSuperadmin = session.user?.role === "superadmin";
 
   // ── Headline tallies ─────────────────────────────────────────────
   const [

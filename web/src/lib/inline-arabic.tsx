@@ -1,7 +1,7 @@
 import { Children, Fragment, isValidElement, type ReactNode } from "react";
 
 /**
- * Wrap inline Arabic-script runs in <bdi dir="rtl" font-amiri> so a
+ * Wrap inline Arabic-script runs in <bdi dir="rtl" lang="ar" font-arabic> so a
  * paragraph that mixes Indonesian prose with an inline Arabic phrase
  * renders the Arabic in its proper script direction + sacred-text font,
  * without flipping the surrounding paragraph to dir="rtl" (which would
@@ -22,13 +22,63 @@ import { Children, Fragment, isValidElement, type ReactNode } from "react";
  * Recursive: walks element children so an Arabic phrase nested inside
  * <em>, <strong>, etc. also gets the wrapper.
  *
- * Threshold: 3+ consecutive Arabic chars per run. Below that is a
- * single-token Arabic word (ﷺ honorific, Allah Ta'ala diacritic, etc.)
- * that the browser handles fine on its own; wrapping every <bdi> on
- * one-char tokens just adds DOM noise.
+ * A run starts at the first Arabic letter and goes on over spaces, punctuation, brackets and digits as
+ * long as Arabic follows. It used to stop at every full stop, comma, colon and bracket: a hadith of two
+ * sentences became two pieces, and inside a left-to-right paragraph the second piece stood where an
+ * Arabic reader begins, so the hadith was read back to front. In the khutbah that quotes QS 49:11 the
+ * لا ("do not") even stood behind the words it forbids (found 28 December 2026).
+ *
+ * A run with fewer than three Arabic signs (a lone ﷺ, a two-letter word in a sentence) is left to the
+ * browser.
  */
 
-const ARABIC_RUN_RE = /([؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]{3,}(?:[\s؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]*[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿])*)/g;
+const AR = "\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF";
+/** What may stand between two pieces of one Arabic text: anything but a letter of another script. */
+const BETWEEN = `(?:[^\\p{L}${AR}])`;
+const ARABIC_RUN_RE = new RegExp(`[${AR}](?:${BETWEEN}*[${AR}])*`, "gu");
+const ARABIC_SIGN_RE = new RegExp(`[${AR}]`, "gu");
+
+const CLOSES: Record<string, string> = { "{": "}", "(": ")", "[": "]", "«": "»", "“": "”" };
+
+function countArabic(text: string): number {
+  return text.match(ARABIC_SIGN_RE)?.length ?? 0;
+}
+
+/** Where the run really ends: a bracket opened inside it takes its closing half along. */
+function endOfRun(text: string, start: number, end: number): number {
+  const open: string[] = [];
+  for (const ch of text.slice(start, end)) {
+    if (open.length && ch === open[open.length - 1]) open.pop();
+    else if (CLOSES[ch]) open.push(CLOSES[ch]);
+  }
+  while (open.length && text[end] === open[open.length - 1]) {
+    open.pop();
+    end += 1;
+  }
+  return end;
+}
+
+/** The plain text of rendered markdown. */
+export function plainText(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(plainText).join("");
+  if (isValidElement(node)) {
+    return plainText((node as React.ReactElement<{ children?: ReactNode }>).props.children);
+  }
+  return "";
+}
+
+/**
+ * A paragraph that is itself Arabic (a verse, a hadith, a du'a on its own lines), as against Indonesian
+ * prose that quotes some. Such a paragraph is set right to left as one block, never as inline runs.
+ */
+export function isArabicParagraph(text: string): boolean {
+  const arabic = countArabic(text);
+  if (arabic < 10) return false;
+  const solid = text.replace(/\s/g, "").length || 1;
+  const latin = text.match(/[A-Za-z]/g)?.length ?? 0;
+  return arabic / solid >= 0.4 && latin / solid < 0.15;
+}
 
 export function wrapInlineArabic(children: ReactNode): ReactNode {
   return mapChildren(children, (node, key) => {
@@ -59,31 +109,28 @@ export function wrapInlineArabic(children: ReactNode): ReactNode {
 }
 
 function splitArabicRuns(text: string, baseKey: string | number): ReactNode {
-  if (!text || !ARABIC_RUN_RE.test(text)) return text;
-  // Reset lastIndex — `test()` advanced it on the global regex above.
-  ARABIC_RUN_RE.lastIndex = 0;
   const parts: ReactNode[] = [];
   let cursor = 0;
   let i = 0;
   for (const match of text.matchAll(ARABIC_RUN_RE)) {
-    const start = match.index ?? 0;
-    if (start > cursor) {
-      parts.push(text.slice(cursor, start));
-    }
+    if (countArabic(match[0]) < 3) continue;
+    const start = match.index;
+    const end = endOfRun(text, start, start + match[0].length);
+    if (start > cursor) parts.push(text.slice(cursor, start));
     parts.push(
       <bdi
         key={`${baseKey}-ar-${i++}`}
         dir="rtl"
-        className="font-amiri text-[1.1em]"
+        lang="ar"
+        className="font-arabic text-[1.1em]"
       >
-        {match[0]}
+        {text.slice(start, end)}
       </bdi>,
     );
-    cursor = start + match[0].length;
+    cursor = end;
   }
-  if (cursor < text.length) {
-    parts.push(text.slice(cursor));
-  }
+  if (!parts.length) return text;
+  if (cursor < text.length) parts.push(text.slice(cursor));
   return <Fragment key={`${baseKey}-frag`}>{parts}</Fragment>;
 }
 

@@ -262,7 +262,7 @@ function DaleelModal({
                 {t("exec_daleel_arabic_label")}
               </p>
               <p
-                className="text-pretty text-right font-amiri text-lg leading-loose text-slate-900 sm:text-xl md:text-2xl"
+                className="text-pretty text-right font-arabic text-lg leading-loose text-slate-900 sm:text-xl md:text-2xl"
                 dir="rtl"
                 lang="ar"
               >

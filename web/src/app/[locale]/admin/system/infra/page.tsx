@@ -11,6 +11,7 @@ import {
   PageHeader,
   StatTile,
 } from "../_ui";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 const RANGE_OPTIONS = [
   { value: "24h", label: "Last 24 hours", interval: "24 hours", bucketSec: 300 }, // 5-min buckets → ~288 points
@@ -29,6 +30,7 @@ export default async function InfraPage({
   params: Promise<{ locale: string }>;
   searchParams: Promise<SearchParams>;
 }) {
+  await requireSystemAccess();
   const { locale } = await params;
   const sp = await searchParams;
 

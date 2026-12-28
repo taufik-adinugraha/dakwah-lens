@@ -12,6 +12,7 @@ import { DailyBars, HourlyBars, StackedBar } from "./Bars.client";
 import { Activity } from "./Activity";
 import { PART_LABELS, PART_OF_PATH } from "./parts";
 import { VisitorSources } from "./VisitorSources";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 /**
  * Shared exclusion filter for analytics queries. We strip:
@@ -96,6 +97,7 @@ const COUNTRY_COLORS: Record<string, string> = {
 };
 
 export default async function AnalyticsPage() {
+  await requireSystemAccess();
   const [
     [{ sessions7d = 0 } = { sessions7d: 0 }],
     [{ signedIn7d = 0 } = { signedIn7d: 0 }],

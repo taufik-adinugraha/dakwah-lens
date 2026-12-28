@@ -1,7 +1,6 @@
 import { Pencil, Trash2 } from "lucide-react";
 import { and, asc, eq, sql, type SQL } from "drizzle-orm";
 
-import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
 import { db, schema } from "@/db";
 import {
@@ -19,6 +18,7 @@ import {
 import { ConfirmForm } from "../_ConfirmForm";
 import { EditQueryRowForm } from "./EditQueryRowForm";
 import { QuerySearchForm } from "./QuerySearchForm";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 // YouTube migrated to a curated channel whitelist on 2026-05-20 — see
 // /admin/system/youtube-channels. The legacy `youtube` rows are still
@@ -62,8 +62,8 @@ export default async function QueriesPage({
   searchParams,
 }: PageProps<"/[locale]/admin/system/queries">) {
   // Admin view is read-only — hide Add form, row delete, and toggle.
-  const session = await auth();
-  const isSuperadmin = session?.user?.role === "superadmin";
+  const session = await requireSystemAccess();
+  const isSuperadmin = session.user?.role === "superadmin";
 
   const sp = await searchParams;
   const rawPlatform =

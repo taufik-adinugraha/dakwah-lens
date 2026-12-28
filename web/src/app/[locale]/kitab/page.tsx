@@ -798,7 +798,7 @@ function KitabHitRow({
 
       {h.arabic && h.corpus !== "tafsir" && (
         <p
-          className="mt-3 text-right font-amiri text-lg leading-relaxed text-ink sm:text-xl md:text-2xl"
+          className="mt-3 text-right font-arabic text-lg leading-relaxed text-ink sm:text-xl md:text-2xl"
           dir="rtl"
           lang="ar"
         >

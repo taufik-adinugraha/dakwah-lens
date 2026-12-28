@@ -1,5 +1,6 @@
 import { Link } from "@/i18n/navigation";
 import { Card, HelpCallout, PageHeader } from "../_ui";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 /**
  * Scrapers setup is configured via env vars (intentionally not DB-backed):
@@ -10,6 +11,7 @@ import { Card, HelpCallout, PageHeader } from "../_ui";
  * reading the codebase.
  */
 export default async function ScrapersPage() {
+  await requireSystemAccess();
   const status = {
     apifyToken: !!process.env.APIFY_TOKEN,
     youtubeKey: !!process.env.YOUTUBE_API_KEY,

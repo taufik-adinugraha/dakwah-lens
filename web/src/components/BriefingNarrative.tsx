@@ -617,7 +617,7 @@ function makeMarkdownComponents(): Components {
         return (
           <p
             dir={hasNativeArabic ? "rtl" : "ltr"}
-            className={`my-4 rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50/80 to-teal-50/60 px-5 py-4 text-center font-amiri leading-[2] text-emerald-950 shadow-sm sm:px-7 ${
+            className={`my-4 rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-50/80 to-teal-50/60 px-5 py-4 text-center font-arabic leading-[2] text-emerald-950 shadow-sm sm:px-7 ${
               hasNativeArabic
                 ? "text-[20px] sm:text-[22px]"
                 : "text-[15px] sm:text-base"

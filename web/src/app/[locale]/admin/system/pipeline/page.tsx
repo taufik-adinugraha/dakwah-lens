@@ -1,6 +1,5 @@
 import { desc, sql } from "drizzle-orm";
 
-import { auth } from "@/auth";
 import { db, schema } from "@/db";
 import {
   getPipelineFlagsMap,
@@ -15,6 +14,7 @@ import {
   StatTile,
   formatRelative,
 } from "../_ui";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 /**
  * The Celery beat schedule. Rendered alongside live `ingest_runs` rows so
@@ -62,8 +62,8 @@ const BEAT_SCHEDULE = [
 export const dynamic = "force-dynamic";
 
 export default async function PipelinePage() {
-  const session = await auth();
-  const isSuperadmin = session?.user?.role === "superadmin";
+  const session = await requireSystemAccess();
+  const isSuperadmin = session.user?.role === "superadmin";
   // Resolve the per-schedule kill-switch state. One settings row per
   // (task, platform) pair; default-true when no row exists so an
   // un-touched install keeps the historical "beat fires everything"

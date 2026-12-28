@@ -1,7 +1,6 @@
 import { ShieldAlert, ShieldCheck, Trash2 } from "lucide-react";
 import { asc } from "drizzle-orm";
 
-import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
 import { db, schema } from "@/db";
 import {
@@ -18,6 +17,7 @@ import { AddChannelForm } from "./AddChannelForm";
 import { CategorySelect } from "./CategorySelect";
 import { VerifyAllBar } from "./VerifyAllBar";
 import { VerifyButton } from "./VerifyButton";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 const CATEGORIES = [
   "religious",
@@ -92,8 +92,8 @@ export default async function YoutubeChannelsPage({
 }: {
   searchParams: Promise<{ show?: string; sort?: string }>;
 }) {
-  const session = await auth();
-  const isSuperadmin = session?.user?.role === "superadmin";
+  const session = await requireSystemAccess();
+  const isSuperadmin = session.user?.role === "superadmin";
 
   const [channels, healthRows, bucketDeltas] = await Promise.all([
     db
