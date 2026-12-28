@@ -49,7 +49,7 @@ import {
  *   7. Display-name shape (no URLs, no @, no long digit runs)
  *   8. DB-backed throttle: 5/hr/IP (survives restarts)
  *   9. Duplicate-body block (same body+IP in 24h)
- *  10. Content moderation (rules, then Haiku for the doubtful ones)
+ *  10. Content moderation (rules, then Haiku reads every comment they let through)
  *
  * IP + UA are SHA-256 hashed with NEXTAUTH_SECRET — raw values are
  * never persisted (matches the public privacy stance).

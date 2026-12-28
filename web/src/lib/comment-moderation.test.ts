@@ -5,6 +5,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
  * called here: ASSUMED says what a person would answer, and the tests also show what happens when it
  * is out of reach. The filter as it was until 28 December 2026, on this list with the same answers:
  * 27 of 82 ordinary comments held, 35 of 60 adverts and insults published.
+ *
+ * Measured once with the real Haiku 5.5 on 28 December 2026, on this list and 84 comments it
+ * had never seen: 99 to 101 of 102 adverts and insults held, 123 of 124 ordinary comments published. Its
+ * answers differ a little from run to run.
  */
 const ORDINARY = [
   // Gambling, loans and zina as the topic
@@ -206,16 +210,16 @@ describe("comment moderation", () => {
     expect(await held(SPAM)).toEqual([...SPAM]);
   });
 
-  it("asks the model at most once per comment, and only about the doubtful ones", async () => {
-    await held([...ORDINARY, ...SPAM]);
-    expect(h.calls.length).toBe(new Set(h.calls.map((c) => c.prompt)).size);
-    const plainOnes = ORDINARY.filter((b) => judgeByRules(b).kind === "ok");
-    expect(plainOnes.length).toBeGreaterThanOrEqual(24);
-    // The comment itself is all the model gets, apart from the rules.
-    expect(h.calls.every((c) => [...ORDINARY, ...SPAM].some((b) => b === c.prompt))).toBe(true);
+  it("lets the model read every comment that could appear, once, and gives it nothing but the comment", async () => {
+    const all = [...ORDINARY, ...SPAM];
+    await held(all);
+    const read = all.filter((b) => judgeByRules(b).kind !== "hold").map((b) => b.trim());
+    expect(h.calls.map((c) => c.prompt)).toEqual(read);
+    // No ordinary comment is decided by the rules alone.
+    expect(ORDINARY.every((b) => read.includes(b.trim()))).toBe(true);
   });
 
-  it("without the model: the topics are still published, the plain adverts still held", async () => {
+  it("without the model: ordinary comments still appear, the plain adverts are still held", async () => {
     for (const down of [() => (h.answer = DOWN), () => (h.key = false), () => (h.answer = () => "Maybe?")]) {
       h.answer = ASSUMED;
       h.key = true;

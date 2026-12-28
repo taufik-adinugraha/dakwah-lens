@@ -1077,7 +1077,7 @@
     "s4_p_openai_label": "OpenAI",
     "s4_p_openai_body": "The words you search for in the Kitab Library, sent for embedding (so we can find the relevant verses and hadith). No account info goes with them.",
     "s4_p_anthropic_label": "Anthropic Claude",
-    "s4_p_anthropic_body": "Text of public posts we collect from news media and social media (for theme, sentiment and relevance labels and topic clustering), sent daily. The words you search for in the Kitab Library (to make the search more precise). The text of a discussion comment, only when our automatic filter is in doubt about it. Your name and account don't go with any of it.",
+    "s4_p_anthropic_body": "Text of public posts we collect from news media and social media (for theme, sentiment and relevance labels and topic clustering), sent daily. The words you search for in the Kitab Library (to make the search more precise). The text of a discussion comment, before it appears (to keep out adverts and insults). Your name and account don't go with any of it.",
     "s4_p_resend_label": "Resend",
     "s4_p_resend_body": "Sends our email, so the address and content of every mail pass through it: email verification, password reset, news of discussion replies, notices about the terms or your account, and the copy of a Contact message for our admin.",
     "s4_p_google_label": "Google (OAuth)",
@@ -1451,7 +1451,7 @@
   "Discussion": {
     "heading": "Open Discussion",
     "invitation": "Share your thought — agree, doubt, or push back. We don't judge.",
-    "moderation_note": "Comments are filtered automatically, and an admin reads the doubtful ones first. Talking about online gambling or loans is fine. What we hold back: insults, invitations to gamble, adverts, phone numbers and suspicious links.",
+    "moderation_note": "AI checks every comment before it appears. An admin reads the doubtful ones first. Talking about online gambling or loans is fine. What we hold back: insults, invitations to gamble, adverts, phone numbers and suspicious links.",
     "name_label": "Display name",
     "name_placeholder": "e.g. Adi, Economics undergrad at UI",
     "body_label": "Your thought",

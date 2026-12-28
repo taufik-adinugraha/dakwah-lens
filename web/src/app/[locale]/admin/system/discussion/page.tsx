@@ -160,9 +160,9 @@ export default async function DiscussionModerationPage({
           <li>
             <strong>Content moderation</strong> — phone numbers, messenger
             and shortened links, &quot;link di bio&quot; and crude words are held at
-            once. Anything else that looks like an advert, an insult or a
-            sensitive topic is read by Claude Haiku; judi or pinjol as a
-            topic is published.
+            once. Claude Haiku reads every other comment before it appears;
+            judi or pinjol as a topic is published. When Haiku can&apos;t
+            answer, only what looks like an advert or an insult is held.
           </li>
         </ol>
         <p className="mt-3">
