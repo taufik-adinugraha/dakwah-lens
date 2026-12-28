@@ -98,7 +98,7 @@ export function WordComposition({
     ) : (
       <WordFrame fr={f} form={form} recited={live && recited} voiced={live && example?.state === "reciting"} markText={markText} sound={sound} t={t} />
     );
-  const LAYER = "col-start-1 row-start-1 flex min-w-0 flex-col items-center justify-center gap-1 sm:gap-2";
+  const LAYER = "col-start-1 row-start-1 flex min-w-0 flex-col items-center justify-center gap-1 sm:gap-2 low:flex-row low:gap-4";
   // A composition with a form whose stack of marks stands taller than the figure's own room over the
   // baseline (ٱلنَّفَّٰثَٰتِ of QS 113:4: 1.475em, CI 2026-10-21) takes the module's full room, and only
   // that one: the other compositions keep the tighter figure (globals.css).
@@ -118,13 +118,15 @@ export function WordComposition({
       data-clip={example?.key}
       // py-1.5 on a phone (was py-2): 4px of the room its Arabic took for its marks (ar-clear,
       // 2026-10-17) given back where the figure already rides up over the end of the mushaf line.
-      className="mx-auto flex max-w-xl flex-col rounded-2xl border-[1.5px] border-forest bg-forest-tint px-3 py-1.5 sm:min-h-56 sm:px-5 sm:py-3"
+      // On its side (low) a phone has room for the word and a figure of about 130px: what changes
+      // stands beside the tiles, which are those of a phone held upright.
+      className="mx-auto flex max-w-xl flex-col rounded-2xl border-[1.5px] border-forest bg-forest-tint px-3 py-1.5 sm:min-h-56 sm:px-5 sm:py-3 low:min-h-0 low:max-w-3xl low:py-1"
     >
       <figcaption className="sr-only">{describe}</figcaption>
       {/* pb-1: a frame may open with a mark's term ("dhammah (ضَمَّة)", the chips' line height 1.6),
           whose marks stand up to 0.12em over its line; never into this label (2026-10-17). */}
       {word !== null ? (
-        <p aria-hidden className="hidden pb-1 text-base leading-tight font-semibold text-forest sm:block">
+        <p aria-hidden className="hidden pb-1 text-base leading-tight font-semibold text-forest sm:block low:hidden">
           {t("word_n", { n: word })}
         </p>
       ) : null}
@@ -204,11 +206,11 @@ function Tile({
       <span className="grid place-items-center">
         {before ? (
           <span data-compose-before className="col-start-1 row-start-1">
-            <Ar text={before.ar} tile className="text-ar-md sm:text-ar-xl" />
+            <Ar text={before.ar} tile className="text-ar-md sm:text-ar-xl low:text-ar-md" />
           </span>
         ) : null}
         <span data-compose-after={before ? "" : undefined} className="col-start-1 row-start-1">
-          <Ar text={f.ar} quran={quran} tile className={clsx("text-ar-md sm:text-ar-xl", recited ? "text-paper" : "text-ink")} />
+          <Ar text={f.ar} quran={quran} tile className={clsx("text-ar-md sm:text-ar-xl low:text-ar-md", recited ? "text-paper" : "text-ink")} />
         </span>
       </span>
       <span dir="ltr" className="grid text-base leading-tight whitespace-nowrap">
@@ -223,7 +225,7 @@ function Tile({
               tile's forest, 7.9:1) — operator 2026-10-11: "use bold text or different color to
               highlight the meanings". */}
           {f.gloss ? (
-            <span className={clsx("hidden font-normal sm:inline", recited ? "text-paper" : "text-ink-muted")}>
+            <span className={clsx("hidden font-normal sm:inline low:hidden", recited ? "text-paper" : "text-ink-muted")}>
               {" · "}
               <span data-emph="meaning" className={clsx("font-semibold", recited ? "text-paper" : "text-forest")}>
                 “{f.gloss}”
@@ -338,7 +340,7 @@ function WordFrame({
     const joined = tiles[0]?.[1];
     return (
       <>
-        <div className="flex min-h-6 max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1">
+        <div className="flex min-h-6 max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 low:min-w-32 low:flex-1 low:empty:hidden">
           {note}
           {chips}
         </div>
@@ -365,7 +367,7 @@ function WordFrame({
   const isChange = fr.stage === "change" || fr.stage === "drop";
   return (
     <>
-      <div className="flex min-h-6 max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1">
+      <div className="flex min-h-6 max-w-full flex-wrap items-center justify-center gap-x-3 gap-y-1 low:min-w-32 low:flex-1 low:empty:hidden">
         {fr.stage === "base" && fr.focus ? (
           <span className="inline-flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 text-sm text-ink">
             <span className="rounded-full bg-forest px-2 py-px font-semibold whitespace-nowrap text-paper">{t("base_tag")}</span>

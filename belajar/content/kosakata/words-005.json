@@ -1061,8 +1061,8 @@
   {
    "rank": 419,
    "lemma": "ja`dalu",
-   "ar": "جَٰدَلُ",
-   "translit": "jādalu",
+   "ar": "يُجَٰدِلُ",
+   "translit": "yujādilu",
    "count": 25,
    "ayat": 24,
    "surahs": 14,
@@ -1100,6 +1100,7 @@
     "sha256": "1a4656d9ac95dbedfed2a21b3135775f9f2940bc3aa62637debef4d2f7ed53f2"
    },
    "kind": "verb",
+   "from": "4:109:9",
    "example": {
     "loc": "22:3",
     "hi": [
@@ -2646,8 +2647,8 @@
   {
    "rank": 446,
    "lemma": "fatanu",
-   "ar": "فَتَنُ",
-   "translit": "fatanu",
+   "ar": "فَتَنَّا",
+   "translit": "fatannā",
    "count": 23,
    "ayat": 23,
    "surahs": 17,
@@ -2703,6 +2704,7 @@
     "sha256": "a6a23aab9f93d7353bf2b76058f473cf6262063ae14ab36310c8ba974f2b4c5f"
    },
    "kind": "verb",
+   "from": "6:53:2",
    "example": {
     "loc": "20:85",
     "hi": [
@@ -4012,7 +4014,7 @@
    "rank": 469,
    "lemma": "{sotuhozi}a",
    "ar": "ٱسْتُهْزِئَ",
-   "translit": "istuhzi’a",
+   "translit": "ustuhzi’a",
    "count": 21,
    "ayat": 19,
    "surahs": 17,
@@ -5422,8 +5424,8 @@
   {
    "rank": 493,
    "lemma": "balawo",
-   "ar": "بَلَوْ",
-   "translit": "balau",
+   "ar": "بَلَوْنَآ",
+   "translit": "balaunā",
    "count": 20,
    "ayat": 18,
    "surahs": 15,
@@ -5461,6 +5463,7 @@
     "sha256": "3400dbe5d1a4315c2b5a8dffff4d201a146baf5217c5c8a109334a14fef4cc06"
    },
    "kind": "verb",
+   "from": "68:17:4",
    "example": {
     "loc": "21:35",
     "hi": [

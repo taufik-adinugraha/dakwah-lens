@@ -53,6 +53,10 @@ const PROGRESS_SUFFIX: Record<ExerciseKey, string> = {
 /** useProgress id the lesson page gives this exercise ("al-fatihah/2/tap"). */
 export const exerciseProgressId = (lessonKey: string, key: ExerciseKey) => `${lessonKey}/${PROGRESS_SUFFIX[key]}`;
 
+/** How many of an ayah's exercises this browser has finished. `ids` are those the page has today: a note about an
+ *  exercise that is gone, or an id nobody knows, counts for nothing, and one added later is still to do. */
+export const exercisesDone = (progress: Readonly<Record<string, unknown>>, ids: readonly string[]) => ids.filter((id) => Object.hasOwn(progress, id)).length;
+
 /** Canonical order + de-duplication of a list of exercise keys. */
 export function canonicalExercises(keys: Iterable<ExerciseKey>): ExerciseKey[] {
   const set = new Set(keys);

@@ -58,8 +58,8 @@
   {
    "rank": 902,
    "lemma": "{jotanabu",
-   "ar": "ٱجْتَنَبُ",
-   "translit": "ijtanabu",
+   "ar": "ٱجْتَنَبُوا۟",
+   "translit": "ijtanabū",
    "count": 9,
    "ayat": 8,
    "surahs": 8,
@@ -97,6 +97,7 @@
     "sha256": "f7900f5892831514f0e2c4fc8df48e58525c262f90d601e5c47f09cbcde1f03d"
    },
    "kind": "verb",
+   "from": "39:17:2",
    "example": {
     "loc": "4:31",
     "hi": [
@@ -241,8 +242,8 @@
   {
    "rank": 905,
    "lemma": "xaADu",
-   "ar": "خَاضُ",
-   "translit": "khāḍu",
+   "ar": "خَاضُوٓا۟",
+   "translit": "khāḍū",
    "count": 9,
    "ayat": 7,
    "surahs": 6,
@@ -280,6 +281,7 @@
     "sha256": "9ef11938dd5d7aaf9614ebd78ad8cb7e710800c3af8d61ae25229c95c0df0b6c"
    },
    "kind": "verb",
+   "from": "9:69:23",
    "example": {
     "loc": "43:83",
     "hi": [
@@ -3481,8 +3483,8 @@
   {
    "rank": 963,
    "lemma": "{xotaSamu",
-   "ar": "ٱخْتَصَمُ",
-   "translit": "ikhtaṣamu",
+   "ar": "ٱخْتَصَمُوا۟",
+   "translit": "ikhtaṣamū",
    "count": 8,
    "ayat": 8,
    "surahs": 8,
@@ -3520,6 +3522,7 @@
     "sha256": "908fbec4011b76a7fd63b575e89fc8560d06dc55b630e642436b3175136db512"
    },
    "kind": "verb",
+   "from": "22:19:3",
    "example": {
     "loc": "26:96",
     "hi": [
@@ -3585,8 +3588,8 @@
   {
    "rank": 965,
    "lemma": "taEaAla",
-   "ar": "تَعَالَ",
-   "translit": "ta‘āla",
+   "ar": "تَعَالَوْا۟",
+   "translit": "ta‘ālau",
    "count": 8,
    "ayat": 8,
    "surahs": 6,
@@ -3621,6 +3624,7 @@
     "sha256": "9fafef5e437f2cf3b5364fd9b319747a086991b296aa55cbb52eddbed8a5fea5"
    },
    "kind": "verb",
+   "from": "3:61:11",
    "example": {
     "loc": "4:61",
     "hi": [
@@ -3631,8 +3635,8 @@
   {
    "rank": 966,
    "lemma": "{zodaAdu",
-   "ar": "ٱزْدَادُ",
-   "translit": "izdādu",
+   "ar": "ٱزْدَادُوا۟",
+   "translit": "izdādū",
    "count": 8,
    "ayat": 8,
    "surahs": 7,
@@ -3670,6 +3674,7 @@
     "sha256": "81fb837ab16125fcade0f82a69732c8011e20dddd2ec9aab7bd6da245ab47325"
    },
    "kind": "verb",
+   "from": "3:90:7",
    "example": {
     "loc": "3:90",
     "hi": [
@@ -4767,8 +4772,8 @@
   {
    "rank": 986,
    "lemma": ">agowayo",
-   "ar": "أَغْوَيْ",
-   "translit": "agwai",
+   "ar": "أَغْوَيْنَآ",
+   "translit": "agwainā",
    "count": 8,
    "ayat": 6,
    "surahs": 6,
@@ -4806,6 +4811,7 @@
     "sha256": "40fa74de03a971a68849cb21ff7b9499400e20f8f6958857925ef10d568002be"
    },
    "kind": "verb",
+   "from": "28:63:9",
    "example": {
     "loc": "38:82",
     "hi": [
@@ -4825,8 +4831,8 @@
   {
    "rank": 987,
    "lemma": "Eajibu",
-   "ar": "عَجِبُ",
-   "translit": "‘ajibu",
+   "ar": "تَعْجَبْ",
+   "translit": "ta‘jab",
    "count": 8,
    "ayat": 8,
    "surahs": 7,
@@ -4864,6 +4870,7 @@
     "sha256": "5d31756182a2e5e205654dd2f1c633fc467f12aa590000579fcc0bb1ce08b535"
    },
    "kind": "verb",
+   "from": "13:5:2",
    "example": {
     "loc": "38:4",
     "hi": [
@@ -4883,8 +4890,8 @@
   {
    "rank": 988,
    "lemma": "{sotaDoEafu",
-   "ar": "ٱسْتَضْعَفُ",
-   "translit": "istaḍ‘afu",
+   "ar": "ٱسْتُضْعِفُوا۟",
+   "translit": "ustuḍ‘ifū",
    "count": 8,
    "ayat": 8,
    "surahs": 3,
@@ -4930,6 +4937,7 @@
     "sha256": "49dc442c1ca6c377321744e2ac31e829170309c2d20a08e33b574ceff048c577"
    },
    "kind": "verb",
+   "from": "7:75:8",
    "example": {
     "loc": "28:5",
     "hi": [
@@ -5140,8 +5148,8 @@
   {
    "rank": 993,
    "lemma": "kiydu",
-   "ar": "كِيدُ",
-   "translit": "kīdu",
+   "ar": "كِدْنَا",
+   "translit": "kidnā",
    "count": 8,
    "ayat": 8,
    "surahs": 6,
@@ -5179,6 +5187,7 @@
     "sha256": "d73478b0967b6ce7a40388aa30d2fec0e038ccc9468b33c134b430bcd8a5bed0"
    },
    "kind": "verb",
+   "from": "12:76:12",
    "example": {
     "loc": "86:16",
     "hi": [
@@ -5482,8 +5491,8 @@
   {
    "rank": 999,
    "lemma": "ra`wadu",
-   "ar": "رَٰوَدُ",
-   "translit": "rāwadu",
+   "ar": "تُرَٰوِدُ",
+   "translit": "turāwidu",
    "count": 8,
    "ayat": 7,
    "surahs": 2,
@@ -5521,6 +5530,7 @@
     "sha256": "dcec98eed919c018514b38f7f43c6def532fea20c2a9f832a098471910561445"
    },
    "kind": "verb",
+   "from": "12:30:7",
    "example": {
     "loc": "12:61",
     "hi": [

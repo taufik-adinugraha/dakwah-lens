@@ -3,7 +3,8 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { atlasVisits, ayahsDone, FIRST_LEVEL, PROGRESS_KEYS, wordProgress } from "./progress";
+import { FATIHAH_EXERCISES } from "./belajar";
+import { atlasVisits, FIRST_LEVEL, lessonProgress, PROGRESS_KEYS, wordProgress } from "./progress";
 
 const pass = (...ids: string[]) =>
   JSON.stringify({ passed: Object.fromEntries(ids.map((id) => [id, { score: 9, total: 10, at: 1 }])), missed: {} });
@@ -44,11 +45,21 @@ describe("wordProgress", () => {
   });
 });
 
-describe("ayahsDone", () => {
-  it("marks an ayah once one of its exercises is finished", () => {
-    const raw = JSON.stringify({ "al-fatihah/1/tap": {}, "al-fatihah/1/role": {}, "al-fatihah/3/sort": {}, "al-ikhlas/2/tap": {}, "al-fatihah/9/tap": {} });
-    expect(ayahsDone(raw, "al-fatihah", 7)).toEqual([1, 3]);
-    expect(ayahsDone("{", "al-fatihah", 7)).toEqual([]);
+describe("lessonProgress", () => {
+  const read = (...ids: string[]) => lessonProgress(JSON.stringify(Object.fromEntries(ids.map((id) => [id, { score: 1, at: 1 }]))), "al-fatihah", FATIHAH_EXERCISES);
+
+  it("does not call an ayah finished after one of its exercises", () => {
+    expect(read("al-fatihah/2/kind")).toEqual({ ayahs: [], done: 1, total: 22 });
+  });
+
+  it("marks an ayah once all its exercises are finished", () => {
+    expect(read("al-fatihah/1/tap", "al-fatihah/1/kind", "al-fatihah/3/tap")).toEqual({ ayahs: [1], done: 3, total: 22 });
+    expect(read(...FATIHAH_EXERCISES.flatMap((keys, i) => keys.map((k) => `al-fatihah/${i + 1}/${k}`)))).toEqual({ ayahs: [1, 2, 3, 4, 5, 6, 7], done: 22, total: 22 });
+  });
+
+  it("leaves out what the lessons do not have: an exercise that is gone, another surah, an ayah too many", () => {
+    expect(read("al-fatihah/2/wazn", "al-ikhlas/2/tap", "al-fatihah/9/tap", "al-fatihah/2")).toEqual({ ayahs: [], done: 0, total: 22 });
+    expect(lessonProgress("{", "al-fatihah", FATIHAH_EXERCISES)).toEqual({ ayahs: [], done: 0, total: 22 });
   });
 });
 

@@ -1305,8 +1305,8 @@
   {
    "rank": 2730,
    "lemma": "qay~aDo",
-   "ar": "قَيَّضْ",
-   "translit": "qayyaḍ",
+   "ar": "نُقَيِّضْ",
+   "translit": "nuqayyiḍ",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -1340,6 +1340,7 @@
     "sha256": "e55810bc79dc3d9d2eca426f74110a454baae01cda119e0955a4a5eea5ca525e"
    },
    "kind": "verb",
+   "from": "43:36:6",
    "example": {
     "loc": "43:36",
     "hi": [
@@ -1531,8 +1532,8 @@
   {
    "rank": 2735,
    "lemma": "qasamo",
-   "ar": "قَسَمْ",
-   "translit": "qasam",
+   "ar": "قَسَمْنَا",
+   "translit": "qasamnā",
    "count": 2,
    "ayat": 1,
    "surahs": 1,
@@ -1565,6 +1566,7 @@
     "sha256": "5fadeb5bf024d0fc1a46a1dc85060b951b8ef4f088c4efcf5b06b6b932a21e8b"
    },
    "kind": "verb",
+   "from": "43:32:6",
    "example": {
     "loc": "43:32",
     "hi": [
@@ -1848,8 +1850,8 @@
   {
    "rank": 2742,
    "lemma": "Eayiy",
-   "ar": "عَيِي",
-   "translit": "‘ayī",
+   "ar": "يَعْىَ",
+   "translit": "ya‘ya",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -1883,6 +1885,7 @@
     "sha256": "41ba1536c308d87e2c2678a280f2abfafbb3e326bb938414b46e140e76280d01"
    },
    "kind": "verb",
+   "from": "46:33:10",
    "example": {
     "loc": "50:15",
     "hi": [
@@ -3544,8 +3547,8 @@
   {
    "rank": 2779,
    "lemma": "farago",
-   "ar": "فَرَغْ",
-   "translit": "farag",
+   "ar": "فَرَغْتَ",
+   "translit": "faragta",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -3585,6 +3588,7 @@
     "sha256": "7712ab952457819b2ccc0e3acfe07e0da62050b23735a884c0f527ee6e900167"
    },
    "kind": "verb",
+   "from": "94:7:2",
    "example": {
     "loc": "94:7",
     "hi": [
@@ -3956,8 +3960,8 @@
   {
    "rank": 2788,
    "lemma": "yatamaA^s~a",
-   "ar": "يَتَمَآسَّ",
-   "translit": "yatamāssa",
+   "ar": "يَتَمَآسَّا",
+   "translit": "yatamāssā",
    "count": 2,
    "ayat": 2,
    "surahs": 1,
@@ -3990,6 +3994,7 @@
     "sha256": "759d1ac4bc5e25fef0e4f5a5d8d7999014fe5adbc567994238adaeaceb213501"
    },
    "kind": "verb",
+   "from": "58:3:14",
    "example": {
     "loc": "58:3",
     "hi": [
@@ -4133,8 +4138,8 @@
   {
    "rank": 2792,
    "lemma": "{n$uzu",
-   "ar": "ٱنشُزُ",
-   "translit": "insyuzu",
+   "ar": "ٱنشُزُوا۟",
+   "translit": "unsyuzū",
    "count": 2,
    "ayat": 1,
    "surahs": 1,
@@ -4167,6 +4172,7 @@
     "sha256": "a7e06d34653a67aae50ad3682854415aca58f35cfe1261ec591cdcef6c54fc12"
    },
    "kind": "verb",
+   "from": "58:11:16",
    "example": {
     "loc": "58:11",
     "hi": [

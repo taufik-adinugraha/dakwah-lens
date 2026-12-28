@@ -204,7 +204,7 @@ export function continueToAyah(router: ReturnType<typeof useRouter>, slug: strin
  *   never with Save-Data); the narration look-ahead lists lines only.
  * - Remembers the step per ayah; hands off to the next ayah; Media Session
  *   (lock screen, earphones) play/pause/next/previous.
- * - Never scrolls the page.
+ * - Never scrolls the page (the stage does, for the words a line is about).
  */
 /** The recordings fetched ahead for this lesson (src/lib/media-prefetch.ts): this ayah's plan and
  *  the next ayah's (empty when there is no next ayah). Computed by the page on the server. */

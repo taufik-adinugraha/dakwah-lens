@@ -543,8 +543,8 @@
   {
    "rank": 2513,
    "lemma": "kar~amo",
-   "ar": "كَرَّمْ",
-   "translit": "karram",
+   "ar": "كَرَّمْتَ",
+   "translit": "karramta",
    "count": 2,
    "ayat": 2,
    "surahs": 1,
@@ -578,6 +578,7 @@
     "sha256": "263aa15b09b21c0a654efae12d6d4ee27b005b2cb2ad479aa0d384f92d86afa5"
    },
    "kind": "verb",
+   "from": "17:62:5",
    "example": {
     "loc": "17:62",
     "hi": [
@@ -720,8 +721,8 @@
   {
    "rank": 2517,
    "lemma": "{jotamaEu",
-   "ar": "ٱجْتَمَعُ",
-   "translit": "ijtama‘u",
+   "ar": "ٱجْتَمَعَتِ",
+   "translit": "ijtama‘ati",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -755,6 +756,7 @@
     "sha256": "e5cfc9aaf8e4a57174f4fe7a2323eabdbea2c8a13f5969e73ae37745ba300d0a"
    },
    "kind": "verb",
+   "from": "17:88:3",
    "example": {
     "loc": "17:88",
     "hi": [
@@ -3385,7 +3387,7 @@
    "rank": 2576,
    "lemma": "{Domumo",
    "ar": "ٱضْمُمْ",
-   "translit": "iḍmum",
+   "translit": "uḍmum",
    "count": 2,
    "ayat": 2,
    "surahs": 2,

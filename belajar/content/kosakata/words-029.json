@@ -2698,8 +2698,8 @@
   {
    "rank": 2861,
    "lemma": "{d~a`ra`#o",
-   "ar": "ٱدَّٰرَْٰٔ",
-   "translit": "iddārā’",
+   "ar": "ٱدَّٰرَْٰٔتُمْ",
+   "translit": "iddāra’tum",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2731,6 +2731,7 @@
     "sha256": "3ec4fb07bd691296be585abefe9cd110e61e93cc559555b3e7da25c956a2c327"
    },
    "kind": "verb",
+   "from": "2:72:4",
    "example": {
     "loc": "2:72",
     "hi": [
@@ -2870,8 +2871,8 @@
   {
    "rank": 2865,
    "lemma": ">u$oribu",
-   "ar": "أُشْرِبُ",
-   "translit": "usyribu",
+   "ar": "أُشْرِبُوا۟",
+   "translit": "usyribū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2903,6 +2904,7 @@
     "sha256": "5b1b3ffd4f0a0d60144bc93115ce28a92db6a5fcfc33c69d524d1e978f933d35"
    },
    "kind": "verb",
+   "from": "2:93:15",
    "example": {
     "loc": "2:93",
     "hi": [

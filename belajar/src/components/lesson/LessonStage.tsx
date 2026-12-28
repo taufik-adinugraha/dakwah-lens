@@ -20,6 +20,7 @@ import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { captionCue } from "@/components/autoplay/caption";
 import { CaptionView } from "@/components/autoplay/CaptionView";
+import { revealBy, useCaptionWindow, wordsInSight } from "@/components/autoplay/captionWindow";
 import { EXERCISE_TITLE_KEY, GuidedExercise, type StageExerciseData } from "@/components/autoplay/GuidedExercise";
 import { type Offscreen, Spotlight } from "@/components/autoplay/Spotlight";
 import { SurahEndCard } from "@/components/autoplay/SurahEndCard";
@@ -145,6 +146,11 @@ function LoadingMark({ className }: { className?: string }) {
  *   the card's slot sticks just above the panel, so where the screen is
  *   too short for the words, the card and the panel, the card covers the
  *   end of the mushaf line rather than the panel covering the card.
+ * - The words a line is about are always in sight (owner 2026-12-28): the caption is a
+ *   window of four lines that goes along with the voice (two with the phone on its
+ *   side; captionWindow.ts), and where a marked word would still stand under the card or the
+ *   panel, the page moves just as far as that word needs. The only move the lesson makes on
+ *   its own, and only while the ayah is on the screen.
  * - The bottom panel is sticky at the bottom of the viewport while the
  *   stage is on screen (a familiar media player with subtitles): the
  *   karaoke caption (an exercise's prompt stays above the exercise
@@ -428,13 +434,45 @@ export function LessonStage({
     </>
   );
 
+  // The words this line is about, clear of the card and the panel: while the imam recites, the word he is at (a
+  // long ayah is taller than the room). After the card and the panel have glided to their places (200 ms), and
+  // not when the learner has scrolled the ayah away; an exercise that scrolled there itself gives it back.
+  const recited = live && !spec ? p.activeWord : null;
+  const wordsKey = live ? wordsInSight(recited, marked).join(",") : "";
+  const afterExercise = useRef(false);
+  useEffect(() => {
+    if (isExerciseStep) afterExercise.current = true;
+    if (!wordsKey) return;
+    const timer = window.setTimeout(() => {
+      const line = wordsRef.current?.getBoundingClientRect();
+      const bar = barRef.current;
+      if (!line || !bar) return;
+      const card = cardSlotRef.current?.firstElementChild?.getBoundingClientRect();
+      const room = {
+        top: Math.max(0, document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) + 8,
+        bottom: Math.min(bar.getBoundingClientRect().top, card?.top ?? Infinity) - 8,
+      };
+      const away = line.bottom <= room.top || line.top >= window.innerHeight;
+      if (away && !afterExercise.current) return;
+      afterExercise.current = false;
+      const boxes = wordsKey.split(",").flatMap((n) => {
+        const r = wordsRef.current?.querySelector(`[data-word="${n}"]`)?.getBoundingClientRect();
+        return r ? [r] : [];
+      });
+      if (boxes.length === 0) return;
+      const by = revealBy({ top: Math.min(...boxes.map((r) => r.top)), bottom: Math.max(...boxes.map((r) => r.bottom)) }, room);
+      if (Math.abs(by) < 2) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollBy({ top: by, behavior: reduce ? "auto" : "smooth" });
+    }, recited === null ? 400 : 0);
+    return () => window.clearTimeout(timer);
+  }, [wordsKey, recited, isExerciseStep, lineOnScreen, barHeight]);
+
   // Right after that click (and only then: when its first line is heard or
   // shown, the playing stage appears), bring the stage up when the
   // learner could not see the words and the word card above the bottom
   // panel: on a phone the "Mulai" button sits low on the stage, and the
-  // panel (caption + controls) would cover the card. The one scroll the
-  // lesson makes on its own, and only on the learner's click — like "Lihat
-  // bagian yang ditandai". Measured where the card's slot sits in the flow,
+  // panel (caption + controls) would cover the card. Measured where the card's slot sits in the flow,
   // under the words: its sticky offset (below) would always place it above
   // the panel, hiding the words instead.
   useEffect(() => {
@@ -472,7 +510,8 @@ export function LessonStage({
   // reader is told the line without its Arabic instead, in its own live
   // region: nothing while the imam recites or the narration speaks, nor
   // "Benar." (the exercise's status box says that). In the bottom panel it
-  // keeps three lines' height, so the panel's edge does not jump per line.
+  // keeps three lines' height, so the panel's edge does not jump per line, and
+  // a longer line goes by in a window of whole lines (useCaptionWindow).
   const caption = (
     <p
       ref={captionRef}
@@ -481,12 +520,17 @@ export function LessonStage({
       data-line={lineOnScreen ?? undefined}
       className={clsx(
         "mx-auto max-w-prose text-pretty text-xl text-ink",
-        spec ? "mt-2 min-h-[3em]" : "min-h-[4.2em]",
+        spec
+          ? "mt-2 min-h-[3em]"
+          : "min-h-[4.2em] overflow-y-auto px-0.5 [--caption-lines:4] [scrollbar-width:none] motion-safe:scroll-smooth low:min-h-[3em] low:[--caption-lines:2]",
       )}
     >
-      <CaptionView caption={ap.caption} />
+      <span className="block">
+        <CaptionView caption={ap.caption} />
+      </span>
     </p>
   );
+  useCaptionWindow(captionRef, ap.caption, state.activity, live && !spec);
 
   // Notices: in the bottom panel while it shows (where the learner's eyes
   // and the controls that answer them are), else under the stage.
@@ -541,9 +585,9 @@ export function LessonStage({
     <div
       data-guide="word-card"
       data-autoplay="word-card"
-      className="mx-auto flex max-w-xl flex-wrap-reverse items-center gap-x-4 gap-y-1 rounded-2xl border-[1.5px] border-forest bg-forest-tint px-4 py-2 sm:flex-col sm:flex-nowrap sm:py-3 sm:text-center"
+      className="mx-auto flex max-w-xl flex-wrap-reverse items-center gap-x-4 gap-y-1 rounded-2xl border-[1.5px] border-forest bg-forest-tint px-4 py-2 sm:flex-col sm:flex-nowrap sm:py-3 sm:text-center low:flex-row low:py-0 low:text-start"
     >
-      <div className="flex-[1_1_min-content] sm:contents">
+      <div className="flex-[1_1_min-content] sm:contents low:block">
         <p className="text-base font-semibold text-forest sm:order-1">{t("word_n", { n: focusWord.index })}</p>
         {/* MixedText: "al-ḥamdu", "orang-orang" are never cut at the hyphen while
             they fit the column (line breaks, operator 2026-10-10). */}
@@ -559,7 +603,7 @@ export function LessonStage({
       </div>
       {/* "Kata ke-N" above it and its transliteration under it (from sm; on a phone when it
           takes a row of its own): room for its marks (ar-clear, operator 2026-10-17). */}
-      <p lang="ar" dir="rtl" className="quran ar-clear ml-auto text-ar-lg text-ink sm:order-2 sm:ml-0 sm:text-ar-xl">
+      <p lang="ar" dir="rtl" className="quran ar-clear ml-auto text-ar-lg text-ink sm:order-2 sm:ml-0 sm:text-ar-xl low:ml-auto low:text-ar-lg">
         {focusWord.ar}
       </p>
     </div>
@@ -780,7 +824,7 @@ export function LessonStage({
         ) : live && !spec ? (
           <div
             ref={cardSlotRef}
-            className="pointer-events-none sticky bottom-[calc(var(--panel-h,0px)+0.5rem)] z-10 mt-4 min-h-36 *:pointer-events-auto motion-safe:transition-[bottom] motion-safe:duration-200 sm:min-h-56"
+            className="pointer-events-none sticky bottom-[calc(var(--panel-h,0px)+0.5rem)] z-10 mt-4 min-h-36 *:pointer-events-auto motion-safe:transition-[bottom] motion-safe:duration-200 sm:min-h-56 low:mt-2 low:min-h-24"
           >
             {reminderCards.length ? (
               // A word's own line that cites the earlier word keeps the word card above the reminder
@@ -967,11 +1011,11 @@ export function LessonStage({
         <div
           ref={barRef}
           data-autoplay="panel"
-          className="sticky bottom-0 z-20 rounded-b-2xl border-t border-hairline bg-white/95 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-12px_28px_-14px_rgb(14_90_60/0.35)] backdrop-blur-sm sm:px-7"
+          className="sticky bottom-0 z-20 rounded-b-2xl border-t border-hairline bg-white/95 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] low:pt-2 low:pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_28px_-14px_rgb(14_90_60/0.35)] backdrop-blur-sm sm:px-7"
         >
           {notices}
           {loadingStatus}
-          {!spec && <div className="mb-4">{caption}</div>}
+          {!spec && <div className="mb-4 low:mb-2">{caption}</div>}
           {offscreen && spotGuides.length > 0 && (
             <button type="button" onClick={showTarget} className="btn-secondary mb-3 w-full">
               {offscreen === "below" ? (
@@ -1009,7 +1053,7 @@ export function LessonStage({
                   // check once it measured a paused lesson, then its screenshots: CI 2026-10-13).
                   // Icon, gap, label and padding need 8rem, so from 8.5rem the icon is whole
                   // (shrink-0), and below it the label stands alone.
-                  className={clsx("btn-primary w-full min-h-14! px-1! sm:px-6!", lanjutGuide && BAR_RING)}
+                  className={clsx("btn-primary w-full min-h-14! px-1! sm:px-6! low:min-h-12!", lanjutGuide && BAR_RING)}
                 >
                   {middle === "pause" ? (
                     <Pause aria-hidden className={MIDDLE_ICON} />
@@ -1030,7 +1074,7 @@ export function LessonStage({
                 data-autoplay="replay"
                 onClick={actions.replay}
                 aria-label={t("replay")}
-                className="btn-replay w-full min-h-14! px-3! sm:order-3 sm:px-5!"
+                className="btn-replay w-full min-h-14! px-3! sm:order-3 sm:px-5! low:min-h-12!"
               >
                 <RotateCcw aria-hidden className="h-5 w-5" />
                 <span aria-hidden>{t("replay_short")}</span>
@@ -1068,7 +1112,7 @@ export function LessonStage({
                     // label the voice says in full — in two equal halves of
                     // one row at the normal text size.
                     "btn-nav w-full sm:px-5!",
-                    view.showSkip && "min-h-14! font-semibold",
+                    view.showSkip && "min-h-14! font-semibold low:min-h-12!",
                     forwardGuide && BAR_RING,
                   )}
                 >

@@ -46,8 +46,8 @@
   {
    "rank": 4002,
    "lemma": "Eazalo",
-   "ar": "عَزَلْ",
-   "translit": "‘azal",
+   "ar": "عَزَلْتَ",
+   "translit": "‘azalta",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -79,6 +79,7 @@
     "sha256": "16f8dfe620d84f6afe544c701201330a042700f18da81113e4e9b50a864491bf"
    },
    "kind": "verb",
+   "from": "33:51:12",
    "example": {
     "loc": "33:51",
     "hi": [
@@ -521,8 +522,8 @@
   {
    "rank": 4013,
    "lemma": ">aw~ibi",
-   "ar": "أَوِّبِ",
-   "translit": "awwibi",
+   "ar": "أَوِّبِى",
+   "translit": "awwibī",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -554,6 +555,7 @@
     "sha256": "9ff851630f71a25f6a3a68474bc09178203dff2687371bd97cd571692c84ec05"
    },
    "kind": "verb",
+   "from": "34:10:7",
    "example": {
     "loc": "34:10",
     "hi": [
@@ -736,8 +738,8 @@
   {
    "rank": 4018,
    "lemma": ">asalo",
-   "ar": "أَسَلْ",
-   "translit": "asal",
+   "ar": "أَسَلْنَا",
+   "translit": "asalnā",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -769,6 +771,7 @@
     "sha256": "e4c88a6fd00b5454f71e51bac98bb2ddab57377a3855d32c940777f52be20228"
    },
    "kind": "verb",
+   "from": "34:12:7",
    "example": {
     "loc": "34:12",
     "hi": [
@@ -2160,8 +2163,8 @@
   {
    "rank": 4051,
    "lemma": "Eaz~azo",
-   "ar": "عَزَّزْ",
-   "translit": "‘azzaz",
+   "ar": "عَزَّزْنَا",
+   "translit": "‘azzaznā",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2193,6 +2196,7 @@
     "sha256": "d241eb18275683936cd3f71c30d085bdc16e674e26b5fd2315792dc88f6571c1"
    },
    "kind": "verb",
+   "from": "36:14:6",
    "example": {
     "loc": "36:14",
     "hi": [
@@ -2462,8 +2466,8 @@
   {
    "rank": 4058,
    "lemma": "{mota`zu",
-   "ar": "ٱمْتَٰزُ",
-   "translit": "imtāzu",
+   "ar": "ٱمْتَٰزُوا۟",
+   "translit": "imtāzū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2495,6 +2499,7 @@
     "sha256": "e74c88fbf68e37163391beae3f3a21598d4f78412f9049d55d13a464e6627ba4"
    },
    "kind": "verb",
+   "from": "36:59:1",
    "example": {
     "loc": "36:59",
     "hi": [

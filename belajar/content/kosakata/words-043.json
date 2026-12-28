@@ -46,8 +46,8 @@
   {
    "rank": 4202,
    "lemma": "{jotaraHu",
-   "ar": "ٱجْتَرَحُ",
-   "translit": "ijtaraḥu",
+   "ar": "ٱجْتَرَحُوا۟",
+   "translit": "ijtaraḥū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -79,6 +79,7 @@
     "sha256": "0680feca665287ad92ab2cd170c07c65f04005d8fdcc8e082ec0d97e78dfa42c"
    },
    "kind": "verb",
+   "from": "45:21:4",
    "example": {
     "loc": "45:21",
     "hi": [
@@ -1636,8 +1637,8 @@
   {
    "rank": 4239,
    "lemma": "tazay~alu",
-   "ar": "تَزَيَّلُ",
-   "translit": "tazayyalu",
+   "ar": "تَزَيَّلُوا۟",
+   "translit": "tazayyalū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1669,6 +1670,7 @@
     "sha256": "38cc3475eb7f743fe48b0abd6b070a102b879fe4edc308a152f8a3ab07b70808"
    },
    "kind": "verb",
+   "from": "48:25:34",
    "example": {
     "loc": "48:25",
     "hi": [
@@ -2975,8 +2977,8 @@
   {
    "rank": 4270,
    "lemma": "{motala>o",
-   "ar": "ٱمْتَلَأْ",
-   "translit": "imtala’",
+   "ar": "ٱمْتَلَأْتِ",
+   "translit": "imtala’ti",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -3008,6 +3010,7 @@
     "sha256": "6c182dbd88f2a3be957224cb25566af35e210616a73da9fae50ca2953d9bd516"
    },
    "kind": "verb",
+   "from": "50:30:5",
    "example": {
     "loc": "50:30",
     "hi": [
@@ -3062,8 +3065,8 @@
   {
    "rank": 4272,
    "lemma": "naq~abu",
-   "ar": "نَقَّبُ",
-   "translit": "naqqabu",
+   "ar": "نَقَّبُوا۟",
+   "translit": "naqqabū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -3095,6 +3098,7 @@
     "sha256": "fc7eba5d858f2f6fc7b794a027a3720a82778e1de7233223f341920fa4b74c12"
    },
    "kind": "verb",
+   "from": "50:36:10",
    "example": {
     "loc": "50:36",
     "hi": [

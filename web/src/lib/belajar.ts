@@ -38,3 +38,15 @@ export const KOSAKATA_LEVELS: ReadonlyArray<{ n: number; from: number; to: numbe
   { n: 4, from: 501, to: 1000, tokens: [197, 190, 182, 180, 176, 170, 170, 161, 160, 158, 150, 150, 149, 140, 140, 140, 131, 130, 130, 121, 120, 120, 120, 120, 111, 110, 110, 110, 110, 104, 100, 100, 100, 100, 100, 95, 90, 90, 90, 90, 90, 90, 90, 82, 80, 80, 80, 80, 80, 80] },
   { n: 5, from: 1001, to: 2000, tokens: [80, 71, 70, 70, 70, 70, 70, 70, 70, 70, 70, 63, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 54, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 41, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 40, 35, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30] },
 ];
+
+/** The exercises of each ayah of Al-Fatihah, by the end of the id Belajar files them under in the browser
+ *  (belajar/content/quiz/al-fatihah.json, belajar/src/lib/autoplay/exercises.ts). */
+export const FATIHAH_EXERCISES: ReadonlyArray<readonly string[]> = [
+  ["kind", "tap"],
+  ["kind", "tap", "sort", "role"],
+  ["kind", "tap", "why"],
+  ["kind", "tap", "why"],
+  ["kind", "tap", "sort"],
+  ["kind", "tap", "sort", "role"],
+  ["kind", "sort", "role"],
+];

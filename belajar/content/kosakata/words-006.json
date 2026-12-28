@@ -3,8 +3,8 @@
   {
    "rank": 501,
    "lemma": ">aqosamu",
-   "ar": "أَقْسَمُ",
-   "translit": "aqsamu",
+   "ar": "أُقْسِمُ",
+   "translit": "uqsimu",
    "count": 20,
    "ayat": 19,
    "surahs": 16,
@@ -42,6 +42,7 @@
     "sha256": "728c6308564973213bf6428c069401382e2482e25b598a9da3b83310dff26d0e"
    },
    "kind": "verb",
+   "from": "56:75:2",
    "example": {
     "loc": "68:17",
     "hi": [
@@ -1520,8 +1521,8 @@
   {
    "rank": 528,
    "lemma": "m~at~aEo",
-   "ar": "مَتَّعْ",
-   "translit": "matta‘",
+   "ar": "مَتَّعْنَا",
+   "translit": "matta‘nā",
    "count": 18,
    "ayat": 18,
    "surahs": 13,
@@ -1566,6 +1567,7 @@
     "sha256": "7743c9b4905891827eb3ef43f17c9d5a957b78df86630ced08af0250d12830b4"
    },
    "kind": "verb",
+   "from": "15:88:6",
    "example": {
     "loc": "15:88",
     "hi": [
@@ -2898,8 +2900,8 @@
   {
    "rank": 551,
    "lemma": ">ugoriqu",
-   "ar": "أُغْرِقُ",
-   "translit": "ugriqu",
+   "ar": "أَغْرَقْنَا",
+   "translit": "agraqnā",
    "count": 17,
    "ayat": 17,
    "surahs": 14,
@@ -2937,6 +2939,7 @@
     "sha256": "adada2ea58df0730bcb627f9d46fdfc70629d73d6f6125a206325713083d0b78"
    },
    "kind": "verb",
+   "from": "26:66:2",
    "example": {
     "loc": "17:103",
     "hi": [
@@ -5641,8 +5644,8 @@
   {
    "rank": 599,
    "lemma": ">afosadu",
-   "ar": "أَفْسَدُ",
-   "translit": "afsadu",
+   "ar": "يُفْسِدُ",
+   "translit": "yufsidu",
    "count": 15,
    "ayat": 15,
    "surahs": 9,
@@ -5680,6 +5683,7 @@
     "sha256": "6cde2cd51cd0f1777d0fbf836bf3732fe225145327348dd8e53d85c23b65e31f"
    },
    "kind": "verb",
+   "from": "2:30:14",
    "example": {
     "loc": "26:152",
     "hi": [

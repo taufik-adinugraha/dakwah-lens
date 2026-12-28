@@ -1,0 +1,3349 @@
+{
+ "_about": "Verbs whose Quranic Arabic Corpus lemma is a cut-off stem, and the form the list shows instead. `forms` and `doubtful` are written by build_kosakata_headwords.py from the rule in kosakata_headword.py; `decided` is written by hand, by somebody who knows Arabic, and wins over the rule: {lemma: {loc: 'surah:ayah:word', form: the piece of that token to show (left out: the whole token), why}}. Never type a form that does not stand in the Qur'an.",
+ "decided": {},
+ "forms": {
+  ">aHobabo": {
+   "rank": 178,
+   "meaning": "mencintai, menyukai",
+   "old": "أَحْبَبْ",
+   "old_translit": "aḥbab",
+   "new": "أُحِبُّ",
+   "translit": "uḥibbu",
+   "loc": "6:76:14",
+   "token": "أُحِبُّ",
+   "heard": true
+  },
+  "jarayo": {
+   "rank": 196,
+   "meaning": "mengalir",
+   "old": "جَرَيْ",
+   "old_translit": "jarai",
+   "new": "تَجْرِى",
+   "translit": "tajrī",
+   "loc": "2:25:9",
+   "token": "تَجْرِى",
+   "heard": true
+  },
+  "Eaqalu": {
+   "rank": 231,
+   "meaning": "mengerti",
+   "old": "عَقَلُ",
+   "old_translit": "‘aqalu",
+   "new": "نَعْقِلُ",
+   "translit": "na‘qilu",
+   "loc": "67:10:6",
+   "token": "نَعْقِلُ",
+   "heard": true
+  },
+  ">arayo": {
+   "rank": 277,
+   "meaning": "memperlihatkan",
+   "old": "أَرَيْ",
+   "old_translit": "arai",
+   "new": "نُرِىٓ",
+   "translit": "nurī",
+   "loc": "6:75:2",
+   "token": "نُرِىٓ",
+   "heard": true
+  },
+  "*aAqu": {
+   "rank": 313,
+   "meaning": "merasakan",
+   "old": "ذَاقُ",
+   "old_translit": "żāqu",
+   "new": "ذَاقُوا۟",
+   "translit": "żāqū",
+   "loc": "6:148:21",
+   "token": "ذَاقُوا۟",
+   "heard": true
+  },
+  "bay~anu": {
+   "rank": 320,
+   "meaning": "menjelaskan",
+   "old": "بَيَّنُ",
+   "old_translit": "bayyanu",
+   "new": "يُبَيِّنُ",
+   "translit": "yubayyinu",
+   "loc": "2:187:60",
+   "token": "يُبَيِّنُ",
+   "heard": true
+  },
+  "ja`dalu": {
+   "rank": 419,
+   "meaning": "berbantah, berdebat",
+   "old": "جَٰدَلُ",
+   "old_translit": "jādalu",
+   "new": "يُجَٰدِلُ",
+   "translit": "yujādilu",
+   "loc": "4:109:9",
+   "token": "يُجَٰدِلُ",
+   "heard": true
+  },
+  "fatanu": {
+   "rank": 446,
+   "meaning": "menguji",
+   "old": "فَتَنُ",
+   "old_translit": "fatanu",
+   "new": "فَتَنَّا",
+   "translit": "fatannā",
+   "loc": "6:53:2",
+   "token": "فَتَنَّا",
+   "heard": false
+  },
+  "balawo": {
+   "rank": 493,
+   "meaning": "menguji",
+   "old": "بَلَوْ",
+   "old_translit": "balau",
+   "new": "بَلَوْنَآ",
+   "translit": "balaunā",
+   "loc": "68:17:4",
+   "token": "بَلَوْنَآ",
+   "heard": true
+  },
+  ">aqosamu": {
+   "rank": 501,
+   "meaning": "bersumpah",
+   "old": "أَقْسَمُ",
+   "old_translit": "aqsamu",
+   "new": "أُقْسِمُ",
+   "translit": "uqsimu",
+   "loc": "56:75:2",
+   "token": "أُقْسِمُ",
+   "heard": true
+  },
+  "m~at~aEo": {
+   "rank": 528,
+   "meaning": "beri kesenangan",
+   "old": "مَتَّعْ",
+   "old_translit": "matta‘",
+   "new": "مَتَّعْنَا",
+   "translit": "matta‘nā",
+   "loc": "15:88:6",
+   "token": "مَتَّعْنَا",
+   "heard": true
+  },
+  ">ugoriqu": {
+   "rank": 551,
+   "meaning": "menenggelamkan",
+   "old": "أُغْرِقُ",
+   "old_translit": "ugriqu",
+   "new": "أَغْرَقْنَا",
+   "translit": "agraqnā",
+   "loc": "26:66:2",
+   "token": "أَغْرَقْنَا",
+   "heard": true
+  },
+  ">afosadu": {
+   "rank": 599,
+   "meaning": "berbuat kerusakan",
+   "old": "أَفْسَدُ",
+   "old_translit": "afsadu",
+   "new": "يُفْسِدُ",
+   "translit": "yufsidu",
+   "loc": "2:30:14",
+   "token": "يُفْسِدُ",
+   "heard": true
+  },
+  "waEaZo": {
+   "rank": 613,
+   "meaning": "menasihati",
+   "old": "وَعَظْ",
+   "old_translit": "wa‘aẓ",
+   "new": "تَعِظُونَ",
+   "translit": "ta‘iẓūna",
+   "loc": "7:164:6",
+   "token": "تَعِظُونَ",
+   "heard": false
+  },
+  "galabu": {
+   "rank": 615,
+   "meaning": "mengalahkan",
+   "old": "غَلَبُ",
+   "old_translit": "galabu",
+   "new": "غَلَبَتْ",
+   "translit": "galabat",
+   "loc": "2:249:53",
+   "token": "غَلَبَتْ",
+   "heard": true
+  },
+  "SanaEu": {
+   "rank": 626,
+   "meaning": "berbuat",
+   "old": "صَنَعُ",
+   "old_translit": "ṣana‘u",
+   "new": "يَصْنَعُونَ",
+   "translit": "yaṣna‘ūna",
+   "loc": "5:14:25",
+   "token": "يَصْنَعُونَ",
+   "heard": false
+  },
+  "laqu": {
+   "rank": 631,
+   "meaning": "bertemu",
+   "old": "لَقُ",
+   "old_translit": "laqu",
+   "new": "لَقُوا۟",
+   "translit": "laqū",
+   "loc": "2:14:2",
+   "token": "لَقُوا۟",
+   "heard": true
+  },
+  ">axolafu": {
+   "rank": 636,
+   "meaning": "mengingkari janji",
+   "old": "أَخْلَفُ",
+   "old_translit": "akhlafu",
+   "new": "يُخْلِفُ",
+   "translit": "yukhlifu",
+   "loc": "3:9:12",
+   "token": "يُخْلِفُ",
+   "heard": true
+  },
+  "Halalo": {
+   "rank": 647,
+   "meaning": "halal",
+   "old": "حَلَلْ",
+   "old_translit": "ḥalal",
+   "new": "يَحِلُّ",
+   "translit": "yaḥillu",
+   "loc": "2:229:9",
+   "token": "يَحِلُّ",
+   "heard": false
+  },
+  "tarab~aSo": {
+   "rank": 672,
+   "meaning": "menunggu",
+   "old": "تَرَبَّصْ",
+   "old_translit": "tarabbaṣ",
+   "new": "تَرَبَّصُونَ",
+   "translit": "tarabbaṣūna",
+   "loc": "9:52:3",
+   "token": "تَرَبَّصُونَ",
+   "heard": true
+  },
+  ">aEolan": {
+   "rank": 699,
+   "meaning": "menampakkan",
+   "old": "أَعْلَن",
+   "old_translit": "a‘lan",
+   "new": "نُعْلِنُ",
+   "translit": "nu‘linu",
+   "loc": "14:38:7",
+   "token": "نُعْلِنُ",
+   "heard": true
+  },
+  ">axozayo": {
+   "rank": 719,
+   "meaning": "menghinakan",
+   "old": "أَخْزَيْ",
+   "old_translit": "akhzai",
+   "new": "يُخْزِى",
+   "translit": "yukhzī",
+   "loc": "66:8:23",
+   "token": "يُخْزِى",
+   "heard": true
+  },
+  "Halafo": {
+   "rank": 721,
+   "meaning": "bersumpah",
+   "old": "حَلَفْ",
+   "old_translit": "ḥalaf",
+   "new": "حَلَفْتُمْ",
+   "translit": "ḥalaftum",
+   "loc": "5:89:36",
+   "token": "حَلَفْتُمْ",
+   "heard": true
+  },
+  "jaHadu": {
+   "rank": 728,
+   "meaning": "mengingkari",
+   "old": "جَحَدُ",
+   "old_translit": "jaḥadu",
+   "new": "يَجْحَدُ",
+   "translit": "yajḥadu",
+   "loc": "29:47:16",
+   "token": "يَجْحَدُ",
+   "heard": true
+  },
+  "labaso": {
+   "rank": 747,
+   "meaning": "mencampuradukkan, mengaburkan",
+   "old": "لَبَسْ",
+   "old_translit": "labas",
+   "new": "تَلْبِسُوا۟",
+   "translit": "talbisū",
+   "loc": "2:42:2",
+   "token": "تَلْبِسُوا۟",
+   "heard": true
+  },
+  "haAdu": {
+   "rank": 748,
+   "meaning": "menjadi Yahudi",
+   "old": "هَادُ",
+   "old_translit": "hādu",
+   "new": "هَادُوا۟",
+   "translit": "hādū",
+   "loc": "2:62:5",
+   "token": "هَادُوا۟",
+   "heard": true
+  },
+  "Eu*o": {
+   "rank": 804,
+   "meaning": "berlindung",
+   "old": "عُذْ",
+   "old_translit": "‘uż",
+   "new": "عُذْتُ",
+   "translit": "‘użtu",
+   "loc": "40:27:4",
+   "token": "عُذْتُ",
+   "heard": true
+  },
+  ">aDaAEu": {
+   "rank": 809,
+   "meaning": "menyia-nyiakan",
+   "old": "أَضَاعُ",
+   "old_translit": "aḍā‘u",
+   "new": "أُضِيعُ",
+   "translit": "uḍī‘u",
+   "loc": "3:195:6",
+   "token": "أُضِيعُ",
+   "heard": true
+  },
+  "vab~ato": {
+   "rank": 819,
+   "meaning": "meneguhkan",
+   "old": "ثَبَّتْ",
+   "old_translit": "ṡabbat",
+   "new": "ثَبِّتْ",
+   "translit": "ṡabbit",
+   "loc": "2:250:10",
+   "token": "وَثَبِّتْ",
+   "heard": true
+  },
+  "Sar~afo": {
+   "rank": 838,
+   "meaning": "mengulang dengan beragam cara",
+   "old": "صَرَّفْ",
+   "old_translit": "ṣarraf",
+   "new": "نُصَرِّفُ",
+   "translit": "nuṣarrifu",
+   "loc": "6:46:19",
+   "token": "نُصَرِّفُ",
+   "heard": true
+  },
+  "{sotaqa`mu": {
+   "rank": 848,
+   "meaning": "tetap lurus",
+   "old": "ٱسْتَقَٰمُ",
+   "old_translit": "istaqāmu",
+   "new": "ٱسْتَقَٰمُوا۟",
+   "translit": "istaqāmū",
+   "loc": "9:7:16",
+   "token": "ٱسْتَقَٰمُوا۟",
+   "heard": true
+  },
+  "far~aqu": {
+   "rank": 868,
+   "meaning": "memisahkan",
+   "old": "فَرَّقُ",
+   "old_translit": "farraqu",
+   "new": "يُفَرِّقُوا۟",
+   "translit": "yufarriqū",
+   "loc": "4:150:8",
+   "token": "يُفَرِّقُوا۟",
+   "heard": false
+  },
+  "{jotanabu": {
+   "rank": 902,
+   "meaning": "menjauhi",
+   "old": "ٱجْتَنَبُ",
+   "old_translit": "ijtanabu",
+   "new": "ٱجْتَنَبُوا۟",
+   "translit": "ijtanabū",
+   "loc": "39:17:2",
+   "token": "ٱجْتَنَبُوا۟",
+   "heard": true
+  },
+  "xaADu": {
+   "rank": 905,
+   "meaning": "larut dalam pembicaraan",
+   "old": "خَاضُ",
+   "old_translit": "khāḍu",
+   "new": "خَاضُوٓا۟",
+   "translit": "khāḍū",
+   "loc": "9:69:23",
+   "token": "خَاضُوٓا۟",
+   "heard": true
+  },
+  "{xotaSamu": {
+   "rank": 963,
+   "meaning": "bertengkar",
+   "old": "ٱخْتَصَمُ",
+   "old_translit": "ikhtaṣamu",
+   "new": "ٱخْتَصَمُوا۟",
+   "translit": "ikhtaṣamū",
+   "loc": "22:19:3",
+   "token": "ٱخْتَصَمُوا۟",
+   "heard": true
+  },
+  "taEaAla": {
+   "rank": 965,
+   "meaning": "marilah",
+   "old": "تَعَالَ",
+   "old_translit": "ta‘āla",
+   "new": "تَعَالَوْا۟",
+   "translit": "ta‘ālau",
+   "loc": "3:61:11",
+   "token": "تَعَالَوْا۟",
+   "heard": true
+  },
+  "{zodaAdu": {
+   "rank": 966,
+   "meaning": "bertambah",
+   "old": "ٱزْدَادُ",
+   "old_translit": "izdādu",
+   "new": "ٱزْدَادُوا۟",
+   "translit": "izdādū",
+   "loc": "3:90:7",
+   "token": "ٱزْدَادُوا۟",
+   "heard": true
+  },
+  ">agowayo": {
+   "rank": 986,
+   "meaning": "menyesatkan",
+   "old": "أَغْوَيْ",
+   "old_translit": "agwai",
+   "new": "أَغْوَيْنَآ",
+   "translit": "agwainā",
+   "loc": "28:63:9",
+   "token": "أَغْوَيْنَآ",
+   "heard": true
+  },
+  "Eajibu": {
+   "rank": 987,
+   "meaning": "heran",
+   "old": "عَجِبُ",
+   "old_translit": "‘ajibu",
+   "new": "تَعْجَبْ",
+   "translit": "ta‘jab",
+   "loc": "13:5:2",
+   "token": "تَعْجَبْ",
+   "heard": true
+  },
+  "{sotaDoEafu": {
+   "rank": 988,
+   "meaning": "dianggap lemah, ditindas",
+   "old": "ٱسْتَضْعَفُ",
+   "old_translit": "istaḍ‘afu",
+   "new": "ٱسْتُضْعِفُوا۟",
+   "translit": "ustuḍ‘ifū",
+   "loc": "7:75:8",
+   "token": "ٱسْتُضْعِفُوا۟",
+   "heard": true
+  },
+  "kiydu": {
+   "rank": 993,
+   "meaning": "menyusun siasat",
+   "old": "كِيدُ",
+   "old_translit": "kīdu",
+   "new": "كِدْنَا",
+   "translit": "kidnā",
+   "loc": "12:76:12",
+   "token": "كِدْنَا",
+   "heard": false
+  },
+  "ra`wadu": {
+   "rank": 999,
+   "meaning": "membujuk",
+   "old": "رَٰوَدُ",
+   "old_translit": "rāwadu",
+   "new": "تُرَٰوِدُ",
+   "translit": "turāwidu",
+   "loc": "12:30:7",
+   "token": "تُرَٰوِدُ",
+   "heard": true
+  },
+  "daAmu": {
+   "rank": 1051,
+   "meaning": "tetap, masih",
+   "old": "دَامُ",
+   "old_translit": "dāmu",
+   "new": "دَامَتِ",
+   "translit": "dāmati",
+   "loc": "11:107:4",
+   "token": "دَامَتِ",
+   "heard": true
+  },
+  "$aA^q~u": {
+   "rank": 1068,
+   "meaning": "menentang",
+   "old": "شَآقُّ",
+   "old_translit": "syāqqu",
+   "new": "شَآقُّوا۟",
+   "translit": "syāqqū",
+   "loc": "8:13:3",
+   "token": "شَآقُّوا۟",
+   "heard": true
+  },
+  "yataman~a": {
+   "rank": 1127,
+   "meaning": "mengharapkan",
+   "old": "يَتَمَنَّ",
+   "old_translit": "yatamanna",
+   "new": "تَمَنَّوْنَ",
+   "translit": "tamannauna",
+   "loc": "3:143:3",
+   "token": "تَمَنَّوْنَ",
+   "heard": false
+  },
+  ">aqoraDu": {
+   "rank": 1147,
+   "meaning": "meminjamkan",
+   "old": "أَقْرَضُ",
+   "old_translit": "aqraḍu",
+   "new": "يُقْرِضُ",
+   "translit": "yuqriḍu",
+   "loc": "2:245:4",
+   "token": "يُقْرِضُ",
+   "heard": true
+  },
+  "bal~ago": {
+   "rank": 1183,
+   "meaning": "menyampaikan",
+   "old": "بَلَّغْ",
+   "old_translit": "ballag",
+   "new": "بَلِّغْ",
+   "translit": "ballig",
+   "loc": "5:67:3",
+   "token": "بَلِّغْ",
+   "heard": true
+  },
+  "{ntaqamo": {
+   "rank": 1185,
+   "meaning": "membalas dengan hukuman",
+   "old": "ٱنتَقَمْ",
+   "old_translit": "intaqam",
+   "new": "ٱنتَقَمْنَا",
+   "translit": "intaqamnā",
+   "loc": "43:55:3",
+   "token": "ٱنتَقَمْنَا",
+   "heard": true
+  },
+  "qal~abu": {
+   "rank": 1189,
+   "meaning": "membolak-balikkan",
+   "old": "قَلَّبُ",
+   "old_translit": "qallabu",
+   "new": "يُقَلِّبُ",
+   "translit": "yuqallibu",
+   "loc": "18:42:4",
+   "token": "يُقَلِّبُ",
+   "heard": true
+  },
+  "Za`haru": {
+   "rank": 1206,
+   "meaning": "membantu",
+   "old": "ظَٰهَرُ",
+   "old_translit": "ẓāharu",
+   "new": "يُظَٰهِرُوا۟",
+   "translit": "yuẓāhirū",
+   "loc": "9:4:11",
+   "token": "يُظَٰهِرُوا۟",
+   "heard": false
+  },
+  "baAyaEo": {
+   "rank": 1209,
+   "meaning": "berjanji setia",
+   "old": "بَايَعْ",
+   "old_translit": "bāya‘",
+   "new": "يُبَايِعُونَ",
+   "translit": "yubāyi‘ūna",
+   "loc": "48:10:5",
+   "token": "يُبَايِعُونَ",
+   "heard": false
+  },
+  "$adado": {
+   "rank": 1214,
+   "meaning": "menguatkan",
+   "old": "شَدَدْ",
+   "old_translit": "syadad",
+   "new": "ٱشْدُدْ",
+   "translit": "usydud",
+   "loc": "20:31:1",
+   "token": "ٱشْدُدْ",
+   "heard": true
+  },
+  "faraqo": {
+   "rank": 1251,
+   "meaning": "memisahkan",
+   "old": "فَرَقْ",
+   "old_translit": "faraq",
+   "new": "فَرَقْنَا",
+   "translit": "faraqnā",
+   "loc": "2:50:2",
+   "token": "فَرَقْنَا",
+   "heard": true
+  },
+  "taEova": {
+   "rank": 1252,
+   "meaning": "berbuat kejahatan",
+   "old": "تَعْثَ",
+   "old_translit": "ta‘ṡa",
+   "new": "تَعْثَوْا۟",
+   "translit": "ta‘ṡau",
+   "loc": "2:60:25",
+   "token": "تَعْثَوْا۟",
+   "heard": true
+  },
+  ">avaAru": {
+   "rank": 1256,
+   "meaning": "menggerakkan",
+   "old": "أَثَارُ",
+   "old_translit": "aṡāru",
+   "new": "تُثِيرُ",
+   "translit": "tuṡīru",
+   "loc": "30:48:5",
+   "token": "فَتُثِيرُ",
+   "heard": false
+  },
+  "taTah~aro": {
+   "rank": 1274,
+   "meaning": "menyucikan diri",
+   "old": "تَطَهَّرْ",
+   "old_translit": "taṭahhar",
+   "new": "تَطَهَّرْنَ",
+   "translit": "taṭahharna",
+   "loc": "2:222:16",
+   "token": "تَطَهَّرْنَ",
+   "heard": true
+  },
+  "qabaDo": {
+   "rank": 1277,
+   "meaning": "menggenggam",
+   "old": "قَبَضْ",
+   "old_translit": "qabaḍ",
+   "new": "يَقْبِضُونَ",
+   "translit": "yaqbiḍūna",
+   "loc": "9:67:11",
+   "token": "وَيَقْبِضُونَ",
+   "heard": false
+  },
+  "TaEimu": {
+   "rank": 1279,
+   "meaning": "makan",
+   "old": "طَعِمُ",
+   "old_translit": "ṭa‘imu",
+   "new": "طَعِمُوٓا۟",
+   "translit": "ṭa‘imū",
+   "loc": "5:93:9",
+   "token": "طَعِمُوٓا۟",
+   "heard": true
+  },
+  "darasu": {
+   "rank": 1299,
+   "meaning": "mempelajari",
+   "old": "دَرَسُ",
+   "old_translit": "darasu",
+   "new": "دَرَسْتَ",
+   "translit": "darasta",
+   "loc": "6:105:5",
+   "token": "دَرَسْتَ",
+   "heard": true
+  },
+  "{EotaSamu": {
+   "rank": 1302,
+   "meaning": "berpegang teguh",
+   "old": "ٱعْتَصَمُ",
+   "old_translit": "i‘taṣamu",
+   "new": "يَعْتَصِم",
+   "translit": "ya‘taṣim",
+   "loc": "3:101:11",
+   "token": "يَعْتَصِم",
+   "heard": true
+  },
+  "dafaEo": {
+   "rank": 1310,
+   "meaning": "tolak",
+   "old": "دَفَعْ",
+   "old_translit": "dafa‘",
+   "new": "ٱدْفَعْ",
+   "translit": "idfa‘",
+   "loc": "23:96:1",
+   "token": "ٱدْفَعْ",
+   "heard": true
+  },
+  ">awoqadu": {
+   "rank": 1334,
+   "meaning": "menyalakan",
+   "old": "أَوْقَدُ",
+   "old_translit": "auqadu",
+   "new": "أَوْقَدُوا۟",
+   "translit": "auqadū",
+   "loc": "5:64:35",
+   "token": "أَوْقَدُوا۟",
+   "heard": true
+  },
+  "far~aT": {
+   "rank": 1336,
+   "meaning": "melalaikan",
+   "old": "فَرَّط",
+   "old_translit": "farraṭ",
+   "new": "فَرَّطْنَا",
+   "translit": "farraṭnā",
+   "loc": "6:31:16",
+   "token": "فَرَّطْنَا",
+   "heard": true
+  },
+  ">ajoramu": {
+   "rank": 1346,
+   "meaning": "berbuat dosa",
+   "old": "أَجْرَمُ",
+   "old_translit": "ajramu",
+   "new": "أَجْرَمُوا۟",
+   "translit": "ajramū",
+   "loc": "6:124:21",
+   "token": "أَجْرَمُوا۟",
+   "heard": true
+  },
+  "naSaHu": {
+   "rank": 1357,
+   "meaning": "menasihati",
+   "old": "نَصَحُ",
+   "old_translit": "naṣaḥu",
+   "new": "أَنصَحَ",
+   "translit": "anṣaḥa",
+   "loc": "11:34:7",
+   "token": "أَنصَحَ",
+   "heard": false
+  },
+  ">abolagu": {
+   "rank": 1361,
+   "meaning": "menyampaikan",
+   "old": "أَبْلَغُ",
+   "old_translit": "ablagu",
+   "new": "أَبْلَغُوا۟",
+   "translit": "ablagū",
+   "loc": "72:28:4",
+   "token": "أَبْلَغُوا۟",
+   "heard": false
+  },
+  "baTa$o": {
+   "rank": 1370,
+   "meaning": "menghantam dengan keras",
+   "old": "بَطَشْ",
+   "old_translit": "baṭasy",
+   "new": "بَطَشْتُم",
+   "translit": "baṭasytum",
+   "loc": "26:130:2",
+   "token": "بَطَشْتُم",
+   "heard": true
+  },
+  "xaAnu": {
+   "rank": 1372,
+   "meaning": "mengkhianati",
+   "old": "خَانُ",
+   "old_translit": "khānu",
+   "new": "خَانُوا۟",
+   "translit": "khānū",
+   "loc": "8:71:5",
+   "token": "خَانُوا۟",
+   "heard": true
+  },
+  ">asokan": {
+   "rank": 1401,
+   "meaning": "menempatkan",
+   "old": "أَسْكَن",
+   "old_translit": "askan",
+   "new": "أَسْكَنتُ",
+   "translit": "askantu",
+   "loc": "14:37:3",
+   "token": "أَسْكَنتُ",
+   "heard": true
+  },
+  "{sotaEiynu": {
+   "rank": 1432,
+   "meaning": "mohon pertolongan",
+   "old": "ٱسْتَعِينُ",
+   "old_translit": "ista‘īnu",
+   "new": "ٱسْتَعِينُوا۟",
+   "translit": "ista‘īnū",
+   "loc": "2:153:4",
+   "token": "ٱسْتَعِينُوا۟",
+   "heard": true
+  },
+  "wa`Eado": {
+   "rank": 1439,
+   "meaning": "menjanjikan waktu",
+   "old": "وَٰعَدْ",
+   "old_translit": "wā‘ad",
+   "new": "وَٰعَدْنَا",
+   "translit": "wā‘adnā",
+   "loc": "2:51:2",
+   "token": "وَٰعَدْنَا",
+   "heard": true
+  },
+  ">aqoraro": {
+   "rank": 1445,
+   "meaning": "mengakui",
+   "old": "أَقْرَرْ",
+   "old_translit": "aqrar",
+   "new": "أَقْرَرْتُمْ",
+   "translit": "aqrartum",
+   "loc": "2:84:13",
+   "token": "أَقْرَرْتُمْ",
+   "heard": true
+  },
+  "qaf~ayo": {
+   "rank": 1448,
+   "meaning": "susulkan",
+   "old": "قَفَّيْ",
+   "old_translit": "qaffai",
+   "new": "قَفَّيْنَا",
+   "translit": "qaffainā",
+   "loc": "57:27:2",
+   "token": "قَفَّيْنَا",
+   "heard": true
+  },
+  "haAtu": {
+   "rank": 1452,
+   "meaning": "kemukakanlah",
+   "old": "هَاتُ",
+   "old_translit": "hātu",
+   "new": "هَاتُوا۟",
+   "translit": "hātū",
+   "loc": "2:111:14",
+   "token": "هَاتُوا۟",
+   "heard": true
+  },
+  "na*aro": {
+   "rank": 1476,
+   "meaning": "bernazar",
+   "old": "نَذَرْ",
+   "old_translit": "nażar",
+   "new": "نَذَرْتُ",
+   "translit": "nażartu",
+   "loc": "3:35:7",
+   "token": "نَذَرْتُ",
+   "heard": true
+  },
+  "fa$ilo": {
+   "rank": 1491,
+   "meaning": "gentar",
+   "old": "فَشِلْ",
+   "old_translit": "fasyil",
+   "new": "فَشِلْتُمْ",
+   "translit": "fasyiltum",
+   "loc": "3:152:10",
+   "token": "فَشِلْتُمْ",
+   "heard": true
+  },
+  ">aSar~u": {
+   "rank": 1494,
+   "meaning": "terus bersikeras",
+   "old": "أَصَرُّ",
+   "old_translit": "aṣarru",
+   "new": "يُصِرُّ",
+   "translit": "yuṣirru",
+   "loc": "45:8:7",
+   "token": "يُصِرُّ",
+   "heard": true
+  },
+  "qut~ilu": {
+   "rank": 1531,
+   "meaning": "membunuh",
+   "old": "قُتِّلُ",
+   "old_translit": "quttilu",
+   "new": "يُقَتِّلُونَ",
+   "translit": "yuqattilūna",
+   "loc": "7:141:9",
+   "token": "يُقَتِّلُونَ",
+   "heard": false
+  },
+  "naqamu": {
+   "rank": 1536,
+   "meaning": "membenci",
+   "old": "نَقَمُ",
+   "old_translit": "naqamu",
+   "new": "تَنقِمُ",
+   "translit": "tanqimu",
+   "loc": "7:126:2",
+   "token": "تَنقِمُ",
+   "heard": true
+  },
+  "{qotarafo": {
+   "rank": 1553,
+   "meaning": "melakukan",
+   "old": "ٱقْتَرَفْ",
+   "old_translit": "iqtaraf",
+   "new": "يَقْتَرِفْ",
+   "translit": "yaqtarif",
+   "loc": "42:23:20",
+   "token": "يَقْتَرِفْ",
+   "heard": true
+  },
+  "Eamaru": {
+   "rank": 1582,
+   "meaning": "memakmurkan",
+   "old": "عَمَرُ",
+   "old_translit": "‘amaru",
+   "new": "يَعْمُرُ",
+   "translit": "ya‘muru",
+   "loc": "9:18:2",
+   "token": "يَعْمُرُ",
+   "heard": true
+  },
+  "{sotaHab~u": {
+   "rank": 1584,
+   "meaning": "lebih menyukai",
+   "old": "ٱسْتَحَبُّ",
+   "old_translit": "istaḥabbu",
+   "new": "ٱسْتَحَبُّوا۟",
+   "translit": "istaḥabbū",
+   "loc": "9:23:10",
+   "token": "ٱسْتَحَبُّوا۟",
+   "heard": true
+  },
+  ">ajomaEu": {
+   "rank": 1594,
+   "meaning": "bersepakat memutuskan",
+   "old": "أَجْمَعُ",
+   "old_translit": "ajma‘u",
+   "new": "أَجْمَعُوٓا۟",
+   "translit": "ajma‘ū",
+   "loc": "12:102:11",
+   "token": "أَجْمَعُوٓا۟",
+   "heard": true
+  },
+  "$aqu": {
+   "rank": 1608,
+   "meaning": "sengsara",
+   "old": "شَقُ",
+   "old_translit": "syaqu",
+   "new": "شَقُوا۟",
+   "translit": "syaqū",
+   "loc": "11:106:3",
+   "token": "شَقُوا۟",
+   "heard": true
+  },
+  ">aloHaqo": {
+   "rank": 1617,
+   "meaning": "gabungkan",
+   "old": "أَلْحَقْ",
+   "old_translit": "alḥaq",
+   "new": "أَلْحَقْتُم",
+   "translit": "alḥaqtum",
+   "loc": "34:27:4",
+   "token": "أَلْحَقْتُم",
+   "heard": true
+  },
+  "qanaTu": {
+   "rank": 1627,
+   "meaning": "berputus asa",
+   "old": "قَنَطُ",
+   "old_translit": "qanaṭu",
+   "new": "يَقْنَطُ",
+   "translit": "yaqnaṭu",
+   "loc": "15:56:3",
+   "token": "يَقْنَطُ",
+   "heard": true
+  },
+  "Hul~u": {
+   "rank": 1637,
+   "meaning": "dihiasi perhiasan",
+   "old": "حُلُّ",
+   "old_translit": "ḥullu",
+   "new": "حُلُّوٓا۟",
+   "translit": "ḥullū",
+   "loc": "76:21:6",
+   "token": "وَحُلُّوٓا۟",
+   "heard": true
+  },
+  "tana`jayo": {
+   "rank": 1681,
+   "meaning": "berbicara rahasia",
+   "old": "تَنَٰجَيْ",
+   "old_translit": "tanājai",
+   "new": "تَنَٰجَيْتُمْ",
+   "translit": "tanājaitum",
+   "loc": "58:9:5",
+   "token": "تَنَٰجَيْتُمْ",
+   "heard": true
+  },
+  "{sotafotaHu": {
+   "rank": 1710,
+   "meaning": "memohon kemenangan",
+   "old": "ٱسْتَفْتَحُ",
+   "old_translit": "istaftaḥu",
+   "new": "ٱسْتَفْتَحُوا۟",
+   "translit": "istaftaḥū",
+   "loc": "14:15:1",
+   "token": "وَٱسْتَفْتَحُوا۟",
+   "heard": true
+  },
+  "zulozilu": {
+   "rank": 1725,
+   "meaning": "diguncangkan",
+   "old": "زُلْزِلُ",
+   "old_translit": "zulzilu",
+   "new": "زُلْزِلَتِ",
+   "translit": "zulzilati",
+   "loc": "99:1:2",
+   "token": "زُلْزِلَتِ",
+   "heard": true
+  },
+  "faA^'u": {
+   "rank": 1731,
+   "meaning": "kembali",
+   "old": "فَآءُ",
+   "old_translit": "fā’u",
+   "new": "فَآءُو",
+   "translit": "fā’ū",
+   "loc": "2:226:9",
+   "token": "فَآءُو",
+   "heard": true
+  },
+  ">akonan": {
+   "rank": 1737,
+   "meaning": "menyembunyikan",
+   "old": "أَكْنَن",
+   "old_translit": "aknan",
+   "new": "أَكْنَنتُمْ",
+   "translit": "aknantum",
+   "loc": "2:235:11",
+   "token": "أَكْنَنتُمْ",
+   "heard": true
+  },
+  "kasawo": {
+   "rank": 1746,
+   "meaning": "membungkus",
+   "old": "كَسَوْ",
+   "old_translit": "kasau",
+   "new": "كَسَوْنَا",
+   "translit": "kasaunā",
+   "loc": "23:14:11",
+   "token": "فَكَسَوْنَا",
+   "heard": true
+  },
+  "tayam~amu": {
+   "rank": 1750,
+   "meaning": "sengaja mencari",
+   "old": "تَيَمَّمُ",
+   "old_translit": "tayammamu",
+   "new": "تَيَمَّمُوا۟",
+   "translit": "tayammamū",
+   "loc": "2:267:15",
+   "token": "تَيَمَّمُوا۟",
+   "heard": true
+  },
+  "yalo": {
+   "rank": 1771,
+   "meaning": "memutarbalikkan",
+   "old": "يَلْ",
+   "old_translit": "yal",
+   "new": "يَلْوُۥنَ",
+   "translit": "yalwūna",
+   "loc": "3:78:4",
+   "token": "يَلْوُۥنَ",
+   "heard": true
+  },
+  "Eani": {
+   "rank": 1775,
+   "meaning": "menderita kesusahan",
+   "old": "عَنِ",
+   "old_translit": "‘ani",
+   "new": "عَنِتُّمْ",
+   "translit": "‘anittum",
+   "loc": "3:118:14",
+   "token": "عَنِتُّمْ",
+   "heard": true
+  },
+  "{nfaD~u": {
+   "rank": 1784,
+   "meaning": "bubar",
+   "old": "ٱنفَضُّ",
+   "old_translit": "infaḍḍu",
+   "new": "ٱنفَضُّوٓا۟",
+   "translit": "infaḍḍū",
+   "loc": "62:11:6",
+   "token": "ٱنفَضُّوٓا۟",
+   "heard": true
+  },
+  "{mosaHu": {
+   "rank": 1807,
+   "meaning": "usap",
+   "old": "ٱمْسَحُ",
+   "old_translit": "imsaḥu",
+   "new": "ٱمْسَحُوا۟",
+   "translit": "imsaḥū",
+   "loc": "4:43:41",
+   "token": "فَٱمْسَحُوا۟",
+   "heard": true
+  },
+  "HaraSo": {
+   "rank": 1821,
+   "meaning": "sangat ingin",
+   "old": "حَرَصْ",
+   "old_translit": "ḥaraṣ",
+   "new": "حَرَصْتُمْ",
+   "translit": "ḥaraṣtum",
+   "loc": "4:129:8",
+   "token": "حَرَصْتُمْ",
+   "heard": true
+  },
+  "{sotankafu": {
+   "rank": 1824,
+   "meaning": "enggan karena sombong",
+   "old": "ٱسْتَنكَفُ",
+   "old_translit": "istankafu",
+   "new": "يَسْتَنكِفَ",
+   "translit": "yastankifa",
+   "loc": "4:172:2",
+   "token": "يَسْتَنكِفَ",
+   "heard": true
+  },
+  "Tarad": {
+   "rank": 1848,
+   "meaning": "mengusir",
+   "old": "طَرَد",
+   "old_translit": "ṭarad",
+   "new": "تَطْرُدِ",
+   "translit": "taṭrudi",
+   "loc": "6:52:2",
+   "token": "تَطْرُدِ",
+   "heard": true
+  },
+  "{sotakovaro": {
+   "rank": 1862,
+   "meaning": "memperoleh banyak",
+   "old": "ٱسْتَكْثَرْ",
+   "old_translit": "istakṡar",
+   "new": "ٱسْتَكْثَرْتُم",
+   "translit": "istakṡartum",
+   "loc": "6:128:7",
+   "token": "ٱسْتَكْثَرْتُم",
+   "heard": true
+  },
+  "saHaru": {
+   "rank": 1886,
+   "meaning": "menyihir",
+   "old": "سَحَرُ",
+   "old_translit": "saḥaru",
+   "new": "سَحَرُوٓا۟",
+   "translit": "saḥarū",
+   "loc": "7:116:5",
+   "token": "سَحَرُوٓا۟",
+   "heard": true
+  },
+  "{T~ay~aro": {
+   "rank": 1889,
+   "meaning": "menganggap pertanda sial",
+   "old": "ٱطَّيَّرْ",
+   "old_translit": "iṭṭayyar",
+   "new": "ٱطَّيَّرْنَا",
+   "translit": "iṭṭayyarnā",
+   "loc": "27:47:2",
+   "token": "ٱطَّيَّرْنَا",
+   "heard": true
+  },
+  "r~abaTo": {
+   "rank": 1899,
+   "meaning": "meneguhkan (hati)",
+   "old": "رَبَطْ",
+   "old_translit": "rabaṭ",
+   "new": "رَبَطْنَا",
+   "translit": "rabaṭnā",
+   "loc": "28:10:12",
+   "token": "رَّبَطْنَا",
+   "heard": true
+  },
+  "kanazo": {
+   "rank": 1907,
+   "meaning": "menimbun",
+   "old": "كَنَزْ",
+   "old_translit": "kanaz",
+   "new": "كَنَزْتُمْ",
+   "translit": "kanaztum",
+   "loc": "9:35:14",
+   "token": "كَنَزْتُمْ",
+   "heard": true
+  },
+  "{Eotarafu": {
+   "rank": 1920,
+   "meaning": "mengakui",
+   "old": "ٱعْتَرَفُ",
+   "old_translit": "i‘tarafu",
+   "new": "ٱعْتَرَفُوا۟",
+   "translit": "i‘tarafū",
+   "loc": "9:102:2",
+   "token": "ٱعْتَرَفُوا۟",
+   "heard": true
+  },
+  ">utorifu": {
+   "rank": 1942,
+   "meaning": "diberi kemewahan",
+   "old": "أُتْرِفُ",
+   "old_translit": "utrifu",
+   "new": "أُتْرِفُوا۟",
+   "translit": "utrifū",
+   "loc": "11:116:23",
+   "token": "أُتْرِفُوا۟",
+   "heard": true
+  },
+  "lumo": {
+   "rank": 1947,
+   "meaning": "mencela",
+   "old": "لُمْ",
+   "old_translit": "lum",
+   "new": "لُومُوٓا۟",
+   "translit": "lūmū",
+   "loc": "14:22:26",
+   "token": "وَلُومُوٓا۟",
+   "heard": false
+  },
+  "maHawo": {
+   "rank": 1967,
+   "meaning": "menghapus",
+   "old": "مَحَوْ",
+   "old_translit": "maḥau",
+   "new": "مَحَوْنَآ",
+   "translit": "maḥaunā",
+   "loc": "17:12:5",
+   "token": "فَمَحَوْنَآ",
+   "heard": true
+  },
+  "w~azanu": {
+   "rank": 1988,
+   "meaning": "menimbang",
+   "old": "وَزَنُ",
+   "old_translit": "wazanu",
+   "new": "زِنُوا۟",
+   "translit": "zinū",
+   "loc": "17:35:5",
+   "token": "وَزِنُوا۟",
+   "heard": false
+  },
+  "Zal~alo": {
+   "rank": 2104,
+   "meaning": "menaungi",
+   "old": "ظَلَّلْ",
+   "old_translit": "ẓallal",
+   "new": "ظَلَّلْنَا",
+   "translit": "ẓallalnā",
+   "loc": "2:57:1",
+   "token": "وَظَلَّلْنَا",
+   "heard": true
+  },
+  ">akomalo": {
+   "rank": 2129,
+   "meaning": "menyempurnakan",
+   "old": "أَكْمَلْ",
+   "old_translit": "akmal",
+   "new": "أَكْمَلْتُ",
+   "translit": "akmaltu",
+   "loc": "5:3:41",
+   "token": "أَكْمَلْتُ",
+   "heard": true
+  },
+  ">uHoSiru": {
+   "rank": 2137,
+   "meaning": "terhalang",
+   "old": "أُحْصِرُ",
+   "old_translit": "uḥṣiru",
+   "new": "أُحْصِرْتُمْ",
+   "translit": "uḥṣirtum",
+   "loc": "2:196:6",
+   "token": "أُحْصِرْتُمْ",
+   "heard": true
+  },
+  "zalalo": {
+   "rank": 2145,
+   "meaning": "tergelincir",
+   "old": "زَلَلْ",
+   "old_translit": "zalal",
+   "new": "زَلَلْتُم",
+   "translit": "zalaltum",
+   "loc": "2:209:2",
+   "token": "زَلَلْتُم",
+   "heard": true
+  },
+  "{sota$ohidu": {
+   "rank": 2184,
+   "meaning": "mengambil saksi",
+   "old": "ٱسْتَشْهِدُ",
+   "old_translit": "istasyhidu",
+   "new": "ٱسْتَشْهِدُوا۟",
+   "translit": "istasyhidū",
+   "loc": "2:282:52",
+   "token": "وَٱسْتَشْهِدُوا۟",
+   "heard": true
+  },
+  ">axoTa>o": {
+   "rank": 2188,
+   "meaning": "berbuat salah",
+   "old": "أَخْطَأْ",
+   "old_translit": "akhṭa’",
+   "new": "أَخْطَأْنَا",
+   "translit": "akhṭa’nā",
+   "loc": "2:286:19",
+   "token": "أَخْطَأْنَا",
+   "heard": true
+  },
+  "EaD~u": {
+   "rank": 2206,
+   "meaning": "menggigit",
+   "old": "عَضُّ",
+   "old_translit": "‘aḍḍu",
+   "new": "عَضُّوا۟",
+   "translit": "‘aḍḍū",
+   "loc": "3:119:15",
+   "token": "عَضُّوا۟",
+   "heard": true
+  },
+  "{sotakaAnu": {
+   "rank": 2213,
+   "meaning": "tunduk",
+   "old": "ٱسْتَكَانُ",
+   "old_translit": "istakānu",
+   "new": "ٱسْتَكَانُوا۟",
+   "translit": "istakānū",
+   "loc": "3:146:18",
+   "token": "ٱسْتَكَانُوا۟",
+   "heard": true
+  },
+  "lin": {
+   "rank": 2217,
+   "meaning": "berlaku lemah lembut",
+   "old": "لِن",
+   "old_translit": "lin",
+   "new": "لِنتَ",
+   "translit": "linta",
+   "loc": "3:159:5",
+   "token": "لِنتَ",
+   "heard": true
+  },
+  "naAfaqu": {
+   "rank": 2218,
+   "meaning": "berbuat munafik",
+   "old": "نَافَقُ",
+   "old_translit": "nāfaqu",
+   "new": "نَافَقُوا۟",
+   "translit": "nāfaqū",
+   "loc": "3:167:3",
+   "token": "نَافَقُوا۟",
+   "heard": true
+  },
+  ">axolaSu": {
+   "rank": 2265,
+   "meaning": "memurnikan dengan tulus",
+   "old": "أَخْلَصُ",
+   "old_translit": "akhlaṣu",
+   "new": "أَخْلَصُوا۟",
+   "translit": "akhlaṣū",
+   "loc": "4:146:7",
+   "token": "وَأَخْلَصُوا۟",
+   "heard": true
+  },
+  "taEaAwanu": {
+   "rank": 2271,
+   "meaning": "tolong-menolong",
+   "old": "تَعَاوَنُ",
+   "old_translit": "ta‘āwanu",
+   "new": "تَعَاوَنُوا۟",
+   "translit": "ta‘āwanū",
+   "loc": "5:2:43",
+   "token": "تَعَاوَنُوا۟",
+   "heard": true
+  },
+  ">agorayo": {
+   "rank": 2275,
+   "meaning": "membangkitkan, menghasut",
+   "old": "أَغْرَيْ",
+   "old_translit": "agrai",
+   "new": "أَغْرَيْنَا",
+   "translit": "agrainā",
+   "loc": "5:14:13",
+   "token": "فَأَغْرَيْنَا",
+   "heard": true
+  },
+  "Sam~u": {
+   "rank": 2285,
+   "meaning": "menjadi tuli",
+   "old": "صَمُّ",
+   "old_translit": "ṣammu",
+   "new": "صَمُّوا۟",
+   "translit": "ṣammū",
+   "loc": "5:71:6",
+   "token": "وَصَمُّوا۟",
+   "heard": true
+  },
+  ">ubosilu": {
+   "rank": 2302,
+   "meaning": "dijerumuskan ke kebinasaan",
+   "old": "أُبْسِلُ",
+   "old_translit": "ubsilu",
+   "new": "تُبْسَلَ",
+   "translit": "tubsala",
+   "loc": "6:70:13",
+   "token": "تُبْسَلَ",
+   "heard": true
+  },
+  "waj~aho": {
+   "rank": 2303,
+   "meaning": "mengarahkan",
+   "old": "وَجَّهْ",
+   "old_translit": "wajjah",
+   "new": "وَجَّهْتُ",
+   "translit": "wajjahtu",
+   "loc": "6:79:2",
+   "token": "وَجَّهْتُ",
+   "heard": true
+  },
+  "yaxoSifa": {
+   "rank": 2330,
+   "meaning": "menempelkan",
+   "old": "يَخْصِفَ",
+   "old_translit": "yakhṣifa",
+   "new": "يَخْصِفَانِ",
+   "translit": "yakhṣifāni",
+   "loc": "7:22:10",
+   "token": "يَخْصِفَانِ",
+   "heard": true
+  },
+  ">anSitu": {
+   "rank": 2362,
+   "meaning": "diam menyimak",
+   "old": "أَنصِتُ",
+   "old_translit": "anṣitu",
+   "new": "أَنصِتُوا۟",
+   "translit": "anṣitū",
+   "loc": "46:29:12",
+   "token": "أَنصِتُوا۟",
+   "heard": true
+  },
+  "ganimo": {
+   "rank": 2366,
+   "meaning": "memperoleh rampasan",
+   "old": "غَنِمْ",
+   "old_translit": "ganim",
+   "new": "غَنِمْتُم",
+   "translit": "ganimtum",
+   "loc": "8:41:3",
+   "token": "غَنِمْتُم",
+   "heard": true
+  },
+  "janaHu": {
+   "rank": 2371,
+   "meaning": "condong",
+   "old": "جَنَحُ",
+   "old_translit": "janaḥu",
+   "new": "جَنَحُوا۟",
+   "translit": "janaḥū",
+   "loc": "8:61:2",
+   "token": "جَنَحُوا۟",
+   "heard": true
+  },
+  ">avoxan": {
+   "rank": 2373,
+   "meaning": "melumpuhkan musuh",
+   "old": "أَثْخَن",
+   "old_translit": "aṡkhan",
+   "new": "يُثْخِنَ",
+   "translit": "yuṡkhina",
+   "loc": "8:67:9",
+   "token": "يُثْخِنَ",
+   "heard": true
+  },
+  ">axobatu": {
+   "rank": 2405,
+   "meaning": "merendahkan diri",
+   "old": "أَخْبَتُ",
+   "old_translit": "akhbatu",
+   "new": "أَخْبَتُوٓا۟",
+   "translit": "akhbatū",
+   "loc": "11:23:6",
+   "token": "وَأَخْبَتُوٓا۟",
+   "heard": true
+  },
+  ">akovaru": {
+   "rank": 2407,
+   "meaning": "memperbanyak",
+   "old": "أَكْثَرُ",
+   "old_translit": "akṡaru",
+   "new": "أَكْثَرْتَ",
+   "translit": "akṡarta",
+   "loc": "11:32:5",
+   "token": "فَأَكْثَرْتَ",
+   "heard": true
+  },
+  "qadimo": {
+   "rank": 2423,
+   "meaning": "berjalan di depan",
+   "old": "قَدِمْ",
+   "old_translit": "qadim",
+   "new": "يَقْدُمُ",
+   "translit": "yaqdumu",
+   "loc": "11:98:1",
+   "token": "يَقْدُمُ",
+   "heard": true
+  },
+  "{kotaAlu": {
+   "rank": 2452,
+   "meaning": "menerima takaran",
+   "old": "ٱكْتَالُ",
+   "old_translit": "iktālu",
+   "new": "ٱكْتَالُوا۟",
+   "translit": "iktālū",
+   "loc": "83:2:3",
+   "token": "ٱكْتَالُوا۟",
+   "heard": true
+  },
+  "tab~aro": {
+   "rank": 2498,
+   "meaning": "menghancurkan",
+   "old": "تَبَّرْ",
+   "old_translit": "tabbar",
+   "new": "تَبَّرْنَا",
+   "translit": "tabbarnā",
+   "loc": "25:39:6",
+   "token": "تَبَّرْنَا",
+   "heard": true
+  },
+  "kar~amo": {
+   "rank": 2513,
+   "meaning": "memuliakan",
+   "old": "كَرَّمْ",
+   "old_translit": "karram",
+   "new": "كَرَّمْتَ",
+   "translit": "karramta",
+   "loc": "17:62:5",
+   "token": "كَرَّمْتَ",
+   "heard": true
+  },
+  "{jotamaEu": {
+   "rank": 2517,
+   "meaning": "berkumpul",
+   "old": "ٱجْتَمَعُ",
+   "old_translit": "ijtama‘u",
+   "new": "ٱجْتَمَعَتِ",
+   "translit": "ijtama‘ati",
+   "loc": "17:88:3",
+   "token": "ٱجْتَمَعَتِ",
+   "heard": true
+  },
+  "l~aj~u": {
+   "rank": 2613,
+   "meaning": "terus-menerus",
+   "old": "لَجُّ",
+   "old_translit": "lajju",
+   "new": "لَجُّوا۟",
+   "translit": "lajjū",
+   "loc": "67:21:9",
+   "token": "لَّجُّوا۟",
+   "heard": true
+  },
+  "{jolidu": {
+   "rank": 2615,
+   "meaning": "deralah",
+   "old": "ٱجْلِدُ",
+   "old_translit": "ijlidu",
+   "new": "ٱجْلِدُوا۟",
+   "translit": "ijlidū",
+   "loc": "24:2:3",
+   "token": "فَٱجْلِدُوا۟",
+   "heard": true
+  },
+  "rat~alo": {
+   "rank": 2635,
+   "meaning": "membaca perlahan",
+   "old": "رَتَّلْ",
+   "old_translit": "rattal",
+   "new": "رَتِّلِ",
+   "translit": "rattili",
+   "loc": "73:4:4",
+   "token": "وَرَتِّلِ",
+   "heard": true
+  },
+  "{sota_#ojaro": {
+   "rank": 2668,
+   "meaning": "mengupah",
+   "old": "ٱسْتَـْٔجَرْ",
+   "old_translit": "ista’jar",
+   "new": "ٱسْتَـْٔجَرْتَ",
+   "translit": "ista’jarta",
+   "loc": "28:26:8",
+   "token": "ٱسْتَـْٔجَرْتَ",
+   "heard": false
+  },
+  "$aqaqo": {
+   "rank": 2670,
+   "meaning": "membelah",
+   "old": "شَقَقْ",
+   "old_translit": "syaqaq",
+   "new": "شَقَقْنَا",
+   "translit": "syaqaqnā",
+   "loc": "80:26:2",
+   "token": "شَقَقْنَا",
+   "heard": true
+  },
+  ">a$ofaqo": {
+   "rank": 2691,
+   "meaning": "takut",
+   "old": "أَشْفَقْ",
+   "old_translit": "asyfaq",
+   "new": "أَشْفَقْنَ",
+   "translit": "asyfaqna",
+   "loc": "33:72:11",
+   "token": "وَأَشْفَقْنَ",
+   "heard": true
+  },
+  "qay~aDo": {
+   "rank": 2730,
+   "meaning": "menetapkan",
+   "old": "قَيَّضْ",
+   "old_translit": "qayyaḍ",
+   "new": "نُقَيِّضْ",
+   "translit": "nuqayyiḍ",
+   "loc": "43:36:6",
+   "token": "نُقَيِّضْ",
+   "heard": true
+  },
+  "qasamo": {
+   "rank": 2735,
+   "meaning": "membagi-bagi",
+   "old": "قَسَمْ",
+   "old_translit": "qasam",
+   "new": "قَسَمْنَا",
+   "translit": "qasamnā",
+   "loc": "43:32:6",
+   "token": "قَسَمْنَا",
+   "heard": true
+  },
+  "Eayiy": {
+   "rank": 2742,
+   "meaning": "letih",
+   "old": "عَيِي",
+   "old_translit": "‘ayī",
+   "new": "يَعْىَ",
+   "translit": "ya‘ya",
+   "loc": "46:33:10",
+   "token": "يَعْىَ",
+   "heard": true
+  },
+  "farago": {
+   "rank": 2779,
+   "meaning": "selesai",
+   "old": "فَرَغْ",
+   "old_translit": "farag",
+   "new": "فَرَغْتَ",
+   "translit": "faragta",
+   "loc": "94:7:2",
+   "token": "فَرَغْتَ",
+   "heard": true
+  },
+  "yatamaA^s~a": {
+   "rank": 2788,
+   "meaning": "bersentuhan",
+   "old": "يَتَمَآسَّ",
+   "old_translit": "yatamāssa",
+   "new": "يَتَمَآسَّا",
+   "translit": "yatamāssā",
+   "loc": "58:3:14",
+   "token": "يَتَمَآسَّا",
+   "heard": true
+  },
+  "{n$uzu": {
+   "rank": 2792,
+   "meaning": "berdirilah",
+   "old": "ٱنشُزُ",
+   "old_translit": "unsyuzu",
+   "new": "ٱنشُزُوا۟",
+   "translit": "unsyuzū",
+   "loc": "58:11:16",
+   "token": "ٱنشُزُوا۟",
+   "heard": true
+  },
+  "{d~a`ra`#o": {
+   "rank": 2861,
+   "meaning": "saling menuduh",
+   "old": "ٱدَّٰرَْٰٔ",
+   "old_translit": "iddārā’",
+   "new": "ٱدَّٰرَْٰٔتُمْ",
+   "translit": "iddāra’tum",
+   "loc": "2:72:4",
+   "token": "فَٱدَّٰرَْٰٔتُمْ",
+   "heard": true
+  },
+  ">u$oribu": {
+   "rank": 2865,
+   "meaning": "diresapkan",
+   "old": "أُشْرِبُ",
+   "old_translit": "usyribu",
+   "new": "أُشْرِبُوا۟",
+   "translit": "usyribū",
+   "loc": "2:93:15",
+   "token": "وَأُشْرِبُوا۟",
+   "heard": true
+  },
+  "tazaw~adu": {
+   "rank": 2904,
+   "meaning": "membawa bekal",
+   "old": "تَزَوَّدُ",
+   "old_translit": "tazawwadu",
+   "new": "تَزَوَّدُوا۟",
+   "translit": "tazawwadū",
+   "loc": "2:197:22",
+   "token": "وَتَزَوَّدُوا۟",
+   "heard": true
+  },
+  "yaTohuro": {
+   "rank": 2913,
+   "meaning": "suci",
+   "old": "يَطْهُرْ",
+   "old_translit": "yaṭhur",
+   "new": "يَطْهُرْنَ",
+   "translit": "yaṭhurna",
+   "loc": "2:222:14",
+   "token": "يَطْهُرْنَ",
+   "heard": true
+  },
+  "yataraAjaEa": {
+   "rank": 2921,
+   "meaning": "kembali (bersatu)",
+   "old": "يَتَرَاجَعَ",
+   "old_translit": "yatarāja‘a",
+   "new": "يَتَرَاجَعَآ",
+   "translit": "yatarāja‘ā",
+   "loc": "2:230:18",
+   "token": "يَتَرَاجَعَآ",
+   "heard": true
+  },
+  "yuroDiEo": {
+   "rank": 2923,
+   "meaning": "menyusui",
+   "old": "يُرْضِعْ",
+   "old_translit": "yurḍi‘",
+   "new": "يُرْضِعْنَ",
+   "translit": "yurḍi‘na",
+   "loc": "2:233:2",
+   "token": "يُرْضِعْنَ",
+   "heard": true
+  },
+  "Ear~aDo": {
+   "rank": 2927,
+   "meaning": "menyindir",
+   "old": "عَرَّضْ",
+   "old_translit": "‘arraḍ",
+   "new": "عَرَّضْتُم",
+   "translit": "‘arraḍtum",
+   "loc": "2:235:5",
+   "token": "عَرَّضْتُم",
+   "heard": true
+  },
+  "tadaAyan": {
+   "rank": 2953,
+   "meaning": "berutang",
+   "old": "تَدَايَن",
+   "old_translit": "tadāyan",
+   "new": "تَدَايَنتُم",
+   "translit": "tadāyantum",
+   "loc": "2:282:5",
+   "token": "تَدَايَنتُم",
+   "heard": true
+  },
+  "tabaAyaEo": {
+   "rank": 2955,
+   "meaning": "berjual beli",
+   "old": "تَبَايَعْ",
+   "old_translit": "tabāya‘",
+   "new": "تَبَايَعْتُمْ",
+   "translit": "tabāya‘tum",
+   "loc": "2:282:110",
+   "token": "تَبَايَعْتُمْ",
+   "heard": true
+  },
+  "SaAbiru": {
+   "rank": 3013,
+   "meaning": "kuatkan kesabaran",
+   "old": "صَابِرُ",
+   "old_translit": "ṣābiru",
+   "new": "صَابِرُوا۟",
+   "translit": "ṣābirū",
+   "loc": "3:200:5",
+   "token": "وَصَابِرُوا۟",
+   "heard": true
+  },
+  "raAbiTu": {
+   "rank": 3014,
+   "meaning": "tetap bersiaga",
+   "old": "رَابِطُ",
+   "old_translit": "rābiṭu",
+   "new": "رَابِطُوا۟",
+   "translit": "rābiṭū",
+   "loc": "3:200:6",
+   "token": "وَرَابِطُوا۟",
+   "heard": true
+  },
+  ">a*aAEu": {
+   "rank": 3052,
+   "meaning": "menyiarkan",
+   "old": "أَذَاعُ",
+   "old_translit": "ażā‘u",
+   "new": "أَذَاعُوا۟",
+   "translit": "ażā‘ū",
+   "loc": "4:83:8",
+   "token": "أَذَاعُوا۟",
+   "heard": true
+  },
+  "{SoTaAdu": {
+   "rank": 3075,
+   "meaning": "berburu",
+   "old": "ٱصْطَادُ",
+   "old_translit": "iṣṭādu",
+   "new": "ٱصْطَادُوا۟",
+   "translit": "iṣṭādū",
+   "loc": "5:2:26",
+   "token": "فَٱصْطَادُوا۟",
+   "heard": true
+  },
+  "*ak~ayo": {
+   "rank": 3081,
+   "meaning": "menyembelih",
+   "old": "ذَكَّيْ",
+   "old_translit": "żakkai",
+   "new": "ذَكَّيْتُمْ",
+   "translit": "żakkaitum",
+   "loc": "5:3:21",
+   "token": "ذَكَّيْتُمْ",
+   "heard": true
+  },
+  "{gosilu": {
+   "rank": 3086,
+   "meaning": "basuh",
+   "old": "ٱغْسِلُ",
+   "old_translit": "igsilu",
+   "new": "ٱغْسِلُوا۟",
+   "translit": "igsilū",
+   "loc": "5:6:8",
+   "token": "فَٱغْسِلُوا۟",
+   "heard": true
+  },
+  "Eajazo": {
+   "rank": 3098,
+   "meaning": "tidak mampu",
+   "old": "عَجَزْ",
+   "old_translit": "‘ajaz",
+   "new": "عَجَزْتُ",
+   "translit": "‘ajaztu",
+   "loc": "5:31:14",
+   "token": "أَعَجَزْتُ",
+   "heard": true
+  },
+  "yunfa": {
+   "rank": 3100,
+   "meaning": "diasingkan",
+   "old": "يُنفَ",
+   "old_translit": "yunfa",
+   "new": "يُنفَوْا۟",
+   "translit": "yunfau",
+   "loc": "5:33:22",
+   "token": "يُنفَوْا۟",
+   "heard": true
+  },
+  "{sotuHofiZu": {
+   "rank": 3103,
+   "meaning": "dipercaya memelihara",
+   "old": "ٱسْتُحْفِظُ",
+   "old_translit": "ustuḥfiẓu",
+   "new": "ٱسْتُحْفِظُوا۟",
+   "translit": "ustuḥfiẓū",
+   "loc": "5:44:17",
+   "token": "ٱسْتُحْفِظُوا۟",
+   "heard": true
+  },
+  "yatanaAha": {
+   "rank": 3112,
+   "meaning": "saling mencegah",
+   "old": "يَتَنَاهَ",
+   "old_translit": "yatanāha",
+   "new": "يَتَنَاهَوْنَ",
+   "translit": "yatanāhauna",
+   "loc": "5:79:3",
+   "token": "يَتَنَاهَوْنَ",
+   "heard": true
+  },
+  "Eaq~ad": {
+   "rank": 3114,
+   "meaning": "sengaja (bersumpah)",
+   "old": "عَقَّد",
+   "old_translit": "‘aqqad",
+   "new": "عَقَّدتُّمُ",
+   "translit": "‘aqqattumu",
+   "loc": "5:89:10",
+   "token": "عَقَّدتُّمُ",
+   "heard": true
+  },
+  "taDar~aEu": {
+   "rank": 3129,
+   "meaning": "merendahkan diri",
+   "old": "تَضَرَّعُ",
+   "old_translit": "taḍarra‘u",
+   "new": "تَضَرَّعُوا۟",
+   "translit": "taḍarra‘ū",
+   "loc": "6:43:5",
+   "token": "تَضَرَّعُوا۟",
+   "heard": true
+  },
+  "jaraHo": {
+   "rank": 3135,
+   "meaning": "kamu kerjakan",
+   "old": "جَرَحْ",
+   "old_translit": "jaraḥ",
+   "new": "جَرَحْتُم",
+   "translit": "jaraḥtum",
+   "loc": "6:60:7",
+   "token": "جَرَحْتُم",
+   "heard": true
+  },
+  "nataqo": {
+   "rank": 3212,
+   "meaning": "mengangkat",
+   "old": "نَتَقْ",
+   "old_translit": "nataq",
+   "new": "نَتَقْنَا",
+   "translit": "nataqnā",
+   "loc": "7:171:2",
+   "token": "نَتَقْنَا",
+   "heard": true
+  },
+  "tawaAEad": {
+   "rank": 3233,
+   "meaning": "saling berjanji",
+   "old": "تَوَاعَد",
+   "old_translit": "tawā‘ad",
+   "new": "تَوَاعَدتُّمْ",
+   "translit": "tawā‘attum",
+   "loc": "8:42:12",
+   "token": "تَوَاعَدتُّمْ",
+   "heard": true
+  },
+  "{vobutu": {
+   "rank": 3235,
+   "meaning": "berteguh hati",
+   "old": "ٱثْبُتُ",
+   "old_translit": "uṡbutu",
+   "new": "ٱثْبُتُوا۟",
+   "translit": "uṡbutū",
+   "loc": "8:45:7",
+   "token": "فَٱثْبُتُوا۟",
+   "heard": true
+  },
+  "siyHu": {
+   "rank": 3244,
+   "meaning": "berjalanlah bebas",
+   "old": "سِيحُ",
+   "old_translit": "sīḥu",
+   "new": "سِيحُوا۟",
+   "translit": "sīḥū",
+   "loc": "9:2:1",
+   "token": "فَسِيحُوا۟",
+   "heard": true
+  },
+  "xal~u": {
+   "rank": 3249,
+   "meaning": "biarkan pergi",
+   "old": "خَلُّ",
+   "old_translit": "khallu",
+   "new": "خَلُّوا۟",
+   "translit": "khallū",
+   "loc": "9:5:21",
+   "token": "فَخَلُّوا۟",
+   "heard": true
+  },
+  "TaEanu": {
+   "rank": 3252,
+   "meaning": "mencerca",
+   "old": "طَعَنُ",
+   "old_translit": "ṭa‘anu",
+   "new": "طَعَنُوا۟",
+   "translit": "ṭa‘anū",
+   "loc": "9:12:7",
+   "token": "وَطَعَنُوا۟",
+   "heard": true
+  },
+  "{v~aAqalo": {
+   "rank": 3270,
+   "meaning": "merasa berat",
+   "old": "ٱثَّاقَلْ",
+   "old_translit": "iṡṡāqal",
+   "new": "ٱثَّاقَلْتُمْ",
+   "translit": "iṡṡāqaltum",
+   "loc": "9:38:13",
+   "token": "ٱثَّاقَلْتُمْ",
+   "heard": true
+  },
+  ">awoDaEu": {
+   "rank": 3279,
+   "meaning": "bergegas maju",
+   "old": "أَوْضَعُ",
+   "old_translit": "auḍa‘u",
+   "new": "أَوْضَعُوا۟",
+   "translit": "auḍa‘ū",
+   "loc": "9:47:8",
+   "token": "وَلَأَوْضَعُوا۟",
+   "heard": true
+  },
+  "maradu": {
+   "rank": 3296,
+   "meaning": "bersikukuh",
+   "old": "مَرَدُ",
+   "old_translit": "maradu",
+   "new": "مَرَدُوا۟",
+   "translit": "maradū",
+   "loc": "9:101:9",
+   "token": "مَرَدُوا۟",
+   "heard": true
+  },
+  "xalaTu": {
+   "rank": 3297,
+   "meaning": "mencampuradukkan",
+   "old": "خَلَطُ",
+   "old_translit": "khalaṭu",
+   "new": "خَلَطُوا۟",
+   "translit": "khalaṭū",
+   "loc": "9:102:4",
+   "token": "خَلَطُوا۟",
+   "heard": true
+  },
+  "xul~ifu": {
+   "rank": 3313,
+   "meaning": "ditinggalkan",
+   "old": "خُلِّفُ",
+   "old_translit": "khullifu",
+   "new": "خُلِّفُوا۟",
+   "translit": "khullifū",
+   "loc": "9:118:4",
+   "token": "خُلِّفُوا۟",
+   "heard": true
+  },
+  "{nSarafu": {
+   "rank": 3323,
+   "meaning": "pergi",
+   "old": "ٱنصَرَفُ",
+   "old_translit": "inṣarafu",
+   "new": "ٱنصَرَفُوا۟",
+   "translit": "inṣarafū",
+   "loc": "9:127:14",
+   "token": "ٱنصَرَفُوا۟",
+   "heard": true
+  },
+  "zay~alo": {
+   "rank": 3328,
+   "meaning": "memisahkan",
+   "old": "زَيَّلْ",
+   "old_translit": "zayyal",
+   "new": "زَيَّلْنَا",
+   "translit": "zayyalnā",
+   "loc": "10:28:11",
+   "token": "فَزَيَّلْنَا",
+   "heard": true
+  },
+  "{bolaEi": {
+   "rank": 3351,
+   "meaning": "telan",
+   "old": "ٱبْلَعِ",
+   "old_translit": "ibla‘i",
+   "new": "ٱبْلَعِى",
+   "translit": "ibla‘ī",
+   "loc": "11:44:3",
+   "token": "ٱبْلَعِى",
+   "heard": true
+  },
+  ">aqoliEi": {
+   "rank": 3352,
+   "meaning": "berhentilah",
+   "old": "أَقْلِعِ",
+   "old_translit": "aqli‘i",
+   "new": "أَقْلِعِى",
+   "translit": "aqli‘ī",
+   "loc": "11:44:6",
+   "token": "أَقْلِعِى",
+   "heard": true
+  },
+  "suEidu": {
+   "rank": 3372,
+   "meaning": "berbahagia",
+   "old": "سُعِدُ",
+   "old_translit": "su‘idu",
+   "new": "سُعِدُوا۟",
+   "translit": "su‘idū",
+   "loc": "11:108:3",
+   "token": "سُعِدُوا۟",
+   "heard": true
+  },
+  "HaSad": {
+   "rank": 3396,
+   "meaning": "menuai",
+   "old": "حَصَد",
+   "old_translit": "ḥaṣad",
+   "new": "حَصَدتُّمْ",
+   "translit": "ḥaṣattum",
+   "loc": "12:47:7",
+   "token": "حَصَدتُّمْ",
+   "heard": true
+  },
+  "xalaSu": {
+   "rank": 3405,
+   "meaning": "menyendiri",
+   "old": "خَلَصُ",
+   "old_translit": "khalaṣu",
+   "new": "خَلَصُوا۟",
+   "translit": "khalaṣū",
+   "loc": "12:80:4",
+   "token": "خَلَصُوا۟",
+   "heard": true
+  },
+  "taHas~asu": {
+   "rank": 3410,
+   "meaning": "mencari kabar",
+   "old": "تَحَسَّسُ",
+   "old_translit": "taḥassasu",
+   "new": "تَحَسَّسُوا۟",
+   "translit": "taḥassasū",
+   "loc": "12:87:3",
+   "token": "فَتَحَسَّسُوا۟",
+   "heard": true
+  },
+  "Sud~u": {
+   "rank": 3428,
+   "meaning": "dihalangi",
+   "old": "صُدُّ",
+   "old_translit": "ṣuddu",
+   "new": "صُدُّوا۟",
+   "translit": "ṣuddū",
+   "loc": "13:33:30",
+   "token": "وَصُدُّوا۟",
+   "heard": true
+  },
+  "jaziEo": {
+   "rank": 3436,
+   "meaning": "mengeluh",
+   "old": "جَزِعْ",
+   "old_translit": "jazi‘",
+   "new": "جَزِعْنَآ",
+   "translit": "jazi‘nā",
+   "loc": "14:21:28",
+   "token": "أَجَزِعْنَآ",
+   "heard": true
+  },
+  "jaAsu": {
+   "rank": 3503,
+   "meaning": "menjelajah",
+   "old": "جَاسُ",
+   "old_translit": "jāsu",
+   "new": "جَاسُوا۟",
+   "translit": "jāsū",
+   "loc": "17:5:12",
+   "token": "فَجَاسُوا۟",
+   "heard": true
+  },
+  ">aEovaro": {
+   "rank": 3565,
+   "meaning": "memperlihatkan",
+   "old": "أَعْثَرْ",
+   "old_translit": "a‘ṡar",
+   "new": "أَعْثَرْنَا",
+   "translit": "a‘ṡarnā",
+   "loc": "18:21:2",
+   "token": "أَعْثَرْنَا",
+   "heard": true
+  },
+  ">agofalo": {
+   "rank": 3570,
+   "meaning": "melalaikan",
+   "old": "أَغْفَلْ",
+   "old_translit": "agfal",
+   "new": "أَغْفَلْنَا",
+   "translit": "agfalnā",
+   "loc": "18:28:22",
+   "token": "أَغْفَلْنَا",
+   "heard": true
+  },
+  "huz~i": {
+   "rank": 3625,
+   "meaning": "goyangkan",
+   "old": "هُزِّ",
+   "old_translit": "huzzi",
+   "new": "هُزِّىٓ",
+   "translit": "huzzī",
+   "loc": "19:25:1",
+   "token": "وَهُزِّىٓ",
+   "heard": true
+  },
+  "taniya": {
+   "rank": 3670,
+   "meaning": "lalai",
+   "old": "تَنِيَ",
+   "old_translit": "taniya",
+   "new": "تَنِيَا",
+   "translit": "taniyā",
+   "loc": "20:42:6",
+   "token": "تَنِيَا",
+   "heard": true
+  },
+  "qaSamo": {
+   "rank": 3702,
+   "meaning": "menghancurkan",
+   "old": "قَصَمْ",
+   "old_translit": "qaṣam",
+   "new": "قَصَمْنَا",
+   "translit": "qaṣamnā",
+   "loc": "21:11:2",
+   "token": "قَصَمْنَا",
+   "heard": true
+  },
+  "nukisu": {
+   "rank": 3715,
+   "meaning": "dibalikkan",
+   "old": "نُكِسُ",
+   "old_translit": "nukisu",
+   "new": "نُكِسُوا۟",
+   "translit": "nukisū",
+   "loc": "21:65:2",
+   "token": "نُكِسُوا۟",
+   "heard": true
+  },
+  "{xosa_#u": {
+   "rank": 3792,
+   "meaning": "tinggallah dengan hina",
+   "old": "ٱخْسَـُٔ",
+   "old_translit": "ikhsa’u",
+   "new": "ٱخْسَـُٔوا۟",
+   "translit": "ikhsa’ū",
+   "loc": "23:108:2",
+   "token": "ٱخْسَـُٔوا۟",
+   "heard": true
+  },
+  "Eab~ad": {
+   "rank": 3855,
+   "meaning": "memperbudak",
+   "old": "عَبَّد",
+   "old_translit": "‘abbad",
+   "new": "عَبَّدتَّ",
+   "translit": "‘abbatta",
+   "loc": "26:22:6",
+   "token": "عَبَّدتَّ",
+   "heard": true
+  },
+  "mariDo": {
+   "rank": 3868,
+   "meaning": "sakit",
+   "old": "مَرِضْ",
+   "old_translit": "mariḍ",
+   "new": "مَرِضْتُ",
+   "translit": "mariḍtu",
+   "loc": "26:80:2",
+   "token": "مَرِضْتُ",
+   "heard": true
+  },
+  "kubokibu": {
+   "rank": 3869,
+   "meaning": "dijungkirkan",
+   "old": "كُبْكِبُ",
+   "old_translit": "kubkibu",
+   "new": "كُبْكِبُوا۟",
+   "translit": "kubkibū",
+   "loc": "26:94:1",
+   "token": "فَكُبْكِبُوا۟",
+   "heard": true
+  },
+  "nak~iru": {
+   "rank": 3894,
+   "meaning": "samarkan",
+   "old": "نَكِّرُ",
+   "old_translit": "nakkiru",
+   "new": "نَكِّرُوا۟",
+   "translit": "nakkirū",
+   "loc": "27:41:2",
+   "token": "نَكِّرُوا۟",
+   "heard": true
+  },
+  "taqaAsamu": {
+   "rank": 3898,
+   "meaning": "bersumpah bersama",
+   "old": "تَقَاسَمُ",
+   "old_translit": "taqāsamu",
+   "new": "تَقَاسَمُوا۟",
+   "translit": "taqāsamū",
+   "loc": "27:49:2",
+   "token": "تَقَاسَمُوا۟",
+   "heard": true
+  },
+  "ta*uwda": {
+   "rank": 3915,
+   "meaning": "menghambat (ternak)",
+   "old": "تَذُودَ",
+   "old_translit": "tażūda",
+   "new": "تَذُودَانِ",
+   "translit": "tażūdāni",
+   "loc": "28:23:15",
+   "token": "تَذُودَانِ",
+   "heard": true
+  },
+  "waS~alo": {
+   "rank": 3934,
+   "meaning": "menyampaikan",
+   "old": "وَصَّلْ",
+   "old_translit": "waṣṣal",
+   "new": "وَصَّلْنَا",
+   "translit": "waṣṣalnā",
+   "loc": "28:51:2",
+   "token": "وَصَّلْنَا",
+   "heard": true
+  },
+  "taxoDaEo": {
+   "rank": 3985,
+   "meaning": "melunakkan suara",
+   "old": "تَخْضَعْ",
+   "old_translit": "takhḍa‘",
+   "new": "تَخْضَعْنَ",
+   "translit": "takhḍa‘na",
+   "loc": "33:32:10",
+   "token": "تَخْضَعْنَ",
+   "heard": true
+  },
+  "tabar~ajo": {
+   "rank": 3986,
+   "meaning": "memamerkan diri",
+   "old": "تَبَرَّجْ",
+   "old_translit": "tabarraj",
+   "new": "تَبَرَّجْنَ",
+   "translit": "tabarrajna",
+   "loc": "33:33:5",
+   "token": "تَبَرَّجْنَ",
+   "heard": true
+  },
+  "Eazalo": {
+   "rank": 4002,
+   "meaning": "menyisihkan",
+   "old": "عَزَلْ",
+   "old_translit": "‘azal",
+   "new": "عَزَلْتَ",
+   "translit": "‘azalta",
+   "loc": "33:51:12",
+   "token": "عَزَلْتَ",
+   "heard": true
+  },
+  ">aw~ibi": {
+   "rank": 4013,
+   "meaning": "bertasbih berulang-ulang",
+   "old": "أَوِّبِ",
+   "old_translit": "awwibi",
+   "new": "أَوِّبِى",
+   "translit": "awwibī",
+   "loc": "34:10:7",
+   "token": "أَوِّبِى",
+   "heard": true
+  },
+  ">asalo": {
+   "rank": 4018,
+   "meaning": "mengalirkan",
+   "old": "أَسَلْ",
+   "old_translit": "asal",
+   "new": "أَسَلْنَا",
+   "translit": "asalnā",
+   "loc": "34:12:7",
+   "token": "وَأَسَلْنَا",
+   "heard": true
+  },
+  "Eaz~azo": {
+   "rank": 4051,
+   "meaning": "menguatkan",
+   "old": "عَزَّزْ",
+   "old_translit": "‘azzaz",
+   "new": "عَزَّزْنَا",
+   "translit": "‘azzaznā",
+   "loc": "36:14:6",
+   "token": "فَعَزَّزْنَا",
+   "heard": true
+  },
+  "{mota`zu": {
+   "rank": 4058,
+   "meaning": "berpisahlah",
+   "old": "ٱمْتَٰزُ",
+   "old_translit": "imtāzu",
+   "new": "ٱمْتَٰزُوا۟",
+   "translit": "imtāzū",
+   "loc": "36:59:1",
+   "token": "وَٱمْتَٰزُوا۟",
+   "heard": true
+  },
+  "tasaw~aru": {
+   "rank": 4108,
+   "meaning": "memanjat dinding",
+   "old": "تَسَوَّرُ",
+   "old_translit": "tasawwaru",
+   "new": "تَسَوَّرُوا۟",
+   "translit": "tasawwarū",
+   "loc": "38:21:6",
+   "token": "تَسَوَّرُوا۟",
+   "heard": true
+  },
+  "{loga": {
+   "rank": 4163,
+   "meaning": "buat kegaduhan",
+   "old": "ٱلْغَ",
+   "old_translit": "ilga",
+   "new": "ٱلْغَوْا۟",
+   "translit": "ilgau",
+   "loc": "41:26:8",
+   "token": "وَٱلْغَوْا۟",
+   "heard": true
+  },
+  ">abo$iru": {
+   "rank": 4164,
+   "meaning": "bergembiralah",
+   "old": "أَبْشِرُ",
+   "old_translit": "absyiru",
+   "new": "أَبْشِرُوا۟",
+   "translit": "absyirū",
+   "loc": "41:30:15",
+   "token": "وَأَبْشِرُوا۟",
+   "heard": true
+  },
+  ">aboramu": {
+   "rank": 4191,
+   "meaning": "merencanakan",
+   "old": "أَبْرَمُ",
+   "old_translit": "abramu",
+   "new": "أَبْرَمُوٓا۟",
+   "translit": "abramū",
+   "loc": "43:79:2",
+   "token": "أَبْرَمُوٓا۟",
+   "heard": true
+  },
+  "{jotaraHu": {
+   "rank": 4202,
+   "meaning": "melakukan",
+   "old": "ٱجْتَرَحُ",
+   "old_translit": "ijtaraḥu",
+   "new": "ٱجْتَرَحُوا۟",
+   "translit": "ijtaraḥū",
+   "loc": "45:21:4",
+   "token": "ٱجْتَرَحُوا۟",
+   "heard": true
+  },
+  "tazay~alu": {
+   "rank": 4239,
+   "meaning": "terpisah",
+   "old": "تَزَيَّلُ",
+   "old_translit": "tazayyalu",
+   "new": "تَزَيَّلُوا۟",
+   "translit": "tazayyalū",
+   "loc": "48:25:34",
+   "token": "تَزَيَّلُوا۟",
+   "heard": true
+  },
+  "{motala>o": {
+   "rank": 4270,
+   "meaning": "menjadi penuh",
+   "old": "ٱمْتَلَأْ",
+   "old_translit": "imtala’",
+   "new": "ٱمْتَلَأْتِ",
+   "translit": "imtala’ti",
+   "loc": "50:30:5",
+   "token": "ٱمْتَلَأْتِ",
+   "heard": true
+  },
+  "naq~abu": {
+   "rank": 4272,
+   "meaning": "menjelajah",
+   "old": "نَقَّبُ",
+   "old_translit": "naqqabu",
+   "new": "نَقَّبُوا۟",
+   "translit": "naqqabū",
+   "loc": "50:36:10",
+   "token": "فَنَقَّبُوا۟",
+   "heard": true
+  },
+  "{lotamisu": {
+   "rank": 4401,
+   "meaning": "carilah",
+   "old": "ٱلْتَمِسُ",
+   "old_translit": "iltamisu",
+   "new": "ٱلْتَمِسُوا۟",
+   "translit": "iltamisū",
+   "loc": "57:13:14",
+   "token": "فَٱلْتَمِسُوا۟",
+   "heard": true
+  },
+  "saAbiqu": {
+   "rank": 4407,
+   "meaning": "berlomba-lomba",
+   "old": "سَابِقُ",
+   "old_translit": "sābiqu",
+   "new": "سَابِقُوٓا۟",
+   "translit": "sābiqū",
+   "loc": "57:21:1",
+   "token": "سَابِقُوٓا۟",
+   "heard": true
+  },
+  "tafas~aHu": {
+   "rank": 4415,
+   "meaning": "berilah kelapangan",
+   "old": "تَفَسَّحُ",
+   "old_translit": "tafassaḥu",
+   "new": "تَفَسَّحُوا۟",
+   "translit": "tafassaḥū",
+   "loc": "58:11:7",
+   "token": "تَفَسَّحُوا۟",
+   "heard": true
+  },
+  "na`jayo": {
+   "rank": 4417,
+   "meaning": "berbicara empat mata",
+   "old": "نَٰجَيْ",
+   "old_translit": "nājai",
+   "new": "نَٰجَيْتُمُ",
+   "translit": "nājaitumu",
+   "loc": "58:12:5",
+   "token": "نَٰجَيْتُمُ",
+   "heard": true
+  },
+  "{Eotabiru": {
+   "rank": 4421,
+   "meaning": "ambillah pelajaran",
+   "old": "ٱعْتَبِرُ",
+   "old_translit": "i‘tabiru",
+   "new": "ٱعْتَبِرُوا۟",
+   "translit": "i‘tabirū",
+   "loc": "59:2:38",
+   "token": "فَٱعْتَبِرُوا۟",
+   "heard": true
+  },
+  ">awojafo": {
+   "rank": 4424,
+   "meaning": "memacu (kendaraan)",
+   "old": "أَوْجَفْ",
+   "old_translit": "aujaf",
+   "new": "أَوْجَفْتُمْ",
+   "translit": "aujaftum",
+   "loc": "59:6:8",
+   "token": "أَوْجَفْتُمْ",
+   "heard": true
+  },
+  "EaAdayo": {
+   "rank": 4433,
+   "meaning": "memusuhi",
+   "old": "عَادَيْ",
+   "old_translit": "‘ādai",
+   "new": "عَادَيْتُم",
+   "translit": "‘ādaitum",
+   "loc": "60:7:8",
+   "token": "عَادَيْتُم",
+   "heard": true
+  },
+  "yaHiDo": {
+   "rank": 4448,
+   "meaning": "haid",
+   "old": "يَحِضْ",
+   "old_translit": "yaḥiḍ",
+   "new": "يَحِضْنَ",
+   "translit": "yaḥiḍna",
+   "loc": "65:4:14",
+   "token": "يَحِضْنَ",
+   "heard": true
+  },
+  "taEaAsaro": {
+   "rank": 4453,
+   "meaning": "saling menyulitkan",
+   "old": "تَعَاسَرْ",
+   "old_translit": "ta‘āsar",
+   "new": "تَعَاسَرْتُمْ",
+   "translit": "ta‘āsartum",
+   "loc": "65:6:29",
+   "token": "تَعَاسَرْتُمْ",
+   "heard": true
+  },
+  "mah~ad": {
+   "rank": 4560,
+   "meaning": "melapangkan",
+   "old": "مَهَّد",
+   "old_translit": "mahhad",
+   "new": "مَهَّدتُّ",
+   "translit": "mahhattu",
+   "loc": "74:14:1",
+   "token": "وَمَهَّدتُّ",
+   "heard": true
+  },
+  "jaAbu": {
+   "rank": 4739,
+   "meaning": "memotong",
+   "old": "جَابُ",
+   "old_translit": "jābu",
+   "new": "جَابُوا۟",
+   "translit": "jābū",
+   "loc": "89:9:3",
+   "token": "جَابُوا۟",
+   "heard": true
+  },
+  "wasaTo": {
+   "rank": 4793,
+   "meaning": "menyerbu ke tengah",
+   "old": "وَسَطْ",
+   "old_translit": "wasaṭ",
+   "new": "وَسَطْنَ",
+   "translit": "wasaṭna",
+   "loc": "100:5:1",
+   "token": "فَوَسَطْنَ",
+   "heard": true
+  },
+  "zuro": {
+   "rank": 4800,
+   "meaning": "mengunjungi",
+   "old": "زُرْ",
+   "old_translit": "zur",
+   "new": "زُرْتُمُ",
+   "translit": "zurtumu",
+   "loc": "102:2:2",
+   "token": "زُرْتُمُ",
+   "heard": true
+  }
+ },
+ "doubtful": {
+  ">uEiydu": {
+   "rank": 546,
+   "meaning": "mengembalikan",
+   "old": "أُعِيدُ",
+   "old_translit": "u‘īdu",
+   "why": "bentuk yang berdiri sendiri tidak terbukti membawa arti pertama, atau berbeda wazan",
+   "heard": "22:22:8",
+   "seen": [
+    {
+     "loc": "10:4:11",
+     "token": "يُعِيدُهُۥ"
+    },
+    {
+     "loc": "17:51:9",
+     "token": "يُعِيدُنَا"
+    },
+    {
+     "loc": "17:69:4",
+     "token": "يُعِيدَكُمْ"
+    },
+    {
+     "loc": "18:20:7",
+     "token": "يُعِيدُوكُمْ"
+    },
+    {
+     "loc": "20:21:5",
+     "token": "سَنُعِيدُهَا"
+    },
+    {
+     "loc": "20:55:4",
+     "token": "نُعِيدُكُمْ"
+    },
+    {
+     "loc": "21:104:11",
+     "token": "نُّعِيدُهُۥ"
+    },
+    {
+     "loc": "22:22:8",
+     "token": "أُعِيدُوا۟"
+    },
+    {
+     "loc": "29:19:8",
+     "token": "يُعِيدُهُۥٓ"
+    },
+    {
+     "loc": "34:49:8",
+     "token": "يُعِيدُ"
+    },
+    {
+     "loc": "71:18:2",
+     "token": "يُعِيدُكُمْ"
+    },
+    {
+     "loc": "85:13:4",
+     "token": "وَيُعِيدُ"
+    }
+   ]
+  },
+  ">asoqayo": {
+   "rank": 1001,
+   "meaning": "memberi minum",
+   "old": "أَسْقَيْ",
+   "old_translit": "asqai",
+   "why": "bentuk yang berdiri sendiri hanya yang pasif, sedangkan artinya aktif",
+   "heard": "72:16:5",
+   "seen": [
+    {
+     "loc": "15:22:8",
+     "token": "فَأَسْقَيْنَٰكُمُوهُ"
+    },
+    {
+     "loc": "16:66:6",
+     "token": "نُّسْقِيكُم"
+    },
+    {
+     "loc": "25:49:5",
+     "token": "وَنُسْقِيَهُۥ"
+    },
+    {
+     "loc": "72:16:5",
+     "token": "لَأَسْقَيْنَٰهُم"
+    },
+    {
+     "loc": "76:17:1",
+     "token": "وَيُسْقَوْنَ"
+    },
+    {
+     "loc": "77:27:5",
+     "token": "وَأَسْقَيْنَٰكُم"
+    },
+    {
+     "loc": "83:25:1",
+     "token": "يُسْقَوْنَ"
+    }
+   ]
+  },
+  "vuqifu": {
+   "rank": 1140,
+   "meaning": "mendapati, menangkap",
+   "old": "ثُقِفُ",
+   "old_translit": "ṡuqifu",
+   "why": "bentuk yang berdiri sendiri hanya yang pasif, sedangkan artinya aktif",
+   "heard": "3:112:6",
+   "seen": [
+    {
+     "loc": "2:191:3",
+     "token": "ثَقِفْتُمُوهُمْ"
+    },
+    {
+     "loc": "3:112:6",
+     "token": "ثُقِفُوٓا۟"
+    },
+    {
+     "loc": "8:57:2",
+     "token": "تَثْقَفَنَّهُمْ"
+    },
+    {
+     "loc": "60:2:2",
+     "token": "يَثْقَفُوكُمْ"
+    }
+   ]
+  },
+  "rajamo": {
+   "rank": 1389,
+   "meaning": "merajam",
+   "old": "رَجَمْ",
+   "old_translit": "rajam",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "11:91:14",
+   "seen": [
+    {
+     "loc": "11:91:14",
+     "token": "لَرَجَمْنَٰكَ"
+    },
+    {
+     "loc": "18:20:5",
+     "token": "يَرْجُمُوكُمْ"
+    },
+    {
+     "loc": "19:46:10",
+     "token": "لَأَرْجُمَنَّكَ"
+    },
+    {
+     "loc": "36:18:8",
+     "token": "لَنَرْجُمَنَّكُمْ"
+    },
+    {
+     "loc": "44:20:6",
+     "token": "تَرْجُمُونِ"
+    }
+   ]
+  },
+  "lamasu": {
+   "rank": 1507,
+   "meaning": "menyentuh",
+   "old": "لَمَسُ",
+   "old_translit": "lamasu",
+   "why": "bentuk yang berdiri sendiri tidak terbukti membawa arti pertama, atau berbeda wazan",
+   "heard": "72:8:2",
+   "seen": [
+    {
+     "loc": "4:43:33",
+     "token": "لَٰمَسْتُمُ"
+    },
+    {
+     "loc": "6:7:7",
+     "token": "فَلَمَسُوهُ"
+    },
+    {
+     "loc": "72:8:2",
+     "token": "لَمَسْنَا"
+    }
+   ]
+  },
+  "sar~iHu": {
+   "rank": 1733,
+   "meaning": "lepaskan (ceraikan)",
+   "old": "سَرِّحُ",
+   "old_translit": "sarriḥu",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "2:231:9",
+   "seen": [
+    {
+     "loc": "2:231:9",
+     "token": "سَرِّحُوهُنَّ"
+    },
+    {
+     "loc": "33:28:13",
+     "token": "وَأُسَرِّحْكُنَّ"
+    },
+    {
+     "loc": "33:49:20",
+     "token": "وَسَرِّحُوهُنَّ"
+    }
+   ]
+  },
+  "HaAsabo": {
+   "rank": 1758,
+   "meaning": "menghisab",
+   "old": "حَاسَبْ",
+   "old_translit": "ḥāsab",
+   "why": "bentuk yang berdiri sendiri hanya yang pasif, sedangkan artinya aktif",
+   "heard": "84:8:2",
+   "seen": [
+    {
+     "loc": "2:284:15",
+     "token": "يُحَاسِبْكُم"
+    },
+    {
+     "loc": "65:8:9",
+     "token": "فَحَاسَبْنَٰهَا"
+    },
+    {
+     "loc": "84:8:2",
+     "token": "يُحَاسَبُ"
+    }
+   ]
+  },
+  "yajorima": {
+   "rank": 1826,
+   "meaning": "mendorong (berbuat)",
+   "old": "يَجْرِمَ",
+   "old_translit": "yajrima",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "5:2:28",
+   "seen": [
+    {
+     "loc": "5:2:28",
+     "token": "يَجْرِمَنَّكُمْ"
+    }
+   ]
+  },
+  "Eaz~aru": {
+   "rank": 1829,
+   "meaning": "menolong dan memuliakan",
+   "old": "عَزَّرُ",
+   "old_translit": "‘azzaru",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "5:12:23",
+   "seen": [
+    {
+     "loc": "5:12:23",
+     "token": "وَعَزَّرْتُمُوهُمْ"
+    },
+    {
+     "loc": "7:157:34",
+     "token": "وَعَزَّرُوهُ"
+    },
+    {
+     "loc": "48:9:4",
+     "token": "وَتُعَزِّرُوهُ"
+    }
+   ]
+  },
+  "wuqifu": {
+   "rank": 1845,
+   "meaning": "menghentikan",
+   "old": "وُقِفُ",
+   "old_translit": "wuqifu",
+   "why": "bentuk yang berdiri sendiri hanya yang pasif, sedangkan artinya aktif",
+   "heard": "6:27:4",
+   "seen": [
+    {
+     "loc": "6:27:4",
+     "token": "وُقِفُوا۟"
+    },
+    {
+     "loc": "37:24:1",
+     "token": "وَقِفُوهُمْ"
+    }
+   ]
+  },
+  "Har~iqu": {
+   "rank": 2015,
+   "meaning": "membakar",
+   "old": "حَرِّقُ",
+   "old_translit": "ḥarriqu",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "21:68:2",
+   "seen": [
+    {
+     "loc": "20:97:23",
+     "token": "لَّنُحَرِّقَنَّهُۥ"
+    },
+    {
+     "loc": "21:68:2",
+     "token": "حَرِّقُوهُ"
+    }
+   ]
+  },
+  "ba`$iru": {
+   "rank": 2132,
+   "meaning": "campuri (hubungan suami istri)",
+   "old": "بَٰشِرُ",
+   "old_translit": "bāsyiru",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "2:187:25",
+   "seen": [
+    {
+     "loc": "2:187:25",
+     "token": "بَٰشِرُوهُنَّ"
+    },
+    {
+     "loc": "2:187:49",
+     "token": "تُبَٰشِرُوهُنَّ"
+    }
+   ]
+  },
+  "hazamu": {
+   "rank": 2168,
+   "meaning": "mengalahkan",
+   "old": "هَزَمُ",
+   "old_translit": "hazamu",
+   "why": "bentuk yang berdiri sendiri hanya yang pasif, sedangkan artinya aktif",
+   "heard": "2:251:1",
+   "seen": [
+    {
+     "loc": "2:251:1",
+     "token": "فَهَزَمُوهُم"
+    },
+    {
+     "loc": "54:45:1",
+     "token": "سَيُهْزَمُ"
+    }
+   ]
+  },
+  "Salabu": {
+   "rank": 2267,
+   "meaning": "menyalib",
+   "old": "صَلَبُ",
+   "old_translit": "ṣalabu",
+   "why": "bentuk yang berdiri sendiri hanya yang pasif, sedangkan artinya aktif",
+   "heard": "4:157:13",
+   "seen": [
+    {
+     "loc": "4:157:13",
+     "token": "صَلَبُوهُ"
+    },
+    {
+     "loc": "12:41:10",
+     "token": "فَيُصْلَبُ"
+    }
+   ]
+  },
+  "kaAlu": {
+   "rank": 2507,
+   "meaning": "menakar",
+   "old": "كَالُ",
+   "old_translit": "kālu",
+   "why": "bentuk yang berdiri sendiri hanya yang pasif, sedangkan artinya aktif",
+   "heard": "83:3:2",
+   "seen": [
+    {
+     "loc": "17:35:4",
+     "token": "كِلْتُمْ"
+    },
+    {
+     "loc": "83:3:2",
+     "token": "كَالُوهُمْ"
+    }
+   ]
+  },
+  "'aA*an": {
+   "rank": 2601,
+   "meaning": "memberitahukan",
+   "old": "ءَاذَن",
+   "old_translit": "āżan",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "21:109:4",
+   "seen": [
+    {
+     "loc": "21:109:4",
+     "token": "ءَاذَنتُكُمْ"
+    },
+    {
+     "loc": "41:47:24",
+     "token": "ءَاذَنَّٰكَ"
+    }
+   ]
+  },
+  "muz~iqo": {
+   "rank": 2692,
+   "meaning": "menghancurkan",
+   "old": "مُزِّقْ",
+   "old_translit": "muzziq",
+   "why": "bentuk yang berdiri sendiri hanya yang pasif, sedangkan artinya aktif",
+   "heard": "34:7:10",
+   "seen": [
+    {
+     "loc": "34:7:10",
+     "token": "مُزِّقْتُمْ"
+    },
+    {
+     "loc": "34:19:10",
+     "token": "وَمَزَّقْنَٰهُمْ"
+    }
+   ]
+  },
+  "EaA$iru": {
+   "rank": 3026,
+   "meaning": "bergaul",
+   "old": "عَاشِرُ",
+   "old_translit": "‘āsyiru",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "4:19:22",
+   "seen": [
+    {
+     "loc": "4:19:22",
+     "token": "وَعَاشِرُوهُنَّ"
+    }
+   ]
+  },
+  "yubaT~i}a": {
+   "rank": 3050,
+   "meaning": "berlambat-lambat",
+   "old": "يُبَطِّئَ",
+   "old_translit": "yubaṭṭi’a",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "4:72:4",
+   "seen": [
+    {
+     "loc": "4:72:4",
+     "token": "لَّيُبَطِّئَنَّ"
+    }
+   ]
+  },
+  "{sotarohabu": {
+   "rank": 3190,
+   "meaning": "menakut-nakuti",
+   "old": "ٱسْتَرْهَبُ",
+   "old_translit": "istarhabu",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "7:116:8",
+   "seen": [
+    {
+     "loc": "7:116:8",
+     "token": "وَٱسْتَرْهَبُوهُمْ"
+    }
+   ]
+  },
+  "{ToraHu": {
+   "rank": 3376,
+   "meaning": "buang",
+   "old": "ٱطْرَحُ",
+   "old_translit": "iṭraḥu",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "12:9:4",
+   "seen": [
+    {
+     "loc": "12:9:4",
+     "token": "ٱطْرَحُوهُ"
+    }
+   ]
+  },
+  ">akobaro": {
+   "rank": 3386,
+   "meaning": "terpesona",
+   "old": "أَكْبَرْ",
+   "old_translit": "akbar",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "12:31:19",
+   "seen": [
+    {
+     "loc": "12:31:19",
+     "token": "أَكْبَرْنَهُۥ"
+    }
+   ]
+  },
+  ">aHotanika": {
+   "rank": 3528,
+   "meaning": "menguasai sepenuhnya",
+   "old": "أَحْتَنِكَ",
+   "old_translit": "aḥtanika",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "17:62:12",
+   "seen": [
+    {
+     "loc": "17:62:12",
+     "token": "لَأَحْتَنِكَنَّ"
+    }
+   ]
+  },
+  "Hafafo": {
+   "rank": 3575,
+   "meaning": "mengelilingi",
+   "old": "حَفَفْ",
+   "old_translit": "ḥafaf",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "18:32:10",
+   "seen": [
+    {
+     "loc": "18:32:10",
+     "token": "وَحَفَفْنَٰهُمَا"
+    }
+   ]
+  },
+  "{SoTanaEo": {
+   "rank": 3669,
+   "meaning": "memilih dan mempersiapkan",
+   "old": "ٱصْطَنَعْ",
+   "old_translit": "iṣṭana‘",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "20:41:1",
+   "seen": [
+    {
+     "loc": "20:41:1",
+     "token": "وَٱصْطَنَعْتُكَ"
+    }
+   ]
+  },
+  "fataqo": {
+   "rank": 3708,
+   "meaning": "memisahkan",
+   "old": "فَتَقْ",
+   "old_translit": "fataq",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "21:30:10",
+   "seen": [
+    {
+     "loc": "21:30:10",
+     "token": "فَفَتَقْنَٰهُمَا"
+    }
+   ]
+  },
+  "fah~amo": {
+   "rank": 3718,
+   "meaning": "memberi pengertian",
+   "old": "فَهَّمْ",
+   "old_translit": "fahham",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "21:79:1",
+   "seen": [
+    {
+     "loc": "21:79:1",
+     "token": "فَفَهَّمْنَٰهَا"
+    }
+   ]
+  },
+  "kaAtibu": {
+   "rank": 3806,
+   "meaning": "buat perjanjian kebebasan",
+   "old": "كَاتِبُ",
+   "old_translit": "kātibu",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "24:33:17",
+   "seen": [
+    {
+     "loc": "24:33:17",
+     "token": "فَكَاتِبُوهُمْ"
+    }
+   ]
+  },
+  "yaHoTima": {
+   "rank": 3884,
+   "meaning": "menginjak hancur",
+   "old": "يَحْطِمَ",
+   "old_translit": "yaḥṭima",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "27:18:14",
+   "seen": [
+    {
+     "loc": "27:18:14",
+     "token": "يَحْطِمَنَّكُمْ"
+    }
+   ]
+  },
+  "salaqu": {
+   "rank": 3978,
+   "meaning": "mencaci",
+   "old": "سَلَقُ",
+   "old_translit": "salaqu",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "33:19:19",
+   "seen": [
+    {
+     "loc": "33:19:19",
+     "token": "سَلَقُوكُم"
+    }
+   ]
+  },
+  "masaxo": {
+   "rank": 4059,
+   "meaning": "mengubah bentuk",
+   "old": "مَسَخْ",
+   "old_translit": "masakh",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "36:67:3",
+   "seen": [
+    {
+     "loc": "36:67:3",
+     "token": "لَمَسَخْنَٰهُمْ"
+    }
+   ]
+  },
+  "fadayo": {
+   "rank": 4084,
+   "meaning": "menebus",
+   "old": "فَدَيْ",
+   "old_translit": "fadai",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "37:107:1",
+   "seen": [
+    {
+     "loc": "37:107:1",
+     "token": "وَفَدَيْنَٰهُ"
+    }
+   ]
+  },
+  "'aAsafu": {
+   "rank": 4184,
+   "meaning": "membuat murka",
+   "old": "ءَاسَفُ",
+   "old_translit": "āsafu",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "43:55:2",
+   "seen": [
+    {
+     "loc": "43:55:2",
+     "token": "ءَاسَفُونَا"
+    }
+   ]
+  },
+  "{Eotilu": {
+   "rank": 4199,
+   "meaning": "seret",
+   "old": "ٱعْتِلُ",
+   "old_translit": "i‘tilu",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "44:47:2",
+   "seen": [
+    {
+     "loc": "44:47:2",
+     "token": "فَٱعْتِلُوهُ"
+    }
+   ]
+  },
+  ">aTogayo": {
+   "rank": 4269,
+   "meaning": "membuat melampaui batas",
+   "old": "أَطْغَيْ",
+   "old_translit": "aṭgai",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "50:27:5",
+   "seen": [
+    {
+     "loc": "50:27:5",
+     "token": "أَطْغَيْتُهُۥ"
+    }
+   ]
+  },
+  "fara$o": {
+   "rank": 4285,
+   "meaning": "menghamparkan",
+   "old": "فَرَشْ",
+   "old_translit": "farasy",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "51:48:2",
+   "seen": [
+    {
+     "loc": "51:48:2",
+     "token": "فَرَشْنَٰهَا"
+    }
+   ]
+  },
+  ">alato": {
+   "rank": 4294,
+   "meaning": "mengurangi",
+   "old": "أَلَتْ",
+   "old_translit": "alat",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "52:21:10",
+   "seen": [
+    {
+     "loc": "52:21:10",
+     "token": "أَلَتْنَٰهُم"
+    }
+   ]
+  },
+  "{botadaEu": {
+   "rank": 4410,
+   "meaning": "mengada-adakan",
+   "old": "ٱبْتَدَعُ",
+   "old_translit": "ibtada‘u",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "57:27:20",
+   "seen": [
+    {
+     "loc": "57:27:20",
+     "token": "ٱبْتَدَعُوهَا"
+    }
+   ]
+  },
+  "faAriqu": {
+   "rank": 4446,
+   "meaning": "lepaskan",
+   "old": "فَارِقُ",
+   "old_translit": "fāriqu",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "65:2:7",
+   "seen": [
+    {
+     "loc": "65:2:7",
+     "token": "فَارِقُوهُنَّ"
+    }
+   ]
+  },
+  "Sal~u": {
+   "rank": 4504,
+   "meaning": "masukkanlah ke dalam api",
+   "old": "صَلُّ",
+   "old_translit": "ṣallu",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "69:31:3",
+   "seen": [
+    {
+     "loc": "69:31:3",
+     "token": "صَلُّوهُ"
+    }
+   ]
+  },
+  "nasofaEF[": {
+   "rank": 4782,
+   "meaning": "menarik dengan keras",
+   "old": "نَسْفَعًۢ",
+   "old_translit": "nasfa‘an",
+   "why": "di semua tempatnya ada kata ganti objek atau nun penegas yang menempel",
+   "heard": "96:15:5",
+   "seen": [
+    {
+     "loc": "96:15:5",
+     "token": "لَنَسْفَعًۢا"
+    }
+   ]
+  }
+ }
+}

@@ -1510,8 +1510,8 @@
   {
    "rank": 1531,
    "lemma": "qut~ilu",
-   "ar": "قُتِّلُ",
-   "translit": "quttilu",
+   "ar": "يُقَتِّلُونَ",
+   "translit": "yuqattilūna",
    "count": 4,
    "ayat": 4,
    "surahs": 3,
@@ -1548,6 +1548,7 @@
     "sha256": "782dab36ed69ba13854ab1752f596297342041e68b42a34733640c1b60f7a930"
    },
    "kind": "verb",
+   "from": "7:141:9",
    "example": {
     "loc": "33:61",
     "hi": [
@@ -1754,8 +1755,8 @@
   {
    "rank": 1536,
    "lemma": "naqamu",
-   "ar": "نَقَمُ",
-   "translit": "naqamu",
+   "ar": "تَنقِمُ",
+   "translit": "tanqimu",
    "count": 4,
    "ayat": 4,
    "surahs": 4,
@@ -1792,6 +1793,7 @@
     "sha256": "efc6439891d8e50f856f80c1ed3cdb523b3e4f737b0d979c5e729d69705c1f16"
    },
    "kind": "verb",
+   "from": "7:126:2",
    "example": {
     "loc": "7:126",
     "hi": [
@@ -2594,8 +2596,8 @@
   {
    "rank": 1553,
    "lemma": "{qotarafo",
-   "ar": "ٱقْتَرَفْ",
-   "translit": "iqtaraf",
+   "ar": "يَقْتَرِفْ",
+   "translit": "yaqtarif",
    "count": 4,
    "ayat": 4,
    "surahs": 3,
@@ -2639,6 +2641,7 @@
     "sha256": "05d9727d1593fca9a27417b971b2a01914d2c8d04fe3eb3a58cc0e988341699f"
    },
    "kind": "verb",
+   "from": "42:23:20",
    "example": {
     "loc": "6:120",
     "hi": [
@@ -4093,8 +4096,8 @@
   {
    "rank": 1582,
    "lemma": "Eamaru",
-   "ar": "عَمَرُ",
-   "translit": "‘amaru",
+   "ar": "يَعْمُرُ",
+   "translit": "ya‘muru",
    "count": 4,
    "ayat": 3,
    "surahs": 2,
@@ -4131,6 +4134,7 @@
     "sha256": "9baf44b8a37b631b78eb8a70e36fe36de5aac988309128627869bd76ca58a81d"
    },
    "kind": "verb",
+   "from": "9:18:2",
    "example": {
     "loc": "9:17",
     "hi": [
@@ -4196,8 +4200,8 @@
   {
    "rank": 1584,
    "lemma": "{sotaHab~u",
-   "ar": "ٱسْتَحَبُّ",
-   "translit": "istaḥabbu",
+   "ar": "ٱسْتَحَبُّوا۟",
+   "translit": "istaḥabbū",
    "count": 4,
    "ayat": 4,
    "surahs": 4,
@@ -4233,6 +4237,7 @@
     "sha256": "d67481417861d1471d6256e7cd731f2b9bff763123bd350631848cc75d71d01a"
    },
    "kind": "verb",
+   "from": "9:23:10",
    "example": {
     "loc": "16:107",
     "hi": [
@@ -4698,8 +4703,8 @@
   {
    "rank": 1594,
    "lemma": ">ajomaEu",
-   "ar": "أَجْمَعُ",
-   "translit": "ajma‘u",
+   "ar": "أَجْمَعُوٓا۟",
+   "translit": "ajma‘ū",
    "count": 4,
    "ayat": 4,
    "surahs": 3,
@@ -4736,6 +4741,7 @@
     "sha256": "4ea67ff2ab1a66c29d9f8684c0c158743a82a37434dad77eef8994e6631bca3d"
    },
    "kind": "verb",
+   "from": "12:102:11",
    "example": {
     "loc": "20:64",
     "hi": [

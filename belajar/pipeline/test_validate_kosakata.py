@@ -11,6 +11,8 @@ belajar/pipeline after build_kosakata.py:
 from __future__ import annotations
 
 import copy
+import hashlib
+import json
 import pathlib
 import re
 import sys
@@ -19,9 +21,10 @@ from unittest import mock
 
 import host_media as H
 import kosakata as K
+import kosakata_headword as W
 import kosakata_path as P
 import kosakata_voice as V
-from common import load_sources
+from common import Segment, load_sources
 
 NO_CORPUS = "--no-corpus" in sys.argv
 if NO_CORPUS:
@@ -82,6 +85,25 @@ class PlantedFaults(unittest.TestCase):
         self.word(4)["ar"] = "لا"
         self.f["index.json"]["rows"][3]["ar"] = "لا"
         self.assertCaught("was typed, not derived")
+
+    def test_a_cut_off_stem_put_back(self):
+        """Rank 631 was shown, taught and tested as لَقُ "laqu", which is no word (owner, 2026-12-28)."""
+        self.word(631)["ar"], self.word(631)["translit"] = "لَقُ", "laqu"
+        self.f["index.json"]["rows"][630].update(ar="لَقُ", translit="laqu")
+        self.assertCaught("rank 631: headword or transliteration was typed, not derived")
+
+    def test_a_shown_form_said_to_stand_elsewhere(self):
+        self.word(631)["from"] = "2:15:1"
+        self.assertCaught("rank 631: says its headword stands at 2:15:1")
+
+    def test_a_row_the_search_cannot_find_by_its_forms(self):
+        self.f["index.json"]["rows"][117]["f"] = "مَلَكٌ"
+        self.assertCaught("rank 118: the search does not look at its glosses and forms")
+
+    def test_a_row_the_search_answers_in_the_wrong_language(self):
+        row = self.f["index.json"]["rows"][324]
+        row["s"] = row["s"].replace("|", ";")
+        self.assertCaught("rank 325: the search does not look at its glosses and forms")
 
     def test_a_transliteration_that_cannot_be_read(self):
         self.word(5)["translit"] = "nabīī"
@@ -585,8 +607,123 @@ class Rules(unittest.TestCase):
     def test_search_folding(self):
         self.assertEqual(K.fold("Raḥīm"), "rahim")
         self.assertEqual(K.fold("‘ālamīn"), "alamin")
-        self.assertEqual(K.fold("رَحِيم"), "رحيم")
-        self.assertEqual(K.fold("ٱللَّه"), K.fold("الله"))
+        self.assertEqual(K.fold("Al-Qur'an"), "al-quran")
+
+    def test_the_glosses_of_each_language_stand_apart(self):
+        senses = [{"id": "ibu", "en": "mother"}, {"id": "pokok, induk", "en": "foundation"}]
+        self.assertEqual(K.search_text(senses), "ibu;pokok, induk|mother;foundation")
+
+
+def verb(loc: str, stem: str, flags: str, lemma: str, *after: tuple[str, str], front: tuple[str, ...] = ()) -> list:
+    """The segments of one word: the particles on its front, the verb, and (form, features) of what follows it."""
+    s, a, w = (int(x) for x in loc.split(":"))
+    parts = [(f, "P", "PREFIX") for f in front] + [(stem, "V", f"STEM|POS:V|{flags}|LEM:{lemma}")] + [(f, "PRON", f"SUFFIX|{x}") for f, x in after]
+    out = []
+    for i, (form, tag, features) in enumerate(parts, 1):
+        feat = dict(p.split(":", 1) for p in features.split("|") if ":" in p)
+        out.append(Segment(s, a, w, i, form, tag, features, feat, [p for p in features.split("|") if ":" not in p]))
+    return out
+
+
+class HeadwordRule(unittest.TestCase):
+    """Which QAC lemmas are cut-off stems, and which form from the Qur'an a card shows instead."""
+
+    LAQU = verb("2:14:2", "laqu", "PERF|3MP", "laqu", ("wA@", "PRON:3MP"))
+    SHAGHALAT = verb("48:11:9", "$agalato", "PERF|3FS", "$agalato", ("naA^", "PRON:1P"))
+    QALA = verb("2:30:2", "qaAla", "PERF|3MS", "qaAla")
+    TOKENS = {(2, 14): ["وَإِذَا", "لَقُوا۟"], (48, 11): ["x"] * 8 + ["شَغَلَتْنَآ"], (2, 30): ["وَإِذْ", "قَالَ"]}
+
+    def own(self, segs):
+        (lemma, places), = W.places(segs, self.TOKENS).items()
+        return lemma, places
+
+    def test_a_stem_the_quran_never_has_alone_is_cut_off(self):
+        self.assertTrue(W.cut_off(*self.own(self.LAQU)))
+
+    def test_a_word_that_stands_alone_is_not(self):
+        self.assertFalse(W.cut_off(*self.own(self.QALA)))
+
+    def test_the_subject_belongs_to_the_verb_and_an_object_does_not(self):
+        """شَغَلَتْنَآ is "they kept us busy": its -nā is the object, though QAC tags both PRON."""
+        self.assertFalse(self.own(self.LAQU)[1][0]["attached"])
+        self.assertTrue(self.own(self.SHAGHALAT)[1][0]["attached"])
+
+    def test_the_form_is_the_quran_s_own_word(self):
+        place, why = W.choose(self.own(self.LAQU)[1], [], [{"id": "bertemu", "ayat": ["2:14"]}], "2:14:2", lambda _: "")
+        self.assertEqual((place["form"], place["loc"], why), ("لَقُوا۟", "2:14:2", ""))
+
+    def test_no_form_is_guessed_where_an_object_is_attached_everywhere(self):
+        own = self.own(self.SHAGHALAT)[1]
+        self.assertEqual(W.choose(own, own, [{"id": "menyibukkan", "ayat": ["48:11"]}], "48:11:9", lambda _: ""), (None, W.WHY_OBJECT))
+
+    def test_no_passive_for_an_active_meaning(self):
+        segs = verb("6:27:4", "wuqifu", "PERF|PASS|3MP", "wuqifu", ("wA@", "PRON:3MP"))
+        own = W.places(segs, {(6, 27): ["وَلَوْ", "تَرَىٰٓ", "إِذْ", "وُقِفُوا۟"]})["wuqifu"]
+        # QAC cites 37:24 for the active: the first meaning is not the passive one.
+        own.append({**own[0], "ayah": "37:24", "loc": "37:24:1", "passive": False, "attached": True})
+        self.assertEqual(W.choose(own, own, [{"id": "menghentikan", "ayat": ["37:24"]}], "6:27:4", lambda _: "")[1], W.WHY_VOICE)
+
+    def test_no_form_for_a_meaning_it_is_not_shown_to_carry(self):
+        own = self.own(self.LAQU)[1]
+        senses = [{"id": "menyongsong", "ayat": ["84:6"]}, {"id": "bertemu", "ayat": ["2:14"]}]
+        self.assertEqual(W.choose(own, own, senses, "2:14:2", lambda _: "Dan apabila mereka berjumpa"), (None, W.WHY_SENSE))
+        self.assertTrue(W.choose(own, own, senses, "2:14:2", lambda _: "Mereka menyongsong")[0])
+
+    def test_a_particle_on_the_front_and_the_shaddah_it_brings_are_taken_off(self):
+        self.assertEqual(W.without_front("فَلَمَسُوهُ", 2), "لَمَسُوهُ")
+        self.assertEqual(W.without_front("رَّبَطْنَا", 0), "رَبَطْنَا")
+
+    def test_an_untagged_verb_of_form_iii(self):
+        """لَٰمَسْتُمُ carries no form tag in QAC: it would have stood on the card of lamasa "menyentuh"."""
+        stem = lambda form, flags: verb("4:43:33", form, flags, "x")[0]
+        self.assertEqual(W.verb_form(stem("la`maso", "PERF|2MP")), "III")
+        self.assertEqual(W.verb_form(stem("daAmati", "PERF|3FS")), "I")
+
+    def test_a_person_s_decision_must_stand_in_the_quran(self):
+        lemma, own = self.own(self.LAQU)
+        self.assertEqual(W.decided_place(lemma, {"loc": "2:14:2"}, own)["form"], "لَقُوا۟")
+        for wrong in ({"loc": "2:15:1"}, {"loc": "2:14:2", "form": "لَقِيَ"}):
+            with self.assertRaises(ValueError):
+                W.decided_place(lemma, wrong, own)
+
+
+class HeadwordFile(unittest.TestCase):
+    def setUp(self):
+        self.h = copy.deepcopy(W.load())
+
+    def test_the_real_file_passes(self):
+        self.assertEqual(W.problems(self.h), [])
+
+    def test_a_typed_form(self):
+        self.h["forms"]["laqu"]["new"] = "لَقِيَ"
+        self.assertIn("is no piece of", " ".join(W.problems(self.h)))
+
+    def test_the_stem_kept_as_its_own_form(self):
+        self.h["forms"]["laqu"]["new"] = self.h["forms"]["laqu"]["old"]
+        self.assertIn("still shows the cut-off stem", " ".join(W.problems(self.h)))
+
+    def test_a_verb_both_shown_and_doubtful(self):
+        self.h["doubtful"]["laqu"] = self.h["forms"]["laqu"]
+        self.assertIn("both given a form and doubtful", " ".join(W.problems(self.h)))
+
+    def test_every_doubtful_verb_says_why_and_where_it_stands(self):
+        for lem, d in self.h["doubtful"].items():
+            self.assertTrue(d["why"] and d["seen"], lem)
+
+    def test_the_batches_did_not_move(self):
+        """A passed batch is kept in a browser by its number (level and batch): were its words others now, the
+        progress would stand for words never learnt. The sum is of the batches of 2026-11-03."""
+        batches = json.dumps([level["batches"] for level in FILES["path.json"]["levels"]])
+        self.assertEqual(hashlib.sha256(batches.encode()).hexdigest(), "dd26726ea58f9c76d112868d5b8f11cc2b3d6334362cf439dc9fedd9b23864c0")
+
+    def test_no_card_of_the_path_shows_a_stem_unless_it_waits_for_a_decision(self):
+        waiting = {d["old"] for d in self.h["doubtful"].values()}
+        stems = {f["old"]: lem for lem, f in self.h["forms"].items()}
+        for name, f in FILES.items():
+            for w in f.get("words", []) if name.startswith("words-") else []:
+                if w["lemma"] in self.h["forms"]:
+                    self.assertNotEqual(stems.get(w["ar"]), w["lemma"], w["rank"])
+                    self.assertTrue(w["ar"] not in waiting and w.get("from"), w["rank"])
 
 
 if __name__ == "__main__":

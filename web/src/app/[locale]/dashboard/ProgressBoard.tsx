@@ -5,15 +5,16 @@ import { useLocale, useTranslations } from "next-intl";
 import { useMemo, type ReactNode } from "react";
 
 import { ATLAS_URL } from "@/lib/atlas";
+import { FATIHAH_EXERCISES } from "@/lib/belajar";
 import type { BriefingLink } from "@/lib/briefing-data";
-import { atlasVisits, ayahsDone, FIRST_LEVEL, PROGRESS_KEYS, wordProgress } from "@/lib/progress";
+import { atlasVisits, FIRST_LEVEL, lessonProgress, PROGRESS_KEYS, wordProgress } from "@/lib/progress";
 import { useStored } from "@/lib/use-stored";
 import type { VideoCard } from "@/lib/video";
 import { BriefingProgress } from "./BriefingProgress";
 import { VideoProgress } from "./VideoProgress";
 
 /** The surah whose lessons are open to everyone. */
-const SURAH = { slug: "al-fatihah", name: "Al-Fatihah", ayahs: 7 };
+const SURAH = { slug: "al-fatihah", name: "Al-Fatihah", ayahs: FATIHAH_EXERCISES.length };
 /** The latest places shown by name. */
 const PLACES_SHOWN = 6;
 
@@ -43,7 +44,8 @@ export function ProgressBoard({ videos, briefings }: { videos: VideoCard[]; brie
   const known = rawWords !== undefined;
 
   const words = useMemo(() => wordProgress(rawWords ?? null), [rawWords]);
-  const ayahs = useMemo(() => ayahsDone(rawLessons ?? null, SURAH.slug, SURAH.ayahs), [rawLessons]);
+  const lessons = useMemo(() => lessonProgress(rawLessons ?? null, SURAH.slug, FATIHAH_EXERCISES), [rawLessons]);
+  const { ayahs } = lessons;
   const places = useMemo(() => atlasVisits(rawAtlas ?? null), [rawAtlas]);
   const nextAyah = Array.from({ length: SURAH.ayahs }, (_, i) => i + 1).find((n) => !ayahs.includes(n));
 
@@ -104,7 +106,7 @@ export function ProgressBoard({ videos, briefings }: { videos: VideoCard[]; brie
         <section className={`${CARD} flex flex-col`}>
           <h2 className="font-display text-xl font-semibold">{t("lessons_title", { surah: SURAH.name })}</h2>
           <p className="mt-1 text-ink-muted">
-            {t("lessons_count", { done: known ? ayahs.length : 0, total: SURAH.ayahs })}
+            {t("lessons_count", { done: ayahs.length, total: SURAH.ayahs, exercises: lessons.done, all: lessons.total })}
           </p>
           <ol className="mb-6 mt-4 flex flex-wrap gap-2">
             {Array.from({ length: SURAH.ayahs }, (_, i) => i + 1).map((n) => {

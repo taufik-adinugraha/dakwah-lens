@@ -62,6 +62,7 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
     [...new Set(cited.map((loc) => String(parseAyahLoc(loc)?.surah)))].map((s) => [s, names[s]]),
   );
   const place = placeOf(word.voice.loc);
+  const shown = word.from ? placeOf(word.from) : null;
   const row = rows[rank - 1];
 
   return (
@@ -95,7 +96,9 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
             <p lang="ar" dir="rtl" className="arabic-inline ar-clear text-ar-xl text-ink">
               {word.ar}
             </p>
-            <p className="mt-1 text-sm text-ink-soft">{t("lemma_caption")}</p>
+            <p className="mt-1 text-sm text-ink-soft">
+              {shown ? t("form_caption", { surah: names[shown.surah], ayah: shown.ayah }) : t("lemma_caption")}
+            </p>
           </div>
         </div>
 

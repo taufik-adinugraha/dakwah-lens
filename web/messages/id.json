@@ -1646,7 +1646,7 @@
     "briefing_all": "Semua bahan dakwah",
     "briefing_khutbah": "Khutbah & Kultum",
     "lessons_title": "Pelajaran {surah}",
-    "lessons_count": "{done} dari {total} ayat selesai",
+    "lessons_count": "{done} dari {total} ayat selesai. Latihan yang sudah dikerjakan: {exercises} dari {all}.",
     "ayah_done": "Ayat {n}, selesai",
     "ayah_open": "Ayat {n}",
     "lessons_next": "Buka ayat {n}",

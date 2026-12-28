@@ -11,10 +11,12 @@ import { AyahDialogProvider } from "@/components/surah/AyahDialog";
 import { AyahProgressMark } from "@/components/surah/AyahProgressMark";
 import { FactCard } from "@/components/surah/FactCard";
 import { Link } from "@/i18n/navigation";
+import { availableExercises, exerciseProgressId } from "@/lib/autoplay/exercises";
 import { surahNamesFor } from "@/lib/ayat";
 import { getSurah, SURAHS } from "@/lib/content";
 import { ZERO_HOST } from "@/lib/curriculum";
 import { TERMS } from "@/lib/library";
+import { quizAyah } from "@/lib/quiz-content";
 import { ayahHref, quranHref, surahHref } from "@/lib/routes";
 import { alternatesFor } from "@/lib/share";
 import { lessonLookup } from "@/lib/terms";
@@ -107,7 +109,9 @@ export default async function SurahPage({ params }: PageProps<"/[locale]/quran/[
                   {/* A progress key in the learner's storage, not a URL: it
                       stays "{slug}/{ayah}" so saved progress survives the
                       move under /quran. */}
-                  <AyahProgressMark ayahKey={`${s.slug}/${a.ayah}`} label={t("ayah_done")} />
+                  <AyahProgressMark
+                    ids={availableExercises(quizAyah(s.slug, a.ayah)).map((k) => exerciseProgressId(`${s.slug}/${a.ayah}`, k))}
+                  />
                   <span className="inline-flex items-center gap-1.5 text-base font-semibold text-forest">
                     {t("learn_ayah")}
                     <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />

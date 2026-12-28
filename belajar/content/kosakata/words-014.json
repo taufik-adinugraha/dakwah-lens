@@ -57,8 +57,8 @@
   {
    "rank": 1302,
    "lemma": "{EotaSamu",
-   "ar": "ٱعْتَصَمُ",
-   "translit": "i‘taṣamu",
+   "ar": "يَعْتَصِم",
+   "translit": "ya‘taṣim",
    "count": 5,
    "ayat": 5,
    "surahs": 3,
@@ -94,6 +94,7 @@
     "sha256": "e5c1589a92c81a9ad27f6e5fb8a00b56842c1e77546cedbd2f47539fc0595d2d"
    },
    "kind": "verb",
+   "from": "3:101:11",
    "example": {
     "loc": "3:101",
     "hi": [
@@ -486,8 +487,8 @@
   {
    "rank": 1310,
    "lemma": "dafaEo",
-   "ar": "دَفَعْ",
-   "translit": "dafa‘",
+   "ar": "ٱدْفَعْ",
+   "translit": "idfa‘",
    "count": 5,
    "ayat": 4,
    "surahs": 4,
@@ -537,6 +538,7 @@
     "sha256": "92de73f2bb21ca5a795476d9e148a4df0d42f3c03b98d0b8189daeb1b07b35dd"
    },
    "kind": "verb",
+   "from": "23:96:1",
    "example": {
     "loc": "23:96",
     "hi": [
@@ -988,7 +990,7 @@
    "rank": 1319,
    "lemma": "{hojuro",
    "ar": "ٱهْجُرْ",
-   "translit": "ihjur",
+   "translit": "uhjur",
    "count": 5,
    "ayat": 5,
    "surahs": 5,
@@ -1801,8 +1803,8 @@
   {
    "rank": 1334,
    "lemma": ">awoqadu",
-   "ar": "أَوْقَدُ",
-   "translit": "auqadu",
+   "ar": "أَوْقَدُوا۟",
+   "translit": "auqadū",
    "count": 5,
    "ayat": 5,
    "surahs": 5,
@@ -1840,6 +1842,7 @@
     "sha256": "c780e75a535986dc60349fcb8370e22bc03debb15a795f463d0ead411ca0da3d"
    },
    "kind": "verb",
+   "from": "5:64:35",
    "example": {
     "loc": "28:38",
     "hi": [
@@ -1898,8 +1901,8 @@
   {
    "rank": 1336,
    "lemma": "far~aT",
-   "ar": "فَرَّط",
-   "translit": "farraṭ",
+   "ar": "فَرَّطْنَا",
+   "translit": "farraṭnā",
    "count": 5,
    "ayat": 5,
    "surahs": 3,
@@ -1936,6 +1939,7 @@
     "sha256": "0f969d5b4579a0c3d119a32ec215fb99998ac302439a00da30e218a3feda66ab"
    },
    "kind": "verb",
+   "from": "6:31:16",
    "example": {
     "loc": "6:61",
     "hi": [
@@ -2470,8 +2474,8 @@
   {
    "rank": 1346,
    "lemma": ">ajoramu",
-   "ar": "أَجْرَمُ",
-   "translit": "ajramu",
+   "ar": "أَجْرَمُوا۟",
+   "translit": "ajramū",
    "count": 5,
    "ayat": 5,
    "surahs": 5,
@@ -2507,6 +2511,7 @@
     "sha256": "6a5e5e7feb650568865941a6150879ed0b1019bc9ba24215f4f0350c07a2382c"
    },
    "kind": "verb",
+   "from": "6:124:21",
    "example": {
     "loc": "34:25",
     "hi": [
@@ -3066,8 +3071,8 @@
   {
    "rank": 1357,
    "lemma": "naSaHu",
-   "ar": "نَصَحُ",
-   "translit": "naṣaḥu",
+   "ar": "أَنصَحَ",
+   "translit": "anṣaḥa",
    "count": 5,
    "ayat": 5,
    "surahs": 3,
@@ -3111,6 +3116,7 @@
     "sha256": "13b0d509ee2a1ae9641424cd28cc94d9aeac0b295dd88cc63af0067cce748919"
    },
    "kind": "verb",
+   "from": "11:34:7",
    "example": {
     "loc": "7:62",
     "hi": [
@@ -3282,8 +3288,8 @@
   {
    "rank": 1361,
    "lemma": ">abolagu",
-   "ar": "أَبْلَغُ",
-   "translit": "ablagu",
+   "ar": "أَبْلَغُوا۟",
+   "translit": "ablagū",
    "count": 5,
    "ayat": 5,
    "surahs": 4,
@@ -3327,6 +3333,7 @@
     "sha256": "b2081459a8471babea679574c08d320688a258c8852439b1ac4d28d46b902ca6"
    },
    "kind": "verb",
+   "from": "72:28:4",
    "example": {
     "loc": "72:28",
     "hi": [
@@ -3767,8 +3774,8 @@
   {
    "rank": 1370,
    "lemma": "baTa$o",
-   "ar": "بَطَشْ",
-   "translit": "baṭasy",
+   "ar": "بَطَشْتُم",
+   "translit": "baṭasytum",
    "count": 5,
    "ayat": 4,
    "surahs": 4,
@@ -3806,6 +3813,7 @@
     "sha256": "86c2f3d182bdde737cfc364b02e363fa629038e8668cf010d4e756f01704c358"
    },
    "kind": "verb",
+   "from": "26:130:2",
    "example": {
     "loc": "44:16",
     "hi": [
@@ -3881,8 +3889,8 @@
   {
    "rank": 1372,
    "lemma": "xaAnu",
-   "ar": "خَانُ",
-   "translit": "khānu",
+   "ar": "خَانُوا۟",
+   "translit": "khānū",
    "count": 5,
    "ayat": 4,
    "surahs": 3,
@@ -3920,6 +3928,7 @@
     "sha256": "561a6f78bf47115e2889c05a52007696e77cd04ea730705e52f64781bbacbaa9"
    },
    "kind": "verb",
+   "from": "8:71:5",
    "example": {
     "loc": "8:71",
     "hi": [

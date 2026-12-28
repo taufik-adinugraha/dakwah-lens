@@ -291,8 +291,8 @@
   {
    "rank": 1907,
    "lemma": "kanazo",
-   "ar": "كَنَزْ",
-   "translit": "kanaz",
+   "ar": "كَنَزْتُمْ",
+   "translit": "kanaztum",
    "count": 3,
    "ayat": 2,
    "surahs": 1,
@@ -327,6 +327,7 @@
     "sha256": "f269b41278bbfe43ca47a701d2c122d397ec9e51e1f33fd8c4d6a9c33f180369"
    },
    "kind": "verb",
+   "from": "9:35:14",
    "example": {
     "loc": "9:35",
     "hi": [
@@ -945,8 +946,8 @@
   {
    "rank": 1920,
    "lemma": "{Eotarafu",
-   "ar": "ٱعْتَرَفُ",
-   "translit": "i‘tarafu",
+   "ar": "ٱعْتَرَفُوا۟",
+   "translit": "i‘tarafū",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -982,6 +983,7 @@
     "sha256": "454edf9abb286f0a8d35a661c17d38f78db207615ac6a635c070e3e768b2aea5"
    },
    "kind": "verb",
+   "from": "9:102:2",
    "example": {
     "loc": "9:102",
     "hi": [
@@ -2071,8 +2073,8 @@
   {
    "rank": 1942,
    "lemma": ">utorifu",
-   "ar": "أُتْرِفُ",
-   "translit": "utrifu",
+   "ar": "أُتْرِفُوا۟",
+   "translit": "utrifū",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -2108,6 +2110,7 @@
     "sha256": "cc44b2b344df70cebf586cef1a525f690651a482b8ac5d53d3b8fbf72bf75ea3"
    },
    "kind": "verb",
+   "from": "11:116:23",
    "example": {
     "loc": "21:13",
     "hi": [
@@ -2336,8 +2339,8 @@
   {
    "rank": 1947,
    "lemma": "lumo",
-   "ar": "لُمْ",
-   "translit": "lum",
+   "ar": "لُومُوٓا۟",
+   "translit": "lūmū",
    "count": 3,
    "ayat": 2,
    "surahs": 2,
@@ -2372,6 +2375,7 @@
     "sha256": "bbae598821ecd6e1a6452fdba76144d8eff2e5d4da016e4d6fb1832028231afb"
    },
    "kind": "verb",
+   "from": "14:22:26",
    "example": {
     "loc": "12:32",
     "hi": [
@@ -3313,8 +3317,8 @@
   {
    "rank": 1967,
    "lemma": "maHawo",
-   "ar": "مَحَوْ",
-   "translit": "maḥau",
+   "ar": "مَحَوْنَآ",
+   "translit": "maḥaunā",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -3350,6 +3354,7 @@
     "sha256": "33eb872bfcd87146e95867d58d71d40b6b067c56b32b3e5d782061a23d105b71"
    },
    "kind": "verb",
+   "from": "17:12:5",
    "example": {
     "loc": "13:39",
     "hi": [
@@ -4334,8 +4339,8 @@
   {
    "rank": 1988,
    "lemma": "w~azanu",
-   "ar": "وَزَنُ",
-   "translit": "wazanu",
+   "ar": "زِنُوا۟",
+   "translit": "zinū",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -4370,6 +4375,7 @@
     "sha256": "ec28a348843af8c11c00dd89552e2a8aa4fd94b818cb2b2554e7f15a111923a6"
    },
    "kind": "verb",
+   "from": "17:35:5",
    "example": {
     "loc": "83:3",
     "hi": [

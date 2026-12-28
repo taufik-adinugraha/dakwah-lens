@@ -1431,8 +1431,8 @@
   {
    "rank": 1127,
    "lemma": "yataman~a",
-   "ar": "يَتَمَنَّ",
-   "translit": "yatamanna",
+   "ar": "تَمَنَّوْنَ",
+   "translit": "tamannauna",
    "count": 6,
    "ayat": 6,
    "surahs": 4,
@@ -1470,6 +1470,7 @@
     "sha256": "ccabe35c7219787f0c93a9bd260cc2ec905975f036cb5e2adfb8f62ec7eca914"
    },
    "kind": "verb",
+   "from": "3:143:3",
    "example": {
     "loc": "3:143",
     "hi": [
@@ -2558,8 +2559,8 @@
   {
    "rank": 1147,
    "lemma": ">aqoraDu",
-   "ar": "أَقْرَضُ",
-   "translit": "aqraḍu",
+   "ar": "يُقْرِضُ",
+   "translit": "yuqriḍu",
    "count": 6,
    "ayat": 6,
    "surahs": 5,
@@ -2597,6 +2598,7 @@
     "sha256": "63ac792682be4f84cebd16f0c1304fd230469343a1cd0f2c06275110ab6eeafe"
    },
    "kind": "verb",
+   "from": "2:245:4",
    "example": {
     "loc": "57:11",
     "hi": [
@@ -4482,8 +4484,8 @@
   {
    "rank": 1183,
    "lemma": "bal~ago",
-   "ar": "بَلَّغْ",
-   "translit": "ballag",
+   "ar": "بَلِّغْ",
+   "translit": "ballig",
    "count": 6,
    "ayat": 5,
    "surahs": 4,
@@ -4521,6 +4523,7 @@
     "sha256": "6b7c672b49ed1be2a7e7397ef16bdf8bd08a7432f133c289ca163353a67ba9fa"
    },
    "kind": "verb",
+   "from": "5:67:3",
    "example": {
     "loc": "7:62",
     "hi": [
@@ -4605,8 +4608,8 @@
   {
    "rank": 1185,
    "lemma": "{ntaqamo",
-   "ar": "ٱنتَقَمْ",
-   "translit": "intaqam",
+   "ar": "ٱنتَقَمْنَا",
+   "translit": "intaqamnā",
    "count": 6,
    "ayat": 6,
    "surahs": 5,
@@ -4642,6 +4645,7 @@
     "sha256": "31e198829800b04906c906ba672d4860d9441b33c5d9c6f543fc29c79cfeb4b1"
    },
    "kind": "verb",
+   "from": "43:55:3",
    "example": {
     "loc": "43:55",
     "hi": [
@@ -4801,8 +4805,8 @@
   {
    "rank": 1189,
    "lemma": "qal~abu",
-   "ar": "قَلَّبُ",
-   "translit": "qallabu",
+   "ar": "يُقَلِّبُ",
+   "translit": "yuqallibu",
    "count": 6,
    "ayat": 6,
    "surahs": 5,
@@ -4854,6 +4858,7 @@
     "sha256": "0fef20da4cc930b92588eb62d305cf53955f07f81c33fd7042a6e214a59f1d5f"
    },
    "kind": "verb",
+   "from": "18:42:4",
    "example": {
     "loc": "18:42",
     "hi": [

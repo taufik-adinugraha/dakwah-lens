@@ -476,8 +476,8 @@
   {
    "rank": 3212,
    "lemma": "nataqo",
-   "ar": "نَتَقْ",
-   "translit": "nataq",
+   "ar": "نَتَقْنَا",
+   "translit": "nataqnā",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -509,6 +509,7 @@
     "sha256": "c9ab280554f9afbcd01cda9d39feab0e3d713a49a520a4f273c1880240352488"
    },
    "kind": "verb",
+   "from": "7:171:2",
    "example": {
     "loc": "7:171",
     "hi": [
@@ -1382,8 +1383,8 @@
   {
    "rank": 3233,
    "lemma": "tawaAEad",
-   "ar": "تَوَاعَد",
-   "translit": "tawā‘ad",
+   "ar": "تَوَاعَدتُّمْ",
+   "translit": "tawā‘attum",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1415,6 +1416,7 @@
     "sha256": "e26d27e90ebb8d64903eac75b6bfa8fa433aa9030048ba9675991d7307896cf6"
    },
    "kind": "verb",
+   "from": "8:42:12",
    "example": {
     "loc": "8:42",
     "hi": [
@@ -1468,8 +1470,8 @@
   {
    "rank": 3235,
    "lemma": "{vobutu",
-   "ar": "ٱثْبُتُ",
-   "translit": "iṡbutu",
+   "ar": "ٱثْبُتُوا۟",
+   "translit": "uṡbutū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1501,6 +1503,7 @@
     "sha256": "207b9ade37e59a3876f8c2c27177596f75509f26da3bbad869bd67f54463ada8"
    },
    "kind": "verb",
+   "from": "8:45:7",
    "example": {
     "loc": "8:45",
     "hi": [
@@ -1855,8 +1858,8 @@
   {
    "rank": 3244,
    "lemma": "siyHu",
-   "ar": "سِيحُ",
-   "translit": "sīḥu",
+   "ar": "سِيحُوا۟",
+   "translit": "sīḥū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1888,6 +1891,7 @@
     "sha256": "957cdc647ce3b375d2cdd048f7fdb7f73466af1740b7c93082ccb70f5617ed1e"
    },
    "kind": "verb",
+   "from": "9:2:1",
    "example": {
     "loc": "9:2",
     "hi": [
@@ -2070,8 +2074,8 @@
   {
    "rank": 3249,
    "lemma": "xal~u",
-   "ar": "خَلُّ",
-   "translit": "khallu",
+   "ar": "خَلُّوا۟",
+   "translit": "khallū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2103,6 +2107,7 @@
     "sha256": "442a597e57d78187c77570a147ca47b8037776c7cc45bd08b10c476477857632"
    },
    "kind": "verb",
+   "from": "9:5:21",
    "example": {
     "loc": "9:5",
     "hi": [
@@ -2199,8 +2204,8 @@
   {
    "rank": 3252,
    "lemma": "TaEanu",
-   "ar": "طَعَنُ",
-   "translit": "ṭa‘anu",
+   "ar": "طَعَنُوا۟",
+   "translit": "ṭa‘anū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2232,6 +2237,7 @@
     "sha256": "3df2afc14d6a3e57fad766e5d252b6642a0c03be3835d45333df9cf2a5af0d03"
    },
    "kind": "verb",
+   "from": "9:12:7",
    "example": {
     "loc": "9:12",
     "hi": [
@@ -2965,8 +2971,8 @@
   {
    "rank": 3270,
    "lemma": "{v~aAqalo",
-   "ar": "ٱثَّاقَلْ",
-   "translit": "iṡṡāqal",
+   "ar": "ٱثَّاقَلْتُمْ",
+   "translit": "iṡṡāqaltum",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2998,6 +3004,7 @@
     "sha256": "961e699821e024a1a55b47937c7b8d0f4e849541ce6daa67f9d651dcc6d01a7c"
    },
    "kind": "verb",
+   "from": "9:38:13",
    "example": {
     "loc": "9:38",
     "hi": [
@@ -3353,8 +3360,8 @@
   {
    "rank": 3279,
    "lemma": ">awoDaEu",
-   "ar": "أَوْضَعُ",
-   "translit": "auḍa‘u",
+   "ar": "أَوْضَعُوا۟",
+   "translit": "auḍa‘ū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -3386,6 +3393,7 @@
     "sha256": "65ecb9d63f6793c4fcf20b1cc8ddf979556f5d1cffdbcd6785d5c1d5134dc6df"
    },
    "kind": "verb",
+   "from": "9:47:8",
    "example": {
     "loc": "9:47",
     "hi": [
@@ -4086,8 +4094,8 @@
   {
    "rank": 3296,
    "lemma": "maradu",
-   "ar": "مَرَدُ",
-   "translit": "maradu",
+   "ar": "مَرَدُوا۟",
+   "translit": "maradū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -4119,6 +4127,7 @@
     "sha256": "08e351298f0a27c873da50190d08be5024780d1726e3ecfe9bd711367c78bec1"
    },
    "kind": "verb",
+   "from": "9:101:9",
    "example": {
     "loc": "9:101",
     "hi": [
@@ -4129,8 +4138,8 @@
   {
    "rank": 3297,
    "lemma": "xalaTu",
-   "ar": "خَلَطُ",
-   "translit": "khalaṭu",
+   "ar": "خَلَطُوا۟",
+   "translit": "khalaṭū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -4162,6 +4171,7 @@
     "sha256": "6af23766b61f0e89171e683620f7bcf581d103de68b78873463e65d39cc41bfd"
    },
    "kind": "verb",
+   "from": "9:102:4",
    "example": {
     "loc": "9:102",
     "hi": [

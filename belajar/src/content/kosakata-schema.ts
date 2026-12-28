@@ -45,6 +45,11 @@ export const KosakataWord = z.object({
   lemma: z.string().min(1),
   ar: z.string().min(1),
   translit: z.string().min(1),
+  /**
+   * Where `ar` stands in the Qur'an, for a verb whose QAC lemma is a cut-off stem and not a word (لَقُ, shown
+   * as لَقُوا۟ from 2:14): pipeline/kosakata_headword.py. Absent where `ar` is the lemma itself.
+   */
+  from: z.string().regex(/^[1-9]\d{0,2}:[1-9]\d{0,2}:[1-9]\d{0,2}$/).optional(),
   count: z.number().int().positive(),
   ayat: z.number().int().positive(),
   surahs: z.number().int().positive(),
@@ -84,8 +89,10 @@ export const KosakataRow = z.object({
   en: z.string().min(1),
   /** Share of the Qur'an's words covered up to and including this word, in basis points. */
   cum: z.number().int().min(0).max(10000),
-  /** Folded search text: headword, transliteration and every gloss. */
-  s: z.string().min(1),
+  /** Every gloss, folded: the Indonesian ones, then the English ones, as "a;b|c;d" (pipeline/kosakata.py search_text). */
+  s: z.string().regex(/^[^|]+\|[^|]+$/),
+  /** Its most frequent forms, joined by a space: a search for ملائكة or السماوات finds مَلَك and سَمَآء by them. */
+  f: z.string().min(1),
   /** The word's recording, as "<loc> <start> <end>": one short string, because the index stays in the container's memory. */
   v: z.string().regex(/^[1-9]\d{0,2}:[1-9]\d{0,2}:[1-9]\d{0,2} \d+ \d+$/),
   k: KosakataKind,

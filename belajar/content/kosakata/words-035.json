@@ -175,8 +175,8 @@
   {
    "rank": 3405,
    "lemma": "xalaSu",
-   "ar": "خَلَصُ",
-   "translit": "khalaṣu",
+   "ar": "خَلَصُوا۟",
+   "translit": "khalaṣū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -208,6 +208,7 @@
     "sha256": "83f00ccf897a3004f8c69b5a90b9697886f3ffba7ba6552b65a7b867b4a1847f"
    },
    "kind": "verb",
+   "from": "12:80:4",
    "example": {
     "loc": "12:80",
     "hi": [
@@ -390,8 +391,8 @@
   {
    "rank": 3410,
    "lemma": "taHas~asu",
-   "ar": "تَحَسَّسُ",
-   "translit": "taḥassasu",
+   "ar": "تَحَسَّسُوا۟",
+   "translit": "taḥassasū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -423,6 +424,7 @@
     "sha256": "bf3422ca3ef567b3d3467404f6d090eff10855cd70eab5dd42a4d70fcb7fe88b"
    },
    "kind": "verb",
+   "from": "12:87:3",
    "example": {
     "loc": "12:87",
     "hi": [
@@ -1168,8 +1170,8 @@
   {
    "rank": 3428,
    "lemma": "Sud~u",
-   "ar": "صُدُّ",
-   "translit": "ṣuddu",
+   "ar": "صُدُّوا۟",
+   "translit": "ṣuddū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1201,6 +1203,7 @@
     "sha256": "6099790140b9bb16380a46f4b7a08cc90b1d07fec1344f9e9b1aab9f4d6da2b4"
    },
    "kind": "verb",
+   "from": "13:33:30",
    "example": {
     "loc": "13:33",
     "hi": [
@@ -1513,8 +1516,8 @@
   {
    "rank": 3436,
    "lemma": "jaziEo",
-   "ar": "جَزِعْ",
-   "translit": "jazi‘",
+   "ar": "جَزِعْنَآ",
+   "translit": "jazi‘nā",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1546,6 +1549,7 @@
     "sha256": "23d4a6ee3c36b18b1beb348ecbfc46b4d4c9b45f093109150cce9a03f2ee44e3"
    },
    "kind": "verb",
+   "from": "14:21:28",
    "example": {
     "loc": "14:21",
     "hi": [
@@ -1600,7 +1604,7 @@
    "rank": 3438,
    "lemma": "{jotuv~ato",
    "ar": "ٱجْتُثَّتْ",
-   "translit": "ijtuṡṡat",
+   "translit": "ujtuṡṡat",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1730,7 +1734,7 @@
    "rank": 3441,
    "lemma": "{jonubo",
    "ar": "ٱجْنُبْ",
-   "translit": "ijnub",
+   "translit": "ujnub",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
