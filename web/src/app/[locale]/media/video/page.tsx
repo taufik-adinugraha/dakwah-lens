@@ -6,6 +6,7 @@ import { ForestWash } from "@/components/ForestWash";
 import { Link } from "@/i18n/navigation";
 import { mediaVideos, videoCards } from "@/lib/media-videos";
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { VideoGallery } from "./VideoGallery";
 
 /**
@@ -25,7 +26,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: localeAlternates({ locale, canonicalPath: "/media/video" }),
-    openGraph: { title, description, type: "website" },
+    openGraph: shared({ locale, picture: "/media/video", title, description }),
   };
 }
 

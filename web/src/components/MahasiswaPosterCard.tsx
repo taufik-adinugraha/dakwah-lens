@@ -10,6 +10,8 @@ import {
   Printer,
 } from "lucide-react";
 
+import { Overlay } from "@/components/Overlay";
+
 /* eslint-disable @next/next/no-img-element */
 
 /**
@@ -194,15 +196,14 @@ function ZoomOverlay({
   onClose: () => void;
 }) {
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-4 backdrop-blur-sm"
+    <Overlay
+      label={alt}
+      onClose={onClose}
+      className="flex items-center justify-center bg-slate-900/80 p-4 backdrop-blur-sm"
     >
       <button
         type="button"
-        onClick={onClose}
+        data-close
         aria-label={closeLabel}
         className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-md transition hover:bg-white"
       >
@@ -212,8 +213,7 @@ function ZoomOverlay({
         src={src}
         alt={alt}
         className="max-h-[88vh] max-w-[88vw] rounded-2xl shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
       />
-    </div>
+    </Overlay>
   );
 }

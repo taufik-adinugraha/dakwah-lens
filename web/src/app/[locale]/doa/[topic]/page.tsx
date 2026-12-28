@@ -6,6 +6,7 @@ import { BookOpen } from "lucide-react";
 import { ForestWash } from "@/components/ForestWash";
 import { Link } from "@/i18n/navigation";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { breadcrumbSchema } from "@/lib/seo-schema";
 import {
   TOPICS,
@@ -71,7 +72,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       hasEn: false,
       canonicalLocale: "id",
     }),
-    openGraph: { title, description, type: "article" },
+    openGraph: shared({ locale, picture: `/doa/${topic}`, title, description }),
   };
 }
 

@@ -67,6 +67,9 @@ const nextConfig: NextConfig = {
   // every .dat under the package.
   outputFileTracingIncludes: {
     "*": ["./node_modules/geoip-lite/data/*.dat"],
+    // The pictures under shared links (src/lib/share-picture.tsx): the library loads its own two
+    // .wasm files from disk, and the font is ours.
+    "/share/**": ["./node_modules/next/dist/compiled/@vercel/og/**", "./assets/og/*.ttf"],
   },
   // Belt-and-suspenders: keep geoip-lite + puppeteer as true Node
   // requires at runtime instead of webpack-bundling them.

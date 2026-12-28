@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 
 import { BriefDetailContent } from "../../briefings/[id]/BriefDetailContent";
-import { getBriefingBySlug } from "@/lib/briefing-data";
-import { isBriefingListed } from "@/lib/briefing-listing";
-import { localeAwareFormat } from "@/lib/date-id";
-import { localeAlternates } from "@/lib/seo";
+import { briefingMetadata } from "@/lib/briefing-metadata";
 
 /**
  * Public briefing hub at the canonical short URL `/d/{slug}`.
@@ -41,49 +37,7 @@ export async function generateMetadata({
   params: Promise<{ locale: string; brief: string }>;
 }): Promise<Metadata> {
   const { locale, brief } = await params;
-  const t = await getTranslations({ locale, namespace: "Briefing" });
-  const row = await getBriefingBySlug(brief);
-  if (!row) {
-    return { title: t("brief_not_found_title") };
-  }
-
-  const scopeLabel = row.themeGroup ?? t("brief_scope_all");
-  const dateStr = localeAwareFormat(row.generatedAt, locale, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "Asia/Jakarta",
-  });
-  const title = t("brief_page_title", { scope: scopeLabel, date: dateStr });
-  const description = (locale === "en" && row.summaryMdEn
-    ? row.summaryMdEn
-    : row.summaryMd
-  )
-    .replace(/^#+\s+.*$/gm, "")
-    .replace(/[*_>`]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 220);
-
-  return {
-    title,
-    description,
-    // Unlisted after BRIEFING_LISTED_DAYS: still reachable, not indexed.
-    robots: isBriefingListed(row) ? undefined : { index: false, follow: true },
-    // Self-canonical: this IS the canonical hub that /briefings/{id} points at.
-    alternates: localeAlternates({
-      locale,
-      canonicalPath: `/d/${brief}`,
-      hasEn: Boolean(row.summaryMdEn),
-    }),
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      publishedTime: row.generatedAt.toISOString(),
-    },
-  };
+  return briefingMetadata(locale, brief);
 }
 
 export default async function BriefHubPage({

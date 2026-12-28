@@ -1,6 +1,6 @@
 /**
  * A small in-process stale-while-revalidate cache for reads that are slow and
- * change slowly: the landing page's figures.
+ * change slowly: the landing page's figures, the radar, and whole public pages (ready-page.ts).
  *
  * Why it exists (2026-11-04): the landing page counted 30 days of posts on
  * every visit. `social_posts.created_at` had no index then (migration
@@ -34,7 +34,7 @@
 type Entry = { value: unknown; loadedAt: number; retryAt: number };
 type Store = { entries: Map<string, Entry>; loading: Map<string, Promise<unknown>> };
 
-export type CacheOptions = {
+export type CacheOptions<T = unknown> = {
   /** How long a value counts as fresh. */
   ttlMs: number;
   /** Past this age a caller waits for a new load instead of being handed the old value. Default 24 h. */
@@ -43,6 +43,17 @@ export type CacheOptions = {
   retryMs?: number;
   /** The clock; tests pass their own. */
   now?: () => number;
+  /** For keys that come from an address: the entries of one group share an upper limit, and the one
+   *  read longest ago goes first. Without it a key stays until the server restarts. */
+  limit?: Limit<T>;
+};
+
+export type Limit<T = unknown> = {
+  /** The keys of the group are `<group>:…`. */
+  group: string;
+  max: number;
+  /** What one value counts for; 1 without it, so `max` is a number of entries. */
+  weigh?: (value: T) => number;
 };
 
 const SLOT = Symbol.for("dakwah-lens.stale-while-revalidate");
@@ -54,14 +65,28 @@ function store(): Store {
 
 const reason = (err: unknown) => (err instanceof Error ? err.message : String(err));
 
+/** Drop the entries of the group that were read longest ago until the rest fits. A Map keeps the
+ *  order in which keys were set, and `cached` sets a key again each time it is read. */
+function trim<T>({ group, max, weigh = () => 1 }: Limit<T>): void {
+  const { entries } = store();
+  const mine = [...entries].filter(([key]) => key.startsWith(`${group}:`)).reverse();
+  let total = 0;
+  for (const [key, entry] of mine) {
+    total += weigh(entry.value as T);
+    if (total > max) entries.delete(key);
+  }
+}
+
 /** One load per key at a time: callers that arrive while it runs share it. */
-function load<T>(key: string, fn: () => Promise<T>, now: () => number): Promise<T> {
+function load<T>(key: string, fn: () => Promise<T>, now: () => number, limit?: Limit<T>): Promise<T> {
   const { entries, loading } = store();
   const running = loading.get(key);
   if (running) return running as Promise<T>;
   const started = fn()
     .then((value) => {
+      entries.delete(key);
       entries.set(key, { value, loadedAt: now(), retryAt: 0 });
+      if (limit) trim(limit);
       return value;
     })
     .finally(() => loading.delete(key));
@@ -69,17 +94,22 @@ function load<T>(key: string, fn: () => Promise<T>, now: () => number): Promise<
   return started;
 }
 
-export async function cached<T>(key: string, fn: () => Promise<T>, options: CacheOptions): Promise<T> {
-  const { ttlMs, maxStaleMs = 24 * 3_600_000, retryMs = 60_000, now = Date.now } = options;
-  const entry = store().entries.get(key);
-  if (!entry) return load(key, fn, now);
+export async function cached<T>(key: string, fn: () => Promise<T>, options: CacheOptions<T>): Promise<T> {
+  const { ttlMs, maxStaleMs = 24 * 3_600_000, retryMs = 60_000, now = Date.now, limit } = options;
+  const { entries } = store();
+  const entry = entries.get(key);
+  if (!entry) return load(key, fn, now, limit);
+  if (limit) {
+    entries.delete(key);
+    entries.set(key, entry);
+  }
 
   const age = now() - entry.loadedAt;
   if (age < ttlMs) return entry.value as T;
 
   if (age >= maxStaleMs && now() >= entry.retryAt) {
     try {
-      return await load(key, fn, now);
+      return await load(key, fn, now, limit);
     } catch (err) {
       entry.retryAt = now() + retryMs;
       console.warn(`[cache] ${key}: reload failed, serving the value from ${Math.round(age / 3_600_000)} h ago: ${reason(err)}`);
@@ -88,7 +118,7 @@ export async function cached<T>(key: string, fn: () => Promise<T>, options: Cach
   }
 
   if (now() >= entry.retryAt) {
-    void load(key, fn, now).catch((err: unknown) => {
+    void load(key, fn, now, limit).catch((err: unknown) => {
       entry.retryAt = now() + retryMs;
       console.warn(`[cache] ${key}: background reload failed, keeping the old value: ${reason(err)}`);
     });

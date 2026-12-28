@@ -8,6 +8,7 @@ import {
   wibDateString,
 } from "@/lib/discussions-data";
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { DiscussionsBoard } from "./DiscussionsBoard";
 
 export async function generateMetadata({
@@ -19,6 +20,7 @@ export async function generateMetadata({
   return {
     title: t("discussions_index_title"),
     description: t("discussions_index_subtitle"),
+    openGraph: shared({ locale, picture: "/discussions" }),
     alternates: localeAlternates({ locale, canonicalPath: "/discussions" }),
   };
 }

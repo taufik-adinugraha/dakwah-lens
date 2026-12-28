@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, ExternalLink, GitBranch, Info, ShieldCheck } 
 
 import { Link } from "@/i18n/navigation";
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 
 const GITHUB_URL = "https://github.com/taufik-adinugraha/dakwah-lens";
 
@@ -12,9 +13,11 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/how-it-works">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "HowItWorks" });
+  const t = await getTranslations({ locale });
   return {
-    title: t("page_title"),
+    title: t("HowItWorks.page_title"),
+    description: t("Share.how_it_works_line"),
+    openGraph: shared({ locale, picture: "/how-it-works" }),
     alternates: localeAlternates({ locale, canonicalPath: "/how-it-works" }),
   };
 }

@@ -12,15 +12,18 @@ import {
 import { Link } from "@/i18n/navigation";
 import { db, schema } from "@/db";
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { DONATIONS_OPEN } from "@/lib/donations";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/transparency">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Transparency" });
+  const t = await getTranslations({ locale });
   return {
-    title: t("page_title"),
+    title: t("Transparency.page_title"),
+    description: t("Share.transparency_line"),
+    openGraph: shared({ locale, picture: "/transparency" }),
     alternates: localeAlternates({ locale, canonicalPath: "/transparency" }),
   };
 }

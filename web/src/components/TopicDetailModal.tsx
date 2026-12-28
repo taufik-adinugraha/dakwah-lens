@@ -1,13 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
-import {
-  ArrowUpRight,
-  Flame,
-  Newspaper,
-  X,
-} from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { ArrowUpRight, Newspaper, X } from "lucide-react";
 
+import { Overlay } from "./Overlay";
 import { SentimentBar } from "./SentimentBar";
 
 export type TopicDetail = {
@@ -34,53 +30,33 @@ export type TopicDetail = {
 export function TopicDetailModal({
   topic,
   onClose,
-  closeLabel = "Close",
 }: {
   topic: TopicDetail;
   onClose: () => void;
-  closeLabel?: string;
 }) {
-  // Close on Esc + lock body scroll while open.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
-
+  const t = useTranslations("Briefing");
+  const locale = useLocale();
+  const n = (x: number) => x.toLocaleString(locale);
+  const sentimentLabels = {
+    positive: t("coverage_sentiment_positive"),
+    neutral: t("coverage_sentiment_neutral"),
+    negative: t("coverage_sentiment_negative"),
+  };
   const maxOutlet = Math.max(...topic.topOutlets.map((o) => o.count), 1);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="topic-detail-title"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-      onClick={onClose}
+    <Overlay
+      labelledBy="topic-detail-title"
+      onClose={onClose}
+      className="flex items-end justify-center bg-slate-900/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
     >
-      <div
-        className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-2xl">
         {/* Sticky header */}
         <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-slate-100 bg-white/95 px-6 py-4 backdrop-blur">
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-cyan-500 text-white shadow-sm">
-                <Flame className="h-3.5 w-3.5" />
-              </span>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                {topic.platform}
-              </p>
-            </div>
             <h3
               id="topic-detail-title"
-              className="mt-2 text-balance text-lg font-bold text-slate-900 sm:text-xl"
+              className="text-balance text-lg font-bold text-slate-900 sm:text-xl"
             >
               {topic.title}
             </h3>
@@ -99,8 +75,8 @@ export function TopicDetailModal({
           </div>
           <button
             type="button"
-            onClick={onClose}
-            aria-label={closeLabel}
+            data-close
+            aria-label={t("topic_close")}
             className="rounded-full p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
           >
             <X className="h-5 w-5" />
@@ -111,30 +87,27 @@ export function TopicDetailModal({
           {/* Volume + Reach with explanatory hints */}
           <section className="grid grid-cols-2 gap-3">
             <Metric
-              label="Volume"
-              value={topic.volume.toLocaleString()}
-              hint="Total posts in this topic (last 7 days)"
+              label={t("topic_posts")}
+              value={n(topic.volume)}
+              hint={t("topic_posts_hint")}
             />
             <Metric
-              label="Reach"
-              value={topic.reach > 0 ? topic.reach.toLocaleString() : "—"}
-              hint={
-                topic.platform === "mainstream"
-                  ? "Distinct outlets covering it"
-                  : "Distinct accounts covering it"
-              }
+              label={t("topic_sources")}
+              value={topic.reach > 0 ? n(topic.reach) : "—"}
+              hint={t("topic_sources_hint")}
             />
           </section>
 
           {/* Sentiment with raw counts */}
           <section>
             <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-              Sentiment breakdown
+              {t("topic_sentiment")}
             </p>
             <SentimentBar
               sentiment={topic.sentiment}
               counts={topic.sentimentCounts}
               size="detailed"
+              labels={sentimentLabels}
             />
           </section>
 
@@ -142,7 +115,7 @@ export function TopicDetailModal({
           {topic.topOutlets.length > 0 && (
             <section>
               <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                Top outlets covering this topic
+                {t("topic_outlets")}
               </p>
               <ul className="space-y-1.5">
                 {topic.topOutlets.map((o) => {
@@ -175,7 +148,7 @@ export function TopicDetailModal({
           {topic.samplePosts.length > 0 && (
             <section>
               <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-                Top posts in this topic
+                {t("topic_samples")}
               </p>
               <ul className="space-y-2">
                 {topic.samplePosts.map((p) => {
@@ -203,12 +176,12 @@ export function TopicDetailModal({
                           <span
                             className={`inline-flex items-center rounded-full px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider ring-1 ${sentToneClass}`}
                           >
-                            {p.sentimentLabel}
+                            {sentimentLabels[p.sentimentLabel as keyof typeof sentimentLabels] ?? p.sentimentLabel}
                           </span>
                         )}
                         {typeof p.opportunity === "number" && (
                           <span className="text-[10px] tabular-nums text-slate-400">
-                            relevance {(p.opportunity * 100).toFixed(0)}%
+                            {t("live_relevance_label")} {(p.opportunity * 100).toFixed(0)}%
                           </span>
                         )}
                       </div>
@@ -222,7 +195,7 @@ export function TopicDetailModal({
                           rel="noopener noreferrer"
                           className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-brand-700 hover:underline"
                         >
-                          Open source
+                          {t("posts_open_source")}
                           <ArrowUpRight className="h-3 w-3" />
                         </a>
                       )}
@@ -237,11 +210,11 @@ export function TopicDetailModal({
         {/* Sticky footer */}
         <div className="sticky bottom-0 border-t border-slate-100 bg-white/95 px-6 py-3 backdrop-blur">
           <p className="text-xs text-slate-500">
-            Showing top {topic.samplePosts.length} of {topic.volume} posts in last 7 days
+            {t("topic_samples_note", { shown: n(topic.samplePosts.length), total: n(topic.volume) })}
           </p>
         </div>
       </div>
-    </div>
+    </Overlay>
   );
 }
 

@@ -11,16 +11,23 @@ import { CitationShare } from "@/components/CitationShare";
 import { getSavedFlags } from "@/app/[locale]/saved/actions";
 import {
   getKitabCounts,
+  lookupReference,
   searchKitabBrowse,
   type KitabCorpus,
+  type KitabCounts,
   type KitabHit,
+  type KitabSearch,
 } from "@/lib/kitab-retrieval";
+import { parseReference, type KitabReference } from "@/lib/kitab-reference";
+import { hadithGrade } from "@/lib/hadith-grade";
+import { HadithGradeWords } from "@/components/HadithGradeWords";
 import { TafsirResult } from "./TafsirResult";
 import { KitabCorpusSelector } from "./KitabCorpusSelector";
 import { KitabTranslationBody } from "./KitabTranslationBody";
 import { KitabSearchInput } from "@/components/KitabSearchInput";
 import { TrackOnce } from "@/components/TrackOnce";
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { DUAS } from "@/lib/doa";
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -287,7 +294,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: localeAlternates({ locale, canonicalPath: "/kitab" }),
-    openGraph: { title, description, type: "website" },
+    openGraph: shared({ locale, picture: "/kitab", title, description }),
   };
 }
 
@@ -364,19 +371,26 @@ export default async function KitabPage({
   // `search.kitab` can be a string OR string[] (multi-checkbox forms
   // produce arrays). `parseCorpusSelection` handles both shapes.
   const corporaSelection = parseCorpusSelection(search.kitab);
-  const activeTab = parseTab(search.tab);
+  // "Bukhari 1469", "QS 2:282": the passage itself, from our own database,
+  // whichever kitab and tab were chosen before.
+  const reference = query ? parseReference(query) : null;
+  const activeTab = reference ? "all" : parseTab(search.tab);
 
   // Always show kitab counts so visitors see what's actually embedded.
   const counts = await getKitabCounts();
 
   // Run search only if the user submitted a query. Empty query = browse-only.
-  const hits: KitabHit[] = query
-    ? await searchKitabBrowse(query, {
-        corpora: corporaSelection,
-        limit: RESULTS_LIMIT,
-        locale: locale === "id" ? "id" : "en",
-      })
-    : [];
+  const lang = locale === "id" ? "id" : "en";
+  const found: KitabSearch = reference
+    ? await lookupReference(reference, lang)
+    : query
+      ? await searchKitabBrowse(query, {
+          corpora: corporaSelection,
+          limit: RESULTS_LIMIT,
+          locale: lang,
+        })
+      : { hits: [], state: "ok" };
+  const { hits } = found;
 
   // Check session + saved state for any visible hits in one round-trip.
   const session = await auth();
@@ -388,10 +402,30 @@ export default async function KitabPage({
       )
     : {};
 
+  // Indonesian-only notice: most corpora ship AR + EN, and ad-hoc search
+  // results aren't auto-translated to Bahasa to save the per-result LLM cost.
+  // English readers don't need this caveat, so it's gated to the `id` locale.
+  const languageNotice = locale === "id" && (
+    <div className="mx-auto max-w-3xl px-4 sm:px-6">
+      <p className="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs leading-relaxed text-amber-900">
+        {t("id_translation_notice")}
+      </p>
+    </div>
+  );
+
+  // Somebody who searched came for the answers: they stand right under the
+  // search box. On a phone the introduction, the du'a box and the 19 kitab
+  // used to fill two screens above them, as if nothing had happened.
   return (
     <div className="bg-paper font-body text-ink">
-      <Hero t={t} />
-      <DoaCard t={t} count={DUAS.length} />
+      {query ? (
+        <h1 className="sr-only">{t("page_title")}</h1>
+      ) : (
+        <>
+          <Hero t={t} />
+          <DoaCard t={t} count={DUAS.length} />
+        </>
+      )}
       <SearchForm
         t={t}
         query={query}
@@ -399,21 +433,12 @@ export default async function KitabPage({
         counts={counts}
         activeTab={activeTab}
       />
-      {/* Indonesian-only notice: most corpora ship AR + EN, and ad-hoc
-          search results aren't auto-translated to Bahasa to save the
-          per-result LLM cost. English readers don't need this caveat,
-          so it's gated to the `id` locale. */}
-      {locale === "id" && (
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <p className="rounded-xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs leading-relaxed text-amber-900">
-            {t("id_translation_notice")}
-          </p>
-        </div>
-      )}
+      {!query && languageNotice}
       {query ? (
         <Results
           t={t}
-          hits={hits}
+          found={found}
+          reference={reference}
           query={query}
           savedFlags={savedFlags}
           signedIn={signedIn}
@@ -423,6 +448,7 @@ export default async function KitabPage({
       ) : (
         <KitabGrid t={t} counts={counts} />
       )}
+      {query && <div className="pb-16">{languageNotice}</div>}
     </div>
   );
 }
@@ -491,7 +517,7 @@ function SearchForm({
   t: T;
   query: string;
   corporaSelection: KitabCorpus[];
-  counts: Record<KitabCorpus, number>;
+  counts: KitabCounts;
   activeTab: TabValue;
 }) {
   const selected = new Set<KitabCorpus>(corporaSelection);
@@ -510,7 +536,7 @@ function SearchForm({
     : [...selected];
 
   return (
-    <section className="pb-8">
+    <section className={query ? "pb-5 pt-6 sm:pt-10" : "pb-8"}>
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <form
           method="get"
@@ -528,24 +554,24 @@ function SearchForm({
             clearLabel={t("search_clear")}
           />
 
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-semibold text-ink-faint">
-              {t("search_kitab_label")}
-            </span>
-            <KitabCorpusSelector
-              corpora={ALL_CORPORA}
-              initialSelection={initialSelection}
-              counts={counts}
-              labels={labels}
-              selectAllLabel={t("search_select_all")}
-              deselectAllLabel={t("search_deselect_all")}
-              countLabel={t("search_selected_count")}
-            />
-            <span className="ml-auto text-xs text-ink-faint">
-              {t("search_hint")}
-            </span>
-          </div>
-          <p className="mt-2 text-xs text-ink-faint">{t("kitab_tabari_note")}</p>
+          {/* Folded once there are answers to read; a closed <details> still
+              submits its checkboxes. */}
+          <details open={!query} className="mt-3 text-xs">
+            <summary className="cursor-pointer py-1 font-semibold text-ink-muted">{t("search_choose")}</summary>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <KitabCorpusSelector
+                corpora={ALL_CORPORA}
+                initialSelection={initialSelection}
+                counts={counts}
+                labels={labels}
+                selectAllLabel={t("search_select_all")}
+                deselectAllLabel={t("search_deselect_all")}
+                countLabel={t.raw("search_selected_count")}
+              />
+            </div>
+            <p className="mt-2 text-ink-faint">{t("search_hint")}</p>
+            <p className="mt-2 text-ink-faint">{t("kitab_tabari_note")}</p>
+          </details>
         </form>
       </div>
     </section>
@@ -562,7 +588,8 @@ function citationRefId(corpus: string, citation: string): string {
 
 function Results({
   t,
-  hits,
+  found,
+  reference,
   query,
   savedFlags,
   signedIn,
@@ -570,13 +597,16 @@ function Results({
   search,
 }: {
   t: T;
-  hits: KitabHit[];
+  found: KitabSearch;
+  /** Set when the query named a passage by its number. */
+  reference: KitabReference | null;
   query: string;
   savedFlags: Record<string, boolean>;
   signedIn: boolean;
   activeTab: TabValue;
   search: SearchParams;
 }) {
+  const { hits, state } = found;
   const groups = groupAndRankByBestMatch(hits, t);
 
   // Even after the per-corpus threshold filter retains hits, the BEST
@@ -588,7 +618,7 @@ function Results({
     (max, h) => ((h.score ?? 0) > max ? (h.score ?? 0) : max),
     0,
   );
-  const lowConfidence = hits.length > 0 && topScore < 0.35;
+  const lowConfidence = !reference && hits.length > 0 && topScore < 0.35;
 
   // The tab bar lists "All" plus every corpus that actually has hits
   // — corpora with 0 hits are hidden so the bar doesn't render dead
@@ -611,11 +641,20 @@ function Results({
       : [];
 
   return (
-    <section className="pb-16 sm:pb-20">
+    <section className="pb-10">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
-        <p className="mb-4 text-sm text-ink-muted">
-          {t("results_count", { count: hits.length, query })}
-        </p>
+        {/* Never "0 hasil" for a search that could not look. */}
+        {state === "broken" ? (
+          <p role="status" className="text-base text-ink">
+            {t("search_broken")}
+          </p>
+        ) : (
+          <p className="mb-4 text-sm text-ink-muted">
+            {t("results_count", { count: hits.length, query })}
+            {state === "partial" && <>. {t("search_partial")}</>}
+            {reference?.corpus === "bulugh" && <>. {t("bulugh_numbering")}</>}
+          </p>
+        )}
 
         {lowConfidence && (
           <div className="mb-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
@@ -628,9 +667,9 @@ function Results({
           </div>
         )}
 
-        {hits.length === 0 ? (
+        {state === "broken" ? null : hits.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-hairline bg-paper-deep/60 p-10 text-center text-sm text-ink-faint">
-            {t("results_empty")}
+            {reference ? t("reference_missing", { query }) : t("results_empty")}
             <TrackOnce event="search_empty" target="kitab" />
           </div>
         ) : (
@@ -648,7 +687,6 @@ function Results({
               <div className="flex gap-2 px-4 sm:px-0">
                 <Link
                   href={buildTabHref("all", search)}
-                  prefetch
                   role="tab"
                   aria-selected={activeTab === "all"}
                   className={
@@ -668,7 +706,6 @@ function Results({
                     <Link
                       key={group.corpus}
                       href={buildTabHref(group.corpus, search)}
-                      prefetch
                       role="tab"
                       aria-selected={isActive}
                       className={
@@ -762,6 +799,9 @@ function Results({
                 </ul>
               </section>
             )}
+            {hits.some((h) => hadithGrade(h.corpus, h.arabic)) && (
+              <p className="mt-4 text-xs leading-relaxed text-ink-faint">{t("grade_source")}</p>
+            )}
           </>
         )}
       </div>
@@ -787,7 +827,10 @@ function KitabHitRow({
           {t(KITAB_META[h.corpus].labelKey as Parameters<typeof t>[0])}
         </span>
         <div className="flex items-center gap-3 text-ink-faint">
-          <span className="font-mono">{h.citation}</span>
+          <span>
+            <span className="font-mono">{h.citation}</span>
+            <HadithGradeWords corpus={h.corpus} arabic={h.arabic} />
+          </span>
           {h.score !== undefined && (
             <span className="tabular-nums text-ink-faint">
               {(h.score * 100).toFixed(0)}%
@@ -833,6 +876,7 @@ function KitabHitRow({
           arabic={h.arabic}
           translation={h.translation}
           citation={h.citation}
+          corpus={h.corpus}
         />
       </div>
     </li>
@@ -844,7 +888,7 @@ function KitabGrid({
   counts,
 }: {
   t: T;
-  counts: Record<KitabCorpus, number>;
+  counts: KitabCounts;
 }) {
   return (
     <section className="border-t border-hairline py-12 sm:py-16">
@@ -861,8 +905,10 @@ function KitabGrid({
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {ALL_CORPORA.map((c) => {
             const m = KITAB_META[c];
-            const count = counts[c] ?? 0;
-            const isEmbedded = count > 0;
+            // null: not known right now. Say nothing then, least of all
+            // that the kitab is not there.
+            const count = counts[c];
+            const isEmbedded = count !== 0;
             return (
               <article
                 key={c}
@@ -895,11 +941,13 @@ function KitabGrid({
                         </span>
                       ))}
                     </div>
-                    <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
-                      {isEmbedded
-                        ? t("kitab_count_embedded", { count })
-                        : t("kitab_count_not_yet")}
-                    </p>
+                    {count !== null && (
+                      <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
+                        {isEmbedded
+                          ? t("kitab_count_embedded", { count })
+                          : t("kitab_count_not_yet")}
+                      </p>
+                    )}
                   </div>
                 </div>
               </article>

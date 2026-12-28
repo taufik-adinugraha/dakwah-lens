@@ -1,10 +1,8 @@
 /**
  * Server-side aggregation of `social_posts` for the `/briefings/[platform]` pages.
  *
- * Returns `null` when the platform has no ingested data yet — the page then
- * falls back to mock content from `drilldowns.ts`. As soon as the ingestion
- * pipeline writes one real row for that platform, the page seamlessly switches
- * to live data.
+ * Returns `null` when there is nothing to count: the page says so. (It used to
+ * fall back to example figures under the names of real outlets.)
  */
 
 import { and, count, countDistinct, desc, eq, isNotNull, sql } from "drizzle-orm";
@@ -12,11 +10,11 @@ import { and, count, countDistinct, desc, eq, isNotNull, sql } from "drizzle-orm
 import { db, schema } from "@/db";
 import {
   ALL_GROUP_LABELS,
-  classifyThemeGroup,
   GROUP_BY_SLUG,
-  LAINNYA_GROUP,
   slugifyGroup,
+  WEEK_START,
 } from "@/lib/dashboard-metrics";
+import { isPausedPlatform } from "@/lib/ingest-status";
 import { extractMahasiswaContent } from "@/lib/flyer/content";
 import { occasionWeeks, weekRangeUtc, wibWeekOf } from "@/lib/week-filter";
 import { newestEdition } from "@/lib/briefing-edition";
@@ -67,6 +65,12 @@ export function stripWordCountAnnotations(md: string | null): string | null {
 export const TOP_STORIES_LIMIT = 300;
 export const STORY_TEXT_CHARS = 300;
 
+/**
+ * What a platform page counts: the last seven days (WEEK_START, the same week
+ * as /radar), or, for a platform whose fetching is paused, every post it still
+ * has. The all-time totals it used to show for the active ones said "minggu
+ * ini" and took 16 s to count.
+ */
 export type PlatformInsights = {
   totalPosts: number;
   uniqueAuthors: number;
@@ -82,12 +86,11 @@ export type PlatformInsights = {
     themeGroup: string | null;
     postedAt: Date | null;
   }>;
-  /** Sentiment counts across all posts for this platform. */
+  /** Sentiment of the posts counted in totalPosts. */
   sentimentMix: { positive: number; neutral: number; negative: number };
   /**
-   * Topics discovered by the Gemini topic-discovery batch job. Empty
-   * until `api/src/api/scripts/cluster_topics.py` has run for this
-   * platform (runs nightly at 04:00 WIB).
+   * Topics the clustering job (services/claude_recluster.py) found in these
+   * posts, the most frequent first.
    */
   discoveredTopics: Array<{
     id: string;
@@ -147,7 +150,12 @@ export async function getPlatformInsights(
   platform: string,
   filters?: InsightsFilters,
 ): Promise<PlatformInsights | null> {
-  const platformWhere = buildPlatformFilter(platform, filters);
+  const platformWhere = and(
+    buildPlatformFilter(platform, filters),
+    isPausedPlatform(platform)
+      ? undefined
+      : sql`${schema.socialPosts.createdAt} >= ${WEEK_START}`,
+  )!;
 
   const [{ totalPosts = 0 } = { totalPosts: 0 }] = (await db
     .select({ totalPosts: count() })
@@ -376,38 +384,6 @@ export async function getTopEngagedPosts(
     score: Number(r.score),
   }));
 }
-
-/* ──────────────────────────────────────────────────────────────────
- * Overall-View overview used by the public `/briefings` landing.
- *
- * Same shape ideas as the per-platform queries but aggregated over
- * every platform with no scope filter. Returns `null` when the
- * pipeline hasn't ingested anything yet so the page can render an
- * empty state without inventing numbers.
- * ────────────────────────────────────────────────────────────────── */
-export type OverviewInsights = {
-  sentimentMix: { positive: number; neutral: number; negative: number };
-  /** Post count per THEME_GROUP for the last 7 days. Always emits all
-   *  14 groups + Lainnya (zero-count groups render as a 0-width bar)
-   *  so the legend stays stable week-over-week. Sorted by count desc
-   *  with Lainnya pinned to the bottom. The 9 PRD `categoryTotals` /
-   *  `dominantCategories` fields were retired 2026-06-05 (Scope C). */
-  dominantGroups: Array<{ group: string; posts: number }>;
-  /** Top Gemini-discovered topics across platforms. */
-  trendingTopics: Array<{
-    id: string;
-    label: string;
-    platform: string;
-    keywords: string[];
-    postCount: number;
-  }>;
-  /** Per-platform breakdown for the /briefings source-mix + cards. */
-  platformBreakdown: Array<{
-    platform: string;
-    posts: number;
-    topTopic: { label: string; keywords: string[] } | null;
-  }>;
-};
 
 export type LatestBriefing = {
   generatedAt: Date;
@@ -1296,193 +1272,3 @@ export async function getBriefingNavigation(
   };
 }
 
-export async function getOverviewInsights(): Promise<OverviewInsights | null> {
-  // All the live widgets on /briefings below the executive-briefing hero
-  // (sentiment composition, dominant-category bars, category totals,
-  // per-platform mix) are scoped to the SAME 7-day window the briefing
-  // narrates over. Before 2026-05-21 these were lifetime aggregates,
-  // which made the briefing pill say "22.4% concerned" while the bar
-  // beneath it read "22.8% concerned" — same population, different
-  // windows, no labels. Aligning everything to 7d removes that confusion.
-  //
-  // The lifetime `totalPosts` and `classifiedPosts` counts were removed on
-  // 2026-11-26: nothing displayed them any more, and each one read the whole
-  // table (552k rows, 2.1 s and 3.4 s, one after the other) on every /radar
-  // visit. Only "is there any data at all?" is still needed, and one row
-  // answers that.
-  const sevenDaysAgo = sql`now() - interval '7 days'`;
-
-  const anyPost = await db
-    .select({ id: schema.socialPosts.id })
-    .from(schema.socialPosts)
-    .limit(1);
-  if (anyPost.length === 0) return null;
-
-  // Sentiment mix — 7-day window only (was lifetime).
-  const sentimentRows = (await db
-    .select({
-      label: schema.socialPosts.sentimentLabel,
-      n: count(),
-    })
-    .from(schema.socialPosts)
-    .where(sql`${schema.socialPosts.postedAt} >= ${sevenDaysAgo}`)
-    .groupBy(schema.socialPosts.sentimentLabel)) as Array<{
-    label: string | null;
-    n: number;
-  }>;
-  const sentimentMix = { positive: 0, neutral: 0, negative: 0 };
-  for (const row of sentimentRows) {
-    if (row.label === "positive") sentimentMix.positive = row.n;
-    else if (row.label === "negative") sentimentMix.negative = row.n;
-    else if (row.label === "neutral") sentimentMix.neutral = row.n;
-  }
-
-  // 9-PRD category aggregation retired 2026-06-05 (Scope C). The
-  // dashboard's category chart switched to dominantGroups (theme
-  // groups) on the same date; `categoryTotals` + `dominantCategories`
-  // fields are gone from the OverviewInsights type.
-
-  // Top trending topics across all platforms — highest postCount first.
-  const trendingTopics = await db
-    .select({
-      id: schema.topics.id,
-      label: schema.topics.label,
-      platform: schema.topics.platform,
-      keywords: schema.topics.keywords,
-      postCount: schema.topics.postCount,
-    })
-    .from(schema.topics)
-    .orderBy(desc(schema.topics.postCount))
-    .limit(5);
-
-  // Per-platform breakdown: post count + top topic per platform.
-  // Drives the source-mix bar + per-platform cards on /briefings.
-  // 7-day window only — was lifetime, which made greyed cards for
-  // paused platforms persist their old all-time counts even after
-  // a multi-week absence.
-  const platformCountRows = (await db
-    .select({
-      platform: schema.socialPosts.platform,
-      posts: count(),
-    })
-    .from(schema.socialPosts)
-    .where(sql`${schema.socialPosts.postedAt} >= ${sevenDaysAgo}`)
-    .groupBy(schema.socialPosts.platform)) as Array<{
-    platform: string;
-    posts: number;
-  }>;
-
-  // Top topic per platform (single SQL with DISTINCT ON for simplicity).
-  const topTopicRows = (await db.execute(sql`
-    SELECT DISTINCT ON (platform) platform, label, keywords
-    FROM topics
-    ORDER BY platform, post_count DESC
-  `)) as unknown as {
-    rows: Array<{ platform: string; label: string; keywords: string[] | null }>;
-  };
-  const topTopicByPlatform = new Map(
-    (topTopicRows.rows ?? []).map((r) => [
-      r.platform,
-      { label: r.label, keywords: r.keywords ?? [] },
-    ]),
-  );
-
-  // `topCategoryByPlatform` (top 9-PRD category per platform) retired
-  // 2026-06-05. The per-platform card carries `topTopic` only since;
-  // theme-group breakdown is available per-platform via ThemeGroupReachPanel.
-  const platformBreakdown = platformCountRows.map((r) => ({
-    platform: r.platform,
-    posts: r.posts,
-    topTopic: topTopicByPlatform.get(r.platform) ?? null,
-  }));
-
-  // 14-group + Lainnya bucketing. Two-pass strategy:
-  //
-  // 1. Posts WITH theme_group set (Gemini-judged at ingest since
-  //    2026-06-03): aggregate by that column directly. Hits the
-  //    partial index added in the 2026-06-03 migration.
-  //
-  // 2. Posts WHERE theme_group IS NULL (historical): fall back to
-  //    the legacy `topic_id → topic.label → classifyThemeGroup`
-  //    regex chain. Pure JS classify so we don't have to re-codify
-  //    the THEME_GROUPS regex in SQL. Posts with NULL theme_group
-  //    AND NULL topic_id (truly un-classified) all go to Lainnya.
-  //
-  // Combining both keeps the chart consistent during the rollout
-  // window while the backfill catches everything up to the new
-  // taxonomy.
-  const groupCounts = new Map<string, number>();
-
-  // Pass 1 — the new column.
-  const tgRows = (await db.execute(sql`
-    SELECT theme_group AS group, COUNT(*)::int AS posts
-    FROM social_posts
-    WHERE theme_group IS NOT NULL
-      AND posted_at >= now() - interval '7 days'
-    GROUP BY theme_group
-  `)) as unknown as Array<{ group: string; posts: number }>;
-  for (const r of Array.isArray(tgRows) ? tgRows : []) {
-    if (!r || typeof r.group !== "string") continue;
-    groupCounts.set(r.group, (groupCounts.get(r.group) ?? 0) + Number(r.posts ?? 0));
-  }
-
-  // Pass 2 — legacy fallback for rows the new column doesn't cover.
-  const topicRows = (await db.execute(sql`
-    SELECT t.label AS label, COUNT(sp.id)::int AS posts
-    FROM social_posts sp
-    JOIN topics t ON sp.topic_id = t.id
-    WHERE sp.theme_group IS NULL
-      AND sp.posted_at >= now() - interval '7 days'
-    GROUP BY t.label
-  `)) as unknown as Array<{ label: string; posts: number }>;
-  for (const r of Array.isArray(topicRows) ? topicRows : []) {
-    if (!r || typeof r.label !== "string") continue;
-    const grp = classifyThemeGroup(r.label);
-    groupCounts.set(grp, (groupCounts.get(grp) ?? 0) + Number(r.posts ?? 0));
-  }
-
-  // Truly un-classified — no theme_group AND no topic_id — bucket
-  // straight into Lainnya.
-  const nullTopicRow = (await db.execute(sql`
-    SELECT COUNT(*)::int AS posts
-    FROM social_posts
-    WHERE theme_group IS NULL
-      AND topic_id IS NULL
-      AND posted_at >= now() - interval '7 days'
-  `)) as unknown as Array<{ posts: number }>;
-  const nullTopicCount = Number(
-    (Array.isArray(nullTopicRow) ? nullTopicRow[0]?.posts : 0) ?? 0,
-  );
-  if (nullTopicCount > 0) {
-    groupCounts.set(
-      LAINNYA_GROUP,
-      (groupCounts.get(LAINNYA_GROUP) ?? 0) + nullTopicCount,
-    );
-  }
-  // Emit all 14 groups + Lainnya so the chart legend stays stable
-  // week-over-week even when a group has zero posts this week (renders
-  // as a 0-width bar — honest "this group went quiet"). Ordered by
-  // count desc with Lainnya pinned to the bottom so it doesn't visually
-  // outweigh real themes when un-grouped topics spike.
-  const dominantGroupsSorted = [...ALL_GROUP_LABELS]
-    .map((g) => ({ group: g, posts: groupCounts.get(g) ?? 0 }))
-    .sort((a, b) => b.posts - a.posts);
-  const lainnyaCount = groupCounts.get(LAINNYA_GROUP) ?? 0;
-  const dominantGroups = [
-    ...dominantGroupsSorted,
-    { group: LAINNYA_GROUP, posts: lainnyaCount },
-  ];
-
-  return {
-    sentimentMix,
-    dominantGroups,
-    trendingTopics: trendingTopics.map((t) => ({
-      id: t.id,
-      label: t.label,
-      platform: t.platform,
-      keywords: t.keywords ?? [],
-      postCount: t.postCount,
-    })),
-    platformBreakdown,
-  };
-}

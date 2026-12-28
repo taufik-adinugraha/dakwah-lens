@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Check, Copy, Share2 } from "lucide-react";
 
+import { hadithGrade } from "@/lib/hadith-grade";
 import { track } from "@/lib/track";
 
 /**
@@ -20,14 +22,23 @@ export function CitationShare({
   arabic,
   translation,
   citation,
+  corpus = "",
 }: {
   arabic: string;
   translation: string;
   citation: string;
+  /** Which kitab: a hadith the kitab's own text grades weak is passed on with that word. */
+  corpus?: string;
 }) {
+  const t = useTranslations("Kitab");
   const [copied, setCopied] = useState(false);
 
-  const formatted = buildShareText({ arabic, translation, citation });
+  const grade = hadithGrade(corpus, arabic);
+  const formatted = buildShareText({
+    arabic,
+    translation,
+    citation: grade ? `${citation} (${t(`grade_${grade}`)})` : citation,
+  });
   const waUrl = `https://wa.me/?text=${encodeURIComponent(formatted)}`;
 
   async function copy() {

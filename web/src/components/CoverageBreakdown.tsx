@@ -1,3 +1,5 @@
+import { useLocale } from "next-intl";
+
 import type {
   PlatformBucket,
   SentimentBreakdown,
@@ -108,6 +110,7 @@ function PlatformCard({
   data: PlatformBucket[];
   labels: CoverageLabels;
 }) {
+  const locale = useLocale();
   const total = data.reduce((s, b) => s + b.count, 0);
   return (
     <div className="min-w-0 rounded-2xl border border-hairline bg-white p-4 shadow-sm sm:p-5">
@@ -115,7 +118,7 @@ function PlatformCard({
         {labels.platformsTitle}
       </p>
       <p className="mt-0.5 text-2xl font-bold tabular-nums text-ink">
-        {total.toLocaleString()}
+        {total.toLocaleString(locale)}
         <span className="ml-1 text-xs font-medium text-ink-faint">
           {labels.postsSuffix}
         </span>
@@ -135,7 +138,7 @@ function PlatformCard({
                     : p.platform}
                 </span>
                 <span className="tabular-nums text-ink-faint">
-                  {p.count.toLocaleString()} · {p.pct.toFixed(0)}%
+                  {p.count.toLocaleString(locale)} · {p.pct.toFixed(0)}%
                 </span>
               </div>
               <div className="mt-0.5 h-1 overflow-hidden rounded-full bg-paper-deep">
@@ -161,13 +164,14 @@ function SentimentCard({
   byPlatform: SentimentByPlatformRow[];
   labels: CoverageLabels;
 }) {
+  const locale = useLocale();
   return (
     <div className="min-w-0 rounded-2xl border border-hairline bg-white p-4 shadow-sm sm:p-5">
       <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
         {labels.sentimentTitle}
       </p>
       <p className="mt-0.5 text-2xl font-bold tabular-nums text-ink">
-        {data.total.toLocaleString()}
+        {data.total.toLocaleString(locale)}
         <span className="ml-1 text-xs font-medium text-ink-faint">
           {labels.classifiedSuffix}
         </span>
@@ -219,7 +223,7 @@ function SentimentCard({
             <p className="mt-2 text-[10px] text-ink-faint">
               {labels.unlabelledTpl.replace(
                 "{n}",
-                data.unlabelled.toLocaleString(),
+                data.unlabelled.toLocaleString(locale),
               )}
             </p>
           )}
@@ -244,6 +248,7 @@ function SentimentRow({
   count: number;
   pct: number;
 }) {
+  const locale = useLocale();
   return (
     <li className="flex items-center justify-between">
       <span className="inline-flex items-center gap-1.5 text-ink-muted">
@@ -251,7 +256,7 @@ function SentimentRow({
         {label}
       </span>
       <span className="tabular-nums text-ink-faint">
-        {count.toLocaleString()} · {pct.toFixed(0)}%
+        {count.toLocaleString(locale)} · {pct.toFixed(0)}%
       </span>
     </li>
   );
@@ -266,6 +271,7 @@ function TopicsCard({
   byPlatform: TopicByPlatformGroup[];
   labels: CoverageLabels;
 }) {
+  const locale = useLocale();
   return (
     <div className="min-w-0 rounded-2xl border border-hairline bg-white p-4 shadow-sm sm:p-5">
       <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
@@ -296,7 +302,7 @@ function TopicsCard({
                   {topic.label}
                 </span>
                 <span className="shrink-0 tabular-nums text-ink-faint">
-                  {topic.count}
+                  {topic.count.toLocaleString(locale)}
                   <span className="ml-1 text-ink-faint">
                     · {topic.pct.toFixed(0)}%
                   </span>

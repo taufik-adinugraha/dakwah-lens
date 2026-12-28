@@ -26,15 +26,15 @@ const h = vi.hoisted(() => {
 const calls = h.state.calls;
 
 vi.mock("@/lib/briefing-data", () => ({
-  getOverviewInsights: h.fake("getOverviewInsights", null),
   getPlatformInsights: h.fake("getPlatformInsights", null),
   getTopEngagedPosts: h.fake("getTopEngagedPosts"),
 }));
-vi.mock("@/lib/dashboard-metrics", () => ({
-  getPlatformDistribution7d: h.fake("getPlatformDistribution7d"),
+vi.mock("@/db", () => ({ db: {}, schema: {} }));
+// The sums over the week's rows are the real ones (dashboard-metrics.week.test.ts).
+vi.mock("@/lib/dashboard-metrics", async (real) => ({
+  ...(await real<typeof import("@/lib/dashboard-metrics")>()),
+  readWeek: h.fake("readWeek"),
   getRisingVideos: h.fake("getRisingVideos"),
-  getSentimentByPlatform7d: h.fake("getSentimentByPlatform7d"),
-  getSentimentDistribution7d: h.fake("getSentimentDistribution7d", {}),
   getThemeGroupReachDelta: h.fake("getThemeGroupReachDelta"),
   getTopIssues: h.fake("getTopIssues"),
   getTopicDistribution7d: h.fake("getTopicDistribution7d"),
@@ -58,8 +58,8 @@ describe("the radar figures are kept", () => {
     await radar.getRadarOverview();
     await radar.getCachedPlatformInsights("youtube");
     await radar.getCachedPlatformInsights("youtube");
-    expect(first).toBe(7);
-    expect(calls.length).toBe(8);
+    expect(first).toBe(4);
+    expect(calls.length).toBe(5);
   });
 
   it("mainstream keeps one copy per scope and region, so a filter never shows another filter's figures", async () => {
@@ -95,15 +95,15 @@ describe("the radar figures are kept", () => {
 describe("the boot warm-up", () => {
   it("loads /radar and every platform, one page at a time", async () => {
     await radar.warmRadar();
-    expect(calls).toContain("getOverviewInsights()");
+    expect(calls).toContain("readWeek()");
     for (const p of ["mainstream", "youtube", "tiktok", "x", "instagram", "facebook"]) {
       expect(calls.some((c) => c.startsWith(`getPlatformInsights("${p}"`))).toBe(true);
     }
-    // /radar's own seven queries run together (as the page always ran them); the platform
+    // /radar's own four queries run together (as the page always ran them); the platform
     // pages, which read most of social_posts, never overlap each other or /radar.
     const firstPlatform = calls.findIndex((c) => c.startsWith("getPlatformInsights"));
     expect(calls.slice(firstPlatform).every((c) => !c.startsWith("getTopIssues"))).toBe(true);
-    expect(h.state.peak).toBeLessThanOrEqual(7);
+    expect(h.state.peak).toBeLessThanOrEqual(4);
   });
 
   it("never holds more than one platform load at once", async () => {
@@ -124,7 +124,7 @@ describe("the pages read through the cache", () => {
 
   it("/radar asks radar-data and runs none of its queries itself", () => {
     expect(RADAR).toMatch(/await getRadarOverview\(\)/);
-    expect(RADAR).not.toMatch(/getOverviewInsights|getTopIssues\(|Distribution7d\(|ByPlatform7d\(/);
+    expect(RADAR).not.toMatch(/readWeek|getTopIssues\(|Distribution7d\(|ByPlatform7d\(/);
   });
 
   // It read the session for the "apply for access" box until 2026-12-26; now it is the same
@@ -140,15 +140,34 @@ describe("the pages read through the cache", () => {
   });
 });
 
-describe("the overview no longer counts the whole table", () => {
-  it("getOverviewInsights has no lifetime count", () => {
-    const src = read("./briefing-data.ts");
-    const body = code(src.slice(
-      src.indexOf("export async function getOverviewInsights"),
-      src.indexOf("export async function", src.indexOf("export async function getOverviewInsights") + 10),
-    ));
-    expect(body).not.toMatch(/totalPosts|classifiedPosts/);
-    expect(body).toMatch(/\.limit\(1\)/);
+describe("the same week everywhere on Radar", () => {
+  const METRICS = code(read("./dashboard-metrics.ts"));
+  const PLATFORMS = code(read("./briefing-data.ts"));
+  const body = (src: string, name: string) => {
+    const from = src.indexOf(`export async function ${name}`);
+    expect(from, name).toBeGreaterThan(-1);
+    return src.slice(from, src.indexOf("\n}\n", from));
+  };
+
+  // 2026-12-28: half of the queries asked for posted_at and half for created_at, so /radar
+  // showed 19,355 and 14,422 posts for one week, and two different sentiment bars.
+  it("every query counts the posts that arrived in the last seven days", () => {
+    for (const name of ["readWeek", "getTopIssues", "getTopicDistribution7d", "getTopicsByPlatform7d", "getThemeGroupReachDelta"]) {
+      const sql = body(METRICS, name);
+      expect(sql, name).toContain("created_at >= ${WEEK_START}");
+      expect(sql, name).not.toMatch(/posted_at\s*(>=|<)/);
+    }
+  });
+
+  it("a platform page counts that week too, and everything it has only where fetching is paused", () => {
+    const sql = body(PLATFORMS, "getPlatformInsights");
+    expect(sql).toMatch(/isPausedPlatform\(platform\)\s*\? undefined\s*: sql`\$\{schema\.socialPosts\.createdAt\} >= \$\{WEEK_START\}`/);
+  });
+
+  it("the page draws one sentiment bar and takes the platform cards from the same counts", () => {
+    const page = code(read("../app/[locale]/radar/page.tsx"));
+    expect(page).toContain("platforms={platformDist}");
+    expect(page).not.toMatch(/sentimentMix|platformBreakdown|platform_top_topic_pending/);
   });
 });
 

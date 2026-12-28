@@ -15,15 +15,18 @@ import {
 
 import { Link } from "@/i18n/navigation";
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { TERMS_UPDATED_AT } from "@/lib/terms-version";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/terms">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Terms" });
+  const t = await getTranslations({ locale });
   return {
-    title: t("page_title"),
+    title: t("Terms.page_title"),
+    description: t("Share.terms_line"),
+    openGraph: shared({ locale, picture: "/terms" }),
     alternates: localeAlternates({ locale, canonicalPath: "/terms" }),
   };
 }

@@ -21,14 +21,21 @@ import { Link } from "@/i18n/navigation";
 import { CoverageBreakdown } from "@/components/CoverageBreakdown";
 import { I18nText } from "@/components/I18nText";
 import { TrendingTopicsList } from "@/components/TrendingTopicsList";
-import { LAINNYA_GROUP, slugifyGroup } from "@/lib/dashboard-metrics";
+import {
+  LAINNYA_GROUP,
+  slugifyGroup,
+  type PlatformBucket,
+  type TopicByPlatformGroup,
+} from "@/lib/dashboard-metrics";
+import { isPausedPlatform } from "@/lib/ingest-status";
 import { getRadarOverview } from "@/lib/radar-data";
+import { shared } from "@/lib/share";
 
 /**
  * Data-exploration hub. Surfaces what used to live BELOW the briefing
  * hero on /briefings:
  *   - Trending topics (Gemini-discovered themes, last 7d)
- *   - Sentiment + category breakdown (rolling 7d)
+ *   - Category breakdown (rolling 7d)
  *   - Per-platform mix + per-platform CTA cards
  *
  * Separated 2026-05-23 so /briefings itself can lead with the 5 weekly
@@ -38,7 +45,7 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/radar">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Briefing" });
+  const t = await getTranslations({ locale });
   return {
     // Keep the raw-data dashboard OUT of the index while staying crawlable:
     // it is a constantly-changing widget page with no standalone search value.
@@ -46,7 +53,9 @@ export async function generateMetadata({
     // can never be seen to carry this tag, which is how it previously ended up
     // in GSC as "Indexed, though blocked by robots.txt".
     robots: { index: false, follow: true },
-    title: t("explore_page_title"),
+    title: t("Briefing.explore_page_title"),
+    description: t("Share.radar_line"),
+    openGraph: shared({ locale, picture: "/radar" }),
   };
 }
 
@@ -59,11 +68,11 @@ export default async function InsightsExplorePage({
   const t = await getTranslations("Briefing");
 
   const {
-    overview,
-    topIssues,
     platformDist,
     sentimentDist,
     sentimentByPlatform,
+    groups: allGroups,
+    topIssues,
     topicDist,
     topicsByPlatform,
   } = await getRadarOverview();
@@ -83,7 +92,6 @@ export default async function InsightsExplorePage({
   // Lainnya gets a separate dim footer ("+ N uncategorized") so the
   // reader still knows the gap exists but doesn't see it crowd out the
   // signal-bearing groups.
-  const allGroups = overview?.dominantGroups ?? [];
   const categories = allGroups
     .filter((g) => g.group !== LAINNYA_GROUP)
     .map((g, i) => ({
@@ -98,18 +106,6 @@ export default async function InsightsExplorePage({
     ? Math.max(...categories.map((c) => c.volume), 1)
     : 1;
   const namedTotal = categories.reduce((s, c) => s + c.volume, 0);
-
-  const mix = overview?.sentimentMix ?? {
-    positive: 0,
-    neutral: 0,
-    negative: 0,
-  };
-  const sentimentTotal = mix.positive + mix.neutral + mix.negative;
-  const sentimentPct = {
-    positive: sentimentTotal ? (mix.positive / sentimentTotal) * 100 : 0,
-    neutral: sentimentTotal ? (mix.neutral / sentimentTotal) * 100 : 0,
-    negative: sentimentTotal ? (mix.negative / sentimentTotal) * 100 : 0,
-  };
 
   return (
     <div className="relative isolate overflow-hidden bg-paper font-body text-ink">
@@ -224,63 +220,14 @@ export default async function InsightsExplorePage({
             )}
           </div>
 
-          <div
-            id="sentiment"
-            className="rounded-2xl border border-hairline bg-white p-5 shadow-sm scroll-mt-24"
-          >
+          <div className="rounded-2xl border border-hairline bg-white p-5 shadow-sm">
             <h2 className="text-balance font-display text-base font-medium tracking-[-0.015em] text-ink sm:text-lg">
-              <I18nText text={t("section_sentiment")} />
+              {t("section_categories")}
             </h2>
             <p className="mt-0.5 text-[11px] text-ink-faint">
               {t("chart_window_7d")}
             </p>
-            {sentimentTotal === 0 ? (
-              <div className="mt-4 rounded-lg border border-dashed border-hairline bg-paper-deep/60 p-4 text-center text-xs text-ink-faint">
-                <I18nText text={t("how_coverage_posts_empty")} />
-              </div>
-            ) : (
-              <>
-                <div className="mt-4 flex h-3 overflow-hidden rounded-full">
-                  <span
-                    className="bg-emerald-500"
-                    style={{ width: `${sentimentPct.positive}%` }}
-                  />
-                  <span
-                    className="bg-slate-300"
-                    style={{ width: `${sentimentPct.neutral}%` }}
-                  />
-                  <span
-                    className="bg-rose-500"
-                    style={{ width: `${sentimentPct.negative}%` }}
-                  />
-                </div>
-                <div className="mt-4 space-y-2 text-xs">
-                  <SentimentRow
-                    color="bg-emerald-500"
-                    pct={`${Math.round(sentimentPct.positive)}%`}
-                    label={t("live_sentiment_positive")}
-                  />
-                  <SentimentRow
-                    color="bg-slate-300"
-                    pct={`${Math.round(sentimentPct.neutral)}%`}
-                    label={t("live_sentiment_neutral")}
-                  />
-                  <SentimentRow
-                    color="bg-rose-500"
-                    pct={`${Math.round(sentimentPct.negative)}%`}
-                    label={t("live_sentiment_concerned")}
-                  />
-                </div>
-              </>
-            )}
-
-            <h3 className="mt-6 text-balance font-display text-base font-medium tracking-[-0.015em] text-ink sm:text-lg">
-              {t("section_categories")}
-            </h3>
-            <p className="mt-0.5 text-[11px] text-ink-faint">
-              {t("chart_window_7d")}
-            </p>
-            {categories.length === 0 ? (
+            {namedTotal === 0 ? (
               <div className="mt-3 rounded-lg border border-dashed border-hairline bg-paper-deep/60 p-4 text-center text-xs text-ink-faint">
                 <I18nText text={t("how_coverage_posts_empty")} />
               </div>
@@ -299,9 +246,9 @@ export default async function InsightsExplorePage({
                           {c.label}
                         </span>
                         <span className="tabular-nums">
-                          {c.volume.toLocaleString()}
+                          {c.volume.toLocaleString(locale)}
                           <span className="ml-1 text-ink-faint">
-                            ({pct.toFixed(1)}%)
+                            ({decimal(pct, locale)}%)
                           </span>
                         </span>
                       </div>
@@ -319,7 +266,7 @@ export default async function InsightsExplorePage({
                     <p>
                       <span className="font-semibold text-ink-muted">
                         {t("category_chart_offtaxonomy_label", {
-                          n: lainnyaVolume.toLocaleString(),
+                          n: lainnyaVolume.toLocaleString(locale),
                         })}
                       </span>{" "}
                       {t("category_chart_offtaxonomy_body")}
@@ -331,7 +278,7 @@ export default async function InsightsExplorePage({
             {(namedTotal + lainnyaVolume) > 0 && (
               <p className="mt-4 text-[10px] text-ink-faint">
                 {t("chart_basis_7d", {
-                  n: (namedTotal + lainnyaVolume).toLocaleString(),
+                  n: (namedTotal + lainnyaVolume).toLocaleString(locale),
                 })}
               </p>
             )}
@@ -341,15 +288,10 @@ export default async function InsightsExplorePage({
 
       <PlatformsBreakdown
         t={t}
-        breakdown={overview?.platformBreakdown ?? []}
+        locale={locale}
+        platforms={platformDist}
+        topics={topicsByPlatform}
       />
-
-      {process.env.NODE_ENV !== "production" && (
-        <p className="mx-auto mb-12 flex max-w-3xl items-center justify-center gap-1.5 px-4 text-center text-xs text-ink-faint sm:px-6">
-          <Info className="h-3.5 w-3.5" />
-          {t("data_note")}
-        </p>
-      )}
 
       <section className="pb-16 sm:pb-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
@@ -430,41 +372,41 @@ const PLATFORM_VISUALS: Record<
     Icon: FacebookIcon,
     iconBg: "bg-[#1877F2]",
     barColor: "bg-blue-600",
-    href: "/briefings/facebook",
+    href: "/radar/facebook",
   },
 };
 
 const PLATFORM_ORDER = ["mainstream", "youtube", "tiktok", "x", "instagram", "facebook"];
 
+/** 12,3 in Indonesian: a point there would read as thousands. */
+function decimal(n: number, locale: string): string {
+  return n.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
 function PlatformsBreakdown({
   t,
-  breakdown,
+  locale,
+  platforms,
+  topics,
 }: {
   t: T;
-  breakdown: Array<{
-    platform: string;
-    posts: number;
-    topTopic: { label: string; keywords: string[] } | null;
-  }>;
+  locale: string;
+  /** The same counts as the coverage row at the top of the page. */
+  platforms: PlatformBucket[];
+  topics: TopicByPlatformGroup[];
 }) {
-  const byPlatform = new Map(breakdown.map((b) => [b.platform, b]));
-  const totalPosts = breakdown.reduce((s, b) => s + b.posts, 0) || 1;
-
   const rows = PLATFORM_ORDER.map((platform) => {
-    const visual = PLATFORM_VISUALS[platform];
-    const data = byPlatform.get(platform);
-    const posts = data?.posts ?? 0;
-    const sharePct = (posts / totalPosts) * 100;
+    const data = platforms.find((p) => p.platform === platform);
     return {
       platform,
-      visual,
-      posts,
-      sharePct,
-      topTopic: data?.topTopic ?? null,
+      visual: PLATFORM_VISUALS[platform],
+      posts: data?.count ?? 0,
+      sharePct: data?.pct ?? 0,
+      topTopic: topics.find((g) => g.platform === platform)?.topics[0]?.label ?? null,
     };
   });
 
-  if (totalPosts <= 1 && breakdown.length === 0) {
+  if (platforms.length === 0) {
     return (
       <section className="pb-16 sm:pb-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -507,7 +449,7 @@ function PlatformsBreakdown({
                   key={r.platform}
                   className={r.visual.barColor}
                   style={{ width: `${r.sharePct}%` }}
-                  title={`${r.visual.key} · ${r.sharePct.toFixed(1)}%`}
+                  title={`${r.visual.key} · ${decimal(r.sharePct, locale)}%`}
                 />
               ) : null,
             )}
@@ -523,7 +465,7 @@ function PlatformsBreakdown({
                   {t(`platform_${r.visual.key}_name` as Parameters<typeof t>[0])}
                 </span>
                 <span className="tabular-nums">
-                  {r.posts === 0 ? "—" : `${r.sharePct.toFixed(1)}%`}
+                  {r.posts === 0 ? "—" : `${decimal(r.sharePct, locale)}%`}
                 </span>
               </span>
             ))}
@@ -535,7 +477,6 @@ function PlatformsBreakdown({
             const { visual, posts, topTopic } = r;
             const { Icon, iconBg, href } = visual;
             const hasData = posts > 0;
-            const categoryLabel: string | null = null;
             const inner = (
               <>
                 <div className="flex items-start gap-3">
@@ -551,14 +492,16 @@ function PlatformsBreakdown({
                     <div className="mt-0.5 flex items-center gap-2 text-xs text-ink-faint">
                       <span className="tabular-nums">
                         {hasData ? (
-                          `${posts.toLocaleString()} posts`
+                          t("platform_card_posts", { count: posts.toLocaleString(locale) })
+                        ) : isPausedPlatform(r.platform) ? (
+                          t("platform_card_paused")
                         ) : (
                           <I18nText text={t("how_coverage_posts_empty")} />
                         )}
                       </span>
                       {hasData && (
                         <span className="inline-flex items-center gap-0.5 rounded-full bg-forest-tint px-1.5 py-0.5 font-medium text-forest">
-                          {r.sharePct.toFixed(1)}%
+                          {decimal(r.sharePct, locale)}%
                         </span>
                       )}
                     </div>
@@ -568,19 +511,14 @@ function PlatformsBreakdown({
                   )}
                 </div>
 
-                {hasData && (
+                {topTopic && (
                   <div className="mt-4 rounded-lg border border-hairline bg-paper-deep/60 p-3">
                     <p className="text-[10px] font-semibold uppercase tracking-wider text-ink-faint">
                       {t("platform_top_topic")}
                     </p>
                     <p className="mt-1 text-sm font-medium text-ink">
-                      {topTopic?.label ?? t("platform_top_topic_pending")}
+                      {topTopic}
                     </p>
-                    {(topTopic?.keywords.length || categoryLabel) && (
-                      <p className="mt-0.5 text-xs text-ink-faint">
-                        {topTopic?.keywords.slice(0, 3).join(" · ") || categoryLabel}
-                      </p>
-                    )}
                   </div>
                 )}
 
@@ -654,22 +592,3 @@ function FacebookIcon({ className }: { className?: string }) {
     </svg>
   );
 }
-
-function SentimentRow({
-  color,
-  pct,
-  label,
-}: {
-  color: string;
-  pct: string;
-  label: string;
-}) {
-  return (
-    <div className="flex items-center gap-2">
-      <span className={`inline-block h-2 w-2 rounded-full ${color}`} />
-      <span className="font-semibold tabular-nums text-ink-muted">{pct}</span>
-      <span className="text-ink-faint">{label}</span>
-    </div>
-  );
-}
-

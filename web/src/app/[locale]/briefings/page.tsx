@@ -16,6 +16,7 @@ import { BRIEFING_LISTED_DAYS } from "@/lib/briefing-listing";
 import { slugifyGroup } from "@/lib/dashboard-metrics";
 import { localeAwareFormat } from "@/lib/date-id";
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { HubHeading } from "./HubHeading";
 import { WatchedRoomsNudge } from "./WatchedRoomsNudge";
 import { WeekPicks } from "./WeekPicks";
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/briefing
     title,
     description,
     alternates: localeAlternates({ locale, canonicalPath: "/briefings" }),
-    openGraph: { title, description, type: "website" },
+    openGraph: shared({ locale, picture: "/briefings", title, description }),
   };
 }
 

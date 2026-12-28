@@ -15,14 +15,17 @@ import {
 
 import { Link } from "@/i18n/navigation";
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/privacy">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Privacy" });
+  const t = await getTranslations({ locale });
   return {
-    title: t("page_title"),
+    title: t("Privacy.page_title"),
+    description: t("Share.privacy_line"),
+    openGraph: shared({ locale, picture: "/privacy" }),
     alternates: localeAlternates({ locale, canonicalPath: "/privacy" }),
   };
 }

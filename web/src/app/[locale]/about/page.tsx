@@ -6,15 +6,18 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { DONATIONS_OPEN } from "@/lib/donations";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/about">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "About" });
+  const t = await getTranslations({ locale });
   return {
-    title: t("page_title"),
+    title: t("About.page_title"),
+    description: t("Share.about_line"),
+    openGraph: shared({ locale, picture: "/about" }),
     alternates: localeAlternates({ locale, canonicalPath: "/about" }),
   };
 }

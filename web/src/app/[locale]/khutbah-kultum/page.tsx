@@ -23,6 +23,7 @@ import {
   WEEK_HOOK,
 } from "@/lib/khutbah-kultum";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { breadcrumbSchema } from "@/lib/seo-schema";
 import { paletteFor } from "@/lib/theme-group-palette";
 import { parseWeekParam } from "@/lib/week-filter";
@@ -111,7 +112,7 @@ export async function generateMetadata({
     description,
     // Week/tab query params are views of one page — canonical ignores them.
     alternates: localeAlternates({ locale, canonicalPath: "/khutbah-kultum" }),
-    openGraph: { title, description, type: "website" },
+    openGraph: shared({ locale, picture: "/khutbah-kultum", title, description }),
   };
 }
 

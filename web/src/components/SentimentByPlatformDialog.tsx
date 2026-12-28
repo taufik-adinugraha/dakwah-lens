@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useLocale } from "next-intl";
 import { ArrowUpRight, X } from "lucide-react";
 
+import { Overlay } from "@/components/Overlay";
 import type { SentimentByPlatformRow } from "@/lib/dashboard-metrics";
 
 export type SentimentByPlatformLabels = {
@@ -26,19 +28,6 @@ export function SentimentByPlatformDialog({
 }) {
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
   return (
     <>
       <button
@@ -51,17 +40,12 @@ export function SentimentByPlatformDialog({
       </button>
 
       {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="sentiment-by-platform-title"
-          className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-          onClick={() => setOpen(false)}
+        <Overlay
+          labelledBy="sentiment-by-platform-title"
+          onClose={() => setOpen(false)}
+          className="flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
         >
-          <div
-            className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-2xl">
             <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-hairline bg-white/95 px-6 py-4 backdrop-blur">
               <div className="min-w-0 flex-1">
                 <h3
@@ -76,7 +60,7 @@ export function SentimentByPlatformDialog({
               </div>
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                data-close
                 aria-label={labels.closeLabel}
                 className="rounded-full p-1.5 text-ink-faint transition hover:bg-paper-deep hover:text-ink"
               >
@@ -90,7 +74,7 @@ export function SentimentByPlatformDialog({
               ))}
             </ul>
           </div>
-        </div>
+        </Overlay>
       )}
     </>
   );
@@ -103,6 +87,7 @@ function PlatformRow({
   row: SentimentByPlatformRow;
   labels: SentimentByPlatformLabels;
 }) {
+  const locale = useLocale();
   const displayName =
     row.platform === "mainstream" ? labels.platformMainstream : row.platform;
 
@@ -113,7 +98,7 @@ function PlatformRow({
           {displayName}
         </p>
         <p className="text-xs tabular-nums text-ink-faint">
-          {row.total.toLocaleString()}
+          {row.total.toLocaleString(locale)}
         </p>
       </div>
 
@@ -175,6 +160,7 @@ function PlatformStat({
   count: number;
   pct: number;
 }) {
+  const locale = useLocale();
   return (
     <li className="rounded-lg bg-paper-deep px-2.5 py-1.5">
       <div className="flex items-center gap-1.5 text-ink-muted">
@@ -184,7 +170,7 @@ function PlatformStat({
         </span>
       </div>
       <p className="mt-0.5 tabular-nums text-ink">
-        {count.toLocaleString()}
+        {count.toLocaleString(locale)}
         <span className="ml-1 text-ink-faint">· {pct.toFixed(0)}%</span>
       </p>
     </li>

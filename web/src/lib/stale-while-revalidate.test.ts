@@ -154,3 +154,18 @@ describe("cached: one cache for every bundle", () => {
     expect(fn).not.toHaveBeenCalled();
   });
 });
+
+describe("cached: an upper limit for keys that come from an address", () => {
+  it("lets go of the entry read longest ago, and leaves other groups alone", async () => {
+    const limit = { group: "page", max: 10, weigh: (v: string) => v.length };
+    const read = (key: string, value: string) => cached(key, async () => value, { ttlMs: HOUR, limit });
+    await cached("other", async () => "x".repeat(100), { ttlMs: HOUR });
+    await read("page:a", "aaaa");
+    await read("page:b", "bbbb");
+    await read("page:a", "again"); // kept, and now the newest
+    await read("page:c", "cccc"); // 12 in all: b has to go
+    expect(await read("page:a", "gone")).toBe("aaaa");
+    expect(await read("page:b", "gone")).toBe("gone");
+    expect(await cached("other", async () => "gone", { ttlMs: HOUR })).toHaveLength(100);
+  });
+});

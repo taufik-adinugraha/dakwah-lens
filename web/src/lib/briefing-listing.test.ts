@@ -91,10 +91,18 @@ describe("every briefing listing applies the listing window", () => {
     }
   });
 
+  // A briefing's page and the same page at another address take theirs from one place.
   it.each([
     "../app/[locale]/briefings/[id]/page.tsx",
     "../app/[locale]/briefings/[id]/[deliverable]/page.tsx",
     "../app/[locale]/d/[brief]/page.tsx",
+  ])("%s takes its metadata from briefing-metadata", (rel) => {
+    const src = readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
+    expect(src).toMatch(/return briefingMetadata\(/);
+  });
+
+  it.each([
+    "./briefing-metadata.ts",
     "../app/[locale]/d/[brief]/[deliverable]/page.tsx",
     "../app/[locale]/m/[id]/page.tsx",
   ])("%s noindexes an unlisted briefing", (rel) => {

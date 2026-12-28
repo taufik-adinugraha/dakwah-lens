@@ -6,72 +6,64 @@
  * same on a second visit seconds later. The pages ask for `revalidate = 300`,
  * but the locale layout reads the session cookie (Header →
  * auth()), so every page renders on every request and that setting never
- * applies. /radar/<platform> counts every post the platform ever had, one query
- * after the other (the distinct-author count alone is ~7 s on YouTube). The
- * data changes when ingest runs (news every 2 h, labels nightly), so a visitor
- * now gets the last copy at once and a new one is built behind the visit.
+ * applies. /radar/<platform> counted every post the platform ever had, one query
+ * after the other (since 2026-12-28: the last seven days, except for a paused
+ * platform). The data changes when ingest runs (news every 2 h, labels nightly),
+ * so a visitor gets the last copy at once and a new one is built behind the visit.
  *
  * Only data shared by every visitor lives here. The session (`auth()`) is read
  * by the page itself, per request, never cached.
  */
 import { PLATFORM_SLUGS } from "@/data/drilldowns";
 import {
-  getOverviewInsights,
   getPlatformInsights,
   getTopEngagedPosts,
   type InsightsFilters,
   type TopEngagedPost,
 } from "@/lib/briefing-data";
 import {
-  getPlatformDistribution7d,
   getRisingVideos,
-  getSentimentByPlatform7d,
-  getSentimentDistribution7d,
   getThemeGroupReachDelta,
   getTopIssues,
   getTopicDistribution7d,
   getTopicsByPlatform7d,
+  groupsOf,
+  platformsOf,
+  readWeek,
+  sentimentByPlatformOf,
+  sentimentOf,
   type RisingVideo,
   type ThemeGroupReach,
 } from "@/lib/dashboard-metrics";
+import { isPausedPlatform } from "@/lib/ingest-status";
 import { cached } from "@/lib/stale-while-revalidate";
 
 /** How long a copy counts as fresh. Ingest adds news every 2 h, so a copy is
  *  at most one ingest behind. */
 export const RADAR_TTL_MS = 15 * 60 * 1000;
 
-/** /radar/<platform> shows all-time totals, which move by well under 1% a day,
- *  so after a long quiet spell the first visitor is handed the old copy (and a
- *  new one is built behind them) rather than waiting ~16 s. /radar itself is a
- *  7-day view and keeps the cache's 24 h default. */
-const PLATFORM_MAX_STALE_MS = 3 * 24 * 3_600_000;
+/** A paused platform shows everything it still has, which no longer changes but
+ *  takes seconds to count, so its old copy may be handed out for longer. The
+ *  7-day views keep the cache's 24 h default. */
+const maxStale = (platform: string) => (isPausedPlatform(platform) ? 3 * 24 * 3_600_000 : undefined);
 
+/** Every number on /radar comes from the same week: `week` holds the counts per
+ *  platform, sentiment and theme, the other three the topics of those posts. */
 async function loadOverview() {
-  const [
-    overview,
-    topIssues,
-    platformDist,
-    sentimentDist,
-    sentimentByPlatform,
-    topicDist,
-    topicsByPlatform,
-  ] = await Promise.all([
-    getOverviewInsights(),
+  const [week, topIssues, topicDist, topicsByPlatform] = await Promise.all([
+    readWeek(),
     // High cap, not "no limit" — the SQL HAVING count >= 2 already does the
     // real curation; this just protects against a pathological ingest spike.
     getTopIssues(100),
-    getPlatformDistribution7d(),
-    getSentimentDistribution7d(),
-    getSentimentByPlatform7d(),
     getTopicDistribution7d(10),
     getTopicsByPlatform7d(5),
   ]);
   return {
-    overview,
+    platformDist: platformsOf(week),
+    sentimentDist: sentimentOf(week),
+    sentimentByPlatform: sentimentByPlatformOf(week),
+    groups: groupsOf(week),
     topIssues,
-    platformDist,
-    sentimentDist,
-    sentimentByPlatform,
     topicDist,
     topicsByPlatform,
   };
@@ -94,7 +86,7 @@ function insightsKey(platform: string, filters?: InsightsFilters): string {
 export function getCachedPlatformInsights(platform: string, filters?: InsightsFilters) {
   return cached(insightsKey(platform, filters), () => getPlatformInsights(platform, filters), {
     ttlMs: RADAR_TTL_MS,
-    maxStaleMs: PLATFORM_MAX_STALE_MS,
+    maxStaleMs: maxStale(platform),
   });
 }
 
@@ -126,7 +118,7 @@ async function loadExtras(platform: string): Promise<PlatformExtras> {
 export function getCachedPlatformExtras(platform: string): Promise<PlatformExtras> {
   return cached(`radar:extras:${platform}`, () => loadExtras(platform), {
     ttlMs: RADAR_TTL_MS,
-    maxStaleMs: PLATFORM_MAX_STALE_MS,
+    maxStaleMs: maxStale(platform),
   });
 }
 

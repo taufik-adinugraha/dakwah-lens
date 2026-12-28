@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale } from "next-intl";
 
 /**
  * Multi-select kitab corpus picker for the /kitab search form.
@@ -27,12 +28,14 @@ export function KitabCorpusSelector({
 }: {
   corpora: readonly string[];
   initialSelection: readonly string[];
-  counts: Record<string, number>;
+  /** null = could not be read just now */
+  counts: Record<string, number | null>;
   labels: Record<string, string>;
   selectAllLabel: string;
   deselectAllLabel: string;
   countLabel: string;
 }) {
+  const locale = useLocale();
   const [selected, setSelected] = useState<Set<string>>(
     () => new Set(initialSelection),
   );
@@ -103,7 +106,7 @@ export function KitabCorpusSelector({
                   isOn ? "text-forest/70" : "text-ink-faint"
                 }`}
               >
-                {count.toLocaleString()}
+                {count.toLocaleString(locale)}
               </span>
             )}
           </label>

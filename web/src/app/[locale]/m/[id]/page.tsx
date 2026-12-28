@@ -10,6 +10,7 @@ import { briefingName, briefingSlug, getBriefingBySlug } from "@/lib/briefing-da
 import { isBriefingListed } from "@/lib/briefing-listing";
 import { localeAwareFormat } from "@/lib/date-id";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { extractMahasiswaContent } from "@/lib/flyer/content";
 import { ShareButton } from "../../d/[brief]/[deliverable]/ShareButton";
 import { Article } from "./Article";
@@ -107,12 +108,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonicalPath: `/m/${id}`,
       hasEn: Boolean(brief.summaryMdEn),
     }),
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      publishedTime: brief.generatedAt.toISOString(),
-    },
+    openGraph: shared({ locale, picture: `/m/${id}`, title, description, publishedTime: brief.generatedAt }),
   };
 }
 
