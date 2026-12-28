@@ -1806,8 +1806,8 @@
   {
    "rank": 231,
    "lemma": "Eaqalu",
-   "ar": "عَقَلُ",
-   "translit": "‘aqalu",
+   "ar": "نَعْقِلُ",
+   "translit": "na‘qilu",
    "count": 49,
    "ayat": 49,
    "surahs": 30,
@@ -1845,6 +1845,7 @@
     "sha256": "ba00749cfd85faf0ec0ce2868cffa5b246c1f027a9221f6a93ce349bcd36f30a"
    },
    "kind": "verb",
+   "from": "67:10:6",
    "example": {
     "loc": "12:2",
     "hi": [
@@ -4499,8 +4500,8 @@
   {
    "rank": 277,
    "lemma": ">arayo",
-   "ar": "أَرَيْ",
-   "translit": "arai",
+   "ar": "نُرِىٓ",
+   "translit": "nurī",
    "count": 40,
    "ayat": 40,
    "surahs": 24,
@@ -4538,6 +4539,7 @@
     "sha256": "3fb1726a5f3aa43b5e9d6242e32275e05d451b046f1d46df52c67cfe0c351542"
    },
    "kind": "verb",
+   "from": "6:75:2",
    "example": {
     "loc": "6:75",
     "hi": [

@@ -292,8 +292,8 @@
   {
    "rank": 1807,
    "lemma": "{mosaHu",
-   "ar": "ٱمْسَحُ",
-   "translit": "imsaḥu",
+   "ar": "ٱمْسَحُوا۟",
+   "translit": "imsaḥū",
    "count": 3,
    "ayat": 2,
    "surahs": 2,
@@ -327,6 +327,7 @@
     "sha256": "8ea8bc971909eebb65adcd32b347385d2e3e4e137267a1e40bcaf8adc05b2ab9"
    },
    "kind": "verb",
+   "from": "4:43:41",
    "example": {
     "loc": "4:43",
     "hi": [
@@ -963,8 +964,8 @@
   {
    "rank": 1821,
    "lemma": "HaraSo",
-   "ar": "حَرَصْ",
-   "translit": "ḥaraṣ",
+   "ar": "حَرَصْتُمْ",
+   "translit": "ḥaraṣtum",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -1000,6 +1001,7 @@
     "sha256": "c68b13efa3c8859d90b7fa72e50fbd3a1e7f5aaf9d51d3643e5a410d5451a191"
    },
    "kind": "verb",
+   "from": "4:129:8",
    "example": {
     "loc": "12:103",
     "hi": [
@@ -1118,8 +1120,8 @@
   {
    "rank": 1824,
    "lemma": "{sotankafu",
-   "ar": "ٱسْتَنكَفُ",
-   "translit": "istankafu",
+   "ar": "يَسْتَنكِفَ",
+   "translit": "yastankifa",
    "count": 3,
    "ayat": 2,
    "surahs": 1,
@@ -1154,6 +1156,7 @@
     "sha256": "9c6afb2a4ac406112fc10a261a91c3e8c167016846167bcc8becd0d7d3a765c7"
    },
    "kind": "verb",
+   "from": "4:172:2",
    "example": {
     "loc": "4:173",
     "hi": [
@@ -2274,8 +2277,8 @@
   {
    "rank": 1848,
    "lemma": "Tarad",
-   "ar": "طَرَد",
-   "translit": "ṭarad",
+   "ar": "تَطْرُدِ",
+   "translit": "taṭrudi",
    "count": 3,
    "ayat": 2,
    "surahs": 2,
@@ -2310,6 +2313,7 @@
     "sha256": "6bfc9434ae2fc42d28d1dd88ebfb6717512488854ddf771c2d5aac5b37eff2c9"
    },
    "kind": "verb",
+   "from": "6:52:2",
    "example": {
     "loc": "11:30",
     "hi": [
@@ -2980,8 +2984,8 @@
   {
    "rank": 1862,
    "lemma": "{sotakovaro",
-   "ar": "ٱسْتَكْثَرْ",
-   "translit": "istakṡar",
+   "ar": "ٱسْتَكْثَرْتُم",
+   "translit": "istakṡartum",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -3017,6 +3021,7 @@
     "sha256": "cb2571444dc97d985e09749233e53a500635bf9c043a824f059902eb58a95c00"
    },
    "kind": "verb",
+   "from": "6:128:7",
    "example": {
     "loc": "74:6",
     "hi": [
@@ -4170,8 +4175,8 @@
   {
    "rank": 1886,
    "lemma": "saHaru",
-   "ar": "سَحَرُ",
-   "translit": "saḥaru",
+   "ar": "سَحَرُوٓا۟",
+   "translit": "saḥarū",
    "count": 3,
    "ayat": 3,
    "surahs": 2,
@@ -4213,6 +4218,7 @@
     "sha256": "bb60ff3288d964fadbf2f01a284b7b25937939322bd60d917aeae2c59685c230"
    },
    "kind": "verb",
+   "from": "7:116:5",
    "example": {
     "loc": "7:116",
     "hi": [
@@ -4316,8 +4322,8 @@
   {
    "rank": 1889,
    "lemma": "{T~ay~aro",
-   "ar": "ٱطَّيَّرْ",
-   "translit": "iṭṭayyar",
+   "ar": "ٱطَّيَّرْنَا",
+   "translit": "iṭṭayyarnā",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -4353,6 +4359,7 @@
     "sha256": "76807767a0ebbb426dc202627887b52f0dce10d4e644e0de96310a2053838f53"
    },
    "kind": "verb",
+   "from": "27:47:2",
    "example": {
     "loc": "27:47",
     "hi": [
@@ -4815,8 +4822,8 @@
   {
    "rank": 1899,
    "lemma": "r~abaTo",
-   "ar": "رَبَطْ",
-   "translit": "rabaṭ",
+   "ar": "رَبَطْنَا",
+   "translit": "rabaṭnā",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -4852,6 +4859,7 @@
     "sha256": "d6ab0381d1d8c6dd8f78eace9a57b7a32a1f3f99bb18d9af93196a44d9954cd8"
    },
    "kind": "verb",
+   "from": "28:10:12",
    "example": {
     "loc": "28:10",
     "hi": [

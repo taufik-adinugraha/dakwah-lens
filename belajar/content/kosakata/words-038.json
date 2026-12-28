@@ -46,8 +46,8 @@
   {
    "rank": 3702,
    "lemma": "qaSamo",
-   "ar": "قَصَمْ",
-   "translit": "qaṣam",
+   "ar": "قَصَمْنَا",
+   "translit": "qaṣamnā",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -79,6 +79,7 @@
     "sha256": "c0cccbfbb3f0e03eff48a45470c1a0ffb23d16042c8fd7738ab22c1379e9cc7d"
    },
    "kind": "verb",
+   "from": "21:11:2",
    "example": {
     "loc": "21:11",
     "hi": [
@@ -608,8 +609,8 @@
   {
    "rank": 3715,
    "lemma": "nukisu",
-   "ar": "نُكِسُ",
-   "translit": "nukisu",
+   "ar": "نُكِسُوا۟",
+   "translit": "nukisū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -641,6 +642,7 @@
     "sha256": "62dcaacada7d931af5e398e3466c5724a53e8537435cfcf8e10836fbf063db77"
    },
    "kind": "verb",
+   "from": "21:65:2",
    "example": {
     "loc": "21:65",
     "hi": [
@@ -3926,8 +3928,8 @@
   {
    "rank": 3792,
    "lemma": "{xosa_#u",
-   "ar": "ٱخْسَـُٔ",
-   "translit": "ikhsa’u",
+   "ar": "ٱخْسَـُٔوا۟",
+   "translit": "ikhsa’ū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -3959,6 +3961,7 @@
     "sha256": "24cd1613f1e9e297c85ea600ad79359274157e0a2133faffc2d5feca0059ccab"
    },
    "kind": "verb",
+   "from": "23:108:2",
    "example": {
     "loc": "23:108",
     "hi": [

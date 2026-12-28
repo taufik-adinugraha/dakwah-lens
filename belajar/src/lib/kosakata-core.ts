@@ -1,14 +1,12 @@
 /**
- * The vocabulary list's pure parts: paging, search and the coverage figures. No file access, so the
- * tests can run them on the real data; src/lib/kosakata.ts reads the files.
+ * The vocabulary list's pure parts: paging and the coverage figures (the search is kosakata-search.ts).
+ * No file access, so the tests can run them on the real data; src/lib/kosakata.ts reads the files.
  */
-import type { KosakataRow, KosakataVoice } from "@/content/kosakata-schema";
+import type { KosakataVoice } from "@/content/kosakata-schema";
 import type { Clip } from "@/content/schema";
 
 /** Words on one page of the list, and in one file of content/kosakata (pipeline/kosakata.py). */
 export const PAGE_SIZE = 100;
-/** At most this many search results: the list is for browsing, the page stays light. */
-export const SEARCH_LIMIT = 50;
 /** The "how far does this take you" figures. */
 export const MILESTONES = [100, 300, 500, 1000, 2000] as const;
 
@@ -61,27 +59,19 @@ export const wordsFileName = (rank: number) => `words-${String(pageOfRank(rank))
 export const ayatFileName = (surah: number) => `ayat-${String(surah).padStart(3, "0")}.json`;
 
 /**
- * What the search compares: lowercase, no diacritics or harakat, one form of each Arabic letter that
- * is spelt several ways. The same rule as pipeline/kosakata.py fold, which folded the rows.
+ * A gloss as it is compared: lowercase, no diacritics, no quotes. The same rule as pipeline/kosakata.py
+ * fold, which folded the glosses in a row's `s`. How a search compares the Arabic and the
+ * transliteration is in kosakata-search.ts.
  */
 export function foldSearch(text: string): string {
-  const bare = text
+  return text
     .toLowerCase()
     .normalize("NFD")
     .replace(/\p{Mn}/gu, "")
-    .replace(/ٱ/g, "ا")
-    .replace(/ى/g, "ي")
-    .replace(/ة/g, "ه")
-    .replace(/[ءـۖ-ۭ‘’'`]/g, "");
-  return bare.split(/\s+/).filter(Boolean).join(" ");
-}
-
-/** Rows matching the query, most frequent first, with how many matched in all. */
-export function searchRows(rows: readonly KosakataRow[], query: string): { rows: KosakataRow[]; total: number } {
-  const q = foldSearch(query);
-  if (!q) return { rows: [], total: 0 };
-  const hits = rows.filter((r) => r.s.includes(q));
-  return { rows: hits.slice(0, SEARCH_LIMIT), total: hits.length };
+    .replace(/[‘’'`]/g, "")
+    .split(/\s+/)
+    .filter(Boolean)
+    .join(" ");
 }
 
 /** Our copy of Quran.com's recording of the word at `loc` (pipeline/kosakata_voice.py url_of). */

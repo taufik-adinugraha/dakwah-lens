@@ -182,8 +182,8 @@
   {
    "rank": 2405,
    "lemma": ">axobatu",
-   "ar": "أَخْبَتُ",
-   "translit": "akhbatu",
+   "ar": "أَخْبَتُوٓا۟",
+   "translit": "akhbatū",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -217,6 +217,7 @@
     "sha256": "aee8b2a29ccdfc11a1f7370f6334328085e5dc11992d2baa25ed1cdfa2384033"
    },
    "kind": "verb",
+   "from": "11:23:6",
    "example": {
     "loc": "11:23",
     "hi": [
@@ -271,8 +272,8 @@
   {
    "rank": 2407,
    "lemma": ">akovaru",
-   "ar": "أَكْثَرُ",
-   "translit": "akṡaru",
+   "ar": "أَكْثَرْتَ",
+   "translit": "akṡarta",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -306,6 +307,7 @@
     "sha256": "d0e63ac4df94a9dcfc8a89705016404493cf87832902c83d599998f239167b30"
    },
    "kind": "verb",
+   "from": "11:32:5",
    "example": {
     "loc": "89:12",
     "hi": [
@@ -996,8 +998,8 @@
   {
    "rank": 2423,
    "lemma": "qadimo",
-   "ar": "قَدِمْ",
-   "translit": "qadim",
+   "ar": "يَقْدُمُ",
+   "translit": "yaqdumu",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -1037,6 +1039,7 @@
     "sha256": "2f68c807e2676d830e6ada89c261479e3986ae4d3a064422743e33696dc88992"
    },
    "kind": "verb",
+   "from": "11:98:1",
    "example": {
     "loc": "11:98",
     "hi": [
@@ -2315,8 +2318,8 @@
   {
    "rank": 2452,
    "lemma": "{kotaAlu",
-   "ar": "ٱكْتَالُ",
-   "translit": "iktālu",
+   "ar": "ٱكْتَالُوا۟",
+   "translit": "iktālū",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -2350,6 +2353,7 @@
     "sha256": "2ce4efc7f77310fc5c8a63153a029775b2719fc06cf95db64fdc66249df93a2b"
    },
    "kind": "verb",
+   "from": "83:2:3",
    "example": {
     "loc": "83:2",
     "hi": [
@@ -4391,8 +4395,8 @@
   {
    "rank": 2498,
    "lemma": "tab~aro",
-   "ar": "تَبَّرْ",
-   "translit": "tabbar",
+   "ar": "تَبَّرْنَا",
+   "translit": "tabbarnā",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -4426,6 +4430,7 @@
     "sha256": "1ae3e02a96063a6e0f5102a8a48faeefd94ca76196dce123af7e8620e693a1dd"
    },
    "kind": "verb",
+   "from": "25:39:6",
    "example": {
     "loc": "25:39",
     "hi": [

@@ -11,7 +11,8 @@ import { Link } from "@/i18n/navigation";
 import { kosakataPathListed } from "@/lib/features";
 import { listSetLd } from "@/lib/jsonld";
 import { kosakataIndex } from "@/lib/kosakata";
-import { listAddress, MILESTONES, PAGE_SIZE, pageCount, pageOfRank, pageRows, parsePage, percent, rowVoice, searchRows } from "@/lib/kosakata-core";
+import { listAddress, MILESTONES, PAGE_SIZE, pageCount, pageOfRank, pageRows, parsePage, percent, rowVoice } from "@/lib/kosakata-core";
+import { searchRows } from "@/lib/kosakata-search";
 import { kosakataHref, kosakataWordHref } from "@/lib/routes";
 import { NOINDEX } from "@/lib/seo";
 import { alternatesFor } from "@/lib/share";
@@ -63,7 +64,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
   const query = typeof q === "string" ? q.trim().slice(0, 60) : "";
   const page = parsePage(hal, total);
   const pages = pageCount(total);
-  const found = query ? searchRows(rows, query) : null;
+  const found = query ? searchRows(rows, query, locale === "en" ? "en" : "id") : null;
   const shown = found ? found.rows : pageRows(rows, page);
   const nf = new Intl.NumberFormat(locale);
 

@@ -95,6 +95,7 @@ export function MushafLine({
             i,
             <span
               key={w.index}
+              data-word={w.index}
               className={`inline-flex flex-col rounded-xl px-2.5 ${
                 isMarked ? "ring-4 ring-forest ring-offset-2 ring-offset-white" : ""
               }`}

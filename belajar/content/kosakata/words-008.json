@@ -1083,8 +1083,8 @@
   {
    "rank": 719,
    "lemma": ">axozayo",
-   "ar": "أَخْزَيْ",
-   "translit": "akhzai",
+   "ar": "يُخْزِى",
+   "translit": "yukhzī",
    "count": 12,
    "ayat": 12,
    "surahs": 9,
@@ -1122,6 +1122,7 @@
     "sha256": "aa422251f35006bacdc0d91cb00eb636eb6a7cb1fb4b135b846d9930953c42c0"
    },
    "kind": "verb",
+   "from": "66:8:23",
    "example": {
     "loc": "11:39",
     "hi": [
@@ -1199,8 +1200,8 @@
   {
    "rank": 721,
    "lemma": "Halafo",
-   "ar": "حَلَفْ",
-   "translit": "ḥalaf",
+   "ar": "حَلَفْتُمْ",
+   "translit": "ḥalaftum",
    "count": 12,
    "ayat": 11,
    "surahs": 4,
@@ -1238,6 +1239,7 @@
     "sha256": "c21aad1a7022dec5ced603ea5c5b1b1bc62ae389c822cf75fdef1ba4483e9f0c"
    },
    "kind": "verb",
+   "from": "5:89:36",
    "example": {
     "loc": "9:56",
     "hi": [
@@ -1666,8 +1668,8 @@
   {
    "rank": 728,
    "lemma": "jaHadu",
-   "ar": "جَحَدُ",
-   "translit": "jaḥadu",
+   "ar": "يَجْحَدُ",
+   "translit": "yajḥadu",
    "count": 12,
    "ayat": 12,
    "surahs": 10,
@@ -1704,6 +1706,7 @@
     "sha256": "7841d6f27dea5e0eaf83aa1de0699e52b2c60a9c163fbc46cab7bd7abedb9583"
    },
    "kind": "verb",
+   "from": "29:47:16",
    "example": {
     "loc": "11:59",
     "hi": [
@@ -2735,8 +2738,8 @@
   {
    "rank": 747,
    "lemma": "labaso",
-   "ar": "لَبَسْ",
-   "translit": "labas",
+   "ar": "تَلْبِسُوا۟",
+   "translit": "talbisū",
    "count": 11,
    "ayat": 10,
    "surahs": 7,
@@ -2783,6 +2786,7 @@
     "sha256": "5a6c546d57f9edac2449333bdec155c682127aae62cdf9392ec072e5a4d74a6c"
    },
    "kind": "verb",
+   "from": "2:42:2",
    "example": {
     "loc": "2:42",
     "hi": [
@@ -2793,8 +2797,8 @@
   {
    "rank": 748,
    "lemma": "haAdu",
-   "ar": "هَادُ",
-   "translit": "hādu",
+   "ar": "هَادُوا۟",
+   "translit": "hādū",
    "count": 11,
    "ayat": 11,
    "surahs": 8,
@@ -2837,6 +2841,7 @@
     "sha256": "78fbfce4b77988998b7faed5afa470e455580114941eec586fc8137b016d5e3d"
    },
    "kind": "verb",
+   "from": "2:62:5",
    "example": {
     "loc": "4:160",
     "hi": [

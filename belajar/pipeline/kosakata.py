@@ -8,7 +8,8 @@ translation (QuranEnc). The meanings alone come from authored/kosakata_meanings.
 Claude outside this pipeline (authoring/kosakata_generate.py): each sense cites ayat where the word
 carries it, and a separate pass checked it. They are lighter than the lesson Kosakata in
 library.json, which cites a kitab by page; the pages say so. Each word's recording is pinned in
-kosakata_voice.json (kosakata_voice.py has the rule).
+kosakata_voice.json (kosakata_voice.py has the rule). A verb whose QAC lemma is a cut-off stem and not a
+word shows a form that stands in the Qur'an instead (kosakata_headwords.json, kosakata_headword.py).
 
 The output is split because the container has 256 MB (deploy/belajar/docker-compose.yml) and a
 page needs one word at a time. The app reads these files per request and never bundles them:
@@ -28,6 +29,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import ayat as AY
+import kosakata_headword as H
 import kosakata_path as P
 import kosakata_voice as V
 from common import (
@@ -78,9 +80,15 @@ _SPOKEN = {
     "muHoY": "muḥyī",
     "huzuw": "huzuw",
     "kufuw": "kufuw",
+    # the second small alif of ٱدَّٰرَْٰٔتُمْ only carries the hamza
+    "{d~a`ra`#otumo": "iddāra’tum",
 }
 # The article's "a" on a hamzat wasl is {l~ in every other word; these two names keep it before a sukun.
 _WASL_A_NAMES = {"{loyasaEa", "{loEuz~aY`"}
+# Before a dhammah a hamzat wasl is read "u" (ٱشْدُدْ usydud, ٱسْتُهْزِئَ ustuhzi’a), but not where that
+# dhammah is only the ending's: ٱمْشُوا۟ is imsyū, and the noun ٱمْرُؤٌا is imru’un.
+_WASL_U = re.compile(r"\{[^aiu]*u(?!w$)")
+_WASL_I_NOUNS = {"{moru&NA"}
 _VOWEL_OR_TANWIN = _VOWELS | set("FNK")
 _VOWEL_CLASH = re.compile("(?!ai|au)[aiuāīū][aiuāīū]")
 _TRIPLED = re.compile(r"(.)\1\1")
@@ -93,7 +101,16 @@ def bare_lemma(bw: str) -> str:
 
 
 def headword(bw: str) -> str:
+    """The lemma as QAC spells it. The recordings and the path's batches are chosen by this spelling;
+    what a page shows is `shown`."""
     return bw_to_ar(bare_lemma(bw))
+
+
+def shown(bw: str, headwords: dict, tags: set[str] | frozenset[str] = frozenset()) -> tuple[str, str]:
+    """(Arabic, transliteration) of a lemma as the pages show it: a form from the Qur'an where QAC's lemma
+    is a cut-off stem, else the lemma."""
+    form = headwords["forms"].get(bw)
+    return (form["new"], translit(H.ar_to_bw(form["new"]))) if form else (headword(bw), translit(bw, tags))
 
 
 def _spelled_as_read(s: str) -> str:
@@ -107,12 +124,13 @@ def _spelled_as_read(s: str) -> str:
     s = s.replace("A@", "").replace("iA}", "i}")  # a silent alif: yarojuwA@, miA}ap
     s = re.sub(r"(?<=uw)A$", "", s)  # the same, unmarked, after a plural's waw: SaAluwA
     s = re.sub(r"(?<=w`)A$", "", s)  # and after the long vowel of رِبَوٰا
+    s = s.replace("dt~", "t~")  # a dal read as the ta after it: HaSadt~umo is ḥaṣattum
     return re.sub(r"(?<=[FN])[AY]$", "", s)  # the seat of a tanwin: hudFY, >abadFA
 
 
 def translit(bw: str, tags: set[str] | frozenset[str] = frozenset()) -> str:
     """A Buckwalter lemma in the module's transliteration, SKB 158/1987, by rule. An initial hamza
-    is not written; a hamzat wasl is "a" in the article and "i" elsewhere."""
+    is not written; a hamzat wasl is "a" in the article, "u" before a dhammah and "i" elsewhere."""
     spoken = _SPOKEN.get(bare_lemma(bw))
     if spoken:
         return spoken
@@ -124,7 +142,10 @@ def translit(bw: str, tags: set[str] | frozenset[str] = frozenset()) -> str:
         nx = s[i + 1] if i + 1 < n else ""
         nx2 = s[i + 2] if i + 2 < n else ""
         if c == "{":
-            out.append("a" if s.startswith("{l~") or bare_lemma(bw) in _WASL_A_NAMES else "i")
+            if s.startswith("{l~") or bare_lemma(bw) in _WASL_A_NAMES:
+                out.append("a")
+            else:
+                out.append("u" if _WASL_U.match(s) and bare_lemma(bw) not in _WASL_I_NOUNS else "i")
         elif c == "|":
             out.append("ā" if i == 0 else "’ā")
         elif c == "a":
@@ -182,12 +203,36 @@ def translit(bw: str, tags: set[str] | frozenset[str] = frozenset()) -> str:
 
 
 def fold(text: str) -> str:
-    """What the search compares: lowercase, no diacritics or harakat, one form of each Arabic letter
-    that is spelt several ways. src/lib/kosakata-core.ts foldSearch is the same rule."""
+    """A gloss as the search compares it: lowercase, no diacritics, no quotes. src/lib/kosakata-core.ts
+    foldSearch does the same to what is typed. How the Arabic and the transliteration are compared is
+    decided there alone (src/lib/kosakata-search.ts), from the row's own `ar` and `translit`."""
     bare = "".join(ch for ch in unicodedata.normalize("NFD", text.lower()) if not unicodedata.combining(ch))
-    bare = bare.replace("ٱ", "ا").replace("ى", "ي").replace("ة", "ه")
-    bare = re.sub("[ءـۖ-ۭ‘’'`]", "", bare)
-    return " ".join(bare.split())
+    return " ".join(re.sub("[‘’'`]", "", bare).split())
+
+
+def search_text(senses: list[dict]) -> str:
+    """Every gloss for the search, "a;b|c;d": the Indonesian ones, then the English ones. Kept apart so that
+    a search in one language never answers with the other ("ibu" found "attribute")."""
+    return "|".join(";".join(fold(s[k]) for s in senses) for k in ("id", "en"))
+
+
+def headword_table(corpus: AY.Corpus, segs: list, authored: dict, decided: dict) -> dict:
+    """kosakata_headwords.json as the rule gives it, with the decisions already made by hand."""
+    verbs = [e for e in lemma_table(segs, corpus.T) if P.kind_of(e["_tags"]) == "verb"]
+    tokens, _ = V.counted_alike(corpus.T, segs)
+
+    def translation(loc: str) -> str:
+        s, a = AY.parse_loc(loc)
+        return corpus.rows[s][a]["translation"]
+
+    return H.table(verbs, H.places(segs, tokens), authored["lemmas"], V.load_pins()["words"], decided, translation, bare_lemma, headword, translit)
+
+
+def by_qac_spelling(words: list[dict]) -> list[dict]:
+    """The words as the path composes its batches: by QAC's spelling, whatever the pages show. A passed
+    batch is remembered in a browser by its number, so the words of a batch may not move when a headword
+    changes (test_validate_kosakata.py holds the batches to what they were on 2026-11-03)."""
+    return [{**w, "ar": headword(w["lemma"])} for w in words]
 
 
 def load_authored(path: Path = AUTHORED_FILE) -> dict:
@@ -280,6 +325,7 @@ def expected_versions(src: dict, files: dict[str, dict], authored_sha: str) -> d
         "sura_names": f"QuranEnc Indonesian sura list, extracted text sha256:{n['text_sha256']}",
         "meanings": f"pipeline/authored/kosakata_meanings.json sha256:{authored_sha}",
         "voice": f"pipeline/kosakata_voice.json sha256:{sha256_bytes(V.PINS.read_bytes())}",
+        "headwords": f"pipeline/kosakata_headwords.json sha256:{sha256_bytes(H.FILE.read_bytes())}",
         "entries": f"sha256:{entries_sha256(files)}",
         "pipeline": PIPELINE_LINE,
     }
@@ -362,6 +408,9 @@ def build(authored: dict, authored_sha: str, corpus: AY.Corpus, segs: list, lexe
     not an ayah where the lemma occurs, a QuranEnc row whose footnotes do not match."""
     table = lemma_table(segs, corpus.T)
     lemmas = authored["lemmas"]
+    headwords = H.load()
+    if headwords != headword_table(corpus, segs, authored, headwords["decided"]):
+        raise ValueError("kosakata_headwords.json differs from the rule; run build_kosakata_headwords.py")
     all_pins = V.load_pins()
     pins = all_pins["words"]
     example_pins = all_pins.get("examples") or {}
@@ -387,6 +436,7 @@ def build(authored: dict, authored_sha: str, corpus: AY.Corpus, segs: list, lexe
                     raise ValueError(f"{e['lemma']}: cites {loc}, where QAC does not have it")
                 cited.add(loc)
         running += e["count"]
+        e["ar"], e["translit"] = shown(e["lemma"], headwords, set(e["_tags"]))
         rows.append(
             {
                 "rank": e["rank"],
@@ -396,7 +446,8 @@ def build(authored: dict, authored_sha: str, corpus: AY.Corpus, segs: list, lexe
                 "id": "; ".join(s["id"] for s in a["senses"][:2]),
                 "en": "; ".join(s["en"] for s in a["senses"][:2]),
                 "cum": round(running * 10000 / total),
-                "s": fold(" ".join([e["ar"], e["translit"]] + [s[k] for s in a["senses"] for k in ("id", "en")])),
+                "s": search_text(a["senses"]),
+                "f": " ".join(e["forms"]),
                 "v": V.row_voice(pins[e["lemma"]]),
                 "k": P.kind_of(e["_tags"]),
             }
@@ -406,6 +457,8 @@ def build(authored: dict, authored_sha: str, corpus: AY.Corpus, segs: list, lexe
         word["review"] = a["review"]
         word["voice"] = V.word_voice(pins[e["lemma"]])
         word["kind"] = rows[-1]["k"]
+        if e["lemma"] in headwords["forms"]:
+            word["from"] = headwords["forms"][e["lemma"]]["loc"]
         tested = P.tested(e["rank"], e["lemma"])
         example = example_of(word, positions[e["lemma"]], corpus, tokens, pins[e["lemma"]], tested)
         if example:
@@ -449,7 +502,7 @@ def build(authored: dict, authored_sha: str, corpus: AY.Corpus, segs: list, lexe
         files[name] = {"words": words}
     parts = P.load_parts()
     files["path.json"] = P.path_file(
-        [w for name in sorted(shards) for w in shards[name]],
+        by_qac_spelling([w for name in sorted(shards) for w in shards[name]]),
         rows,
         parts,
         P.part_table(parts, segs, tokens, word_count, lemmas, V.load_pins()),
@@ -524,6 +577,8 @@ def problems(files: dict[str, dict], authored: dict, authored_sha: str, src: dic
         return out + ["index.json is missing; run build_kosakata.py"]
     pins = V.load_pins()
     out += V.pin_problems(pins)
+    headwords = H.load()
+    out += H.problems(headwords)
     rows = index["rows"]
     lemmas = authored["lemmas"]
     if index.get("status") != "draft":
@@ -564,8 +619,12 @@ def problems(files: dict[str, dict], authored: dict, authored_sha: str, src: dic
             out.append(f"rank {w['rank']}: the word file and the index disagree")
         if r["id"] != "; ".join(s["id"] for s in w["senses"][:2]) or r["en"] != "; ".join(s["en"] for s in w["senses"][:2]):
             out.append(f"rank {w['rank']}: the index shows other meanings than the word file")
-        if w["ar"] != headword(w["lemma"]) or w["translit"] != translit(w["lemma"], _tags_hint(w)):
+        if (w["ar"], w["translit"]) != shown(w["lemma"], headwords, _tags_hint(w)):
             out.append(f"rank {w['rank']}: headword or transliteration was typed, not derived")
+        if w.get("from") != (headwords["forms"].get(w["lemma"]) or {}).get("loc"):
+            out.append(f"rank {w['rank']}: says its headword stands at {w.get('from')}, not as kosakata_headwords.json")
+        if r["s"] != search_text(w["senses"]) or r.get("f") != " ".join(w["forms"]):
+            out.append(f"rank {w['rank']}: the search does not look at its glosses and forms")
         if _VOWEL_CLASH.search(w["translit"]) or _TRIPLED.search(w["translit"]):
             out.append(f"rank {w['rank']}: {w['translit']!r} cannot be read (vowels side by side or a tripled letter)")
         if not w.get("forms"):
@@ -608,7 +667,7 @@ def problems(files: dict[str, dict], authored: dict, authored_sha: str, src: dic
     for loc, p in example_pins.items():
         if p.get("loc") != loc:
             out.append(f"example at {loc}: the pin is for {p.get('loc')}")
-    out += P.path_problems(files.get("path.json"), words)
+    out += P.path_problems(files.get("path.json"), by_qac_spelling([w for w in words if w.get("lemma") in lemmas]))
     for part in P.load_parts():
         have = (files.get("path.json") or {}).get("parts", {}).get(part["key"])
         for loc in (part["card"], part["test"]):

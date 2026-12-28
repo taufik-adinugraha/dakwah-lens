@@ -1652,8 +1652,8 @@
   {
    "rank": 4739,
    "lemma": "jaAbu",
-   "ar": "جَابُ",
-   "translit": "jābu",
+   "ar": "جَابُوا۟",
+   "translit": "jābū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1685,6 +1685,7 @@
     "sha256": "a5194ccdd9329ee776336ac783061d45fca784ae79906556490617559e11650d"
    },
    "kind": "verb",
+   "from": "89:9:3",
    "example": {
     "loc": "89:9",
     "hi": [
@@ -4000,8 +4001,8 @@
   {
    "rank": 4793,
    "lemma": "wasaTo",
-   "ar": "وَسَطْ",
-   "translit": "wasaṭ",
+   "ar": "وَسَطْنَ",
+   "translit": "wasaṭna",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -4033,6 +4034,7 @@
     "sha256": "f33b8913bade396499a3126ce4304199b4c6f63d6d15b94cd149875f0e417ca8"
    },
    "kind": "verb",
+   "from": "100:5:1",
    "example": {
     "loc": "100:5",
     "hi": [
@@ -4305,8 +4307,8 @@
   {
    "rank": 4800,
    "lemma": "zuro",
-   "ar": "زُرْ",
-   "translit": "zur",
+   "ar": "زُرْتُمُ",
+   "translit": "zurtumu",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -4338,6 +4340,7 @@
     "sha256": "e74cad39e8c5233f4c591a5c6c15b7d3f6590249f7565c849854994d8eb4ca97"
    },
    "kind": "verb",
+   "from": "102:2:2",
    "example": {
     "loc": "102:2",
     "hi": [

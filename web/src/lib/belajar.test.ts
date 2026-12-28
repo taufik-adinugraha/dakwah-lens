@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
 
 import {
+  FATIHAH_EXERCISES,
   KOSAKATA_BATCH_WORDS,
   KOSAKATA_LEVEL0_BATCHES,
   KOSAKATA_LEVELS,
@@ -12,8 +13,8 @@ import {
   KOSAKATA_WORDS,
 } from "./belajar";
 
-const read = <T,>(file: string) =>
-  JSON.parse(readFileSync(fileURLToPath(new URL(`../../../belajar/content/kosakata/${file}`, import.meta.url)), "utf8")) as T;
+const text = (file: string) => readFileSync(fileURLToPath(new URL(`../../../belajar/${file}`, import.meta.url)), "utf8");
+const read = <T,>(file: string) => JSON.parse(text(`content/kosakata/${file}`)) as T;
 const list = read<{ total_tokens: number; rows: Array<{ rank: number; ar: string; id: string; en: string; count: number }> }>("index.json");
 const path = read<{ levels: Array<{ n: number; from?: number; to?: number; batches: Array<Array<number | string>> }> }>("path.json");
 
@@ -35,4 +36,12 @@ it("knows the learning path's levels and batches", () => {
       tokens: l.batches.map((b) => b.reduce<number>((sum, rank) => sum + list.rows[Number(rank) - 1].count, 0)),
     })),
   ).toEqual(KOSAKATA_LEVELS);
+});
+
+it("knows the exercises of each ayah of Al-Fatihah, by the ids Belajar keeps", () => {
+  const quiz = JSON.parse(text("content/quiz/al-fatihah.json")) as { ayat: Array<{ exercises: Array<{ key: string; questions: unknown[] }> }> };
+  const code = text("src/lib/autoplay/exercises.ts");
+  const table = code.slice(code.indexOf("const PROGRESS_SUFFIX"));
+  const suffix = Object.fromEntries([...table.slice(0, table.indexOf("};")).matchAll(/"([a-z-]+)": "([a-z]+)"/g)].map((m) => [m[1], m[2]]));
+  expect(quiz.ayat.map((a) => a.exercises.filter((e) => e.questions.length > 0).map((e) => suffix[e.key]))).toEqual(FATIHAH_EXERCISES);
 });

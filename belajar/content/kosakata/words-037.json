@@ -1046,8 +1046,8 @@
   {
    "rank": 3625,
    "lemma": "huz~i",
-   "ar": "هُزِّ",
-   "translit": "huzzi",
+   "ar": "هُزِّىٓ",
+   "translit": "huzzī",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1079,6 +1079,7 @@
     "sha256": "cd6953c828ce41e4dd9635802a8cc8c5a70e1b9895b6f2c0cc2e94e791467e53"
    },
    "kind": "verb",
+   "from": "19:25:1",
    "example": {
     "loc": "19:25",
     "hi": [
@@ -3005,8 +3006,8 @@
   {
    "rank": 3670,
    "lemma": "taniya",
-   "ar": "تَنِيَ",
-   "translit": "taniya",
+   "ar": "تَنِيَا",
+   "translit": "taniyā",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -3038,6 +3039,7 @@
     "sha256": "b6b9f5b354b85b29d403ff8237dc9e41dcc9eec9a2b99c7d4d605d3487313c68"
    },
    "kind": "verb",
+   "from": "20:42:6",
    "example": {
     "loc": "20:42",
     "hi": [

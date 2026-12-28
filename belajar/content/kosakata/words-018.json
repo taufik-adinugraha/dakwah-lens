@@ -472,8 +472,8 @@
   {
    "rank": 1710,
    "lemma": "{sotafotaHu",
-   "ar": "ٱسْتَفْتَحُ",
-   "translit": "istaftaḥu",
+   "ar": "ٱسْتَفْتَحُوا۟",
+   "translit": "istaftaḥū",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -509,6 +509,7 @@
     "sha256": "8b2e9893da538140e22bca2df2065596ecd7b82fb69472135c579f1de85c1d2a"
    },
    "kind": "verb",
+   "from": "14:15:1",
    "example": {
     "loc": "14:15",
     "hi": [
@@ -1204,8 +1205,8 @@
   {
    "rank": 1725,
    "lemma": "zulozilu",
-   "ar": "زُلْزِلُ",
-   "translit": "zulzilu",
+   "ar": "زُلْزِلَتِ",
+   "translit": "zulzilati",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -1241,6 +1242,7 @@
     "sha256": "71ecc3da3ef0c100af6ec9dc1dcb1ff9da7b8b286d3986dab5aafba96e250394"
    },
    "kind": "verb",
+   "from": "99:1:2",
    "example": {
     "loc": "99:1",
     "hi": [
@@ -1503,8 +1505,8 @@
   {
    "rank": 1731,
    "lemma": "faA^'u",
-   "ar": "فَآءُ",
-   "translit": "fā’u",
+   "ar": "فَآءُو",
+   "translit": "fā’ū",
    "count": 3,
    "ayat": 2,
    "surahs": 2,
@@ -1539,6 +1541,7 @@
     "sha256": "10e86757e08ceea903ee03eeb4c147fc16ec67ebaab8613c447aa2a9c37eed92"
    },
    "kind": "verb",
+   "from": "2:226:9",
    "example": {
     "loc": "2:226",
     "hi": [
@@ -1807,8 +1810,8 @@
   {
    "rank": 1737,
    "lemma": ">akonan",
-   "ar": "أَكْنَن",
-   "translit": "aknan",
+   "ar": "أَكْنَنتُمْ",
+   "translit": "aknantum",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -1843,6 +1846,7 @@
     "sha256": "4e61136aee7785f5d5a4eac9376ff3b9cb66de2afca383c05dde040609181831"
    },
    "kind": "verb",
+   "from": "2:235:11",
    "example": {
     "loc": "28:69",
     "hi": [
@@ -2263,8 +2267,8 @@
   {
    "rank": 1746,
    "lemma": "kasawo",
-   "ar": "كَسَوْ",
-   "translit": "kasau",
+   "ar": "كَسَوْنَا",
+   "translit": "kasaunā",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -2306,6 +2310,7 @@
     "sha256": "727fdce25d4d083bed17dfa01f9fe31b37a85b144646d42ff12bfb6c67bef356"
    },
    "kind": "verb",
+   "from": "23:14:11",
    "example": {
     "loc": "23:14",
     "hi": [
@@ -2462,8 +2467,8 @@
   {
    "rank": 1750,
    "lemma": "tayam~amu",
-   "ar": "تَيَمَّمُ",
-   "translit": "tayammamu",
+   "ar": "تَيَمَّمُوا۟",
+   "translit": "tayammamū",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -2498,6 +2503,7 @@
     "sha256": "5d0515067a053c008be47b9924b63034038f60fc2c6ca20ed8e10be6ff94ff5b"
    },
    "kind": "verb",
+   "from": "2:267:15",
    "example": {
     "loc": "2:267",
     "hi": [
@@ -3528,8 +3534,8 @@
   {
    "rank": 1771,
    "lemma": "yalo",
-   "ar": "يَلْ",
-   "translit": "yal",
+   "ar": "يَلْوُۥنَ",
+   "translit": "yalwūna",
    "count": 3,
    "ayat": 3,
    "surahs": 2,
@@ -3571,6 +3577,7 @@
     "sha256": "4375170670236715c12d84fc8497f519906304944ba1ca4a31134aa1a2250bdd"
    },
    "kind": "verb",
+   "from": "3:78:4",
    "example": {
     "loc": "3:78",
     "hi": [
@@ -3730,8 +3737,8 @@
   {
    "rank": 1775,
    "lemma": "Eani",
-   "ar": "عَنِ",
-   "translit": "‘ani",
+   "ar": "عَنِتُّمْ",
+   "translit": "‘anittum",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -3766,6 +3773,7 @@
     "sha256": "1a8f7a15017bee19e9bb1ac7a3945e5b50082f232cc0f439880a557dba8dfd13"
    },
    "kind": "verb",
+   "from": "3:118:14",
    "example": {
     "loc": "9:128",
     "hi": [
@@ -4194,8 +4202,8 @@
   {
    "rank": 1784,
    "lemma": "{nfaD~u",
-   "ar": "ٱنفَضُّ",
-   "translit": "infaḍḍu",
+   "ar": "ٱنفَضُّوٓا۟",
+   "translit": "infaḍḍū",
    "count": 3,
    "ayat": 3,
    "surahs": 3,
@@ -4231,6 +4239,7 @@
     "sha256": "c8b7142e8c67155fa983ef12709ddde6b7c4d441e2cb25fec4b34d63aeffa6a3"
    },
    "kind": "verb",
+   "from": "62:11:6",
    "example": {
     "loc": "62:11",
     "hi": [

@@ -53,8 +53,8 @@ export const meaningWords = (gloss: string) =>
     .split(/[\s,;/]+/)
     .filter(Boolean);
 
-/** The words of a row's folded search text, which holds every sense of the word. */
-export const takenWords = (folded: string) => [...new Set(folded.split(/[\s,;/()]+/).filter(Boolean))];
+/** The words of a row's `s`, which holds every sense of the word in both languages. */
+export const takenWords = (folded: string) => [...new Set(folded.split(/[\s,;|/()]+/).filter(Boolean))];
 
 const firstWords = (it: TestItem) => [...meaningWords(it.meaning.id), ...meaningWords(it.meaning.en)];
 

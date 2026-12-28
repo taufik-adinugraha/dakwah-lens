@@ -89,8 +89,8 @@
   {
    "rank": 3103,
    "lemma": "{sotuHofiZu",
-   "ar": "ٱسْتُحْفِظُ",
-   "translit": "istuḥfiẓu",
+   "ar": "ٱسْتُحْفِظُوا۟",
+   "translit": "ustuḥfiẓū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -122,6 +122,7 @@
     "sha256": "f74e2e691d872bd4c924dba453fc981f5b7ae1146adcb6566090576714847ff7"
    },
    "kind": "verb",
+   "from": "5:44:17",
    "example": {
     "loc": "5:44",
     "hi": [
@@ -476,8 +477,8 @@
   {
    "rank": 3112,
    "lemma": "yatanaAha",
-   "ar": "يَتَنَاهَ",
-   "translit": "yatanāha",
+   "ar": "يَتَنَاهَوْنَ",
+   "translit": "yatanāhauna",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -509,6 +510,7 @@
     "sha256": "628f54fd5cf3ab01cc0739c933ccce506c0d3425a1966a5782c01667aa0dcccc"
    },
    "kind": "verb",
+   "from": "5:79:3",
    "example": {
     "loc": "5:79",
     "hi": [
@@ -562,8 +564,8 @@
   {
    "rank": 3114,
    "lemma": "Eaq~ad",
-   "ar": "عَقَّد",
-   "translit": "‘aqqad",
+   "ar": "عَقَّدتُّمُ",
+   "translit": "‘aqqattumu",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -595,6 +597,7 @@
     "sha256": "3f9c95fadb4260b0f38b57923e1cb3a48a303b4367ba7b8f522759205250fb36"
    },
    "kind": "verb",
+   "from": "5:89:10",
    "example": {
     "loc": "5:89",
     "hi": [
@@ -1208,8 +1211,8 @@
   {
    "rank": 3129,
    "lemma": "taDar~aEu",
-   "ar": "تَضَرَّعُ",
-   "translit": "taḍarra‘u",
+   "ar": "تَضَرَّعُوا۟",
+   "translit": "taḍarra‘ū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1241,6 +1244,7 @@
     "sha256": "9a3585dfeda4ead8dbc5f5cb54bc49730aff5f5154268d25896dbae468cc1a97"
    },
    "kind": "verb",
+   "from": "6:43:5",
    "example": {
     "loc": "6:43",
     "hi": [
@@ -1467,8 +1471,8 @@
   {
    "rank": 3135,
    "lemma": "jaraHo",
-   "ar": "جَرَحْ",
-   "translit": "jaraḥ",
+   "ar": "جَرَحْتُم",
+   "translit": "jaraḥtum",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1500,6 +1504,7 @@
     "sha256": "5fd9c5dc2e7fea3de7068e88e9bd56d88a745968e41e4f4abe6245c713157459"
    },
    "kind": "verb",
+   "from": "6:60:7",
    "example": {
     "loc": "6:60",
     "hi": [

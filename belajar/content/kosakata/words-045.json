@@ -3,8 +3,8 @@
   {
    "rank": 4401,
    "lemma": "{lotamisu",
-   "ar": "ٱلْتَمِسُ",
-   "translit": "iltamisu",
+   "ar": "ٱلْتَمِسُوا۟",
+   "translit": "iltamisū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -36,6 +36,7 @@
     "sha256": "bbe19478ba30cb21e1f9be2f15cf9b9a20803eae426e6ddc7c9c154c00db13b6"
    },
    "kind": "verb",
+   "from": "57:13:14",
    "example": {
     "loc": "57:13",
     "hi": [
@@ -261,8 +262,8 @@
   {
    "rank": 4407,
    "lemma": "saAbiqu",
-   "ar": "سَابِقُ",
-   "translit": "sābiqu",
+   "ar": "سَابِقُوٓا۟",
+   "translit": "sābiqū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -294,6 +295,7 @@
     "sha256": "e116fef52cb71c990fc4b0b8d9b0efa5a2db3a4edbe1279dec08a48d2c6ec40d"
    },
    "kind": "verb",
+   "from": "57:21:1",
    "example": {
     "loc": "57:21",
     "hi": [
@@ -605,8 +607,8 @@
   {
    "rank": 4415,
    "lemma": "tafas~aHu",
-   "ar": "تَفَسَّحُ",
-   "translit": "tafassaḥu",
+   "ar": "تَفَسَّحُوا۟",
+   "translit": "tafassaḥū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -638,6 +640,7 @@
     "sha256": "a50a539723b8b62dcc6421d7edf7489b873d5d72332e9c9ca6870665ccd4e390"
    },
    "kind": "verb",
+   "from": "58:11:7",
    "example": {
     "loc": "58:11",
     "hi": [
@@ -691,8 +694,8 @@
   {
    "rank": 4417,
    "lemma": "na`jayo",
-   "ar": "نَٰجَيْ",
-   "translit": "nājai",
+   "ar": "نَٰجَيْتُمُ",
+   "translit": "nājaitumu",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -724,6 +727,7 @@
     "sha256": "9dd7cadcd44a24ee8dcd4ca8fe7e237e08aa568c09e2463ed411a46c43ae0380"
    },
    "kind": "verb",
+   "from": "58:12:5",
    "example": {
     "loc": "58:12",
     "hi": [
@@ -863,8 +867,8 @@
   {
    "rank": 4421,
    "lemma": "{Eotabiru",
-   "ar": "ٱعْتَبِرُ",
-   "translit": "i‘tabiru",
+   "ar": "ٱعْتَبِرُوا۟",
+   "translit": "i‘tabirū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -896,6 +900,7 @@
     "sha256": "a3e502a8d33feb22b990dbf4b99eb2fcd41826e909bf0229f46608238e53a358"
    },
    "kind": "verb",
+   "from": "59:2:38",
    "example": {
     "loc": "59:2",
     "hi": [
@@ -992,8 +997,8 @@
   {
    "rank": 4424,
    "lemma": ">awojafo",
-   "ar": "أَوْجَفْ",
-   "translit": "aujaf",
+   "ar": "أَوْجَفْتُمْ",
+   "translit": "aujaftum",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1025,6 +1030,7 @@
     "sha256": "7e009f8e174b1c4ba81cd3a28e3ecb8b2f074ae0439e3e3405af469e1e004610"
    },
    "kind": "verb",
+   "from": "59:6:8",
    "example": {
     "loc": "59:6",
     "hi": [
@@ -1379,8 +1385,8 @@
   {
    "rank": 4433,
    "lemma": "EaAdayo",
-   "ar": "عَادَيْ",
-   "translit": "‘ādai",
+   "ar": "عَادَيْتُم",
+   "translit": "‘ādaitum",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1412,6 +1418,7 @@
     "sha256": "0eab51c9e174c6ffabb0b3eb9a4255614a7df21955eca97155e864d4dce534c6"
    },
    "kind": "verb",
+   "from": "60:7:8",
    "example": {
     "loc": "60:7",
     "hi": [
@@ -2022,8 +2029,8 @@
   {
    "rank": 4448,
    "lemma": "yaHiDo",
-   "ar": "يَحِضْ",
-   "translit": "yaḥiḍ",
+   "ar": "يَحِضْنَ",
+   "translit": "yaḥiḍna",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2055,6 +2062,7 @@
     "sha256": "b5fb4c4a21d72800eb6810dbc30380d4e183de6b5e036d7ed179b0df67ab6bc8"
    },
    "kind": "verb",
+   "from": "65:4:14",
    "example": {
     "loc": "65:4",
     "hi": [
@@ -2237,8 +2245,8 @@
   {
    "rank": 4453,
    "lemma": "taEaAsaro",
-   "ar": "تَعَاسَرْ",
-   "translit": "ta‘āsar",
+   "ar": "تَعَاسَرْتُمْ",
+   "translit": "ta‘āsartum",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2270,6 +2278,7 @@
     "sha256": "86c543cb06889c9311f37b61a56707809c020a076b2099c01f0a410633d40a84"
    },
    "kind": "verb",
+   "from": "65:6:29",
    "example": {
     "loc": "65:6",
     "hi": [

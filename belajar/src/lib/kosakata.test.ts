@@ -19,7 +19,6 @@ import {
   percent,
   placeOf,
   rowVoice,
-  searchRows,
   voiceUrl,
   wordClip,
   wordsFileName,
@@ -41,6 +40,8 @@ describe("the data files", () => {
   });
 
   it("has every word's rank in the file the app looks in, and every cited ayah in its surah's file", () => {
+    // Each surah's file is parsed once: 11,000 citations stand in 114 files.
+    const ayat = new Map(files.filter((f) => f.startsWith("ayat-")).map((f) => [f, new Set(KosakataAyatFile.parse(read(f)).ayat.map((e) => e.loc))]));
     for (let page = 1; page <= pageCount(total); page++) {
       const { words } = KosakataWordsFile.parse(read(wordsFileName((page - 1) * 100 + 1)));
       for (const w of words) {
@@ -56,8 +57,7 @@ describe("the data files", () => {
           for (const loc of s.ayat) {
             const r = parseAyahLoc(loc);
             expect(r, loc).not.toBeNull();
-            const file = KosakataAyatFile.parse(read(ayatFileName(r!.surah)));
-            expect(file.ayat.some((e) => e.loc === loc), loc).toBe(true);
+            expect(ayat.get(ayatFileName(r!.surah))?.has(loc), loc).toBe(true);
           }
         }
       }
@@ -109,27 +109,15 @@ describe("coverage", () => {
   });
 });
 
-describe("search", () => {
-  it("folds as the pipeline folded the rows", () => {
+describe("the meanings a search reads", () => {
+  it("are folded as the pipeline folded the rows", () => {
     expect(foldSearch("Raḥīm")).toBe("rahim");
     expect(foldSearch("‘ālamīn")).toBe("alamin");
-    expect(foldSearch("رَحِيم")).toBe("رحيم");
-    expect(foldSearch("ٱللَّه")).toBe(foldSearch("الله"));
-  });
-
-  it("finds a word by transliteration, by Arabic and by meaning in either language", () => {
-    const first = (q: string) => searchRows(index.rows, q).rows[0]?.translit;
-    expect(first("rahim")).toBeTruthy();
-    expect(searchRows(index.rows, "tangan").rows.some((r) => r.translit === "yad")).toBe(true);
-    expect(searchRows(index.rows, "hand").rows.some((r) => r.translit === "yad")).toBe(true);
-    expect(searchRows(index.rows, "يد").rows.some((r) => r.translit === "yad")).toBe(true);
-  });
-
-  it("returns most frequent first, capped, and nothing for an empty query", () => {
-    const { rows, total: matched } = searchRows(index.rows, "a");
-    expect(matched).toBeGreaterThan(rows.length);
-    expect(rows).toHaveLength(50);
-    expect(rows[0].rank).toBeLessThan(rows[1].rank);
-    expect(searchRows(index.rows, "   ").total).toBe(0);
+    expect(foldSearch("Al-Qur'an")).toBe("al-quran");
+    for (const r of index.rows) {
+      const [id, en] = r.s.split("|").map((side) => side.split(";"));
+      expect(id[0], String(r.rank)).toBe(foldSearch(r.id.split("; ")[0]));
+      expect(en[0], String(r.rank)).toBe(foldSearch(r.en.split("; ")[0]));
+    }
   });
 });

@@ -537,8 +537,8 @@
   {
    "rank": 2613,
    "lemma": "l~aj~u",
-   "ar": "لَجُّ",
-   "translit": "lajju",
+   "ar": "لَجُّوا۟",
+   "translit": "lajjū",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -572,6 +572,7 @@
     "sha256": "6f469f2e8dab578136633bb29040cceffedae0822438d3ab177146246e679413"
    },
    "kind": "verb",
+   "from": "67:21:9",
    "example": {
     "loc": "67:21",
     "hi": [
@@ -626,8 +627,8 @@
   {
    "rank": 2615,
    "lemma": "{jolidu",
-   "ar": "ٱجْلِدُ",
-   "translit": "ijlidu",
+   "ar": "ٱجْلِدُوا۟",
+   "translit": "ijlidū",
    "count": 2,
    "ayat": 2,
    "surahs": 1,
@@ -661,6 +662,7 @@
     "sha256": "2d1579bd3da55a05dd7622ddda1052161e00a710d063ed6c2d01a6a077312ef2"
    },
    "kind": "verb",
+   "from": "24:2:3",
    "example": {
     "loc": "24:4",
     "hi": [
@@ -1529,8 +1531,8 @@
   {
    "rank": 2635,
    "lemma": "rat~alo",
-   "ar": "رَتَّلْ",
-   "translit": "rattal",
+   "ar": "رَتِّلِ",
+   "translit": "rattili",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -1564,6 +1566,7 @@
     "sha256": "d324a371b2f33976dad115a737ab78e93e0041829795c95a7303de5d1218c336"
    },
    "kind": "verb",
+   "from": "73:4:4",
    "example": {
     "loc": "73:4",
     "hi": [
@@ -3013,8 +3016,8 @@
   {
    "rank": 2668,
    "lemma": "{sota_#ojaro",
-   "ar": "ٱسْتَـْٔجَرْ",
-   "translit": "ista’jar",
+   "ar": "ٱسْتَـْٔجَرْتَ",
+   "translit": "ista’jarta",
    "count": 2,
    "ayat": 1,
    "surahs": 1,
@@ -3047,6 +3050,7 @@
     "sha256": "d6f99972ac262c0e60677d74aca7a9394a2a804f866845ea380b1ee0e6044ce2"
    },
    "kind": "verb",
+   "from": "28:26:8",
    "example": {
     "loc": "28:26",
     "hi": [
@@ -3103,8 +3107,8 @@
   {
    "rank": 2670,
    "lemma": "$aqaqo",
-   "ar": "شَقَقْ",
-   "translit": "syaqaq",
+   "ar": "شَقَقْنَا",
+   "translit": "syaqaqnā",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -3144,6 +3148,7 @@
     "sha256": "03ff7163b62c35153d8399a9596f20e5160ef990dee4009df035fe2d534681e5"
    },
    "kind": "verb",
+   "from": "80:26:2",
    "example": {
     "loc": "80:26",
     "hi": [
@@ -4053,8 +4058,8 @@
   {
    "rank": 2691,
    "lemma": ">a$ofaqo",
-   "ar": "أَشْفَقْ",
-   "translit": "asyfaq",
+   "ar": "أَشْفَقْنَ",
+   "translit": "asyfaqna",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -4088,6 +4093,7 @@
     "sha256": "7981a0f2fd86e6cc126762208ca0fa4b9152de1dc523819bc99f79e4cc483cbf"
    },
    "kind": "verb",
+   "from": "33:72:11",
    "example": {
     "loc": "33:72",
     "hi": [

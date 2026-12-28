@@ -605,8 +605,8 @@
   {
    "rank": 3915,
    "lemma": "ta*uwda",
-   "ar": "تَذُودَ",
-   "translit": "tażūda",
+   "ar": "تَذُودَانِ",
+   "translit": "tażūdāni",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -638,6 +638,7 @@
     "sha256": "fe1d7428cb0b41a3731648c14247559f7b0b30605be0ea226897e8e27c1a87b6"
    },
    "kind": "verb",
+   "from": "28:23:15",
    "example": {
     "loc": "28:23",
     "hi": [
@@ -1415,8 +1416,8 @@
   {
    "rank": 3934,
    "lemma": "waS~alo",
-   "ar": "وَصَّلْ",
-   "translit": "waṣṣal",
+   "ar": "وَصَّلْنَا",
+   "translit": "waṣṣalnā",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1448,6 +1449,7 @@
     "sha256": "326c90b9601372554793087a0473a5ba0ec0270f322d5674f0625191dafcadc1"
    },
    "kind": "verb",
+   "from": "28:51:2",
    "example": {
     "loc": "28:51",
     "hi": [
@@ -3606,8 +3608,8 @@
   {
    "rank": 3985,
    "lemma": "taxoDaEo",
-   "ar": "تَخْضَعْ",
-   "translit": "takhḍa‘",
+   "ar": "تَخْضَعْنَ",
+   "translit": "takhḍa‘na",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -3639,6 +3641,7 @@
     "sha256": "db069ced776c619853160e22bbcfcde8d3183895416dea76ae5e0886a66c643e"
    },
    "kind": "verb",
+   "from": "33:32:10",
    "example": {
     "loc": "33:32",
     "hi": [
@@ -3649,8 +3652,8 @@
   {
    "rank": 3986,
    "lemma": "tabar~ajo",
-   "ar": "تَبَرَّجْ",
-   "translit": "tabarraj",
+   "ar": "تَبَرَّجْنَ",
+   "translit": "tabarrajna",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -3682,6 +3685,7 @@
     "sha256": "690759dd364399d99d7874a1f72e5506632bcc642efded40448e3ecd8173c16c"
    },
    "kind": "verb",
+   "from": "33:33:5",
    "example": {
     "loc": "33:33",
     "hi": [

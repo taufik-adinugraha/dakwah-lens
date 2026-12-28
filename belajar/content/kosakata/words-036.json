@@ -89,8 +89,8 @@
   {
    "rank": 3503,
    "lemma": "jaAsu",
-   "ar": "جَاسُ",
-   "translit": "jāsu",
+   "ar": "جَاسُوا۟",
+   "translit": "jāsū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -122,6 +122,7 @@
     "sha256": "d929c640c898c3a07085e1f633c811ceec83086238869010ffd4452f6d0c3cb3"
    },
    "kind": "verb",
+   "from": "17:5:12",
    "example": {
     "loc": "17:5",
     "hi": [
@@ -2779,8 +2780,8 @@
   {
    "rank": 3565,
    "lemma": ">aEovaro",
-   "ar": "أَعْثَرْ",
-   "translit": "a‘ṡar",
+   "ar": "أَعْثَرْنَا",
+   "translit": "a‘ṡarnā",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2812,6 +2813,7 @@
     "sha256": "320ba45cd956025710e056b48501ed9b1967fbc0ee165c25286c1fa9230c42a6"
    },
    "kind": "verb",
+   "from": "18:21:2",
    "example": {
     "loc": "18:21",
     "hi": [
@@ -2994,8 +2996,8 @@
   {
    "rank": 3570,
    "lemma": ">agofalo",
-   "ar": "أَغْفَلْ",
-   "translit": "agfal",
+   "ar": "أَغْفَلْنَا",
+   "translit": "agfalnā",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -3027,6 +3029,7 @@
     "sha256": "6e2cd0e4dc39fe78d3a9abd99365e6b9656e93f244bed7187b90ce5c6f4cf2d5"
    },
    "kind": "verb",
+   "from": "18:28:22",
    "example": {
     "loc": "18:28",
     "hi": [

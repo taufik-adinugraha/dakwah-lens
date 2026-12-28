@@ -81,11 +81,19 @@ export function wordProgress(raw: string | null): WordProgress {
   };
 }
 
-/** The ayahs of a surah with at least one finished exercise: the rule of Belajar's own check mark
- *  (AyahProgressMark.tsx), whose ids are "<surah>/<ayah>/<exercise>". */
-export function ayahsDone(raw: string | null, surah: string, ayahs: number): number[] {
-  const done = new Set(Object.keys(record(raw)).map((id) => id.split("/").slice(0, 2).join("/")));
-  return Array.from({ length: ayahs }, (_, i) => i + 1).filter((n) => done.has(`${surah}/${n}`));
+export type LessonProgress = { /** The ayahs whose exercises are all finished. */ ayahs: number[]; done: number; total: number };
+
+/** A surah's lessons, `exercises` for each ayah in order (FATIHAH_EXERCISES). An ayah counts once every one of its
+ *  exercises is finished: the rule of Belajar's own check mark (AyahProgressMark.tsx), whose ids are
+ *  "<surah>/<ayah>/<exercise>". */
+export function lessonProgress(raw: string | null, surah: string, exercises: readonly (readonly string[])[]): LessonProgress {
+  const kept = record(raw);
+  const done = exercises.map((keys, i) => keys.filter((k) => Object.hasOwn(kept, `${surah}/${i + 1}/${k}`)).length);
+  return {
+    ayahs: done.flatMap((n, i) => (n === exercises[i].length ? [i + 1] : [])),
+    done: done.reduce((a, b) => a + b, 0),
+    total: exercises.reduce((a, keys) => a + keys.length, 0),
+  };
 }
 
 export type AtlasVisit = { at: string; name: string; when: number };

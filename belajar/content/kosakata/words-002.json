@@ -4767,8 +4767,8 @@
   {
    "rank": 178,
    "lemma": ">aHobabo",
-   "ar": "أَحْبَبْ",
-   "translit": "aḥbab",
+   "ar": "أُحِبُّ",
+   "translit": "uḥibbu",
    "count": 64,
    "ayat": 59,
    "surahs": 24,
@@ -4806,6 +4806,7 @@
     "sha256": "41f2de3dcc72c64d4fab8c7ebf7572b453113f4e175bd48f78da0a27d3deb8de"
    },
    "kind": "verb",
+   "from": "6:76:14",
    "example": {
     "loc": "3:76",
     "hi": [
@@ -5790,8 +5791,8 @@
   {
    "rank": 196,
    "lemma": "jarayo",
-   "ar": "جَرَيْ",
-   "translit": "jarai",
+   "ar": "تَجْرِى",
+   "translit": "tajrī",
    "count": 57,
    "ayat": 57,
    "surahs": 38,
@@ -5845,6 +5846,7 @@
     "sha256": "27b9651ed3bae1faf2ec9f3890c18d147fa4f89bcea0316acd376f4c74c01d3b"
    },
    "kind": "verb",
+   "from": "2:25:9",
    "example": {
     "loc": "20:76",
     "hi": [

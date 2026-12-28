@@ -149,8 +149,8 @@
   {
    "rank": 804,
    "lemma": "Eu*o",
-   "ar": "عُذْ",
-   "translit": "‘uż",
+   "ar": "عُذْتُ",
+   "translit": "‘użtu",
    "count": 10,
    "ayat": 10,
    "surahs": 9,
@@ -187,6 +187,7 @@
     "sha256": "b5226364fdb215c1cd07c589958f017b3d8d2351391cc38e8e9593ea47a32ff9"
    },
    "kind": "verb",
+   "from": "40:27:4",
    "example": {
     "loc": "114:1",
     "hi": [
@@ -462,8 +463,8 @@
   {
    "rank": 809,
    "lemma": ">aDaAEu",
-   "ar": "أَضَاعُ",
-   "translit": "aḍā‘u",
+   "ar": "أُضِيعُ",
+   "translit": "uḍī‘u",
    "count": 10,
    "ayat": 10,
    "surahs": 8,
@@ -508,6 +509,7 @@
     "sha256": "e8d5c7ad240cb446d7ee95114688bbbfabeb2e51b7ae0510eb85d3def3b15c73"
    },
    "kind": "verb",
+   "from": "3:195:6",
    "example": {
     "loc": "11:115",
     "hi": [
@@ -1021,8 +1023,8 @@
   {
    "rank": 819,
    "lemma": "vab~ato",
-   "ar": "ثَبَّتْ",
-   "translit": "ṡabbat",
+   "ar": "ثَبِّتْ",
+   "translit": "ṡabbit",
    "count": 10,
    "ayat": 10,
    "surahs": 9,
@@ -1060,6 +1062,7 @@
     "sha256": "49166b7a6df132bbea8fcde333941a33a48420592e0da6ab9f35a73a679c29a3"
    },
    "kind": "verb",
+   "from": "2:250:10",
    "example": {
     "loc": "2:250",
     "hi": [
@@ -2086,8 +2089,8 @@
   {
    "rank": 838,
    "lemma": "Sar~afo",
-   "ar": "صَرَّفْ",
-   "translit": "ṣarraf",
+   "ar": "نُصَرِّفُ",
+   "translit": "nuṣarrifu",
    "count": 10,
    "ayat": 10,
    "surahs": 7,
@@ -2131,6 +2134,7 @@
     "sha256": "1b489017dd2ced1829a0bd414d9d1f322b79f7b78b855e05514c45bf24bd19f3"
    },
    "kind": "verb",
+   "from": "6:46:19",
    "example": {
     "loc": "17:89",
     "hi": [
@@ -2682,8 +2686,8 @@
   {
    "rank": 848,
    "lemma": "{sotaqa`mu",
-   "ar": "ٱسْتَقَٰمُ",
-   "translit": "istaqāmu",
+   "ar": "ٱسْتَقَٰمُوا۟",
+   "translit": "istaqāmū",
    "count": 10,
    "ayat": 9,
    "surahs": 8,
@@ -2721,6 +2725,7 @@
     "sha256": "f0ed7f91114ac85587b3607d1c49a1da31b27c1548d53f8e41f76e533eb97447"
    },
    "kind": "verb",
+   "from": "9:7:16",
    "example": {
     "loc": "11:112",
     "hi": [
@@ -3803,8 +3808,8 @@
   {
    "rank": 868,
    "lemma": "far~aqu",
-   "ar": "فَرَّقُ",
-   "translit": "farraqu",
+   "ar": "يُفَرِّقُوا۟",
+   "translit": "yufarriqū",
    "count": 9,
    "ayat": 9,
    "surahs": 6,
@@ -3859,6 +3864,7 @@
     "sha256": "f678ed3e4dabcede030a90927c56573843e85009727144e098c3700916c779e4"
    },
    "kind": "verb",
+   "from": "4:150:8",
    "example": {
     "loc": "2:102",
     "hi": [

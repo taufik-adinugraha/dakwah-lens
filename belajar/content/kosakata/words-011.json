@@ -1208,7 +1208,7 @@
    "rank": 1022,
    "lemma": "{DoTur~a",
    "ar": "ٱضْطُرَّ",
-   "translit": "iḍṭurra",
+   "translit": "uḍṭurra",
    "count": 7,
    "ayat": 7,
    "surahs": 5,
@@ -2756,8 +2756,8 @@
   {
    "rank": 1051,
    "lemma": "daAmu",
-   "ar": "دَامُ",
-   "translit": "dāmu",
+   "ar": "دَامَتِ",
+   "translit": "dāmati",
    "count": 7,
    "ayat": 7,
    "surahs": 4,
@@ -2795,6 +2795,7 @@
     "sha256": "7717e3ad20c6fd81f65282e98ecdbe15bfeac396c5c1d96ed74028b8751dd8f9"
    },
    "kind": "verb",
+   "from": "11:107:4",
    "example": {
     "loc": "11:107",
     "hi": [
@@ -3686,8 +3687,8 @@
   {
    "rank": 1068,
    "lemma": "$aA^q~u",
-   "ar": "شَآقُّ",
-   "translit": "syāqqu",
+   "ar": "شَآقُّوا۟",
+   "translit": "syāqqū",
    "count": 7,
    "ayat": 5,
    "surahs": 5,
@@ -3725,6 +3726,7 @@
     "sha256": "7121933f6ff9293a9bf7b33af37ee79bba3c30a7c33fde64a8ecb35339aa7362"
    },
    "kind": "verb",
+   "from": "8:13:3",
    "example": {
     "loc": "8:13",
     "hi": [

@@ -136,8 +136,8 @@
   {
    "rank": 2104,
    "lemma": "Zal~alo",
-   "ar": "ظَلَّلْ",
-   "translit": "ẓallal",
+   "ar": "ظَلَّلْنَا",
+   "translit": "ẓallalnā",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -170,6 +170,7 @@
     "sha256": "34520e881a10d6d0cfcd373c6fa4271201f82cc92a5ea03b0e4e1f946d54b232"
    },
    "kind": "verb",
+   "from": "2:57:1",
    "example": {
     "loc": "7:160",
     "hi": [
@@ -1263,8 +1264,8 @@
   {
    "rank": 2129,
    "lemma": ">akomalo",
-   "ar": "أَكْمَلْ",
-   "translit": "akmal",
+   "ar": "أَكْمَلْتُ",
+   "translit": "akmaltu",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -1298,6 +1299,7 @@
     "sha256": "e409aafd2c811084ea4fb049d0f87b890dcf4f5c3475ecc29ba0d8623e10bded"
    },
    "kind": "verb",
+   "from": "5:3:41",
    "example": {
     "loc": "2:185",
     "hi": [
@@ -1629,8 +1631,8 @@
   {
    "rank": 2137,
    "lemma": ">uHoSiru",
-   "ar": "أُحْصِرُ",
-   "translit": "uḥṣiru",
+   "ar": "أُحْصِرْتُمْ",
+   "translit": "uḥṣirtum",
    "count": 2,
    "ayat": 2,
    "surahs": 1,
@@ -1664,6 +1666,7 @@
     "sha256": "eed99ab798f6c591dc82f6570b7749679a22ba4ad32b7e6a45a37365e650f627"
    },
    "kind": "verb",
+   "from": "2:196:6",
    "example": {
     "loc": "2:273",
     "hi": [
@@ -1994,8 +1997,8 @@
   {
    "rank": 2145,
    "lemma": "zalalo",
-   "ar": "زَلَلْ",
-   "translit": "zalal",
+   "ar": "زَلَلْتُم",
+   "translit": "zalaltum",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -2029,6 +2032,7 @@
     "sha256": "f8c14bbb45cdd84616549c88928a7304e9fc92da24c6c77d858a5747b6fdbb23"
    },
    "kind": "verb",
+   "from": "2:209:2",
    "example": {
     "loc": "2:209",
     "hi": [
@@ -3771,8 +3775,8 @@
   {
    "rank": 2184,
    "lemma": "{sota$ohidu",
-   "ar": "ٱسْتَشْهِدُ",
-   "translit": "istasyhidu",
+   "ar": "ٱسْتَشْهِدُوا۟",
+   "translit": "istasyhidū",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -3806,6 +3810,7 @@
     "sha256": "b292b90da557a510ef5f2d7d3dd056c69afb05cbf9aef3b31663a7a53c0e93ae"
    },
    "kind": "verb",
+   "from": "2:282:52",
    "example": {
     "loc": "2:282",
     "hi": [
@@ -3956,8 +3961,8 @@
   {
    "rank": 2188,
    "lemma": ">axoTa>o",
-   "ar": "أَخْطَأْ",
-   "translit": "akhṭa’",
+   "ar": "أَخْطَأْنَا",
+   "translit": "akhṭa’nā",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -3991,6 +3996,7 @@
     "sha256": "4c98afb9fc4dd3b7e426e20c9c5586f795582bd19c8be72937cc9c3d8640628d"
    },
    "kind": "verb",
+   "from": "2:286:19",
    "example": {
     "loc": "2:286",
     "hi": [

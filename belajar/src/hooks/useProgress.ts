@@ -22,7 +22,8 @@ function read(): Progress {
     const raw = window.localStorage.getItem(KEY);
     if (raw !== cacheRaw) {
       cacheRaw = raw;
-      cache = raw ? (JSON.parse(raw) as Progress) : EMPTY;
+      const stored: unknown = raw ? JSON.parse(raw) : null;
+      cache = stored && typeof stored === "object" ? (stored as Progress) : EMPTY;
     }
     return cache;
   } catch {

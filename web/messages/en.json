@@ -1646,7 +1646,7 @@
     "briefing_all": "All da'wah material",
     "briefing_khutbah": "Khutbah & Kultum",
     "lessons_title": "{surah} lessons",
-    "lessons_count": "{done} of {total} ayahs done",
+    "lessons_count": "{done} of {total} ayahs done. Exercises finished: {exercises} of {all}.",
     "ayah_done": "Ayah {n}, done",
     "ayah_open": "Ayah {n}",
     "lessons_next": "Open ayah {n}",

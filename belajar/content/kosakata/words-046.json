@@ -2565,8 +2565,8 @@
   {
    "rank": 4560,
    "lemma": "mah~ad",
-   "ar": "مَهَّد",
-   "translit": "mahhad",
+   "ar": "مَهَّدتُّ",
+   "translit": "mahhattu",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2598,6 +2598,7 @@
     "sha256": "0be46c247f1eaceb838d2785efedd3d4b8aed3e95e9fea4ddeff220fbf1c482e"
    },
    "kind": "verb",
+   "from": "74:14:1",
    "example": {
     "loc": "74:14",
     "hi": [

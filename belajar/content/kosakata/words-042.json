@@ -307,8 +307,8 @@
   {
    "rank": 4108,
    "lemma": "tasaw~aru",
-   "ar": "تَسَوَّرُ",
-   "translit": "tasawwaru",
+   "ar": "تَسَوَّرُوا۟",
+   "translit": "tasawwarū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -340,6 +340,7 @@
     "sha256": "37271a1dc164887a616b6ac284c41009e92c75be1de3de8e9b381313a11b12d4"
    },
    "kind": "verb",
+   "from": "38:21:6",
    "example": {
     "loc": "38:21",
     "hi": [
@@ -2686,8 +2687,8 @@
   {
    "rank": 4163,
    "lemma": "{loga",
-   "ar": "ٱلْغَ",
-   "translit": "ilga",
+   "ar": "ٱلْغَوْا۟",
+   "translit": "ilgau",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2719,6 +2720,7 @@
     "sha256": "39324fa48fc71a4142b8efb42e087518cb9618fb453a77a73feea4c2507625d5"
    },
    "kind": "verb",
+   "from": "41:26:8",
    "example": {
     "loc": "41:26",
     "hi": [
@@ -2729,8 +2731,8 @@
   {
    "rank": 4164,
    "lemma": ">abo$iru",
-   "ar": "أَبْشِرُ",
-   "translit": "absyiru",
+   "ar": "أَبْشِرُوا۟",
+   "translit": "absyirū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2762,6 +2764,7 @@
     "sha256": "ca3f39b49c829ae06ae1c9c7fb29f42894451c62f54bfda467b85f6cc8be85da"
    },
    "kind": "verb",
+   "from": "41:30:15",
    "example": {
     "loc": "41:30",
     "hi": [
@@ -3900,8 +3903,8 @@
   {
    "rank": 4191,
    "lemma": ">aboramu",
-   "ar": "أَبْرَمُ",
-   "translit": "abramu",
+   "ar": "أَبْرَمُوٓا۟",
+   "translit": "abramū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -3933,6 +3936,7 @@
     "sha256": "f759761fe3249b09aa00b3b4a7b7ebfaded2bb3794384fe02302aa94f80f7a2d"
    },
    "kind": "verb",
+   "from": "43:79:2",
    "example": {
     "loc": "43:79",
     "hi": [

@@ -520,8 +520,8 @@
   {
    "rank": 3313,
    "lemma": "xul~ifu",
-   "ar": "خُلِّفُ",
-   "translit": "khullifu",
+   "ar": "خُلِّفُوا۟",
+   "translit": "khullifū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -553,6 +553,7 @@
     "sha256": "858d59ab3590a5224a8c09d3050560a9f95e3972747a00248515e011746187b5"
    },
    "kind": "verb",
+   "from": "9:118:4",
    "example": {
     "loc": "9:118",
     "hi": [
@@ -950,8 +951,8 @@
   {
    "rank": 3323,
    "lemma": "{nSarafu",
-   "ar": "ٱنصَرَفُ",
-   "translit": "inṣarafu",
+   "ar": "ٱنصَرَفُوا۟",
+   "translit": "inṣarafū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -983,6 +984,7 @@
     "sha256": "07263de5c58387a6d0d4ed91e724f9bc8457903d799359571188bc0012c8da5b"
    },
    "kind": "verb",
+   "from": "9:127:14",
    "example": {
     "loc": "9:127",
     "hi": [
@@ -1165,8 +1167,8 @@
   {
    "rank": 3328,
    "lemma": "zay~alo",
-   "ar": "زَيَّلْ",
-   "translit": "zayyal",
+   "ar": "زَيَّلْنَا",
+   "translit": "zayyalnā",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1198,6 +1200,7 @@
     "sha256": "14e08491218620359df77f6eef2f05f0c669a6281bbe27f5faf2a9060922eb8f"
    },
    "kind": "verb",
+   "from": "10:28:11",
    "example": {
     "loc": "10:28",
     "hi": [
@@ -2146,8 +2149,8 @@
   {
    "rank": 3351,
    "lemma": "{bolaEi",
-   "ar": "ٱبْلَعِ",
-   "translit": "ibla‘i",
+   "ar": "ٱبْلَعِى",
+   "translit": "ibla‘ī",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2179,6 +2182,7 @@
     "sha256": "10f3960997b11d89fd48fd811aa25de9fc747521e9dc8fd2ec199861b77701f5"
    },
    "kind": "verb",
+   "from": "11:44:3",
    "example": {
     "loc": "11:44",
     "hi": [
@@ -2189,8 +2193,8 @@
   {
    "rank": 3352,
    "lemma": ">aqoliEi",
-   "ar": "أَقْلِعِ",
-   "translit": "aqli‘i",
+   "ar": "أَقْلِعِى",
+   "translit": "aqli‘ī",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2222,6 +2226,7 @@
     "sha256": "838f37e978f5ee391acbe4988fb0da35ae39ae7511d052c75a9f85e4b82f5eeb"
    },
    "kind": "verb",
+   "from": "11:44:6",
    "example": {
     "loc": "11:44",
     "hi": [
@@ -3054,8 +3059,8 @@
   {
    "rank": 3372,
    "lemma": "suEidu",
-   "ar": "سُعِدُ",
-   "translit": "su‘idu",
+   "ar": "سُعِدُوا۟",
+   "translit": "su‘idū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -3087,6 +3092,7 @@
     "sha256": "4b7c15d316fc87d3970826e44dd5fbc94360b68e2369b4d88f20788be105d62a"
    },
    "kind": "verb",
+   "from": "11:108:3",
    "example": {
     "loc": "11:108",
     "hi": [
@@ -4091,8 +4097,8 @@
   {
    "rank": 3396,
    "lemma": "HaSad",
-   "ar": "حَصَد",
-   "translit": "ḥaṣad",
+   "ar": "حَصَدتُّمْ",
+   "translit": "ḥaṣattum",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -4124,6 +4130,7 @@
     "sha256": "64d0d8ce91ae4b0b6036778361e8daa30e4780bc2a9659ccfdca0d3b5e71116f"
    },
    "kind": "verb",
+   "from": "12:47:7",
    "example": {
     "loc": "12:47",
     "hi": [

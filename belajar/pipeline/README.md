@@ -47,6 +47,7 @@ python3 test_validate_ayat.py      # plants 28 faults (a missing or extra entry,
 python3 build_compose.py           # word compositions + harakat primer + the imam's voice of each bentuk dasar ../content/compose/*.json, and fixtures/compose_examples.json (see "Komposisi kata"); after build_library.py, whose library.json it reads
 python3 validate_compose.py        # composition checks against the corpus, the example voices included (CI: --no-corpus); exit 1 on any failure
 python3 test_validate_compose.py   # plants 78 faults in copies of the compositions and of the examples' fixture (a base frame without its voice, a hamzat-washal form played alone, a clip shifted to the next word, a word that ends its ayah, an untrue reason, a change into a mark that is neither a vowel nor the sukun of jazm, a second file's stale pin, …), each must fail (83; CI: --no-corpus, 77 of them)
+python3 build_kosakata_headwords.py # kosakata_headwords.json: the form from the Qur'an that a verb shows where QAC's lemma is a cut-off stem (لَقُ), by the rule in kosakata_headword.py; before build_kosakata.py; `--check` compares. Verbs the rule cannot settle stay as they are under `doubtful`; an answer by somebody who knows Arabic goes under `decided`
 python3 build_kosakata.py           # ../content/kosakata/: the Qur'an vocabulary list, from QAC, Tanzil, QuranEnc and authored/kosakata_meanings.json
 python3 validate_kosakata.py        # the list against the meanings, the pins and a fresh build (CI: --no-corpus); exit 1 on any problem
 python3 test_validate_kosakata.py   # plants faults in copies of the list and the meanings (a typed headword, an edited meaning, a citation where the word does not occur, …)
@@ -455,7 +456,10 @@ this ever fails; `validate.py` re-checks it for every lesson surah.
 
 **Root and lemma** come from the QAC `STEM` segment, converted with QAC's own extended Buckwalter
 table (`common.BUCKWALTER`). Root letter `A` is shown as `أ`, as corpus.quran.com displays it
-(e.g. `أ ل ه`). Lemmas are shown exactly as QAC spells them, including its oddities (see below).
+(e.g. `أ ل ه`). Lemmas are shown exactly as QAC spells them, including its oddities (see below). The vocabulary list
+(`content/kosakata`) does the same except for the verbs whose QAC lemma is a cut-off stem and no word:
+those show a form that stands in the Qur'an, and `from` names the place (`kosakata_headword.py`). The path's
+batches are still composed by QAC's spelling, so that a batch passed before keeps its words.
 
 **Word class (`pos`)** is mapped mechanically from the QAC tags of all segments of the word, joined
 with ` + ` (e.g. `huruf jar + isim`). The alif-lam prefix (`DET`) is not shown as a separate class.

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* A phone on its side (844×390): room for two lines of caption, one row of controls and the words. */
+@custom-variant low (@media (orientation: landscape) and (max-height: 30rem));
+
 /* Design tokens copied from web/src/app/globals.css (landing redesign,
    2026-07: "one deep green on warm paper"). The module is a separate app but
    must read as the same site. Keep in sync with web/ — see

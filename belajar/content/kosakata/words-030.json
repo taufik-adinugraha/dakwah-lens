@@ -132,8 +132,8 @@
   {
    "rank": 2904,
    "lemma": "tazaw~adu",
-   "ar": "تَزَوَّدُ",
-   "translit": "tazawwadu",
+   "ar": "تَزَوَّدُوا۟",
+   "translit": "tazawwadū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -165,6 +165,7 @@
     "sha256": "946769f315e832282d3d943182664d26e58ea280292675d46b804695e92085d1"
    },
    "kind": "verb",
+   "from": "2:197:22",
    "example": {
     "loc": "2:197",
     "hi": [
@@ -515,8 +516,8 @@
   {
    "rank": 2913,
    "lemma": "yaTohuro",
-   "ar": "يَطْهُرْ",
-   "translit": "yaṭhur",
+   "ar": "يَطْهُرْنَ",
+   "translit": "yaṭhurna",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -548,6 +549,7 @@
     "sha256": "462a3d87e0e56a49df65464c4b6fd2a0ac185320eee41888e214a702f6fae00b"
    },
    "kind": "verb",
+   "from": "2:222:14",
    "example": {
     "loc": "2:222",
     "hi": [
@@ -860,8 +862,8 @@
   {
    "rank": 2921,
    "lemma": "yataraAjaEa",
-   "ar": "يَتَرَاجَعَ",
-   "translit": "yatarāja‘a",
+   "ar": "يَتَرَاجَعَآ",
+   "translit": "yatarāja‘ā",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -893,6 +895,7 @@
     "sha256": "1a9b6aac9067628349f639be7d60376e236af77849fdacd8ad18a1484e4a0b3b"
    },
    "kind": "verb",
+   "from": "2:230:18",
    "example": {
     "loc": "2:230",
     "hi": [
@@ -946,8 +949,8 @@
   {
    "rank": 2923,
    "lemma": "yuroDiEo",
-   "ar": "يُرْضِعْ",
-   "translit": "yurḍi‘",
+   "ar": "يُرْضِعْنَ",
+   "translit": "yurḍi‘na",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -979,6 +982,7 @@
     "sha256": "e09126045d6cef17c54f8e06a4d74b55aeb5cd7fbf06cf50d6832b177bed2874"
    },
    "kind": "verb",
+   "from": "2:233:2",
    "example": {
     "loc": "2:233",
     "hi": [
@@ -1118,8 +1122,8 @@
   {
    "rank": 2927,
    "lemma": "Ear~aDo",
-   "ar": "عَرَّضْ",
-   "translit": "‘arraḍ",
+   "ar": "عَرَّضْتُم",
+   "translit": "‘arraḍtum",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -1151,6 +1155,7 @@
     "sha256": "8703f506db0bb47d6013e8dc90dfe7f3e5077473ec0c1300b32c8ccdb898a4d7"
    },
    "kind": "verb",
+   "from": "2:235:5",
    "example": {
     "loc": "2:235",
     "hi": [
@@ -2243,8 +2248,8 @@
   {
    "rank": 2953,
    "lemma": "tadaAyan",
-   "ar": "تَدَايَن",
-   "translit": "tadāyan",
+   "ar": "تَدَايَنتُم",
+   "translit": "tadāyantum",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2276,6 +2281,7 @@
     "sha256": "b332e3c1d59b86c0d9a917b2a9515625e5698c66df47d5b9a28fbdacecac1049"
    },
    "kind": "verb",
+   "from": "2:282:5",
    "example": {
     "loc": "2:282",
     "hi": [
@@ -2329,8 +2335,8 @@
   {
    "rank": 2955,
    "lemma": "tabaAyaEo",
-   "ar": "تَبَايَعْ",
-   "translit": "tabāya‘",
+   "ar": "تَبَايَعْتُمْ",
+   "translit": "tabāya‘tum",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2362,6 +2368,7 @@
     "sha256": "250a847eea50ebecd44d1412690485c15d35e09e2b45b4cbf5d9b9f58c4b218a"
    },
    "kind": "verb",
+   "from": "2:282:110",
    "example": {
     "loc": "2:282",
     "hi": [
@@ -2459,7 +2466,7 @@
    "rank": 2958,
    "lemma": "{&otumina",
    "ar": "ٱؤْتُمِنَ",
-   "translit": "i’tumina",
+   "translit": "u’tumina",
    "count": 1,
    "ayat": 1,
    "surahs": 1,

@@ -47,8 +47,8 @@
   {
    "rank": 2302,
    "lemma": ">ubosilu",
-   "ar": "أُبْسِلُ",
-   "translit": "ubsilu",
+   "ar": "تُبْسَلَ",
+   "translit": "tubsala",
    "count": 2,
    "ayat": 1,
    "surahs": 1,
@@ -81,6 +81,7 @@
     "sha256": "6ab720f34a991e092fa2d41f71a14769d2ce6a01e207de04e7a756227d1b0bc4"
    },
    "kind": "verb",
+   "from": "6:70:13",
    "example": {
     "loc": "6:70",
     "hi": [
@@ -92,8 +93,8 @@
   {
    "rank": 2303,
    "lemma": "waj~aho",
-   "ar": "وَجَّهْ",
-   "translit": "wajjah",
+   "ar": "وَجَّهْتُ",
+   "translit": "wajjahtu",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -127,6 +128,7 @@
     "sha256": "db2cdf658a1db44169768c2013cb40168cdc5d3ea3142629323d1b5d2e8329e6"
    },
    "kind": "verb",
+   "from": "6:79:2",
    "example": {
     "loc": "6:79",
     "hi": [
@@ -1303,8 +1305,8 @@
   {
    "rank": 2330,
    "lemma": "yaxoSifa",
-   "ar": "يَخْصِفَ",
-   "translit": "yakhṣifa",
+   "ar": "يَخْصِفَانِ",
+   "translit": "yakhṣifāni",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -1337,6 +1339,7 @@
     "sha256": "8fd9c525e62d7c377e086543593f29ca908ff108929f301edae7df3092bdfd66"
    },
    "kind": "verb",
+   "from": "7:22:10",
    "example": {
     "loc": "7:22",
     "hi": [
@@ -2768,8 +2771,8 @@
   {
    "rank": 2362,
    "lemma": ">anSitu",
-   "ar": "أَنصِتُ",
-   "translit": "anṣitu",
+   "ar": "أَنصِتُوا۟",
+   "translit": "anṣitū",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -2803,6 +2806,7 @@
     "sha256": "28b5cecfc32bfc45f74a552e2d1b29244cc8091a674b57ae9918084c739c48d5"
    },
    "kind": "verb",
+   "from": "46:29:12",
    "example": {
     "loc": "46:29",
     "hi": [
@@ -2955,8 +2959,8 @@
   {
    "rank": 2366,
    "lemma": "ganimo",
-   "ar": "غَنِمْ",
-   "translit": "ganim",
+   "ar": "غَنِمْتُم",
+   "translit": "ganimtum",
    "count": 2,
    "ayat": 2,
    "surahs": 1,
@@ -2990,6 +2994,7 @@
     "sha256": "bbd4d4ec115857091d61bbc953e396526c2230d51ac3bc7cb68f13976330102d"
    },
    "kind": "verb",
+   "from": "8:41:3",
    "example": {
     "loc": "8:69",
     "hi": [
@@ -3179,8 +3184,8 @@
   {
    "rank": 2371,
    "lemma": "janaHu",
-   "ar": "جَنَحُ",
-   "translit": "janaḥu",
+   "ar": "جَنَحُوا۟",
+   "translit": "janaḥū",
    "count": 2,
    "ayat": 1,
    "surahs": 1,
@@ -3213,6 +3218,7 @@
     "sha256": "f46ab3244978d9e7f19178fbef4f0460d876eb6c9343b90ca78b5fd599ba6ede"
    },
    "kind": "verb",
+   "from": "8:61:2",
    "example": {
     "loc": "8:61",
     "hi": [
@@ -3269,8 +3275,8 @@
   {
    "rank": 2373,
    "lemma": ">avoxan",
-   "ar": "أَثْخَن",
-   "translit": "aṡkhan",
+   "ar": "يُثْخِنَ",
+   "translit": "yuṡkhina",
    "count": 2,
    "ayat": 2,
    "surahs": 2,
@@ -3304,6 +3310,7 @@
     "sha256": "4bcca71444088ab3f90047c7fdbcd82d6d3675c4e0f38911d91e45d4296aaabc"
    },
    "kind": "verb",
+   "from": "8:67:9",
    "example": {
     "loc": "8:67",
     "hi": [
@@ -3930,7 +3937,7 @@
    "rank": 2387,
    "lemma": "{goluZo",
    "ar": "ٱغْلُظْ",
-   "translit": "igluẓ",
+   "translit": "ugluẓ",
    "count": 2,
    "ayat": 2,
    "surahs": 2,

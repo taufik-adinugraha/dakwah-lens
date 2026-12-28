@@ -762,8 +762,8 @@
   {
    "rank": 313,
    "lemma": "*aAqu",
-   "ar": "ذَاقُ",
-   "translit": "żāqu",
+   "ar": "ذَاقُوا۟",
+   "translit": "żāqū",
    "count": 36,
    "ayat": 35,
    "surahs": 24,
@@ -801,6 +801,7 @@
     "sha256": "d0c28238f908d72413548061fccd660c722e52c9803ee0ce6e6089c676d9411b"
    },
    "kind": "verb",
+   "from": "6:148:21",
    "example": {
     "loc": "78:24",
     "hi": [
@@ -1248,8 +1249,8 @@
   {
    "rank": 320,
    "lemma": "bay~anu",
-   "ar": "بَيَّنُ",
-   "translit": "bayyanu",
+   "ar": "يُبَيِّنُ",
+   "translit": "yubayyinu",
    "count": 35,
    "ayat": 35,
    "surahs": 12,
@@ -1287,6 +1288,7 @@
     "sha256": "e2ff960214b784f6eb82b506a9c4eb005d6d11569244e064f6ad4fc6975de5b6"
    },
    "kind": "verb",
+   "from": "2:187:60",
    "example": {
     "loc": "2:69",
     "hi": [

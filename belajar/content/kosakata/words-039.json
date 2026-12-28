@@ -2336,8 +2336,8 @@
   {
    "rank": 3855,
    "lemma": "Eab~ad",
-   "ar": "عَبَّد",
-   "translit": "‘abbad",
+   "ar": "عَبَّدتَّ",
+   "translit": "‘abbatta",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2369,6 +2369,7 @@
     "sha256": "6fd1df32825a85c9571b529e598a66c2b22d03b6b7bcc55b10b6b73452f8db70"
    },
    "kind": "verb",
+   "from": "26:22:6",
    "example": {
     "loc": "26:22",
     "hi": [
@@ -2902,8 +2903,8 @@
   {
    "rank": 3868,
    "lemma": "mariDo",
-   "ar": "مَرِضْ",
-   "translit": "mariḍ",
+   "ar": "مَرِضْتُ",
+   "translit": "mariḍtu",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2935,6 +2936,7 @@
     "sha256": "c70fe672a54b838a65529827802c4010783a33cd85b43f45ab231161341f6f0d"
    },
    "kind": "verb",
+   "from": "26:80:2",
    "example": {
     "loc": "26:80",
     "hi": [
@@ -2945,8 +2947,8 @@
   {
    "rank": 3869,
    "lemma": "kubokibu",
-   "ar": "كُبْكِبُ",
-   "translit": "kubkibu",
+   "ar": "كُبْكِبُوا۟",
+   "translit": "kubkibū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -2979,6 +2981,7 @@
     "sha256": "3be9685aa009f9fbdca765bb9ae5abd4c0a76fb7fa3792014f1465dc75869b36"
    },
    "kind": "verb",
+   "from": "26:94:1",
    "example": {
     "loc": "26:94",
     "hi": [
@@ -4032,8 +4035,8 @@
   {
    "rank": 3894,
    "lemma": "nak~iru",
-   "ar": "نَكِّرُ",
-   "translit": "nakkiru",
+   "ar": "نَكِّرُوا۟",
+   "translit": "nakkirū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -4065,6 +4068,7 @@
     "sha256": "f41532c9c2ee64f7317289a66adbb2ad6947cf9ccd30f6e6e155327a06c2f993"
    },
    "kind": "verb",
+   "from": "27:41:2",
    "example": {
     "loc": "27:41",
     "hi": [
@@ -4200,8 +4204,8 @@
   {
    "rank": 3898,
    "lemma": "taqaAsamu",
-   "ar": "تَقَاسَمُ",
-   "translit": "taqāsamu",
+   "ar": "تَقَاسَمُوا۟",
+   "translit": "taqāsamū",
    "count": 1,
    "ayat": 1,
    "surahs": 1,
@@ -4233,6 +4237,7 @@
     "sha256": "dcdaa03e044276efb3646dbf325063e88d3b28919847289c2df82968922afe5d"
    },
    "kind": "verb",
+   "from": "27:49:2",
    "example": {
     "loc": "27:49",
     "hi": [
