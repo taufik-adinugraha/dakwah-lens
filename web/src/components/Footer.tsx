@@ -6,6 +6,7 @@ import { ACTIVITY_FROM } from "@/lib/activity";
 import { ATLAS_URL } from "@/lib/atlas";
 import { localeAwareFormat } from "@/lib/date-id";
 import { SOCIAL_ACCOUNTS, SOCIAL_ICON_PATHS } from "@/lib/social-accounts";
+import { DONATIONS_OPEN } from "@/lib/donations";
 import { I18nText } from "./I18nText";
 
 /**
@@ -119,12 +120,14 @@ export async function Footer() {
               </a>
               <FooterLink href="/how-it-works">{tNav("how_it_works")}</FooterLink>
               {/* A plain <a>: the App Router does not scroll to an anchor on another page. */}
-              <a
-                href={`/${locale}#donate`}
-                className="w-fit font-semibold text-emerald-300 transition hover:text-emerald-200"
-              >
-                {tNav("donate")}
-              </a>
+              {DONATIONS_OPEN && (
+                <a
+                  href={`/${locale}#donate`}
+                  className="w-fit font-semibold text-emerald-300 transition hover:text-emerald-200"
+                >
+                  {tNav("donate")}
+                </a>
+              )}
             </div>
           </div>
 

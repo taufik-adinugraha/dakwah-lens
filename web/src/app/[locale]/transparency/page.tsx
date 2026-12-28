@@ -12,6 +12,7 @@ import {
 import { Link } from "@/i18n/navigation";
 import { db, schema } from "@/db";
 import { localeAlternates } from "@/lib/seo";
+import { DONATIONS_OPEN } from "@/lib/donations";
 
 export async function generateMetadata({
   params,
@@ -425,12 +426,14 @@ function ClosingCTA({ t, donateHref }: { t: T; donateHref: string }) {
             {t("closing_body")}
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={donateHref}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-forest shadow-lg transition hover:bg-forest-tint"
-            >
-              {t("closing_cta_donate")}
-            </a>
+            {DONATIONS_OPEN && (
+              <a
+                href={donateHref}
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-forest shadow-lg transition hover:bg-forest-tint"
+              >
+                {t("closing_cta_donate")}
+              </a>
+            )}
             <Link
               href="/about"
               className="inline-flex h-12 items-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10"

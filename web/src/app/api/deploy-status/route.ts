@@ -6,14 +6,12 @@ import { readDeployStatus } from "@/lib/deploy-status";
  * GET /api/deploy-status
  *
  * Public endpoint — the browser polls this to decide whether to show
- * the centered blocking overlay during a deploy. No auth required;
+ * the small "site is being updated" line during a deploy. No auth required;
  * the response carries no sensitive data (just commit metadata
  * already public on GitHub once the deploy lands).
  *
- * Polled by `<DeployOverlay>` at varying cadence:
- *   - every 30s while state = "idle"
- *   - every  5s while state = "deploying" (to catch finish quickly)
- *   - every 30s during "failed" until the auto-clear or operator reset
+ * Polled by `<DeployNotice>` from tabs in view: every 2 minutes, every
+ * 20 seconds while state = "deploying".
  *
  * `cache: "no-store"` on the client side; we set no-store here too so
  * any reverse proxy / CDN doesn't pin a stale state.
