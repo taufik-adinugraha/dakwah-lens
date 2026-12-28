@@ -13,6 +13,7 @@ import {
 
 import { localeAwareFormatDateTime } from "@/lib/date-id";
 import { deleteComment } from "@/app/[locale]/admin/system/actions";
+import { failureKey } from "@/lib/form-failure";
 
 type ReplyItem = {
   id: string;
@@ -55,6 +56,7 @@ type Labels = {
   errorForbidden: string;
   errorMuted: string;
   errorGeneric: string;
+  errorConnection: string;
   loadMore: string;
   loading: string;
   empty: string;
@@ -107,8 +109,26 @@ type Palette = {
   quoteBg: string;
 };
 
+/** `at`: the comment whose reply or edit form it belongs to; without it, the form at the top. */
+type Notice = { tone: "success" | "warn" | "error"; message: string; at?: string };
+
 const NAME_MAX = 40;
 const BODY_MAX = 500;
+
+/** The sentence for a comment that got no answer. The text itself stays in its field. */
+function unsent(err: unknown, labels: Labels): string {
+  return failureKey(err) === "error_connection" ? labels.errorConnection : labels.errorGeneric;
+}
+
+const TONE = { success: "text-emerald-700", warn: "text-amber-700", error: "text-rose-700" };
+
+function NoticeText({ notice }: { notice: Notice }) {
+  return (
+    <span role={notice.tone === "error" ? "alert" : "status"} className={`text-xs font-medium ${TONE[notice.tone]}`}>
+      {notice.message}
+    </span>
+  );
+}
 
 export function CommentForm({
   briefingSlug,
@@ -176,9 +196,7 @@ export function CommentForm({
   const [page, setPage] = useState(1);
   const [submitting, setSubmitting] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
-  const [notice, setNotice] = useState<
-    { tone: "success" | "warn" | "error"; message: string } | null
-  >(null);
+  const [notice, setNotice] = useState<Notice | null>(null);
 
   // Map of commentId → ownership marker. Hydrated from localStorage on
   // mount so a returning visitor keeps the pencil on rows they wrote.
@@ -378,8 +396,8 @@ export function CommentForm({
           ]);
         }
         setBody("");
-      } catch {
-        setNotice({ tone: "error", message: labels.errorGeneric });
+      } catch (err) {
+        setNotice({ tone: "error", message: unsent(err, labels) });
       } finally {
         setSubmitting(false);
       }
@@ -414,7 +432,7 @@ export function CommentForm({
       if (editSubmitting) return;
       const trimmed = editBody.trim();
       if (trimmed.length < 2) {
-        setNotice({ tone: "error", message: labels.errorInvalid });
+        setNotice({ tone: "error", message: labels.errorInvalid, at: commentId });
         return;
       }
       setEditSubmitting(true);
@@ -438,7 +456,7 @@ export function CommentForm({
           noop?: boolean;
         };
         if (r.status === 410 || data.error === "window_closed") {
-          setNotice({ tone: "warn", message: labels.editErrorWindow });
+          setNotice({ tone: "warn", message: labels.editErrorWindow, at: commentId });
           // Pencil is now wrong-state; drop ownership so it disappears.
           setOwnedIds((prev) => {
             const next = new Set(prev);
@@ -449,15 +467,15 @@ export function CommentForm({
           return;
         }
         if (r.status === 403 || data.error === "forbidden") {
-          setNotice({ tone: "error", message: labels.editErrorForbidden });
+          setNotice({ tone: "error", message: labels.editErrorForbidden, at: commentId });
           return;
         }
         if (data.error === "edit_limit") {
-          setNotice({ tone: "warn", message: labels.editErrorLimit });
+          setNotice({ tone: "warn", message: labels.editErrorLimit, at: commentId });
           return;
         }
         if (r.status === 429) {
-          setNotice({ tone: "warn", message: labels.errorRate });
+          setNotice({ tone: "warn", message: labels.errorRate, at: commentId });
           return;
         }
         if (!r.ok || !data.ok) {
@@ -465,6 +483,7 @@ export function CommentForm({
             tone: "error",
             message:
               data.error === "invalid" ? labels.errorInvalid : labels.errorGeneric,
+            at: commentId,
           });
           return;
         }
@@ -491,11 +510,11 @@ export function CommentForm({
                 : c,
             ),
           );
-          setNotice({ tone: "success", message: labels.editSuccess });
+          setNotice({ tone: "success", message: labels.editSuccess, at: commentId });
         }
         cancelEdit();
-      } catch {
-        setNotice({ tone: "error", message: labels.errorGeneric });
+      } catch (err) {
+        setNotice({ tone: "error", message: unsent(err, labels), at: commentId });
       } finally {
         setEditSubmitting(false);
       }
@@ -521,7 +540,7 @@ export function CommentForm({
       const trimmedName = name.trim();
       const trimmedBody = replyBody.trim();
       if (trimmedName.length < 2 || trimmedBody.length < 2) {
-        setNotice({ tone: "error", message: labels.errorInvalid });
+        setNotice({ tone: "error", message: labels.errorInvalid, at: parentId });
         return;
       }
       setReplySubmitting(true);
@@ -548,19 +567,19 @@ export function CommentForm({
           id?: string | null;
         };
         if (r.status === 429) {
-          setNotice({ tone: "warn", message: labels.errorRate });
+          setNotice({ tone: "warn", message: labels.errorRate, at: parentId });
           return;
         }
         if (r.status === 410 || data.error === "stale") {
-          setNotice({ tone: "warn", message: labels.errorStale });
+          setNotice({ tone: "warn", message: labels.errorStale, at: parentId });
           return;
         }
         if (r.status === 403 || data.error === "forbidden") {
-          setNotice({ tone: "error", message: labels.errorForbidden });
+          setNotice({ tone: "error", message: labels.errorForbidden, at: parentId });
           return;
         }
         if (r.status === 423 || data.error === "muted") {
-          setNotice({ tone: "warn", message: labels.errorMuted });
+          setNotice({ tone: "warn", message: labels.errorMuted, at: parentId });
           return;
         }
         if (!r.ok || !data.ok) {
@@ -570,11 +589,12 @@ export function CommentForm({
               data.error === "invalid"
                 ? labels.errorInvalid
                 : labels.errorGeneric,
+            at: parentId,
           });
           return;
         }
         if (data.status === "pending") {
-          setNotice({ tone: "warn", message: labels.successPending });
+          setNotice({ tone: "warn", message: labels.successPending, at: parentId });
           cancelReply();
           return;
         }
@@ -608,10 +628,10 @@ export function CommentForm({
         } catch {
           /* storage unavailable — keep going */
         }
-        setNotice({ tone: "success", message: labels.successPublished });
+        setNotice({ tone: "success", message: labels.successPublished, at: parentId });
         cancelReply();
-      } catch {
-        setNotice({ tone: "error", message: labels.errorGeneric });
+      } catch (err) {
+        setNotice({ tone: "error", message: unsent(err, labels), at: parentId });
       } finally {
         setReplySubmitting(false);
       }
@@ -815,19 +835,7 @@ export function CommentForm({
             <Send className="h-3.5 w-3.5" />
             {submitting ? labels.submitting : labels.submit}
           </button>
-          {notice && (
-            <span
-              className={
-                notice.tone === "success"
-                  ? "text-xs font-medium text-emerald-700"
-                  : notice.tone === "warn"
-                    ? "text-xs font-medium text-amber-700"
-                    : "text-xs font-medium text-rose-700"
-              }
-            >
-              {notice.message}
-            </span>
-          )}
+          {notice && !notice.at && <NoticeText notice={notice} />}
         </div>
       </form>
       )}
@@ -1064,6 +1072,12 @@ export function CommentForm({
                     </div>
                   </div>
                 </div>
+              )}
+
+              {notice?.at === c.id && (
+                <p className="mt-2">
+                  <NoticeText notice={notice} />
+                </p>
               )}
 
               {/* Replies — visually offset (indent + accent left rail

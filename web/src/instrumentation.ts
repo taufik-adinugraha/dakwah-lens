@@ -2,8 +2,7 @@
  * Next.js instrumentation hook — runs once per worker process at boot,
  * before the server starts accepting requests.
  *
- * We use it for three things, all warm-ups that move a first-request cost
- * off the user's path:
+ * We use it for warm-ups that move a first-request cost off the user's path:
  *
  * 1. Eager Chromium warmup. Without this, the first user to hit a flyer
  *    endpoint waits ~1-2s for Puppeteer to launch Chromium for the first
@@ -12,6 +11,8 @@
  * 2. The home page's khutbah titles (lib/landing-khutbah.ts) and the texts
  *    of the /briefings hub (lib/briefing-hub.ts), then
  * 3. the /radar figures.
+ *
+ * And one that repeats: the daily deletions the privacy page promises.
  *
  * Why `void` (fire-and-forget)? We don't want a bad Chromium install to
  * block the server from starting — flyer endpoints are non-critical, so
@@ -40,6 +41,13 @@ export async function register() {
       console.warn(
         `[flyer] chromium warmup failed (will retry on first request): ${msg}`,
       );
+    });
+
+  // The privacy page's promises to delete (lib/housekeeping.ts), now and every day.
+  void import("./lib/housekeeping")
+    .then(({ startHousekeeping }) => startHousekeeping())
+    .catch((err: unknown) => {
+      console.warn("[housekeeping] not started:", err instanceof Error ? err.message : err);
     });
 
   // The home page's titles. Fire-and-forget like the above, and guarded harder:

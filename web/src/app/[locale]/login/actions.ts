@@ -1,5 +1,6 @@
 "use server";
 
+import { after } from "next/server";
 import { AuthError } from "next-auth";
 import { eq, sql } from "drizzle-orm";
 import { hash } from "bcrypt-ts";
@@ -54,6 +55,9 @@ const RESEND_IP_MAX = 5;
 const RESEND_IP_WINDOW_MS = 15 * 60_000;
 const RESEND_EMAIL_MAX = 3;
 const RESEND_EMAIL_WINDOW_MS = 60 * 60_000;
+
+/** Confirming the email makes the account active; a blocked one stays blocked. */
+const ACTIVE_IF_PENDING = sql`case when ${schema.users.status} = 'pending' then 'approved' else ${schema.users.status} end`;
 
 function safeCallbackUrl(raw: string | undefined | null): string {
   const candidate = (raw ?? "/dashboard").toString();
@@ -217,14 +221,14 @@ export async function resendVerificationAction(
       RESEND_IP_MAX,
       RESEND_IP_WINDOW_MS,
     );
-    if (!rl.ok) return { ok: false, error: "error_rate_limited" };
+    if (!rl.ok) return { ok: false, error: "error_resend_limited" };
   }
   const rlEmail = checkRateLimit(
     `resend:email:${email}`,
     RESEND_EMAIL_MAX,
     RESEND_EMAIL_WINDOW_MS,
   );
-  if (!rlEmail.ok) return { ok: false, error: "error_rate_limited" };
+  if (!rlEmail.ok) return { ok: false, error: "error_resend_limited" };
 
   const [user] = await db
     .select({ id: schema.users.id, verified: schema.users.emailVerified })
@@ -235,7 +239,8 @@ export async function resendVerificationAction(
   if (!user || user.verified) {
     return { ok: true };
   }
-  await sendVerificationEmail(email);
+  // After the answer, so that the wait for the mail doesn't tell which addresses have an account.
+  after(() => sendVerificationEmail(email));
   return { ok: true };
 }
 
@@ -270,8 +275,7 @@ export async function verifyEmailAction(
     .set({
       emailVerified: new Date(),
       updatedAt: new Date(),
-      // Confirming the email makes the account active; a blocked one stays blocked.
-      status: sql`case when ${schema.users.status} = 'pending' then 'approved' else ${schema.users.status} end`,
+      status: ACTIVE_IF_PENDING,
     })
     .where(eq(schema.users.email, consumed));
   return { ok: true };
@@ -336,32 +340,37 @@ export async function forgotPasswordAction(
   // Silently no-op for unknown emails — user-facing flow shows the same
   // confirmation either way.
   if (user) {
-    const { token } = await issueAuthToken("reset", email);
-    const link = appUrl(
-      `/login/reset?email=${encodeURIComponent(email)}&token=${token}`,
-    );
-    await sendEmail({
-      to: email,
-      subject: "Reset password · Dakwah-Lens",
-      text:
-        `Assalamu'alaykum,\n\n` +
-        `Kami menerima permintaan untuk mereset password akun Dakwah-Lens Anda. Klik link ini untuk membuat password baru:\n\n${link}\n\n` +
-        `Link ini berlaku 1 jam. Kalau bukan Anda yang meminta, abaikan email ini — password lama tetap aman.\n\n` +
-        `— Dakwah-Lens · Sukses & Berkah Group`,
-      html: renderEmail({
-        greeting: "Assalamu'alaykum,",
-        heading: "Reset password Anda",
-        paragraphs: [
-          "Kami menerima permintaan untuk mereset password akun <strong>Dakwah-Lens</strong> Anda. Klik tombol di bawah untuk membuat password baru.",
-        ],
-        cta: { label: "Reset password", url: link },
-        footnote:
-          "Link ini berlaku <strong>1 jam</strong>. Kalau bukan Anda yang meminta, abaikan email ini — password lama tetap aman.",
-      }),
-    });
+    // After the answer: see resendVerificationAction.
+    after(() => sendResetEmail(email));
   }
 
   return { ok: true };
+}
+
+async function sendResetEmail(email: string): Promise<void> {
+  const { token } = await issueAuthToken("reset", email);
+  const link = appUrl(
+    `/login/reset?email=${encodeURIComponent(email)}&token=${token}`,
+  );
+  await sendEmail({
+    to: email,
+    subject: "Reset password · Dakwah-Lens",
+    text:
+      `Assalamu'alaykum,\n\n` +
+      `Kami menerima permintaan untuk mereset password akun Dakwah-Lens Anda. Klik link ini untuk membuat password baru:\n\n${link}\n\n` +
+      `Link ini berlaku 1 jam. Kalau bukan Anda yang meminta, abaikan email ini — password lama tetap aman.\n\n` +
+      `— Dakwah-Lens · Sukses & Berkah Group`,
+    html: renderEmail({
+      greeting: "Assalamu'alaykum,",
+      heading: "Reset password Anda",
+      paragraphs: [
+        "Kami menerima permintaan untuk mereset password akun <strong>Dakwah-Lens</strong> Anda. Klik tombol di bawah untuk membuat password baru.",
+      ],
+      cta: { label: "Reset password", url: link },
+      footnote:
+        "Link ini berlaku <strong>1 jam</strong>. Kalau bukan Anda yang meminta, abaikan email ini — password lama tetap aman.",
+    }),
+  });
 }
 
 export type ResetResult =
@@ -400,7 +409,14 @@ export async function resetPasswordAction(
   const passwordHash = await hash(password, 10);
   await db
     .update(schema.users)
-    .set({ passwordHash, updatedAt: new Date() })
+    .set({
+      passwordHash,
+      updatedAt: new Date(),
+      // The link came out of this inbox, so the address is proven too: someone whose verification
+      // link had expired gets in this way as well.
+      emailVerified: sql`coalesce(${schema.users.emailVerified}, now())`,
+      status: ACTIVE_IF_PENDING,
+    })
     .where(eq(schema.users.email, consumed));
   return { ok: true };
 }

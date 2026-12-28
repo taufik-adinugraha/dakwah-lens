@@ -21,7 +21,11 @@
  * `payload` should carry any pre-fetched display string (target email,
  * vendor name, "from → to" values for changes) so the audit page can
  * render the row without joining back to long-since-deleted targets.
+ * What says who a person is leaves it again when that person is deleted:
+ * forgetInAdminLog.
  */
+
+import { and, eq, sql } from "drizzle-orm";
 
 import { db, schema } from "@/db";
 
@@ -45,6 +49,15 @@ export type AdminLogInput = {
    *  without joining back to the source table. */
   payload?: Record<string, unknown>;
 };
+
+/** A deleted account or message leaves no name, address or subject behind in the log. */
+export async function forgetInAdminLog(targetType: "user" | "contact_message", targetId: string): Promise<void> {
+  const { adminLogs } = schema;
+  await db
+    .update(adminLogs)
+    .set({ payload: sql`${adminLogs.payload} - array['email', 'name', 'subject']` })
+    .where(and(eq(adminLogs.targetType, targetType), eq(adminLogs.targetId, targetId)));
+}
 
 export async function logAdminAction(input: AdminLogInput): Promise<void> {
   try {

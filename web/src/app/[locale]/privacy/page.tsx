@@ -47,6 +47,13 @@ export default async function PrivacyPage({
   );
 }
 
+// The numbers of the texts in `messages`, in the order of the page. A new table with something about a
+// visitor, or a new cookie, gets its line here: lib/privacy-page.test.ts looks for both.
+/** What we keep (§1): about the account, then what is written, then visits, then our own books. */
+const KEPT = [1, 6, 2, 3, 10, 11, 12, 13, 4, 8, 9, 7, 5, 14] as const;
+const COOKIES = [1, 2, 3, 4, 5, 6] as const;
+const RETENTION = [1, 6, 7, 8, 2, 3, 5, 4, 9] as const;
+
 type T = Awaited<ReturnType<typeof getTranslations<"Privacy">>>;
 
 function Hero({ t }: { t: T }) {
@@ -128,18 +135,12 @@ function SectionList({ t }: { t: T }) {
         <div className="space-y-3">
           <p>{t("s1_p1")}</p>
           <ul className="ml-4 list-disc space-y-1.5 marker:text-forest/60">
-            <li>{t("s1_item_1")}</li>
-            <li>{t("s1_item_2")}</li>
-            <li>{t("s1_item_3")}</li>
-            <li>{t("s1_item_4")}</li>
-            <li>{t("s1_item_5")}</li>
-            <li>{t("s1_item_6")}</li>
-            <li>{t("s1_item_7")}</li>
-            <li>{t("s1_item_8")}</li>
-            {/* The footer's note about the change links here. */}
-            <li id="aktivitas" className="scroll-mt-28">
-              {t("s1_item_9")}
-            </li>
+            {/* The footer's note about the change links to #aktivitas. */}
+            {KEPT.map((n) => (
+              <li key={n} {...(n === 9 && { id: "aktivitas", className: "scroll-mt-28" })}>
+                {t(`s1_item_${n}`)}
+              </li>
+            ))}
           </ul>
         </div>
       ),
@@ -166,18 +167,14 @@ function SectionList({ t }: { t: T }) {
       body: (
         <div className="space-y-3">
           <p>{t("s3_p1")}</p>
-          <div className="rounded-lg border border-hairline bg-paper-deep p-4 text-sm">
-            <p className="font-semibold text-ink">
-              {t("s3_cookie_1_name")}
-            </p>
-            <p className="mt-1 text-ink-muted">{t("s3_cookie_1_purpose")}</p>
-          </div>
-          <div className="rounded-lg border border-hairline bg-paper-deep p-4 text-sm">
-            <p className="font-semibold text-ink">
-              {t("s3_cookie_2_name")}
-            </p>
-            <p className="mt-1 text-ink-muted">{t("s3_cookie_2_purpose")}</p>
-          </div>
+          <dl className="space-y-3">
+            {COOKIES.map((n) => (
+              <div key={n}>
+                <dt className="font-semibold text-ink">{t(`s3_cookie_${n}_name`)}</dt>
+                <dd>{t(`s3_cookie_${n}_purpose`)}</dd>
+              </div>
+            ))}
+          </dl>
           <p className="text-xs text-ink-faint">{t("s3_footer")}</p>
         </div>
       ),
@@ -246,9 +243,9 @@ function SectionList({ t }: { t: T }) {
           </ul>
           <p>
             {t.rich("s6_p2", {
-              about: (chunks) => (
+              contact: (chunks) => (
                 <Link
-                  href="/about"
+                  href="/contact"
                   className="font-semibold text-brand-700 underline-offset-2 hover:underline"
                 >
                   {chunks}
@@ -267,11 +264,9 @@ function SectionList({ t }: { t: T }) {
         <div className="space-y-3">
           <p>{t("s7_p1")}</p>
           <ul className="ml-4 list-disc space-y-1.5 marker:text-ink-faint">
-            <li>{t("s7_item_1")}</li>
-            <li>{t("s7_item_2")}</li>
-            <li>{t("s7_item_3")}</li>
-            <li>{t("s7_item_4")}</li>
-            <li>{t("s7_item_5")}</li>
+            {RETENTION.map((n) => (
+              <li key={n}>{t(`s7_item_${n}`)}</li>
+            ))}
           </ul>
         </div>
       ),
@@ -365,12 +360,13 @@ function Closing({ t }: { t: T }) {
     <section className="py-12 sm:py-16">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <div className="rounded-2xl border border-hairline bg-white p-8 text-center shadow-sm">
-          <p className="font-arabic text-2xl text-ink">
+          <p lang="ar" dir="rtl" className="font-arabic text-2xl text-ink">
             {t("closing_arabic")}
           </p>
           <p className="mt-2 text-sm italic text-ink-muted">
             {t("closing_translation")}
           </p>
+          <p className="mt-1 text-sm text-ink-muted">{t("closing_reference")}</p>
           <p className="mx-auto mt-6 max-w-xl text-pretty text-sm leading-relaxed text-ink-muted">
             {t("closing_body")}
           </p>

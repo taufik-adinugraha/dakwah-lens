@@ -399,7 +399,7 @@ class MahasiswaComment(Base):
     """Public discussion entry on the /m/{slug} Mahasiswa article page.
 
     No auth — anyone can post a `display_name` + `body`. Server-side
-    moderation (regex blocklist + Flash-Lite fallback) runs at insert
+    moderation (rules + Haiku for the doubtful) runs at insert
     time; only `approved` rows are listed back. `ip_hash`/`ua_hash`
     are SHA-256 over (value | secret) and used purely for rate
     limiting + spam scoring — never displayed, never reversed back
@@ -433,7 +433,7 @@ class MahasiswaComment(Base):
 
     block_reason: Mapped[str | None] = mapped_column(String(64))
     """Short tag explaining why the moderator blocked: `gambling`,
-    `pinjol`, `profanity`, `shortener`, `gibberish`, `llm_unsafe`."""
+    `pinjol`, `profanity`, `shortener`, `suspicious_link`, `llm_unsafe`…"""
 
     pinned: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default=text("false")
@@ -486,8 +486,11 @@ class MahasiswaSubscriber(Base):
 
     Created when a poster checks the "kabari saya" checkbox on the
     comment form AND provides an email. Powers admin notification:
-    when an admin posts a reply or offline-invite, every opted-in
-    subscriber for that room is emailed (1 per 24h throttle).
+    when an admin posts a reply or offline-invite, every subscriber
+    of that room who confirmed the address is emailed (1 per 24h
+    throttle). An address nobody confirmed gets nothing but the
+    confirmation mail, and its row is deleted after a week
+    (web/src/lib/housekeeping.ts).
 
     Privacy: emails are stored plain so we can mail to them. Every
     notification email includes the unsubscribe URL with this
@@ -511,6 +514,8 @@ class MahasiswaSubscriber(Base):
     )
     unsubscribed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     last_notified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    confirm_sent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
     __table_args__ = (
         UniqueConstraint(

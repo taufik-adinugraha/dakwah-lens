@@ -1197,7 +1197,7 @@ export const flyerAssets = pgTable(
  * Public discussion entries on /m/{slug} (Mahasiswa article page).
  *
  * No auth — `display_name` is the only field the writer controls.
- * Server-side moderation (regex + Flash-Lite fallback) runs at
+ * Server-side moderation (rules + Haiku for the doubtful) runs at
  * insert; only `status = 'approved'` rows are listed back.
  * `ip_hash` / `ua_hash` are SHA-256 over (value | secret) and used
  * only for rate-limit / spam-score lookups — never displayed.
@@ -1217,8 +1217,8 @@ export const mahasiswaComments = pgTable(
     visitorTokenHash: text("visitor_token_hash"),
     /** One of: 'approved' | 'blocked' | 'pending'. */
     status: text("status").notNull().default("approved"),
-    /** Short tag: gambling | pinjol | profanity | shortener |
-     *  gibberish | llm_unsafe. NULL when status = approved. */
+    /** Short tag, a `ModerationReason` of lib/comment-moderation.ts.
+     *  NULL when status = approved. */
     blockReason: text("block_reason"),
     /** Admin-pinned to the top of the public thread. */
     pinned: boolean("pinned").notNull().default(false),
@@ -1258,11 +1258,12 @@ export const mahasiswaComments = pgTable(
  *
  * One row per (briefing_slug, email_normalized). Powers admin
  * notification: when an admin posts a reply / offline-invite in a
- * room, every opted-in subscriber gets an email (throttled to 1
+ * room, every CONFIRMED subscriber gets an email (throttled to 1
  * per 24h per recipient per room).
  *
  * Privacy: emails stored plain so we can mail them. Every notification
- * includes the unsubscribe URL with this token.
+ * includes the unsubscribe URL with this token; the confirmation mail
+ * carries the same token.
  */
 export const mahasiswaSubscribers = pgTable(
   "mahasiswa_subscribers",
@@ -1279,6 +1280,11 @@ export const mahasiswaSubscribers = pgTable(
       .default(sql`now()`),
     unsubscribedAt: timestamp("unsubscribed_at", { withTimezone: true }),
     lastNotifiedAt: timestamp("last_notified_at", { withTimezone: true }),
+    /** When the owner of the address pressed the button in our mail. NULL = never mailed about the
+     *  room (lib/notify-subscribers.ts) and deleted after a week (lib/housekeeping.ts). */
+    confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
+    /** When the last "is this you?" mail went out. */
+    confirmSentAt: timestamp("confirm_sent_at", { withTimezone: true }),
   },
   (table) => [
     uniqueIndex("uq_mahasiswa_subscribers_slug_email").on(

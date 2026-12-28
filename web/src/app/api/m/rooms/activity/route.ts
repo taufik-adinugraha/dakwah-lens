@@ -3,6 +3,7 @@ import { and, eq, inArray, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
 import { db, schema } from "@/db";
+import { isRoomSlug } from "@/lib/discussion-room";
 
 /**
  * Compact activity probe used by the /briefings sticky-nudge chip.
@@ -17,18 +18,13 @@ import { db, schema } from "@/db";
  */
 export const runtime = "nodejs";
 
-// Stricter than `^\d{4}-\d{2}-\d{2}-…$` — disallows impossible months
-// (13+) and days (32+). Still permits Feb 30 etc., but those just
-// resolve to zero DB rows downstream and pose no security risk.
-const SLUG_RE =
-  /^20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])-(all|family|youth|justice|spiritual)$/;
 const MAX_SLUGS = 12;
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const raw = url.searchParams.get("slugs") || "";
   const slugs = Array.from(
-    new Set(raw.split(",").map((s) => s.trim()).filter((s) => SLUG_RE.test(s))),
+    new Set(raw.split(",").map((s) => s.trim()).filter(isRoomSlug)),
   ).slice(0, MAX_SLUGS);
 
   if (slugs.length === 0) {
@@ -39,7 +35,7 @@ export async function GET(request: Request) {
     .select({
       slug: schema.mahasiswaComments.briefingSlug,
       approvedTotal: sql<number>`COUNT(*)::int`,
-      lastActivityAt: sql<Date | null>`MAX(${schema.mahasiswaComments.createdAt})`,
+      lastActivityAt: sql<Date | string | null>`MAX(${schema.mahasiswaComments.createdAt})`,
     })
     .from(schema.mahasiswaComments)
     .where(
@@ -54,7 +50,7 @@ export async function GET(request: Request) {
     rooms: rows.map((r) => ({
       slug: r.slug,
       approvedTotal: Number(r.approvedTotal),
-      lastActivityAt: r.lastActivityAt ? r.lastActivityAt.toString() : null,
+      lastActivityAt: r.lastActivityAt ? new Date(r.lastActivityAt).toISOString() : null,
     })),
   });
 }

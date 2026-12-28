@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CheckCircle2, XCircle } from "lucide-react";
 import { setRequestLocale } from "next-intl/server";
 
@@ -21,6 +22,7 @@ import { peekUnsubscribeToken } from "@/lib/notify-subscribers";
  * valid in error states — same "not recognized" copy either way.
  */
 export const dynamic = "force-dynamic";
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 type Props = {
   params: Promise<{ id: string; locale: string }>;

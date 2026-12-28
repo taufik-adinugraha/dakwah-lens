@@ -4,7 +4,7 @@ import { and, eq, gt, sql } from "drizzle-orm";
 import { z } from "zod";
 
 import { db, schema } from "@/db";
-import { appUrl, renderEmail, sendEmail } from "@/lib/email";
+import { appUrl, escapeHtml, renderEmail, sendEmail } from "@/lib/email";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 /**
@@ -148,13 +148,4 @@ export async function sendContactMessage(
   }
 
   return { ok: true };
-}
-
-function escapeHtml(s: string): string {
-  return s
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
 }

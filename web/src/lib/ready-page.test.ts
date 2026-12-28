@@ -34,13 +34,16 @@ describe("readyPagePath", () => {
   });
 
   it("leaves personal pages, live discussions, searches and unknown addresses alone", () => {
-    for (const path of ["/id/dashboard", "/id/saved", "/id/login", "/id/admin/users", "/id/m/2026-12-24-ekonomi", "/id/kitab?q=sabar", "/id/khutbah-kultum?week=2026-12-24", "/id/", "/en", "/", "/id/d/../admin", "/api/x"]) {
+    for (const path of ["/id/dashboard", "/id/saved", "/id/login", "/id/admin/users", "/id/m/2026-12-24-ekonomi", "/id/m/2026-12-24-ekonomi/confirm", "/id/m/2026-12-24-ekonomi/unsubscribe", "/id/login/reset", "/id/auth/verify", "/id/kitab?q=sabar", "/id/khutbah-kultum?week=2026-12-24", "/id/", "/en", "/", "/id/d/../admin", "/api/x"]) {
       expect(readyPagePath(visit(path)), path).toBeNull();
     }
   });
 
   it("answers only a browser that opens a page: not a form, not a click inside the site, not its own drawing", () => {
     expect(readyPagePath(visit("/id", { method: "POST" }))).toBeNull();
+    // The contact page itself may be a kept copy; what its form sends always reaches the site.
+    expect(readyPagePath(visit("/id/contact"))).toBe("/id/contact");
+    expect(readyPagePath(visit("/id/contact", { method: "POST" }))).toBeNull();
     expect(readyPagePath(visit("/id", { headers: { accept: "*/*" } }))).toBeNull();
     expect(readyPagePath(visit("/id", { headers: { "sec-fetch-dest": "empty" } }))).toBeNull();
     expect(readyPagePath(visit("/id", { headers: { [DRAW_HEADER]: "1" } }))).toBeNull();

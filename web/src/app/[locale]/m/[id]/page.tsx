@@ -147,6 +147,8 @@ export default async function MahasiswaArticlePage({ params }: Props) {
   // Organization author/publisher (not Person): the briefing is
   // AI-assisted editorial output of the org, per the transparency page.
   const pageUrl = `${SITE_URL}/${locale}/m/${id}`;
+  // One room per briefing, however its address was typed (/m/hukum-keadilan opens the newest one).
+  const room = briefingSlug(brief.generatedAt, brief.themeGroup, brief.occasionSlug);
   const seo = m.question ? buildSeo(t, brief, m.question, locale) : null;
   const jsonLd = seo && {
     "@context": "https://schema.org",
@@ -171,7 +173,7 @@ export default async function MahasiswaArticlePage({ params }: Props) {
   return (
     <main className="min-h-screen bg-paper-deep">
       <BriefingOpened
-        slug={briefingSlug(brief.generatedAt, brief.themeGroup, brief.occasionSlug)}
+        slug={room}
         name={briefingName(brief)}
         part="genz"
       />
@@ -269,13 +271,13 @@ export default async function MahasiswaArticlePage({ params }: Props) {
 
       {/* DISCUSSION — public, moderated. Hidden in print. */}
       <DiscussionSection
-        briefingSlug={id}
+        briefingSlug={room}
         locale={locale}
         palette={palette}
       />
 
       {/* OTHER ROOMS — cross-link to peer Mahasiswa packs. Hidden in print. */}
-      <OtherRoomsSection currentSlug={id} locale={locale} />
+      <OtherRoomsSection currentSlug={room} locale={locale} />
 
       {/* FOOTER */}
       <footer className="border-t border-hairline bg-white">

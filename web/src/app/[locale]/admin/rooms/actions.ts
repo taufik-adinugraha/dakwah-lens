@@ -6,8 +6,10 @@ import { and, eq, gte, sql } from "drizzle-orm";
 import { auth } from "@/auth";
 import { db, schema } from "@/db";
 import { logAdminAction } from "@/lib/admin-log";
+import { setFlash } from "@/lib/flash";
 import { extractMahasiswaContent } from "@/lib/flyer/content";
 import { getBriefingBySlug } from "@/lib/briefing-data";
+import { findRoom } from "@/lib/discussion-room";
 import { notifySubscribers } from "@/lib/notify-subscribers";
 
 const ADMIN_DISPLAY_NAME = "Dakwah-Lens · Admin";
@@ -33,26 +35,19 @@ async function assertAdmin(): Promise<string> {
   return id;
 }
 
-/** Resolve the room slug from a FormData submission, validating
- *  the shape so an admin can't paste a malformed value into a
- *  query param. */
-function resolveSlug(formData: FormData): string | null {
+/** The room a form names. When there is no such room the admin is told, never left guessing. */
+async function resolveSlug(formData: FormData): Promise<string | null> {
   const slug = String(formData.get("slug") ?? "");
-  if (
-    !/^20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])-(all|family|youth|justice|spiritual)$/.test(
-      slug,
-    )
-  ) {
-    return null;
-  }
-  return slug;
+  if (await findRoom(slug)) return slug;
+  await setFlash("error", `No discussion room "${slug.slice(0, 80)}": nothing was changed`);
+  return null;
 }
 
 /** Post an admin reply directly into the public thread. Bypasses
  *  the moderation pipeline since the author is trusted. */
 export async function postAdminReply(formData: FormData): Promise<void> {
   const actorId = await assertAdmin();
-  const slug = resolveSlug(formData);
+  const slug = await resolveSlug(formData);
   if (!slug) return;
   const body = String(formData.get("body") ?? "").trim();
   if (body.length < 2 || body.length > ADMIN_REPLY_MAX) return;
@@ -95,7 +90,7 @@ export async function postAdminReply(formData: FormData): Promise<void> {
  */
 export async function postOfflineInvite(formData: FormData): Promise<void> {
   const actorId = await assertAdmin();
-  const slug = resolveSlug(formData);
+  const slug = await resolveSlug(formData);
   if (!slug) return;
 
   const body =
@@ -225,7 +220,7 @@ export async function togglePinComment(formData: FormData): Promise<void> {
  *  423 Locked). */
 export async function toggleRoomMute(formData: FormData): Promise<void> {
   const actorId = await assertAdmin();
-  const slug = resolveSlug(formData);
+  const slug = await resolveSlug(formData);
   if (!slug) return;
   const targetState = String(formData.get("target") ?? "");
   const muteReason = String(formData.get("mute_reason") ?? "")
@@ -322,6 +317,7 @@ export async function listRoomOverviews(): Promise<RoomOverview[]> {
   // show one card per logical room, not one per row. Without this
   // dedupe, a room regenerated 5× appears as 5 separate "dormant"
   // entries with identical slugs.
+  // An occasion (Isra Mikraj) goes by its own slug, as in `briefingSlug` (lib/briefing-data.ts).
   // SQL slugify mirrors `slugifyGroup` in dashboard-metrics.ts +
   // `slugify_group` in api/services/theme_groups.py — kebab-cases the
   // theme_group label so the briefing_slug matches the canonical
@@ -339,7 +335,7 @@ export async function listRoomOverviews(): Promise<RoomOverview[]> {
     WITH latest_briefings AS (
       SELECT DISTINCT ON (briefing_slug)
         to_char(generated_at AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD')
-          || '-' || ${slugifyTheme} AS briefing_slug,
+          || '-' || COALESCE(occasion_slug, ${slugifyTheme}) AS briefing_slug,
         theme_group AS segment,
         generated_at
       FROM briefings

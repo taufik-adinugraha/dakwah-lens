@@ -2,10 +2,8 @@
 
 import { redirect } from "next/navigation";
 
+import { isRoomSlug } from "@/lib/discussion-room";
 import { unsubscribeByToken } from "@/lib/notify-subscribers";
-
-const SLUG_RE =
-  /^20\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])-(all|family|youth|justice|spiritual)$/;
 
 /**
  * Confirm-unsubscribe server action. Triggered by the POST form on
@@ -21,7 +19,7 @@ const SLUG_RE =
 export async function confirmUnsubscribeAction(formData: FormData): Promise<void> {
   const slug = String(formData.get("slug") ?? "");
   const token = String(formData.get("token") ?? "");
-  if (!SLUG_RE.test(slug)) {
+  if (!isRoomSlug(slug)) {
     redirect(`/m/${encodeURIComponent(slug)}/unsubscribe?failed=1`);
   }
   const result = await unsubscribeByToken(slug, token);
