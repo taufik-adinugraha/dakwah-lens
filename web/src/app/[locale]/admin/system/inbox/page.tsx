@@ -12,6 +12,7 @@ import {
   formatRelative,
 } from "../_ui";
 import { ConfirmForm } from "../_ConfirmForm";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 type StatusFilter = "new" | "read" | "archived" | "all";
 const STATUS_FILTERS: readonly StatusFilter[] = [
@@ -24,6 +25,7 @@ const STATUS_FILTERS: readonly StatusFilter[] = [
 export default async function InboxPage({
   searchParams,
 }: PageProps<"/[locale]/admin/system/inbox">) {
+  await requireSystemAccess();
   const sp = await searchParams;
   const rawShow = typeof sp.show === "string" ? sp.show : undefined;
   const activeFilter: StatusFilter =

@@ -13,8 +13,10 @@ import {
   formatRupiah,
 } from "../_ui";
 import { ConfirmForm } from "../_ConfirmForm";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 export default async function DonationsPage() {
+  await requireSystemAccess();
   const [
     donations,
     [{ total = 0 } = { total: 0 }],

@@ -1,7 +1,6 @@
 import { Pencil, Trash2, X } from "lucide-react";
 import { desc, sql } from "drizzle-orm";
 
-import { auth } from "@/auth";
 import { db, schema } from "@/db";
 import { Link } from "@/i18n/navigation";
 import { getUsdToIdr } from "@/lib/settings";
@@ -20,6 +19,7 @@ import {
 } from "../_ui";
 import { ConfirmForm } from "../_ConfirmForm";
 import { KNOWN_PROVIDERS, providerLabel } from "@/lib/cost-providers";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 // The Apify-reconcile Celery task writes to `usage_events` and
 // `manual_costs` without firing revalidatePath, so this page can
@@ -34,8 +34,8 @@ export default async function CostsPage({
 }) {
   // Layout gates access; we read the role to decide whether write
   // controls (add + delete) render. Admins still see the listings.
-  const session = await auth();
-  const isSuperadmin = session?.user?.role === "superadmin";
+  const session = await requireSystemAccess();
+  const isSuperadmin = session.user?.role === "superadmin";
   const sp = await searchParams;
   const editId = typeof sp.edit === "string" ? sp.edit : null;
 

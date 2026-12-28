@@ -236,7 +236,17 @@ _CARD_MAX_ARABIC = 150  # flyer card limits (see the system prompt's slot-6 rule
 _CARD_TRANSLATION_RANGE = (20, 260)  # the renderer's inline-du'a window
 
 
+def _shareable(d: dict[str, Any]) -> bool:
+    """A du'a any reader may say for themselves. On 28 December 2026 every entry was read against its
+    topics: a supplication against a person, a poem from a battle, dying words or a formula that
+    belongs to one event lost all its tags. So an entry without a tag stays off every card, and one
+    that is only about the dead (funeral prayer, greeting at the graves) does too."""
+    return bool(set(d.get("tags") or []) - {"wafat-kubur"})
+
+
 def _card_safe(d: dict[str, Any]) -> bool:
+    if not _shareable(d):
+        return False
     ar = (d.get("arabic") or "").strip()
     tr = (d.get("translation_id") or "").strip()
     lo, hi = _CARD_TRANSLATION_RANGE
@@ -271,7 +281,7 @@ def weekly_dua_pool(
     same week draw different du'a instead of the same eight."""
     if theme_group:
         return _theme_dua_pool(theme_group, n)
-    lib = _load_dua_library()
+    lib = [d for d in _load_dua_library() if _shareable(d)]
     if not lib:
         return []
     iso = _date.today().isocalendar()

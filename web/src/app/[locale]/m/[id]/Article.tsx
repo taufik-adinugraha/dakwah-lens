@@ -1,6 +1,6 @@
 import ReactMarkdown, { type Components } from "react-markdown";
 
-import { wrapInlineArabic } from "@/lib/inline-arabic";
+import { isArabicParagraph, plainText, wrapInlineArabic } from "@/lib/inline-arabic";
 
 import type { MahasiswaQAPair } from "@/lib/flyer/content";
 
@@ -140,6 +140,19 @@ function makeArticleComponents(palette: Palette): Components {
       </h4>
     ),
     p: ({ children }) => {
+      // A verse, hadith or du'a that stands on its own is one right-to-left block. Set as inline pieces
+      // in a left-to-right paragraph, its second sentence came before its first.
+      if (isArabicParagraph(plainText(children))) {
+        return (
+          <p
+            dir="rtl"
+            lang="ar"
+            className="my-6 text-pretty font-arabic text-[22px] leading-[2.2] text-slate-900 sm:text-[25px]"
+          >
+            {children}
+          </p>
+        );
+      }
       const lead = isFirstPara;
       isFirstPara = false;
       // Inline-Arabic isolation — Arabic phrases in prose get a bdi +

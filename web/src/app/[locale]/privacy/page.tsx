@@ -362,7 +362,7 @@ function Closing({ t }: { t: T }) {
     <section className="py-12 sm:py-16">
       <div className="mx-auto max-w-3xl px-4 sm:px-6">
         <div className="rounded-2xl border border-hairline bg-white p-8 text-center shadow-sm">
-          <p className="font-amiri text-2xl text-ink">
+          <p className="font-arabic text-2xl text-ink">
             {t("closing_arabic")}
           </p>
           <p className="mt-2 text-sm italic text-ink-muted">

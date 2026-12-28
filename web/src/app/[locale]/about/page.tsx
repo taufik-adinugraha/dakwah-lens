@@ -249,7 +249,7 @@ function Daleel({ t }: { t: T }) {
               <p
                 lang="ar"
                 dir="rtl"
-                className="mt-4 font-amiri text-xl leading-[1.9] text-ink"
+                className="mt-4 font-arabic text-xl leading-[1.9] text-ink"
               >
                 {d.arabic}
               </p>

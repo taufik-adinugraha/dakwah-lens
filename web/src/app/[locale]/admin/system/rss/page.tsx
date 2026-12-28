@@ -1,13 +1,13 @@
 import { Trash2 } from "lucide-react";
 import { asc } from "drizzle-orm";
 
-import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
 import { db, schema } from "@/db";
 import { deleteRssFeed, toggleFetchBody, toggleRssFeed } from "../actions";
 import { Card, EmptyState, HelpCallout, PageHeader } from "../_ui";
 import { ConfirmForm } from "../_ConfirmForm";
 import { AddFeedForm } from "./AddFeedForm";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 /**
  * Display labels for region codes. They match the old sign-up
@@ -31,8 +31,8 @@ export default async function RssPage({
   searchParams,
 }: PageProps<"/[locale]/admin/system/rss">) {
   // Admin view is read-only — hide the Add form and per-row toggles/delete.
-  const session = await auth();
-  const isSuperadmin = session?.user?.role === "superadmin";
+  const session = await requireSystemAccess();
+  const isSuperadmin = session.user?.role === "superadmin";
 
   const feeds = await db
     .select()

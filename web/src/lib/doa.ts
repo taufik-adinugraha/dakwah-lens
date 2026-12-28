@@ -38,7 +38,7 @@ export const DUAS = raw as Dua[];
  * `doa.test.ts` pins the file's hash next to this date, so changing the data
  * without bumping both fails the suite.
  */
-export const DOA_LIBRARY_UPDATED = "2026-12-11";
+export const DOA_LIBRARY_UPDATED = "2026-12-28";
 
 /**
  * A stable in-page anchor per du'a, from its citation: "Sahih Muslim 2714a"

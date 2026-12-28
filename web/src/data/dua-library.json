@@ -5,8 +5,6 @@
   "arabic": "اللَّهُمَّ لاَ خَيْرَ إِلاَّ خَيْرُ الآخِرَهْ فَاغْفِرْ لِلأَنْصَارِ وَالْمُهَاجِرَهْ",
   "translation_id": "Ya Allah, tidak ada kebaikan kecuali kebaikan akhirat, maka ampunilah kaum Anshar dan Muhajirin.",
   "tags": [
-   "ampunan",
-   "sabar",
    "dunia-akhirat"
   ],
   "transliteration": "Allahumma laa khaira illaa khairul aakhirah, faghfir lil-anshaari wal-muhaajirah"
@@ -72,8 +70,7 @@
   "translation_id": "Tidak ada sesembahan yang berhak disembah selain Allah, Yang Maha Esa, tidak ada sekutu bagi-Nya, bagi-Nya kerajaan dan bagi-Nya segala puji, dan Dia Maha Kuasa atas segala sesuatu. Segala puji bagi Allah, Maha Suci Allah, tidak ada sesembahan yang berhak disembah selain Allah, Allah Maha Besar, dan tidak ada daya serta kekuatan kecuali dengan (pertolongan) Allah.",
   "tags": [
    "syukur",
-   "keteguhan-iman",
-   "waktu-sulit"
+   "keteguhan-iman"
   ],
   "transliteration": "Laa ilaaha illallah, wahdahu laa syariika lah, lahul mulk, wa lahul hamd, wa huwa 'alaa kulli syai-in qadiir. Alhamdulillah, wa subhaanallah, wa laa ilaaha illallah, wallahu akbar, wa laa haula wa laa quwwata illaa billah."
  },
@@ -94,7 +91,6 @@
   "translation_id": "Ya Allah, sesungguhnya aku memohon pilihan-Mu dengan ilmu-Mu, aku memohon kemampuan dengan kekuasaan-Mu, dan aku memohon kepada-Mu dari karunia-Mu yang agung. Sesungguhnya Engkau Maha Kuasa sedang aku tidak berkuasa, Engkau Maha Mengetahui sedang aku tidak mengetahui, dan Engkau Maha Mengetahui perkara yang gaib. Ya Allah, jika Engkau mengetahui bahwa urusan ini baik bagiku dalam agamaku, kehidupanku, dan akibat urusanku, maka takdirkanlah untukku, mudahkanlah bagiku, kemudian berkahilah aku padanya. Namun jika Engkau mengetahui bahwa urusan ini buruk bagiku dalam agamaku, kehidupanku, dan akibat urusanku, maka palingkanlah ia dariku dan palingkanlah aku darinya, takdirkanlah kebaikan untukku di mana pun adanya, kemudian jadikanlah aku ridha dengannya.",
   "tags": [
    "hidayah",
-   "waktu-sulit",
    "keteguhan-iman"
   ],
   "transliteration": "Allahumma innii astakhiiruka bi'ilmika, wa astaqdiruka biqudratika, wa as'aluka min fadhlikal 'azhiim, fa innaka taqdiru wa laa aqdiru, wa ta'lamu wa laa a'lamu, wa anta 'allaamul ghuyuub. Allahumma in kunta ta'lamu anna haadzal amra khairun lii fii diinii wa ma'aasyii wa 'aaqibati amrii - au qaala 'aajili amrii wa aajilihi - faqdurhu lii wa yassirhu lii tsumma baarik lii fiihi, wa in kunta ta'lamu anna haadzal amra syarrun lii fii diinii wa ma'aasyii wa 'aaqibati amrii - au qaala fii 'aajili amrii wa aajilihi - fashrifhu 'annii washrifnii 'anhu, waqdur liyal khaira haitsu kaana tsumma ardhinii bihi"
@@ -104,10 +100,7 @@
   "corpus": "bukhari",
   "arabic": "اللَّهُمَّ اغْفِرْ لِلْمُحَلِّقِينَ",
   "translation_id": "Ya Allah, ampunilah orang-orang yang mencukur habis rambutnya.",
-  "tags": [
-   "ampunan",
-   "safar"
-  ],
+  "tags": [],
   "transliteration": "Allahummaghfir lil-muhalliqiin"
  },
  {
@@ -116,8 +109,6 @@
   "arabic": "اللَّهُمَّ إِنَّ الْعَيْشَ عَيْشُ الآخِرَهْ فَاغْفِرْ لِلأَنْصَارِ وَالْمُهَاجِرَهْ",
   "translation_id": "Ya Allah, sesungguhnya kehidupan (yang hakiki) adalah kehidupan akhirat, maka ampunilah kaum Anshar dan Muhajirin.",
   "tags": [
-   "ampunan",
-   "sabar",
    "dunia-akhirat"
   ],
   "transliteration": "Allahumma innal 'aisya 'aisyul aakhirah, faghfir lil-anshaari wal-muhaajirah"
@@ -127,10 +118,7 @@
   "corpus": "bukhari",
   "arabic": "اللَّهُمَّ اغْفِرْ لِعُبَيْدٍ أَبِي عَامِرٍ",
   "translation_id": "Ya Allah, ampunilah Ubaid Abu Amir.",
-  "tags": [
-   "ampunan",
-   "wafat-kubur"
-  ],
+  "tags": [],
   "transliteration": "Allahummaghfir li'ubaid abii 'aamir"
  },
  {
@@ -149,7 +137,6 @@
   "arabic": "اللَّهُمَّ اغْفِرْ لِقَوْمِي فَإِنَّهُمْ لاَ يَعْلَمُونَ",
   "translation_id": "Ya Allah, ampunilah kaumku, karena sesungguhnya mereka tidak mengetahui.",
   "tags": [
-   "ampunan",
    "sabar",
    "akhlak"
   ],
@@ -161,8 +148,7 @@
   "arabic": "لاَ عَيْشَ إِلاَّ عَيْشُ الآخِرَةِ، فَأَصْلِحِ الأَنْصَارَ وَالْمُهَاجِرَةَ",
   "translation_id": "Tidak ada kehidupan (hakiki) kecuali kehidupan akhirat, maka perbaikilah keadaan kaum Anshar dan Muhajirin.",
   "tags": [
-   "dunia-akhirat",
-   "sabar"
+   "dunia-akhirat"
   ],
   "transliteration": "Laa 'aisya illaa 'aisyul aakhirah, fa ashlihil anshaara wal-muhaajirah"
  },
@@ -172,7 +158,6 @@
   "arabic": "اللَّهُمَّ لاَ عَيْشَ إِلاَّ عَيْشُ الآخِرَهْ فَاغْفِرْ لِلْمُهَاجِرِينَ وَالأَنْصَارِ",
   "translation_id": "Ya Allah, tidak ada kehidupan (hakiki) kecuali kehidupan akhirat, maka ampunilah kaum Muhajirin dan Anshar.",
   "tags": [
-   "ampunan",
    "dunia-akhirat"
   ],
   "transliteration": "Allahumma laa 'aisya illaa 'aisyul aakhirah, faghfir lil-muhaajiriina wal-anshaar"
@@ -183,7 +168,6 @@
   "arabic": "اللَّهُمَّ إِنَّ الأَجْرَ أَجْرُ الآخِرَهْ فَارْحَمِ الأَنْصَارَ وَالْمُهَاجِرَهْ",
   "translation_id": "Ya Allah, sesungguhnya pahala (yang hakiki) adalah pahala akhirat, maka kasihanilah kaum Anshar dan Muhajirin.",
   "tags": [
-   "sabar",
    "dunia-akhirat"
   ],
   "transliteration": "Allahumma innal ajra ajrul aakhirah, farhamil anshaara wal-muhaajirah"
@@ -194,7 +178,6 @@
   "arabic": "اللَّهُمَّ لاَ عَيْشَ إِلاَّ عَيْشُ الآخِرَهْ، فَاغْفِرْ لِلْمُهَاجِرِينَ وَالأَنْصَارِ",
   "translation_id": "Ya Allah, tidak ada kehidupan (hakiki) kecuali kehidupan akhirat, maka ampunilah kaum Muhajirin dan Anshar.",
   "tags": [
-   "ampunan",
    "dunia-akhirat"
   ],
   "transliteration": "Allahumma laa 'aisya illaa 'aisyul aakhirah, faghfir lil-muhaajiriina wal-anshaar"
@@ -205,9 +188,7 @@
   "arabic": "اللَّهُمَّ لَوْلاَ أَنْتَ مَا اهْتَدَيْنَا وَلاَ تَصَدَّقْنَا وَلاَ صَلَّيْنَا فَاغْفِرْ فِدَاءً لَكَ مَا أَبْقَيْنَا وَثَبِّتِ الأَقْدَامَ إِنْ لاَقَيْنَا وَأَلْقِيَنْ سَكِينَةً عَلَيْنَا إِنَّا إِذَا صِيحَ بِنَا أَبَيْنَا وَبِالصِّيَاحِ عَوَّلُوا عَلَيْنَا",
   "translation_id": "Ya Allah, seandainya bukan karena-Mu niscaya kami tidak mendapat petunjuk, tidak bersedekah, dan tidak shalat. Maka ampunilah, jadikan diri kami tebusan bagi-Mu atas apa yang tersisa dari kami, teguhkanlah telapak kaki kami bila kami berjumpa (musuh), dan turunkanlah ketenangan atas kami. Sesungguhnya kami, bila diserukan (untuk berbuat batil), kami menolak, dan dengan seruan itu mereka mengandalkan (kejahatan) atas kami.",
   "tags": [
-   "keteguhan-iman",
-   "ampunan",
-   "waktu-sulit"
+   "keteguhan-iman"
   ],
   "transliteration": "Allahumma laulaa anta maahtadainaa, wa laa tashaddaqnaa wa laa shallainaa, faghfir fidaa'an laka maa abqainaa, wa tsabbitil aqdaama in laaqainaa, wa alqiyan sakiinatan 'alainaa, innaa idzaa shiiha binaa abainaa, wa bish-shiyaahi 'awwaluu 'alainaa"
  },
@@ -238,10 +219,7 @@
   "corpus": "bukhari",
   "arabic": "اللَّهُمَّ اغْفِرْ لِعَبْدِ اللَّهِ بْنِ قَيْسٍ ذَنْبَهُ وَأَدْخِلْهُ يَوْمَ الْقِيَامَةِ مُدْخَلاً كَرِيمًا",
   "translation_id": "Ya Allah, ampunilah dosa Abdullah bin Qais dan masukkanlah dia pada hari kiamat ke tempat masuk yang mulia.",
-  "tags": [
-   "ampunan",
-   "wafat-kubur"
-  ],
+  "tags": [],
   "transliteration": "Allahummaghfir li'Abdillah bin Qais dzanbahu wa adkhilhu yaumal qiyaamati mudkhalan kariimaa."
  },
  {
@@ -249,10 +227,7 @@
   "corpus": "bukhari",
   "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي، وَأَلْحِقْنِي بِالرَّفِيقِ",
   "translation_id": "Ya Allah, ampunilah aku, kasihanilah aku, dan pertemukanlah aku dengan (para Kekasih) yang tertinggi.",
-  "tags": [
-   "ampunan",
-   "wafat-kubur"
-  ],
+  "tags": [],
   "transliteration": "Allahummaghfir lii warhamnii, wa alhiqnii bir-rafiiq"
  },
  {
@@ -260,9 +235,7 @@
   "corpus": "bukhari",
   "arabic": "اللَّهُمَّ اغْفِرْ لِلأَنْصَارِ وَلأَبْنَاءِ الأَنْصَارِ",
   "translation_id": "Ya Allah, ampunilah kaum Anshar dan anak-anak kaum Anshar.",
-  "tags": [
-   "ampunan"
-  ],
+  "tags": [],
   "transliteration": "Allahummaghfir lil-anshaari wa li-abnaa'il anshaar"
  },
  {
@@ -281,10 +254,7 @@
   "corpus": "bukhari",
   "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَأَلْحِقْنِي بِالرَّفِيقِ الأَعْلَى",
   "translation_id": "Ya Allah, ampunilah aku, kasihanilah aku, dan pertemukanlah aku dengan Kekasih Yang Tertinggi (di surga).",
-  "tags": [
-   "ampunan",
-   "wafat-kubur"
-  ],
+  "tags": [],
   "transliteration": "Allahummaghfir lii warhamnii wa alhiqnii bir-rafiiqil a'laa"
  },
  {
@@ -304,9 +274,7 @@
   "arabic": "اللَّهُمَّ لَوْلاَ أَنْتَ مَا اهْتَدَيْنَا وَلاَ تَصَدَّقْنَا وَلاَ صَلَّيْنَا فَاغْفِرْ فِدَاءٌ لَكَ مَا اقْتَفَيْنَا وَثَبِّتِ الأَقْدَامَ إِنْ لاَقَيْنَا وَأَلْقِيَنْ سَكِينَةً عَلَيْنَا إِنَّا إِذَا صِيحَ بِنَا أَتَيْنَا وَبِالصِّيَاحِ عَوَّلُوا عَلَيْنَا",
   "translation_id": "Ya Allah, seandainya bukan karena-Mu niscaya kami tidak mendapat petunjuk, tidak bersedekah, dan tidak shalat. Maka ampunilah, jadikan diri kami tebusan bagi-Mu atas apa yang kami ikuti, teguhkanlah telapak kaki kami bila kami berjumpa (musuh), dan turunkanlah ketenangan atas kami. Sesungguhnya kami, bila diserukan (untuk berperang), kami datang, dan dengan seruan itu mereka mengandalkan (kejahatan) atas kami.",
   "tags": [
-   "keteguhan-iman",
-   "ampunan",
-   "waktu-sulit"
+   "keteguhan-iman"
   ],
   "transliteration": "Allahumma laulaa anta maahtadainaa, wa laa tashaddaqnaa wa laa shallainaa, faghfir fidaa'un laka maaqtafainaa, wa tsabbitil aqdaama in laaqainaa, wa alqiyan sakiinatan 'alainaa, innaa idzaa shiiha binaa atainaa, wa bish-shiyaahi 'awwaluu 'alainaa"
  },
@@ -364,8 +332,7 @@
   "translation_id": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari sifat kikir, aku berlindung kepada-Mu dari sifat pengecut, aku berlindung kepada-Mu dari dikembalikan kepada usia yang paling hina (pikun), aku berlindung kepada-Mu dari fitnah dunia, dan aku berlindung kepada-Mu dari azab kubur.",
   "tags": [
    "perlindungan",
-   "fitnah",
-   "wafat-kubur"
+   "fitnah"
   ],
   "transliteration": "Allahumma innii a'uudzu bika minal-bukhli, wa a'uudzu bika minal-jubni, wa a'uudzu bika an uradda ilaa ardzalil 'umuri, wa a'uudzu bika min fitnatid dunyaa, wa a'uudzu bika min 'adzaabil qabri"
  },
@@ -376,8 +343,7 @@
   "translation_id": "Ya Allah, perbanyaklah hartanya dan anaknya, serta berkahilah apa yang telah Engkau berikan kepadanya.",
   "tags": [
    "rezeki",
-   "keluarga-anak",
-   "syukur"
+   "keluarga-anak"
   ],
   "transliteration": "Allahumma aktsir maalahu wa waladahu, wa baarik lahu fiimaa a'thaitahu"
  },
@@ -409,7 +375,6 @@
   "arabic": "اللَّهُمَّ لاَ عَيْشَ إِلاَّ عَيْشُ الآخِرَهْ، فَاغْفِرْ لِلأَنْصَارِ وَالْمُهَاجِرَهْ",
   "translation_id": "Ya Allah, tidak ada kehidupan (hakiki) kecuali kehidupan akhirat, maka ampunilah kaum Anshar dan Muhajirin.",
   "tags": [
-   "ampunan",
    "dunia-akhirat"
   ],
   "transliteration": "Allahumma laa 'aisya illaa 'aisyul aakhirah, faghfir lil-anshaari wal-muhaajirah"
@@ -419,10 +384,7 @@
   "corpus": "bukhari",
   "arabic": "اللَّهُمَّ الرَّفِيقَ الأَعْلَى",
   "translation_id": "Ya Allah, (jadikanlah aku bersama) kekasih yang tertinggi (di surga).",
-  "tags": [
-   "wafat-kubur",
-   "dunia-akhirat"
-  ],
+  "tags": [],
   "transliteration": "Allahummar-rafiiqal a'laa"
  },
  {
@@ -431,7 +393,6 @@
   "arabic": "رَبِّ اغْفِرْ لِقَوْمِي، فَإِنَّهُمْ لاَ يَعْلَمُونَ",
   "translation_id": "Wahai Rabbku, ampunilah kaumku, karena sesungguhnya mereka tidak mengetahui.",
   "tags": [
-   "ampunan",
    "sabar",
    "akhlak"
   ],
@@ -442,11 +403,7 @@
   "corpus": "bukhari",
   "arabic": "اللَّهُمَّ أَنْجِ عَيَّاشَ بْنَ أَبِي رَبِيعَةَ، وَسَلَمَةَ بْنَ هِشَامٍ، وَالْوَلِيدَ بْنَ الْوَلِيدِ، اللَّهُمَّ أَنْجِ الْمُسْتَضْعَفِينَ مِنَ الْمُؤْمِنِينَ، اللَّهُمَّ اشْدُدْ وَطْأَتَكَ عَلَى مُضَرَ، وَابْعَثْ عَلَيْهِمْ سِنِينَ كَسِنِي يُوسُفَ",
   "translation_id": "Ya Allah, selamatkanlah Ayyasy bin Abi Rabi'ah, Salamah bin Hisyam, dan Al-Walid bin Al-Walid. Ya Allah, selamatkanlah orang-orang lemah dari kalangan mukminin. Ya Allah, keraskanlah siksaan-Mu atas (kaum) Mudhar, dan timpakanlah kepada mereka paceklik seperti paceklik pada zaman Yusuf.",
-  "tags": [
-   "perlindungan",
-   "fitnah",
-   "waktu-sulit"
-  ],
+  "tags": [],
   "transliteration": "Allahumma anji 'ayyaasya bna abii rabii'ah, wa salamata bna hisyaam, wal-waliida bnal waliidi, Allahumma anjil mustadh'afiina minal-mu'miniina, Allahummasydud wath'ataka 'alaa mudhar, wab'ats 'alaihim siniina kasinii yuusuf"
  },
  {
@@ -454,10 +411,7 @@
   "corpus": "bukhari",
   "arabic": "اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ فِيَّ خَيْرًا فَأَرِنِي رُؤْيَا",
   "translation_id": "Ya Allah, jika Engkau mengetahui ada kebaikan padaku, maka perlihatkanlah kepadaku sebuah mimpi.",
-  "tags": [
-   "hidayah",
-   "keteguhan-iman"
-  ],
+  "tags": [],
   "transliteration": "Allahumma in kunta ta'lamu fiyya khairan fa arinii ru'yaa."
  },
  {
@@ -466,8 +420,7 @@
   "arabic": "اللَّهُمَّ أَعُوذُ بِكَ مِنْ جَهَنَّمَ",
   "translation_id": "Ya Allah, aku berlindung kepada-Mu dari (siksa) Jahannam.",
   "tags": [
-   "perlindungan",
-   "wafat-kubur"
+   "perlindungan"
   ],
   "transliteration": "Allahumma a'uudzu bika min jahannam."
  },
@@ -476,10 +429,7 @@
   "corpus": "bukhari",
   "arabic": "اللَّهُمَّ إِنْ كَانَ لِي عِنْدَكَ خَيْرٌ فَأَرِنِي مَنَامًا يُعَبِّرُهُ لِي رَسُولُ اللَّهِ",
   "translation_id": "Ya Allah, jika ada kebaikan bagiku di sisi-Mu, maka perlihatkanlah kepadaku sebuah mimpi yang akan ditakwilkan oleh Rasulullah untukku.",
-  "tags": [
-   "hidayah",
-   "keteguhan-iman"
-  ],
+  "tags": [],
   "transliteration": "Allahumma in kaana lii 'indaka khairun fa arinii manaaman yu'abbiruhu lii rasuulullaah"
  },
  {
@@ -488,7 +438,6 @@
   "arabic": "اللَّهُمَّ إِنَّ الْخَيْرَ خَيْرُ الآخِرَهْ فَاغْفِرْ لِلأَنْصَارِ وَالْمُهَاجِرَهْ",
   "translation_id": "Ya Allah, sesungguhnya kebaikan (yang hakiki) adalah kebaikan akhirat, maka ampunilah kaum Anshar dan Muhajirin.",
   "tags": [
-   "ampunan",
    "dunia-akhirat"
   ],
   "transliteration": "Allahumma innal khaira khairul aakhirah, faghfir lil-anshaari wal-muhaajirah"
@@ -523,9 +472,7 @@
   "arabic": "بِاسْمِكَ رَبِّ وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَاغْفِرْ لَهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
   "translation_id": "Dengan nama-Mu, ya Rabb, aku meletakkan lambungku, dan dengan-Mu aku mengangkatnya. Jika Engkau menahan jiwaku, ampunilah ia; dan jika Engkau melepaskannya, jagalah ia sebagaimana Engkau menjaga hamba-hamba-Mu yang saleh.",
   "tags": [
-   "pagi-petang",
-   "perlindungan",
-   "ampunan"
+   "perlindungan"
   ],
   "transliteration": "Bismika rabbii wadha'tu janbii wa bika arfa'uhu, in amsakta nafsii faghfir lahaa, wa in arsaltahaa fahfazhhaa bimaa tahfazhu bihi 'ibaadakash shaalihiina"
  },
@@ -583,10 +530,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ وَلِيَدَيْهِ فَاغْفِرْ",
   "translation_id": "Ya Allah, dan untuk kedua tangannya, ampunilah.",
-  "tags": [
-   "ampunan",
-   "wafat-kubur"
-  ],
+  "tags": [],
   "transliteration": "Allahumma wa liyadaihi faghfir"
  },
  {
@@ -608,8 +552,7 @@
   "translation_id": "Ya Rabb kami, janganlah Engkau hukum kami jika kami lupa atau bersalah.",
   "tags": [
    "ampunan",
-   "tobat",
-   "waktu-sulit"
+   "tobat"
   ],
   "transliteration": "Rabbanaa laa tu'aakhidznaa in nasiinaa au akhtha'naa."
  },
@@ -643,8 +586,7 @@
   "translation_id": "Maafkanlah kami, ampunilah kami, dan rahmatilah kami. Engkaulah pelindung kami; maka tolonglah kami atas kaum yang kafir.",
   "tags": [
    "ampunan",
-   "perlindungan",
-   "fitnah"
+   "perlindungan"
   ],
   "transliteration": "Wa'fu 'annaa waghfir lanaa warhamnaa, Anta maulaanaa, fanshurnaa 'alal qaumil kaafiriin."
  },
@@ -686,11 +628,7 @@
   "corpus": "muslim",
   "arabic": "رَبِّ إِنَّهُنَّ أَضْلَلْنَ كَثِيرًا مِنَ النَّاسِ فَمَنْ تَبِعَنِي فَإِنَّهُ مِنِّي",
   "translation_id": "Ya Rabbku, sesungguhnya berhala-berhala itu telah menyesatkan banyak manusia; maka barangsiapa mengikutiku, ia termasuk golonganku.",
-  "tags": [
-   "hidayah",
-   "fitnah",
-   "keteguhan-iman"
-  ],
+  "tags": [],
   "transliteration": "Rabbi innahunna adhlalna katsiiran minan-naasi, fa man tabi'anii fa innahu minnii."
  },
  {
@@ -698,10 +636,7 @@
   "corpus": "muslim",
   "arabic": "إِنْ تُعَذِّبْهُمْ فَإِنَّهُمْ عِبَادُكَ وَإِنْ تَغْفِرْ لَهُمْ فَإِنَّكَ أَنْتَ الْعَزِيزُ الْحَكِيمُ",
   "translation_id": "Jika Engkau menyiksa mereka, sesungguhnya mereka adalah hamba-hamba-Mu; dan jika Engkau mengampuni mereka, sesungguhnya Engkaulah Yang Mahaperkasa lagi Mahabijaksana.",
-  "tags": [
-   "ampunan",
-   "tobat"
-  ],
+  "tags": [],
   "transliteration": "In tu'adzdzibhum fa innahum 'ibaaduka, wa in taghfir lahum fa innaka Antal 'Aziizul Hakiim."
  },
  {
@@ -722,8 +657,7 @@
   "arabic": "السَّلاَمُ عَلَيْكُمْ دَارَ قَوْمٍ مُؤْمِنِينَ وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لاَحِقُونَ",
   "translation_id": "Semoga keselamatan atas kalian, wahai penghuni negeri kaum mukmin. Sesungguhnya kami, insya Allah, akan menyusul kalian.",
   "tags": [
-   "wafat-kubur",
-   "dunia-akhirat"
+   "wafat-kubur"
   ],
   "transliteration": "As-salaamu 'alaikum daara qaumin mu'miniin, wa innaa insyaa Allah bikum laahiquun"
  },
@@ -788,8 +722,7 @@
   "arabic": "أَشْهَدُ أَنْ لاَ إِلَهَ إِلاَّ اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
   "translation_id": "Aku bersaksi bahwa tiada tuhan selain Allah, dan aku bersaksi bahwa Muhammad adalah hamba dan utusan-Nya.",
   "tags": [
-   "keteguhan-iman",
-   "tobat"
+   "keteguhan-iman"
   ],
   "transliteration": "Asyhadu an laa ilaaha illallah, wa asyhadu anna Muhammadan 'abduhu wa rasuuluh."
  },
@@ -821,8 +754,7 @@
   "arabic": "اللَّهُمَّ رَبَّنَا لَكَ الْحَمْدُ مِلْءَ السَّمَوَاتِ وَمِلْءَ الأَرْضِ وَمِلْءَ مَا شِئْتَ مِنْ شَىْءٍ بَعْدُ",
   "translation_id": "Ya Allah, Rabb kami, bagi-Mu segala puji, sepenuh langit, sepenuh bumi, dan sepenuh apa yang Engkau kehendaki setelah itu.",
   "tags": [
-   "syukur",
-   "dunia-akhirat"
+   "syukur"
   ],
   "transliteration": "Allahumma rabbanaa lakal-hamdu mil'as-samaawaati wa mil'al-ardhi wa mil'a maa syi'ta min syai'in ba'du"
  },
@@ -877,8 +809,7 @@
   "arabic": "سُبْحَانَكَ وَبِحَمْدِكَ لاَ إِلَهَ إِلاَّ أَنْتَ",
   "translation_id": "Maha Suci Engkau dengan memuji-Mu, tidak ada ilah yang berhak disembah selain Engkau.",
   "tags": [
-   "akhlak",
-   "tobat"
+   "akhlak"
   ],
   "transliteration": "Subhaanaka wa bihamdika, laa ilaaha illaa anta"
  },
@@ -887,10 +818,7 @@
   "corpus": "muslim",
   "arabic": "رَبِّ اغْفِرْ لِي وَهَبْ لِي مُلْكًا لاَ يَنْبَغِي لأَحَدٍ مِنْ بَعْدِي",
   "translation_id": "Ya Rabbku, ampunilah aku dan anugerahkanlah kepadaku kerajaan yang tidak akan diberikan kepada siapa pun sesudahku.",
-  "tags": [
-   "ampunan",
-   "rezeki"
-  ],
+  "tags": [],
   "transliteration": "Rabbighfir lii wa hab lii mulkan laa yanbaghii li-ahadin min ba'dii"
  },
  {
@@ -899,8 +827,7 @@
   "arabic": "أَعُوذُ بِاللَّهِ مِنْكَ",
   "translation_id": "Aku berlindung kepada Allah darimu.",
   "tags": [
-   "perlindungan",
-   "fitnah"
+   "perlindungan"
   ],
   "transliteration": "A'uudzu billaahi minka"
  },
@@ -911,7 +838,6 @@
   "translation_id": "Ya Allah, sungguh aku berlindung kepada-Mu dari azab kubur, aku berlindung kepada-Mu dari fitnah Al-Masih Dajjal, dan aku berlindung kepada-Mu dari fitnah kehidupan dan kematian. Ya Allah, sungguh aku berlindung kepada-Mu dari dosa dan utang.",
   "tags": [
    "perlindungan",
-   "wafat-kubur",
    "hutang",
    "fitnah"
   ],
@@ -924,7 +850,6 @@
   "translation_id": "Ya Allah, sungguh kami berlindung kepada-Mu dari azab Jahanam, aku berlindung kepada-Mu dari azab kubur, aku berlindung kepada-Mu dari fitnah Al-Masih Dajjal, dan aku berlindung kepada-Mu dari fitnah kehidupan dan kematian.",
   "tags": [
    "perlindungan",
-   "wafat-kubur",
    "fitnah"
   ],
   "transliteration": "Allahumma innaa na'uudzu bika min 'adzaabi jahannam, wa a'uudzu bika min 'adzaabil-qabri, wa a'uudzu bika min fitnatil-masiihid-dajjaal, wa a'uudzu bika min fitnatil-mahyaa wal-mamaat"
@@ -936,8 +861,7 @@
   "translation_id": "Ya Allah, perbanyaklah hartanya dan anaknya, dan berkahilah ia padanya.",
   "tags": [
    "rezeki",
-   "keluarga-anak",
-   "syukur"
+   "keluarga-anak"
   ],
   "transliteration": "Allahumma aktsir maalahu wa waladahu wa baarik lahu fiih"
  },
@@ -1014,7 +938,6 @@
   "translation_id": "Ya Allah, bagi-Mu segala puji, Engkau cahaya langit dan bumi. Bagi-Mu segala puji, Engkau penegak langit dan bumi. Bagi-Mu segala puji, Engkau Rabb langit dan bumi serta segala yang ada di dalamnya. Engkaulah yang hak, janji-Mu hak, firman-Mu hak, perjumpaan dengan-Mu hak, surga hak, neraka hak, dan hari kiamat hak. Ya Allah, kepada-Mu aku berserah diri, kepada-Mu aku beriman, kepada-Mu aku bertawakal, kepada-Mu aku kembali, dengan pertolongan-Mu aku berjuang membela kebenaran, dan kepada-Mu aku berhukum. Maka ampunilah dosaku yang telah lalu dan yang akan datang, yang aku sembunyikan dan yang aku tampakkan. Engkaulah Tuhanku, tidak ada ilah yang berhak disembah selain Engkau.",
   "tags": [
    "ampunan",
-   "hidayah",
    "dunia-akhirat"
   ],
   "transliteration": "Allahumma lakal-hamdu, anta nuurus-samaawaati wal-ardhi. Wa lakal-hamdu, anta qayyaamus-samaawaati wal-ardhi. Wa lakal-hamdu, anta rabbus-samaawaati wal-ardhi wa man fiihinna. Antal-haqq, wa wa'dukal-haqq, wa qaulukal-haqq, wa liqaa'uka haqq, wal-jannatu haqq, wan-naaru haqq, was-saa'atu haqq. Allahumma laka aslamtu, wa bika aamantu, wa 'alaika tawakkaltu, wa ilaika anabtu, wa bika khaashamtu, wa ilaika haakamtu, faghfir lii maa qaddamtu wa akhkhartu wa asrartu wa a'lantu. Anta ilaahii, laa ilaaha illaa anta"
@@ -1059,8 +982,7 @@
   "arabic": "اللَّهُمَّ رَبَّنَا لَكَ الْحَمْدُ مِلْءَ السَّمَوَاتِ وَمِلْءَ الأَرْضِ وَمِلْءَ مَا بَيْنَهُمَا وَمِلْءَ مَا شِئْتَ مِنْ شَىْءٍ بَعْدُ",
   "translation_id": "Ya Allah, Rabb kami, bagi-Mu segala puji, sepenuh langit, sepenuh bumi, sepenuh apa yang ada di antara keduanya, dan sepenuh apa yang Engkau kehendaki setelah itu.",
   "tags": [
-   "syukur",
-   "dunia-akhirat"
+   "syukur"
   ],
   "transliteration": "Allahumma Rabbanaa lakal hamdu mil'as-samaawaati, wa mil'al ardhi, wa mil'a maa bainahumaa, wa mil'a maa syi'ta min syai'in ba'd."
  },
@@ -1092,8 +1014,7 @@
   "arabic": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ رَبَّنَا وَلَكَ الْحَمْدُ",
   "translation_id": "Allah mendengar siapa yang memuji-Nya; wahai Rabb kami, bagi-Mu segala puji.",
   "tags": [
-   "syukur",
-   "dunia-akhirat"
+   "syukur"
   ],
   "transliteration": "Sami'allaahu liman hamidah, rabbanaa wa lakal-hamd"
  },
@@ -1103,8 +1024,7 @@
   "arabic": "أَسْأَلُ اللَّهَ مُعَافَاتَهُ وَمَغْفِرَتَهُ",
   "translation_id": "Aku memohon kepada Allah keselamatan dan ampunan-Nya.",
   "tags": [
-   "ampunan",
-   "sakit-syifa"
+   "ampunan"
   ],
   "transliteration": "As'alullaaha mu'aafaatahu wa maghfiratah"
  },
@@ -1114,7 +1034,6 @@
   "arabic": "اللَّهُمَّ أَغِثْنَا اللَّهُمَّ أَغِثْنَا اللَّهُمَّ أَغِثْنَا",
   "translation_id": "Ya Allah, turunkanlah hujan kepada kami. Ya Allah, turunkanlah hujan kepada kami. Ya Allah, turunkanlah hujan kepada kami.",
   "tags": [
-   "rezeki",
    "waktu-sulit"
   ],
   "transliteration": "Allahumma aghitsnaa, Allahumma aghitsnaa, Allahumma aghitsnaa."
@@ -1125,8 +1044,7 @@
   "arabic": "اللَّهُمَّ حَوْلَنَا وَلاَ عَلَيْنَا اللَّهُمَّ عَلَى الآكَامِ وَالظِّرَابِ وَبُطُونِ الأَوْدِيَةِ وَمَنَابِتِ الشَّجَرِ",
   "translation_id": "Ya Allah, turunkanlah hujan di sekitar kami dan bukan menimpa kami. Ya Allah, turunkanlah di atas bukit-bukit, gunung-gunung kecil, lembah-lembah, dan tempat tumbuhnya pepohonan.",
   "tags": [
-   "waktu-sulit",
-   "rezeki"
+   "waktu-sulit"
   ],
   "transliteration": "Allahumma haulanaa wa laa 'alainaa, Allahumma 'alal-aakaami wazh-zhiraabi wa buthuunil awdiyati wa manaabitisy-syajar."
  },
@@ -1136,8 +1054,7 @@
   "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ",
   "translation_id": "Ya Allah, sungguh aku memohon kepada-Mu kebaikannya, kebaikan apa yang ada padanya, dan kebaikan yang dengannya ia diutus. Dan aku berlindung kepada-Mu dari keburukannya, keburukan apa yang ada padanya, dan keburukan yang dengannya ia diutus.",
   "tags": [
-   "perlindungan",
-   "waktu-sulit"
+   "perlindungan"
   ],
   "transliteration": "Allahumma innii as'aluka khairahaa wa khaira maa fiihaa wa khaira maa ursilat bih, wa a'uudzu bika min syarrihaa wa syarri maa fiihaa wa syarri maa ursilat bih"
  },
@@ -1159,9 +1076,7 @@
   "arabic": "اللَّهُمَّ اغْفِرْ لِي وَلَهُ وَأَعْقِبْنِي مِنْهُ عُقْبَى حَسَنَةً",
   "translation_id": "Ya Allah, ampunilah aku dan dia (yang wafat), dan gantikanlah untukku pengganti yang baik darinya.",
   "tags": [
-   "ampunan",
-   "wafat-kubur",
-   "keluarga-anak"
+   "wafat-kubur"
   ],
   "transliteration": "Allahummaghfir lii wa lahu wa a'qibnii minhu 'uqbaa hasanah"
  },
@@ -1171,21 +1086,17 @@
   "arabic": "اللَّهُمَّ اغْفِرْ لأَبِي سَلَمَةَ وَارْفَعْ دَرَجَتَهُ فِي الْمَهْدِيِّينَ وَاخْلُفْهُ فِي عَقِبِهِ فِي الْغَابِرِينَ وَاغْفِرْ لَنَا وَلَهُ يَا رَبَّ الْعَالَمِينَ وَافْسَحْ لَهُ فِي قَبْرِهِ ‏.‏ وَنَوِّرْ لَهُ فِيهِ",
   "translation_id": "Ya Allah, ampunilah Abu Salamah, angkatlah derajatnya di antara orang-orang yang mendapat petunjuk, jadilah pengganti baginya di tengah keturunannya yang tersisa, ampunilah kami dan dia wahai Rabb semesta alam, lapangkanlah kuburnya, dan berilah cahaya di dalamnya.",
   "tags": [
-   "ampunan",
-   "wafat-kubur",
-   "keluarga-anak"
+   "wafat-kubur"
   ],
   "transliteration": "Allahummaghfir li-abii salamah, warfa' darajatahu fil-mahdiyyiin, wakhlufhu fii 'aqibihi fil-ghaabiriin, waghfir lanaa wa lahu yaa rabbal-'aalamiin, wafsah lahu fii qabrih, wa nawwir lahu fiih"
  },
  {
-  "citation": "Sahih Muslim 2232",
+  "citation": "Sahih Muslim 963a",
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ وَأَكْرِمْ نُزُلَهُ وَوَسِّعْ مُدْخَلَهُ وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ وَأَهْلاً خَيْرًا مِنْ أَهْلِهِ وَزَوْجًا خَيْرًا مِنْ زَوْجِهِ وَأَدْخِلْهُ الْجَنَّةَ وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ أَوْ مِنْ عَذَابِ النَّارِ",
   "translation_id": "Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia, dan maafkanlah dia. Muliakanlah tempat singgahnya, lapangkanlah tempat masuknya, mandikanlah ia dengan air, salju, dan embun. Bersihkanlah ia dari kesalahan-kesalahan sebagaimana Engkau membersihkan kain putih dari kotoran. Gantilah rumahnya dengan rumah yang lebih baik, keluarganya dengan yang lebih baik, pasangannya dengan yang lebih baik. Masukkanlah ia ke surga, dan lindungilah ia dari azab kubur atau azab neraka.",
   "tags": [
-   "ampunan",
-   "wafat-kubur",
-   "perlindungan"
+   "wafat-kubur"
   ],
   "transliteration": "Allahummaghfir lahu warhamhu wa 'aafihi wa'fu 'anhu, wa akrim nuzulahu wa wassi' mudkhalahu, waghsilhu bil-maa'i wats-tsalji wal-baradi, wa naqqihi minal-khathaayaa kamaa naqqaitats-tsauba al-abyadha minad-danas, wa abdilhu daaran khairan min daarihi, wa ahlan khairan min ahlihi, wa zaujan khairan min zaujihi, wa adkhilhul-jannah, wa a'idzhu min 'adzaabil-qabri au min 'adzaabin-naar"
  },
@@ -1195,9 +1106,7 @@
   "arabic": "السَّلاَمُ عَلَيْكُمْ دَارَ قَوْمٍ مُؤْمِنِينَ وَأَتَاكُمْ مَا تُوعَدُونَ غَدًا مُؤَجَّلُونَ وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لاَحِقُونَ اللَّهُمَّ اغْفِرْ لأَهْلِ بَقِيعِ الْغَرْقَدِ",
   "translation_id": "Salam sejahtera atas kalian, wahai penghuni kampung kaum mukmin. Telah datang kepada kalian apa yang dijanjikan, kalian ditangguhkan hingga esok, dan sungguh kami insya Allah akan menyusul kalian. Ya Allah, ampunilah penghuni Baqi'ul Gharqad.",
   "tags": [
-   "wafat-kubur",
-   "ampunan",
-   "dunia-akhirat"
+   "wafat-kubur"
   ],
   "transliteration": "As-salaamu 'alaikum daara qaumin mu'miniin, wa ataakum maa tuu'aduuna ghadan mu'ajjaluun, wa innaa insyaa Allah bikum laahiquun. Allahummaghfir li-ahli baqii'il-gharqad"
  },
@@ -1207,9 +1116,7 @@
   "arabic": "السَّلاَمُ عَلَى أَهْلِ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ وَيَرْحَمُ اللَّهُ الْمُسْتَقْدِمِينَ مِنَّا وَالْمُسْتَأْخِرِينَ وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَلاَحِقُونَ",
   "translation_id": "Salam sejahtera atas penghuni kampung ini dari kaum mukmin dan muslim. Semoga Allah merahmati orang-orang yang telah mendahului di antara kami dan yang datang kemudian. Sungguh kami insya Allah akan menyusul kalian.",
   "tags": [
-   "wafat-kubur",
-   "ampunan",
-   "dunia-akhirat"
+   "wafat-kubur"
   ],
   "transliteration": "As-salaamu 'alaa ahlid-diyaari minal-mu'miniin wal-muslimiin, wa yarhamullaahul-mustaqdimiin minnaa wal-musta'khiriin, wa innaa insyaa Allah bikum lalaahiquun"
  },
@@ -1219,9 +1126,7 @@
   "arabic": "السَّلاَمُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ وَإِنَّا إِنْ شَاءَ اللَّهُ لَلَاحِقُونَ أَسْأَلُ اللَّهَ لَنَا وَلَكُمْ الْعَافِيَةَ",
   "translation_id": "Salam sejahtera atas kalian, wahai penghuni kampung dari kaum mukmin dan muslim. Sungguh kami insya Allah akan menyusul. Aku memohon kepada Allah keselamatan untuk kami dan untuk kalian.",
   "tags": [
-   "wafat-kubur",
-   "sakit-syifa",
-   "dunia-akhirat"
+   "wafat-kubur"
   ],
   "transliteration": "As-salaamu 'alaikum ahlad-diyaari minal-mu'miniin wal-muslimiin, wa innaa insyaa Allah lalaahiquun. As'alullaaha lanaa wa lakumul-'aafiyah"
  },
@@ -1231,8 +1136,7 @@
   "arabic": "اللَّهُمَّ أَعْطِ مُنْفِقًا خَلَفًا",
   "translation_id": "Ya Allah, berikanlah kepada orang yang berinfak, ganti (atas apa yang telah ia infakkan).",
   "tags": [
-   "rezeki",
-   "syukur"
+   "rezeki"
   ],
   "transliteration": "Allahumma a'thi munfiqan khalafan"
  },
@@ -1242,8 +1146,6 @@
   "arabic": "اللَّهُمَّ اجْعَلْ رِزْقَ آلِ مُحَمَّدٍ قُوتًا",
   "translation_id": "Ya Allah, jadikanlah rezeki keluarga Muhammad sekadar penopang hidup (cukup, tidak berlebihan).",
   "tags": [
-   "rezeki",
-   "sabar",
    "dunia-akhirat"
   ],
   "transliteration": "Allahummaj'al rizqa aali Muhammadin quutan"
@@ -1253,11 +1155,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ صَلِّ عَلَيْهِمْ",
   "translation_id": "Ya Allah, limpahkanlah shalawat atas mereka.",
-  "tags": [
-   "rezeki",
-   "akhlak",
-   "syukur"
-  ],
+  "tags": [],
   "transliteration": "Allahumma shalli 'alaihim"
  },
  {
@@ -1266,9 +1164,7 @@
   "arabic": "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ لَبَّيْكَ لاَ شَرِيكَ لَكَ لَبَّيْكَ إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ لاَ شَرِيكَ لَكَ",
   "translation_id": "Aku penuhi panggilan-Mu ya Allah, aku penuhi panggilan-Mu. Aku penuhi panggilan-Mu, tiada sekutu bagi-Mu, aku penuhi panggilan-Mu. Sesungguhnya segala puji, nikmat, dan kerajaan adalah milik-Mu, tiada sekutu bagi-Mu.",
   "tags": [
-   "safar",
-   "keteguhan-iman",
-   "syukur"
+   "keteguhan-iman"
   ],
   "transliteration": "Labbaikallahumma labbaik, labbaika laa syariika laka labbaik, innal hamda wan-ni'mata laka wal-mulk, laa syariika lak."
  },
@@ -1278,9 +1174,7 @@
   "arabic": "لَبَّيْكَ لَبَّيْكَ وَسَعْدَيْكَ وَالْخَيْرُ بِيَدَيْكَ لَبَّيْكَ وَالرَّغْبَاءُ إِلَيْكَ وَالْعَمَلُ",
   "translation_id": "Aku penuhi panggilan-Mu, aku penuhi panggilan-Mu, bersuka cita kepada-Mu, kebaikan ada di tangan-Mu, aku penuhi panggilan-Mu; hanya kepada-Mu pengharapan dan amal.",
   "tags": [
-   "safar",
-   "keteguhan-iman",
-   "syukur"
+   "keteguhan-iman"
   ],
   "transliteration": "Labbaika labbaika wa sa'daika, wal-khairu biyadaika, labbaika war-raghbaa-u ilaika wal-'amal."
  },
@@ -1289,11 +1183,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ مَحِلِّي حَيْثُ حَبَسْتَنِي",
   "translation_id": "Ya Allah, tempat tahallulku adalah di mana Engkau menahanku (menghalangiku untuk melanjutkan).",
-  "tags": [
-   "safar",
-   "sakit-syifa",
-   "waktu-sulit"
-  ],
+  "tags": [],
   "transliteration": "Allahumma mahillii haitsu habastanii"
  },
  {
@@ -1303,8 +1193,7 @@
   "translation_id": "Tiada Tuhan selain Allah semata, tiada sekutu bagi-Nya. Bagi-Nya kerajaan dan segala puji, dan Dia Mahakuasa atas segala sesuatu. Tiada Tuhan selain Allah semata; Dia menepati janji-Nya, menolong hamba-Nya, dan mengalahkan sendirian pasukan-pasukan sekutu.",
   "tags": [
    "syukur",
-   "keteguhan-iman",
-   "dunia-akhirat"
+   "keteguhan-iman"
   ],
   "transliteration": "Laa ilaaha illallah, wahdahu laa syariika lah, lahul mulk, wa lahul hamd, wa huwa 'alaa kulli syai-in qadiir. Laa ilaaha illallah, wahdahu anjaza wa'dah, wa nashara 'abdah, wa hazamal ahzaaba wahdah."
  },
@@ -1313,10 +1202,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ إِنِّي أُهِلُّ بِمَا أَهَلَّ بِهِ رَسُولُكَ",
   "translation_id": "Ya Allah, sungguh aku ber-ihram dengan niat yang sama seperti niat Rasul-Mu ber-ihram.",
-  "tags": [
-   "safar",
-   "keteguhan-iman"
-  ],
+  "tags": [],
   "transliteration": "Allahumma innii uhillu bimaa ahalla bihi Rasuuluk."
  },
  {
@@ -1324,10 +1210,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ ارْحَمِ الْمُحَلِّقِينَ",
   "translation_id": "Ya Allah, rahmatilah orang-orang yang mencukur (rambutnya saat tahallul).",
-  "tags": [
-   "safar",
-   "syukur"
-  ],
+  "tags": [],
   "transliteration": "Allahummarhamil-muhalliqiin"
  },
  {
@@ -1337,8 +1220,7 @@
   "translation_id": "Mahasuci Dzat yang telah menundukkan ini untuk kami, padahal kami tidak mampu menguasainya sendiri, dan sesungguhnya kami akan kembali kepada Rabb kami. Ya Allah, kami memohon kepada-Mu pada perjalanan kami ini kebaikan dan ketakwaan, serta amal yang Engkau ridhai. Ya Allah, ringankanlah perjalanan kami ini dan dekatkanlah jaraknya bagi kami. Ya Allah, Engkaulah teman dalam perjalanan dan pelindung bagi keluarga yang ditinggalkan. Ya Allah, sungguh aku berlindung kepada-Mu dari beratnya perjalanan, pemandangan yang menyedihkan, dan keburukan yang menimpa harta dan keluarga sekembalinya.",
   "tags": [
    "safar",
-   "perlindungan",
-   "keluarga-anak"
+   "perlindungan"
   ],
   "transliteration": "Subhaanalladzii sakhkhara lanaa haadzaa wa maa kunnaa lahu muqriniin, wa innaa ilaa Rabbinaa lamunqalibuun. Allahumma innaa nas'aluka fii safarinaa haadzal birra wat-taqwaa, wa minal-'amali maa tardhaa. Allahumma hawwin 'alainaa safaranaa haadzaa wathwi 'annaa bu'dah. Allahumma Antash-shaahibu fis-safari wal-khaliifatu fil-ahl. Allahumma innii a'uudzu bika min wa'tsaa'is safari, wa ka-aabatil manzhari, wa suu-il munqalabi fil-maali wal-ahl."
  },
@@ -1348,9 +1230,7 @@
   "arabic": "آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ",
   "translation_id": "Kami kembali, bertaubat, beribadah, dan memuji Rabb kami.",
   "tags": [
-   "safar",
-   "tobat",
-   "syukur"
+   "safar"
   ],
   "transliteration": "Aayibuuna, taa-ibuuna, 'aabiduuna, li Rabbinaa haamiduun."
  },
@@ -1359,9 +1239,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ بَارِكْ لَهُمْ فِي مِكْيَالِهِمْ وَبَارِكْ لَهُمْ فِي صَاعِهِمْ وَبَارِكْ لَهُمْ فِي مُدِّهِمْ",
   "translation_id": "Ya Allah, berkahilah mereka pada takaran mereka, berkahilah mereka pada sha' mereka, dan berkahilah mereka pada mudd mereka.",
-  "tags": [
-   "rezeki"
-  ],
+  "tags": [],
   "transliteration": "Allahumma baarik lahum fii mikyaalihim, wa baarik lahum fii shaa'ihim, wa baarik lahum fii muddihim"
  },
  {
@@ -1369,9 +1247,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ اجْعَلْ بِالْمَدِينَةِ ضِعْفَىْ مَا بِمَكَّةَ مِنَ الْبَرَكَةِ",
   "translation_id": "Ya Allah, jadikanlah di Madinah keberkahan dua kali lipat dari keberkahan yang ada di Makkah.",
-  "tags": [
-   "rezeki"
-  ],
+  "tags": [],
   "transliteration": "Allahummaj'al bil-madiinati dhi'faya maa bimakkata minal-barakah"
  },
  {
@@ -1379,10 +1255,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِي ثَمَرِنَا وَبَارِكْ لَنَا فِي مَدِينَتِنَا وَبَارِكْ لَنَا فِي صَاعِنَا وَبَارِكْ لَنَا فِي مُدِّنَا اللَّهُمَّ إِنَّ إِبْرَاهِيمَ عَبْدُكَ وَخَلِيلُكَ وَنَبِيُّكَ وَإِنِّي عَبْدُكَ وَنَبِيُّكَ وَإِنَّهُ دَعَاكَ لِمَكَّةَ وَإِنِّي أَدْعُوكَ لِلْمَدِينَةِ بِمِثْلِ مَا دَعَاكَ لِمَكَّةَ وَمِثْلِهِ مَعَهُ",
   "translation_id": "Ya Allah, berkahilah buah-buahan kami, berkahilah Madinah kami, berkahilah sha' kami, dan berkahilah mudd kami. Ya Allah, sesungguhnya Ibrahim adalah hamba-Mu, kekasih-Mu, dan nabi-Mu, dan aku adalah hamba-Mu dan nabi-Mu. Ia berdoa kepada-Mu untuk Makkah, dan aku berdoa kepada-Mu untuk Madinah dengan doa yang serupa dengannya, dan tambahan yang semisalnya lagi.",
-  "tags": [
-   "rezeki",
-   "syukur"
-  ],
+  "tags": [],
   "transliteration": "Allahumma baarik lanaa fii tsamarinaa, wa baarik lanaa fii madiinatinaa, wa baarik lanaa fii shaa'inaa, wa baarik lanaa fii muddinaa. Allahumma inna ibraahiima 'abduka wa khaliiluka wa nabiyyuk, wa innii 'abduka wa nabiyyuk, wa innahu da'aaka li makkah, wa innii ad'uuka lil-madiinati bimitsli maa da'aaka li makkata wa mitslihii ma'ah"
  },
  {
@@ -1410,11 +1283,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ حَبِّبْ إِلَيْنَا الْمَدِينَةَ كَمَا حَبَّبْتَ مَكَّةَ أَوْ أَشَدَّ وَصَحِّحْهَا وَبَارِكْ لَنَا فِي صَاعِهَا وَمُدِّهَا وَحَوِّلْ حُمَّاهَا إِلَى الْجُحْفَةِ",
   "translation_id": "Ya Allah, jadikanlah Madinah dicintai oleh kami sebagaimana Engkau menjadikan Makkah dicintai, atau bahkan lebih. Sehatkanlah ia, berkahilah kami pada sha' dan mudd-nya, dan pindahkanlah demamnya ke Juhfah.",
-  "tags": [
-   "sakit-syifa",
-   "rezeki",
-   "waktu-sulit"
-  ],
+  "tags": [],
   "transliteration": "Allahumma habbib ilainal-madiinata kamaa habbabta makkata au asyadd, wa shahhihhaa, wa baarik lanaa fii shaa'ihaa wa muddihaa, wa hawwil hummaahaa ilal-juhfah"
  },
  {
@@ -1422,10 +1291,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ بَارِكْ لأَهْلِ الْمَدِينَةِ فِي مُدِّهِمْ",
   "translation_id": "Ya Allah, berkahilah penduduk Madinah pada takaran (mudd) mereka.",
-  "tags": [
-   "rezeki",
-   "syukur"
-  ],
+  "tags": [],
   "transliteration": "Allahumma baarik li ahlil-madiinati fii muddihim"
  },
  {
@@ -1444,10 +1310,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ أَمْضِ لأَصْحَابِي هِجْرَتَهُمْ وَلاَ تَرُدَّهُمْ عَلَى أَعْقَابِهِمْ",
   "translation_id": "Ya Allah, sempurnakanlah hijrah sahabat-sahabatku, dan janganlah Engkau kembalikan mereka mundur.",
-  "tags": [
-   "keteguhan-iman",
-   "sabar"
-  ],
+  "tags": [],
   "transliteration": "Allahumma amdhi li ash-haabii hijratahum, wa laa taruddahum 'alaa a'qaabihim"
  },
  {
@@ -1465,10 +1328,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ اشْهَدْ",
   "translation_id": "Ya Allah, saksikanlah.",
-  "tags": [
-   "ilmu",
-   "akhlak"
-  ],
+  "tags": [],
   "transliteration": "Allahummasyhad"
  },
  {
@@ -1476,11 +1336,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ مُنْزِلَ الْكِتَابِ وَمُجْرِيَ السَّحَابِ وَهَازِمَ الأَحْزَابِ اهْزِمْهُمْ وَانْصُرْنَا عَلَيْهِمْ",
   "translation_id": "Ya Allah, Yang menurunkan Kitab, Yang menjalankan awan, dan Yang mengalahkan golongan-golongan (yang bersekutu), kalahkanlah mereka dan tolonglah kami atas mereka.",
-  "tags": [
-   "waktu-sulit",
-   "keteguhan-iman",
-   "fitnah"
-  ],
+  "tags": [],
   "transliteration": "Allahumma munzilal-kitaabi wa mujriyas-sahaabi wa haazimal-ahzaab, ihzimhum wanshurnaa 'alaihim"
  },
  {
@@ -1488,10 +1344,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ مُنْزِلَ الْكِتَابِ سَرِيعَ الْحِسَابِ اهْزِمِ الأَحْزَابَ اللَّهُمَّ اهْزِمْهُمْ وَزَلْزِلْهُمْ",
   "translation_id": "Ya Allah, Yang menurunkan Kitab, Yang cepat perhitungan-Nya, kalahkanlah golongan-golongan itu. Ya Allah, kalahkanlah mereka dan goncangkanlah mereka.",
-  "tags": [
-   "waktu-sulit",
-   "keteguhan-iman"
-  ],
+  "tags": [],
   "transliteration": "Allahumma munzilal-kitaabi sarii'al-hisaab, ihzimil-ahzaab, Allahummahzimhum wa zalzilhum"
  },
  {
@@ -1499,10 +1352,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ إِنَّكَ إِنْ تَشَأْ لاَ تُعْبَدْ فِي الأَرْضِ",
   "translation_id": "Ya Allah, sesungguhnya jika Engkau berkehendak, Engkau tidak akan disembah di bumi.",
-  "tags": [
-   "waktu-sulit",
-   "keteguhan-iman"
-  ],
+  "tags": [],
   "transliteration": "Allahumma innaka in tasya' laa tu'bad fil-ardh"
  },
  {
@@ -1510,11 +1360,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ أَنْجِزْ لِي مَا وَعَدْتَنِي اللَّهُمَّ آتِ مَا وَعَدْتَنِي اللَّهُمَّ إِنْ تَهْلِكْ هَذِهِ الْعِصَابَةُ مِنْ أَهْلِ الإِسْلاَمِ لاَ تُعْبَدْ فِي الأَرْضِ",
   "translation_id": "Ya Allah, penuhilah untukku apa yang Engkau janjikan kepadaku. Ya Allah, datangkanlah apa yang Engkau janjikan kepadaku. Ya Allah, jika kelompok kaum muslimin ini binasa, Engkau tidak akan disembah lagi di bumi.",
-  "tags": [
-   "waktu-sulit",
-   "keteguhan-iman",
-   "fitnah"
-  ],
+  "tags": [],
   "transliteration": "Allahumma anjiz lii maa wa'adtanii, Allahumma aati maa wa'adtanii, Allahumma in tahlik haadzihil-'ishaabatu min ahlil-islaami laa tu'bad fil-ardh"
  },
  {
@@ -1522,11 +1368,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ إِنَّكَ تَعْلَمُ أَنْ لَيْسَ أَحَدٌ أَحَبَّ إِلَىَّ أَنْ أُجَاهِدَ فِيكَ مِنْ قَوْمٍ كَذَّبُوا رَسُولَكَ صلى الله عليه وسلم وَأَخْرَجُوهُ اللَّهُمَّ فَإِنْ كَانَ بَقِيَ مِنْ حَرْبِ قُرَيْشٍ شَىْءٌ فَأَبْقِنِي أُجَاهِدْهُمْ فِيكَ اللَّهُمَّ فَإِنِّي أَظُنُّ أَنَّكَ قَدْ وَضَعْتَ الْحَرْبَ بَيْنَنَا وَبَيْنَهُمْ فَإِنْ كُنْتَ وَضَعْتَ الْحَرْبَ بَيْنَنَا وَبَيْنَهُمْ فَافْجُرْهَا وَاجْعَلْ مَوْتِي فِيهَا",
   "translation_id": "Ya Allah, sungguh Engkau tahu bahwa tidak ada yang lebih aku cintai untuk aku perangi di jalan-Mu daripada kaum yang mendustakan Rasul-Mu dan mengusirnya. Ya Allah, jika masih tersisa sesuatu dari perang melawan Quraisy, biarkanlah aku hidup untuk memerangi mereka di jalan-Mu. Ya Allah, sungguh aku menyangka Engkau telah mengakhiri perang antara kami dan mereka; jika Engkau telah mengakhirinya, maka bukalah kembali (lukaku) dan jadikanlah kematianku di dalamnya.",
-  "tags": [
-   "keteguhan-iman",
-   "dunia-akhirat",
-   "waktu-sulit"
-  ],
+  "tags": [],
   "transliteration": "Allahumma innaka ta'lamu an laisa ahadun ahabba ilayya an ujaahida fiika min qaumin kadzdzabuu rasuulaka shallallaahu 'alaihi wa sallama wa akhrajuuh. Allahumma fa-in kaana baqiya min harbi quraisyin syai-un fa-abqinii ujaahidhum fiik. Allahumma fa-innii azhunnu annaka qad wadha'tal-harba bainanaa wa bainahum, fa-in kunta wadha'tal-harba bainanaa wa bainahum fafjur-haa waj'al mautii fiihaa"
  },
  {
@@ -1536,8 +1378,7 @@
   "translation_id": "Ya Allah, turunkanlah pertolongan-Mu.",
   "tags": [
    "waktu-sulit",
-   "keteguhan-iman",
-   "perlindungan"
+   "keteguhan-iman"
   ],
   "transliteration": "Allahumma nazzil nashrak"
  },
@@ -1547,7 +1388,6 @@
   "arabic": "رَبِّ اغْفِرْ لِقَوْمِي فَإِنَّهُمْ لاَ يَعْلَمُونَ",
   "translation_id": "Wahai Rabbku, ampunilah kaumku, karena mereka tidak mengetahui.",
   "tags": [
-   "ampunan",
    "sabar",
    "akhlak"
   ],
@@ -1559,9 +1399,7 @@
   "arabic": "تَاللَّهِ لَوْلاَ اللَّهُ مَا اهْتَدَيْنَا وَلاَ تَصَدَّقْنَا وَلاَ صَلَّيْنَا وَنَحْنُ عَنْ فَضْلِكَ مَا اسْتَغْنَيْنَا فَثَبِّتِ الأَقْدَامَ إِنْ لاَقَيْنَا وَأَنْزِلَنْ سَكِينَةً عَلَيْنَا",
   "translation_id": "Demi Allah, andai bukan karena Allah, kami tidak mendapat petunjuk, tidak bersedekah, tidak shalat. Kami tidak akan lepas dari karunia-Mu. Teguhkanlah telapak kaki jika kami bertemu (musuh), turunkanlah ketenangan atas kami.",
   "tags": [
-   "hidayah",
-   "keteguhan-iman",
-   "waktu-sulit"
+   "keteguhan-iman"
   ],
   "transliteration": "Tallaahi laulallaahu mahtadainaa, wa laa tashaddaqnaa wa laa shallainaa, wa nahnu 'an fadhlika mastaghnainaa, fa tsabbitil-aqdaama in laaqainaa, wa anzilan sakiinatan 'alainaa"
  },
@@ -1570,11 +1408,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ مَنْ وَلِيَ مِنْ أَمْرِ أُمَّتِي شَيْئًا فَشَقَّ عَلَيْهِمْ فَاشْقُقْ عَلَيْهِ وَمَنْ وَلِيَ مِنْ أَمْرِ أُمَّتِي شَيْئًا فَرَفَقَ بِهِمْ فَارْفُقْ بِهِ",
   "translation_id": "Ya Allah, barangsiapa memimpin sesuatu dari urusan umatku lalu menyusahkan mereka, maka susahkanlah ia. Barangsiapa memimpin sesuatu dari urusan umatku lalu lembut kepada mereka, maka lembutlah kepadanya.",
-  "tags": [
-   "akhlak",
-   "dunia-akhirat",
-   "waktu-sulit"
-  ],
+  "tags": [],
   "transliteration": "Allahumma man waliya min amri ummatii syai-an fasyaqqa 'alaihim fasyquq 'alaih, wa man waliya min amri ummatii syai-an farafaqa bihim farfuq bih"
  },
  {
@@ -1582,11 +1416,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ بَلِّغْ عَنَّا نَبِيَّنَا أَنَّا قَدْ لَقِينَاكَ فَرَضِينَا عَنْكَ وَرَضِيتَ عَنَّا",
   "translation_id": "Ya Allah, sampaikanlah dari kami kepada Nabi kami, bahwa kami telah menjumpai-Mu; kami ridha kepada-Mu dan Engkau ridha kepada kami.",
-  "tags": [
-   "wafat-kubur",
-   "syukur",
-   "keteguhan-iman"
-  ],
+  "tags": [],
   "transliteration": "Allahumma balligh 'annaa nabiyyanaa annaa qad laqiinaaka fa radhiinaa 'anka wa radhiita 'annaa"
  },
  {
@@ -1594,10 +1424,7 @@
   "corpus": "muslim",
   "arabic": "بِاسْمِ اللَّهِ اللَّهُمَّ تَقَبَّلْ مِنْ مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَمِنْ أُمَّةِ مُحَمَّدٍ",
   "translation_id": "Dengan nama Allah. Ya Allah, terimalah dari Muhammad, dari keluarga Muhammad, dan dari umat Muhammad.",
-  "tags": [
-   "syukur",
-   "dunia-akhirat"
-  ],
+  "tags": [],
   "transliteration": "Bismillaah, Allahumma taqabbal min Muhammadin wa aali Muhammadin wa min ummati Muhammad"
  },
  {
@@ -1606,9 +1433,7 @@
   "arabic": "اللَّهُمَّ بَارِكْ لَهُمْ فِي مَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
   "translation_id": "Ya Allah, berkahilah mereka pada apa yang Engkau rezekikan kepada mereka, ampunilah mereka, dan rahmatilah mereka.",
   "tags": [
-   "rezeki",
-   "ampunan",
-   "syukur"
+   "rezeki"
   ],
   "transliteration": "Allahumma baarik lahum fii maa razaqtahum, waghfir lahum warhamhum"
  },
@@ -1618,8 +1443,7 @@
   "arabic": "اللَّهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي وَأَسْقِ مَنْ أَسْقَانِي",
   "translation_id": "Ya Allah, berilah makan orang yang memberiku makan, dan berilah minum orang yang memberiku minum.",
   "tags": [
-   "rezeki",
-   "syukur"
+   "rezeki"
   ],
   "transliteration": "Allahumma ath'im man ath'amanii wa asqi man asqaanii"
  },
@@ -1629,8 +1453,7 @@
   "arabic": "اللَّهُمَّ بَارِكْ لَهُمَا",
   "translation_id": "Ya Allah, berkahilah keduanya.",
   "tags": [
-   "keluarga-anak",
-   "syukur"
+   "keluarga-anak"
   ],
   "transliteration": "Allahumma baarik lahumaa"
  },
@@ -1649,10 +1472,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ اغْفِرْ لِي وَاجْعَلْنِي مَعَ الرَّفِيقِ الأَعْلَى",
   "translation_id": "Ya Allah, ampunilah aku dan jadikan aku bersama Ar-Rafiq Al-A'la (para pendamping Yang Maha Tinggi).",
-  "tags": [
-   "ampunan",
-   "wafat-kubur"
-  ],
+  "tags": [],
   "transliteration": "Allahummaghfir lii waj'alnii ma'ar-rafiiqil a'laa."
  },
  {
@@ -1661,8 +1481,7 @@
   "arabic": "أَذْهِبِ الْبَاسَ رَبَّ النَّاسِ اشْفِهِ أَنْتَ الشَّافِي لاَ شِفَاءَ إِلاَّ شِفَاؤُكَ شِفَاءً لاَ يُغَادِرُ سَقَمًا",
   "translation_id": "Hilangkanlah penyakit ini, wahai Rabb manusia. Sembuhkanlah, Engkau Yang Maha Menyembuhkan, tidak ada kesembuhan kecuali kesembuhan dari-Mu, kesembuhan yang tidak meninggalkan sakit.",
   "tags": [
-   "sakit-syifa",
-   "perlindungan"
+   "sakit-syifa"
   ],
   "transliteration": "Adzhibil-ba'sa rabban-naas, isyfihi anta asy-syaafii, laa syifaa-a illaa syifaa-uk, syifaa-an laa yughaadiru saqamaa"
  },
@@ -1682,10 +1501,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَأَلْحِقْنِي بِالرَّفِيقِ",
   "translation_id": "Ya Allah, ampunilah aku, sayangilah aku, dan pertemukanlah aku dengan Ar-Rafiq (kekasih tertinggi di sisi-Mu).",
-  "tags": [
-   "wafat-kubur",
-   "ampunan"
-  ],
+  "tags": [],
   "transliteration": "Allahummaghfir lii warhamnii wa alhiqnii bir-rafiiq"
  },
  {
@@ -1693,11 +1509,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ إِنَّمَا أَنَا بَشَرٌ فَأَىُّ الْمُسْلِمِينَ لَعَنْتُهُ أَوْ سَبَبْتُهُ فَاجْعَلْهُ لَهُ زَكَاةً وَأَجْرًا",
   "translation_id": "Ya Allah, sesungguhnya aku hanyalah manusia. Muslim mana pun yang aku laknat atau aku caci, jadikanlah itu baginya sebagai penyuci dan pahala.",
-  "tags": [
-   "akhlak",
-   "ampunan",
-   "tobat"
-  ],
+  "tags": [],
   "transliteration": "Allahumma innamaa ana basyar, fa ayyul-muslimiina la'antuhu au sababtuhu faj'alhu lahu zakaatan wa ajraa"
  },
  {
@@ -1705,11 +1517,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ إِنَّمَا أَنَا بَشَرٌ فَأَيُّمَا رَجُلٍ مِنَ الْمُسْلِمِينَ سَبَبْتُهُ أَوْ لَعَنْتُهُ أَوْ جَلَدْتُهُ فَاجْعَلْهَا لَهُ زَكَاةً وَرَحْمَةً",
   "translation_id": "Ya Allah, sesungguhnya aku hanyalah manusia. Lelaki muslim mana pun yang aku caci, aku laknat, atau aku cambuk, jadikanlah itu baginya sebagai penyuci dan rahmat.",
-  "tags": [
-   "akhlak",
-   "ampunan",
-   "tobat"
-  ],
+  "tags": [],
   "transliteration": "Allahumma innamaa ana basyar, fa ayyumaa rajulin minal-muslimiina sababtuhu au la'antuhu au jaladtuhu faj'alhaa lahu zakaatan wa rahmah"
  },
  {
@@ -1717,12 +1525,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ إِنِّي أَتَّخِذُ عِنْدَكَ عَهْدًا لَنْ تُخْلِفَنِيهِ فَإِنَّمَا أَنَا بَشَرٌ فَأَىُّ الْمُؤْمِنِينَ آذَيْتُهُ شَتَمْتُهُ لَعَنْتُهُ جَلَدْتُهُ فَاجْعَلْهَا لَهُ صَلاَةً وَزَكَاةً وَقُرْبَةً تُقَرِّبُهُ بِهَا إِلَيْكَ يَوْمَ الْقِيَامَةِ",
   "translation_id": "Ya Allah, sesungguhnya aku mengambil perjanjian di sisi-Mu yang tidak akan Engkau ingkari: aku hanyalah manusia. Mukmin mana pun yang aku sakiti, aku caci, aku laknat, atau aku cambuk, jadikanlah itu baginya sebagai rahmat, penyuci, dan sarana pendekatan yang mendekatkannya kepada-Mu pada hari Kiamat.",
-  "tags": [
-   "akhlak",
-   "ampunan",
-   "dunia-akhirat",
-   "tobat"
-  ],
+  "tags": [],
   "transliteration": "Allahumma innii attakhidzu 'indaka 'ahdan lan tukhlifaniih, fa innamaa ana basyar, fa ayyul-mu'miniina aadzaituhu syatamtuhu la'antuhu jaladtuhu faj'alhaa lahu shalaatan wa zakaatan wa qurbatan tuqarribuhu bihaa ilaika yaumal-qiyaamah"
  },
  {
@@ -1743,8 +1546,7 @@
   "translation_id": "Ya Allah, hidupkanlah aku selama hidup itu lebih baik bagiku, dan wafatkanlah aku jika kematian itu lebih baik bagiku.",
   "tags": [
    "sabar",
-   "waktu-sulit",
-   "wafat-kubur"
+   "waktu-sulit"
   ],
   "transliteration": "Allahumma ahyinii maa kaanatil-hayaatu khairan lii, wa tawaffanii idzaa kaanatil-wafaatu khairan lii"
  },
@@ -1827,7 +1629,6 @@
   "tags": [
    "perlindungan",
    "fitnah",
-   "wafat-kubur",
    "hutang"
   ],
   "transliteration": "Allahumma fa-innii a'uudzu bika min fitnatin-naari wa 'adzaabin-naar, wa fitnatil-qabri wa 'adzaabil-qabr, wa min syarri fitnatil-ghinaa, wa min syarri fitnatil-faqr, wa a'uudzu bika min syarri fitnatil-masiihid-dajjaal. Allahummaghsil khathaayaaya bimaa-its-tsalji wal-barad, wa naqqi qalbii minal-khathaayaa kamaa naqqaitats-tsaubal-abyadha minad-danas, wa baa'id bainii wa baina khathaayaaya kamaa baa'adta bainal-masyriqi wal-maghrib. Allahumma fa-innii a'uudzu bika minal-kasali wal-harami wal-ma'tsami wal-maghram"
@@ -1839,7 +1640,6 @@
   "translation_id": "Ya Allah, sungguh aku berlindung kepada-Mu dari ketidakmampuan, kemalasan, sifat pengecut, ketuaan, dan kebakhilan; dan aku berlindung kepada-Mu dari azab kubur serta dari fitnah kehidupan dan kematian.",
   "tags": [
    "perlindungan",
-   "wafat-kubur",
    "akhlak"
   ],
   "transliteration": "Allahumma innii a'uudzu bika minal-'ajzi wal-kasali wal-jubni wal-harami wal-bukhli, wa a'uudzu bika min 'adzaabil-qabri wa min fitnatil-mahyaa wal-mamaat"
@@ -1851,7 +1651,6 @@
   "translation_id": "Ya Allah, sungguh aku berlindung kepada-Mu dari kebakhilan, kemalasan, usia tua yang hina, azab kubur, dan fitnah kehidupan dan kematian.",
   "tags": [
    "perlindungan",
-   "wafat-kubur",
    "akhlak"
   ],
   "transliteration": "Allahumma innii a'uudzu bika minal-bukhli wal-kasali wa ardzalil-'umuri wa 'adzaabil-qabri wa fitnatil-mahyaa wal-mamaat"
@@ -1863,7 +1662,8 @@
   "translation_id": "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari keburukan apa yang Dia ciptakan.",
   "tags": [
    "safar",
-   "perlindungan"
+   "perlindungan",
+   "pagi-petang"
   ],
   "transliteration": "A'uudzu bikalimaatillaahit-taammaati min syarri maa khalaq"
  },
@@ -1873,8 +1673,6 @@
   "arabic": "اللَّهُمَّ إِنِّي أَسْلَمْتُ وَجْهِي إِلَيْكَ وَفَوَّضْتُ أَمْرِي إِلَيْكَ وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ رَغْبَةً وَرَهْبَةً إِلَيْكَ لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",
   "translation_id": "Ya Allah, sungguh aku menyerahkan wajahku kepada-Mu, menyerahkan urusanku kepada-Mu, dan menyandarkan punggungku kepada-Mu, dengan harap dan cemas kepada-Mu. Tidak ada tempat berlindung dan tidak ada tempat menyelamatkan diri dari-Mu kecuali kepada-Mu. Aku beriman kepada Kitab-Mu yang Engkau turunkan dan kepada Nabi-Mu yang Engkau utus.",
   "tags": [
-   "pagi-petang",
-   "wafat-kubur",
    "keteguhan-iman"
   ],
   "transliteration": "Allahumma innii aslamtu wajhii ilaika, wa fawwadhtu amrii ilaika, wa alja'tu zhahrii ilaika, raghbatan wa rahbatan ilaika, laa malja'a wa laa manjaa minka illaa ilaika, aamantu bikitaabikal-ladzii anzalta wa binabiyyikal-ladzii arsalta"
@@ -1884,10 +1682,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ بِاسْمِكَ أَحْيَا وَبِاسْمِكَ أَمُوتُ",
   "translation_id": "Ya Allah, dengan nama-Mu aku hidup dan dengan nama-Mu aku mati.",
-  "tags": [
-   "pagi-petang",
-   "wafat-kubur"
-  ],
+  "tags": [],
   "transliteration": "Allahumma bismika ahyaa wa bismika amuut"
  },
  {
@@ -1907,9 +1702,7 @@
   "arabic": "اللَّهُمَّ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا لَكَ مَمَاتُهَا وَمَحْيَاهَا إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ",
   "translation_id": "Ya Allah, Engkau ciptakan jiwaku dan Engkau yang akan mewafatkannya; milik-Mu-lah kematiannya dan kehidupannya. Jika Engkau hidupkan ia, peliharalah; dan jika Engkau matikan ia, ampunilah. Ya Allah, aku memohon kepada-Mu afiat.",
   "tags": [
-   "pagi-petang",
-   "wafat-kubur",
-   "sakit-syifa"
+   "perlindungan"
   ],
   "transliteration": "Allahumma khalaqta nafsii wa anta tawaffaahaa, laka mamaatuhaa wa mahyaahaa, in ahyaitahaa fahfazh-haa wa in amattahaa faghfir lahaa. Allahumma innii as'alukal-'aafiyah"
  },
@@ -1931,9 +1724,7 @@
   "arabic": "سُبْحَانَكَ اللَّهُمَّ رَبِّي بِكَ وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ إِنْ أَمْسَكْتَ نَفْسِي فَاغْفِرْ لَهَا وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
   "translation_id": "Mahasuci Engkau, ya Allah Rabbku, dengan-Mu aku letakkan lambungku dan dengan-Mu aku angkat. Jika Engkau tahan jiwaku, ampunilah; dan jika Engkau lepaskan, peliharalah ia sebagaimana Engkau memelihara hamba-hamba-Mu yang saleh.",
   "tags": [
-   "pagi-petang",
-   "ampunan",
-   "wafat-kubur"
+   "perlindungan"
   ],
   "transliteration": "Subhaanakallaahumma rabbii, bika wadha'tu janbii wa bika arfa'uh, in amsakta nafsii faghfir lahaa, wa in arsaltahaa fahfazh-haa bimaa tahfazhu bihi 'ibaadakash-shaalihiin"
  },
@@ -1977,8 +1768,7 @@
   "arabic": "اللَّهُمَّ أَصْلِحْ لِي دِينِيَ الَّذِي هُوَ عِصْمَةُ أَمْرِي وَأَصْلِحْ لِي دُنْيَاىَ الَّتِي فِيهَا مَعَاشِي وَأَصْلِحْ لِي آخِرَتِي الَّتِي فِيهَا مَعَادِي وَاجْعَلِ الْحَيَاةَ زِيَادَةً لِي فِي كُلِّ خَيْرٍ وَاجْعَلِ الْمَوْتَ رَاحَةً لِي مِنْ كُلِّ شَرٍّ",
   "translation_id": "Ya Allah, perbaikilah bagiku agamaku yang merupakan penjaga urusanku, perbaikilah bagiku duniaku yang di dalamnya ada penghidupanku, dan perbaikilah bagiku akhiratku yang merupakan tempat kembaliku. Jadikanlah kehidupan tambahan kebaikan bagiku, dan jadikanlah kematian sebagai istirahat bagiku dari segala keburukan.",
   "tags": [
-   "dunia-akhirat",
-   "wafat-kubur"
+   "dunia-akhirat"
   ],
   "transliteration": "Allahumma ashlih lii diiniyal-ladzii huwa 'ishmatu amrii, wa ashlih lii dunyaayal-latii fiihaa ma'aasyii, wa ashlih lii aakhiratiil-latii fiihaa ma'aadii, waj'alil-hayaata ziyaadatan lii fii kulli khair, waj'alil-mawta raahatan lii min kulli syarr"
  },
@@ -2047,7 +1837,8 @@
   "tags": [
    "sabar",
    "waktu-sulit",
-   "keteguhan-iman"
+   "keteguhan-iman",
+   "fitnah"
   ],
   "transliteration": "Fashabrun jamiilun, wallaahul-musta'aanu 'alaa maa tashifuun"
  },
@@ -2057,8 +1848,7 @@
   "arabic": "نَعُوذُ بِاللَّهِ مِنْ عَذَابِ النَّارِ",
   "translation_id": "Kami berlindung kepada Allah dari azab neraka.",
   "tags": [
-   "perlindungan",
-   "waktu-sulit"
+   "perlindungan"
   ],
   "transliteration": "Na'uudzu billaahi min 'adzaabin-naar"
  },
@@ -2068,8 +1858,7 @@
   "arabic": "نَعُوذُ بِاللَّهِ مِنْ عَذَابِ الْقَبْرِ",
   "translation_id": "Kami berlindung kepada Allah dari azab kubur.",
   "tags": [
-   "perlindungan",
-   "wafat-kubur"
+   "perlindungan"
   ],
   "transliteration": "Na'uudzu billaahi min 'adzaabil qabri"
  },
@@ -2100,10 +1889,7 @@
   "corpus": "muslim",
   "arabic": "اللَّهُمَّ هَلْ بَلَّغْتُ",
   "translation_id": "Ya Allah, sudahkah aku sampaikan?",
-  "tags": [
-   "akhlak",
-   "keteguhan-iman"
-  ],
+  "tags": [],
   "transliteration": "Allahumma hal ballaghtu"
  },
  {
@@ -2112,8 +1898,7 @@
   "arabic": "أَعُوذُ بِاللَّهِ أَنْ أَكُونَ فِي نَفْسِي عَظِيمًا وَعِنْدَ اللَّهِ صَغِيرًا",
   "translation_id": "Aku berlindung kepada Allah dari menjadi besar dalam pandanganku sendiri padahal kecil di sisi Allah.",
   "tags": [
-   "akhlak",
-   "tobat"
+   "akhlak"
   ],
   "transliteration": "A'uudzu billaahi an akuuna fii nafsii 'azhiiman wa 'indallaahi shaghiiran"
  },
@@ -2136,7 +1921,6 @@
   "translation_id": "Ya Allah, aku memohon pilihan-Mu dengan ilmu-Mu, aku memohon kekuatan dari kekuasaan-Mu, dan aku memohon dari karunia-Mu yang agung. Sesungguhnya Engkau Mahakuasa sedang aku tidak berdaya, Engkau Maha Mengetahui sedang aku tidak mengetahui, dan Engkau Maha Mengetahui perkara-perkara gaib. Ya Allah, jika Engkau mengetahui bahwa perkara ini baik bagiku dalam agamaku, kehidupanku, dan akibat urusanku — cepat maupun lambatnya — maka takdirkanlah untukku, mudahkanlah bagiku, kemudian berkahilah aku di dalamnya. Dan jika Engkau mengetahui bahwa perkara ini buruk bagiku dalam agamaku, kehidupanku, dan akibat urusanku — cepat maupun lambatnya — maka palingkanlah ia dariku dan palingkanlah aku darinya, takdirkanlah kebaikan untukku di mana pun berada, kemudian jadikanlah aku ridha dengannya.",
   "tags": [
    "hidayah",
-   "waktu-sulit",
    "dunia-akhirat"
   ],
   "transliteration": "Allahumma innii astakhiiruka bi'ilmika, wa astaqdiruka biqudratika, wa as'aluka min fadhlikal-'azhiim, fa innaka taqdiru wa laa aqdiru, wa ta'lamu wa laa a'lamu, wa anta 'allaamul-ghuyuub. Allahumma in kunta ta'lamu anna haadzal-amra khairun lii fii diinii wa ma'aasyii wa 'aaqibati amrii, au qaala: 'aajili amrii wa aajilihi, faqdurhu lii wa yassirhu lii, tsumma baarik lii fiihi. Wa in kunta ta'lamu anna haadzal-amra syarrun lii fii diinii wa ma'aasyii wa 'aaqibati amrii, au qaala: 'aajili amrii wa aajilihi, fashrifhu 'annii washrifnii 'anhu, waqdur liyal-khaira haitsu kaana, tsumma ardhinii bihi"
@@ -2147,8 +1931,7 @@
   "arabic": "اللَّهُمَّ لَكَ الْحَمْدُ أَنْتَ كَسَوْتَنِيهِ، أَسْأَلُكَ خَيْرَهُ وَخَيْرَ مَا صُنِعَ لَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّهِ وَشَرِّ مَا صُنِعَ لَهُ",
   "translation_id": "Ya Allah, bagi-Mu segala puji, Engkaulah yang telah memberikannya kepadaku untuk kupakai. Aku memohon kepada-Mu kebaikannya dan kebaikan tujuan ia dibuat, dan aku berlindung kepada-Mu dari keburukannya dan keburukan tujuan ia dibuat.",
   "tags": [
-   "syukur",
-   "perlindungan"
+   "syukur"
   ],
   "transliteration": "Allahumma lakal-hamdu anta kasawtaniihi, as'aluka khairahu wa khaira maa shuni'a lahu, wa a'uudzu bika min syarrihi wa syarri maa shuni'a lahu"
  },
@@ -2168,10 +1951,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا",
   "translation_id": "Ya Allah, dengan nama-Mu aku mati dan aku hidup.",
-  "tags": [
-   "wafat-kubur",
-   "pagi-petang"
-  ],
+  "tags": [],
   "transliteration": "Allahumma bismika amuutu wa ahyaa"
  },
  {
@@ -2204,7 +1984,8 @@
   "tags": [
    "hidayah",
    "keteguhan-iman",
-   "dunia-akhirat"
+   "dunia-akhirat",
+   "waktu-sulit"
   ],
   "transliteration": "Allahummaqsim lanaa min khasyyatika maa tahuulu bihi bainanaa wa baina ma'aashiika, wa min thaa'atika maa tuballighunaa bihi jannataka, wa minal-yaqiini maa tuhawwinu bihi 'alainaa mashaa'ibad-dunyaa. Allahumma matti'naa bi'asmaa'inaa wa abshaarinaa wa quwwatinaa maa ahyaitanaa, waj'alhul-waaritsa minnaa, waj'al tsa'ranaa 'alaa man zhalamanaa, wanshurnaa 'alaa man 'aadaanaa, wa laa taj'al mushiibatanaa fii diininaa, wa laa taj'alid-dunyaa akbara hamminaa, wa laa mablagha 'ilminaa, wa laa tusallith 'alainaa man laa yarhamunaa"
  },
@@ -2254,10 +2035,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ أَعِنِّي عَلَى غَمَرَاتِ الْمَوْتِ وَسَكَرَاتِ الْمَوْتِ",
   "translation_id": "Ya Allah, tolonglah aku menghadapi kepedihan maut dan sakaratul maut.",
-  "tags": [
-   "wafat-kubur",
-   "waktu-sulit"
-  ],
+  "tags": [],
   "transliteration": "Allahumma a'innii 'alaa ghamaraatil-mawti wa sakaraatil-mawti"
  },
  {
@@ -2266,9 +2044,7 @@
   "arabic": "اللَّهُمَّ اغْفِرْ لِأَبِي سَلَمَةَ، وَارْفَعْ دَرَجَتَهُ فِي الْمَهْدِيِّينَ، وَاخْلُفْهُ فِي عَقِبِهِ فِي الْغَابِرِينَ، وَاغْفِرْ لَنَا وَلَهُ يَا رَبَّ الْعَالَمِينَ، وَافْسَحْ لَهُ فِي قَبْرِهِ، وَنَوِّرْ لَهُ فِيهِ",
   "translation_id": "Ya Allah, ampunilah Abu Salamah, angkatlah derajatnya di antara orang-orang yang mendapat petunjuk, gantikanlah kedudukannya pada keturunannya yang tertinggal, ampunilah kami dan dia, wahai Rabb semesta alam, lapangkanlah kuburnya, dan terangilah baginya di dalamnya.",
   "tags": [
-   "wafat-kubur",
-   "ampunan",
-   "dunia-akhirat"
+   "wafat-kubur"
   ],
   "transliteration": "Allahummaghfir li abii salamah, warfa' darajatahu fil-mahdiyyiin, wakhlufhu fii 'aqibihi fil-ghaabiriin, waghfir lanaa wa lahu yaa rabbal-'aalamiin, wafsah lahu fii qabrihi, wa nawwir lahu fiihi"
  },
@@ -2278,9 +2054,7 @@
   "arabic": "اللَّهُمَّ اغْفِرْ لِي وَلَهُ، وَأَعْقِبْنِي مِنْهُ عُقْبَةً حَسَنَةً",
   "translation_id": "Ya Allah, ampunilah aku dan dia, dan gantikanlah untukku pengganti yang baik darinya.",
   "tags": [
-   "ampunan",
-   "wafat-kubur",
-   "sabar"
+   "wafat-kubur"
   ],
   "transliteration": "Allahummaghfir lii wa lahu, wa a'qibnii minhu 'uqbatan hasanah"
  },
@@ -2302,9 +2076,7 @@
   "arabic": "اللَّهُمَّ اغْفِرْ لَهُ، وَارْحَمْهُ، وَعَافِهِ، وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ وَنَقِّهِ مِنَ الْخَطَايَا، كَمَا نَقَّيْتَ الثَّوْبَ الْأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ، وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ، وَزَوْجًا خَيْرًا مِنْ زَوْجِهِ، وَأَدْخِلْهُ الْجَنَّةَ، وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ، وَمِنْ عَذَابِ النَّارِ",
   "translation_id": "Ya Allah, ampunilah dia, rahmatilah dia, maafkanlah dia, muliakanlah tempat kembalinya, luaskanlah kuburnya, cucilah dia dengan air, salju, dan embun, bersihkanlah dia dari dosa-dosa sebagaimana kain putih dibersihkan dari kotoran, gantikanlah baginya rumah yang lebih baik dari rumahnya, keluarga yang lebih baik dari keluarganya, pasangan yang lebih baik dari pasangannya, masukkanlah dia ke surga, dan lindungilah dia dari siksa kubur dan siksa neraka.",
   "tags": [
-   "wafat-kubur",
-   "ampunan",
-   "dunia-akhirat"
+   "wafat-kubur"
   ],
   "transliteration": "Allahummaghfir lahu, warhamhu, wa 'aafihi, wa'fu 'anhu, wa akrim nuzulahu, wa wassi' mudkhalahu, waghsilhu bilmaa'i wats-tsalji wal-baradi, wa naqqihi minal-khathaayaa kamaa naqqaitats-tsawbal-abyadha minad-danasi, wa abdilhu daaran khairan min daarihi, wa ahlan khairan min ahlihi, wa zawjan khairan min zawjihi, wa adkhilhul-jannata, wa a'idzhu min 'adzaabil-qabri wa min 'adzaabin-naar"
  },
@@ -2326,9 +2098,7 @@
   "arabic": "اللَّهُمَّ أَنْتَ رَبُّهَا، وَأَنْتَ خَلَقْتَهَا، وَأَنْتَ هَدَيْتَهَا لِلْإِسْلَامِ، وَأَنْتَ قَبَضْتَ رُوحَهَا، وَأَنْتَ أَعْلَمُ بِسِرِّهَا وَعَلَانِيَتِهَا، جِئْنَاكَ شُفَعَاءَ لَهُ، فَاغْفِرْ لَهُ",
   "translation_id": "Ya Allah, Engkau adalah Rabbnya, Engkau yang menciptakannya, Engkau yang memberinya petunjuk kepada Islam, Engkau yang mencabut ruhnya, dan Engkau lebih tahu tentang yang tersembunyi maupun yang tampak darinya. Kami datang kepada-Mu sebagai pemberi syafaat baginya, maka ampunilah dia.",
   "tags": [
-   "wafat-kubur",
-   "ampunan",
-   "hidayah"
+   "wafat-kubur"
   ],
   "transliteration": "Allahumma anta rabbuhaa, wa anta khalaqtahaa, wa anta hadaitahaa lil-islaam, wa anta qabadhta ruuhahaa, wa anta a'lamu bisirrihaa wa 'alaaniyatihaa, ji'naaka syufa'aa'a lahu, faghfir lahu"
  },
@@ -2338,9 +2108,7 @@
   "arabic": "اللَّهُمَّ إِنَّ فُلَانَ ابْنَ فُلَانٍ فِي ذِمَّتِكَ وَحَبْلِ جِوَارِكَ، فَقِهِ فِتْنَةَ الْقَبْرِ، وَعَذَابَ النَّارِ، وَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَمْدِ؛ اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
   "translation_id": "Ya Allah, sesungguhnya fulan bin fulan berada dalam jaminan-Mu dan tali perlindungan-Mu, maka lindungilah dia dari fitnah kubur dan siksa neraka. Engkaulah yang berhak dipuji dan menepati janji. Ya Allah, ampunilah dan rahmatilah dia, sesungguhnya Engkau Maha Pengampun lagi Maha Penyayang.",
   "tags": [
-   "wafat-kubur",
-   "perlindungan",
-   "ampunan"
+   "wafat-kubur"
   ],
   "transliteration": "Allahumma inna fulaana ibna fulaanin fii dzimmatika wa habli jiwaarika, faqihi fitnatal-qabri, wa 'adzaaban-naari, wa anta ahlul-wafaa'i wal-hamdi. Allahummaghfir lahu warhamhu, innaka antal-ghafuurur-rahiim"
  },
@@ -2349,10 +2117,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ بَارِكْ لِأُمَّتِي فِي بُكُورِهَا",
   "translation_id": "Ya Allah, berkahilah umatku pada waktu paginya.",
-  "tags": [
-   "rezeki",
-   "pagi-petang"
-  ],
+  "tags": [],
   "transliteration": "Allahumma baarik li ummatii fii bukuurihaa"
  },
  {
@@ -2362,8 +2127,7 @@
   "translation_id": "Maha Suci Allah yang telah menundukkan ini untuk kami padahal kami sebelumnya tidak mampu menguasainya, dan sesungguhnya kami akan kembali kepada Rabb kami. Ya Allah, kami memohon kepada-Mu dalam perjalanan kami ini kebaikan dan takwa, serta amal yang Engkau ridhai. Ya Allah, mudahkanlah perjalanan kami ini dan dekatkanlah jaraknya bagi kami. Ya Allah, Engkaulah teman dalam perjalanan dan pelindung bagi keluarga yang ditinggalkan. Ya Allah, aku berlindung kepada-Mu dari kesulitan perjalanan, pemandangan yang menyedihkan, dan kepulangan yang buruk pada harta, keluarga, dan anak.",
   "tags": [
    "safar",
-   "perlindungan",
-   "keluarga-anak"
+   "perlindungan"
   ],
   "transliteration": "Subhaanal-ladzii sakhkhara lanaa haadzaa wa maa kunnaa lahu muqriniin, wa innaa ilaa rabbinaa lamunqalibuun. Allahumma innaa nas'aluka fii safarinaa haadzal-birra wat-taqwaa, wa minal-'amali maa tardhaa. Allahumma hawwin 'alainaa safaranaa haadzaa wathwi 'annaa bu'dahu. Allahumma antash-shaahibu fis-safari wal-khaliifatu fil-ahli. Allahumma innii a'uudzu bika min wa'tsaa'is-safari, wa ka'aabatil-manzhari, wa suu'il-munqalabi fil-ahli wal-maali wal-walad"
  },
@@ -2386,7 +2150,8 @@
   "tags": [
    "tobat",
    "ampunan",
-   "keteguhan-iman"
+   "keteguhan-iman",
+   "safar"
   ],
   "transliteration": "Subhaanaka innii zhalamtu nafsii, faghfir lii, fa innahu laa yaghfirudz-dzunuuba illaa anta"
  },
@@ -2428,9 +2193,7 @@
   "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
   "translation_id": "Katakanlah: aku berlindung kepada Rabb yang menguasai waktu subuh.",
   "tags": [
-   "perlindungan",
-   "pagi-petang",
-   "fitnah"
+   "perlindungan"
   ],
   "transliteration": "Qul a'uudzu birabbil falaq"
  },
@@ -2440,8 +2203,7 @@
   "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
   "translation_id": "Katakanlah: aku berlindung kepada Rabb yang memelihara dan menguasai manusia.",
   "tags": [
-   "perlindungan",
-   "fitnah"
+   "perlindungan"
   ],
   "transliteration": "Qul a'uudzu birabbin-naas"
  },
@@ -2451,8 +2213,7 @@
   "arabic": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
   "translation_id": "Aku bersaksi bahwa tidak ada tuhan yang berhak disembah selain Allah, Yang Maha Esa, tidak ada sekutu bagi-Nya, dan aku bersaksi bahwa Muhammad adalah hamba dan utusan-Nya.",
   "tags": [
-   "keteguhan-iman",
-   "tobat"
+   "keteguhan-iman"
   ],
   "transliteration": "Asyhadu allaa ilaaha illallaah, wahdahu laa syariika lah, wa asyhadu anna Muhammadan 'abduhu wa rasuuluh"
  },
@@ -2495,8 +2256,7 @@
   "arabic": "اللَّهُمَّ أَهِلَّهُ عَلَيْنَا بِالْأَمْنِ وَالْإِيمَانِ وَالسَّلَامَةِ وَالْإِسْلَامِ، رَبِّي وَرَبُّكَ اللَّهُ، هِلَالُ رُشْدٍ وَخَيْرٍ",
   "translation_id": "Ya Allah, tampakkanlah bulan ini kepada kami dengan membawa keamanan dan iman, keselamatan dan Islam. Wahai bulan, Rabbku dan Rabbmu adalah Allah. Ini adalah bulan petunjuk dan kebaikan.",
   "tags": [
-   "keteguhan-iman",
-   "syukur"
+   "keteguhan-iman"
   ],
   "transliteration": "Allahumma ahillahu 'alainaa bil-amni wal-iimaani was-salaamati wal-islaam, rabbii wa rabbukallah, hilaalu rusydin wa khair"
  },
@@ -2505,11 +2265,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ مُنْزِلَ الْكِتَابِ وَمُجْرِيَ السَّحَابِ، وَهَازِمَ الْأَحْزَابِ اهْزِمْهُمْ وَانْصُرْنَا عَلَيْهِمْ",
   "translation_id": "Ya Allah, Yang menurunkan Kitab, Yang menjalankan awan, dan Yang mengalahkan pasukan sekutu, kalahkanlah mereka dan tolonglah kami atas mereka.",
-  "tags": [
-   "perlindungan",
-   "waktu-sulit",
-   "keteguhan-iman"
-  ],
+  "tags": [],
   "transliteration": "Allahumma munzilal-kitaab, wa mujriyas-sahaab, wa haazimal-ahzaab, ihzimhum wanshurnaa 'alaihim"
  },
  {
@@ -2517,10 +2273,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ أَنْتَ عَضُدِي وَنَصِيرِي، بِكَ أَحُولُ وَبِكَ أَجُولُ وَبِكَ أَصُولُ، وَبِكَ أُقَاتِلُ",
   "translation_id": "Ya Allah, Engkaulah penopang dan penolongku, dengan-Mu aku bergerak, dengan-Mu aku berputar menyerang, dan dengan-Mu aku berperang.",
-  "tags": [
-   "keteguhan-iman",
-   "perlindungan"
-  ],
+  "tags": [],
   "transliteration": "Allahumma anta 'adhudii wa nashiirii, bika ahuulu wa bika ajuulu wa bika ashuulu, wa bika uqaatil"
  },
  {
@@ -2551,8 +2304,7 @@
   "arabic": "قُولُوا‏:‏ اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ، وَعَلَى أَزْوَاجِهِ وَذُرِّيَّتِهِ، كَمَا صَلَّيْتَ عَلَى آلِ إِبْرَاهِيمَ، وَبَارِكْ عَلَى مُحَمَّدٍ، وَعَلَى أَزْوَاجِهِ وَذُرِّيَّتِهِ، كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ، إِنَّكَ حَمِيدٌ مَجِيدٌ",
   "translation_id": "Ucapkanlah: Ya Allah, limpahkanlah shalawat kepada Muhammad, istri-istrinya, dan keturunannya sebagaimana Engkau telah melimpahkan shalawat kepada keluarga Ibrahim, dan berkahilah Muhammad, istri-istrinya, dan keturunannya sebagaimana Engkau telah memberkahi keluarga Ibrahim, sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.",
   "tags": [
-   "akhlak",
-   "keluarga-anak"
+   "akhlak"
   ],
   "transliteration": "Quuluu: Allahumma shalli 'alaa muhammad, wa 'alaa azwaajihii wa dzurriyyatih, kamaa shallaita 'alaa aali ibraahiim, wa baarik 'alaa muhammad, wa 'alaa azwaajihii wa dzurriyyatih, kamaa baarakta 'alaa ibraahiim, innaka hamiidun majiid"
  },
@@ -2585,8 +2337,7 @@
   "arabic": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
   "translation_id": "Ya Allah, Engkaulah As-Salam (Sumber Keselamatan), dan dari-Mu keselamatan itu berasal. Maha Berkah Engkau, wahai Pemilik keagungan dan kemuliaan.",
   "tags": [
-   "perlindungan",
-   "syukur"
+   "keteguhan-iman"
   ],
   "transliteration": "Allahumma antas-salaam, wa minkas-salaam, tabaarakta yaa dzal jalaali wal-ikraam"
  },
@@ -2619,8 +2370,7 @@
   "translation_id": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari sifat pengecut dan kikir, aku berlindung kepada-Mu dari dikembalikan ke usia yang paling lemah (pikun), aku berlindung kepada-Mu dari fitnah dunia, dan aku berlindung kepada-Mu dari fitnah kubur.",
   "tags": [
    "perlindungan",
-   "fitnah",
-   "wafat-kubur"
+   "fitnah"
   ],
   "transliteration": "Allahumma innii a'uudzu bika minal-jubni wal-bukhli, wa a'uudzu bika min an uradda ilaa ardzalil-'umuri, wa a'uudzu bika min fitnatid-dunyaa, wa a'uudzu bika min fitnatil-qabri"
  },
@@ -2642,8 +2392,7 @@
   "translation_id": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari siksa Jahannam, dari siksa kubur, dari fitnah kehidupan dan kematian, dan dari kejahatan fitnah Al-Masih Ad-Dajjal.",
   "tags": [
    "perlindungan",
-   "fitnah",
-   "wafat-kubur"
+   "fitnah"
   ],
   "transliteration": "Allahumma innii a'uudzu bika min 'adzaabi jahannam, wa min 'adzaabil-qabri wa min fitnatil-mahyaa wal-mamaati, wa min syarri fitnatil-masiihid-dajjaal"
  },
@@ -2696,10 +2445,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
   "translation_id": "Dengan nama-Mu ya Allah, aku mati dan aku hidup.",
-  "tags": [
-   "pagi-petang",
-   "wafat-kubur"
-  ],
+  "tags": [],
   "transliteration": "Bismika Allahumma amuutu wa ahyaa"
  },
  {
@@ -2762,10 +2508,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "بِاسْمِكَ اللَّهُمَّ أَحْيَا وَأَمُوتُ",
   "translation_id": "Dengan nama-Mu ya Allah, aku hidup dan aku mati.",
-  "tags": [
-   "pagi-petang",
-   "wafat-kubur"
-  ],
+  "tags": [],
   "transliteration": "Bismika Allahumma ahyaa wa amuutu"
  },
  {
@@ -2785,9 +2528,7 @@
   "arabic": "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ رَغْبَةً وَرَهْبَةً إِلَيْكَ لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",
   "translation_id": "Ya Allah, aku serahkan jiwaku kepada-Mu, aku hadapkan wajahku kepada-Mu, aku pasrahkan urusanku kepada-Mu, dan aku sandarkan punggungku kepada-Mu, karena mengharap dan takut kepada-Mu. Tidak ada tempat berlindung dan tempat menyelamatkan diri dari-Mu kecuali kepada-Mu. Aku beriman kepada Kitab-Mu yang telah Engkau turunkan, dan kepada Nabi-Mu yang telah Engkau utus.",
   "tags": [
-   "pagi-petang",
-   "keteguhan-iman",
-   "wafat-kubur"
+   "keteguhan-iman"
   ],
   "transliteration": "Allahumma aslamtu nafsii ilaika, wa wajjahtu wajhii ilaika, wa fawwadhtu amrii ilaika, wa alja'tu zhahrii ilaika, raghbatan wa rahbatan ilaika, laa malja'a wa laa manjaa minka illaa ilaika, aamantu bikitaabikal-ladzii anzalta, wa binabiyyikal-ladzii arsalta"
  },
@@ -2797,8 +2538,7 @@
   "arabic": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
   "translation_id": "Ya Allah, lindungilah aku dari siksa-Mu pada hari Engkau membangkitkan hamba-hamba-Mu.",
   "tags": [
-   "perlindungan",
-   "wafat-kubur"
+   "perlindungan"
   ],
   "transliteration": "Allahumma qinii 'adzaabaka yauma tab'atsu 'ibaadak"
  },
@@ -2845,7 +2585,6 @@
   "translation_id": "Ya Allah, perbaikilah agamaku yang menjadi pelindung urusanku, perbaikilah duniaku yang menjadi tempat kehidupanku, perbaikilah akhiratku yang menjadi tempat kembaliku, jadikanlah hidup ini tambahan kebaikan bagiku, dan jadikanlah kematian sebagai istirahat bagiku dari segala keburukan.",
   "tags": [
    "dunia-akhirat",
-   "wafat-kubur",
    "akhlak"
   ],
   "transliteration": "Allahumma ashlih lii diinial-ladzii huwa 'ishmatu amrii, wa ashlih lii dunyaayal-latii fiihaa ma'aasyii, wa ashlih lii aakhiratial-latii fiihaa ma'aadii, waj'alil-hayaata ziyaadatan lii fii kulli khair, waj'alil-mauta raahatan lii min kulli syarr"
@@ -2879,7 +2618,6 @@
   "translation_id": "Ya Allah, aku berlindung kepada-Mu dari sifat lemah, malas, penakut, pikun, dan kikir. Aku berlindung kepada-Mu dari siksa kubur, dan aku berlindung kepada-Mu dari fitnah kehidupan dan kematian.",
   "tags": [
    "perlindungan",
-   "wafat-kubur",
    "fitnah",
    "akhlak"
   ],
@@ -2902,9 +2640,7 @@
   "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ",
   "translation_id": "Ya Allah, aku berlindung kepada-Mu dari hilangnya nikmat-Mu, berubahnya keselamatan yang Engkau berikan, datangnya azab-Mu secara tiba-tiba, dan dari segala murka-Mu.",
   "tags": [
-   "perlindungan",
-   "sakit-syifa",
-   "waktu-sulit"
+   "perlindungan"
   ],
   "transliteration": "Allahumma innii a'uudzu bika min zawaali ni'matika, wa tahawwuli 'aafiyatika, wa fujaa'ati niqmatika, wa jamii'i sakhathika"
  },
@@ -2916,8 +2652,7 @@
   "tags": [
    "perlindungan",
    "ilmu",
-   "keteguhan-iman",
-   "wafat-kubur"
+   "keteguhan-iman"
   ],
   "transliteration": "Allahumma innii a'uudzu bika minal-'ajzi wal-kasali, wal-bukhli wal-harami, wa 'adzaabil-qabri, Allahumma aati nafsii taqwaahaa, wa zakkihaa anta khairu man zakkaahaa, anta waliyyuhaa wa maulaahaa, Allahumma innii a'uudzu bika min 'ilmin laa yanfa', wa min qalbin laa yakhsya', wa min nafsin laa tasyba', wa min da'watin laa yustajaabu lahaa"
  },
@@ -3030,7 +2765,6 @@
   "translation_id": "Ya Allah, sesungguhnya aku memohon kepada-Mu kebaikan yang diminta oleh Nabi-Mu Muhammad shallallahu alaihi wa sallam, dan aku berlindung kepada-Mu dari keburukan yang beliau mohon perlindungan darinya. Engkaulah tempat memohon pertolongan, dan kepada-Mu-lah penyampaian permohonan ini, tiada daya dan kekuatan kecuali dengan pertolongan Allah.",
   "tags": [
    "perlindungan",
-   "rezeki",
    "keteguhan-iman"
   ],
   "transliteration": "Allahumma innii as'aluka min khairi maa sa'alaka minhu nabiyyuka muhammadun shallallahu 'alaihi wa sallam, wa a'uudzu bika min syarri masta'aadza minhu nabiyyuka muhammadun shallallahu 'alaihi wa sallam, wa antal-musta'aan, wa 'alaikal-balaagh, wa laa haula wa laa quwwata illaa billah"
@@ -3052,10 +2786,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ إِنْ كَانَ عَبْدُكَ هَذَا كَاذِبًا، قَامَ رِيَاءً، وَسُمْعَةً، فَأَطِلْ عُمْرَهُ، وَأَطِلْ فَقْرَهُ، وَعَرِّضْهُ لِلْفِتَنِ",
   "translation_id": "Ya Allah, jika hamba-Mu ini berdusta, berdiri karena riya dan ingin dipuji, maka panjangkanlah umurnya, panjangkanlah kefakirannya, dan hadapkanlah ia pada berbagai fitnah.",
-  "tags": [
-   "fitnah",
-   "waktu-sulit"
-  ],
+  "tags": [],
   "transliteration": "Allahumma in kaana 'abduka haadzaa kaadziban, qaama riyaa'an, wa sum'ah, fa athil 'umrahu, wa athil faqrahu, wa 'arridh-hu lil-fitan"
  },
  {
@@ -3063,10 +2794,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ إِنْ كَانَتْ كَاذِبَةً، فَأَعْمِ بَصَرَهَا، وَاقْتُلْهَا فِي أَرْضِهَا",
   "translation_id": "Ya Allah, jika ia berdusta, maka butakanlah penglihatannya, dan matikanlah ia di tanahnya sendiri.",
-  "tags": [
-   "fitnah",
-   "waktu-sulit"
-  ],
+  "tags": [],
   "transliteration": "Allahumma in kaanat kaadzibah, fa a'mi basharahaa, waqtulhaa fii ardhihaa"
  },
  {
@@ -3074,10 +2802,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ أَخْبِرْ عَنَّا نَبِيَّكَ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
   "translation_id": "Ya Allah, kabarkanlah kepada Nabi-Mu tentang keadaan kami.",
-  "tags": [
-   "keteguhan-iman",
-   "waktu-sulit"
-  ],
+  "tags": [],
   "transliteration": "Allahumma akhbir 'annaa nabiyyaka shallallaahu 'alaihi wa sallam"
  },
  {
@@ -3085,10 +2810,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ أَحْصِهِمْ عَدَدًا، وَاقْتُلْهُمْ بَدَدًا، وَلَا تُبْقِ مِنْهُمْ أَحَدًا",
   "translation_id": "Ya Allah, hitunglah jumlah mereka, binasakanlah mereka satu per satu, dan jangan biarkan seorang pun dari mereka tersisa.",
-  "tags": [
-   "fitnah",
-   "waktu-sulit"
-  ],
+  "tags": [],
   "transliteration": "Allahummahshihim 'adadaa, waqtulhum badadaa, wa laa tubqi minhum ahadaa"
  },
  {
@@ -3109,8 +2831,7 @@
   "arabic": "اللَّهُمَّ إِنَّا نَسْأَلُكَ مِنْ خَيْرِ هَذِهِ الرِّيحِ وَخَيْرِ مَا فِيهَا وَخَيْرِ مَا أُمِرَتْ بِهِ، وَنَعُوذُ بِكَ مِنْ شَرِّ هَذِهِ الرِّيحِ وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُمِرَتْ بِهِ",
   "translation_id": "Ya Allah, sesungguhnya kami memohon kepada-Mu kebaikan angin ini, kebaikan yang ada padanya, dan kebaikan yang diperintahkan padanya. Dan kami berlindung kepada-Mu dari keburukan angin ini, keburukan yang ada padanya, dan keburukan yang diperintahkan padanya.",
   "tags": [
-   "perlindungan",
-   "safar"
+   "perlindungan"
   ],
   "transliteration": "Allahumma innaa nas'aluka min khairi haadzihir-riihi wa khairi maa fiihaa wa khairi maa umirat bihi, wa na'uudzu bika min syarri haadzihir-riihi wa syarri maa fiihaa wa syarri maa umirat bihi"
  },
@@ -3120,8 +2841,7 @@
   "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا، وَخَيْرَ مَا فِيهَا، وَخَيْرَ مَا أُرْسِلَتْ بِهِ، وَأَعُوذُ بِكَ مِنْ شَرِّهَا، وَشَرِّ مَا فِيهَا، وَشَرِّ مَا أُرْسِلَتْ بِهِ",
   "translation_id": "Ya Allah, sesungguhnya aku memohon kepada-Mu kebaikannya, kebaikan yang ada padanya, dan kebaikan yang ia diutus untuk membawanya. Dan aku berlindung kepada-Mu dari keburukannya, keburukan yang ada padanya, dan keburukan yang ia diutus untuk membawanya.",
   "tags": [
-   "perlindungan",
-   "safar"
+   "perlindungan"
   ],
   "transliteration": "Allahumma innii as'aluka khairahaa, wa khaira maa fiihaa, wa khaira maa ursilat bihi, wa a'uudzu bika min syarrihaa, wa syarri maa fiihaa, wa syarri maa ursilat bihi"
  },
@@ -3132,7 +2852,6 @@
   "translation_id": "Tidak ada tuhan yang berhak disembah selain Allah, Yang Maha Esa, tidak ada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya segala puji, dan Dia Mahakuasa atas segala sesuatu. Ya Allah, tidak ada yang dapat mencegah apa yang Engkau berikan, dan tidak ada yang dapat memberi apa yang Engkau cegah, dan kedudukan seseorang tidak bermanfaat baginya di hadapan-Mu.",
   "tags": [
    "rezeki",
-   "tobat",
    "akhlak"
   ],
   "transliteration": "Laa ilaaha illallaahu wahdahu laa syariika lahu, lahul-mulku wa lahul-hamdu wa huwa 'alaa kulli syai'in qadiir, Allahumma laa maani'a limaa a'thaita, wa laa mu'thiya limaa mana'ta, wa laa yanfa'u dzal-jaddi minkal-jadd"
@@ -3142,10 +2861,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ لَكَ الْحَمْدُ عَلَى سَارِقٍ ، وَعَلَى زَانِيَةٍ، وَعَلَى غَنِيٍّ",
   "translation_id": "Ya Allah, segala puji bagi-Mu atas sedekah yang jatuh ke tangan pencuri, pezina, dan orang kaya.",
-  "tags": [
-   "syukur",
-   "tobat"
-  ],
+  "tags": [],
   "transliteration": "Allahumma lakal-hamdu 'alaa saariq, wa 'alaa zaaniyah, wa 'alaa ghaniyy"
  },
  {
@@ -3155,8 +2871,7 @@
   "translation_id": "Ya Allah, berkahilah untuk mereka daging dan air ini.",
   "tags": [
    "rezeki",
-   "keluarga-anak",
-   "syukur"
+   "keluarga-anak"
   ],
   "transliteration": "Allahumma baarik lahum fil-lahmi wal-maa'"
  },
@@ -3166,9 +2881,7 @@
   "arabic": "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",
   "translation_id": "Ya Tuhan kami, terimalah amal dari kami. Sesungguhnya Engkaulah Yang Maha Mendengar lagi Maha Mengetahui.",
   "tags": [
-   "ilmu",
-   "akhlak",
-   "tobat"
+   "akhlak"
   ],
   "transliteration": "Rabbanaa taqabbal minnaa, innaka antas-samii'ul 'aliim"
  },
@@ -3201,8 +2914,7 @@
   "arabic": "اللَّهُمَّ أَنْتَ السَّلَامُ، وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
   "translation_id": "Ya Allah, Engkaulah As-Salam (Yang Mahasejahtera), dan dari-Mu kesejahteraan itu berasal. Mahasuci Engkau, wahai Pemilik keagungan dan kemuliaan.",
   "tags": [
-   "keteguhan-iman",
-   "pagi-petang"
+   "keteguhan-iman"
   ],
   "transliteration": "Allahumma antas-salaam, wa minkas-salaam, tabaarakta yaa dzal jalaali wal-ikraam"
  },
@@ -3213,8 +2925,7 @@
   "translation_id": "Aku memohon ampun kepada Allah, aku memohon ampun kepada Allah.",
   "tags": [
    "ampunan",
-   "tobat",
-   "pagi-petang"
+   "tobat"
   ],
   "transliteration": "Astaghfirullaah, astaghfirullaah"
  },
@@ -3234,10 +2945,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ أَمْضِ لِأَصْحَابِى هِجْرَتَهُمْ، وَلَا تَرُدَّهُمْ عَلَى أَعْقَابِهِمْ",
   "translation_id": "Ya Allah, sempurnakanlah hijrah para sahabatku, dan janganlah Engkau kembalikan mereka mundur ke belakang.",
-  "tags": [
-   "keteguhan-iman",
-   "hidayah"
-  ],
+  "tags": [],
   "transliteration": "Allahumma amdhi li-ash-haabii hijratahum, wa laa turaddahum 'alaa a'qaabihim"
  },
  {
@@ -3246,9 +2954,7 @@
   "arabic": "اللَّهُمَّ إِنْ كُنْتُ فَعَلْتُ ذَلِكَ ابْتِغَاءَ وَجْهِكَ فَفَرِّجْ عَنَّا مَا نَحْنُ فِيهِ مِنْ هَذِهِ الصَّخْرَةِ",
   "translation_id": "Ya Allah, jika aku melakukan hal itu semata mengharap wajah-Mu, maka bebaskanlah kami dari kesulitan yang kami alami ini.",
   "tags": [
-   "waktu-sulit",
-   "sabar",
-   "tobat"
+   "waktu-sulit"
   ],
   "transliteration": "Allahumma in kuntu fa'altu dzaalikabtighaa-a wajhika fafarrij 'annaa maa nahnu fiihi min haadzihish-shakhrah"
  },
@@ -3258,7 +2964,6 @@
   "arabic": "اللَّهُمَّ اغْفِرْ لِقَوْمِى فَإِنَّهُمْ لَا يَعْلَمُونَ",
   "translation_id": "Ya Allah, ampunilah kaumku, karena sesungguhnya mereka tidak mengetahui.",
   "tags": [
-   "ampunan",
    "sabar",
    "akhlak"
   ],
@@ -3271,7 +2976,8 @@
   "translation_id": "Aku berlindung kepada Allah dari setan yang terkutuk.",
   "tags": [
    "perlindungan",
-   "akhlak"
+   "akhlak",
+   "sabar"
   ],
   "transliteration": "A'uudzu billaahi minasy-syaithaanir-rajiim"
  },
@@ -3280,11 +2986,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ مُنْزِلَ الْكِتَابِ وَمُجْرِيَ السَّحَابِ ، وَهَازِمَ الْأَحْزَابِ، اهْزِمْهُمْ وَانْصُرْنَا عَلَيْهِمْ",
   "translation_id": "Ya Allah, wahai Yang menurunkan Kitab, Yang menjalankan awan, dan Yang mengalahkan pasukan sekutu, kalahkanlah mereka dan tolonglah kami mengatasi mereka.",
-  "tags": [
-   "waktu-sulit",
-   "perlindungan",
-   "keteguhan-iman"
-  ],
+  "tags": [],
   "transliteration": "Allahumma munzilal-kitaabi wa mujriyas-sahaabi, wa haazimal-ahzaab, ihzimhum wanshurnaa 'alaihim"
  },
  {
@@ -3292,9 +2994,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ احْبِسْهَا عَلَيْنَا",
   "translation_id": "Ya Allah, tahanlah ia (matahari) untuk kami.",
-  "tags": [
-   "waktu-sulit"
-  ],
+  "tags": [],
   "transliteration": "Allahummahbis-haa 'alainaa"
  },
  {
@@ -3315,9 +3015,7 @@
   "arabic": "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ‏: وَفَوَّضْتُ أَمْرِي إِلَيْكَ ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَى مِنْكَ إِلَّا إِلَيْكَ ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَنَبِيِّكَ الَّذِي أَرْسَلْتَ",
   "translation_id": "Ya Allah, aku pasrahkan diriku kepada-Mu, aku hadapkan wajahku kepada-Mu, aku serahkan urusanku kepada-Mu, dan aku sandarkan punggungku kepada-Mu, dengan mengharap dan takut kepada-Mu. Tidak ada tempat berlindung dan tempat selamat dari-Mu kecuali kepada-Mu. Aku beriman kepada Kitab-Mu yang telah Engkau turunkan, dan kepada Nabi-Mu yang telah Engkau utus.",
   "tags": [
-   "pagi-petang",
-   "keteguhan-iman",
-   "wafat-kubur"
+   "keteguhan-iman"
   ],
   "transliteration": "Allahumma aslamtu nafsii ilaika, wa wajjahtu wajhii ilaika, wa fawwadhtu amrii ilaika, wa alja'tu zhahrii ilaika, raghbatan wa rahbatan ilaika, laa malja'a wa laa manjaa minka illaa ilaika, aamantu bikitaabikal-ladzii anzalta, wa nabiyyikal-ladzii arsalta"
  },
@@ -3328,8 +3026,7 @@
   "translation_id": "Dengan nama Allah, aku bertawakal kepada Allah. Ya Allah, aku berlindung kepada-Mu dari tersesat atau menyesatkan, dari tergelincir atau digelincirkan, dari berbuat zalim atau dizalimi, dan dari berbuat bodoh atau diperlakukan dengan bodoh.",
   "tags": [
    "perlindungan",
-   "safar",
-   "pagi-petang"
+   "safar"
   ],
   "transliteration": "Bismillah, tawakkaltu 'alallaah, Allahumma innii a'uudzu bika an adhilla au udhalla, au azilla au uzalla, au azhlima au uzhlama, au ajhala au yujhala 'alayya"
  },
@@ -3350,11 +3047,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ إِنِّي أُحَرِّجُ حَقَّ الضَّعِيفَيْنِ الْيَتِيمِ وَالْمَرْأَةِ",
   "translation_id": "Ya Allah, sesungguhnya aku menegaskan (larangan menzalimi) hak dua golongan lemah: anak yatim dan perempuan.",
-  "tags": [
-   "keluarga-anak",
-   "akhlak",
-   "perlindungan"
-  ],
+  "tags": [],
   "transliteration": "Allahumma innii uharriju haqqadh-dha'iifaini al-yatiimi wal-mar'ah"
  },
  {
@@ -3362,10 +3055,7 @@
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ أَعْطِ مُمْسِكًا تَلَفًا",
   "translation_id": "Ya Allah, berilah kebinasaan (harta) kepada orang yang menahan (hartanya, enggan berinfak).",
-  "tags": [
-   "rezeki",
-   "akhlak"
-  ],
+  "tags": [],
   "transliteration": "Allahumma a'thi mumsikan talafan"
  },
  {
@@ -3375,7 +3065,6 @@
   "translation_id": "Ya Allah, bantulah aku untuk berzikir kepada-Mu, bersyukur kepada-Mu, dan beribadah kepada-Mu dengan baik.",
   "tags": [
    "syukur",
-   "ilmu",
    "akhlak",
    "keteguhan-iman"
   ],
@@ -3399,8 +3088,7 @@
   "translation_id": "Ya Allah, tidak ada kehidupan (hakiki) selain kehidupan akhirat.",
   "tags": [
    "dunia-akhirat",
-   "waktu-sulit",
-   "sabar"
+   "waktu-sulit"
   ],
   "transliteration": "Allahumma laa 'aisya illaa 'aisyul-aakhirah"
  },
@@ -3422,9 +3110,7 @@
   "arabic": "السَّلَامُ عَلَيْكُمْ دَارَ قَوْمٍ مُؤْمِنِينَ، وَأَتَاكُمْ مَا تُوعَدُونَ، غَدًا مُؤَجَّلُونَ وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، اللَّهُمَّ اغْفِرْ لِأَهْلِ بَقِيعِ الْغَرْقَدِ",
   "translation_id": "Semoga keselamatan tercurah bagi kalian, wahai penghuni negeri kaum mukminin. Telah datang kepada kalian apa yang dijanjikan, esok kalian akan dijemput. Sungguh kami, insyaAllah, akan menyusul kalian. Ya Allah, ampunilah penghuni Baqi' al-Gharqad.",
   "tags": [
-   "wafat-kubur",
-   "ampunan",
-   "tobat"
+   "wafat-kubur"
   ],
   "transliteration": "Assalaamu 'alaikum daara qawmin mu'miniin, wa ataakum maa tuu'aduun, ghadan mu'ajjaluun wa innaa insyaa Allah bikum laahiquun, Allahummaghfir li-ahli baqii'il-gharqad"
  },
@@ -3434,10 +3120,8 @@
   "arabic": "اللَّهُمَّ أَحْيِنِى مَا كَانَتِ الْحَيَاةُ خَيْرًا لِى، وَتَوَفَّنِى إِذَا كَانَتِ الْوَفَاةُ خَيْرًا لِى",
   "translation_id": "Ya Allah, hidupkanlah aku selama hidup itu baik bagiku, dan wafatkanlah aku jika kematian itu lebih baik bagiku.",
   "tags": [
-   "sakit-syifa",
    "waktu-sulit",
-   "sabar",
-   "wafat-kubur"
+   "sabar"
   ],
   "transliteration": "Allahumma ahyinii maa kaanatil-hayaatu khairan lii, wa tawaffanii idzaa kaanatil-wafaatu khairan lii"
  },
@@ -3447,22 +3131,17 @@
   "arabic": "اللَّهُمَّ اغْفِرْ لِقَوْمِى فَإِنَّهُمْ لَا يَعْلَمُونَ",
   "translation_id": "Ya Allah, ampunilah kaumku, karena sesungguhnya mereka tidak mengetahui (apa yang mereka perbuat).",
   "tags": [
-   "ampunan",
    "sabar",
    "akhlak"
   ],
-  "transliteration": "Allahummaghfir liqawmii fa-innahum laa ya'maluun"
+  "transliteration": "Allahummaghfir liqawmii fa-innahum laa ya'lamuun"
  },
  {
   "citation": "Riyad as-Salihin 654",
   "corpus": "riyad_as_salihin",
   "arabic": "اللَّهُمَّ مَنْ وَلِىَ مِنْ أَمْرِ أُمَّتِى شَيْئًا فَشَقَّ عَلَيْهِمْ، فَاشْقُقْ عَلَيْهِ وَمَنْ وَلِىَ  مِنْ أَمْرِ أُمَّتِى شَيْئًا، فَرَفَقَ بِهِمْ، فَارْفُقْ بِهِ",
   "translation_id": "Ya Allah, siapa saja yang mengurus suatu urusan umatku lalu ia menyusahkan mereka, maka susahkanlah dia. Dan siapa saja yang mengurus suatu urusan umatku lalu ia berlaku lembut kepada mereka, maka berlaku lembutlah kepadanya.",
-  "tags": [
-   "akhlak",
-   "keteguhan-iman",
-   "dunia-akhirat"
-  ],
+  "tags": [],
   "transliteration": "Allahumma man waliya min amri ummatii syai'an fasyaqqa 'alaihim, fasyquq 'alaihi wa man waliya min amri ummatii syai'an, farafaqa bihim, farfuq bihi"
  },
  {
@@ -3514,10 +3193,9 @@
  {
   "citation": "Bulugh al-Maram 347",
   "corpus": "bulugh_al_maram",
-  "arabic": "سُبْحَانَ اَللَّهِ , وَالْحَمْدُ لِلَّهِ , وَلَا إِلَهَ إِلَّا اَللَّهُ وَاَللَّهُ أَكْبَرُ , وَلَا حَوْلٌ وَلَا قُوَّةً إِلَّا بِاَللَّهِ اَلْعَلِيِّ اَلْعَظِيمِ",
+  "arabic": "سُبْحَانَ اَللَّهِ , وَالْحَمْدُ لِلَّهِ , وَلَا إِلَهَ إِلَّا اَللَّهُ وَاَللَّهُ أَكْبَرُ , وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاَللَّهِ اَلْعَلِيِّ اَلْعَظِيمِ",
   "translation_id": "Maha Suci Allah, segala puji bagi Allah, tiada tuhan selain Allah, Allah Maha Besar, dan tiada daya serta kekuatan kecuali dengan pertolongan Allah Yang Maha Tinggi lagi Maha Agung.",
   "tags": [
-   "ilmu",
    "syukur",
    "keteguhan-iman"
   ],
@@ -3542,7 +3220,6 @@
   "translation_id": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari azab Jahanam, dari azab kubur, dari fitnah kehidupan dan kematian, dan dari keburukan fitnah Al-Masih Ad-Dajjal.",
   "tags": [
    "perlindungan",
-   "wafat-kubur",
    "fitnah"
   ],
   "transliteration": "Allahumma innii a'uudzu bika min 'adzaabi jahannam, wa min 'adzaabil-qabr, wa min fitnatil-mahyaa wal-mamaat, wa min syarri fitnatil-masiihid-dajjaal"
@@ -3564,7 +3241,6 @@
   "arabic": "اَللَّهُمَّ أَغِثْنَا, اَللَّهُمَّ أَغِثْنَا",
   "translation_id": "Ya Allah, turunkanlah hujan kepada kami. Ya Allah, turunkanlah hujan kepada kami.",
   "tags": [
-   "rezeki",
    "waktu-sulit"
   ],
   "transliteration": "Allahumma aghitsnaa, Allahumma aghitsnaa"
@@ -3575,7 +3251,6 @@
   "arabic": "اللَّهُمَّ حَوَالَيْنَا وَلَا عَلَيْنَا، اللَّهُمَّ عَلَى الْآكَامِ وَالظِّرَابِ وَبُطُونِ الْأَوْدِيَةِ وَمَنَابِتِ الشَّجَرِ",
   "translation_id": "Ya Allah, turunkanlah (hujan) di sekitar kami, bukan menimpa kami. Ya Allah, (turunkanlah) di atas bukit-bukit, gundukan tanah, lembah-lembah, dan tempat tumbuhnya pepohonan.",
   "tags": [
-   "rezeki",
    "waktu-sulit"
   ],
   "transliteration": "Allahumma hawaalainaa wa laa 'alainaa, Allahumma 'alal-aakaami wazh-zhiraabi wa buthuunil awdiyati wa manaabitisy-syajar"
@@ -3586,9 +3261,7 @@
   "arabic": "اَللَّهُمَّ اغْفِرْ لِأَبِي سَلَمَةَ, وَارْفَعْ دَرَجَتَهُ فِي اَلْمَهْدِيِّينَ, وَافْسِحْ لَهُ فِي قَبْرِهِ, وَنَوِّرْ لَهُ فِيهِ, وَاخْلُفْهُ فِي عَقِبِهِ",
   "translation_id": "Ya Allah, ampunilah Abu Salamah, angkatlah derajatnya di kalangan orang-orang yang mendapat petunjuk, luaskanlah kuburnya, terangilah kuburnya, dan gantilah kedudukannya yang baik bagi keturunannya yang ditinggalkan.",
   "tags": [
-   "wafat-kubur",
-   "ampunan",
-   "keluarga-anak"
+   "wafat-kubur"
   ],
   "transliteration": "Allahummaghfir li-abii salamah, warfa' darajatahu fil-mahdiyyiin, wafsah lahu fii qabrihi, wa nawwir lahu fiihi, wakhlufhu fii 'aqibihi"
  },
@@ -3598,9 +3271,7 @@
   "arabic": "اَللَّهُمَّ اغْفِرْ لَهُ, وَارْحَمْهُ وَعَافِهِ, وَاعْفُ عَنْهُ, وَأَكْرِمْ نُزُلَهُ, وَوَسِّعْ مُدْخَلَهُ, وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ, وَنَقِّهِ مِنْ اَلْخَطَايَا كَمَا نَقَّيْتَ اَلثَّوْبَ اَلْأَبْيَضَ مِنَ الدَّنَسِ, وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ, وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ, وَأَدْخِلْهُ اَلْجَنَّةَ, وَقِهِ فِتْنَةَ اَلْقَبْرِ وَعَذَابَ اَلنَّارِ",
   "translation_id": "Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia, maafkanlah dia, muliakanlah tempat tinggalnya, luaskanlah kuburnya, mandikanlah dia dengan air, salju, dan embun beku, bersihkanlah dia dari dosa-dosa sebagaimana Engkau membersihkan baju putih dari kotoran, gantilah baginya rumah yang lebih baik dari rumahnya, keluarga yang lebih baik dari keluarganya, masukkanlah dia ke dalam surga, dan lindungilah dia dari fitnah kubur dan azab neraka.",
   "tags": [
-   "wafat-kubur",
-   "ampunan",
-   "perlindungan"
+   "wafat-kubur"
   ],
   "transliteration": "Allahummaghfir lahu, warhamhu wa 'aafihi, wa'fu 'anhu, wa akrim nuzulahu, wa wassi' mudkhalahu, waghsilhu bil-maa'i wats-tsalji wal-barad, wa naqqihi minal-khathaayaa kamaa naqqaita ats-tsawbal-abyadha minad-danas, wa abdilhu daaran khairan min daarihi, wa ahlan khairan min ahlihi, wa adkhilhul-jannah, wa qihi fitnatal-qabri wa 'adzaaban-naar"
  },
@@ -3611,8 +3282,7 @@
   "translation_id": "Ya Allah, ampunilah orang yang hidup di antara kami dan yang mati, yang hadir dan yang tidak hadir, yang kecil dan yang besar, yang laki-laki dan yang perempuan. Ya Allah, siapa saja di antara kami yang Engkau hidupkan, hidupkanlah ia di atas Islam, dan siapa saja yang Engkau wafatkan, wafatkanlah ia di atas iman. Ya Allah, janganlah Engkau haramkan pahalanya bagi kami, dan janganlah Engkau sesatkan kami sepeninggalnya.",
   "tags": [
    "wafat-kubur",
-   "ampunan",
-   "keluarga-anak"
+   "ampunan"
   ],
   "transliteration": "Allahummaghfir li-hayyinaa, wa mayyitinaa, wa syaahidinaa, wa ghaa'ibinaa, wa shaghiirinaa, wa kabiirinaa, wa dzakarinaa, wa untsaanaa, Allahumma man ahyaitahu minnaa fa-ahyihi 'alal-islaam, wa man tawaffaitahu minnaa fatawaffahu 'alal-iimaan, Allahumma laa tahrimnaa ajrahu, wa laa tudhillanaa ba'dahu"
  },

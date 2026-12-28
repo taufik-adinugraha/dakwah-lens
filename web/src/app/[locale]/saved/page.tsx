@@ -183,7 +183,7 @@ function KitabSaveCard({
       </div>
       {payload.arabic && (
         <p
-          className="mt-3 text-right font-amiri text-lg leading-relaxed text-slate-900"
+          className="mt-3 text-right font-arabic text-lg leading-relaxed text-slate-900"
           dir="rtl"
         >
           {payload.arabic}

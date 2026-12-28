@@ -20,6 +20,7 @@ import {
 } from "../_ui";
 import { deleteComment, setCommentStatus } from "../actions";
 import { ConfirmForm } from "../_ConfirmForm";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 /**
  * Moderation dashboard for the public discussion section under
@@ -46,6 +47,7 @@ const STATUS_FILTERS: readonly StatusFilter[] = [
 export default async function DiscussionModerationPage({
   searchParams,
 }: PageProps<"/[locale]/admin/system/discussion">) {
+  await requireSystemAccess();
   const sp = await searchParams;
   const rawShow = typeof sp.show === "string" ? sp.show : undefined;
   const activeFilter: StatusFilter = (STATUS_FILTERS as readonly string[]).includes(

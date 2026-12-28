@@ -1099,7 +1099,7 @@ function makeModalMarkdownComponents(kind: CardKind | null): Components {
         return (
           <p
             dir={hasNativeArabic ? "rtl" : "ltr"}
-            className={`my-5 rounded-2xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/80 px-6 py-5 text-center font-amiri leading-[2] text-emerald-950 shadow-md sm:px-8 ${
+            className={`my-5 rounded-2xl border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/95 via-white to-teal-50/80 px-6 py-5 text-center font-arabic leading-[2] text-emerald-950 shadow-md sm:px-8 ${
               hasNativeArabic
                 ? "text-[22px] sm:text-[26px]"
                 : "text-base sm:text-[17px]"

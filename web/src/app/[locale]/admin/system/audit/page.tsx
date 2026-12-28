@@ -7,6 +7,7 @@ import {
   HelpCallout,
   PageHeader,
 } from "../_ui";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 export const metadata = { title: "Audit log" };
 
@@ -80,6 +81,7 @@ export default async function AuditLogPage({
 }: {
   searchParams: Promise<AuditSearchParams>;
 }) {
+  await requireSystemAccess();
   const sp = await searchParams;
 
   const actionFilter =

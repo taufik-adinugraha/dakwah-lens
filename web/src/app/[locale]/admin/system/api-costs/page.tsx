@@ -14,6 +14,7 @@ import {
   formatUsd,
   formatUsdCompact,
 } from "../_ui";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 const BUDGET_CAP_IDR = 1_000_000;
 
@@ -50,6 +51,7 @@ type ReconcileRow = {
 export const dynamic = "force-dynamic";
 
 export default async function ApiCostsPage() {
+  await requireSystemAccess();
   const usdToIdr = await getUsdToIdr();
   const capUsd = BUDGET_CAP_IDR / usdToIdr;
   const [

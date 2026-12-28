@@ -34,8 +34,10 @@ def test_themes_in_the_same_week_draw_different_dua() -> None:
     }
     assert all(len(p) == 12 for p in pools.values())
     union = set().union(*pools.values())
-    # 14 themes x 12 = 168 slots; a shared slice would give 12.
-    assert len(union) >= 100, len(union)
+    # 14 themes x 12 = 168 slots; a shared slice would give 12. Since 28 December 2026 only 154
+    # entries may stand on a card (203 before: curses, battle words and funeral prayers are
+    # out), and 168 draws from those give 82 to 101 different ones over a year of weeks.
+    assert len(union) >= 75, len(union)
 
 
 def test_theme_slice_is_card_safe() -> None:
@@ -135,3 +137,30 @@ def test_tafsir_chunk_keeps_only_the_arabic_it_quotes() -> None:
     h = kr._normalize_hit("tafsir_ibn_kathir", _tafsir_hit(text))
     assert quote in h["arabic"]
     assert "ابن أبي طلحة" not in h["arabic"]
+
+
+# 28 December 2026: supplications against a person, words from a battle and dying words stood under
+# "Doa Saat Susah" and "Doa untuk Orang Sakit", and could be drawn for a flyer card.
+NOT_FOR_EVERY_READER = (
+    "Riyad as-Salihin 1505",
+    "Riyad as-Salihin 1506",
+    "Riyad as-Salihin 295",
+    "Riyad as-Salihin 58",
+    "Sahih Muslim 1743",
+    "Sahih Muslim 1763",
+    "Sahih Muslim 677k",
+    "Sahih Muslim 975",
+    "Sahih al-Bukhari 4440",
+    "Sahih al-Bukhari 6509",
+)
+
+
+def test_a_dua_that_is_not_for_every_reader_never_reaches_a_card(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monday = datetime.date(2026, 12, 28)
+    for week in range(53):
+        monkeypatch.setattr(kr, "_date", _dated(monday + datetime.timedelta(weeks=week)))
+        drawn = {d["citation"] for g in GROUPS for d in kr.weekly_dua_pool(12, theme_group=g)}
+        drawn |= {d["citation"] for d in kr.weekly_dua_pool()}
+        assert not drawn & set(NOT_FOR_EVERY_READER), drawn & set(NOT_FOR_EVERY_READER)

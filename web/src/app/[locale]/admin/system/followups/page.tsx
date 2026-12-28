@@ -9,7 +9,6 @@ import {
   X,
 } from "lucide-react";
 
-import { auth } from "@/auth";
 import { db, schema } from "@/db";
 import { TERMS_CHANGELOG, TERMS_VERSION } from "@/lib/terms-version";
 
@@ -19,13 +18,14 @@ import {
   postTermsBannerAction,
   sendTermsEmailBlastAction,
 } from "./actions";
+import { requireSystemAccess } from "@/lib/superadmin";
 
 export const metadata = { title: "Follow-ups" };
 
 export default async function FollowupsPage() {
   // Admin view is read-only — show the queue but hide action forms.
-  const session = await auth();
-  const isSuperadmin = session?.user?.role === "superadmin";
+  const session = await requireSystemAccess();
+  const isSuperadmin = session.user?.role === "superadmin";
 
   const rows = await db
     .select()
