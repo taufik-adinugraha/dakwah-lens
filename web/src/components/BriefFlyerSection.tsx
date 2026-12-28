@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
+import { Overlay } from "@/components/Overlay";
 import { isTwoCardSet, type FlyerVariant } from "@/lib/flyer/cards";
 
 /* eslint-disable @next/next/no-img-element */
@@ -243,6 +244,7 @@ function FlyerCard({
           <button
             type="button"
             onClick={onZoom}
+            aria-label={openLabel}
             className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-900 hover:bg-slate-900 hover:text-white"
           >
             <Maximize2 className="h-3.5 w-3.5" />
@@ -265,15 +267,14 @@ function ZoomOverlay({
   onClose: () => void;
 }) {
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/80 p-4 backdrop-blur-sm"
+    <Overlay
+      label={alt}
+      onClose={onClose}
+      className="flex items-center justify-center bg-slate-900/80 p-4 backdrop-blur-sm"
     >
       <button
         type="button"
-        onClick={onClose}
+        data-close
         aria-label={closeLabel}
         className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-900 shadow-md transition hover:bg-white"
       >
@@ -283,8 +284,7 @@ function ZoomOverlay({
         src={src}
         alt={alt}
         className="max-h-[88vh] max-w-[88vw] rounded-2xl shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
       />
-    </div>
+    </Overlay>
   );
 }

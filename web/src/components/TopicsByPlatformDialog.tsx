@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { useLocale } from "next-intl";
 import { ArrowUpRight, X } from "lucide-react";
 
+import { Overlay } from "@/components/Overlay";
 import type { TopicByPlatformGroup } from "@/lib/dashboard-metrics";
 
 export type TopicsByPlatformLabels = {
@@ -23,19 +25,6 @@ export function TopicsByPlatformDialog({
 }) {
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
   return (
     <>
       <button
@@ -48,17 +37,12 @@ export function TopicsByPlatformDialog({
       </button>
 
       {open && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="topics-by-platform-title"
-          className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-          onClick={() => setOpen(false)}
+        <Overlay
+          labelledBy="topics-by-platform-title"
+          onClose={() => setOpen(false)}
+          className="flex items-end justify-center bg-ink/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
         >
-          <div
-            className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-2xl">
             <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-hairline bg-white/95 px-6 py-4 backdrop-blur">
               <div className="min-w-0 flex-1">
                 <h3
@@ -73,7 +57,7 @@ export function TopicsByPlatformDialog({
               </div>
               <button
                 type="button"
-                onClick={() => setOpen(false)}
+                data-close
                 aria-label={labels.closeLabel}
                 className="rounded-full p-1.5 text-ink-faint transition hover:bg-paper-deep hover:text-ink"
               >
@@ -87,7 +71,7 @@ export function TopicsByPlatformDialog({
               ))}
             </ul>
           </div>
-        </div>
+        </Overlay>
       )}
     </>
   );
@@ -100,6 +84,7 @@ function PlatformGroup({
   group: TopicByPlatformGroup;
   labels: TopicsByPlatformLabels;
 }) {
+  const locale = useLocale();
   const displayName =
     group.platform === "mainstream"
       ? labels.platformMainstream
@@ -114,7 +99,7 @@ function PlatformGroup({
         </p>
         {totalPosts > 0 && (
           <p className="text-xs tabular-nums text-ink-faint">
-            {totalPosts.toLocaleString()}
+            {totalPosts.toLocaleString(locale)}
           </p>
         )}
       </div>
@@ -130,7 +115,7 @@ function PlatformGroup({
                   {t.label}
                 </span>
                 <span className="shrink-0 tabular-nums text-ink-faint">
-                  {t.count}
+                  {t.count.toLocaleString(locale)}
                   <span className="ml-1 text-ink-faint">
                     · {t.pct.toFixed(0)}%
                   </span>

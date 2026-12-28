@@ -17,6 +17,8 @@ import {
 import { Link } from "@/i18n/navigation";
 import { localeAwareFormat } from "@/lib/date-id";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
+import { partLine } from "@/lib/briefing-metadata";
+import { shared } from "@/lib/share";
 import { PageBack } from "@/components/BackButton";
 import { BriefingOpened } from "@/components/BriefingOpened";
 import { JsonLd } from "@/components/JsonLd";
@@ -120,7 +122,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonicalPath: `/d/${brief}/${deliverable}`,
       hasEn: Boolean(row.summaryMdEn),
     }),
-    openGraph: { title, description, type: "article" },
+    // Under a shared link the search line above would be half a sentence.
+    openGraph: shared({
+      locale,
+      picture: `/d/${brief}/${deliverable}`,
+      title,
+      description: await partLine(locale, deliverable, row.generatedAt),
+      publishedTime: row.generatedAt,
+    }),
   };
 }
 

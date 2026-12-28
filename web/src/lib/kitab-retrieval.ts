@@ -10,15 +10,17 @@
  *  - One OpenAI embed of the topic per call (regardless of how many
  *    corpora we query), so multi-corpus search costs the same in embedding
  *    $ as single-corpus.
- *  - Per-corpus errors (collection not yet embedded, etc.) are caught and
- *    skipped — the merged result is the union of whatever IS embedded.
- *  - A visitor's search never throws: without an OpenAI key or with Qdrant
- *    down it answers an empty list, and the page says "no results".
+ *  - A collection that does not exist yet is skipped — the merged result is
+ *    the union of whatever IS embedded.
+ *  - A visitor's search never throws, but it says when it could not look
+ *    (`KitabSearch.state`): without an OpenAI key or with Qdrant down the page
+ *    must not claim that a passage does not exist.
  */
 
 import { QdrantClient } from "@qdrant/js-client-rest";
 import OpenAI from "openai";
 
+import type { KitabReference } from "@/lib/kitab-reference";
 import { recordUsage } from "@/lib/usage-log";
 import {
   CLAUDE_SMALL_MODEL,
@@ -226,10 +228,22 @@ export type KitabHit = {
   fullCommentaryAr?: string;
 };
 
+/** "broken": nothing could be searched. "partial": some kitab could not. */
+export type KitabSearch = { hits: KitabHit[]; state: "ok" | "partial" | "broken" };
+
+/** Both services answer well under a second; a visitor is told after this long
+ *  that the search is down (the clients' own limits are 5 and 10 minutes). */
+const SERVICE_TIMEOUT_MS = 15_000;
+
+/** The collection has not been created yet: an empty kitab, not a fault. */
+function isMissing(err: unknown): boolean {
+  return (err as { status?: number } | null)?.status === 404;
+}
+
 let _openai: OpenAI | null = null;
 function getOpenai(): OpenAI | null {
   if (!process.env.OPENAI_API_KEY) return null;
-  if (!_openai) _openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+  if (!_openai) _openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY, timeout: SERVICE_TIMEOUT_MS, maxRetries: 1 });
   return _openai;
 }
 
@@ -239,6 +253,7 @@ function getQdrant(): QdrantClient {
     _qdrant = new QdrantClient({
       url: process.env.QDRANT_URL ?? "http://localhost:6333",
       apiKey: process.env.QDRANT_API_KEY || undefined,
+      timeout: SERVICE_TIMEOUT_MS,
     });
   }
   return _qdrant;
@@ -248,23 +263,83 @@ function getQdrant(): QdrantClient {
  * How many points each corpus collection holds. Used by the public
  * /kitab page to show the corpus size next to each kitab card. Reads
  * Qdrant collection info (fast, no embed) and returns 0 for any
- * corpus whose collection doesn't exist yet.
+ * corpus whose collection doesn't exist yet, null where it could not
+ * be read (the page then shows no number instead of "not yet there").
  */
-export async function getKitabCounts(): Promise<Record<KitabCorpus, number>> {
+export type KitabCounts = Record<KitabCorpus, number | null>;
+
+export async function getKitabCounts(): Promise<KitabCounts> {
   const qdrant = getQdrant();
   const corpora = Object.keys(COLLECTION_NAMES) as KitabCorpus[];
-  const counts: Partial<Record<KitabCorpus, number>> = {};
+  const counts: Partial<KitabCounts> = {};
   await Promise.all(
     corpora.map(async (c) => {
       try {
         const info = await qdrant.getCollection(COLLECTION_NAMES[c]);
         counts[c] = info.points_count ?? 0;
-      } catch {
-        counts[c] = 0;
+      } catch (err) {
+        counts[c] = isMissing(err) ? 0 : null;
       }
     }),
   );
-  return counts as Record<KitabCorpus, number>;
+  return counts as KitabCounts;
+}
+
+/**
+ * The passage a reference names (lib/kitab-reference.ts), from our own
+ * database: no embedding, no model, nothing to pay.
+ *
+ * Hadith are matched by the citation as printed, never by the payload's
+ * `hadithnumber`: since Muslim and Riyad took over the sunnah.com numbers
+ * (June 2026) that field still holds the old running number, so it points at
+ * another hadith.
+ */
+export async function lookupReference(
+  ref: KitabReference,
+  locale: "id" | "en",
+): Promise<KitabSearch> {
+  const must =
+    ref.corpus === "quran"
+      ? [
+          { key: "surah", match: { value: ref.surah } },
+          { key: "ayah", range: { gte: ref.from, lte: ref.to } },
+        ]
+      : [{ key: "citation_en", match: { any: printedCitations(ref.corpus, ref.number) } }];
+  try {
+    const { points } = await getQdrant().scroll(COLLECTION_NAMES[ref.corpus], {
+      filter: { must },
+      limit: 30,
+      with_payload: true,
+      with_vector: false,
+    });
+    const hits = points.map((p) => ({
+      hit: normalizeHit(ref.corpus, { payload: p.payload }, locale),
+      printed: String(p.payload?.citation_en ?? ""),
+    }));
+    if (ref.corpus === "quran") {
+      return { hits: hits.map((h) => h.hit).sort((a, b) => (a.ayah ?? 0) - (b.ayah ?? 0)), state: "ok" };
+    }
+    hits.sort((a, b) => a.printed.localeCompare(b.printed));
+    const exact = ref.letter ? hits.filter((h) => h.printed.endsWith(`${ref.number}${ref.letter}`)) : [];
+    return { hits: (exact.length > 0 ? exact : hits).map((h) => h.hit), state: "ok" };
+  } catch (err) {
+    console.error("[kitab-search] lookup failed:", err instanceof Error ? err.message : err);
+    return { hits: [], state: isMissing(err) ? "ok" : "broken" };
+  }
+}
+
+/** How our payloads print a hadith's number. Muslim splits many hadith into
+ *  narrations (2564a, 2564b …), and "Muslim 2564" means all of them. */
+function printedCitations(corpus: Exclude<KitabReference["corpus"], "quran">, number: number): string[] {
+  const book = {
+    bukhari: "Sahih al-Bukhari",
+    muslim: "Sahih Muslim",
+    riyad: "Riyad as-Salihin",
+    bulugh: "Bulugh al-Maram",
+  }[corpus];
+  const plain = `${book} ${number}`;
+  if (corpus !== "muslim") return [plain];
+  return [plain, ...[..."abcdefghijklmnopqrstuvwxyz"].map((letter) => plain + letter)];
 }
 
 
@@ -359,7 +434,7 @@ Expanded query:`;
  *    the AR-only kitabs that would be nuked by a global high floor.
  *  - No dedup (each kitab's hit is its own row, useful for citation
  *    research)
- *  - No throws on empty — return [] so the UI shows "no results"
+ *  - No throws: `state` tells "nothing matched" from "could not look"
  *  - Over-fetch (limit=10) per corpus, then threshold-filter, then take
  *    the top KITAB_TOP_K[corpus] survivors. This is the effective cap —
  *    `opts.limit` is retained for API stability but no longer drives
@@ -371,17 +446,17 @@ Expanded query:`;
 export async function searchKitabBrowse(
   query: string,
   opts: { corpora: KitabCorpus[]; limit: number; locale: "id" | "en" },
-): Promise<KitabHit[]> {
+): Promise<KitabSearch> {
   // `opts.limit` is kept for backwards compatibility with the public
   // `/kitab` page caller but no longer drives the cap — per-corpus
   // top-K + threshold IS the cap now. Reference it to keep linters
   // quiet and document the deprecation in one place.
   void opts.limit;
 
-  if (!query.trim() || opts.corpora.length === 0) return [];
+  if (!query.trim() || opts.corpora.length === 0) return { hits: [], state: "ok" };
 
   const openai = getOpenai();
-  if (!openai) return [];
+  if (!openai) return { hits: [], state: "broken" };
 
   // Expand the query so an "judi" search hits English hadith/tafsir
   // vectors as well as Indonesian ones (and vice versa). See expandQuery
@@ -403,9 +478,9 @@ export async function searchKitabBrowse(
     });
   } catch (err) {
     console.error("[kitab-search] embed failed:", err);
-    return [];
+    return { hits: [], state: "broken" };
   }
-  if (!vector) return [];
+  if (!vector) return { hits: [], state: "broken" };
 
   // Over-fetch per corpus (limit=10) so the per-corpus threshold filter
   // has headroom — if we asked for top-5 and 3 fell below threshold,
@@ -430,24 +505,28 @@ export async function searchKitabBrowse(
     const corpus = opts.corpora[i];
     const floor = KITAB_THRESHOLDS[corpus];
     const cap = KITAB_TOP_K[corpus];
-    const survivors = perCorpusHits[i]
+    const survivors = (perCorpusHits[i] ?? [])
       .filter((h) => (h.score ?? 0) >= floor)
       .slice(0, cap);
     filtered.push(...survivors);
   }
 
-  return filtered.sort(
-    (a, b) => (b.score ?? -Infinity) - (a.score ?? -Infinity),
-  );
+  // With some kitab unreachable "nothing found" cannot be claimed either.
+  const failed = perCorpusHits.filter((h) => h === null).length;
+  return {
+    hits: filtered.sort((a, b) => (b.score ?? -Infinity) - (a.score ?? -Infinity)),
+    state: failed === 0 ? "ok" : filtered.length === 0 ? "broken" : "partial",
+  };
 }
 
 
+/** null = this kitab could not be searched. */
 async function queryCorpus(
   corpus: KitabCorpus,
   vector: number[],
   limit: number,
   locale: "id" | "en",
-): Promise<KitabHit[]> {
+): Promise<KitabHit[] | null> {
   const qdrant = getQdrant();
   try {
     const results = await qdrant.search(COLLECTION_NAMES[corpus], {
@@ -458,14 +537,13 @@ async function queryCorpus(
     return results.map((r) => normalizeHit(corpus, r, locale));
   } catch (err) {
     // Collection doesn't exist yet (hadith / tafsir before their embed
-    // scripts have been run) or Qdrant is unreachable — return empty so
-    // the merge still produces a result from the other
-    // corpora that DO have data.
+    // scripts have been run) — empty; or Qdrant is unreachable — null. The
+    // merge still produces a result from the corpora that DO answer.
     console.warn(
       `[kitab-retrieval] ${corpus} query failed, skipping this corpus:`,
       err instanceof Error ? err.message : err,
     );
-    return [];
+    return isMissing(err) ? [] : null;
   }
 }
 

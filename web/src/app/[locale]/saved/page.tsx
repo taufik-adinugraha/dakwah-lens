@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation";
 import { auth } from "@/auth";
 import { db, schema } from "@/db";
 import { CitationShare } from "@/components/CitationShare";
+import { HadithGradeWords } from "@/components/HadithGradeWords";
 import { SAVED_KINDS, type SavedKind } from "@/lib/saved";
 
 export const dynamic = "force-dynamic";
@@ -174,7 +175,10 @@ function KitabSaveCard({
         <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 font-semibold uppercase tracking-wider text-slate-700">
           <BookmarkCheck className="h-3 w-3" /> {payload.corpus}
         </span>
-        <span className="font-mono">{payload.citation}</span>
+        <span>
+          <span className="font-mono">{payload.citation}</span>
+          <HadithGradeWords corpus={payload.corpus ?? ""} arabic={payload.arabic ?? ""} />
+        </span>
         <span className="text-slate-400">
           {new Date(createdAt).toLocaleDateString(locale, {
             timeZone: "Asia/Jakarta",
@@ -198,6 +202,7 @@ function KitabSaveCard({
         arabic={payload.arabic ?? ""}
         translation={payload.translation ?? ""}
         citation={payload.citation ?? ""}
+        corpus={payload.corpus}
       />
     </>
   );

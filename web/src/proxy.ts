@@ -1,9 +1,10 @@
 import createIntlMiddleware from "next-intl/middleware";
 import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
+import type { NextFetchEvent, NextMiddleware, NextRequest } from "next/server";
 
 import { auth } from "@/auth";
 import { englishAway, routing } from "@/i18n/routing";
+import { readyPagePath } from "@/lib/ready-page";
 
 const intl = createIntlMiddleware(routing);
 
@@ -71,7 +72,7 @@ function rewriteLegacyInsightsPath(stripped: string): string | null {
   return null;
 }
 
-export default auth((req) => {
+const site = auth((req) => {
   const { pathname, search } = req.nextUrl;
 
   // English is off for now (i18n/routing.ts): the same page in Indonesian, query and all. Temporary
@@ -106,7 +107,18 @@ export default auth((req) => {
   }
 
   return intl(req as NextRequest);
-});
+}) as unknown as NextMiddleware;
+
+/**
+ * A public page for somebody who is not signed in is handed over ready (lib/ready-page.ts). This is
+ * decided before `auth()`: that gives the request the site's public address, and Next would then send
+ * the rewrite out through the internet instead of to this server.
+ */
+export default function proxy(req: NextRequest, event: NextFetchEvent) {
+  const path = readyPagePath(req);
+  if (path) return NextResponse.rewrite(new URL(`/api/ready-page${path}`, req.url));
+  return site(req, event);
+}
 
 export const config = {
   matcher: [

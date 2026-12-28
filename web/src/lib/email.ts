@@ -157,7 +157,7 @@ export function renderEmail(layout: EmailLayout): string {
     cta,
     footnote,
     secondary,
-    footerTagline = "Platform media intelligence berbasis AI untuk para da'i di Indonesia",
+    footerTagline = "Bahan dakwah tiap pekan, dengan dalil dari kitab",
   } = layout;
 
   const greetingHtml = greeting

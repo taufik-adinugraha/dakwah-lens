@@ -3,9 +3,12 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { ChevronDown, Download, Eye, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useLocale } from "next-intl";
+import { useState } from "react";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+
+import { Overlay } from "@/components/Overlay";
 
 export type FlyerTileData = {
   id: string;
@@ -16,6 +19,7 @@ export type FlyerTileData = {
 
 type Labels = {
   openLarge: string;
+  close: string;
   download: string;
   type: string;
   topic: string;
@@ -131,6 +135,7 @@ function FilterSelect({
 
 function FlyerTile({ flyer, labels }: { flyer: FlyerTileData; labels: Labels }) {
   const [zoomed, setZoomed] = useState(false);
+  const locale = useLocale();
 
   return (
     <li className="overflow-hidden rounded-2xl border border-hairline bg-white shadow-sm">
@@ -150,7 +155,8 @@ function FlyerTile({ flyer, labels }: { flyer: FlyerTileData; labels: Labels }) 
       <div className="space-y-2 p-3">
         <p className="line-clamp-2 text-sm font-semibold text-ink">{flyer.headline}</p>
         <p className="text-[11px] text-ink-faint">
-          {new Date(flyer.createdAt).toLocaleDateString(undefined, {
+          {new Date(flyer.createdAt).toLocaleDateString(locale, {
+            timeZone: "Asia/Jakarta",
             day: "numeric",
             month: "short",
             year: "numeric",
@@ -182,7 +188,7 @@ function FlyerTile({ flyer, labels }: { flyer: FlyerTileData; labels: Labels }) 
           alt={flyer.headline}
           downloadName={`dakwah-lens-flyer-${flyer.id}.png`}
           downloadLabel={labels.download}
-          closeLabel={labels.openLarge}
+          closeLabel={labels.close}
           onClose={() => setZoomed(false)}
         />
       )}
@@ -205,37 +211,21 @@ function ZoomOverlay({
   closeLabel: string;
   onClose: () => void;
 }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
-
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-forest/80 p-4 backdrop-blur-sm"
+    <Overlay
+      label={alt}
+      onClose={onClose}
+      className="flex items-center justify-center bg-forest/80 p-4 backdrop-blur-sm"
     >
       <button
         type="button"
-        onClick={onClose}
+        data-close
         aria-label={closeLabel}
         className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-ink shadow-md transition hover:bg-white"
       >
         <X className="h-5 w-5" />
       </button>
-      <div
-        className="relative flex max-h-[92vh] max-w-[92vw] flex-col items-center gap-3"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="relative flex max-h-[92vh] max-w-[92vw] flex-col items-center gap-3">
         <img
           src={src}
           alt={alt}
@@ -250,6 +240,6 @@ function ZoomOverlay({
           {downloadLabel}
         </a>
       </div>
-    </div>
+    </Overlay>
   );
 }

@@ -16,6 +16,15 @@ import { db } from "@/db";
  * Top Issues — top N topics by 7-day post volume, with sentiment
  * ───────────────────────────────────────────────────────────── */
 
+/**
+ * "7 hari terakhir" on every Radar page: posts that ARRIVED in the last seven
+ * days (`created_at`). Half of the queries used to ask for `posted_at`, so one
+ * page showed 19,355 and 14,422 posts for the same week. Arrival is the one
+ * that holds for every source (some feeds carry no date, or an old one), and
+ * `ix_social_posts_created_at` answers it without reading the table.
+ */
+export const WEEK_START = sql`now() - interval '7 days'`;
+
 export type TopIssue = {
   id: string;
   title: string;
@@ -87,7 +96,7 @@ export async function getTopIssues(limit = 3): Promise<TopIssue[]> {
     FROM topics t
     JOIN social_posts p
       ON p.topic_id = t.id
-     AND p.posted_at >= now() - interval '7 days'
+     AND p.created_at >= ${WEEK_START}
     -- Exclude the canonical catch-all bucket "Lainnya — Tidak
     -- Terklasifikasi" and any historical variants (added 2026-06-07).
     -- With ~25% of weekly posts landing in the fallback it would
@@ -115,7 +124,7 @@ export async function getTopIssues(limit = 3): Promise<TopIssue[]> {
       SELECT
         sp.topic_id::text AS topic_id,
         sp.id::text AS id,
-        sp.text AS text,
+        LEFT(sp.text, 300) AS text,
         sp.author AS author,
         sp.url AS url,
         sp.sentiment_label AS sentiment_label,
@@ -128,7 +137,7 @@ export async function getTopIssues(limit = 3): Promise<TopIssue[]> {
         ) AS rn
       FROM social_posts sp
       WHERE sp.topic_id::text = ANY (${sql.raw(`ARRAY[${topicIds.map((id) => `'${id.replace(/'/g, "''")}'`).join(",")}]::text[]`)})
-        AND sp.posted_at >= now() - interval '7 days'
+        AND sp.created_at >= ${WEEK_START}
     ) ranked
     WHERE rn <= 5
     ORDER BY topic_id, rn
@@ -148,7 +157,7 @@ export async function getTopIssues(limit = 3): Promise<TopIssue[]> {
       FROM social_posts sp
       WHERE sp.topic_id::text = ANY (${sql.raw(`ARRAY[${topicIds.map((id) => `'${id.replace(/'/g, "''")}'`).join(",")}]::text[]`)})
         AND sp.author IS NOT NULL
-        AND sp.posted_at >= now() - interval '7 days'
+        AND sp.created_at >= ${WEEK_START}
       GROUP BY sp.topic_id, sp.author
     ) ranked
     WHERE rn <= 3
@@ -474,11 +483,11 @@ export async function getThemeGroupReachDelta(
   const rows = (await db.execute(sql`
     SELECT
       COALESCE(sp.theme_group, 'Lainnya') AS theme_group,
-      ${windowedMetric(sql`sp.posted_at >= now() - interval '7 days'`)}::bigint AS metric_this,
-      ${windowedMetric(sql`sp.posted_at >= now() - interval '14 days' AND sp.posted_at < now() - interval '7 days'`)}::bigint AS metric_last
+      ${windowedMetric(sql`sp.created_at >= ${WEEK_START}`)}::bigint AS metric_this,
+      ${windowedMetric(sql`sp.created_at >= now() - interval '14 days' AND sp.created_at < ${WEEK_START}`)}::bigint AS metric_last
     FROM social_posts sp
     WHERE sp.platform = ${platform}
-      AND sp.posted_at >= now() - interval '14 days'
+      AND sp.created_at >= now() - interval '14 days'
     GROUP BY COALESCE(sp.theme_group, 'Lainnya')
     ORDER BY metric_this DESC
   `)) as unknown as Array<{
@@ -505,15 +514,43 @@ export async function getThemeGroupReachDelta(
 }
 
 /* ─────────────────────────────────────────────────────────────
- * Coverage breakdowns — 7d snapshots that complement the existing
- * sparkline + top-issue cards on the Data tab. Three slices:
- *   - per-platform post counts (where the signal came from)
- *   - sentiment composition (positive / neutral / negative)
- *   - topic distribution (top N labelled clusters)
- *
- * All three pull from `social_posts` and use the same 7d window so
- * the percentages are comparable across cards.
+ * The week in numbers — how many posts per platform, per sentiment and per
+ * theme group. One query (readWeek) and sums over its rows, so the figures on
+ * /radar always add up to the same total: each card used to run its own query
+ * over its own idea of "this week", and the page contradicted itself.
  * ───────────────────────────────────────────────────────────── */
+
+export type WeekRow = {
+  platform: string;
+  /** null = the nightly batch has not labelled these posts yet */
+  sentiment: string | null;
+  theme_group: string | null;
+  /** The topic's label, only where theme_group is null (older rows). */
+  topic_label: string | null;
+  posts: number;
+};
+
+export async function readWeek(): Promise<WeekRow[]> {
+  const rows = (await db.execute(sql`
+    SELECT
+      sp.platform,
+      sp.sentiment_label AS sentiment,
+      sp.theme_group,
+      CASE WHEN sp.theme_group IS NULL THEN t.label END AS topic_label,
+      count(*)::int AS posts
+    FROM social_posts sp
+    LEFT JOIN topics t ON t.id = sp.topic_id AND sp.theme_group IS NULL
+    WHERE sp.created_at >= ${WEEK_START}
+    GROUP BY 1, 2, 3, 4
+  `)) as unknown as WeekRow[];
+  return [...rows].map((r) => ({ ...r, posts: Number(r.posts) }));
+}
+
+function sumBy<K>(rows: WeekRow[], key: (r: WeekRow) => K): Map<K, number> {
+  const sums = new Map<K, number>();
+  for (const r of rows) sums.set(key(r), (sums.get(key(r)) ?? 0) + r.posts);
+  return sums;
+}
 
 export type PlatformBucket = {
   platform: string;
@@ -521,28 +558,13 @@ export type PlatformBucket = {
   pct: number;
 };
 
-/**
- * Posts ingested per platform in the last 7 days. Sorted descending
- * by count so the dominant source surfaces first. Empty platforms
- * (paused scrapers) are simply absent from the list, which is the
- * correct empty-state — no row for X / IG / TikTok while they're
- * paused per `project_pipeline_verification_state`.
- */
-export async function getPlatformDistribution7d(): Promise<PlatformBucket[]> {
-  const rows = (await db.execute(sql`
-    SELECT platform, count(*)::int AS count
-    FROM social_posts
-    WHERE created_at >= now() - interval '7 days'
-    GROUP BY platform
-    ORDER BY count DESC
-  `)) as unknown as Array<{ platform: string; count: number }>;
-
-  const total = rows.reduce((s, r) => s + Number(r.count), 0);
-  return rows.map((r) => ({
-    platform: r.platform,
-    count: Number(r.count),
-    pct: total > 0 ? (Number(r.count) / total) * 100 : 0,
-  }));
+/** Posts per platform, the largest first. A platform without posts is absent. */
+export function platformsOf(rows: WeekRow[]): PlatformBucket[] {
+  const sums = sumBy(rows, (r) => r.platform);
+  const total = [...sums.values()].reduce((a, b) => a + b, 0);
+  return [...sums]
+    .map(([platform, count]) => ({ platform, count, pct: total > 0 ? (count / total) * 100 : 0 }))
+    .sort((a, b) => b.count - a.count);
 }
 
 export type SentimentBreakdown = {
@@ -557,100 +579,56 @@ export type SentimentBreakdown = {
 };
 
 /**
- * Overall sentiment composition for the 7d window. Excludes
- * unlabelled rows from the percentage denominator so percentages
- * always sum to ~100. Reports unlabelled separately so the UI can
- * surface the "classification in progress" signal if it's high.
+ * Sentiment composition. Unlabelled posts stay out of the percentages, so those
+ * always sum to ~100, and are reported beside them.
  */
-export async function getSentimentDistribution7d(): Promise<SentimentBreakdown> {
-  const [row] = (await db.execute(sql`
-    SELECT
-      count(*) FILTER (WHERE sentiment_label = 'positive')::int AS positive,
-      count(*) FILTER (WHERE sentiment_label = 'neutral')::int AS neutral,
-      count(*) FILTER (WHERE sentiment_label = 'negative')::int AS negative,
-      count(*) FILTER (WHERE sentiment_label IS NULL)::int AS unlabelled
-    FROM social_posts
-    WHERE created_at >= now() - interval '7 days'
-  `)) as unknown as Array<{
-    positive: number;
-    neutral: number;
-    negative: number;
-    unlabelled: number;
-  }>;
-
-  const pos = Number(row?.positive ?? 0);
-  const neu = Number(row?.neutral ?? 0);
-  const neg = Number(row?.negative ?? 0);
-  const unlabelled = Number(row?.unlabelled ?? 0);
-  const total = pos + neu + neg;
-  const pct = (n: number) => (total > 0 ? (n / total) * 100 : 0);
+export function sentimentOf(rows: WeekRow[]): SentimentBreakdown {
+  const sums = sumBy(rows, (r) => r.sentiment);
+  const count = (label: string) => sums.get(label) ?? 0;
+  const total = count("positive") + count("neutral") + count("negative");
+  const part = (label: string) => ({
+    count: count(label),
+    pct: total > 0 ? (count(label) / total) * 100 : 0,
+  });
   return {
-    positive: { count: pos, pct: pct(pos) },
-    neutral: { count: neu, pct: pct(neu) },
-    negative: { count: neg, pct: pct(neg) },
+    positive: part("positive"),
+    neutral: part("neutral"),
+    negative: part("negative"),
     total,
-    unlabelled,
+    unlabelled: sums.get(null) ?? 0,
   };
 }
 
-export type SentimentByPlatformRow = {
-  platform: string;
-  positive: { count: number; pct: number };
-  neutral: { count: number; pct: number };
-  negative: { count: number; pct: number };
-  total: number;
-  unlabelled: number;
-};
+export type SentimentByPlatformRow = SentimentBreakdown & { platform: string };
 
 /**
- * Per-platform sentiment composition for the 7d window. Returns one
- * row for each of the 5 product-supported platforms in a fixed order
- * (mainstream, x, youtube, tiktok, instagram) — including zero-volume
- * platforms so the "show by platform" dialog can render a stable
- * 5-row grid regardless of ingest state.
+ * The same per platform, in a fixed order and including platforms without
+ * posts, so the "Lihat per platform" window always has the same rows.
  */
-export async function getSentimentByPlatform7d(): Promise<
-  SentimentByPlatformRow[]
-> {
-  const rows = (await db.execute(sql`
-    SELECT
-      platform,
-      count(*) FILTER (WHERE sentiment_label = 'positive')::int AS positive,
-      count(*) FILTER (WHERE sentiment_label = 'neutral')::int  AS neutral,
-      count(*) FILTER (WHERE sentiment_label = 'negative')::int AS negative,
-      count(*) FILTER (WHERE sentiment_label IS NULL)::int      AS unlabelled
-    FROM social_posts
-    WHERE created_at >= now() - interval '7 days'
-    GROUP BY platform
-  `)) as unknown as Array<{
-    platform: string;
-    positive: number;
-    neutral: number;
-    negative: number;
-    unlabelled: number;
-  }>;
+export function sentimentByPlatformOf(rows: WeekRow[]): SentimentByPlatformRow[] {
+  return ["mainstream", "x", "youtube", "tiktok", "instagram"].map((platform) => ({
+    platform,
+    ...sentimentOf(rows.filter((r) => r.platform === platform)),
+  }));
+}
 
-  const byPlatform = new Map(rows.map((r) => [r.platform, r]));
-  // Fixed display order — keeps the dialog UI consistent even when a
-  // platform has zero rows.
-  const ORDER = ["mainstream", "x", "youtube", "tiktok", "instagram"];
-  return ORDER.map((platform) => {
-    const r = byPlatform.get(platform);
-    const pos = Number(r?.positive ?? 0);
-    const neu = Number(r?.neutral ?? 0);
-    const neg = Number(r?.negative ?? 0);
-    const unl = Number(r?.unlabelled ?? 0);
-    const total = pos + neu + neg;
-    const pct = (n: number) => (total > 0 ? (n / total) * 100 : 0);
-    return {
-      platform,
-      positive: { count: pos, pct: pct(pos) },
-      neutral: { count: neu, pct: pct(neu) },
-      negative: { count: neg, pct: pct(neg) },
-      total,
-      unlabelled: unl,
-    };
-  });
+export type GroupCount = { group: string; posts: number };
+
+/**
+ * Posts per theme group: all 14, the largest first, with Lainnya last so it
+ * never crowds out the real themes. A post without `theme_group` is placed by
+ * its topic's label, and one without a topic either is Lainnya.
+ */
+export function groupsOf(rows: WeekRow[]): GroupCount[] {
+  const sums = sumBy(
+    rows,
+    (r) => r.theme_group ?? (r.topic_label ? classifyThemeGroup(r.topic_label) : LAINNYA_GROUP),
+  );
+  const posts = (group: string) => sums.get(group) ?? 0;
+  return [
+    ...ALL_GROUP_LABELS.map((group) => ({ group, posts: posts(group) })).sort((a, b) => b.posts - a.posts),
+    { group: LAINNYA_GROUP, posts: posts(LAINNYA_GROUP) },
+  ];
 }
 
 export type TopicBucket = {
@@ -893,7 +871,7 @@ export async function getTopicDistribution7d(
       SELECT sp.id, sp.topic_id
       FROM social_posts sp
       JOIN topics t ON sp.topic_id = t.id
-      WHERE sp.created_at >= now() - interval '7 days'
+      WHERE sp.created_at >= ${WEEK_START}
         AND t.label != 'Lainnya — Tidak Terklasifikasi'
     ),
     total AS (SELECT count(*)::int AS n FROM classified)
@@ -990,7 +968,7 @@ export async function getTopicsByPlatform7d(
       FROM topics t
       JOIN social_posts sp
         ON sp.topic_id = t.id
-       AND sp.posted_at >= now() - interval '7 days'
+       AND sp.created_at >= ${WEEK_START}
       WHERE t.label != 'Lainnya — Tidak Terklasifikasi'
       GROUP BY sp.platform, t.id, t.label
     ) ranked

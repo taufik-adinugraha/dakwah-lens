@@ -16,6 +16,7 @@ import {
   parsePageParam,
 } from "@/lib/month-filter";
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 
 import { FlyerGrid } from "../FlyerGrid";
 
@@ -65,7 +66,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: localeAlternates({ locale, canonicalPath: "/flyers/public" }),
-    openGraph: { title, description, type: "website" },
+    openGraph: shared({ locale, picture: "/flyers/public", title, description }),
   };
 }
 
@@ -248,6 +249,7 @@ export default async function PublicFlyersPage({
           selected={{ type: selectedType, topic: selectedTopic }}
           labels={{
             openLarge: t("result_open_large"),
+            close: t("result_close"),
             download: t("result_download"),
             type: t("filter_type"),
             topic: t("filter_topic"),

@@ -87,6 +87,8 @@ RUN groupadd --system --gid 1001 nodejs \
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
+# The font of the pictures under shared links (src/lib/share-picture.tsx reads it from disk).
+COPY --from=builder --chown=nextjs:nodejs /app/assets ./assets
 
 USER nextjs
 EXPOSE 3000

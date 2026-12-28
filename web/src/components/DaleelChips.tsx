@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { BookOpen, ChevronDown, X } from "lucide-react";
 
+import { HadithGradeWords } from "@/components/HadithGradeWords";
+import { Overlay } from "@/components/Overlay";
 import type { DaleelRef } from "@/db/schema";
 
 /**
@@ -98,7 +100,10 @@ export function DaleelChips({
                     <span className="text-[9px] font-semibold uppercase tracking-wider text-emerald-700">
                       {d.corpus.replace(/_/g, " ")}
                     </span>
-                    <span className="truncate font-medium">{d.citation}</span>
+                    <span className="truncate font-medium">
+                      {d.citation}
+                      <HadithGradeWords corpus={d.corpus} arabic={d.arabic} />
+                    </span>
                   </button>
                 ))}
               </div>
@@ -150,6 +155,7 @@ function DaleelCard({
           </span>
           <span className="text-xs font-semibold text-slate-900">
             {daleel.citation}
+            <HadithGradeWords corpus={daleel.corpus} arabic={daleel.arabic} />
           </span>
         </div>
         <span className="text-[10px] text-slate-400 group-hover:text-emerald-700">
@@ -209,30 +215,13 @@ function DaleelModal({
   const hasSecondary =
     secondaryTranslation && secondaryTranslation !== primaryTranslation;
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
-
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="daleel-modal-title"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-      onClick={onClose}
+    <Overlay
+      labelledBy="daleel-modal-title"
+      onClose={onClose}
+      className="flex items-end justify-center bg-slate-900/40 p-0 backdrop-blur-sm sm:items-center sm:p-4"
     >
-      <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl bg-white shadow-2xl sm:rounded-2xl">
         <div className="sticky top-0 flex items-start justify-between gap-3 border-b border-slate-100 bg-white/95 px-6 py-4 backdrop-blur">
           <div className="min-w-0 flex-1">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
@@ -243,11 +232,12 @@ function DaleelModal({
               className="mt-1 text-balance text-lg font-bold text-slate-900 sm:text-xl"
             >
               {daleel.citation}
+              <HadithGradeWords corpus={daleel.corpus} arabic={daleel.arabic} />
             </h3>
           </div>
           <button
             type="button"
-            onClick={onClose}
+            data-close
             aria-label={t("exec_daleel_close")}
             className="rounded-full p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
           >
@@ -310,6 +300,6 @@ function DaleelModal({
         </div>
 
       </div>
-    </div>
+    </Overlay>
   );
 }

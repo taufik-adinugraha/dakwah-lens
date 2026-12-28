@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale } from "next-intl";
 import { ChevronRight } from "lucide-react";
 
 import { TopicDetailModal, type TopicDetail } from "./TopicDetailModal";
@@ -27,6 +28,7 @@ export function TrendingTopicsList({
   /** Localised "posts" suffix shown after the count. Defaults to "posts". */
   countLabel?: string;
 }) {
+  const locale = useLocale();
   const [activeId, setActiveId] = useState<string | null>(null);
   const active = activeId ? topics.find((t) => t.id === activeId) ?? null : null;
 
@@ -45,7 +47,6 @@ export function TrendingTopicsList({
               key={t.id}
               type="button"
               onClick={() => setActiveId(t.id)}
-              title={`${t.volume} ${label} · ${t.reach} ${t.reach === 1 ? "source" : "sources"} · click for detail`}
               className={`group relative grid w-full grid-cols-[1fr_auto_20px] items-center gap-3 px-3 py-2.5 text-left transition hover:bg-paper-deep ${i > 0 ? "border-t border-hairline" : ""}`}
             >
               {/* Background bar — sits behind the row contents, width
@@ -68,7 +69,7 @@ export function TrendingTopicsList({
                 </p>
               </div>
               <span className="relative whitespace-nowrap text-xs font-semibold tabular-nums text-ink-muted">
-                {t.volume.toLocaleString()}{" "}
+                {t.volume.toLocaleString(locale)}{" "}
                 <span className="font-normal text-ink-faint">{label}</span>
               </span>
               <ChevronRight className="relative h-4 w-4 shrink-0 text-ink-faint/60 transition group-hover:translate-x-0.5 group-hover:text-ink-faint" />

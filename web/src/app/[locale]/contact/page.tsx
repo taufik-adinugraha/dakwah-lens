@@ -3,15 +3,18 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Mail, MessageSquare } from "lucide-react";
 
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { ContactForm } from "./ContactForm";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "Contact" });
+  const t = await getTranslations({ locale });
   return {
-    title: t("page_title"),
+    title: t("Contact.page_title"),
+    description: t("Share.contact_line"),
+    openGraph: shared({ locale, picture: "/contact" }),
     alternates: localeAlternates({ locale, canonicalPath: "/contact" }),
   };
 }

@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ForestWash } from "@/components/ForestWash";
 import { Link } from "@/i18n/navigation";
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 
 /**
  * Galeri Media (owner 2026-11-25: "replace galeri flyer with galeri media,
@@ -24,7 +25,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: localeAlternates({ locale, canonicalPath: "/media" }),
-    openGraph: { title, description, type: "website" },
+    openGraph: shared({ locale, picture: "/media", title, description }),
   };
 }
 

@@ -18,6 +18,7 @@ import { classifyThemeGroup, GROUP_BY_SLUG } from "@/lib/dashboard-metrics";
 import { briefingSlug, getThemeBriefings } from "@/lib/briefing-data";
 import { localeAwareFormat } from "@/lib/date-id";
 import { localeAlternates } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { I18nText } from "@/components/I18nText";
 import { GroupPostsFilter, type GroupPost } from "./GroupPostsFilter";
 import { buildGroupScopeClause } from "./scope";
@@ -51,9 +52,11 @@ export async function generateMetadata({
   const { slug, locale } = await params;
   const group = GROUP_BY_SLUG[slug];
   if (!group) return { title: "Group not found" };
-  const t = await getTranslations({ locale, namespace: "Briefing" });
+  const t = await getTranslations({ locale });
   return {
-    title: t("group_page_title", { group }),
+    title: t("Briefing.group_page_title", { group }),
+    description: t("Share.group_line", { group }),
+    openGraph: shared({ locale, picture: `/groups/${slug}` }),
     alternates: localeAlternates({ locale, canonicalPath: `/groups/${slug}` }),
   };
 }

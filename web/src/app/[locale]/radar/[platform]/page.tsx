@@ -9,14 +9,11 @@ import {
   Radio,
   TrendingUp,
 } from "lucide-react";
-import clsx from "clsx";
 
 import { Link } from "@/i18n/navigation";
 import { I18nText } from "@/components/I18nText";
-import { TopicsByCluster } from "@/components/TopicsByCluster";
 import { PlatformStoriesFilter } from "./PlatformStoriesFilter";
 import {
-  CLUSTER_TONES,
   DRILLDOWN_CONFIGS,
   PLATFORM_SLUGS,
   type DrilldownConfig,
@@ -24,6 +21,7 @@ import {
 } from "@/data/drilldowns";
 import { routing } from "@/i18n/routing";
 import { isPausedPlatform } from "@/lib/ingest-status";
+import { shared } from "@/lib/share";
 import {
   type InsightsFilters,
   type PlatformInsights,
@@ -52,9 +50,12 @@ export async function generateMetadata({
   const { locale, platform } = await params;
   const config = DRILLDOWN_CONFIGS[platform as PlatformKey];
   if (!config) return {};
-  const t = await getTranslations({ locale, namespace: config.namespace });
+  const t = await getTranslations({ locale });
+  const platformName = t(`${config.namespace}.page_title`);
   return {
-    title: t("page_title"),
+    title: platformName,
+    description: t("Share.radar_platform_line", { platform: platformName }),
+    openGraph: shared({ locale, picture: "/radar" }),
     // Same reasoning as /radar: keep the drill-down out of the index but
     // crawlable, so the `noindex` is actually visible to Google.
     robots: { index: false, follow: true },
@@ -106,8 +107,8 @@ export default async function PlatformDrilldownPage({
     region,
   };
 
-  // Fetch real ingested data; null if nothing has been scraped for this
-  // platform yet, in which case all sections fall back to mock content.
+  // What was fetched for this platform (or region); null when there is nothing,
+  // and then the page says so and stops there.
   //
   // Per-platform secondary signals fetched in parallel:
   //   - YouTube: BOTH — rising videos (24h Δ, the only platform we
@@ -119,27 +120,27 @@ export default async function PlatformDrilldownPage({
   //   - Mainstream / TT / FB: skip — no useful engagement signal.
   //
   // Which panels each platform gets is decided in lib/radar-data.ts, and the
-  // figures are kept there (15 min, rebuilt behind a visit, loaded at boot):
-  // they are all-time totals, ~16 s of queries on YouTube (2026-11-26).
+  // figures are kept there (15 min, rebuilt behind a visit, loaded at boot).
   const [live, { risingVideos, topEngaged, themeGroupReach }] =
     await Promise.all([
       getCachedPlatformInsights(platform, filters),
       getCachedPlatformExtras(platform),
     ]);
 
-  // Use real da'wah-category clusters when we have a meaningful number of
-  // classified posts; below that threshold the mock editorial clusters are
-  // more informative than a sparse histogram.
-  const useRealClusters = !!live && live.totalPosts >= 5;
+  const paused = isPausedPlatform(platform);
+  // One honest sentence instead of figures when there are no posts.
+  const nothing = live
+    ? null
+    : tInsights(paused ? "platform_empty_paused" : region ? "platform_empty_region" : "platform_empty_week");
 
   return (
     <>
-      <Hero config={config} t={t} live={live} />
+      <Hero t={t} live={live} nothing={nothing} locale={locale} />
       {/* A platform whose ingest is switched off says so under its hero
           (operator 2026-10-13: X, Instagram, TikTok, Facebook are not
           fetched; lib/ingest-status.ts). Its figures below are the last
           data fetched, not a live feed. */}
-      {isPausedPlatform(platform) && (
+      {paused && (
         <section className="pb-4 sm:pb-6" data-platform-paused={platform}>
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex items-start gap-3 rounded-xl border border-hairline bg-paper-deep/60 px-4 py-3 text-sm text-ink-muted sm:px-5 sm:py-4">
@@ -148,7 +149,7 @@ export default async function PlatformDrilldownPage({
                 <span className="font-semibold text-ink">
                   {tInsights("platform_paused_title")}
                 </span>{" "}
-                {tInsights("platform_paused_body")}
+                {tInsights(live ? "platform_paused_body" : "platform_paused_body_empty")}
               </p>
             </div>
           </div>
@@ -165,18 +166,9 @@ export default async function PlatformDrilldownPage({
       {themeGroupReach.length > 0 && (
         <ThemeGroupReachPanel rows={themeGroupReach} tInsights={tInsights} />
       )}
-      {live && live.totalPosts > 0 && (
-        <LiveStream live={live} t={t} tInsights={tInsights} />
-      )}
-      {useRealClusters ? (
-        <CategoryTopicCharts live={live!} locale={locale} platform={platform} />
-      ) : (
-        <>
-          <ClusterCards config={config} t={t} />
-          <TopicsByCluster config={config} />
-        </>
-      )}
-      <TopOutlets config={config} t={t} live={live} platform={platform} />
+      {live && <LiveStream live={live} locale={locale} tInsights={tInsights} />}
+      {live && <TopicChart live={live} locale={locale} tInsights={tInsights} />}
+      {live && <TopOutlets t={t} live={live} locale={locale} />}
       {risingVideos.length > 0 && (
         <RisingVideosPanel videos={risingVideos} tInsights={tInsights} />
       )}
@@ -188,7 +180,7 @@ export default async function PlatformDrilldownPage({
           locale={locale}
         />
       )}
-      <TopStories config={config} t={t} live={live} platform={platform} />
+      {live && <TopStories config={config} t={t} live={live} tInsights={tInsights} />}
     </>
   );
 }
@@ -256,105 +248,66 @@ function ScopePicker({
   );
 }
 
-// DAWAH_CATEGORIES is imported from @/lib/briefing-data (single source).
-
-/**
- * Da'wah categories + discovered topics, rendered as two side-by-side
- * horizontal bar charts (stacked on mobile, lg:grid-cols-2 on desktop).
- *
- * Replaces the earlier two separate card-grid sections. Each panel is a
- * single "frame": one bar per item, scaled to the panel's own max so the
- * largest item fills the track. Bars stay clickable — a row links to the
- * filtered post list, same as the old cards.
- *
- * The two are distinct axes: `categories` is the fixed 9-segment PRD
- * taxonomy from the relevance classifier (ALL 9 shown, 0-filled, so the
- * chart reads complete); `topics` are emergent Gemini-labelled clusters
- * showing what the week is actually *about*, with per-platform counts.
- */
-async function CategoryTopicCharts({
+/** The topics found in these posts, one bar each, scaled to the largest. */
+function TopicChart({
   live,
   locale,
-  platform,
+  tInsights,
 }: {
   live: PlatformInsights;
   locale: string;
-  platform: string;
+  tInsights: Awaited<ReturnType<typeof getTranslations>>;
 }) {
-  const tInsights = await getTranslations({ locale, namespace: "Briefing" });
-
-  // 9 PRD categories pane retired 2026-06-05 — the per-platform
-  // theme-group breakdown lives in the ThemeGroupReachPanel WoW
-  // strip near the top of the page. The discovered-topics column
-  // below is the per-platform topic distribution.
-
-  // Per-platform discovered topics (already sorted desc by the data layer).
-  const topics = live.discoveredTopics;
+  const topics = live.discoveredTopics; // the largest first, from the data layer
+  if (topics.length === 0) return null;
   const topTotal = topics.reduce((s, t) => s + t.postCount, 0);
   const topMax = Math.max(1, ...topics.map((t) => t.postCount));
-  const TOPIC_TONES: Array<keyof typeof CLUSTER_TONES> = [
-    "brand",
-    "emerald",
-    "amber",
-    "violet",
-    "rose",
-    "cyan",
-  ];
-  const hasTopics = topics.length > 0;
+  const BARS = ["bg-brand-500", "bg-emerald-500", "bg-amber-500", "bg-violet-500", "bg-rose-500", "bg-cyan-500"];
 
   return (
     <section className="py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="grid gap-6">
-          {/* ── Discovered topics ── */}
-          {hasTopics && (
-            <div className="rounded-2xl border border-hairline bg-white p-5 shadow-sm sm:p-6">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-bold tracking-tight text-ink sm:text-xl">
-                  {tInsights("section_topics_discovered_title")}
-                </h2>
-                <span className="inline-flex items-center rounded-full bg-forest-tint px-2 py-0.5 text-[10px] font-semibold text-forest">
-                  {tInsights("section_topics_discovered_badge")}
-                </span>
-              </div>
-              <p className="mt-1 text-sm leading-relaxed text-ink-muted">
-                {tInsights("section_topics_discovered_subtitle")}
-              </p>
+        <div className="rounded-2xl border border-hairline bg-white p-5 shadow-sm sm:p-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-lg font-bold tracking-tight text-ink sm:text-xl">
+              {tInsights("section_topics_discovered_title")}
+            </h2>
+            <span className="inline-flex items-center rounded-full bg-forest-tint px-2 py-0.5 text-[10px] font-semibold text-forest">
+              {tInsights("section_topics_discovered_badge")}
+            </span>
+          </div>
+          <p className="mt-1 text-sm leading-relaxed text-ink-muted">
+            {tInsights("section_topics_discovered_subtitle")}
+          </p>
 
-              <div className="mt-5 space-y-1">
-                {topics.map((topic, idx) => {
-                  const tone =
-                    CLUSTER_TONES[TOPIC_TONES[idx % TOPIC_TONES.length]];
-                  const sharePct = topTotal
-                    ? ((topic.postCount / topTotal) * 100).toFixed(1)
-                    : "0.0";
-                  // Read-only chart rows — clicking through to the
-                  // theme-group page surprised users (per-platform
-                  // numbers didn't match the cross-platform group view).
-                  // Render as plain divs.
-                  return (
-                    <div key={topic.id} className="block rounded-lg px-2 py-1.5">
-                      <div className="flex min-w-0 items-baseline justify-between gap-3">
-                        <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
-                          {topic.label}
-                        </span>
-                        <span className="shrink-0 text-xs tabular-nums text-ink-faint">
-                          {topic.postCount.toLocaleString()}
-                          <span className="text-ink-faint"> · {sharePct}%</span>
-                        </span>
-                      </div>
-                      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-paper-deep">
-                        <div
-                          className={`h-full rounded-full ${tone.bar}`}
-                          style={{ width: `${(topic.postCount / topMax) * 100}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          <div className="mt-5 space-y-1">
+            {topics.map((topic, idx) => {
+              const sharePct = decimal(topTotal ? (topic.postCount / topTotal) * 100 : 0, locale);
+              // Read-only chart rows — clicking through to the
+              // theme-group page surprised users (per-platform
+              // numbers didn't match the cross-platform group view).
+              // Render as plain divs.
+              return (
+                <div key={topic.id} className="block rounded-lg px-2 py-1.5">
+                  <div className="flex min-w-0 items-baseline justify-between gap-3">
+                    <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">
+                      {topic.label}
+                    </span>
+                    <span className="shrink-0 text-xs tabular-nums text-ink-faint">
+                      {topic.postCount.toLocaleString(locale)}
+                      <span className="text-ink-faint"> · {sharePct}%</span>
+                    </span>
+                  </div>
+                  <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-paper-deep">
+                    <div
+                      className={`h-full rounded-full ${BARS[idx % BARS.length]}`}
+                      style={{ width: `${(topic.postCount / topMax) * 100}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -364,19 +317,17 @@ async function CategoryTopicCharts({
 type T = Awaited<ReturnType<typeof getTranslations>>;
 
 function Hero({
-  config,
   t,
   live,
+  nothing,
+  locale,
 }: {
-  config: DrilldownConfig;
   t: T;
   live: PlatformInsights | null;
+  /** What the page says when there are no posts to count. */
+  nothing: string | null;
+  locale: string;
 }) {
-  const totalArticles =
-    live?.totalPosts ?? config.clusters.reduce((s, c) => s + c.articles, 0);
-  const totalOutlets =
-    live?.uniqueAuthors ?? config.clusters.reduce((s, c) => s + c.outlets.length, 0);
-
   return (
     <section className="relative isolate overflow-hidden pt-12 pb-10 sm:pt-16 sm:pb-12">
       <div
@@ -401,42 +352,26 @@ function Hero({
                 <Newspaper className="h-3.5 w-3.5" />
                 {t("badge")}
               </span>
-              {live && live.totalPosts > 0 && (
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-forest-tint px-3 py-1 text-xs font-semibold text-forest">
-                  <span className="relative inline-flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-forest/40 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-forest" />
-                  </span>
-                  Live · {live.totalPosts.toLocaleString()} posts ingested
-                </span>
-              )}
             </div>
             <h1 className="mt-4 text-balance text-3xl font-bold leading-[1.1] tracking-tight text-ink sm:text-4xl">
-              {t("title")}
+              {live ? t("title") : t("page_title")}
             </h1>
             <p className="mt-3 text-pretty text-sm leading-relaxed text-ink-muted sm:text-base">
-              {t("subtitle", {
-                count: totalArticles.toLocaleString(),
-                outlets: String(totalOutlets),
-              })}
+              {live
+                ? t("subtitle", {
+                    count: live.totalPosts.toLocaleString(locale),
+                    outlets: live.uniqueAuthors.toLocaleString(locale),
+                  })
+                : nothing}
             </p>
           </div>
 
-          <div className="grid grid-cols-4 gap-2 sm:gap-3">
-            <Stat
-              label={t("stat_articles")}
-              value={
-                totalArticles >= 1000
-                  ? `${(totalArticles / 1000).toFixed(1)}K`
-                  : String(totalArticles)
-              }
-            />
-            <Stat label={t("stat_outlets")} value={String(totalOutlets)} />
-            <Stat label={t("stat_clusters")} value={String(config.clusters.length)} />
-            {/* The "stat_categories" tile showing the 9-PRD count
-                was dropped 2026-06-05; theme-group count (14) is
-                already implicit from the ThemeGroupReachPanel above. */}
-          </div>
+          {live && (
+            <div className="grid grid-cols-2 gap-2 sm:gap-3">
+              <Stat label={t("stat_articles")} value={live.totalPosts.toLocaleString(locale)} />
+              <Stat label={t("stat_outlets")} value={live.uniqueAuthors.toLocaleString(locale)} />
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -456,98 +391,9 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-function ClusterCards({ config, t }: { config: DrilldownConfig; t: T }) {
-  const totalArticles = config.clusters.reduce((s, c) => s + c.articles, 0);
-  return (
-    <section className="py-12 sm:py-16">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-balance text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-            {t("section_clusters_title")}
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-pretty text-sm leading-relaxed text-ink-muted sm:text-base">
-            {t("section_clusters_subtitle")}
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {config.clusters.map((c) => {
-            const tone = CLUSTER_TONES[c.tone];
-            const sharePct = ((c.articles / totalArticles) * 100).toFixed(1);
-            return (
-              <article
-                key={c.key}
-                className="relative overflow-hidden rounded-2xl border border-hairline bg-white p-5 shadow-sm"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <p className="text-base font-semibold text-ink sm:text-lg">
-                      {t(`cluster_${c.key}_name`)}
-                    </p>
-                    <p className="mt-1 text-xs text-ink-faint">
-                      {c.outlets.length} {t("stat_outlets").toLowerCase()} ·{" "}
-                      {c.articles.toLocaleString()} {t("stat_articles").toLowerCase()}
-                    </p>
-                  </div>
-                  <span
-                    className={clsx(
-                      "shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1",
-                      tone.chipBg,
-                      tone.chipText,
-                      tone.ring,
-                    )}
-                  >
-                    {sharePct}%
-                  </span>
-                </div>
-
-                <p className="mt-3 text-pretty text-xs leading-relaxed text-ink-muted">
-                  {t(`cluster_${c.key}_desc`)}
-                </p>
-
-                <div className="mt-4 h-1 overflow-hidden rounded-full bg-paper-deep">
-                  <div
-                    className={`h-full ${tone.bar}`}
-                    style={{ width: `${sharePct}%` }}
-                  />
-                </div>
-
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {c.outlets.map((o) => (
-                    <span
-                      key={o}
-                      className="inline-flex items-center rounded-full border border-hairline bg-paper-deep px-2 py-0.5 text-xs font-medium text-ink-muted"
-                    >
-                      {o}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function TopOutlets({
-  config,
-  t,
-  live,
-  platform,
-}: {
-  config: DrilldownConfig;
-  t: T;
-  live: PlatformInsights | null;
-  platform: string;
-}) {
-  // Prefer live data when we have a meaningful number of distinct outlets.
-  // When live data is present, each row is a clickable link to the filtered
-  // post list — config-based fallback rows stay non-interactive since they
-  // are demo placeholders.
-  const useLive = !!live && live.topOutlets.length >= 2;
-  const outlets = useLive ? live!.topOutlets : config.topOutlets;
+function TopOutlets({ t, live, locale }: { t: T; live: PlatformInsights; locale: string }) {
+  const outlets = live.topOutlets;
+  if (outlets.length === 0) return null;
   const max = Math.max(...outlets.map((o) => o.articles), 1);
 
   return (
@@ -560,12 +406,6 @@ function TopOutlets({
           <p className="mx-auto mt-3 max-w-xl text-pretty text-sm leading-relaxed text-ink-muted sm:text-base">
             {t("section_outlets_subtitle")}
           </p>
-          {useLive && (
-            <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-forest">
-              <Radio className="h-3 w-3" />
-              Real-time · from {live!.totalPosts.toLocaleString()} ingested posts
-            </p>
-          )}
         </div>
 
         <div className="mt-8 rounded-2xl border border-hairline bg-white p-5 shadow-sm">
@@ -584,7 +424,7 @@ function TopOutlets({
                     />
                   </div>
                   <span className="text-xs tabular-nums text-ink-faint">
-                    {o.articles.toLocaleString()}
+                    {o.articles.toLocaleString(locale)}
                   </span>
                 </>
               );
@@ -611,11 +451,11 @@ function TopOutlets({
  */
 function LiveStream({
   live,
-  t,
+  locale,
   tInsights,
 }: {
   live: PlatformInsights;
-  t: T;
+  locale: string;
   tInsights: Awaited<ReturnType<typeof getTranslations>>;
 }) {
   const totalSentiment = Math.max(
@@ -640,7 +480,7 @@ function LiveStream({
             </h2>
             <I18nText
               text={tInsights("live_section_subtitle", {
-                count: live.totalPosts.toLocaleString(),
+                count: live.totalPosts.toLocaleString(locale),
               })}
               className="mt-1.5 block text-pretty text-sm text-ink-muted"
             />
@@ -651,8 +491,8 @@ function LiveStream({
             {live.totalPosts > live.topStories.length && (
               <p className="mt-1 block text-pretty text-xs text-ink-faint" data-top-stories-note="">
                 {tInsights("live_top_stories_note", {
-                  shown: live.topStories.length.toLocaleString(),
-                  total: live.totalPosts.toLocaleString(),
+                  shown: live.topStories.length.toLocaleString(locale),
+                  total: live.totalPosts.toLocaleString(locale),
                 })}
               </p>
             )}
@@ -708,20 +548,14 @@ function TopStories({
   config,
   t,
   live,
-  platform,
+  tInsights,
 }: {
   config: DrilldownConfig;
   t: T;
-  live: PlatformInsights | null;
-  platform: string;
+  live: PlatformInsights;
+  tInsights: Awaited<ReturnType<typeof getTranslations>>;
 }) {
-  // Use REAL top posts (sorted by da'wah relevance) when we have any.
-  // Falls back to the i18n-keyed demo strings only as a placeholder
-  // while ingestion is empty — the demo was the source of the
-  // "Government urges work-life balance after burnout study" English
-  // mock that confused users about whether the section was real.
-  const useLive = !!live && live.topStories.length > 0;
-  const stories = useLive ? live!.topStories.slice(0, config.storyCount) : [];
+  const stories = live.topStories.slice(0, config.storyCount);
 
   return (
     <section className="bg-paper-deep/60 py-12 sm:py-16">
@@ -733,79 +567,67 @@ function TopStories({
           <p className="mx-auto mt-3 max-w-xl text-pretty text-sm leading-relaxed text-ink-muted sm:text-base">
             {t("section_stories_subtitle")}
           </p>
-          {useLive && (
-            <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-forest">
-              <Radio className="h-3 w-3" />
-              Real-time · top posts by da&apos;wah relevance
-            </p>
-          )}
         </div>
 
-        {useLive ? (
-          <div className="mt-8 space-y-2.5">
-            {stories.map((post) => {
-              // First non-empty line of the post body — what most outlets
-              // put their headline as. Trim and cap so a long article body
-              // doesn't visually overflow.
-              const title =
-                (post.text ?? "").split("\n").find((s) => s.trim()) ?? "";
-              const inner = (
-                <>
-                  <Newspaper className="h-5 w-5 shrink-0 text-ink-faint" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-ink">
-                      {title.slice(0, 130) || "(no headline)"}
-                    </p>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-faint">
-                      {post.author && (
-                        <>
-                          <span className="font-medium text-ink-muted">
-                            {post.author}
-                          </span>
-                          {post.themeGroup && <span>·</span>}
-                        </>
-                      )}
-                      {post.themeGroup && (
-                        <span>{post.themeGroup}</span>
-                      )}
-                      {typeof post.dawahOpportunity === "number" && (
-                        <>
-                          <span>·</span>
-                          <span className="tabular-nums">
-                            relevance {(post.dawahOpportunity * 100).toFixed(0)}%
-                          </span>
-                        </>
-                      )}
-                    </p>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-faint/60" />
-                </>
-              );
-              return post.url ? (
-                <a
-                  key={post.id}
-                  href={post.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 rounded-xl border border-hairline bg-white p-4 shadow-sm transition hover:border-hairline hover:shadow-md"
-                >
-                  {inner}
-                </a>
-              ) : (
-                <div
-                  key={post.id}
-                  className="flex items-center gap-3 rounded-xl border border-hairline bg-white p-4 shadow-sm"
-                >
-                  {inner}
+        <div className="mt-8 space-y-2.5">
+          {stories.map((post) => {
+            // First non-empty line of the post body — what most outlets
+            // put their headline as. Trim and cap so a long article body
+            // doesn't visually overflow.
+            const title =
+              (post.text ?? "").split("\n").find((s) => s.trim()) ?? "";
+            const inner = (
+              <>
+                <Newspaper className="h-5 w-5 shrink-0 text-ink-faint" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-ink">
+                    {title.slice(0, 130) || "(no headline)"}
+                  </p>
+                  <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-faint">
+                    {post.author && (
+                      <>
+                        <span className="font-medium text-ink-muted">
+                          {post.author}
+                        </span>
+                        {post.themeGroup && <span>·</span>}
+                      </>
+                    )}
+                    {post.themeGroup && (
+                      <span>{post.themeGroup}</span>
+                    )}
+                    {typeof post.dawahOpportunity === "number" && (
+                      <>
+                        <span>·</span>
+                        <span className="tabular-nums">
+                          {tInsights("live_relevance_label")} {(post.dawahOpportunity * 100).toFixed(0)}%
+                        </span>
+                      </>
+                    )}
+                  </p>
                 </div>
-              );
-            })}
-          </div>
-        ) : (
-          <div className="mt-8 rounded-2xl border border-dashed border-hairline bg-white/60 p-8 text-center text-sm text-ink-faint">
-            {t("data_note")}
-          </div>
-        )}
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-ink-faint/60" />
+              </>
+            );
+            return post.url ? (
+              <a
+                key={post.id}
+                href={post.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 rounded-xl border border-hairline bg-white p-4 shadow-sm transition hover:border-hairline hover:shadow-md"
+              >
+                {inner}
+              </a>
+            ) : (
+              <div
+                key={post.id}
+                className="flex items-center gap-3 rounded-xl border border-hairline bg-white p-4 shadow-sm"
+              >
+                {inner}
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
@@ -993,6 +815,11 @@ function TopEngagedPanel({
       </div>
     </section>
   );
+}
+
+/** 12,3 in Indonesian: a point there would read as thousands. */
+function decimal(n: number, locale: string): string {
+  return n.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
 function formatCompactInt(n: number): string {

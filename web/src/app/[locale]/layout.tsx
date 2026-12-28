@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/seo";
+import { shared } from "@/lib/share";
 import { ActiveNotice } from "@/components/ActiveNotice";
 import { BackButton } from "@/components/BackButton";
 import { ActivityTracker } from "@/components/ActivityTracker";
@@ -73,6 +74,8 @@ export async function generateMetadata({
     metadataBase: new URL(SITE_URL),
     title: { default: t("name"), template: `%s · ${t("name")}` },
     description: t("description"),
+    // For the pages without an `openGraph` of their own: their title and description, this picture.
+    openGraph: shared({ locale, picture: "" }),
     // favicon.ico + apple-icon.png are auto-emitted from src/app/ (Next
     // file convention). The PWA manifest (android-chrome icons) lives in
     // public/favicon_io/ and is referenced here.
