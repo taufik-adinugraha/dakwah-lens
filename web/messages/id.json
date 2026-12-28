@@ -1077,7 +1077,7 @@
     "s4_p_openai_label": "OpenAI",
     "s4_p_openai_body": "Kata yang Anda cari di Pustaka Kitab, dikirim untuk embedding (agar kami bisa menemukan ayat dan hadits yang relevan). Tidak ada info akun yang ikut.",
     "s4_p_anthropic_label": "Anthropic Claude",
-    "s4_p_anthropic_body": "Teks postingan publik dari media dan media sosial yang kami kumpulkan (untuk label tema, sentimen, relevansi, dan pengelompokan topik), dikirim setiap hari. Kata yang Anda cari di Pustaka Kitab (agar pencariannya lebih tepat). Isi komentar diskusi, hanya yang meragukan bagi saringan otomatis kami. Nama dan akun Anda tidak ikut dikirim.",
+    "s4_p_anthropic_body": "Teks postingan publik dari media dan media sosial yang kami kumpulkan (untuk label tema, sentimen, relevansi, dan pengelompokan topik), dikirim setiap hari. Kata yang Anda cari di Pustaka Kitab (agar pencariannya lebih tepat). Isi komentar diskusi, sebelum komentarnya tampil (untuk menyaring iklan dan makian). Nama dan akun Anda tidak ikut dikirim.",
     "s4_p_resend_label": "Resend",
     "s4_p_resend_body": "Pengirim email kami, jadi alamat tujuan dan isi setiap email lewat di sana: verifikasi email, reset password, kabar balasan diskusi, pemberitahuan soal ketentuan atau akun Anda, dan salinan pesan Kontak untuk admin kami.",
     "s4_p_google_label": "Google (OAuth)",
@@ -1451,7 +1451,7 @@
   "Discussion": {
     "heading": "Diskusi Terbuka",
     "invitation": "Tulis pikiranmu — setuju, ragu, atau bantah. Kami tidak menghakimi.",
-    "moderation_note": "Komentar disaring otomatis, dan yang meragukan dibaca admin dulu. Membahas judi online atau pinjol tentu boleh. Yang ditahan: makian, ajakan berjudi, iklan, nomor telepon, dan link yang mencurigakan.",
+    "moderation_note": "Sebelum tampil, setiap komentar diperiksa AI. Yang meragukan dibaca admin dulu. Membahas judi online atau pinjol tentu boleh. Yang ditahan: makian, ajakan berjudi, iklan, nomor telepon, dan link yang mencurigakan.",
     "name_label": "Nama tampilan",
     "name_placeholder": "Mis. Adi, mahasiswa Ekonomi UI",
     "body_label": "Pikiranmu",

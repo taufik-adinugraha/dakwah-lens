@@ -3,11 +3,10 @@
  *
  * The rooms talk about judi, pinjol and zina: those words are the topic, not the offence. So the
  * rules here decide alone only when no reading of the comment makes it welcome (a WhatsApp number, a
- * messenger link, a shortened link, a crude word). Everything that merely looks odd goes to Claude
- * Haiku, one short call per comment:
- *
- *   - "topic": such a word stands in it, or an ad's vocabulary. Without an answer it is published.
- *   - "suspect": it has the build of an advert or an insult. Without an answer it waits for an admin.
+ * messenger link, a shortened link, a crude word). Claude Haiku reads every other comment before it
+ * appears, one short call each, because adverts find new wording faster than rules do (owner,
+ * 28 December 2026). When Haiku cannot answer, the rules decide: what has the build of an advert or
+ * an insult ("suspect") waits for an admin, the rest is published.
  *
  * Every rule reads two copies of the text: as typed in lower case, for everything with digits, and
  * `folded`, where sl0t g.a.c.o.r, 𝐒𝐋𝐎𝐓 and gaaacor become slot gacor. Digits are never turned into
@@ -41,8 +40,7 @@ export type ModerationDecision =
 export type Verdict =
   | { kind: "ok" }
   | { kind: "hold"; reason: ModerationReason }
-  | { kind: "ask"; about: "topic" }
-  | { kind: "ask"; about: "suspect"; reason: ModerationReason };
+  | { kind: "suspect"; reason: ModerationReason };
 
 const MIN_LEN = 2;
 const MAX_LEN = 500;
@@ -53,19 +51,18 @@ export const MODERATION_LIMITS = {
   nameMaxLen: 40,
 } as const;
 
-/** `useLlm: false` (names) lets the rules decide alone: a suspect is held, a topic word is not. */
+/** `useLlm: false` (names) lets the rules decide alone: a suspect is held. */
 export async function moderateComment(
   body: string,
   opts: { useLlm?: boolean } = {},
 ): Promise<ModerationDecision> {
   const text = body.trim();
   const verdict = judgeByRules(text);
-  if (verdict.kind === "ok") return { ok: true };
   if (verdict.kind === "hold") return { ok: false, reason: verdict.reason };
 
   const answer = opts.useLlm ? await askModel(text) : null;
   if (answer) return answer;
-  return verdict.about === "suspect" ? { ok: false, reason: verdict.reason } : { ok: true };
+  return verdict.kind === "suspect" ? { ok: false, reason: verdict.reason } : { ok: true };
 }
 
 export function judgeByRules(text: string): Verdict {
@@ -80,11 +77,9 @@ export function judgeByRules(text: string): Verdict {
   if (certain) return { kind: "hold", reason: certain };
   if (!/[\p{L}\p{N}\p{Extended_Pictographic}]/u.test(text)) return { kind: "hold", reason: "gibberish" };
 
-  if (hasUnknownLink(typed)) return { kind: "ask", about: "suspect", reason: "suspicious_link" };
+  if (hasUnknownLink(typed)) return { kind: "suspect", reason: "suspicious_link" };
   const suspect = hit(SUSPECT) ?? (hasForeignScript(text) ? "gibberish" : undefined);
-  if (suspect) return { kind: "ask", about: "suspect", reason: suspect };
-  if (TOPICS.some((re) => re.test(folded)) || looksOdd(text, folded)) return { kind: "ask", about: "topic" };
-  return { kind: "ok" };
+  return suspect ? { kind: "suspect", reason: suspect } : { kind: "ok" };
 }
 
 /* ────────────────────────────────────────────────────────────
@@ -136,6 +131,7 @@ type Rule = [ModerationReason, RegExp];
 
 /** Held at once. */
 const CERTAIN: Rule[] = [
+  ["contact_lure", /(\b(nol|kosong|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\b[\s\-,.]*){7,}/],
   ["contact_lure", /\b(wa\s?\.\s?me\b|(api|chat)\.whatsap+\.com|t\.me\/|telegram\.me|line\.me|linktr\.e+|lynk\.id)/],
   ["contact_lure", /\b(cek|klik|liat|lihat|buka|info|link|tautan|daftar)\s+(link\s+|tautan\s+)?(di\s+)?(bio|profil)(ku|\s+(saya|aku|gue|gw|ya|kak|min|aja))?\s*($|[^\p{L}\s])/u],
   ["shortener", /\b(bit\.ly|s\.id\/|cut+\.ly|tinyurl\.com|t\.co\/|ow\.ly|rebrand\.ly|shorturl\.at|is\.gd|rb\.gy)/],
@@ -146,7 +142,7 @@ const CERTAIN: Rule[] = [
 const GAMBLING = "jud[i1]|judo[l1]|togel|[s5][li][o0]t|gacor|maxwin|casino|kasino|sbobet|scater|rtp|parlay|toto|olympus|mahjong|jackpot|jekpot";
 const INSULT = "goblok|goblog|tolol|bego|idiot|dungu|bodoh|anjing|babi|monyet|asu|kampret|bangke|kafir|munafik|iblis|setan";
 
-/** The build of an advert or an insult: held unless the model says otherwise. */
+/** The build of an advert or an insult: held when the model cannot be asked. */
 const SUSPECT: Rule[] = [
   ["gambling", /\b[s5][li][o0]t\s*(gacor|maxwin|resmi|terpercaya|deposit|\d{2,4})\b/],
   ["gambling", new RegExp(`\\b(${GAMBLING})\\b.{0,30}\\b(resmi|terpercaya|hari ini|daftar|deposit|depo|bonus|link|login|gampang menang|pasti)\\b`)],
@@ -163,28 +159,12 @@ const SUSPECT: Rule[] = [
   ["fake_testimonial", /\b\d[\d.,]*\s*(rb|ribu|k|jt|juta|%|persen)\s*(\/|per|tiap|se)\s*(hari|jam|minggu)\b/],
   ["contact_lure", /\b(open\s*bo|vcs|bispak)\b/],
   ["contact_lure", /\b\d{9,}\b/],
-  ["contact_lure", /(\b(nol|kosong|satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan)\b[\s\-,.]*){7,}/],
   ["profanity", new RegExp(`\\b(dasar|kamu|kau|lu|lo|elu|loe|penulisnya|adminya|ustadznya|kalian)\\b.{0,12}\\b(${INSULT})\\b`)],
   ["profanity", new RegExp(`\\b(${INSULT})\\b.{0,6}\\b(kamu|kau|lu|lo|elu|loe|kalian|penulisnya|adminya)\\b`)],
 ];
 
-/** Read by the model, and published when it cannot answer: subjects of these rooms, slang, and the
- *  words of trade. An advert finds new wording every week, so this net is wide on purpose. */
-const TOPICS: RegExp[] = [
-  new RegExp(`\\b(${GAMBLING})\\b|\\b[a-z]{3,}\\d{2,4}\\b`),
-  /\bpinjol\b|\bpinjaman\b|\binvestasi\b|\bcuan\b/,
-  /\b(porno|bokep|bugil|seks|sex)\w*\b/,
-  /\b(goblok|goblog|tolol|bego|idiot|dungu|otak|sampah|mampus|gila|anjir|anjr|anjay|cuk|asw|lu|elu|loe|kau)\b/,
-  /\b(bunuh|bacok|gorok|perkosa|mati (aja|saja|lu|kau))\b/,
-  /\b(jual|jasa|promo|diskon|gratis|fre|murah|harga|order|pesan|ready|obat|stok|grosir|reseler|lowongan|loker)\b/,
-  /\b(situs|website|web|akun|aplikasi|klik|link|join|gabung|daftar|follow|folow|subscribe|minat|hub|kontak|pm|bosku|boskuh|agen|resmi|terpercaya|bonus|modal|untung|profit|penghasilan|sampingan|kerja online)\b/,
-  /\b(pelaris|pesugihan|dukun|mbah|ki|susuk|pelet|ramuan|khasiat|ampuh|herbal|testi|testimoni)\b/,
-  /[a-z]\*+[a-z]/,
-  /@\w{3,}|\bwa\b|%|\brp\s?\d|\d\s*(rb|ribu|jt|juta|k)\b/,
-];
-
 /* ────────────────────────────────────────────────────────────
- * Numbers, links and odd shapes
+ * Numbers and links
  * ──────────────────────────────────────────────────────────── */
 
 /** An Indonesian mobile number (0812-3456-7890, +62 812…, 0 8 1 2…, o8l2…) or a foreign one. */
@@ -217,16 +197,6 @@ function hasForeignScript(text: string): boolean {
   return letters.length > 5 && (letters.length - ours) / letters.length > 0.3;
 }
 
-/** Shouting, a wall of signs, keyboard mash. "wkwkwk", "Hmmmm" and "!!!!!!" are how people write. */
-function looksOdd(text: string, folded: string): boolean {
-  const latin = text.match(/[A-Za-z]/g) ?? [];
-  if (latin.length > 20 && !/[a-z]/.test(text)) return true;
-  const total = text.replace(/\s/g, "").length;
-  const letters = text.match(/[\p{L}\p{M}]/gu)?.length ?? 0;
-  if (total > 24 && letters / total < 0.4) return true;
-  return /[bcdfghjklmnpqrstvwxz]{7,}/.test(folded.replace(/(wk|kw)+w?k?/g, " "));
-}
-
 /* ────────────────────────────────────────────────────────────
  * The model
  * ──────────────────────────────────────────────────────────── */
@@ -236,14 +206,14 @@ const SYSTEM = `You moderate the public discussion rooms of an Indonesian Islami
 The rooms discuss gambling, online loans, zina, corruption and the like, so those words alone are fine. Judge what the comment DOES.
 
 Reply with exactly one word:
-ok - an ordinary comment: opinion, criticism, a joke, a question, a du'a, a personal story, also about judi, slot, pinjol or zina, also angry about a situation or a policy, also slang ("anjir", "gacor" for "great")
+ok - an ordinary comment: opinion, criticism, a joke, a question, a du'a, an invitation to a free pengajian, a link to an article on the topic, a personal story, also about judi, slot, pinjol, zina, depression or past thoughts of suicide, also angry about a situation or a policy, also slang ("anjir", "gacor" for "great")
 gambling - invites to gamble
 pinjol - offers loans
-contact_lure - an advert or an invitation to contact, follow or buy
-fake_testimonial - claims easy earnings to lure
+contact_lure - an advert, or an invitation to contact, follow or buy that serves the writer
+fake_testimonial - lures with easy earnings or a small stake that pays a lot
 profanity - insults a person or a group, or is obscene
-gibberish - no real words
-unsafe - threats, or anything else clearly harmful
+gibberish - keyboard mash; a short "sip" or an abbreviated thank-you ("jzkmllh khr min") is ok
+unsafe - threatens somebody, or says a person or a people deserves violence, death or removal
 
 When in doubt between ok and something else, reply ok.`;
 
