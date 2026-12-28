@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
 import { localeAlternates } from "@/lib/seo";
+import { DONATIONS_OPEN } from "@/lib/donations";
 
 export async function generateMetadata({
   params,
@@ -281,12 +282,21 @@ function CTA({ t, donateHref }: { t: T; donateHref: string }) {
           {t("cta_body")}
         </p>
         <div className="mt-9 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-          <a
-            href={donateHref}
-            className="inline-flex h-12 items-center justify-center rounded-full bg-forest px-7 text-sm font-semibold text-paper shadow-sm transition hover:bg-forest-hover"
-          >
-            {t("cta_donate")}
-          </a>
+          {DONATIONS_OPEN ? (
+            <a
+              href={donateHref}
+              className="inline-flex h-12 items-center justify-center rounded-full bg-forest px-7 text-sm font-semibold text-paper shadow-sm transition hover:bg-forest-hover"
+            >
+              {t("cta_donate")}
+            </a>
+          ) : (
+            <Link
+              href="/contact"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-forest px-7 text-sm font-semibold text-paper shadow-sm transition hover:bg-forest-hover"
+            >
+              {t("cta_contact")}
+            </Link>
+          )}
           <Link
             href="/"
             className="inline-flex h-12 items-center text-sm font-semibold text-ink-muted transition hover:text-ink"

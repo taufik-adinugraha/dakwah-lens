@@ -10,7 +10,7 @@ import { ActiveNotice } from "@/components/ActiveNotice";
 import { BackButton } from "@/components/BackButton";
 import { ActivityTracker } from "@/components/ActivityTracker";
 import { BackToTop } from "@/components/BackToTop";
-import { DeployOverlay } from "@/components/DeployOverlay";
+import { DeployNotice } from "@/components/DeployNotice";
 import { FlashToast } from "@/components/FlashToast";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -130,7 +130,7 @@ export default async function RootLayout({
           <PageTracker locale={locale} />
           <ActivityTracker />
           <FlashToast initial={flash} />
-          {deployStatus && <DeployOverlay initialStatus={deployStatus} />}
+          <DeployNotice initialStatus={deployStatus} />
         </NextIntlClientProvider>
       </body>
     </html>

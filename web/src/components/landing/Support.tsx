@@ -2,6 +2,7 @@ import { ArrowUpRight, Play } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { Link } from "@/i18n/navigation";
+import { DONATIONS_OPEN } from "@/lib/donations";
 import { Eyebrow, Lede, Section, Title } from "./primitives";
 import { Reveal } from "./Reveal";
 
@@ -12,7 +13,7 @@ const TEXT_LINK =
   "group inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-forest transition hover:text-forest-hover";
 
 /** The page's quiet close: how all this is made (the three-minute video and the page that explains
- *  it), and how to support it. */
+ *  it), and how to support it once there is an account to give to. */
 export function Support({ t, tDonate }: { t: LandingT; tDonate: DonateT }) {
   const methods = [
     { label: tDonate("bank_label"), status: tDonate("bank_status") },
@@ -21,7 +22,7 @@ export function Support({ t, tDonate }: { t: LandingT; tDonate: DonateT }) {
 
   return (
     <Section id="donate">
-      <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
+      <div className={DONATIONS_OPEN ? "grid gap-14 lg:grid-cols-2 lg:gap-20" : undefined}>
         <Reveal>
           <Eyebrow>{t("how_eyebrow")}</Eyebrow>
           <Title>{t("made_title")}</Title>
@@ -49,25 +50,27 @@ export function Support({ t, tDonate }: { t: LandingT; tDonate: DonateT }) {
           </div>
         </Reveal>
 
-        <Reveal delay={100}>
-          <Eyebrow>{tDonate("badge")}</Eyebrow>
-          <Title>{tDonate("title")}</Title>
-          <Lede>{tDonate("body")}</Lede>
+        {DONATIONS_OPEN && (
+          <Reveal delay={100}>
+            <Eyebrow>{tDonate("badge")}</Eyebrow>
+            <Title>{tDonate("title")}</Title>
+            <Lede>{tDonate("body")}</Lede>
 
-          <ul className="mt-8 divide-y divide-hairline border-y border-hairline">
-            {methods.map((m) => (
-              <li key={m.label} className="flex items-baseline justify-between gap-6 py-4">
-                <span className="text-sm font-semibold text-ink">{m.label}</span>
-                <span className="text-right text-xs leading-relaxed text-ink-faint">{m.status}</span>
-              </li>
-            ))}
-          </ul>
+            <ul className="mt-8 divide-y divide-hairline border-y border-hairline">
+              {methods.map((m) => (
+                <li key={m.label} className="flex items-baseline justify-between gap-6 py-4">
+                  <span className="text-sm font-semibold text-ink">{m.label}</span>
+                  <span className="text-right text-xs leading-relaxed text-ink-faint">{m.status}</span>
+                </li>
+              ))}
+            </ul>
 
-          <Link href="/transparency" className={`${TEXT_LINK} mt-4`}>
-            {tDonate("transparency_link")}
-            <ArrowUpRight aria-hidden className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-        </Reveal>
+            <Link href="/transparency" className={`${TEXT_LINK} mt-4`}>
+              {tDonate("transparency_link")}
+              <ArrowUpRight aria-hidden className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </Reveal>
+        )}
       </div>
     </Section>
   );
