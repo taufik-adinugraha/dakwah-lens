@@ -30,7 +30,7 @@ export default async function VerifyEmailPage({
   const token = typeof sp.token === "string" ? sp.token : "";
 
   if (!email || !token) {
-    return <FailureCard message={t("verify_invalid_link")} t={t} />;
+    return <FailureCard message={t("verify_invalid_link")} email={email} t={t} />;
   }
 
   const result = await verifyEmailAction(email, token);
@@ -38,14 +38,16 @@ export default async function VerifyEmailPage({
     redirect(`/login?verified=1&email=${encodeURIComponent(email)}`);
   }
 
-  return <FailureCard message={t("verify_expired_or_used")} t={t} />;
+  return <FailureCard message={t("verify_expired_or_used")} email={email} t={t} />;
 }
 
 function FailureCard({
   message,
+  email,
   t,
 }: {
   message: string;
+  email: string;
   t: Awaited<ReturnType<typeof getTranslations<"Auth">>>;
 }) {
   return (
@@ -60,7 +62,7 @@ function FailureCard({
       <p className="mt-2 text-pretty text-sm text-ink-muted">{message}</p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
         <Link
-          href="/login?resend=1"
+          href={`/login?resend=1${email ? `&email=${encodeURIComponent(email)}` : ""}`}
           className="inline-flex h-9 items-center rounded-full bg-forest px-4 text-sm font-semibold text-paper hover:bg-forest-hover"
         >
           {t("verify_resend_cta")}

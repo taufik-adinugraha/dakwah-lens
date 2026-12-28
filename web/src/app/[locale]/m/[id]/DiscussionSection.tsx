@@ -206,6 +206,7 @@ export async function DiscussionSection({
               errorForbidden: t("error_forbidden"),
               errorMuted: t("error_muted"),
               errorGeneric: t("error_generic"),
+              errorConnection: t("error_connection"),
               loadMore: t("load_more"),
               loading: t("loading"),
               empty: t("empty"),

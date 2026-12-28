@@ -1,12 +1,13 @@
 import "server-only";
 
-import { and, eq, inArray, isNull, or, lt } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, isNull, or, lt } from "drizzle-orm";
 
 import { db, schema } from "@/db";
-import { appUrl, renderEmail, sendEmail } from "@/lib/email";
+import { appUrl, escapeHtml, renderEmail, sendEmail } from "@/lib/email";
 
 /**
- * Notify everyone who opted-in on a /m/{slug} discussion room.
+ * Notify everyone who opted-in on a /m/{slug} discussion room and
+ * confirmed the address (lib/room-subscription.ts).
  *
  * Triggered when admin posts a reply or an "let's meet offline"
  * invite. Per-recipient throttle: max 1 email per 24h per (slug,
@@ -45,6 +46,7 @@ export async function notifySubscribers(opts: {
     .where(
       and(
         eq(schema.mahasiswaSubscribers.briefingSlug, opts.briefingSlug),
+        isNotNull(schema.mahasiswaSubscribers.confirmedAt),
         isNull(schema.mahasiswaSubscribers.unsubscribedAt),
         or(
           isNull(schema.mahasiswaSubscribers.lastNotifiedAt),
@@ -200,14 +202,5 @@ function makeText(
     `— —\n` +
     `Tidak ingin email seperti ini lagi? Berhenti berlangganan: ${unsubUrl}\n`
   );
-}
-
-function escapeHtml(s: string): string {
-  return s
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
 }
 

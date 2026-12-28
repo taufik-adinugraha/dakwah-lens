@@ -7,6 +7,7 @@ import { ArrowRight, CheckCircle2, KeyRound } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { resetPasswordAction } from "@/app/[locale]/login/actions";
 import { Spinner } from "@/components/Spinner";
+import { failureKey } from "@/lib/form-failure";
 
 export function ResetPasswordForm({
   email,
@@ -67,12 +68,13 @@ export function ResetPasswordForm({
     setError(null);
     const form = new FormData(e.currentTarget);
     startTransition(async () => {
-      const r = await resetPasswordAction(form);
-      if (!r.ok) {
-        setError(r.error);
-        return;
+      try {
+        const r = await resetPasswordAction(form);
+        if (r.ok) setDone(true);
+        else setError(r.error);
+      } catch (err) {
+        setError(failureKey(err));
       }
-      setDone(true);
     });
   }
 
@@ -111,10 +113,7 @@ export function ResetPasswordForm({
         </label>
 
         {error && (
-          <p
-            role="alert"
-            className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700"
-          >
+          <p role="alert" className="text-sm text-rose-700">
             {t(error as Parameters<typeof t>[0])}
           </p>
         )}

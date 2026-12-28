@@ -158,10 +158,11 @@ export default async function DiscussionModerationPage({
             <strong>Duplicate-body</strong> — same body + IP within 24h.
           </li>
           <li>
-            <strong>Content moderation</strong> — regex blocklists for
-            gambling (judol/gacor/maxwin/RTP), pinjol, sensational money
-            testimonials, URL shorteners, profanity, contact lures; Gemini
-            Flash-Lite as a fallback for borderline cases.
+            <strong>Content moderation</strong> — phone numbers, messenger
+            and shortened links, &quot;link di bio&quot; and crude words are held at
+            once. Anything else that looks like an advert, an insult or a
+            sensitive topic is read by Claude Haiku; judi or pinjol as a
+            topic is published.
           </li>
         </ol>
         <p className="mt-3">

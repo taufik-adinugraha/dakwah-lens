@@ -5,7 +5,7 @@ import { eq } from "drizzle-orm";
 
 import { auth } from "@/auth";
 import { db, schema } from "@/db";
-import { logAdminAction } from "@/lib/admin-log";
+import { forgetInAdminLog, logAdminAction } from "@/lib/admin-log";
 import { appUrl, renderEmail, sendEmail } from "@/lib/email";
 
 /** Throws Error so unauthorized attempts surface in dev tools / server logs. */
@@ -227,6 +227,10 @@ export async function removeUserAction(formData: FormData): Promise<void> {
     console.warn("[admin] removal email failed:", err);
   }
 
+  // These hold the account's id or name without a foreign key, so deleting the user doesn't reach them.
+  await db.update(schema.pageViews).set({ userId: null }).where(eq(schema.pageViews.userId, id));
+  await db.update(schema.briefErrors).set({ userId: null }).where(eq(schema.briefErrors.userId, id));
+  await forgetInAdminLog("user", id);
   await db.delete(schema.users).where(eq(schema.users.id, id));
 
   await logAdminAction({
@@ -234,7 +238,6 @@ export async function removeUserAction(formData: FormData): Promise<void> {
     action: "user.remove",
     targetType: "user",
     targetId: id,
-    payload: { email: target.email, name: target.name },
   });
 
   revalidatePath("/admin/users");

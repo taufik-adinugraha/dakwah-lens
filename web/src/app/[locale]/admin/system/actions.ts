@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { and, eq, gte, inArray, lte, ne } from "drizzle-orm";
 
 import { db, schema } from "@/db";
-import { logAdminAction } from "@/lib/admin-log";
+import { forgetInAdminLog, logAdminAction } from "@/lib/admin-log";
 import { setFlash } from "@/lib/flash";
 import {
   deleteAttachment,
@@ -1528,10 +1528,7 @@ export async function deleteContactMessage(formData: FormData) {
   const id = String(formData.get("id") ?? "");
   if (!id) return;
   const [row] = await db
-    .select({
-      email: schema.contactMessages.email,
-      subject: schema.contactMessages.subject,
-    })
+    .select({ id: schema.contactMessages.id })
     .from(schema.contactMessages)
     .where(eq(schema.contactMessages.id, id))
     .limit(1);
@@ -1539,12 +1536,12 @@ export async function deleteContactMessage(formData: FormData) {
   await db
     .delete(schema.contactMessages)
     .where(eq(schema.contactMessages.id, id));
+  await forgetInAdminLog("contact_message", id);
   await logAdminAction({
     actorId: session.user.id,
     action: "contact.delete",
     targetType: "contact_message",
     targetId: id,
-    payload: { email: row.email, subject: row.subject },
   });
   revalidatePath("/admin/system/inbox");
   revalidatePath("/admin/system");

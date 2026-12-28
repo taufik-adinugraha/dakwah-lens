@@ -6,6 +6,7 @@ import { ArrowRight, CheckCircle2, Send } from "lucide-react";
 
 import { sendContactMessage } from "./actions";
 import { Spinner } from "@/components/Spinner";
+import { failureKey } from "@/lib/form-failure";
 
 export function ContactForm() {
   const t = useTranslations("Contact");
@@ -18,12 +19,13 @@ export function ContactForm() {
     setError(null);
     const form = new FormData(e.currentTarget);
     startTransition(async () => {
-      const r = await sendContactMessage(form);
-      if (!r.ok) {
-        setError(r.error);
-        return;
+      try {
+        const r = await sendContactMessage(form);
+        if (r.ok) setSent(true);
+        else setError(r.error);
+      } catch (err) {
+        setError(failureKey(err));
       }
-      setSent(true);
     });
   }
 
@@ -79,7 +81,7 @@ export function ContactForm() {
         name="subject"
         type="text"
         maxLength={200}
-        optional
+        optional={t("field_optional")}
       />
 
       <label className="block text-left">
@@ -101,10 +103,7 @@ export function ContactForm() {
       </label>
 
       {error && (
-        <p
-          role="alert"
-          className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700"
-        >
+        <p role="alert" className="text-sm text-rose-700">
           {t(error as Parameters<typeof t>[0])}
         </p>
       )}
@@ -146,7 +145,8 @@ function Field({
   required?: boolean;
   maxLength?: number;
   autoComplete?: string;
-  optional?: boolean;
+  /** The note beside the label of a field that may stay empty. */
+  optional?: string;
 }) {
   return (
     <label className="block text-left">
@@ -154,7 +154,7 @@ function Field({
         {label}
         {optional && (
           <span className="ml-1 text-[10px] font-normal text-ink-faint">
-            (optional)
+            {optional}
           </span>
         )}
       </span>

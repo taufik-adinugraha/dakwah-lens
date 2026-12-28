@@ -1,15 +1,17 @@
 import "server-only";
-import { createHash, randomBytes } from "crypto";
+import { createHash } from "crypto";
 
 import { and, desc, eq, gte, isNull, or, sql } from "drizzle-orm";
 import { NextResponse } from "next/server";
 
 import { db, schema } from "@/db";
-import { appUrl, renderEmail, sendEmail } from "@/lib/email";
+import { findRoom } from "@/lib/discussion-room";
+import { appUrl, escapeHtml, renderEmail, sendEmail } from "@/lib/email";
+import { extractMahasiswaContent } from "@/lib/flyer/content";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { moderateComment, MODERATION_LIMITS } from "@/lib/comment-moderation";
 import { verifyCommentToken } from "@/lib/comment-token";
-import { getBriefingBySlug } from "@/lib/briefing-data";
+import { subscribeToRoom } from "@/lib/room-subscription";
 import { getNextAuthSecret } from "@/lib/secrets";
 import {
   hashVisitorToken,
@@ -47,7 +49,7 @@ import {
  *   7. Display-name shape (no URLs, no @, no long digit runs)
  *   8. DB-backed throttle: 5/hr/IP (survives restarts)
  *   9. Duplicate-body block (same body+IP in 24h)
- *  10. Content moderation (regex blocklists + Flash-Lite fallback)
+ *  10. Content moderation (rules, then Haiku for the doubtful ones)
  *
  * IP + UA are SHA-256 hashed with NEXTAUTH_SECRET — raw values are
  * never persisted (matches the public privacy stance).
@@ -141,7 +143,7 @@ export async function POST(
   }
 
   // 3. Slug must resolve to a real briefing — defends against random POSTs.
-  const brief = await getBriefingBySlug(id);
+  const brief = await findRoom(id);
   if (!brief) {
     return NextResponse.json({ ok: false, error: "not_found" }, { status: 404 });
   }
@@ -398,17 +400,9 @@ export async function POST(
   // 11. Moderate. Display name also goes through the same blocklist
   //     so a clean body + spammy name still gets flagged.
   const nameVerdict = await moderateComment(displayName, { useLlm: false });
-  const bodyVerdict = await moderateComment(body, { useLlm: true });
-
-  let status: "approved" | "blocked" = "approved";
-  let blockReason: string | null = null;
-  if (!nameVerdict.ok) {
-    status = "blocked";
-    blockReason = nameVerdict.reason;
-  } else if (!bodyVerdict.ok) {
-    status = "blocked";
-    blockReason = bodyVerdict.reason;
-  }
+  const verdict = nameVerdict.ok ? await moderateComment(body, { useLlm: true }) : nameVerdict;
+  const status = verdict.ok ? "approved" : "blocked";
+  const blockReason = verdict.ok ? null : verdict.reason;
 
   // 12. Visitor token — first-time comment mints + sets the cookie;
   //     returning comments re-use the existingVisitorToken read at
@@ -433,42 +427,19 @@ export async function POST(
     })
     .returning({ id: schema.mahasiswaComments.id });
 
-  // 13. Email opt-in — store ONE row per (slug, email_normalized).
-  //     Re-subscribe gracefully via ON CONFLICT DO UPDATE so a user
-  //     who once unsubscribed can re-opt-in just by posting again.
+  // 13. Email opt-in. The address first gets a mail asking it to confirm
+  //     (lib/room-subscription.ts). Not awaited and never reported: whether
+  //     somebody's address is already confirmed here is nobody else's business.
   if (status === "approved" && subscriberEmail) {
-    const normalized = subscriberEmail.toLowerCase();
-    const unsubToken = randomBytes(24).toString("base64url");
-    try {
-      await db
-        .insert(schema.mahasiswaSubscribers)
-        .values({
-          briefingSlug: id,
-          commentId: insertedComment?.id ?? null,
-          email: subscriberEmail,
-          emailNormalized: normalized,
-          unsubscribeToken: unsubToken,
-        })
-        .onConflictDoUpdate({
-          target: [
-            schema.mahasiswaSubscribers.briefingSlug,
-            schema.mahasiswaSubscribers.emailNormalized,
-          ],
-          set: {
-            // Re-opt-in revives a previously-unsubscribed row.
-            // Also refresh comment_id so the audit trail points at
-            // the LATEST comment from this email rather than the
-            // first one they ever opted-in with.
-            unsubscribedAt: null,
-            email: subscriberEmail,
-            commentId: insertedComment?.id ?? null,
-          },
-        });
-    } catch (err) {
-      // Subscriber persistence is best-effort — the comment is more
-      // important than the opt-in. Log and continue.
-      console.warn("[comments] subscriber upsert failed:", err);
-    }
+    void subscribeToRoom({
+      briefingSlug: id,
+      email: subscriberEmail,
+      commentId: insertedComment?.id ?? null,
+      posterQuestion: extractMahasiswaContent(brief.summaryMd).question?.trim() || null,
+    }).catch((err) => {
+      // The comment is more important than the opt-in.
+      console.warn("[comments] subscription failed:", causeOf(err));
+    });
   }
 
   // Content-moderation block: notify admin too (throttled). Use a
@@ -541,6 +512,11 @@ function isObviousBotUa(ua: string): boolean {
   );
 }
 
+/** What went wrong in the database, without the values: the message of a failed query repeats them. */
+function causeOf(err: unknown): string {
+  return err instanceof Error ? (err.cause instanceof Error ? err.cause.message : err.name) : "unknown";
+}
+
 /** Persist a bot-shaped submission as a `status='blocked'` row so the
  *  admin /discussion view has a single source of truth, and fire a
  *  throttled email to ADMIN_EMAIL on first event in a quiet window.
@@ -576,14 +552,12 @@ async function recordBlocked(
       blockReason: reason.slice(0, 64),
     });
   } catch (err) {
-    console.warn("[comments] failed to record blocked row:", err);
+    console.warn("[comments] failed to record blocked row:", causeOf(err));
   }
 
-  // Always log too — short server-side line is useful in journalctl
-  // when the DB is paging slowly.
-  console.warn(
-    `[comments] blocked slug=${slug} reason=${reason} ip=${ip ?? "?"} ua="${ua.slice(0, 80)}" name="${safeName}"`,
-  );
+  // A short line in the log as well, for when the DB is slow. Never the
+  // writer's address, browser, name or text: the privacy page says so.
+  console.warn(`[comments] blocked slug=${slug} reason=${reason}`);
 
   // Throttled admin notification.
   void notifyAdminSuspiciousActivity(slug, reason).catch((err) => {
@@ -664,13 +638,4 @@ async function notifyAdminSuspiciousActivity(
       footerTagline: "Auto-alert from the comment moderation pipeline",
     }),
   });
-}
-
-function escapeHtml(s: string): string {
-  return s
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
 }

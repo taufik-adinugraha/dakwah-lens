@@ -15,8 +15,12 @@ import {
   signupAction,
 } from "@/app/[locale]/login/actions";
 import { Spinner } from "@/components/Spinner";
+import { failureKey } from "@/lib/form-failure";
 
-type Mode = "signin" | "signup" | "forgot";
+type Mode = "signin" | "signup" | "forgot" | "resend";
+
+/** Errors a new verification link gets someone out of. */
+const RESEND_HELPS = ["error_email_unverified", "error_email_taken"];
 
 export function LoginForm({
   initialMode = "signin",
@@ -35,43 +39,59 @@ export function LoginForm({
   // to render a small contextual banner so the redirect isn't surprising.
   const redirectReason = searchParams.get("reason");
 
-  const [mode, setMode] = useState<Mode>(initialMode);
+  // `/login?resend=1&email=…`: from a verification link that has expired.
+  const [mode, setMode] = useState<Mode>(searchParams.get("resend") === "1" ? "resend" : initialMode);
   const [error, setError] = useState<string | null>(null);
   // Post-signup confirmation panel — the signup actually succeeded, but
   // login is blocked until the email is verified.
   const [checkEmailFor, setCheckEmailFor] = useState<string | null>(null);
   // Post-forgot-password confirmation panel.
   const [resetSentTo, setResetSentTo] = useState<string | null>(null);
+  // The address a new verification link was asked for.
+  const [resentTo, setResentTo] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const emailOnly = mode === "forgot" || mode === "resend";
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+  function goTo(next: Mode) {
+    setMode(next);
     setError(null);
-    const form = new FormData(e.currentTarget);
+    setResentTo(null);
+  }
 
+  function send(what: Mode, form: FormData) {
+    goTo(what);
     startTransition(async () => {
-      if (mode === "signup") {
-        const r = await signupAction(form);
-        if (!r.ok) {
-          setError(r.error);
+      try {
+        if (what === "signup") {
+          const r = await signupAction(form);
+          if (r.ok) setCheckEmailFor(r.email);
+          else setError(r.error);
           return;
         }
-        setCheckEmailFor(r.email);
-        return;
-      }
-      if (mode === "forgot") {
-        const r = await forgotPasswordAction(form);
-        if (!r.ok) {
-          setError(r.error);
+        if (what === "forgot") {
+          const r = await forgotPasswordAction(form);
+          if (r.ok) setResetSentTo(String(form.get("email") ?? ""));
+          else setError(r.error);
           return;
         }
-        setResetSentTo(String(form.get("email") ?? ""));
-        return;
+        if (what === "resend") {
+          const r = await resendVerificationAction(form);
+          if (r.ok) setResentTo(String(form.get("email") ?? "").trim());
+          else setError(r.error);
+          return;
+        }
+        // signin
+        const err = await signinAction(form);
+        if (err?.ok === false) setError(err.error);
+      } catch (err) {
+        setError(failureKey(err));
       }
-      // signin
-      const err = await signinAction(form);
-      if (err?.ok === false) setError(err.error);
     });
+  }
+
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    send(mode, new FormData(e.currentTarget));
   }
 
   if (checkEmailFor) {
@@ -81,8 +101,7 @@ export function LoginForm({
         t={t}
         onBack={() => {
           setCheckEmailFor(null);
-          setMode("signin");
-          setError(null);
+          goTo("signin");
         }}
       />
     );
@@ -94,8 +113,7 @@ export function LoginForm({
         t={t}
         onBack={() => {
           setResetSentTo(null);
-          setMode("signin");
-          setError(null);
+          goTo("signin");
         }}
       />
     );
@@ -120,15 +138,8 @@ export function LoginForm({
         </div>
       )}
 
-      {mode !== "forgot" && (
-        <Tabs
-          mode={mode === "signin" ? "signin" : "signup"}
-          onChange={(m) => {
-            setMode(m);
-            setError(null);
-          }}
-          t={t}
-        />
+      {!emailOnly && (
+        <Tabs mode={mode === "signin" ? "signin" : "signup"} onChange={goTo} t={t} />
       )}
 
       <p className="text-pretty text-sm leading-relaxed text-ink-muted">
@@ -136,10 +147,12 @@ export function LoginForm({
           ? t("intro_signin")
           : mode === "signup"
             ? t("intro_signup")
-            : t("intro_forgot")}
+            : mode === "resend"
+              ? t("intro_resend")
+              : t("intro_forgot")}
       </p>
 
-      {googleEnabled && mode !== "forgot" && (
+      {googleEnabled && !emailOnly && (
         <>
           <form action={googleSignInAction}>
             <input type="hidden" name="callbackUrl" value={callbackUrl} />
@@ -185,12 +198,13 @@ export function LoginForm({
           name="email"
           type="email"
           placeholder={t("field_email_placeholder")}
+          defaultValue={searchParams.get("email") ?? undefined}
           autoComplete="email"
           inputMode="email"
           required
           maxLength={254}
         />
-        {mode !== "forgot" && (
+        {!emailOnly && (
           <Field
             label={t("field_password")}
             name="password"
@@ -205,28 +219,37 @@ export function LoginForm({
           />
         )}
 
-        {/* "Forgot password?" link below the password input in signin mode. */}
+        {/* The two ways out below the password input in signin mode. */}
         {mode === "signin" && (
-          <div className="-mt-2 flex justify-end">
-            <button
-              type="button"
-              onClick={() => {
-                setMode("forgot");
-                setError(null);
-              }}
-              className="text-xs font-medium text-brand-700 hover:text-brand-900"
-            >
-              {t("forgot_link")}
-            </button>
+          <div className="-mt-2 flex flex-wrap justify-between gap-x-4 gap-y-1">
+            {(["resend", "forgot"] as const).map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => goTo(m)}
+                className="min-h-6 text-xs font-medium text-brand-700 hover:text-brand-900"
+              >
+                {t(`${m}_link`)}
+              </button>
+            ))}
           </div>
         )}
 
         {error && (
-          <p
-            role="alert"
-            className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700"
-          >
+          <p role="alert" className="text-sm text-rose-700">
             {t(error as Parameters<typeof t>[0])}
+            {RESEND_HELPS.includes(error) && (
+              <>
+                {" "}
+                <button
+                  type="button"
+                  onClick={(e) => e.currentTarget.form && send("resend", new FormData(e.currentTarget.form))}
+                  className="font-semibold text-forest underline underline-offset-2"
+                >
+                  {t("verify_resend_cta")}
+                </button>
+              </>
+            )}
           </p>
         )}
 
@@ -242,11 +265,19 @@ export function LoginForm({
               ? t("submit_signup")
               : mode === "forgot"
                 ? t("submit_forgot")
-                : t("submit_signin")}
+                : mode === "resend"
+                  ? t("verify_resend_cta")
+                  : t("submit_signin")}
           {!isPending && (
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
           )}
         </button>
+
+        {resentTo && (
+          <p role="status" className="text-pretty text-sm leading-relaxed text-ink">
+            {t("resend_done", { email: resentTo })}
+          </p>
+        )}
 
         {mode === "signup" && (
           <p className="text-pretty text-center text-xs leading-relaxed text-ink-faint">
@@ -274,14 +305,11 @@ export function LoginForm({
         )}
       </form>
 
-      {mode === "forgot" ? (
+      {emailOnly ? (
         <p className="text-center text-sm text-ink-muted">
           <button
             type="button"
-            onClick={() => {
-              setMode("signin");
-              setError(null);
-            }}
+            onClick={() => goTo("signin")}
             className="font-semibold text-brand-700 hover:text-brand-900"
           >
             {t("forgot_back_to_signin")}
@@ -294,10 +322,7 @@ export function LoginForm({
               {t("footer_signup_prompt")}{" "}
               <button
                 type="button"
-                onClick={() => {
-                  setMode("signin");
-                  setError(null);
-                }}
+                onClick={() => goTo("signin")}
                 className="font-semibold text-brand-700 hover:text-brand-900"
               >
                 {t("footer_signup_link")}
@@ -308,10 +333,7 @@ export function LoginForm({
               {t("footer_signin_prompt")}{" "}
               <button
                 type="button"
-                onClick={() => {
-                  setMode("signup");
-                  setError(null);
-                }}
+                onClick={() => goTo("signup")}
                 className="font-semibold text-brand-700 hover:text-brand-900"
               >
                 {t("footer_signin_link")}
@@ -360,6 +382,7 @@ function Field({
   name,
   type,
   placeholder,
+  defaultValue,
   autoComplete,
   required,
   minLength,
@@ -371,6 +394,7 @@ function Field({
   name: string;
   type: string;
   placeholder?: string;
+  defaultValue?: string;
   autoComplete?: string;
   required?: boolean;
   minLength?: number;
@@ -385,6 +409,7 @@ function Field({
         name={name}
         type={type}
         placeholder={placeholder}
+        defaultValue={defaultValue}
         autoComplete={autoComplete}
         required={required}
         minLength={minLength}
@@ -419,12 +444,14 @@ function CheckEmailState({
     if (resent || pending) return;
     const fd = new FormData();
     fd.set("email", email);
+    setResendError(null);
     startTransition(async () => {
-      const r = await resendVerificationAction(fd);
-      if (r.ok) {
-        setResent(true);
-      } else {
-        setResendError(r.error);
+      try {
+        const r = await resendVerificationAction(fd);
+        if (r.ok) setResent(true);
+        else setResendError(r.error);
+      } catch (err) {
+        setResendError(failureKey(err));
       }
     });
   }

@@ -66,14 +66,14 @@ export async function sendEmail(input: SendEmailInput): Promise<{
       console.warn(`[email] Resend ${resp.status}: ${errText}`);
       return { ok: false, provider: "resend" };
     }
-    // Resend free tier is ~$0; we record the call anyway for visibility.
+    // Resend free tier is ~$0; we record the call anyway for visibility. Without the subject: on a
+    // contact message that is the visitor's own text.
     void recordUsage({
       provider: "resend",
       operation: "send_email",
       model: "resend",
       units: 1,
       costUsd: 0,
-      meta: { subject: input.subject },
     });
     return { ok: true, provider: "resend" };
   } catch (err) {
@@ -90,6 +90,16 @@ export function appUrl(path: string): string {
     process.env.AUTH_URL?.replace(/\/$/, "") ||
     "http://localhost:3000";
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+/** Text somebody typed, made safe for the HTML of a mail. */
+export function escapeHtml(s: string): string {
+  return s
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }
 
 /* ──────────────────────────────────────────────────────────────────
