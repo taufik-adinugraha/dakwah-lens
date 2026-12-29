@@ -236,6 +236,9 @@
     text-shadow: var(--teduh);
     text-wrap: balance;
   }
+  .rasi5 .dekat {
+    display: none;
+  }
   .guna b {
     color: var(--h);
     font-weight: var(--wk);
@@ -548,6 +551,11 @@
     }
     .guna {
       min-height: 5em;
+    }
+    .rasi5 .dekat {
+      display: block;
+      min-height: 0;
+      margin-top: 4px;
     }
   }
   @media (max-width: 389px) {

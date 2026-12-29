@@ -2,6 +2,7 @@
 import { bagian } from "@/sky/engine/bagian";
 import { grafik } from "@/sky/engine/grafik";
 import { ikon } from "@/sky/engine/ikon";
+import { choices } from "@/sky/pages/privacy/choose";
 
 export function start(W) {
   ikon(W);
@@ -100,12 +101,16 @@ export function start(W) {
       );
     }),
   );
+  /* what a tool is for: under all five constellations, and on a phone under the one that was tapped */
+  const { say, inView } = choices(W),
+    dekat = $$(".rasi5 .dekat");
   tb.forEach((b) =>
     W.on(b, "click", () => {
       tb.forEach((x) => x.setAttribute("aria-pressed", x === b));
-      const j = document.createElement("b");
-      j.textContent = b.textContent.trim() + ". ";
-      gn.replaceChildren(j, b.dataset.u);
+      dekat.forEach((p) => p.replaceChildren());
+      const p = hp() ? $(".dekat", b.closest(".rasi5")) : gn;
+      say(p, [b.textContent.trim() + ". ", b.dataset.u]);
+      inView(p);
     }),
   );
 

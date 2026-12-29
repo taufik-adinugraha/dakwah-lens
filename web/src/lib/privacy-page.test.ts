@@ -4,18 +4,20 @@ import { join } from "node:path";
 import { getTableColumns, getTableName, is } from "drizzle-orm";
 import { PgDialect, PgTable } from "drizzle-orm/pg-core";
 import type { SQL } from "drizzle-orm";
+import { createElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 import en from "../../messages/en.json";
 import id from "../../messages/id.json";
-import { routeFile } from "@/test/route-file";
+import { COOKIES, KEPT, NEVER, PrivacyView, RETENTION } from "@/sky/pages/privacy/View";
+import { TermsView } from "@/sky/pages/terms/View";
+import { renderSky, textOf } from "@/sky/test/render";
 
 /**
  * The privacy page, held against the code. Until 28 December 2026 it said "only two cookies", "this
  * list is complete" and "we never log your IP address", and none of the three was so.
  */
-const page = readFileSync(routeFile("privacy/page.tsx"), "utf8");
-const numbers = (name: string) => page.match(new RegExp(`const ${name} = \\[([\\d, ]+)\\]`))![1].split(", ").map(Number);
+const page = renderSky(createElement(PrivacyView));
 const keys = (prefix: string) =>
   Object.keys(id.Privacy)
     .filter((k) => new RegExp(`^${prefix}_\\d+(_name)?$`).test(k))
@@ -56,12 +58,35 @@ vi.mock("@/db", async () => {
 
 describe("the privacy page", () => {
   it("shows every line that is written for it, in both languages", () => {
-    for (const [list, prefix] of [["KEPT", "s1_item"], ["COOKIES", "s3_cookie"], ["RETENTION", "s7_item"]]) {
-      expect([...numbers(list)].sort((a, b) => a - b), list).toEqual(keys(prefix));
-    }
+    const lists = { s1_item: KEPT, s2_item: NEVER, s3_cookie: COOKIES, s7_item: RETENTION };
+    for (const [prefix, list] of Object.entries(lists))
+      expect([...list].sort((a, b) => a - b), prefix).toEqual(keys(prefix));
     expect(Object.keys(en.Privacy)).toEqual(Object.keys(id.Privacy));
     // "see the next point" in the line about videos.
-    expect(numbers("KEPT").indexOf(9)).toBe(numbers("KEPT").indexOf(8) + 1);
+    expect(KEPT.indexOf(9)).toBe(KEPT.indexOf(8) + 1);
+  });
+
+  it.each([
+    ["Privacy", page],
+    ["Terms", renderSky(createElement(TermsView, { updated: "26 Desember 2026" }))],
+  ] as const)("%s says every word of its text in the page itself, with or without scripts", (name, html) => {
+    // Only for the tab, the pictures that are shared, and the way home that every page has in its header.
+    const elsewhere = ["page_title", "hero_title", "closing_cta_home"];
+    const flat = (words: string) => words.replace(/<\/?\w+>/g, "").replace("{date}", "26 Desember 2026").replace(/\s+/g, "");
+    const text = flat(textOf(html)) + flat((html.match(/aria-label="[^"]*"/g) ?? []).join());
+    const missing = Object.entries(id[name])
+      .filter(([key, words]) => !elsewhere.includes(key) && !text.includes(flat(words)))
+      .map(([key]) => key);
+    expect(missing).toEqual([]);
+    expect(flat(id[name].title)).toBe(flat(id[name].hero_title).replace(/\.$/, ""));
+  });
+
+  it("every thing that can be clicked has its own point in the text", () => {
+    for (const html of [page, renderSky(createElement(TermsView, { updated: "" }))]) {
+      const points = [...html.matchAll(/ data-isi="([^"]*)"/g)].map(([, point]) => point);
+      expect(points.length).toBeGreaterThan(8);
+      for (const point of points) expect(html, point).toContain(` id="${point}"`);
+    }
   });
 
   it("names every cookie the code sets", () => {
@@ -117,9 +142,9 @@ describe("the privacy page", () => {
 
   it("points to the contact page, and keeps the notice of 9 January 2027", () => {
     expect(id.Privacy.s6_p2).toContain("<contact>");
-    expect(page).toContain('href="/contact"');
+    expect(page).toContain('href="/id/contact"');
     expect(id.Privacy.s1_item_9).toMatch(/^Mulai 9 Januari 2027/);
-    expect(page).toContain('id: "aktivitas"');
+    expect(page).toMatch(/<li id="aktivitas">Mulai 9 Januari 2027/);
   });
 
   it("closes with the end of QS 64:17, letter for letter from our own Qur'an text", () => {
@@ -129,6 +154,6 @@ describe("the privacy page", () => {
     expect(verse.translation.text.endsWith(`. ${id.Privacy.closing_translation}`)).toBe(true);
     expect(en.Privacy.closing_arabic).toBe(id.Privacy.closing_arabic);
     expect(id.Privacy.closing_reference).toBe("QS At-Taghabun: 17");
-    expect(page).toContain('t("closing_reference")');
+    expect(page).toContain("QS At-Taghabun: 17");
   });
 });

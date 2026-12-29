@@ -137,6 +137,7 @@ export function HowItWorksView({ river }: { river: River | null }) {
                   </li>
                 ))}
               </ul>
+              <p className="guna dekat" aria-live="polite" />
             </li>
           ))}
         </ul>
