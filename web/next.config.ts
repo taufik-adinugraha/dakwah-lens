@@ -94,6 +94,11 @@ const nextConfig: NextConfig = {
         source: "/atlas-globe/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=86400" }],
       },
+      // The pictures of the sky pages: a changed one gets a new name.
+      {
+        source: "/langit/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
+      },
     ];
   },
 };

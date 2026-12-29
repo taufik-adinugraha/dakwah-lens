@@ -1,0 +1,152 @@
+/* Colours with a meaning. Yellow is only for buttons. Every part of the site has its own colour:
+   <html data-bagian="atlas|video|bahan|belajar|kitab"> (../pages.ts; on the home page: on each <section>).
+   --h colour of the part, --h2 its second colour, --tubuh ink of plain text, --positif --netral --negatif, --media --youtube.
+   Measured against the real sky in all four lights: small letters >= 4.5 on the upper sky, large titles >= 3 in the
+   middle. The colours of sentiment and source pass a colour-blindness test. */
+[data-cahaya] {
+  --atlas: #7debf6;
+  --atlas2: #b9caff;
+  --video: #ffabce;
+  --video2: #ffcaa8;
+  --bahan: #c8baff;
+  --bahan2: #a6d8ff;
+  --belajar: #aef08f;
+  --belajar2: #93e8da;
+  --kitab: #ffbb8a;
+  --kitab2: #ffbccb;
+  --tubuh: #eaf4ff;
+  --positif: #7df5cf;
+  --netral: #b3c1ea;
+  --negatif: #ffa272;
+  --media: #9ad5ff;
+  --youtube: #ff9aac;
+}
+[data-cahaya="pagi"] {
+  --tubuh: #fbeff5;
+}
+[data-cahaya="sore"] {
+  --bahan: #cdbdff;
+  --tubuh: #ffebdf;
+}
+[data-cahaya="malam"] {
+  --atlas: #66e0ef;
+  --atlas2: #a9bdf7;
+  --video: #ff96c1;
+  --video2: #ffbb92;
+  --bahan: #bcabff;
+  --bahan2: #93cdfb;
+  --belajar: #9ae67a;
+  --belajar2: #83dccd;
+  --kitab: #ffac73;
+  --kitab2: #f9adbf;
+  --tubuh: #d6e2f8;
+  --positif: #62e6ba;
+  --netral: #9dacd6;
+  --negatif: #ff8f5e;
+  --media: #84c8f8;
+  --youtube: #ff8a9f;
+}
+[data-bagian="atlas"] {
+  --h: var(--atlas);
+  --h2: var(--atlas2);
+  --h-tua: #00303f;
+}
+[data-bagian="video"] {
+  --h: var(--video);
+  --h2: var(--video2);
+  --h-tua: #540730;
+}
+[data-bagian="bahan"] {
+  --h: var(--bahan);
+  --h2: var(--bahan2);
+  --h-tua: #2f1470;
+}
+[data-bagian="belajar"] {
+  --h: var(--belajar);
+  --h2: var(--belajar2);
+  --h-tua: #0f3300;
+}
+[data-bagian="kitab"] {
+  --h: var(--kitab);
+  --h2: var(--kitab2);
+  --h-tua: #4d1d00;
+}
+/* on the bright sky the ink is dark (ruang.js gives this class): the colour goes along */
+.tinta-gelap {
+  --h: var(--h-tua);
+  --h2: var(--h-tua);
+  --tubuh: #06205a;
+}
+/* plain text in the sky: not pure white */
+[data-lapang] {
+  --tinta-atas: var(--tubuh);
+  --tinta-cincin: var(--tubuh);
+}
+:is([data-cahaya="sore"], [data-cahaya="malam"])[data-lapang] {
+  --tinta: var(--tubuh);
+}
+.atas .bagian [aria-current] {
+  color: var(--h);
+}
+[data-lapang][data-ruang] {
+  --tinta: var(--tubuh);
+  --tinta-atas: var(--tubuh);
+  --tinta-bawah: var(--tubuh);
+}
+[data-lapang][data-ruang] body {
+  color: var(--tubuh);
+}
+/* how to use: one word or one line of a title, the head of a part, a large number, the name that is chosen */
+.rona {
+  color: var(--h);
+  font-style: normal;
+  font-weight: inherit;
+}
+.rona2 {
+  color: var(--h2);
+  font-style: normal;
+  font-weight: inherit;
+}
+[data-lapang][data-ruang] h2.gelar {
+  color: var(--h);
+}
+/* the half-bright sky: the title is whiter, with a breath of its colour */
+[data-lapang][data-ruang] h2.gelar.tinta-tengah {
+  color: color-mix(in srgb, var(--h) 42%, #fff);
+}
+:is(h1, h2).gelar.tinta-gelap,
+[aria-pressed="true"] > span.tinta-gelap,
+.lentera b.tinta-gelap {
+  color: var(--h-tua) !important;
+}
+.lentera b.tinta-tengah,
+.jumlah.tinta-tengah b {
+  color: color-mix(in srgb, var(--h) 30%, #fff);
+}
+/* glass bars (batang.js): foot and top, then gold for the one pointed at */
+[data-lapang] {
+  --b1: #1c56dc;
+  --b2: #8fecff;
+  --e1: #d97a00;
+  --e2: #ffe07a;
+  --y1: #c0125e;
+  --y2: #ff93a6;
+  --n1: #00a37c;
+  --n2: #6dffd0;
+  --n3: #3f5ff0;
+  --n4: #b9ccff;
+  --n5: #e0430f;
+  --n6: #ffb27a;
+}
+[data-lapang][data-cahaya="pagi"] {
+  --b1: #4a4fd8;
+  --b2: #a9e6ff;
+}
+[data-lapang][data-cahaya="sore"] {
+  --b1: #5b3fd0;
+  --b2: #a6e4ff;
+}
+[data-lapang][data-cahaya="malam"] {
+  --b1: #1a44c4;
+  --b2: #7fe6ff;
+}

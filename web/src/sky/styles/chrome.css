@@ -1,0 +1,307 @@
+/* What the live site has around its pages and the trial of this look had not: the way back, the visitor's own
+   menu, the way up, a message to everybody, short answers. In the same spirit: no plates, no labels. */
+
+/* the way back: a thin arrow in the header's row, left of the emblem. It leaves and comes back with the header */
+.balik {
+  position: fixed;
+  z-index: 11;
+  left: 3px;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transition:
+    transform 0.32s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 0.2s;
+}
+.balik svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+.balik:is(:hover, :focus-visible) svg {
+  transform: translateX(-3px);
+}
+.balik:focus-visible {
+  outline-offset: -3px;
+}
+.turun .balik {
+  transform: translateY(-72px);
+  opacity: 0;
+}
+.atas:focus-within .balik {
+  transform: none;
+  opacity: 1;
+}
+.balik + .nama {
+  left: calc(var(--m) + 24px);
+}
+@media (max-width: 379px) {
+  .balik {
+    left: -3px;
+  }
+  .balik + .nama {
+    left: calc(var(--m) + 15px);
+    gap: 7px;
+  }
+}
+/* on a computer it stands in the margin, so the emblem keeps its place */
+@media (min-width: 900px) {
+  .balik {
+    left: calc(var(--m) - 47px);
+    top: 20px;
+  }
+  .balik + .nama {
+    left: var(--m);
+  }
+}
+
+/* somebody who is signed in: their name beside the progress, and behind it a white glass board */
+.akun {
+  position: relative;
+}
+.akun > button {
+  position: relative;
+  display: block;
+  max-width: 9.5em;
+  padding-left: 24px;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 44px;
+  font-weight: var(--wt);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.akun > button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M9 8.6a3.3 3.3 0 1 0 0-6.6 3.3 3.3 0 0 0 0 6.6M2.4 16c.6-3 3.3-4.6 6.6-4.6s6 1.6 6.6 4.6'/%3E%3C/svg%3E");
+  -webkit-mask: var(--ik) center/contain no-repeat;
+  mask: var(--ik) center/contain no-repeat;
+}
+.akun > button:is(:hover, [aria-expanded="true"]) .akun-nama {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.3em;
+}
+.akun-papan {
+  position: absolute;
+  right: 0;
+  top: 52px;
+  width: max-content;
+  min-width: 220px;
+  max-width: calc(100vw - 2 * var(--m));
+  padding: 14px 22px 12px;
+  border-radius: 16px;
+  color: #01070f;
+  background:
+    radial-gradient(70% 60% at 24% -10%, #fff, rgba(255, 255, 255, 0) 74%),
+    linear-gradient(#fff, #eef7fd 50%, #deecf8);
+  box-shadow:
+    inset 0 1.4px 0.5px #fff,
+    inset 0 -1.4px 0.5px rgba(24, 78, 132, 0.32),
+    0 22px 30px -16px rgba(1, 16, 40, 0.7);
+}
+.akun-papan p {
+  padding-bottom: 6px;
+  font-weight: var(--wk);
+  line-height: 1.35;
+}
+.akun-papan small {
+  display: block;
+  font-size: 14px;
+  font-weight: var(--wt);
+  overflow-wrap: anywhere;
+}
+.alat .akun-papan a,
+.akun-papan form button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  font-size: 16px;
+  line-height: 44px;
+  text-align: left;
+}
+.alat .akun-papan a::before,
+.alat .akun-papan a::after {
+  content: none;
+}
+.akun-papan form button:hover {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.3em;
+}
+@media (max-width: 1199px) {
+  .akun-nama {
+    display: none;
+  }
+  .akun > button {
+    width: 44px;
+    height: 44px;
+    margin: 0 -13px;
+    padding: 0;
+  }
+  .akun > button::before {
+    left: 13px;
+  }
+}
+@media (max-width: 899px) {
+  .berakun .nama.nama {
+    font-size: 0;
+    gap: 0;
+  }
+}
+
+/* the way up: the metal arrow of the pages, only far down and while scrolling up again */
+.arah.ke-atas {
+  position: fixed;
+  z-index: 9;
+  right: calc(var(--m) - 10px);
+  bottom: calc(70px + env(safe-area-inset-bottom));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s,
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.jauh:not(.turun) .ke-atas,
+.jauh .ke-atas:focus-visible {
+  opacity: 1;
+  visibility: visible;
+}
+@media (min-width: 900px) {
+  .arah.ke-atas {
+    right: calc(var(--m) - 58px);
+    bottom: 24px;
+  }
+}
+
+/* a message to everybody: a line of text above the page, in its flow */
+.pengumuman {
+  position: relative;
+  padding: calc(var(--atas) + 6px) var(--m) 0;
+  color: #fff;
+  font-weight: var(--wk);
+  text-align: center;
+  text-shadow: 0 0 9px rgb(4 20 68/0.6);
+  text-wrap: balance;
+}
+.pengumuman-warning {
+  color: #ffe08a;
+}
+
+/* a short answer, or the news that the site is being updated: a sheet of white glass above the lower edge */
+.kabar-kaca {
+  position: fixed;
+  z-index: 12;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: min(34em, calc(100vw - 2 * var(--m)));
+  padding: 5px 6px 5px 20px;
+  border-radius: 16px;
+  color: #01070f;
+  font-size: 16px;
+  line-height: 1.4;
+  background: linear-gradient(#fff, #f3f9fe 45%, #dcebf7 88%, #f7fbff);
+  box-shadow:
+    inset 0 1.4px 0.5px #fff,
+    inset 0 -1.4px 0.5px rgba(24, 78, 132, 0.32),
+    0 20px 26px -16px rgba(1, 16, 40, 0.7);
+}
+.kabar-kaca[hidden] {
+  display: none;
+}
+/* both at once: one above the other (`~`: the second is put at the end of <body>, behind the scripts there) */
+.kabar-kaca:not([hidden]) ~ .kabar-kaca {
+  bottom: calc(142px + env(safe-area-inset-bottom));
+}
+.kabar-kaca p {
+  padding: 8px 0;
+}
+.kabar-kaca button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.kabar-kaca svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.kabar-success p {
+  color: #0b5a3c;
+  font-weight: var(--wk);
+}
+.kabar-error p {
+  color: #8c1c13;
+  font-weight: var(--wk);
+}
+@media (min-width: 900px) {
+  .kabar-kaca {
+    bottom: 26px;
+  }
+  .kabar-kaca:not([hidden]) ~ .kabar-kaca {
+    bottom: 92px;
+  }
+}
+@supports (corner-shape: squircle) {
+  .kabar-kaca,
+  .akun-papan {
+    border-radius: 26px;
+    corner-shape: squircle;
+  }
+}
+
+/* in the foot: the date of a coming change beside the privacy link, and what is not there today */
+.kaki-lapang .jalan a small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: var(--wt);
+  white-space: normal;
+}
+.kaki-lapang :is(.dukung, .bahasa a) {
+  color: var(--tinta);
+}
+.bahasa {
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 16px;
+}
+.bahasa a {
+  line-height: 44px;
+  text-decoration: none;
+}
+.bahasa [aria-current] {
+  text-decoration: underline 2px;
+}
+@media print {
+  .balik,
+  .akun,
+  .ke-atas,
+  .kabar-kaca {
+    display: none;
+  }
+}
