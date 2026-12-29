@@ -1,0 +1,1086 @@
+/* The week's materials: a theme is an object in the middle of the sky, its nine materials nine drawings on one line of
+   light around it. Places marked `--x` are computed in stage.js and light_books.js; without scripts everything stands
+   in ordinary rows (last block). */
+@keyframes briefings-berkas {
+  from {
+    opacity: 0.1;
+    transform: scaleX(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1.04);
+  }
+}
+@keyframes briefings-larut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-14px);
+    filter: blur(5px);
+  }
+}
+@keyframes briefings-naik {
+  from {
+    opacity: 0;
+    transform: translateY(58px) scale(0.94);
+    filter: blur(7px);
+  }
+}
+:where([data-halaman="briefings"]) {
+  .tata {
+    --s: min(290px, 31svh);
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 100%;
+  }
+  .tema .benda {
+    position: absolute;
+    left: calc(50% + var(--x) * 1px);
+    top: calc(var(--cy) * 1px);
+    width: var(--s);
+    height: var(--s);
+    margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+    transform: translate(0, calc(var(--y) * 1px)) scale(var(--k));
+    transition:
+      transform 1s cubic-bezier(0.45, 0.05, 0.15, 1),
+      left 1s cubic-bezier(0.45, 0.05, 0.15, 1);
+    z-index: 2;
+    color: var(--tinta);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tema .benda[aria-current] {
+    z-index: 3;
+  }
+  .benda b {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    transform: translate(-50%, 2px) scale(calc(1 / var(--k)));
+    transform-origin: 50% 0;
+    font-size: 16px;
+    font-weight: var(--wt);
+    line-height: 1.3;
+    text-shadow: var(--teduh);
+    transition: opacity 0.35s;
+  }
+  .benda[aria-current] b {
+    font: var(--wj) clamp(22px, 1.9vw, 28px)/1.2 var(--judul);
+    letter-spacing: var(--sj);
+    color: #fff;
+    transform: translate(-50%, -22px) scale(calc(1 / var(--k)));
+    text-shadow:
+      0 0 14px rgb(150 205 255/0.75),
+      0 1px 3px rgb(2 14 50/0.7);
+  }
+  .tema .apung {
+    display: block;
+    transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .tema .benda:not([aria-current]):is(:hover, :focus-visible) .apung {
+    scale: 1.12;
+  }
+  .tema .benda:focus-visible {
+    outline: none;
+  }
+  .tema .benda:focus-visible b {
+    outline: 2.5px solid #fff;
+    outline-offset: 4px;
+  }
+  /* the light behind the object: the more is said about it that week, the larger */
+  .tema .benda::before {
+    content: "";
+    position: absolute;
+    inset: -34%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 255 255/0.36), rgb(214 236 255/0.13) 42%, transparent 68%);
+    opacity: 0;
+    scale: var(--ramai, 1);
+    transition: opacity 0.8s;
+    pointer-events: none;
+  }
+  .tema [aria-current]::before {
+    opacity: 1;
+  }
+  &[data-cahaya="malam"] .tema .benda::before {
+    background: radial-gradient(circle, rgb(150 186 255/0.3), rgb(140 178 255/0.1) 42%, transparent 68%);
+  }
+  /* one line of light, drawn by stage.js: behind the object, then in front of it as nine drawings */
+  .lintas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    fill: none;
+    z-index: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .lintas.belakang {
+    z-index: 1;
+  }
+  .lintas path {
+    stroke: #dcecff;
+  }
+  .lintas .garis {
+    stroke-width: 2;
+    filter: drop-shadow(0 0 4px rgb(150 205 255/0.95));
+  }
+  .lintas.belakang .garis {
+    stroke-width: 1.4;
+    opacity: 0.5;
+    filter: none;
+  }
+  .ikon path {
+    stroke-width: 2.1;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      stroke 0.25s;
+    filter: drop-shadow(0 0 5px rgb(150 205 255/0.95));
+  }
+  .ikon .tunjuk {
+    stroke: #fff;
+    transform: scale(1.13);
+    filter: drop-shadow(0 0 9px #cfe8ff);
+  }
+  .ikon .pilih {
+    stroke: var(--h);
+    stroke-width: 2.5;
+    transform: scale(1.24);
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--h) 55%, transparent));
+  }
+  .lintas .lari {
+    stroke: #fff;
+    stroke-width: 3.4;
+    stroke-dasharray: 26 974;
+    stroke-dashoffset: 26;
+    opacity: 0;
+    filter: drop-shadow(0 0 5px rgb(214 240 255)) drop-shadow(0 0 12px rgb(170 220 255));
+  }
+  .jenis li {
+    position: absolute;
+    left: calc(50% + var(--x) * 1px);
+    top: calc(var(--y) * 1px);
+    z-index: 5;
+  }
+  .jenis a {
+    text-decoration: none;
+    position: absolute;
+    left: calc(var(--lk, 112) * -0.5px);
+    width: calc(var(--lk, 112) * 1px);
+    bottom: -34px;
+    height: calc(var(--ti, 60) * 1px + 34px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: var(--wt);
+    color: var(--tinta);
+    text-shadow: var(--teduh);
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .jenis a[aria-current] {
+    font-weight: var(--wk);
+    color: var(--h) !important;
+  }
+  .jenis a:focus-visible {
+    outline: none;
+  }
+  .jenis a:focus-visible span {
+    color: #fff;
+    text-decoration: underline 2.5px #ffd35c;
+    text-underline-offset: 0.36em;
+    text-shadow:
+      0 0 12px #cfe8ff,
+      0 0 3px rgb(2 14 50/0.8);
+  }
+  .papar {
+    position: absolute;
+    left: var(--m);
+    right: var(--m);
+    top: calc(var(--bawah-lintas, 620) * 1px);
+    text-align: center;
+    z-index: 5;
+    transition: opacity 0.2s;
+  }
+  .papar.ganti {
+    opacity: 0;
+  }
+  .papar .gelar {
+    max-width: 21em;
+    margin-inline: auto;
+    text-shadow: var(--teduh);
+  }
+  .papar p {
+    margin-top: 18px;
+  }
+  /* the scroll: how the chosen material begins, word for word */
+  .celah.tipis {
+    height: 22svh;
+  }
+  .gulung {
+    display: block;
+    text-decoration: none;
+    max-width: 720px;
+  }
+  .gulung .lembar > span {
+    min-height: 0;
+    overflow: hidden;
+    display: block;
+  }
+  .gulung q {
+    display: block;
+    quotes: none;
+    padding: clamp(58px, 8vw, 92px) clamp(26px, 9%, 70px);
+    font-family: var(--judul);
+    font-weight: var(--wj);
+    font-size: clamp(21px, 2.05vw, 29px);
+    line-height: 1.52;
+    text-align: center;
+    text-wrap: pretty;
+    transition: opacity 0.25s;
+  }
+  .gulung:active {
+    opacity: 1;
+  }
+  .gulung:is(:hover, :focus-visible) {
+    filter: drop-shadow(0 30px 30px rgb(3 14 46/0.42)) brightness(1.03);
+  }
+  .gulung:focus-visible {
+    outline-offset: 26px;
+  }
+  /* fiqh and tafsir: one open book each, light rises from its pages and one article stands in it; the articles are drawings on a line that runs around the book (light_books.js) */
+  .dua-buku {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: min(4vw, 64px);
+    max-width: calc(1200px + 2 * var(--m));
+    margin-inline: auto;
+  }
+  .ilmu {
+    --hangat: #ffe7b0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    touch-action: pan-y;
+  }
+  .ilmu > h2 {
+    position: relative;
+    z-index: 4;
+  }
+  .ilmu .isi {
+    flex: 1;
+    display: grid;
+    align-items: start;
+    position: relative;
+    z-index: 4;
+    padding: 26px 0 22px;
+  }
+  .isi article {
+    grid-area: 1/1;
+    visibility: hidden;
+    opacity: 0;
+    text-shadow: 0 1px 10px rgb(6 14 60/0.5);
+  }
+  .isi .kini {
+    visibility: visible;
+    opacity: 1;
+  }
+  .tanya {
+    max-width: 14.5em;
+    margin: 0 auto;
+    font-family: var(--judul);
+    font-weight: var(--wj);
+    letter-spacing: var(--sj);
+    font-size: clamp(28px, 2.74vw, 42px);
+    line-height: 1.25;
+    text-wrap: balance;
+    color: #fff;
+  }
+  .tanya {
+    padding-top: 0.34em;
+  }
+  .singkat .tanya {
+    font-size: clamp(31px, 3.5vw, 53px);
+    line-height: 1.2;
+    padding-top: 0.2em;
+  }
+  .cuplik {
+    max-width: 34em;
+    margin: 16px auto 0;
+    font-size: 17px;
+    line-height: 1.6;
+    text-wrap: pretty;
+    color: #fff;
+  }
+  .cuplik .utuh {
+    white-space: nowrap;
+  }
+  .cuplik em {
+    display: block;
+    font-style: normal;
+    font-weight: var(--wk);
+    color: var(--hangat);
+  }
+  .ilmu .ar {
+    text-align: center;
+    padding: 0.34em 0.1em 0.16em;
+    margin: -0.34em 0 -0.16em;
+    font-size: clamp(35px, 3.2vw, 46px);
+    line-height: 1.86;
+    color: #fff8e2;
+    text-wrap: balance;
+  }
+  .arti {
+    max-width: 25em;
+    margin: 4px auto 0;
+    font-family: var(--judul);
+    font-weight: var(--wj);
+    letter-spacing: var(--sj);
+    font-size: clamp(20px, 1.62vw, 23px);
+    line-height: 1.42;
+    text-wrap: balance;
+    color: #fff;
+  }
+  .dari {
+    margin-top: 5px;
+    font-size: 16px;
+    color: var(--hangat);
+  }
+  .panjang .ar {
+    font-size: clamp(33px, 2.72vw, 40px);
+    line-height: 1.8;
+  }
+  .panjang .arti {
+    max-width: none;
+    font-size: clamp(19px, 1.46vw, 21px);
+  }
+  /* the question and the verse shine like gilded letters in the light */
+  @supports (-webkit-background-clip: text) {
+    .tanya,
+    .isi .ar {
+      background: linear-gradient(180deg, #fff 22%, #ffe9b6 58%, #fff7de 84%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 1px 7px rgb(6 14 60/0.55));
+    }
+  }
+  .aksi {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .aksi .arah {
+    position: static;
+    width: 48px;
+    height: 48px;
+    padding: 6px;
+  }
+  .aksi .arah svg {
+    width: 36px;
+    height: 36px;
+  }
+  .ilmu .buku {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 90%;
+    margin: 18px auto 0;
+  }
+  .buku img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1120 / 402; /* the picture holds two books, one above the other */
+    object-fit: cover;
+    object-position: 0 0;
+  }
+  [data-ilmu="tafsir"] .buku img {
+    object-position: 0 100%;
+  }
+  .buku::after {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: 4%;
+    height: 74%;
+    background: radial-gradient(50% 50% at 50% 46%, rgb(255 236 178/0.72), rgb(255 226 150/0.26) 52%, transparent);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+  .daun {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+  }
+  /* the light: warm on the page, wider and pale blue higher up, then gone. --sd is the angle of its cone, from the width of the book (light_books.js) */
+  .cahaya-buku {
+    position: absolute;
+    z-index: 1;
+    left: -3%;
+    right: -3%;
+    top: 6%;
+    height: calc(var(--yb, 560) * 1px - 6%);
+    pointer-events: none;
+    -webkit-mask:
+      linear-gradient(to top, #000, rgb(0 0 0/0.7) 24%, rgb(0 0 0/0.34) 64%, transparent 97%),
+      linear-gradient(to right, transparent, #000 13%, #000 87%, transparent);
+    -webkit-mask-composite: source-in;
+    mask:
+      linear-gradient(to top, #000, rgb(0 0 0/0.7) 24%, rgb(0 0 0/0.34) 64%, transparent 97%),
+      linear-gradient(to right, transparent, #000 13%, #000 87%, transparent);
+    mask-composite: intersect;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+  .cahaya-buku::before,
+  .cahaya-buku::after {
+    content: "";
+    position: absolute;
+    inset: 6px 0 0;
+    background:
+      radial-gradient(46% 30% at 50% 100%, rgb(255 226 150/0.62), rgb(255 214 130/0.24) 46%, transparent),
+      conic-gradient(
+        from calc(var(--sd, 7) * -1deg) at 50% 400%,
+        transparent calc(var(--sd, 7) * 0deg),
+        rgb(150 194 255/0.18) calc(var(--sd, 7) * 0.36deg),
+        rgb(200 224 255/0.38) calc(var(--sd, 7) * 0.58deg),
+        rgb(150 194 255/0.2) calc(var(--sd, 7) * 0.76deg),
+        rgb(218 234 255/0.46) calc(var(--sd, 7) * 1deg),
+        rgb(150 194 255/0.2) calc(var(--sd, 7) * 1.24deg),
+        rgb(200 224 255/0.38) calc(var(--sd, 7) * 1.42deg),
+        rgb(150 194 255/0.18) calc(var(--sd, 7) * 1.64deg),
+        transparent calc(var(--sd, 7) * 2deg)
+      );
+  }
+  .cahaya-buku::after {
+    background: conic-gradient(
+      from calc(var(--sd, 7) * -1deg) at 50% 400%,
+      transparent calc(var(--sd, 7) * 0.12deg),
+      rgb(255 238 190/0.28) calc(var(--sd, 7) * 0.42deg),
+      transparent calc(var(--sd, 7) * 0.66deg),
+      rgb(255 240 200/0.32) calc(var(--sd, 7) * 0.86deg),
+      transparent calc(var(--sd, 7) * 1.12deg),
+      rgb(255 240 200/0.3) calc(var(--sd, 7) * 1.32deg),
+      transparent calc(var(--sd, 7) * 1.54deg),
+      rgb(255 238 190/0.2) calc(var(--sd, 7) * 1.74deg),
+      transparent calc(var(--sd, 7) * 1.92deg)
+    );
+    animation: briefings-berkas 7s ease-in-out infinite alternate;
+  }
+  /* its line */
+  .ilmu .lintas {
+    z-index: 1;
+  }
+  .ilmu .lintas .garis {
+    stroke-width: 1.8;
+    opacity: 0.85;
+  }
+  .ilmu .lintas .lari {
+    stroke: #ffe08a;
+    stroke-width: 3;
+    stroke-dasharray: 1000 1020;
+    stroke-dashoffset: 1010;
+    opacity: 1;
+    filter: drop-shadow(0 0 4px #ffe9b0) drop-shadow(0 0 10px rgb(255 206 96/0.8));
+  }
+  .ilmu .ikon .pilih {
+    stroke: #fff3cf;
+    stroke-width: 2.6;
+    transform: scale(1.3);
+    filter: drop-shadow(0 0 4px #ffe6a4) drop-shadow(0 0 13px rgb(255 208 104/0.95));
+  }
+  .pilih-ilmu {
+    height: calc(var(--tl, 110) * 1px);
+  }
+  .pilih-ilmu li {
+    position: absolute;
+    left: calc(var(--x) * 1px);
+    top: calc(var(--y) * 1px);
+    z-index: 5;
+  }
+  .pilih-ilmu button {
+    position: absolute;
+    left: calc(var(--lk, 120) * -0.5px);
+    width: calc(var(--lk, 120) * 1px);
+    bottom: -36px;
+    height: calc(var(--ti, 50) * 1px + 36px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: var(--wt);
+    color: #fff;
+    text-shadow: var(--teduh);
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pilih-ilmu [aria-selected="true"] {
+    font-weight: var(--wk);
+    color: #fff0c8;
+  }
+  .pilih-ilmu button:focus-visible {
+    outline: none;
+  }
+  .pilih-ilmu button:focus-visible span {
+    outline: 2.5px solid #fff;
+    outline-offset: 4px;
+  }
+  /* changing: the old one dissolves upwards, the new one rises from the page */
+  .isi .pergi {
+    visibility: visible;
+    animation: briefings-larut 0.34s ease-in both;
+  }
+  .isi .datang > * {
+    animation: briefings-naik 0.95s cubic-bezier(0.16, 0.8, 0.24, 1) both;
+    animation-delay: calc(0.46s + var(--u, 0) * 0.11s);
+  }
+  .datang > :nth-child(2) {
+    --u: 1;
+  }
+  .datang > :nth-child(3) {
+    --u: 2;
+  }
+  .datang > :nth-child(4) {
+    --u: 3;
+  }
+  /* the way into the briefing, and beside it all the news of the week with its largest topics */
+  .dua-langit {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+    max-width: 1200px;
+    margin-inline: auto;
+    text-align: center;
+    align-items: start;
+  }
+  .dua-langit .gelar {
+    margin-top: 20px;
+  }
+  .dua-langit p {
+    margin-top: 14px;
+  }
+  .batang-r {
+    position: relative;
+    display: block;
+    width: min(480px, 94%);
+    min-height: 250px;
+    margin: 0 auto;
+    padding-bottom: 172px;
+    text-decoration: none;
+  }
+  .batang-r b {
+    display: block;
+    font: 650 clamp(50px, 5vw, 74px)/1 var(--huruf);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+    text-shadow:
+      0 0 24px rgb(120 205 255/0.6),
+      0 2px 6px rgb(4 22 74/0.5);
+  }
+  .batang-r canvas {
+    position: absolute;
+    left: -34px;
+    bottom: -44px;
+    width: calc(100% + 68px);
+    height: 240px;
+    pointer-events: none;
+  }
+  /* the ring of its tone */
+  .nada-r {
+    display: block;
+    position: relative;
+    width: min(480px, 100%);
+    height: 250px;
+    margin: 0 auto;
+    text-decoration: none;
+    color: var(--tinta);
+  }
+  .nada-r canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .nada-r .tengah {
+    position: absolute;
+    left: 50%;
+    top: 125px;
+    translate: -50% -50%;
+    font-size: 17px;
+    line-height: 1.2;
+    text-shadow: var(--teduh);
+  }
+  .nada-r .tengah b {
+    display: block;
+    font: 650 38px/1.05 var(--huruf);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+  }
+  .nada-r .tengah i {
+    font-style: normal;
+  }
+  .nada-r em {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-style: normal;
+    font-size: 16.5px;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-shadow: var(--teduh);
+  }
+  .nada-r em.kini {
+    visibility: hidden;
+  }
+  .dua-langit .benang {
+    max-width: 23em;
+    margin: 12px auto 0;
+    font-size: 18.5px;
+    line-height: 1.5;
+    text-wrap: balance;
+    text-shadow: var(--teduh);
+  }
+  .isi-b {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 22px;
+    margin-top: 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .isi-b a {
+    display: block;
+    padding: 11px 2px;
+    font-size: 17px;
+    color: var(--h2, #fff);
+    text-decoration: underline 1px;
+    text-underline-offset: 0.32em;
+    text-shadow: var(--teduh);
+  }
+  .isi-b a:hover {
+    text-decoration-thickness: 2.5px;
+  }
+  @media (max-width: 999px) {
+    .dua-langit {
+      display: block;
+    }
+    .dua-langit > div + div {
+      margin-top: 16svh;
+    }
+  }
+  /* everything there is: a rack of scrolls, a fan of flyers */
+  .lebih {
+    text-align: center;
+  }
+  .lebih p {
+    margin-top: 18px;
+  }
+  .jaga {
+    max-width: 34em;
+    margin: 56px auto 0 !important;
+    opacity: 0.92;
+  }
+  .rak {
+    display: block;
+    position: relative;
+    width: min(560px, 86vw);
+    height: 250px;
+    margin: 0 auto 26px;
+  }
+  .rak img {
+    position: absolute;
+    left: calc(10% + var(--k) * 1.6%);
+    width: 78%;
+    top: calc(var(--k) * 42px);
+    rotate: calc((var(--k) - 2) * 1.1deg);
+    filter: drop-shadow(0 12px 8px rgb(4 18 60/0.35));
+    transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .rak:hover img {
+    translate: 0 calc((var(--k) - 2) * 7px);
+  }
+  .darat-lagi {
+    height: 58svh;
+  }
+  @media (max-width: 999px) {
+    .dua-buku {
+      display: block;
+      max-width: 640px;
+    }
+    .ilmu + .ilmu {
+      margin-top: 22svh;
+    }
+  }
+  @media (min-width: 760px) {
+    .jenis :is([data-u="kajian"], [data-u="kisah"]) span {
+      translate: 0 -3px;
+    }
+  }
+  @media (max-width: 759px) {
+    .tata {
+      --s: min(196px, 23svh);
+    }
+    .benda:not([aria-current]) b {
+      font-size: 14.5px;
+    }
+    .jenis a {
+      font-size: 14.5px;
+      bottom: -26px;
+      height: calc(var(--ti, 46) * 1px + 26px);
+    }
+    .ikon path {
+      stroke-width: 1.75;
+    }
+    .ikon .pilih {
+      stroke-width: 2.1;
+    }
+    .lintas .garis {
+      stroke-width: 1.7;
+    }
+    .papar .gelar {
+      font-size: clamp(23px, 6.5vw, 27px);
+    }
+    .papar p {
+      margin-top: 14px;
+    }
+    .ilmu .buku {
+      width: 96%;
+      margin-top: 14px;
+    }
+    .ilmu .isi {
+      padding: 14px 0 18px;
+    }
+    .cuplik {
+      font-size: 16.5px;
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+    .aksi {
+      gap: 10px;
+    }
+    .cahaya-buku {
+      left: -5%;
+      right: -5%;
+      opacity: 0.86;
+    }
+    .gulung q {
+      padding: 52px 24px;
+      font-size: 20.5px;
+    }
+  }
+  .gulung .rol {
+    rotate: -2.1deg;
+  }
+  @media (max-width: 759px) and (max-height: 719px) {
+    .tata {
+      --s: 18svh;
+    }
+    .papar .gelar {
+      font-size: 22px;
+    }
+    .papar p {
+      margin-top: 9px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cahaya-buku::after,
+    .isi .pergi,
+    .isi .datang > * {
+      animation: none;
+    }
+    .isi .pergi {
+      visibility: hidden;
+    }
+    .ilmu .lintas .lari {
+      display: none;
+    }
+  }
+  .dua-lebih {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: 60px 5vw;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: end;
+  }
+  .kipas {
+    display: block;
+    position: relative;
+    height: 286px;
+    margin: 0 auto 20px;
+    width: min(480px, 90vw);
+  }
+  .kipas img {
+    position: absolute;
+    left: calc(50% + var(--k) * 52px);
+    bottom: calc(34px - var(--k) * var(--k) * 7px);
+    height: 218px;
+    width: auto;
+    translate: -50% 0;
+    rotate: calc(var(--k) * 8deg);
+    filter: drop-shadow(0 12px 10px rgb(4 18 60/0.4));
+    transition: rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .kipas:hover img {
+    translate: calc(-50% + var(--k) * 9px) 0;
+    rotate: calc(var(--k) * 10deg);
+  }
+  @media (min-width: 760px) and (max-width: 999px) {
+    .jenis a {
+      font-size: 14.5px;
+    }
+  }
+  /* on a phone: room below the bar with the parts (ruang.css) */
+  #awal {
+    --turun: 1;
+  }
+
+  /* a material this theme doesn't have this time */
+  .jenis .tiada {
+    opacity: 0.38;
+  }
+  .ikon .tiada {
+    opacity: 0.38;
+  }
+  .nada-r[hidden],
+  .benang[hidden] {
+    display: none;
+  }
+  .nada-r .tengah i {
+    text-transform: lowercase;
+  }
+  .brif .kecil {
+    margin-top: 10px;
+  }
+  .khusus {
+    text-align: center;
+    padding-block: 6svh 18svh;
+  }
+  .khusus .benang {
+    margin-block: 12px 20px;
+    font-size: 18.5px;
+  }
+  .dua-langit > :only-child {
+    grid-column: 1 / -1;
+  }
+  .dua-buku.satu {
+    display: block;
+    max-width: 640px;
+  }
+  /* Names of an article can take two or three lines; they hang from the line of drawings. */
+  .pilih-ilmu button {
+    bottom: auto;
+    top: calc(var(--ti, 50) * -1px);
+    height: auto;
+    padding: calc(var(--ti, 50) * 1px + 12px) 4px 6px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .pilih-ilmu {
+    margin-bottom: 26px;
+  }
+
+  /* the other themes, as small objects with the day of their last briefing */
+  .lain {
+    text-align: center;
+  }
+  .lain ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 34px 10px;
+    max-width: 960px;
+    margin: 34px auto 0;
+  }
+  .lain li {
+    width: 176px;
+  }
+  .lain a {
+    display: block;
+    color: var(--tinta);
+    text-decoration: none;
+    font-size: 16px;
+    line-height: 1.35;
+    text-shadow: var(--teduh);
+  }
+  .lain img {
+    display: block;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    margin: 0 auto 8px;
+    transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .lain a:is(:hover, :focus-visible) img {
+    scale: 1.12;
+  }
+  .lain b {
+    display: block;
+    font-weight: var(--wk);
+  }
+  .lain small {
+    font-size: 15px;
+  }
+  .lain .kecil {
+    margin-top: 30px;
+  }
+  @media (max-width: 759px) {
+    .lain li {
+      width: calc((100% - 20px) / 3);
+    }
+    .lain ul {
+      gap: 26px 10px;
+    }
+    .lain a {
+      font-size: 15px;
+    }
+    .lain small {
+      font-size: 14.5px;
+    }
+    .lain img {
+      width: 74px;
+      height: 74px;
+    }
+    .pilih-ilmu button {
+      font-size: 14.5px;
+      padding-inline: 1px;
+    }
+  }
+
+  /* no edition in the last days */
+  #awal.kosong {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  /* news of a room somebody wrote in */
+  .hangat span {
+    display: block;
+    font-size: 15px;
+  }
+  .hangat a {
+    padding: 12px 14px;
+    color: #0a4f9e;
+    font-weight: var(--wk);
+  }
+
+  /* With scripts the plain lists are only read by them; without, they are the page. */
+  &.hidup :is(.isi-tema, .ke-artikel) {
+    display: none;
+  }
+  &.hidup .nada-t {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* A whole page of white words: they don't stand on the light of the horizon. */
+  &:not(.hidup)::before {
+    background: none;
+  }
+  &:not(.hidup) {
+    :is(.tata .lintas, .jenis, .papar, .nada-r, .batang-r canvas, .ilmu .aksi, .ilmu .lintas, .pilih-ilmu, .daun) {
+      display: none;
+    }
+    #awal {
+      height: auto;
+    }
+    .tata {
+      position: static;
+      height: auto;
+      padding: 110px var(--m) 40px;
+    }
+    #judul {
+      position: static;
+    }
+    .tema {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+      gap: 50px 30px;
+      max-width: 1200px;
+      margin-inline: auto;
+    }
+    .tema > li {
+      text-align: center;
+    }
+    .tema .benda {
+      position: relative;
+      left: 0;
+      top: 0;
+      display: block;
+      width: 170px;
+      height: auto;
+      margin: 0 auto;
+      transform: none;
+    }
+    .benda b,
+    .benda[aria-current] b {
+      position: static;
+      display: block;
+      transform: none;
+      font: var(--wj) 24px/1.3 var(--judul);
+      color: #fff;
+    }
+    .isi-tema {
+      margin-top: 12px;
+    }
+    .isi-tema a {
+      display: block;
+      padding: 8px 0;
+      color: var(--tinta);
+      text-decoration: none;
+      text-shadow: var(--teduh);
+    }
+    .isi-tema a > span,
+    .isi-tema a > span span {
+      text-decoration: underline 1px;
+      text-underline-offset: 0.3em;
+    }
+    .batang-r {
+      min-height: 0;
+      padding: 0;
+    }
+    .ilmu .isi {
+      display: block;
+    }
+    .isi article {
+      visibility: visible;
+      opacity: 1;
+      margin-bottom: 46px;
+    }
+    .ke-artikel a {
+      display: inline-block;
+      padding: 10px 0;
+      color: #ffe7b0;
+      font-weight: var(--wk);
+    }
+  }
+}

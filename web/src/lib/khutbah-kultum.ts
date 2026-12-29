@@ -68,15 +68,18 @@ function capitalize(s: string): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 }
 
+// Their period doesn't end the sentence ("QS. An-Nisaa: 36").
+const ABBREVIATION = /\b(QS|HR|No|no|Hlm|hlm)\.(?=\s)/g;
+
 /** Whole sentences from the start of `s`, as many as fit in `max`; the first one always. */
 export function openingSentences(s: string, max: number): string {
-  const sentences = s.match(/[^.!?]+(?:[.!?]+["”’)]*(?=\s|$)|[.!?]+|$)/g) ?? [s];
+  const sentences = s.replace(ABBREVIATION, "$1․").match(/[^.!?]+(?:[.!?]+["”’)]*(?=\s|$)|[.!?]+|$)/g) ?? [s];
   let out = "";
   for (const one of sentences) {
     if (out && (out + one).trimEnd().length > max) break;
     out += one;
   }
-  return out.trim();
+  return out.replaceAll("․", ".").trim();
 }
 
 /** Clip at a word boundary and close with an ellipsis. */
@@ -103,7 +106,7 @@ const VOCATIVE =
 // mulia ini …", "Di hari Jumat yang mulia ini, marilah kita memperbarui
 // takwa …" (measured: 21 of 118 step-less khutbah cards led with one).
 const FORMULAIC =
-  /^(?:assalamu|alhamdulillah|segala\s+puji|puji\s+syukur|shalawat|sholawat|salawat|all\s+praise|praise\s+be|peace\s+be|(?:marilah|mari|izinkan)\b[^.]{0,80}\b(?:membuka|buka|awali|mengawali|mulai|memulai)\b[^.]{0,40}\b(?:khutbah|mimbar|kultum|majelis|pertemuan)\b|marilah\s+pada\s+(?:kesempatan|jum)|(?:di|pada)\s+hari\s+jum['’]?at\s+yang|marilah\s+kita\s+(?:bertakwa|tingkatkan|perbarui|memperbarui|senantiasa|panjatkan|bersyukur)|(?:(?:malam|siang|pagi|sore)\s+ini\s+)?kita\s+(?:ber)?kumpul)/i;
+  /^(?:bismillah|assalamu|alhamdulillah|segala\s+puji|puji\s+syukur|shalawat|sholawat|salawat|all\s+praise|praise\s+be|peace\s+be|(?:marilah|mari|izinkan)\b[^.]{0,80}\b(?:membuka|buka|awali|mengawali|mulai|memulai)\b[^.]{0,40}\b(?:khutbah|mimbar|kultum|majelis|pertemuan)\b|marilah\s+pada\s+(?:kesempatan|jum)|(?:di|pada)\s+hari\s+jum['’]?at\s+yang|marilah\s+kita\s+(?:bertakwa|tingkatkan|perbarui|memperbarui|senantiasa|panjatkan|bersyukur)|(?:(?:malam|siang|pagi|sore)\s+ini\s+)?kita\s+(?:ber)?kumpul)/i;
 
 // A sentence that only introduces a quotation ("… Allah berfirman:",
 // "… Allah Ta'ala berfirman,").
@@ -413,7 +416,7 @@ export function opensAsDua(arabic: string): boolean {
  *  / "No." abbreviations ("… dalam QS. Ash-Shu'araa: 169:"). */
 export function lastSentence(text: string): string {
   const parts = stripInlineMarkdown(text)
-    .replace(/\b(QS|HR|No|no|Hlm|hlm)\.(?=\s)/g, "$1․")
+    .replace(ABBREVIATION, "$1․")
     .split(/[.!?]["”’)]*\s+/);
   return (parts[parts.length - 1] ?? "").replace(/․/g, ".");
 }
