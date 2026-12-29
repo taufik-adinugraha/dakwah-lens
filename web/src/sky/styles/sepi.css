@@ -1,0 +1,318 @@
+/* Pages that say one thing (Quiet.tsx): the open sky, one object, one sentence, one button. The ground stands at the
+   lower edge of the first screen, as on every page; what is said stands in the sky above it. */
+#awal.sepi {
+  height: auto;
+  min-height: max(100svh, 600px);
+}
+.sepi + .jeda {
+  height: 34svh;
+}
+.keadaan {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: max(100svh, 600px);
+  padding: clamp(72px, 10svh, 104px) var(--m) clamp(84px, 15svh, 150px);
+  text-align: center;
+
+  h1 {
+    font-size: clamp(30px, 3.9vw, 58px);
+    line-height: 1.2;
+    text-shadow: var(--teduh);
+  }
+  h1:focus {
+    outline: none;
+  }
+  > p {
+    max-width: 29em;
+    margin-top: 10px;
+    font-size: 19px;
+    line-height: 1.5;
+    text-shadow: var(--teduh);
+    text-wrap: balance;
+  }
+  p a {
+    color: inherit;
+    font-weight: var(--wk);
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.24em;
+  }
+  > .tombol {
+    margin-top: 24px;
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: min(380px, 100%);
+    margin-top: 14px;
+  }
+  form .tombol {
+    margin-top: 6px;
+  }
+  .alamat {
+    font-weight: var(--wk);
+    overflow-wrap: anywhere;
+  }
+  .tenang {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 0 10px;
+    color: inherit;
+    font-size: 17px;
+    text-shadow: var(--teduh);
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.28em;
+    cursor: pointer;
+  }
+  .tenang:hover {
+    text-decoration-thickness: 2.5px;
+  }
+  .isian-s {
+    width: 100%;
+    border-bottom: 2px solid var(--tubuh);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  .isian-s:focus-within {
+    border-color: var(--h);
+    box-shadow: 0 1.5px 0 var(--h);
+  }
+  .isian-s label {
+    display: block;
+    font-size: 17px;
+    text-shadow: var(--teduh);
+  }
+  .isian-s input {
+    width: 100%;
+    height: 50px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    outline: none;
+    color: inherit;
+    font-size: 24px;
+    text-align: center;
+    caret-color: var(--h);
+    -webkit-appearance: none;
+    appearance: none;
+    text-shadow: var(--teduh);
+  }
+  .salah-s {
+    min-height: 27px;
+    padding-top: 5px;
+    font-size: 16.5px;
+    line-height: 1.3;
+    font-weight: var(--wk);
+    color: var(--h2);
+    text-shadow: var(--teduh);
+  }
+}
+@media (max-width: 759px) {
+  #awal.sepi {
+    min-height: max(94svh, 600px);
+  }
+  .keadaan {
+    padding: calc(74px + 5svh) 22px calc(190px - 5svh);
+
+    h1 {
+      font-size: clamp(28px, 8vw, 36px);
+    }
+    > p {
+      font-size: 18px;
+    }
+  }
+}
+
+/* The padlock with ten lamps (pages/login/Padlock.tsx): each character of a new password lights one; with all ten it opens. */
+.gembok {
+  width: auto;
+  height: clamp(190px, 36svh, 330px);
+  margin-bottom: 16px;
+  overflow: visible;
+  filter: drop-shadow(0 26px 22px rgb(2 12 50 / 0.42));
+
+  .sengkang {
+    transform-origin: 174px 140px;
+    transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.4, 1);
+  }
+  &.buka .sengkang {
+    transform: translateY(-34px);
+  }
+  .lampu {
+    fill: #8a4c05;
+    stroke: #fff0b4;
+    stroke-width: 1;
+    transition: fill 0.18s;
+  }
+  .lampu.ya,
+  &.buka .lampu {
+    fill: #fff;
+    filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #ffe27a);
+  }
+  &.mati {
+    filter: saturate(0.45) brightness(0.94) drop-shadow(0 26px 22px rgb(2 12 50 / 0.42));
+  }
+  &.mati .lampu {
+    fill: #7a5620;
+  }
+}
+@media (max-height: 700px) {
+  .gembok {
+    height: clamp(170px, 31svh, 220px);
+    margin-bottom: 10px;
+  }
+}
+
+/* The sealed envelope (pages/login/Envelope.tsx) */
+.amplop {
+  position: relative;
+  width: clamp(230px, 40svh, 380px);
+  aspect-ratio: 400/300;
+  margin-bottom: 26px;
+  perspective: 900px;
+  filter: drop-shadow(0 28px 24px rgb(2 12 50 / 0.42));
+
+  svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .tutup-a {
+    transform-origin: 50% 16.7%;
+    transition: transform 0.8s cubic-bezier(0.4, 0.1, 0.3, 1);
+    z-index: 2;
+  }
+  svg.segel {
+    left: 50%;
+    top: 47%;
+    width: 21%;
+    margin: -1% 0 0 -10.5%;
+    z-index: 3;
+    filter: drop-shadow(0 4px 4px rgb(60 10 10 / 0.45));
+  }
+  .centang {
+    stroke-dasharray: 140;
+    stroke-dashoffset: 140;
+  }
+  .sinar-s {
+    opacity: 0;
+  }
+  &.buka {
+    margin-top: clamp(40px, 10svh, 96px);
+  }
+  &.buka .segel {
+    animation: amplop-lepas 0.5s 0.25s both cubic-bezier(0.5, 0, 0.8, 0.5);
+  }
+  &.buka .tutup-a {
+    animation: amplop-buka 0.8s 0.55s both cubic-bezier(0.4, 0.1, 0.3, 1);
+  }
+  &.buka .surat {
+    animation: amplop-naik 1s 1.15s both cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  &.buka .centang {
+    animation: amplop-centang 0.55s 1.85s both ease-out;
+  }
+  &.buka .sinar-s {
+    animation: amplop-sinar 0.9s 1.8s both;
+  }
+  &.pudar {
+    filter: saturate(0.35) brightness(0.93) drop-shadow(0 28px 24px rgb(2 12 50 / 0.42));
+  }
+  &.pudar .segel {
+    transform: translate(18%, 34%) rotate(24deg);
+    opacity: 0.92;
+  }
+  &.pudar .tutup-a {
+    transform: rotateX(38deg);
+  }
+  &.terbang {
+    animation: amplop-terbang 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+@keyframes amplop-lepas {
+  to {
+    transform: translateY(120px) rotate(40deg);
+    opacity: 0;
+  }
+}
+@keyframes amplop-buka {
+  from {
+    transform: rotateX(0);
+    z-index: 2;
+  }
+  50% {
+    z-index: -1;
+  }
+  to {
+    transform: rotateX(180deg);
+    z-index: -1;
+  }
+}
+@keyframes amplop-naik {
+  to {
+    transform: translateY(-104px);
+  }
+}
+@keyframes amplop-centang {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes amplop-sinar {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes amplop-terbang {
+  from {
+    transform: translate(-60vw, 26svh) rotate(-22deg) scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (max-height: 700px) {
+  .amplop {
+    width: clamp(210px, 38svh, 300px);
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 759px) {
+  .amplop {
+    width: min(56vw, 230px);
+  }
+  .amplop.buka {
+    margin-top: 64px;
+  }
+}
+/* Without motion (dasar.css stops all of it): at once as it ends. */
+@media (prefers-reduced-motion: reduce) {
+  .amplop.buka {
+    .segel {
+      display: none;
+    }
+    .tutup-a {
+      transform: rotateX(180deg);
+      z-index: -1;
+    }
+    .surat {
+      transform: translateY(-104px);
+    }
+    .centang {
+      stroke-dashoffset: 0;
+    }
+    .sinar-s {
+      opacity: 1;
+    }
+  }
+}

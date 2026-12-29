@@ -10,6 +10,8 @@ import { pageLook } from "./pages";
 import { renderSky, textOf } from "./test/render";
 
 vi.mock("@/app/auth-actions", () => ({ signOutAction: async () => {} }));
+vi.mock("@/app/[locale]/(sky)/saved/actions", () => ({}));
+vi.mock("@/app/[locale]/(sky)/login/actions", () => ({ googleSignInAction: async () => {} }));
 // Reads the texts through Next; here they are all there.
 vi.mock("./messages", () => ({ WithMessages: ({ children }: { children: React.ReactNode }) => children }));
 

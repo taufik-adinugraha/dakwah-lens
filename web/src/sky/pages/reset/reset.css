@@ -1,0 +1,7 @@
+/* Password baru: the padlock and all else that stands here is styles/sepi.css. */
+:where([data-halaman="reset"]) {
+  .keadaan > .untuk {
+    margin-top: 4px;
+    font-size: 17px;
+  }
+}

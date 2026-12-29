@@ -21,18 +21,13 @@ const h = vi.hoisted(() => ({
   mails: [] as Array<{ to: string; text: string }>,
   later: [] as Array<() => unknown>,
   ip: "1.1.1.1",
-  search: new URLSearchParams(),
 }));
 
 vi.mock("next/server", () => ({ after: (job: () => unknown) => void h.later.push(job) }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-real-ip": h.ip }) }));
-vi.mock("next/navigation", async (original) => ({
-  ...(await original<typeof import("next/navigation")>()),
-  useSearchParams: () => h.search,
-}));
 vi.mock("next-auth", () => ({ AuthError: class extends Error {} }));
 vi.mock("@/auth", () => ({ signIn: vi.fn() }));
-vi.mock("@/i18n/navigation", () => ({ Link: (p: { children: React.ReactNode }) => <a>{p.children}</a> }));
+vi.mock("@/sky/messages", () => ({ WithMessages: (p: { children: React.ReactNode }) => p.children }));
 vi.mock("@/lib/auth-tokens", () => ({
   issueAuthToken: async () => ({ token: "new-token" }),
   consumeAuthToken: async (_kind: string, email: string) => email,
@@ -51,10 +46,12 @@ vi.mock("@/db", async () => {
   return { schema: await import("@/db/schema"), db: { select: () => it, update: () => it } };
 });
 
-const { forgotPasswordAction, resendVerificationAction, resetPasswordAction } = await import(
-  "@/app/[locale]/(classic)/login/actions"
-);
-const { LoginForm } = await import("@/components/LoginForm");
+const { forgotPasswordAction, resendVerificationAction, resetPasswordAction } =
+  await import("@/app/[locale]/(sky)/login/actions");
+const { sendPlainly } = await import("@/app/[locale]/(sky)/login/plain");
+const { LoginView } = await import("@/sky/pages/login/View");
+const { ResetView } = await import("@/sky/pages/reset/View");
+const { VerifyView } = await import("@/sky/pages/verify/View");
 const { failureKey } = await import("@/lib/form-failure");
 const { redirect } = await import("next/navigation");
 
@@ -72,7 +69,7 @@ const fresh = () => {
 };
 
 beforeEach(() => {
-  Object.assign(h, { user: null, set: [], mails: [], later: [], search: new URLSearchParams() });
+  Object.assign(h, { user: null, set: [], mails: [], later: [] });
 });
 
 describe("a new verification link", () => {
@@ -109,7 +106,8 @@ describe("a new verification link", () => {
   it("stops after five in a quarter of an hour from one network", async () => {
     fresh();
     const results = [];
-    for (let i = 0; i < 6; i++) results.push(await resendVerificationAction(form({ email: `a${i}@contoh.id` })));
+    for (let i = 0; i < 6; i++)
+      results.push(await resendVerificationAction(form({ email: `a${i}@contoh.id` })));
     expect(results.map((r) => r.ok)).toEqual([true, true, true, true, true, false]);
   });
 
@@ -131,36 +129,121 @@ describe("a new verification link", () => {
 });
 
 describe("the login page", () => {
-  const page = (search: string, locale: "id" | "en" = "id") => {
-    h.search = new URLSearchParams(search);
-    return renderToStaticMarkup(
+  const draw = (node: React.ReactNode, locale: "id" | "en" = "id") =>
+    renderToStaticMarkup(
       <NextIntlClientProvider locale={locale} messages={locale === "id" ? id : en} timeZone="Asia/Jakarta">
-        <LoginForm />
+        {node}
       </NextIntlClientProvider>,
     );
-  };
+  const page = (
+    asked: string,
+    more: Partial<Parameters<typeof LoginView>[0]> = {},
+    locale: "id" | "en" = "id",
+  ) => draw(<LoginView asked={asked} googleEnabled {...more} />, locale);
+  const words = (html: string) => html.replace(/<[^>]+>/g, "").replaceAll("&amp;", "&");
 
-  it("offers a new link at the sign-in form", () => {
-    expect(page("")).toContain(id.Auth.resend_link);
-    expect(page("", "en")).toContain(en.Auth.resend_link);
+  it("signs in with Google or an email, and leads back to where the reader was", () => {
+    const html = page("callbackUrl=%2Fid%2Fkitab&reason=bookmark");
+    expect(words(html)).toContain(id.Auth.google_button);
+    expect(html.match(/name="callbackUrl" value="\/id\/kitab"/g)).toHaveLength(2);
+    expect(html).toContain(id.Auth.redirect_reason_bookmark);
+    expect(html).toContain('autoComplete="current-password"');
+    // The other ways in keep the way back.
+    expect(html).toContain(
+      "/id/login?callbackUrl=%2Fid%2Fkitab&amp;mode=forgot".replace(
+        "callbackUrl",
+        "reason=bookmark&amp;callbackUrl",
+      ),
+    );
+    expect(page("", { googleEnabled: false })).not.toContain(id.Auth.google_button);
+  });
+
+  it("never leads to another site", () => {
+    for (const bad of ["https://contoh.id", "//contoh.id", "/\\contoh.id"]) {
+      const asked = `callbackUrl=${encodeURIComponent(bad)}`;
+      expect(page(asked)).toContain('name="callbackUrl" value="/dashboard"');
+      expect(page(asked, { signedIn: true })).toContain('href="/dashboard"');
+    }
+  });
+
+  it("opens for a new account, with its conditions", () => {
+    const html = page("mode=signup");
+    expect(html).toContain('name="name"');
+    expect(html).toMatch(/minLength="10"[^>]*autoComplete="new-password"/);
+    expect(html).toContain('href="/id/terms"');
+    expect(html).toContain('href="/id/privacy"');
+  });
+
+  it("offers a new link and a new password at the sign-in form", () => {
+    for (const [locale, t] of [
+      ["id", id.Auth],
+      ["en", en.Auth],
+    ] as const) {
+      const html = page("", {}, locale);
+      expect(html).toContain(t.resend_link);
+      expect(html).toContain(t.forgot_link);
+    }
+  });
+
+  it("says that the email is confirmed, with the address filled in", () => {
+    const html = page("verified=1&email=orang@contoh.id");
+    expect(words(html)).toContain("Email Anda sudah terverifikasi");
+    expect(html).toContain('value="orang@contoh.id"');
+  });
+
+  it("says why Google sent the reader back", () => {
+    expect(page("error=OAuthAccountNotLinked")).toContain(id.Auth.error_google_not_linked);
+    expect(page("error=OAuthCallbackError")).toContain(id.Auth.error_google_failed);
+  });
+
+  it("leads on somebody who is signed in already", () => {
+    const html = page("callbackUrl=%2Fid%2Fkitab", { signedIn: true });
+    expect(words(html)).toContain("Anda sudah masuk");
+    expect(html).toContain('href="/id/kitab"');
+    expect(html).not.toContain("<form");
   });
 
   it("opens ready to send when it is reached from an expired link", () => {
     const html = page("resend=1&email=orang@contoh.id");
     expect(html).toContain('value="orang@contoh.id"');
-    expect(html).toMatch(new RegExp(`type="submit"[^>]*>${id.Auth.verify_resend_cta}`));
+    expect(html).toMatch(new RegExp(`type="submit"[^>]*>${id.Auth.send_link}`));
     expect(html).not.toContain('type="password"');
-    const verify = readFileSync(routeFile("auth/verify/page.tsx"), "utf8");
-    expect(verify).toContain("/login?resend=1");
+    const expired = draw(<VerifyView email="orang@contoh.id" />);
+    expect(expired).toContain('href="/id/login?resend=1&amp;email=orang%40contoh.id"');
+    expect(words(expired)).toContain("Link ini sudah tidak berlaku");
+    expect(words(draw(<VerifyView email="" broken />))).toContain("Link-nya tidak lengkap");
+  });
+
+  it("asks for a new password only with a whole link", () => {
+    const html = draw(<ResetView email="orang@contoh.id" token="t" />);
+    expect(html).toContain('name="token" value="t"');
+    expect(html).toContain('autoComplete="new-password"');
+    const broken = draw(<ResetView email="orang@contoh.id" token="" />);
+    expect(broken).not.toContain("<form");
+    expect(broken).toContain('href="/id/login?mode=forgot&amp;email=orang%40contoh.id"');
+  });
+
+  it("answers a form that was sent without JavaScript", async () => {
+    const email = fresh();
+    expect(await sendPlainly(null, form({ mode: "forgot", email }))).toEqual({ mode: "forgot", email });
+    expect(await sendPlainly(null, form({ mode: "signup", name: "", email, password: "x" }))).toEqual({
+      mode: "signup",
+      email,
+      error: "error_name_required",
+    });
   });
 });
 
 describe("a request that got no answer", () => {
   it("names the dropped connection, an old page and the rest", () => {
     expect(failureKey(new TypeError("Failed to fetch"))).toBe("error_connection");
-    expect(failureKey(new Error("An unexpected response was received from the server."))).toBe("error_generic");
+    expect(failureKey(new Error("An unexpected response was received from the server."))).toBe(
+      "error_generic",
+    );
     for (const ns of ["Auth", "Contact", "Discussion"] as const) {
-      expect(id[ns].error_connection).toMatch(/^Koneksi terputus\. Tulisan(mu| Anda) masih ada, coba kirim lagi\.$/);
+      expect(id[ns].error_connection).toMatch(
+        /^Koneksi terputus\. Tulisan(mu| Anda) masih ada, coba kirim lagi\.$/,
+      );
       expect(en[ns].error_connection).toContain("still here");
     }
     for (const ns of ["Auth", "Contact"] as const) expect(id[ns].error_old_page).toBeTruthy();
@@ -177,11 +260,13 @@ describe("a request that got no answer", () => {
   });
 
   it.each([
-    "src/components/LoginForm.tsx",
+    "src/sky/pages/login/Doors.tsx",
     "src/sky/pages/contact/Letter.tsx",
-    routeFile("login/reset/ResetPasswordForm.tsx"),
-    routeFile("m/[id]/CommentForm.tsx"),
+    "src/sky/pages/reset/NewPassword.tsx",
+    "src/sky/pages/room/Discussion.tsx",
   ])("%s catches it", (file) => {
-    expect(readFileSync(file, "utf8")).toMatch(/catch \(err\) \{\n\s+set\w+\((\{ tone: "error", message: )?(failureKey|unsent)\(err/);
+    expect(readFileSync(file, "utf8")).toMatch(
+      /catch \(err\) \{\n\s+(set\w+|tell)\((failureKey|unsent)\(err/,
+    );
   });
 });
