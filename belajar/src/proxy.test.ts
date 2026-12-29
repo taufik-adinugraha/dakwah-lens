@@ -501,3 +501,21 @@ describe("proxy: English off on the live site (BELAJAR_ENGLISH=off; owner, 2026-
     expect(landing("/belajar/en/quran/al-fatihah/1")).toBe("/belajar/en/quran/al-fatihah/1");
   });
 });
+
+// An ayah the surah does not have: Next answers its address with a bare English page of its own, without a
+// header or a way back (audit 2026-12-28); the module's 404 has both.
+describe("proxy: an ayah number that does not exist", () => {
+  it("is answered with the module's 404, in every surah that can be reached", () => {
+    setSurahs(EVERY_SURAH);
+    for (const path of ["al-fatihah/8", "al-fatihah/0", "al-fatihah/01", "al-fatihah/satu", "al-ikhlas/5", "al-falaq/6", "an-nas/7", "al-fatihah/8/og"]) {
+      expect(landing(`/belajar/id/quran/${path}`), path).toMatch(HIDDEN_404);
+    }
+  });
+
+  it("leaves every ayah there is, its share card, and the pages beside the surahs", () => {
+    setSurahs(EVERY_SURAH);
+    for (const path of ["al-fatihah/1", "al-fatihah/7", "al-fatihah/7/og", "al-ikhlas/4", "an-nas/6", "al-fatihah", "kurikulum", "kurikulum/og", "pengantar", "rumus", "al-baqarah/1"]) {
+      expect(landing(`/belajar/id/quran/${path}`), path).toBe(`/belajar/id/quran/${path}`);
+    }
+  });
+});

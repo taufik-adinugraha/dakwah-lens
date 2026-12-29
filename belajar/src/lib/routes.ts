@@ -26,6 +26,17 @@ const QURAN = "quran";
  */
 export const SURAH_SLUGS = ["al-fatihah", "al-ikhlas", "al-falaq", "an-nas"] as const;
 
+/**
+ * How many ayat each has, for src/proxy.ts, which must not import the content: /quran/al-fatihah/8 is no page.
+ * src/lib/routes.test.ts holds it equal to the content.
+ */
+export const SURAH_AYAT: Readonly<Record<(typeof SURAH_SLUGS)[number], number>> = {
+  "al-fatihah": 7,
+  "al-ikhlas": 4,
+  "al-falaq": 5,
+  "an-nas": 6,
+};
+
 /** The hub: /belajar/{locale} */
 export const hubHref = () => "/";
 

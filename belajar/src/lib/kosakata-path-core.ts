@@ -160,6 +160,9 @@ export function isOpen(progress: PathProgress, order: readonly string[], id: str
 export const nextBatch = (progress: PathProgress, order: readonly string[]): string | null =>
   order.find((id) => !(id in progress.passed)) ?? null;
 
+/** What the button to it says: "Mulai" until a test has been passed, then "Lanjutkan" (messages KosakataPath). */
+export const goOnKey = (progress: PathProgress): "begin" | "continue" => (Object.keys(progress.passed).length === 0 ? "begin" : "continue");
+
 /** "2-14" as its level and batch. */
 export function parseBatchId(id: string): { level: number; batch: number } {
   const [level, batch] = id.split("-").map(Number);

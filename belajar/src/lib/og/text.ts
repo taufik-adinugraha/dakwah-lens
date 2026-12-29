@@ -1,3 +1,4 @@
+import { withoutFootnoteMarks } from "@/lib/footnotes";
 import type { Ayah, SurahContent } from "@/content/schema";
 
 /**
@@ -30,10 +31,7 @@ export type Translate = (key: string, values?: Record<string, string | number>) 
 
 /** Translation excerpt: footnote markers ("pembalasan.[1]") dropped; long ones cut at a word. */
 export function translationExcerpt(text: string, max = 170): string {
-  const clean = text
-    .replace(/\s*\[\d+\]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  const clean = withoutFootnoteMarks(text);
   if (clean.length <= max) return clean;
   const cut = clean.slice(0, max);
   const space = cut.lastIndexOf(" ");

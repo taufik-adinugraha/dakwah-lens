@@ -15,6 +15,7 @@ import {
   chooseReview,
   coveredPercent,
   firstSense,
+  goOnKey,
   isOpen,
   levelTest,
   meaningWords,
@@ -187,6 +188,8 @@ describe("what opens", () => {
   it("opens the first batch only, to begin with", () => {
     expect(order.filter((id) => isOpen(NO_PROGRESS, order, id))).toEqual(["0-1"]);
     expect(nextBatch(NO_PROGRESS, order)).toBe("0-1");
+    // Nothing passed yet: there is nothing to go on with, so the button says "Mulai".
+    expect(goOnKey(NO_PROGRESS)).toBe("begin");
   });
 
   it("opens the next batch when one is passed, and not when it is failed", () => {
@@ -195,6 +198,7 @@ describe("what opens", () => {
     const passed = afterTest(NO_PROGRESS, { ...result, passed: true, opens: ["0-1"] });
     expect(order.filter((id) => isOpen(passed, order, id))).toEqual(["0-1", "0-2"]);
     expect(nextBatch(passed, order)).toBe("0-2");
+    expect([goOnKey(failed), goOnKey(passed)]).toEqual(["begin", "continue"]);
   });
 
   it("opens a whole level from its test, and the next level's first batch with it", () => {
