@@ -536,9 +536,10 @@ async function visitCountChecks(page, vp) {
 
 /**
  * The header's one "Menu" button, open, on the Konsep page (viewport; the hub has the main site's
- * header): the panel holding Halaman Belajar (the hub, first: operator, 2026-10-17), Konsep tata bahasa,
- * Kembali ke Dakwah-Lens and Sumber & lisensi (no sign-in: operator, 2026-10-12). Checked (src/lib/dismiss.ts; operator, 2026-10-17:
- * the menu closes on a click outside it): the first Tab stop after the button is Halaman Belajar;
+ * header): the panel holding the text size (owner, 2026-12-29), then Halaman Belajar (the hub, first of the
+ * links: operator, 2026-10-17), Konsep tata bahasa, Kembali ke Dakwah-Lens and Sumber & lisensi (no sign-in:
+ * operator, 2026-10-12). Checked (src/lib/dismiss.ts; operator, 2026-10-17: the menu closes on a click outside
+ * it): the first Tab stop after the button is the chosen text size, the next one Halaman Belajar;
  * Escape closes the panel and puts focus back on the button; a press inside the panel leaves it
  * open; a press outside it, on a plain spot of the page, closes it without navigating; the button
  * still toggles (a second click closes it, not closed by the press and reopened by the click); the
@@ -562,7 +563,10 @@ async function menuShots(page, vp) {
   if ((await home.getAttribute("aria-current")) !== null) fail("Halaman Belajar is marked as the current page on Konsep");
   await toggle.focus();
   await page.keyboard.press("Tab");
-  if (!(await home.evaluate((a) => a === document.activeElement))) fail("the first Tab stop after the button is not Halaman Belajar");
+  // Three radio buttons are one Tab stop: the chosen one.
+  if (!(await menu.locator("[data-text-size-samples] input:checked").evaluate((i) => i === document.activeElement))) fail("the first Tab stop after the button is not the chosen text size");
+  await page.keyboard.press("Tab");
+  if (!(await home.evaluate((a) => a === document.activeElement))) fail("the Tab stop after the text size is not Halaman Belajar");
   await page.keyboard.press("Escape");
   await menu.waitFor({ state: "hidden", timeout: 5_000 });
   if (!(await toggle.evaluate((b) => b === document.activeElement))) fail("Escape did not put focus back on the button");

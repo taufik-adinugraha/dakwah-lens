@@ -808,10 +808,13 @@ export function inkMeasure({ scope = null, mode = "metrics", calibrate = null, j
       const s = style(a.el);
       const size = parseFloat(s.fontSize);
       const v = inkOf(n.data, `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${s.fontFamily}`, size, mode);
-      // The canvas drew it in the page's Amiri at its size: Amiri's ascent is 1.124em (globals.css
-      // --ar-ascent). Anything else is a font the canvas fell back to, whose ink says nothing.
-      if (!(Math.abs(v.ascent / size - 1.124) < 0.06)) {
-        push("check-error", a.el, `the canvas did not draw ${s.fontFamily} at ${s.fontSize} (font ascent ${v.ascent}px, Amiri's is 1.124em): no ink measured`, short(n.data));
+      // The canvas drew it in the page's own Arabic font at its size. There are two: Amiri on the lesson
+      // pages (ascent 1.124em, globals.css --ar-ascent) and, on the front page, the sky's own cut of
+      // Scheherazade New (src/sky/fonts.ts `arabic`, langit-arab.woff2: 1.343em). Any other ascent is a
+      // font the canvas fell back to, whose ink says nothing.
+      const [font, ascent] = /^\W*(__)?arabic(\W|_|$)/i.test(s.fontFamily) ? ["Langit Arab", 1.343] : ["Amiri", 1.124];
+      if (!(Math.abs(v.ascent / size - ascent) < 0.06)) {
+        push("check-error", a.el, `the canvas did not draw ${s.fontFamily} at ${s.fontSize} (font ascent ${v.ascent}px, ${font}'s is ${ascent}em): no ink measured`, short(n.data));
         return;
       }
       // A text box is the font's content area (ascent over the baseline, descent under it): the
