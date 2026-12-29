@@ -1083,6 +1083,11 @@
     }
     .papan-q #judul {
       font-size: 26pt !important;
+      /* the white of the sheet below cut the tails of its last line */
+      padding-bottom: 0.3em;
+    }
+    #h-art {
+      margin-bottom: 0.4em;
     }
     .muka-r {
       display: block !important;

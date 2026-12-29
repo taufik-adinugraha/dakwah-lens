@@ -1917,9 +1917,14 @@
     align-items: center;
     gap: 6px 26px;
     padding: 60px 16px calc(20px + env(safe-area-inset-bottom));
-    background: linear-gradient(transparent, #050b22 46%);
+    background: linear-gradient(transparent, #050b22 56px);
   }
   @media (max-width: 759px) {
+    /* the speed around the start, the end below them */
+    .kendali {
+      column-gap: 2px;
+      padding-inline: 8px;
+    }
     .biaya-t .btg {
       width: auto;
     }
