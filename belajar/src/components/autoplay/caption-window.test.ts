@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { linesOf, revealBy, windowAt, wordsInSight } from "./captionWindow";
+import { clearAyah, linesOf, revealBy, windowAt, wordsInSight } from "./captionWindow";
 
 const read = (rel: string) => readFileSync(fileURLToPath(new URL(`../../../${rel}`, import.meta.url)), "utf8");
 
@@ -74,6 +74,28 @@ describe("the word a line is about, clear of the card and the panel", () => {
 
   it("shows the top of an ayah too tall for the room", () => {
     expect(revealBy({ top: 60, bottom: 460 }, room)).toBe(52);
+  });
+});
+
+describe("the ayah under the card", () => {
+  const room = { top: 8, bottom: 300 };
+  const two = { top: 191, bottom: 441 };
+  const long = { top: 191, bottom: 700 };
+
+  it("stands clear as a whole when it fits, whatever the line is about", () => {
+    expect(clearAyah(two, null, room, true)).toBe(141);
+    expect(clearAyah(two, { top: 191, bottom: 310 }, room, true)).toBe(141);
+    expect(clearAyah({ top: 20, bottom: 270 }, null, room, true)).toBe(0);
+  });
+
+  it("shows the words of a longer one, and ends above a card that is about no word", () => {
+    expect(clearAyah(long, { top: 191, bottom: 310 }, room, true)).toBe(10);
+    expect(clearAyah(long, null, room, true)).toBe(400);
+    expect(clearAyah({ top: -250, bottom: 259 }, null, room, true)).toBe(0);
+  });
+
+  it("moves nothing when there is neither a card nor a word", () => {
+    expect(clearAyah(long, null, room, false)).toBe(0);
   });
 });
 

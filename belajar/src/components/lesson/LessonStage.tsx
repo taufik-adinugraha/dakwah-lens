@@ -20,7 +20,7 @@ import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 import { captionCue } from "@/components/autoplay/caption";
 import { CaptionView } from "@/components/autoplay/CaptionView";
-import { revealBy, useCaptionWindow, wordsInSight } from "@/components/autoplay/captionWindow";
+import { clearAyah, useCaptionWindow, wordsInSight } from "@/components/autoplay/captionWindow";
 import { EXERCISE_TITLE_KEY, GuidedExercise, type StageExerciseData } from "@/components/autoplay/GuidedExercise";
 import { type Offscreen, Spotlight } from "@/components/autoplay/Spotlight";
 import { SurahEndCard } from "@/components/autoplay/SurahEndCard";
@@ -434,15 +434,16 @@ export function LessonStage({
     </>
   );
 
-  // The words this line is about, clear of the card and the panel: while the imam recites, the word he is at (a
-  // long ayah is taller than the room). After the card and the panel have glided to their places (200 ms), and
-  // not when the learner has scrolled the ayah away; an exercise that scrolled there itself gives it back.
+  // The ayah clear of the card and the panel; of one that is taller than the room the words this line is about,
+  // and while the imam recites, the word he is at (captionWindow.ts, clearAyah). After the card and the panel have
+  // glided to their places (200 ms), and not when the learner has scrolled the ayah away; an exercise that
+  // scrolled there itself gives it back.
   const recited = live && !spec ? p.activeWord : null;
   const wordsKey = live ? wordsInSight(recited, marked).join(",") : "";
   const afterExercise = useRef(false);
   useEffect(() => {
     if (isExerciseStep) afterExercise.current = true;
-    if (!wordsKey) return;
+    if (!live || isExerciseStep) return;
     const timer = window.setTimeout(() => {
       const line = wordsRef.current?.getBoundingClientRect();
       const bar = barRef.current;
@@ -456,17 +457,17 @@ export function LessonStage({
       if (away && !afterExercise.current) return;
       afterExercise.current = false;
       const boxes = wordsKey.split(",").flatMap((n) => {
-        const r = wordsRef.current?.querySelector(`[data-word="${n}"]`)?.getBoundingClientRect();
+        const r = n ? wordsRef.current?.querySelector(`[data-word="${n}"]`)?.getBoundingClientRect() : null;
         return r ? [r] : [];
       });
-      if (boxes.length === 0) return;
-      const by = revealBy({ top: Math.min(...boxes.map((r) => r.top)), bottom: Math.max(...boxes.map((r) => r.bottom)) }, room);
+      const about = boxes.length ? { top: Math.min(...boxes.map((r) => r.top)), bottom: Math.max(...boxes.map((r) => r.bottom)) } : null;
+      const by = clearAyah(line, about, room, !!card);
       if (Math.abs(by) < 2) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollBy({ top: by, behavior: reduce ? "auto" : "smooth" });
     }, recited === null ? 400 : 0);
     return () => window.clearTimeout(timer);
-  }, [wordsKey, recited, isExerciseStep, lineOnScreen, barHeight]);
+  }, [live, step.id, wordsKey, recited, isExerciseStep, lineOnScreen, barHeight]);
 
   // Right after that click (and only then: when its first line is heard or
   // shown, the playing stage appears), bring the stage up when the
