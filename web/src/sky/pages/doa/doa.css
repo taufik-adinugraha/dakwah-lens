@@ -1,0 +1,511 @@
+/* The du'a library: sixteen lanterns, a colour for every need. The chosen one burns, with a small flame for each du'a in
+   it. script.js works out where they hang. */
+@keyframes kerlip {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ayun-l {
+  from {
+    rotate: -1.7deg;
+  }
+  to {
+    rotate: 1.7deg;
+  }
+}
+:where([data-halaman="doa"]) {
+  [hidden] {
+    display: none !important;
+  }
+  .tombol {
+    text-shadow: none !important;
+  }
+  /* drawings of one line before the small buttons */
+  .taut {
+    gap: 0.5em;
+  }
+  .taut::before {
+    width: 23px;
+    height: 23px;
+    border-radius: 0;
+    background: currentColor;
+    box-shadow: none;
+    --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7l9 9-9 9'/%3E%3C/svg%3E");
+    -webkit-mask: var(--ik) center/contain no-repeat;
+    mask: var(--ik) center/contain no-repeat;
+    transition: translate 0.2s;
+  }
+  .taut:is(:hover, :focus-visible)::before {
+    transform: none;
+    translate: 0 -3px;
+  }
+  #ke-cari::before {
+    --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 14a8.500 8.500 0 1 1-17 0 8.500 8.500 0 0 1 17 0Z'/%3E%3Cpath d='M20 20l7 7'/%3E%3C/svg%3E");
+  }
+  .lt {
+    position: relative;
+    display: block;
+    width: var(--lw);
+    height: calc(var(--lw) * 1.628);
+  }
+  .lt img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+  .lt .kaca {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    top: 27%;
+    bottom: 20%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 46%,
+      color-mix(in srgb, var(--c) 70%, #fff),
+      var(--c) 60%,
+      color-mix(in srgb, var(--c) 70%, #000)
+    );
+    opacity: 0.46;
+  }
+  .lt .hidup-l {
+    opacity: 0.42;
+    transition: opacity 0.45s;
+  }
+  .lt::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    width: 430%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--c) 50%, #fff8e0) 0,
+      color-mix(in srgb, var(--c) 66%, transparent) 15%,
+      color-mix(in srgb, var(--c) 26%, transparent) 36%,
+      transparent 68%
+    );
+    opacity: 0.13;
+    scale: 0.6;
+    transition:
+      opacity 0.5s,
+      scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+  }
+  .lt.nyala::before {
+    opacity: 0.62;
+    scale: 1;
+  }
+  .lt.nyala .hidup-l {
+    opacity: 1;
+  }
+  &[data-cahaya="siang"] .lt.nyala::before,
+  &[data-cahaya="pagi"] .lt.nyala::before {
+    opacity: 0.5;
+  }
+  .lt svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    opacity: 0;
+    transition: opacity 0.5s 0.15s;
+    pointer-events: none;
+  }
+  .lt.nyala svg {
+    opacity: 1;
+  }
+  .lt circle {
+    fill: #fffbe6;
+    animation: kerlip 2.6s calc(var(--n) * -0.37s) ease-in-out infinite alternate;
+  }
+  &.jauh .lt circle,
+  &.sembunyi .lt circle {
+    animation-play-state: paused;
+  }
+  /* the first screen */
+  #awal.awal-doa {
+    height: auto;
+    min-height: max(560px, 108svh);
+    text-align: center;
+    overflow-x: clip;
+  }
+  .gantungan {
+    position: relative;
+  }
+  .lentera {
+    position: relative;
+    height: calc(var(--tl, 440) * 1px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gantungan > svg {
+    -webkit-mask-image: linear-gradient(transparent 52px, #000 84px);
+    mask-image: linear-gradient(transparent 52px, #000 84px);
+  }
+  .gantungan > svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: #ffeec2;
+    stroke-width: 1.4;
+    opacity: 0.66;
+    pointer-events: none;
+  }
+  .lentera li {
+    position: absolute;
+    left: calc(var(--x) * 1px);
+    top: calc(var(--y) * 1px);
+    width: 0;
+    z-index: 2;
+  }
+  .lentera li.pilih {
+    z-index: 4;
+  }
+  .lentera a {
+    position: absolute;
+    left: calc(var(--ls) * -0.5px);
+    width: calc(var(--ls) * 1px);
+    top: 0;
+    --lw: calc(var(--lb) * 1px);
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lentera .lt {
+    margin: 0 auto;
+    transform-origin: 50% 0;
+    transition: scale 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: ayun-l var(--ma) var(--mu) ease-in-out infinite alternate;
+  }
+  &.jauh .lentera .lt,
+  &.sembunyi .lentera .lt {
+    animation-play-state: paused;
+  }
+  .lentera b {
+    display: block;
+    margin-top: 3px;
+    font-size: 16px;
+    font-weight: var(--wt);
+    line-height: 1.25;
+    text-shadow: var(--teduh);
+    transition: opacity 0.25s;
+  }
+  .lentera a:is(:hover, :focus-visible) .lt {
+    scale: 1.08;
+  }
+  .lentera a:is(:hover, :focus-visible) .hidup-l {
+    opacity: 0.85;
+  }
+  .lentera a:hover b {
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.28em;
+  }
+  .lentera .pilih .lt {
+    scale: var(--sb, 1.3) !important;
+  }
+  .lentera .pilih b {
+    opacity: 0;
+  }
+  .lentera a:focus-visible {
+    outline: none;
+  }
+  .lentera a:focus-visible b {
+    outline: 2.5px solid #fff;
+    outline-offset: 3px;
+    opacity: 1;
+  }
+  .papar-doa {
+    position: relative;
+    z-index: 5;
+    padding: 0 var(--m) 92px;
+    transition: opacity 0.18s;
+  }
+  .papar-doa.ganti {
+    opacity: 0;
+  }
+  .papar-doa .gelar {
+    text-shadow: var(--teduh);
+  }
+  &[data-lapang][data-ruang] .papar-doa .gelar:not(.tinta-gelap) {
+    color: #fff;
+  }
+  .papar-doa .gelar b {
+    font-weight: inherit;
+    color: var(--ct);
+  }
+  .papar-doa .baris {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    margin-top: 16px;
+  }
+  /* the search */
+  .cari-doa {
+    text-align: center;
+    scroll-margin-top: 110px;
+  }
+  .cari-doa form {
+    position: relative;
+    width: min(620px, 100%);
+    margin: 34px auto 0;
+  }
+  .cari-doa input {
+    display: block;
+    width: 100%;
+    height: 66px;
+    padding: 0 60px 0 8px;
+    font-family: var(--judul);
+    font-size: clamp(24px, 2.3vw, 32px);
+    color: var(--tubuh);
+    caret-color: #ffd257;
+    background: none;
+    border: 0;
+    border-bottom: 2.4px solid var(--h);
+    border-radius: 0;
+    filter: drop-shadow(0 3px 5px color-mix(in srgb, var(--h) 60%, transparent));
+    appearance: none;
+    outline: none;
+  }
+  .cari-doa input:focus {
+    border-bottom-width: 3.6px;
+  }
+  .cari-doa input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .cari-doa form button {
+    position: absolute;
+    right: 0;
+    top: 9px;
+    width: 48px;
+    height: 48px;
+    cursor: pointer;
+    color: var(--h);
+  }
+  .cari-doa form svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+  .cari-doa .hasil-n {
+    min-height: 1.6em;
+    margin-top: 20px;
+  }
+  .hasil {
+    max-width: 760px;
+    margin: 22px auto 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+  .hasil li + li {
+    margin-top: 26px;
+  }
+  .hasil a {
+    display: flex;
+    gap: 20px;
+    text-decoration: none;
+    --lw: 46px;
+    min-height: 80px;
+  }
+  .hasil .lt {
+    flex: none;
+  }
+  .hasil .t {
+    display: block;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  .hasil mark {
+    background: none;
+    color: var(--h);
+    font-weight: var(--wk);
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.24em;
+  }
+  .hasil .r {
+    display: block;
+    margin-top: 3px;
+    font-size: 16px;
+    color: var(--h2);
+  }
+  .hasil a:is(:hover, :focus-visible) .hidup-l {
+    opacity: 1;
+  }
+  .hasil-lagi {
+    margin-top: 26px;
+  }
+  .ke-kitab {
+    text-align: center;
+  }
+  .ke-kitab a {
+    display: inline-block;
+    text-decoration: none;
+  }
+  .ke-kitab img {
+    display: block;
+    width: min(330px, 70vw);
+    height: auto;
+    margin: 0 auto;
+  }
+  .ke-kitab .gelar {
+    margin-top: 22px;
+  }
+  .ke-kitab a:is(:hover, :focus-visible) .gelar {
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.22em;
+  }
+  .darat-lagi {
+    height: 56svh;
+  }
+  /* without a script: rows of lanterns, each a link to its page */
+  &:not(.hidup) {
+    .perlu-skrip,
+    #h-cari,
+    .gantungan > svg {
+      display: none;
+    }
+    .lentera {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 26px 8px;
+      height: auto;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 110px var(--m) 60px;
+    }
+    .lentera li {
+      position: static;
+      flex: 0 0 max(120px, 12%);
+      width: auto;
+    }
+    .lentera a {
+      position: static;
+      display: block;
+      width: auto;
+      --lw: 60px;
+    }
+    .lentera b {
+      width: auto;
+      margin-left: 0;
+      translate: none;
+    }
+    @media (max-width: 759px) {
+      .lentera {
+        padding: 96px 8px 60px;
+        gap: 22px 0;
+      }
+      .lentera li {
+        flex-basis: 25%;
+      }
+      .lentera a {
+        --lw: 50px;
+      }
+      .lentera b {
+        white-space: normal;
+      }
+    }
+  }
+  @media (min-width: 760px) and (max-width: 1099px) and (min-aspect-ratio: 1/10) and (max-aspect-ratio: 10/11) {
+    .lentera b {
+      font-size: 17px;
+      white-space: nowrap;
+      width: max-content;
+      margin-left: 50%;
+      translate: calc(-50% + var(--gs, 0px)) 0;
+    }
+  }
+  @media (max-width: 759px) {
+    .lentera b {
+      font-size: 14.5px;
+      white-space: nowrap;
+      width: max-content;
+      margin-left: 50%;
+      translate: calc(-50% + var(--gs, 0px)) 0;
+    }
+    .papar-doa .gelar {
+      font-size: clamp(23px, 6.4vw, 27px);
+    }
+    .papar-doa .baris {
+      gap: 26px;
+      margin-top: 12px;
+    }
+    .lt circle {
+      animation: none;
+      opacity: 0.9;
+    }
+    .hasil .t {
+      font-size: 17px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lentera .lt,
+    .lt circle {
+      animation: none;
+    }
+  }
+  .jaga {
+    max-width: 34em;
+    margin: 56px auto 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+  @media (max-width: 1099px) and (max-aspect-ratio: 10/11) {
+    #awal:has(.lentera) {
+      height: auto;
+      min-height: 114svh;
+    }
+  }
+  @media print {
+    #awal#awal#awal {
+      min-height: 0 !important;
+      height: auto !important;
+      padding: 0 !important;
+    }
+  }
+  /* by day the sunlight falls right behind it */
+  #ke-cari:not(.tinta-gelap) {
+    text-shadow:
+      0 0 22px rgb(4 20 68/0.9),
+      0 0 12px rgb(4 20 68/0.85),
+      0 0 6px rgb(4 20 68/0.8),
+      0 0 3px rgb(4 20 68/0.7);
+  }
+  .lentera b:not([class]) {
+    text-shadow:
+      0 0 18px rgb(4 20 68/0.7),
+      0 0 9px rgb(4 20 68/0.6),
+      0 0 4px rgb(4 20 68/0.5);
+  }
+  #awal {
+    --turun: 1;
+  }
+  @media screen and (max-width: 759px) {
+    #awal.awal-doa {
+      min-height: calc(max(560px, 108svh) - var(--buka));
+    }
+  } /* on a phone the space below the menu (ruang.css) */
+}

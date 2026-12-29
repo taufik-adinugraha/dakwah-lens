@@ -87,6 +87,12 @@ export function hrCitation(d: Dua): string {
   return num ? `${head} no. ${num}` : head;
 }
 
+/** The source as the kitab page knows it, said once: "Sahih Muslim 589b", "Riyadhus Shalihin 645". */
+export function sourceName(d: Dua): string {
+  const num = d.citation.match(/(\d+[a-z]?)\s*$/)?.[1];
+  return num ? `${corpusLabel(d.corpus)} ${num}` : d.citation;
+}
+
 /** The source collections of a set of du'a, most-used first, as labels. */
 export function sourcesOf(duas: Dua[]): string[] {
   const count = new Map<string, number>();
@@ -137,6 +143,9 @@ export type Topic = (typeof TOPICS)[number];
 export function getTopic(slug: string): Topic | undefined {
   return TOPICS.find((t) => t.slug === slug);
 }
+
+/** The du'a that stand on a topic page. A few have only tags without a page. */
+export const PUBLISHED: Dua[] = DUAS.filter((d) => TOPICS.some((t) => d.tags?.includes(t.slug)));
 
 /** Du'a carrying this tag, longest translation first so the page opens strong. */
 export function duasForTopic(slug: string): Dua[] {

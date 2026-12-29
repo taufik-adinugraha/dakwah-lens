@@ -2191,5 +2191,25 @@
     "open": "Buka ruang ini",
     "all": "Semua ruang",
     "week": "Bahan pekan ini"
+  },
+  "Doa": {
+    "title": "Pustaka doa",
+    "kind": "Doa",
+    "needs": "Doa menurut kebutuhan",
+    "count": "{n} doa",
+    "open": "Buka {n} doanya",
+    "to_search": "Cari doa",
+    "for_what": "Doa untuk <b>apa?</b>",
+    "field": "Cari di semua doa",
+    "search": "Cari",
+    "examples": "hutang|orang sakit|anak|naik kendaraan|ilmu yang bermanfaat|hujan|rezeki halal|masuk rumah",
+    "total": "{n} doa dari kitab hadits, dengan bacaan latin, arti, dan rujukannya.",
+    "found": "{n} doa",
+    "nothing": "Belum ketemu. Coba kata lain, misalnya hutang, anak, atau perjalanan.",
+    "more": "Tampilkan lagi",
+    "kitab": "Cari dalil lain, tafsir, atau fiqh <b>di kitabnya</b>",
+    "next": "Berikutnya",
+    "others": "Topik doa yang lain",
+    "note": "Teks Arab dan terjemahan diambil dari kitab hadits yang dirujuk. Bacaan latin disediakan sebagai alat bantu, bukan pengganti belajar membaca Arab dari guru."
   }
 }
