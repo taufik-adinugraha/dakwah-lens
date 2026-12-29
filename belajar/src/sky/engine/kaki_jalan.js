@@ -408,7 +408,7 @@ export function kaki_jalan(W) {
   };
   function bingkai(t) {
     jalan = false;
-    if (!hidup || !tampak) return;
+    if (!hidup || !tampak || !G) return;
     const dt = Math.min(0.05, (t - tL) / 1000 || 0.016);
     tL = t;
     cT = langkah(window.scrollY - G.y0);
@@ -465,7 +465,7 @@ export function kaki_jalan(W) {
   /* a link that gets the focus from the keyboard is brought to the front */
   W.on(nav, "focusin", (e) => {
     const t = T.find((q) => q.a === e.target);
-    if (!hidup || !t || !t.a.matches(":focus-visible")) return;
+    if (!hidup || !G || !t || !t.a.matches(":focus-visible")) return;
     atas();
     window.scrollTo({ top: G.y0 + Math.max(1, (t.j / AKHIR) * G.P), behavior: "auto" });
   });
@@ -528,7 +528,7 @@ export function kaki_jalan(W) {
     });
     if (mau) {
       ukur();
-      c = cT = langkah(window.scrollY - G.y0);
+      if (G) c = cT = langkah(window.scrollY - G.y0); /* on paper the foot isn't drawn and has no size */
     } else
       for (const t of T) {
         [t.a, t.s, t.i, t.n].forEach((e) => {

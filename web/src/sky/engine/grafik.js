@@ -27,7 +27,7 @@ export function grafik(W) {
     for (const k in a || {}) e.setAttribute(k, a[k]);
     return e;
   };
-  const HR = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"],
+  const HR = ["Ahad", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"],
     BL = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
   const tgl = (s) => {
     const [y, m, d] = s.split("-").map(Number);

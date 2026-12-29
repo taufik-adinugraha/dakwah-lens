@@ -20,6 +20,27 @@ const squeezed = (css: string) =>
     })
     .map(([, selector]) => selector.trim().replace(/\s+/g, " "));
 
+/** The same slip in two places: `.tepi` (dasar.css) brings the plain `--m`, a class beside it in the page brings the max-width. */
+const besideTepi = (views: string, css: string) => {
+  const beside = new Set(
+    [...views.matchAll(/className="([^"]*)"/g)]
+      .map(([, names]) => names.split(/\s+/))
+      .filter((names) => names.includes("tepi"))
+      .flat(),
+  );
+  beside.delete("tepi");
+  const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{};]+)\{([^{}]*)\}/g)].flatMap(
+    ([, selectors, body]) => selectors.split(",").map((s) => ({ last: s.trim().split(/[\s>+~]+/).at(-1) ?? "", body })),
+  );
+  return [...beside].filter((name) => {
+    const own = rules.filter(({ last }) => last.split(/[.:]/).includes(name));
+    return (
+      own.some(({ body }) => /(?:^|[;\s])max-width:[^;]*\d(px|em|rem|ch)/.test(body)) &&
+      !own.some(({ body }) => /padding[^;]*:[^;]*min\(var\(--m\)/.test(body))
+    );
+  });
+};
+
 describe("texts on a wide screen", () => {
   it("knows the slip when it sees it", () => {
     expect(squeezed(".a { max-width: 36em; padding: 0 var(--m); }")).toEqual([".a"]);
@@ -37,6 +58,22 @@ describe("texts on a wide screen", () => {
     const found = files.flatMap((file) =>
       squeezed(readFileSync(`src/sky/${file}`, "utf8")).map((rule) => `${file}: ${rule}`),
     );
+    expect(found).toEqual([]);
+  });
+
+  it("keep their width: no max-width on a class that stands beside `tepi`", () => {
+    const view = '<div className="tepi dua">';
+    expect(besideTepi(view, ".dua { max-width: 1200px; }")).toEqual(["dua"]);
+    expect(besideTepi(view, ".dua { max-width: 1200px; } .dua.tepi { padding-inline: min(var(--m), 66px); }")).toEqual([]);
+    expect(besideTepi('<div className="dua">', ".dua { max-width: 1200px; }")).toEqual([]);
+    const pages = readdirSync("src/sky/pages", { withFileTypes: true }).filter((entry) => entry.isDirectory());
+    expect(pages.length).toBeGreaterThan(15);
+    const found = pages.flatMap(({ name }) => {
+      const files = readdirSync(`src/sky/pages/${name}`, { recursive: true, encoding: "utf8" });
+      const all = (end: string) =>
+        files.filter((f) => f.endsWith(end)).map((f) => readFileSync(`src/sky/pages/${name}/${f}`, "utf8")).join("\n");
+      return besideTepi(all(".tsx"), all(".css")).map((c) => `${name}: .${c}`);
+    });
     expect(found).toEqual([]);
   });
 });

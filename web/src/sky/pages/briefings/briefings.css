@@ -573,6 +573,9 @@
     text-align: center;
     align-items: start;
   }
+  .dua-langit.tepi {
+    padding-inline: min(var(--m), 66px); /* the page's margin would leave its two columns nothing on a wide screen */
+  }
   .dua-langit .gelar {
     margin-top: 20px;
   }
