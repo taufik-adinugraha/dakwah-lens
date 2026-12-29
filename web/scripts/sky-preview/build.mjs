@@ -78,6 +78,8 @@ const common = {
   logLevel: "warning",
   plugins: [withoutNext],
   loader: { ".woff2": "empty" },
+  // Pictures a page's css names: they are served from public/ under the same address.
+  external: ["/langit/*", "/atlas-globe/*"],
   // The complete words of React when page and server don't agree.
   define: { "process.env.NODE_ENV": '"development"', "process.env": "{}" },
 };
