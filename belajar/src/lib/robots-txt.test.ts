@@ -34,11 +34,10 @@ function blocks(rule: string, path: string): boolean {
 }
 
 describe("web/src/app/robots.ts, the main site's robots.txt", () => {
-  it("reads as it should: a list of disallowed prefixes, and the sitemaps", () => {
+  it("reads as it should: the prefixes the main site disallows, no more and no fewer", () => {
     const rules = disallowed();
-    expect(rules.length).toBeGreaterThan(5);
-    expect(rules).toContain("/api/");
-    for (const rule of rules) expect(rule.startsWith("/"), rule).toBe(true);
+    // Not /*/dashboard and /*/saved: they open without an account and carry a noindex, which Google must be able to read.
+    expect(rules).toEqual(["/api/", "/*/admin", "/*/login", "/*/auth/"]);
   });
 
   it("does not disallow /belajar, in any spelling, and names the module's own sitemap", () => {
