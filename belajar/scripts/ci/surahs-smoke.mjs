@@ -117,6 +117,14 @@ function noLinkInto(where, html, slugs) {
   }
 }
 
+/** The hub's stars lead to every ayah of a published surah, the first one on the list. */
+function hubStars(where, locale, html) {
+  const slug = SLUGS.find((s) => html.includes(`href="/belajar/${locale}/quran/${s}/1"`));
+  if (!slug) return fail(where, "no star leads to the first ayah of a surah");
+  for (const { ayah } of SURAH[slug].ayat) if (!html.includes(`href="/belajar/${locale}/quran/${slug}/${ayah}"`)) fail(where, `no star for ${slug} ${ayah}`);
+  if (!visibleText(html).includes(SURAH[slug].name_id)) fail(where, `"${SURAH[slug].name_id}" not shown`);
+}
+
 /**
  * The fact cards' location chips open the ayah in a popup (operator 2026-10-12: they opened
  * quran.com in a new tab or app): a surah or lesson page links nowhere on quran.com, and every
@@ -540,27 +548,18 @@ async function checkHidden() {
   await curriculumPage(DEFAULT, hidden);
   await rumusPage(DEFAULT, hidden);
 
-  // 5. The hub: "Tersedia sekarang" names the published surahs only, "Segera hadir" the others.
+  // 5. The hub: its line of stars is the first published surah, ayah by ayah; "Segera hadir" names the others.
   for (const locale of ["id", "en"]) {
     const path = `/belajar/${locale}`;
     const { status, html } = await get(path);
     console.log(`${path} -> ${status}`);
     if (status !== 200) fail(path, `status ${status}, expected 200`);
-    const hub = MSG[locale].Hub;
-    // The two notes are rows of coloured pills (StatusPill): a label, then one pill per name.
+    hubStars(path, locale, html);
     const text = visibleText(html);
-    if (!text.includes(hub.status_available)) fail(path, `"${hub.status_available}" not shown`);
-    for (const s of DEFAULT) {
-      const pill = fmt(hub.surah_ayat, { name: SURAH[s].name_id, ayat: SURAH[s].ayat.length });
-      if (!text.includes(pill)) fail(path, `"${pill}" not shown`);
-    }
-    if (!text.includes(hub.status_coming)) fail(path, `"${hub.status_coming}" not shown`);
+    const { coming } = MSG[locale].Front;
+    if (!text.includes(coming)) fail(path, `"${coming}" not shown`);
     for (const name of [...hidden.map((s) => SURAH[s].name_id), ...COMING_UNITS.map((u) => u.name)]) {
       if (!text.includes(name)) fail(path, `"${name}" not shown among the coming ones`);
-    }
-    for (const slug of hidden) {
-      const listed = fmt(hub.surah_ayat, { name: SURAH[slug].name_id, ayat: SURAH[slug].ayat.length });
-      if (text.includes(listed)) fail(path, `lists the hidden ${slug} as available ("${listed}")`);
     }
     noLinkInto(path, html, hidden);
   }
@@ -696,13 +695,9 @@ async function checkShown() {
     const soon = MSG[locale].Quran.coming_soon;
     const shown = count(visibleText(mainOf(track.html)), soon);
     if (shown !== COMING_UNITS.length) fail(`/belajar/${locale}/quran`, `"${soon}" shown ${shown} time(s), expected ${COMING_UNITS.length} (the units with no lessons)`);
-    const hub = MSG[locale].Hub;
-    const text = visibleText((await get(`/belajar/${locale}`)).html);
-    if (!text.includes(hub.status_available)) fail(`/belajar/${locale}`, `"${hub.status_available}" not shown`);
-    for (const s of SLUGS) {
-      const pill = fmt(hub.surah_ayat, { name: SURAH[s].name_id, ayat: SURAH[s].ayat.length });
-      if (!text.includes(pill)) fail(`/belajar/${locale}`, `"${pill}" not shown`);
-    }
+    const { html: hub } = await get(`/belajar/${locale}`);
+    hubStars(`/belajar/${locale}`, locale, hub);
+    const text = visibleText(hub);
     for (const u of COMING_UNITS) if (!text.includes(u.name)) fail(`/belajar/${locale}`, `"${u.name}" not shown among the coming ones`);
   }
   // The library links into every lesson again.

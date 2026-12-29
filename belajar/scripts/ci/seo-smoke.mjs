@@ -15,7 +15,7 @@
 //      listed URL that is noindex is Search Console's "Submitted URL marked noindex"); its canonical link is
 //      itself, absolute; a title and a meta description of its own (no two pages share one); og:url, where
 //      there is one, is the canonical; no hreflang (only Indonesian is indexed, src/i18n/routing.ts), no
-//      `Link` header for it; the AI-assisted label and the "bukan fatwa" line in the footer; and nowhere
+//      `Link` header for it; the AI-assisted label and the "bukan fatwa" line in the footer (on the front page: in <main>); and nowhere
 //      a promise of a human review (there is none, plan L11: the same phrases publishable.ts holds the content to).
 //   3. WHAT MUST STAY OUT, fetched: the English pages; Ilmu Waris (404 while hidden, noindex when shown:
 //      --waris); an unlisted surah (Al-Ikhlas answers 200 and says noindex in a header); the Kosakata list's
@@ -214,8 +214,10 @@ async function indexable(url) {
   if (alternates.length) fail(where, `${alternates.length} hreflang alternate(s), but only Indonesian is indexed`);
   if (/hreflang/i.test(res.headers.get("link") ?? "")) fail(where, "a Link header with hreflang, but only Indonesian is indexed");
   if (!/<html[^>]*\blang="id"/i.test(res.html)) fail(where, 'no <html lang="id">');
-  if (!text(region(res.html, "footer")).includes(AI_LABEL)) fail(where, `the footer does not carry "${AI_LABEL}"`);
-  if (!/bukan fatwa/i.test(text(region(res.html, "footer")))) fail(where, 'the footer has no "bukan fatwa"');
+  // The front page has the main site's foot, so its label is the last thing of the page itself.
+  const foot = text(region(res.html, "footer")) + (url.endsWith("/belajar/id") ? ` ${text(region(res.html, "main"))}` : "");
+  if (!foot.includes(AI_LABEL)) fail(where, `the footer does not carry "${AI_LABEL}"`);
+  if (!/bukan fatwa/i.test(foot)) fail(where, 'the footer has no "bukan fatwa"');
   const promise = REVIEW_PROMISE.exec(res.html);
   if (promise) fail(where, `promises a human review: "${promise[0]}" (there is none, plan L11)`);
 }

@@ -5,7 +5,10 @@
 //
 // What the server renders (the rendered DOM, layout and clicks are scripts/ci/screenshots.mjs):
 //   - the header: the emblem, served by next/image (fetched: 200, an image; its alt is empty, the name
-//     stands beside it), and "Dakwah-Lens", both one link to the site's home page; the head: the main site's favicon and apple-touch icon under /belajar, the same bytes;
+//     stands beside it), and "Dakwah-Lens", both one link to the site's home page; the head: the main site's favicon and apple-touch icon under /belajar, the same bytes.
+//     The hub, the front page, has the main site's own header and foot (src/sky, app/(front)): its emblem
+//     is a ready-made picture, the five parts of the site stand beside it with Belajar marked, the foot is
+//     the site's eight links, and the AI label is in <main>;
 //   - the footer: "Bagian dari Dakwah-Lens" / "Part of Dakwah-Lens" linking to the main site's home
 //     in the page's locale, UTM-tagged. Matched inside <header> / <footer> only: next-intl puts the
 //     whole message catalogue into every page's scripts, so a plain grep for the words would pass
@@ -85,7 +88,7 @@ const LABELS = {
 };
 
 // ── Header, head icons, footer: on every kind of page, both locales ──────────────────────────
-async function chrome(path, locale) {
+async function chrome(path, locale, { front = false } = {}) {
   const html = await page(path);
   const header = region(html, "header");
   const brand = /<a\b[^>]*data-brand=""[^>]*>[\s\S]*?<\/a>/.exec(header)?.[0] ?? "";
@@ -94,8 +97,9 @@ async function chrome(path, locale) {
   if (!logo) fail(path, "no emblem in the header's brand mark");
   else {
     const src = logo.src ?? "";
-    if (!src.startsWith("/belajar/_next/image?url=%2Fbelajar%2Fdakwah-lens-logo-short-removebg.png")) {
-      fail(path, `header logo src is not the next/image rendition of the logo: ${src}`);
+    const want = front ? "/belajar/langit/emblem-kecil.webp" : "/belajar/_next/image?url=%2Fbelajar%2Fdakwah-lens-logo-short-removebg.png";
+    if (!src.startsWith(want)) {
+      fail(path, `header logo src is ${src}, expected ${want}`);
     } else {
       const img = await get(src);
       if (img.status !== 200 || !img.type.startsWith("image/")) fail(path, `header logo ${src} → ${img.status} ${img.type}`);
@@ -109,6 +113,15 @@ async function chrome(path, locale) {
   if (!apple.startsWith("/belajar/apple-icon.png")) fail(path, `<link rel="apple-touch-icon"> is ${apple || "missing"}`);
 
   const footer = region(html, "footer");
+  if (front) {
+    const parts = tags(header, "a").map((a) => a.href);
+    for (const href of ["/atlas/", `/${locale}/media/video`, `/${locale}/briefings`, `/${locale}/kitab`]) if (!parts.includes(href)) fail(path, `the header does not lead to ${href}`);
+    if (tags(header, "a").find((a) => a["aria-current"] === "page")?.href !== path) fail(path, "Belajar is not marked in the header");
+    const foot = tags(footer, "a").map((a) => a.href);
+    for (const href of ["about", "privacy", "terms", "contact"].map((p) => `/${locale}/${p}`)) if (!foot.includes(href)) fail(path, `the foot does not lead to ${href}`);
+    if (locale === "id" && !text(region(html, "main")).includes("Dibantu AI, bukan fatwa otoritatif")) fail(path, "the AI label is gone from the front page");
+    return html;
+  }
   const want = `${SITE}/${locale}?${utm("footer")}`;
   const a = tags(footer, "a").find((t) => t["data-main-site"] === "footer");
   if (!a) fail(path, 'no <a data-main-site="footer"> in <footer>');
@@ -210,7 +223,7 @@ console.log(`${lessons.length} published lesson(s)${hidden.length ? `, ${hidden.
 for (const locale of ["id", "en"]) {
   console.log(`— ${locale}`);
   const hubPath = `/belajar/${locale}`;
-  const hub = await chrome(hubPath, locale);
+  const hub = await chrome(hubPath, locale, { front: true });
   await shareMeta(hubPath, hub, { card: `${hubPath}/og` });
   bridge(hubPath, hub, "hub", `${SITE}/${locale}?${utm("hub")}`);
   shareButton(hubPath, hub, `${SITE}${hubPath}`);

@@ -495,7 +495,7 @@ async function visitCountChecks(page, vp) {
     // The next page of a visit is not an arrival, whatever the referrer still says.
     await wantArrival(HUB, { referer: `${BASE}/id` }, "main", "main");
     sent.length = 0;
-    // The hub's own card, in <main>: the first such link in the page is the closed Menu's row, which is hidden.
+    // The hub's own link, in <main>.
     await page.locator('main a[href$="/id/konsep"]').first().click();
     if (!(await until(page, async () => sent.length > 0, 5_000))) fail("the next page of a visit sent no count");
     const next = JSON.parse(sent[0]);
@@ -535,9 +535,9 @@ async function visitCountChecks(page, vp) {
 }
 
 /**
- * The header's one "Menu" button, open, on the hub (viewport): the panel holding Halaman Belajar
- * (the hub, first: operator, 2026-10-17), Konsep tata bahasa, Kembali ke Dakwah-Lens and Sumber &
- * lisensi (no sign-in: operator, 2026-10-12). Checked (src/lib/dismiss.ts; operator, 2026-10-17:
+ * The header's one "Menu" button, open, on the Konsep page (viewport; the hub has the main site's
+ * header): the panel holding Halaman Belajar (the hub, first: operator, 2026-10-17), Konsep tata bahasa,
+ * Kembali ke Dakwah-Lens and Sumber & lisensi (no sign-in: operator, 2026-10-12). Checked (src/lib/dismiss.ts; operator, 2026-10-17:
  * the menu closes on a click outside it): the first Tab stop after the button is Halaman Belajar;
  * Escape closes the panel and puts focus back on the button; a press inside the panel leaves it
  * open; a press outside it, on a plain spot of the page, closes it without navigating; the button
@@ -552,14 +552,14 @@ async function menuShots(page, vp) {
   const fail = (what) => {
     throw new Error(`${vp}: header Menu — ${what}`);
   };
-  await page.goto(BASE + "/belajar/id", { waitUntil: "networkidle" });
+  await page.goto(BASE + "/belajar/id/konsep", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   await toggle.click();
   await menu.waitFor({ state: "visible", timeout: 10_000 });
   await page.waitForTimeout(200);
   await page.screenshot({ path: `shots/${vp}-menu-open.png` });
   console.log(`shot ${vp}-menu-open`);
-  if ((await home.getAttribute("aria-current")) !== "page") fail("Halaman Belajar is not marked as the current page on the hub");
+  if ((await home.getAttribute("aria-current")) !== null) fail("Halaman Belajar is marked as the current page on Konsep");
   await toggle.focus();
   await page.keyboard.press("Tab");
   if (!(await home.evaluate((a) => a === document.activeElement))) fail("the first Tab stop after the button is not Halaman Belajar");
@@ -626,13 +626,13 @@ async function setTextSizeAttr(page, size) {
 
 /**
  * The header holds ONE brand mark (the Dakwah-Lens emblem and its name, linking to the site's home page)
- * and ONE Menu, nothing else (owner 2026-12-29): measured on the hub and a lesson at every text size. The
+ * and ONE Menu, nothing else (owner 2026-12-29): measured on the Konsep page and a lesson at every text size. The
  * emblem actually loaded (next/image; its alt is empty, the name stands beside it); the name stays on one
  * line; nothing overlaps or scrolls sideways; both stand on one row, on a phone too. Shots of the header at
  * the normal and the largest size.
  */
 async function headerShots(page, vp) {
-  for (const path of ["/belajar/id", AYAH_1]) {
+  for (const path of ["/belajar/id/konsep", AYAH_1]) {
     await page.goto(BASE + path, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     for (const size of SIZES) {
@@ -677,13 +677,58 @@ async function headerShots(page, vp) {
       if (m.overflow > 0) problems.push(`the page scrolls sideways by ${m.overflow}px`);
       if (problems.length) throw new Error(`${where}: header — ${problems.join("; ")}`);
       console.log(`  header ok ${where}: ${Math.round(m.height)}px tall, logo ${Math.round(m.img.w)}px`);
-      if (path === "/belajar/id" && size !== "besar") {
+      if (path === "/belajar/id/konsep" && size !== "besar") {
         await page.locator("header").screenshot({ path: `shots/${vp}-header-${size ?? "normal"}.png` });
         console.log(`shot ${vp}-header-${size ?? "normal"}`);
       }
     }
     await setTextSizeAttr(page, null);
   }
+  await page.goto("about:blank");
+}
+
+/**
+ * The front page (app/(front), components/front): the sky starts, or gives up without a graphics card, and
+ * either way the page works. A star shows its ayah and its button leads to the lesson; the next thing comes
+ * to the middle; a word that is played lights up, and is still lit after a reload; the graph's switch
+ * moves it; nothing scrolls sideways at any text size.
+ */
+async function frontShots(page, vp) {
+  const fail = (m) => {
+    throw new Error(`${vp}: front page — ${m}`);
+  };
+  const errors = [];
+  const onError = (e) => errors.push(e.message);
+  page.on("pageerror", onError);
+  const open = async () => {
+    await page.goto(`${BASE}/belajar/id`, { waitUntil: "networkidle" });
+    if (!(await until(page, () => page.evaluate(() => /\b(siap|tanpa-gl)\b/.test(document.documentElement.className)), 15_000))) fail("the sky neither started nor gave up");
+  };
+  /** Dispatched on the element: while the sky moves, a real press may wait for ever for it to stand still. */
+  const press = (sel) => page.locator(sel).first().dispatchEvent("click");
+  const says = (sel) => page.locator(sel).innerText();
+  await open();
+  await press('.benda-b[data-k="kata"]');
+  if (!(await until(page, async () => (await page.locator("#buka").getAttribute("href"))?.includes("/kosakata"), 5_000))) fail("the words do not come to the middle");
+  await press('.gugus a[href$="/al-fatihah/5"]');
+  if (!(await until(page, async () => (await page.locator("#ay-b").getAttribute("href"))?.endsWith("/quran/al-fatihah/5"), 5_000))) fail("the star of ayah 5 does not show it");
+  const before = await says("#kenal-n");
+  await press(".sepuluh button");
+  if ((await page.locator(".sepuluh button").first().getAttribute("aria-expanded")) !== "true" || (await says("#kenal-n")) === before) fail("a word that is played does not light up");
+  await open();
+  if ((await page.locator(".sepuluh button").first().getAttribute("aria-expanded")) !== "true") fail("the word is dark again after a reload");
+  await press("#s-kata label:nth-of-type(3)");
+  if (!(await until(page, async () => (await page.locator("#g-kata [role=slider]").getAttribute("aria-valuenow")) === "500", 5_000))) fail("the graph does not go to 500 words");
+  for (const size of SIZES) {
+    await setTextSizeAttr(page, size);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (wide > 0) fail(`scrolls sideways by ${wide}px at the text size ${size ?? "normal"}`);
+  }
+  await setTextSizeAttr(page, null);
+  await page.evaluate(() => localStorage.clear());
+  page.off("pageerror", onError);
+  if (errors.length) fail(`errors: ${errors.join("; ")}`);
+  console.log(`  front page ok ${vp}`);
   await page.goto("about:blank");
 }
 
@@ -695,13 +740,14 @@ async function headerShots(page, vp) {
  */
 async function footerCheck(page, vp) {
   for (const [locale, words] of [["id", "Bagian dari Dakwah-Lens"], ["en", "Part of Dakwah-Lens"]]) {
-    await page.goto(`${BASE}/belajar/${locale}`, { waitUntil: "networkidle" });
+    const path = `/belajar/${locale}/konsep`; // the hub's foot is the main site's (frontShots)
+    await page.goto(BASE + path, { waitUntil: "networkidle" });
     const link = page.locator('footer [data-main-site="footer"]');
     await link.waitFor({ state: "visible", timeout: 10_000 });
     const [href, label, height] = [await link.getAttribute("href"), (await link.innerText()).trim(), (await link.boundingBox())?.height ?? 0];
     const want = `${MAIN}/${locale}?${UTM("footer")}`;
     if (href !== want || label !== words || height < 47.5) {
-      throw new Error(`${vp} /belajar/${locale}: footer link "${label}" → ${href} (${Math.round(height)}px); expected "${words}" → ${want}, ≥48px`);
+      throw new Error(`${vp} ${path}: footer link "${label}" → ${href} (${Math.round(height)}px); expected "${words}" → ${want}, ≥48px`);
     }
     if (locale === "id" && !(await page.locator("footer").innerText()).includes("Dibantu AI, bukan fatwa otoritatif")) {
       throw new Error(`${vp}: the footer's AI label is gone`);
@@ -1603,8 +1649,8 @@ async function kosakataPathChecks(page, vp) {
     await page.waitForSelector("main button[data-clip]", { timeout: 8000 });
     if (!page.url().endsWith("/kosakata?hal=1")) fail(`the list's tab went to ${page.url()}`);
     // The switch is on in this container (BELAJAR_KOSAKATA_BERTAHAP, the workflow's shots job): the list
-    // carries the same tabs with its own filled, bare /kosakata opens the path, and the hub's card goes
-    // there and says so.
+    // carries the same tabs with its own filled, bare /kosakata opens the path, and the hub's button goes
+    // there.
     const listTabs = await page.locator("[data-kosakata-tabs] a").evaluateAll((els) => els.map((e) => e.getAttribute("aria-current")));
     if (JSON.stringify(listTabs) !== JSON.stringify([null, "page"])) fail(`the list's tabs are marked ${JSON.stringify(listTabs)}`);
     await go(`${BASE}/belajar/id/kosakata`);
@@ -1612,7 +1658,7 @@ async function kosakataPathChecks(page, vp) {
     await go(`${BASE}/belajar/id`);
     const hubCard = page.locator('main a[href$="/kosakata/bertahap"]');
     if ((await hubCard.count()) !== 1) fail(`the hub has ${await hubCard.count()} links to the path`);
-    if (!(await hubCard.innerText()).includes("sepuluh kata sekali belajar")) fail(`the hub's card says ${JSON.stringify(await hubCard.innerText())}`);
+    if (!(await hubCard.innerText()).includes("100 kata")) fail(`the hub's button says ${JSON.stringify(await hubCard.innerText())}`);
     await go(MAP);
 
     await go(`${MAP}/1/1`);
@@ -5040,6 +5086,7 @@ try {
     await kosakataVoiceChecks(page, vp);
     await kosakataPathChecks(page, vp);
     await visitCountChecks(page, vp);
+    await frontShots(page, vp);
     await menuShots(page, vp);
     await headerShots(page, vp);
     await footerCheck(page, vp);
