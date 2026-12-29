@@ -11,7 +11,7 @@
     min-height: max(600px, 118svh) !important;
     max-width: 1160px;
     margin: 0 auto;
-    padding: 96px var(--m) 26svh;
+    padding: 96px min(var(--m), 66px) 26svh;
   }
   .kotak-s {
     display: block;

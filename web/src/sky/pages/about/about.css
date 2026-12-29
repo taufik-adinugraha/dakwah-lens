@@ -99,7 +99,7 @@
     gap: 20px 60px;
     max-width: 1080px;
     margin: 46px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     align-items: start;
   }
   .potret {
@@ -213,7 +213,7 @@
   .ajak .kecil-k {
     max-width: 44em;
     margin: 14px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     font-size: 17px;
     line-height: 1.55;
     text-shadow: var(--teduh);

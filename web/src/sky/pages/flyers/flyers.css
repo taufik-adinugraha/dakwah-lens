@@ -17,7 +17,7 @@
   .ket {
     max-width: 36em;
     margin: 4px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     font-size: 18px;
     line-height: 1.5;
     text-shadow: var(--teduh);
@@ -231,10 +231,10 @@
     top: calc(var(--f) * 0.5);
   }
   .jemuran .kiri {
-    left: max(8px, calc(var(--m) - 34px));
+    left: max(8px, calc(min(var(--m), 66px) - 34px));
   }
   .jemuran .kanan {
-    right: max(8px, calc(var(--m) - 34px));
+    right: max(8px, calc(min(var(--m), 66px) - 34px));
   }
   .kosong {
     position: absolute;
@@ -510,6 +510,20 @@
     outline-offset: -4px;
     border-radius: 8px;
   }
+  /* all seven kinds don't fit beside each other: the row fades out where it goes on */
+  @media (max-width: 899px) {
+    .pilih-jenis {
+      padding: 0 0 0 10px;
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 52px), transparent);
+      mask-image: linear-gradient(90deg, #000 calc(100% - 52px), transparent);
+    }
+    .pilih-jenis .saklar {
+      padding-right: 46px;
+    }
+    .pilih-jenis .saklar::before {
+      right: 46px;
+    }
+  }
   @media (max-width: 759px) {
     #awal {
       --f: min(80vw, 46svh);
@@ -525,17 +539,6 @@
     }
     .jeda {
       height: 16svh;
-    }
-    .pilih-jenis {
-      padding: 0 0 0 10px;
-      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 52px), transparent);
-      mask-image: linear-gradient(90deg, #000 calc(100% - 52px), transparent);
-    }
-    .pilih-jenis .saklar {
-      padding-right: 46px;
-    }
-    .pilih-jenis .saklar::before {
-      right: 46px;
     }
     .jemuran .arah {
       display: none;
@@ -636,7 +639,7 @@
   .hampa {
     max-width: 34em;
     margin: 6svh auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     font-size: 19px;
     line-height: 1.55;
     text-shadow: var(--teduh);

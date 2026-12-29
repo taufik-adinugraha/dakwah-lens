@@ -230,7 +230,7 @@
     min-height: 3.1em;
     max-width: 40em;
     margin: 26px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     font-size: 17.5px;
     line-height: 1.55;
     text-shadow: var(--teduh);

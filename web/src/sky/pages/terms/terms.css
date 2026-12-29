@@ -45,7 +45,7 @@
   .terang {
     max-width: 39em;
     margin: 26px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     font-size: 18px;
     line-height: 1.55;
     text-shadow: var(--teduh);

@@ -16,7 +16,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
     gap: clamp(20px, 4vw, 80px);
-    padding: clamp(82px, 11svh, 112px) var(--m) 0;
+    padding: clamp(82px, 11svh, 112px) min(var(--m), 66px) 0;
     align-items: end;
     max-width: 1360px;
     margin: 0 auto;

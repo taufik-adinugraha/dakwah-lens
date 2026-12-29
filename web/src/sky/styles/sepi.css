@@ -366,6 +366,16 @@
     padding-bottom: 17svh;
   }
 }
+/* a phone on its side: the words beside the kite, both on the first screen */
+@media (min-width: 560px) and (max-height: 480px) {
+  #awal.sepi:has(.layangan),
+  .hidup .keadaan:has(> .layangan) {
+    min-height: 100svh;
+  }
+  .hidup .keadaan:has(> .layangan) {
+    padding-right: 38vw;
+  }
+}
 
 /* The lantern that has gone out (a page that failed, pages/failed); it is lit when one tries again. */
 .lentera-s {

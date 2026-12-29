@@ -28,7 +28,7 @@
   .ket {
     max-width: 34em;
     margin: 16px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     font-size: 18px;
     line-height: 1.55;
     text-shadow: var(--teduh);
@@ -342,7 +342,7 @@
     gap: 20px;
     max-width: 860px;
     margin: 44px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
   }
   .empat li {
     display: flex;

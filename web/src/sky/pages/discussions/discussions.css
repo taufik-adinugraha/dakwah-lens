@@ -15,7 +15,7 @@
     display: none !important;
   }
   #awal {
-    --a: clamp(150px, 28svh, 270px);
+    --a: clamp(150px, min(28svh, 19vw), 270px);
     height: auto;
     min-height: 100svh;
     padding: clamp(74px, 10svh, 106px) 0 34px;
@@ -77,7 +77,7 @@
     min-height: 3.75em;
     max-width: 23.5em;
     margin: 10px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     font-size: clamp(25px, 2.75vw, 41px);
     line-height: 1.22;
     text-shadow: var(--teduh);
@@ -263,7 +263,7 @@
   .ket {
     max-width: 32em;
     margin: clamp(34px, 6svh, 56px) auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     font-size: 18px;
     line-height: 1.5;
     text-shadow: var(--teduh);
@@ -277,7 +277,9 @@
     cursor: auto;
   }
   &:not(.hidup) .siapa {
-    --teduh: 0 0 14px rgb(4 20 68/0.85), 0 0 8px rgb(4 20 68/0.85), 0 0 4px rgb(4 20 68/0.9), 0 1px 2px rgb(4 20 68/0.8);
+    --teduh:
+      0 0 14px rgb(4 20 68/0.85), 0 0 8px rgb(4 20 68/0.85), 0 0 4px rgb(4 20 68/0.9),
+      0 1px 2px rgb(4 20 68/0.8);
   }
   @media (max-width: 759px) {
     #awal {
@@ -322,6 +324,16 @@
     }
     .jeda {
       height: 16svh;
+    }
+  }
+  /* a small phone: the button stands on the first screen too */
+  @media (max-width: 759px) and (max-height: 699px) {
+    #awal {
+      --a: min(56vw, 21svh);
+    }
+    .tanya {
+      font-size: 22px;
+      min-height: 4.8em;
     }
   }
   @media (prefers-reduced-motion: reduce) {
