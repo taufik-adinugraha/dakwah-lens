@@ -33,6 +33,14 @@ describe("the foot", () => {
     expect(words[7]).toBe("Ketentuan");
   });
 
+  it("leads somebody who is signed in to their account instead of the login page, with the same drawing", () => {
+    const own = renderSky(<Footer now={0} signedIn />);
+    expect(hrefs(nav(own)).filter((href) => /login|dashboard/.test(href))).toEqual(["/id/dashboard"]);
+    expect(textOf(nav(own))).toContain("Akun");
+    expect(textOf(nav(own))).not.toContain("Masuk");
+    expect(own.match(/data-j="\d+"/g)).toEqual(html.match(/data-j="\d+"/g));
+  });
+
   it("announces the change of the privacy page beside its link until that day", () => {
     expect(textOf(html)).toContain("Privasi berubah mulai 9 Januari");
     expect(textOf(renderSky(<Footer now={ACTIVITY_FROM} />))).not.toContain("berubah mulai");

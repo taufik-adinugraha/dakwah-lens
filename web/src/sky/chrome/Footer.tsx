@@ -13,9 +13,10 @@ import { SocialLogos } from "./SocialLogos";
 /**
  * The foot of every page: one line of light that draws the eight links and the small mosque. On a phone
  * it is a road that one walks along by scrolling (engine/kaki_jalan.js); without scripts, with reduced
- * motion and on paper the same links stand as a plain list.
+ * motion and on paper the same links stand as a plain list. Somebody who is signed in finds their account
+ * where the others find "Masuk".
  */
-export function Footer({ now }: { now: number }) {
+export function Footer({ now, signedIn = false }: { now: number; signedIn?: boolean }) {
   const t = useTranslations("Sky");
   const tFooter = useTranslations("Footer");
   const locale = useLocale();
@@ -38,11 +39,18 @@ export function Footer({ now }: { now: number }) {
         <nav className="denyut jalan" aria-label={t("other_pages")}>
           <WideLine />
           <img src="/langit/emblem.webp" width={284} height={284} alt="" loading="lazy" />
-          {FOOT_LINKS.map((link) => (
-            <RoadLink key={link.href} link={link} note={link.href === "/privacy" ? privacyChanges : false}>
-              {t(`foot.${link.key}`)}
-            </RoadLink>
-          ))}
+          {FOOT_LINKS.map((link) => {
+            const account = signedIn && link.key === "login";
+            return (
+              <RoadLink
+                key={link.href}
+                link={account ? { ...link, href: "/dashboard" } : link}
+                note={link.href === "/privacy" ? privacyChanges : false}
+              >
+                {t(account ? "account" : `foot.${link.key}`)}
+              </RoadLink>
+            );
+          })}
         </nav>
         <div className="penutup">
           <p className="moto" data-k={t.markup("tagline", { b: (words) => words })}>

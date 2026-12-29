@@ -43,7 +43,7 @@ export function Frame({ visitor, notice, flash, deploy, now, children }: FramePr
       </main>
       <Marks />
       <script dangerouslySetInnerHTML={{ __html: FIRST_PICTURES }} />
-      <Footer now={now} />
+      <Footer now={now} signedIn={visitor !== null} />
       <BackToTop />
       <Toast initial={flash} />
       <DeployLine initialStatus={deploy} />
