@@ -1,0 +1,334 @@
+/* Diskusi: one cloud, one room. Its question stands in the sky, the object of its theme sits on the cloud. */
+
+:where([data-halaman="discussions"]) {
+  main > section {
+    text-align: center;
+  }
+  h2.gelar {
+    text-shadow: var(--teduh);
+    padding: 0 var(--m);
+  }
+  .jeda {
+    height: 22svh;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  #awal {
+    --a: clamp(150px, 28svh, 270px);
+    height: auto;
+    min-height: 100svh;
+    padding: clamp(74px, 10svh, 106px) 0 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #judul {
+    font-size: clamp(24px, 2.3vw, 33px);
+    line-height: 1.2;
+    text-shadow: var(--teduh);
+  }
+  .pilah {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0 26px;
+    margin-top: 2px;
+  }
+  .pekan {
+    position: relative;
+  }
+  .pekan select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 44px;
+    padding: 0 26px 0 4px;
+    border: 0;
+    border-bottom: 1.6px solid var(--tubuh);
+    background: none;
+    color: var(--tubuh);
+    font: inherit;
+    font-size: 17px;
+    cursor: pointer;
+  }
+  .pekan option {
+    color: #0b1b45;
+  }
+  .pekan::after {
+    content: "";
+    position: absolute;
+    right: 7px;
+    top: 14px;
+    width: 9px;
+    height: 9px;
+    border: solid var(--tubuh);
+    border-width: 0 2.4px 2.4px 0;
+    rotate: 45deg;
+    pointer-events: none;
+  }
+  .pekan select:focus-visible {
+    outline: 2.5px solid var(--tubuh);
+    outline-offset: 4px;
+  }
+  .tanya {
+    display: grid;
+    align-content: center;
+    min-height: 3.75em;
+    max-width: 23.5em;
+    margin: 10px auto 0;
+    padding: 0 var(--m);
+    font-size: clamp(25px, 2.75vw, 41px);
+    line-height: 1.22;
+    text-shadow: var(--teduh);
+    transition: opacity 0.16s;
+  }
+  .tanya.ganti {
+    opacity: 0;
+  }
+  .ring {
+    position: relative;
+    width: 100%;
+    height: calc(var(--a) * 1.08);
+    overflow: clip;
+    overflow-clip-margin: 60px;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  .ring.pegang,
+  .ring.pegang * {
+    cursor: grabbing !important;
+  }
+  .ring ul {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+  }
+  &.hidup .ring ul {
+    display: block;
+    overflow: visible;
+  }
+  .ring li {
+    flex: none;
+    width: var(--a);
+  }
+  &.hidup .ring li {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--a);
+    margin-left: calc(var(--a) / -2);
+    will-change: transform;
+    visibility: hidden;
+  }
+  .ring a {
+    position: relative;
+    display: block;
+    -webkit-user-drag: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ring img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    object-position: 50% 100%;
+    -webkit-user-drag: none;
+    transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .ring a:hover img {
+    scale: 1.05;
+  }
+  .ring a:focus-visible {
+    outline: 3px solid var(--tubuh);
+    outline-offset: -2px;
+    border-radius: 12px;
+  }
+  .ring .arah {
+    top: calc(var(--a) * 0.42);
+  }
+  .ring .kiri {
+    left: calc(50% - var(--a) * 1.02 - 28px);
+  }
+  .ring .kanan {
+    right: calc(50% - var(--a) * 1.02 - 28px);
+  }
+  /* the object stands on the upper edge of its cloud and throws its shadow on it */
+  .ring a::before {
+    content: "";
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    top: 83%;
+    height: 31%;
+    background: radial-gradient(closest-side, rgb(9 34 104/0.62), rgb(9 34 104/0.34) 48%, transparent);
+    pointer-events: none;
+  }
+  .ring img {
+    position: relative;
+  }
+  .siapa {
+    position: relative;
+    min-height: 3.1em;
+    margin-top: calc(var(--a) * 0.09);
+    font-size: 17px;
+    line-height: 1.5;
+    text-shadow: var(--teduh);
+    padding: 0 var(--m);
+  }
+  .siapa b {
+    display: block;
+    font: var(--wj) 25px/1.25 var(--judul);
+    color: var(--h);
+  }
+  &[data-cahaya="sore"] .siapa:not(.tinta-gelap) b {
+    color: color-mix(in srgb, var(--h) 55%, #fff);
+  }
+  #masuk {
+    margin-top: 12px;
+  }
+  .hampa {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 22px;
+    min-height: 46svh;
+    padding: 0 var(--m);
+    font-size: 20px;
+    line-height: 1.5;
+    text-shadow: var(--teduh);
+  }
+  .hampa p {
+    max-width: 26em;
+    text-wrap: balance;
+  }
+  /* all questions, to read at a glance */
+  .semua {
+    padding-top: 9svh;
+  }
+  .semua h2 {
+    font-size: clamp(28px, 3.1vw, 46px);
+  }
+  #daftar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(20px, 3.4svh, 34px) clamp(28px, 5vw, 76px);
+    width: min(1220px, calc(100% - 2 * var(--m)));
+    margin: clamp(26px, 5svh, 46px) auto 0;
+    text-align: left;
+  }
+  #daftar a {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    align-items: center;
+    gap: 18px;
+    min-height: 88px;
+    color: inherit;
+    text-decoration: none;
+    text-shadow: var(--teduh);
+    -webkit-tap-highlight-color: transparent;
+  }
+  #daftar img {
+    width: 88px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  #daftar b {
+    display: block;
+    font: var(--wj) clamp(19px, 1.5vw, 22px)/1.3 var(--judul);
+    text-wrap: pretty;
+  }
+  #daftar small {
+    display: block;
+    margin-top: 5px;
+    font-size: 15.5px;
+    color: var(--h);
+  }
+  #daftar a:hover img {
+    scale: 1.1;
+  }
+  #daftar a:is(:hover, :focus-visible) b {
+    text-decoration: underline 1.6px;
+    text-underline-offset: 0.2em;
+  }
+  #daftar a:focus-visible {
+    outline: 2.5px solid var(--tubuh);
+    outline-offset: 6px;
+    border-radius: 6px;
+  }
+  .ket {
+    max-width: 32em;
+    margin: clamp(34px, 6svh, 56px) auto 0;
+    padding: 0 var(--m);
+    font-size: 18px;
+    line-height: 1.5;
+    text-shadow: var(--teduh);
+    text-wrap: balance;
+  }
+  /* Without scripts the ring is a row to draw aside, and the list below is all of it. */
+  &:not(.hidup) :is(.pekan, .ring .arah) {
+    display: none;
+  }
+  &:not(.hidup) .ring {
+    cursor: auto;
+  }
+  &:not(.hidup) .siapa {
+    --teduh: 0 0 14px rgb(4 20 68/0.85), 0 0 8px rgb(4 20 68/0.85), 0 0 4px rgb(4 20 68/0.9), 0 1px 2px rgb(4 20 68/0.8);
+  }
+  @media (max-width: 759px) {
+    #awal {
+      --a: min(56vw, 27svh);
+      min-height: 100svh;
+      padding: 76px 0 74px;
+      justify-content: space-evenly;
+    }
+    #judul {
+      font-size: 25px;
+    }
+    .pilah {
+      gap: 0;
+    }
+    .tanya {
+      font-size: 25px;
+      padding: 0 20px;
+      min-height: 5em;
+    }
+    .ring .kiri {
+      left: 12px;
+    }
+    .ring .kanan {
+      right: 12px;
+    }
+    #daftar {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      width: calc(100% - 32px);
+    }
+    #daftar a {
+      grid-template-columns: 66px 1fr;
+      gap: 14px;
+      min-height: 66px;
+    }
+    #daftar img {
+      width: 66px;
+    }
+    .ket {
+      font-size: 17px;
+      padding: 0 20px;
+    }
+    .jeda {
+      height: 16svh;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tanya,
+    .ring img,
+    #daftar img {
+      transition: none;
+    }
+  }
+}
