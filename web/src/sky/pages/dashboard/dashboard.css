@@ -1109,7 +1109,7 @@
   .tanpa-k {
     max-width: 30em;
     margin-top: 12px;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     font: var(--wt) 16px/1.5 var(--huruf);
     text-align: center;
     text-wrap: balance;

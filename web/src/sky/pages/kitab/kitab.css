@@ -262,7 +262,7 @@
   .catatan {
     max-width: 44em;
     margin: 34px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     font-size: 16.5px;
     line-height: 1.5;
     text-shadow: var(--teduh);
@@ -515,7 +515,7 @@
   .penulis {
     max-width: 900px;
     margin: 26px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     text-shadow: var(--teduh);
   }
   .penulis summary {
@@ -574,7 +574,7 @@
     gap: 34px 0;
     max-width: 1180px;
     margin: 26px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     list-style: none;
   }
   .lentera a {

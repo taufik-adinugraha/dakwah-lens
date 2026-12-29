@@ -564,7 +564,7 @@
   .habis {
     max-width: 30em;
     margin: 26px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     font-size: 18px;
     line-height: 1.5;
   }
@@ -708,6 +708,7 @@
       align-items: stretch;
     }
     .muka {
+      position: relative;
       pointer-events: none;
       width: min(300px, 74vw);
       aspect-ratio: 5/9;

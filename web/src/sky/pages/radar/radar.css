@@ -170,12 +170,7 @@
     font: 650 clamp(54px, 6.2vw, 92px)/1 var(--huruf);
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
-    background: linear-gradient(
-      180deg,
-      #fff 12%,
-      var(--b2) 62%,
-      color-mix(in oklab, var(--b2) 55%, var(--b1))
-    );
+    background: linear-gradient(180deg, #fff 12%, var(--b2) 62%, color-mix(in oklab, var(--b2) 55%, var(--b1)));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

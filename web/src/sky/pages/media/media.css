@@ -13,7 +13,7 @@
     flex-direction: column;
     justify-content: center;
     gap: clamp(26px, 6svh, 64px);
-    padding: 96px var(--m) 21svh;
+    padding: 84px var(--m) 28svh;
     text-align: center;
   }
   .dua {
@@ -133,8 +133,8 @@
   }
   @media (max-width: 759px) {
     #awal {
-      padding: 84px 14px 24svh;
-      gap: 4.4svh;
+      padding: 84px 14px 21svh;
+      gap: 3.4svh;
     }
     .dua {
       flex-direction: column;
@@ -142,7 +142,7 @@
       gap: 3.4svh;
     }
     .dua a {
-      --t: min(23svh, 62vw);
+      --t: min(19.5svh, 62vw);
     }
     .dua h2 {
       margin-top: 14px;

@@ -212,9 +212,10 @@
     right: var(--m);
     top: calc(var(--sw) * -2.1);
   }
-  .jaga {
+  .jaga.tepi {
     max-width: 44em;
     margin: 0 auto;
+    padding: 0 min(var(--m), 66px);
     text-align: center;
   }
   .jaga p + p {
@@ -284,6 +285,8 @@
   &:not(.hidup) {
     #awal {
       --sw: 100%;
+      height: auto;
+      min-height: 0;
       padding: 110px var(--m) 0;
     }
     .dinding {
