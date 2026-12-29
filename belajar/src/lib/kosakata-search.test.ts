@@ -97,6 +97,13 @@ describe("the vocabulary search", () => {
     for (const typed of ["مدرسة", "komputer", "xyz", "   ", "؟", "123"]) expect(searchRows(rows, typed), typed).toEqual({ rows: [], total: 0 });
   });
 
+  it("finds nothing for letters typed at random, also when they fold to one letter", () => {
+    for (const typed of ["qqqq", "zzz", "aaaa", "kkkkkkkk", "asdfgh", "wkwkwk"]) expect(searchRows(rows, typed), typed).toEqual({ rows: [], total: 0 });
+    // The first letters of a word still find it, and so does a two-letter word typed long.
+    expect(searchRows(rows, "kit").rows.map((r) => r.translit)).toContain("kitāb");
+    expect(searchRows(rows, "maa").rows[0]?.translit).toMatch(/^mā/);
+  });
+
   it("shows at most fifty and says how many there are", () => {
     const { rows: shown, total } = searchRows(rows, "orang");
     expect(shown).toHaveLength(SEARCH_LIMIT);
