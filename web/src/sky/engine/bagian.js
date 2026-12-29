@@ -47,19 +47,45 @@ export function bagian(W) {
     }
   });
 
-  /* a paper scroll (.gulung) opens and closes by its button or by its own rods */
+  /* a paper scroll (.gulung) opens and closes by its button or by its own rods. Closed, its text is still found by the
+     browser's page search and by a link to a place inside it (hidden="until-found"): the scroll then opens by itself */
+  const CARI = "onbeforematch" in D.documentElement;
   $$(".buka-gulung").forEach((b) => {
     const g = $("#" + b.getAttribute("aria-controls")),
       l = $(".lembar", g),
-      asal = b.textContent,
-      atur = (y) => {
+      isi = l.firstElementChild,
+      asal = b.textContent;
+    let terbuka = false;
+    const simpan = () => {
+        if (terbuka || !CARI) return;
+        isi.setAttribute("hidden", "until-found");
+        l.inert = false;
+      },
+      atur = (y, langsung) => {
+        terbuka = y;
+        if (langsung) l.style.transition = "none";
+        isi.removeAttribute("hidden");
         g.classList.toggle("tutup", !y);
         l.inert = !y;
         b.setAttribute("aria-expanded", y);
         b.textContent = y ? b.dataset.tutup : asal;
+        if (langsung) {
+          l.offsetHeight;
+          l.style.transition = "";
+          simpan();
+        } else if (!y) W.setTimeout(simpan, 1200);
+      },
+      dituju = () => {
+        const e = D.getElementById(location.hash.slice(1));
+        if (!e || e === g || !g.contains(e)) return;
+        atur(true, true);
+        e.scrollIntoView({ block: "center" });
       };
-    atur(false);
-    const f = () => atur(g.classList.contains("tutup"));
+    atur(false, true);
+    W.on(isi, "beforematch", () => atur(true, true));
+    W.on(window, "hashchange", dituju);
+    if (location.hash) W.setTimeout(dituju, 60);
+    const f = () => atur(!terbuka);
     W.on(b, "click", f);
     $$(".rol", g).forEach((r) => {
       r.style.pointerEvents = "auto";

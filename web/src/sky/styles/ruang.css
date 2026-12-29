@@ -206,6 +206,20 @@
 .hidup .gulung.tutup .lembar {
   grid-template-rows: 0fr;
 }
+/* on paper every scroll is open */
+@media print {
+  .hidup .gulung.tutup .lembar {
+    grid-template-rows: 1fr;
+    transition: none;
+  }
+  .gulung .lembar > div[hidden] {
+    display: block !important;
+    content-visibility: visible;
+  }
+  .buka-gulung {
+    display: none;
+  }
+}
 [data-cahaya="malam"] .gulung {
   --kertas: #d9ceb4;
 }
