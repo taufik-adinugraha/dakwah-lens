@@ -1831,6 +1831,7 @@
     "filter": "Choose a series",
     "all_videos": "All videos",
     "count": "{count} Dakwah-Lens videos",
+    "found": "{count} videos",
     "search": "Search the videos",
     "to_left": "Move to the left",
     "to_right": "Move to the right",
