@@ -148,7 +148,7 @@ export function measure({ scope, seams }) {
     if (!el) return false;
     let v = visible.get(el);
     if (v === undefined) {
-      v = !el.closest(".sr-only, script, style, noscript, title, template, svg") &&
+      v = !el.closest(".sr-only, .sr, script, style, noscript, title, template, svg") &&
         el.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true });
       visible.set(el, v);
     }
@@ -711,7 +711,7 @@ export function inkMeasure({ scope = null, mode = "metrics", calibrate = null, j
   };
   const shown = (el) =>
     !!el &&
-    !el.closest(".sr-only, script, style, noscript, title, template, svg") &&
+    !el.closest(".sr-only, .sr, script, style, noscript, title, template, svg") &&
     (el.closest(COMPOSE) ? el.checkVisibility() : el.checkVisibility({ checkVisibilityCSS: true, visibilityProperty: true }));
   const cached = (fn) => {
     const m = new Map();
