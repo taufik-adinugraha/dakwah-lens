@@ -218,7 +218,13 @@
     .enam .lintas {
       -webkit-mask: var(--tepi);
       mask: var(--tepi);
-      --tepi: linear-gradient(90deg, transparent 176px, #000 236px calc(100% - 236px), transparent calc(100% - 176px));
+      --a: max(176px, 50% - 650px);
+      --tepi: linear-gradient(
+        90deg,
+        transparent var(--a),
+        #000 calc(var(--a) + 60px) calc(100% - var(--a) - 60px),
+        transparent calc(100% - var(--a))
+      );
     }
   }
   /* text to read */

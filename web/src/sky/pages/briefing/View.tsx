@@ -214,7 +214,7 @@ function Whole(props: BriefingProps) {
       )}
 
       {/* Every briefing says it, in its own words under its evidences or in ours. */}
-      {!/AI-assisted/i.test(daleel?.rest ?? "") && <p className="catatan">{r("ai")}</p>}
+      {!/\bAI\b/.test(daleel?.rest ?? "") && <p className="catatan">{r("ai")}</p>}
       <p className="kecil dibuat">
         {t("b_made", { date: made })}
         <span className="perlu-skrip">
