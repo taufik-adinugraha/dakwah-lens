@@ -1,0 +1,16 @@
+{
+  "page": "about",
+  "path": "/about",
+  "props": { "donationsOpen": true },
+  "visitor": { "email": "siti.nurhaliza@example.id", "name": "Siti Nurhaliza", "role": "superadmin" },
+  "notice": { "message": "Malam ini pukul 23.00 sampai 23.30 situs sebentar tidak bisa dibuka.", "severity": "info", "aboutTerms": true },
+  "flash": { "kind": "success", "message": "Tersimpan" },
+  "deploy": {
+    "state": "deploying",
+    "startedAt": "@now",
+    "finishedAt": null,
+    "commitSha": null,
+    "commitMessage": null,
+    "workflowRunUrl": null
+  }
+}
