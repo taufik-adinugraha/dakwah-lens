@@ -145,7 +145,7 @@ html:not(.hidup) .dalil .buku {
 .sumber-dalil {
   max-width: 680px;
   margin: 24px auto;
-  padding: 0 var(--m);
+  padding: 0 min(var(--m), 66px);
   text-align: left;
 }
 .gulung .rol {
