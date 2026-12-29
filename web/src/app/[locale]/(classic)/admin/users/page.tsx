@@ -16,7 +16,7 @@ import {
   reinstateUserAction,
   rejectUserAction,
   removeUserAction,
-} from "@/app/[locale]/admin/actions";
+} from "@/app/[locale]/(classic)/admin/actions";
 import { ConfirmFormButton } from "./ConfirmFormButton";
 
 export async function generateMetadata({

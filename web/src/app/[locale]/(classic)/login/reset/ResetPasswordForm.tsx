@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { ArrowRight, CheckCircle2, KeyRound } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
-import { resetPasswordAction } from "@/app/[locale]/login/actions";
+import { resetPasswordAction } from "@/app/[locale]/(classic)/login/actions";
 import { Spinner } from "@/components/Spinner";
 import { failureKey } from "@/lib/form-failure";
 

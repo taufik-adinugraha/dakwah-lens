@@ -8,7 +8,7 @@ import { ForestWash } from "@/components/ForestWash";
 import { auth } from "@/auth";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { CitationShare } from "@/components/CitationShare";
-import { getSavedFlags } from "@/app/[locale]/saved/actions";
+import { getSavedFlags } from "@/app/[locale]/(classic)/saved/actions";
 import {
   getKitabCounts,
   lookupReference,

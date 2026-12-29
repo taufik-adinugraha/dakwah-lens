@@ -4,8 +4,8 @@ import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import en from "../../../../../messages/en.json";
-import id from "../../../../../messages/id.json";
+import en from "../../../../../../messages/en.json";
+import id from "../../../../../../messages/id.json";
 import type { PlatformInsights } from "@/lib/briefing-data";
 
 const insights = vi.hoisted(() => vi.fn());

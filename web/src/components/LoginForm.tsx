@@ -13,7 +13,7 @@ import {
   resendVerificationAction,
   signinAction,
   signupAction,
-} from "@/app/[locale]/login/actions";
+} from "@/app/[locale]/(classic)/login/actions";
 import { Spinner } from "@/components/Spinner";
 import { failureKey } from "@/lib/form-failure";
 

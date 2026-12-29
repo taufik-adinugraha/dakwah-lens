@@ -8,6 +8,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import en from "../../messages/en.json";
 import id from "../../messages/id.json";
+import { routeFile } from "@/test/route-file";
 
 /**
  * Two ways the login page used to leave people stuck, until 28 December 2026: a verification link
@@ -51,7 +52,7 @@ vi.mock("@/db", async () => {
 });
 
 const { forgotPasswordAction, resendVerificationAction, resetPasswordAction } = await import(
-  "@/app/[locale]/login/actions"
+  "@/app/[locale]/(classic)/login/actions"
 );
 const { LoginForm } = await import("@/components/LoginForm");
 const { failureKey } = await import("@/lib/form-failure");
@@ -149,7 +150,7 @@ describe("the login page", () => {
     expect(html).toContain('value="orang@contoh.id"');
     expect(html).toMatch(new RegExp(`type="submit"[^>]*>${id.Auth.verify_resend_cta}`));
     expect(html).not.toContain('type="password"');
-    const verify = readFileSync("src/app/[locale]/auth/verify/page.tsx", "utf8");
+    const verify = readFileSync(routeFile("auth/verify/page.tsx"), "utf8");
     expect(verify).toContain("/login?resend=1");
   });
 });
@@ -176,11 +177,11 @@ describe("a request that got no answer", () => {
   });
 
   it.each([
-    "components/LoginForm.tsx",
-    "app/[locale]/contact/ContactForm.tsx",
-    "app/[locale]/login/reset/ResetPasswordForm.tsx",
-    "app/[locale]/m/[id]/CommentForm.tsx",
+    "src/components/LoginForm.tsx",
+    routeFile("contact/ContactForm.tsx"),
+    routeFile("login/reset/ResetPasswordForm.tsx"),
+    routeFile("m/[id]/CommentForm.tsx"),
   ])("%s catches it", (file) => {
-    expect(readFileSync(`src/${file}`, "utf8")).toMatch(/catch \(err\) \{\n\s+set\w+\((\{ tone: "error", message: )?(failureKey|unsent)\(err/);
+    expect(readFileSync(file, "utf8")).toMatch(/catch \(err\) \{\n\s+set\w+\((\{ tone: "error", message: )?(failureKey|unsent)\(err/);
   });
 });

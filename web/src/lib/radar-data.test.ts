@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { routeFile } from "@/test/route-file";
 
 // 2026-11-26: /radar took 5-10 s and /radar/youtube 16 s on every visit. The layout reads the
 // session cookie, so `revalidate` never cached them, and /radar began with two lifetime counts
@@ -119,8 +120,8 @@ const read = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.met
 const code = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
 describe("the pages read through the cache", () => {
-  const RADAR = read("../app/[locale]/radar/page.tsx");
-  const PLATFORM = read("../app/[locale]/radar/[platform]/page.tsx");
+  const RADAR = readFileSync(routeFile("radar/page.tsx"), "utf8");
+  const PLATFORM = readFileSync(routeFile("radar/[platform]/page.tsx"), "utf8");
 
   it("/radar asks radar-data and runs none of its queries itself", () => {
     expect(RADAR).toMatch(/await getRadarOverview\(\)/);
@@ -165,7 +166,7 @@ describe("the same week everywhere on Radar", () => {
   });
 
   it("the page draws one sentiment bar and takes the platform cards from the same counts", () => {
-    const page = code(read("../app/[locale]/radar/page.tsx"));
+    const page = code(readFileSync(routeFile("radar/page.tsx"), "utf8"));
     expect(page).toContain("platforms={platformDist}");
     expect(page).not.toMatch(/sentimentMix|platformBreakdown|platform_top_topic_pending/);
   });

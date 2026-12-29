@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createElement, Fragment } from "react";
 import { describe, expect, it } from "vitest";
 
-import { Article } from "@/app/[locale]/m/[id]/Article";
+import { Article } from "@/app/[locale]/(classic)/m/[id]/Article";
 import { isArabicParagraph, wrapInlineArabic } from "./inline-arabic";
 
 const html = (text: string) => renderToStaticMarkup(createElement(Fragment, null, wrapInlineArabic(text)));

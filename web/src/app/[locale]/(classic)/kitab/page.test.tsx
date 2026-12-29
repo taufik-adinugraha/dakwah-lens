@@ -2,13 +2,13 @@ import { NextIntlClientProvider } from "next-intl";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import id from "../../../../messages/id.json";
+import id from "../../../../../messages/id.json";
 import type { KitabHit, KitabSearch } from "@/lib/kitab-retrieval";
 
 const kitab = vi.hoisted(() => ({ searchKitabBrowse: vi.fn(), lookupReference: vi.fn(), getKitabCounts: vi.fn() }));
 vi.mock("@/lib/kitab-retrieval", () => kitab);
 vi.mock("@/auth", () => ({ auth: async () => null }));
-vi.mock("@/app/[locale]/saved/actions", () => ({ getSavedFlags: async () => ({}), toggleBookmark: async () => ({ saved: true }) }));
+vi.mock("@/app/[locale]/(classic)/saved/actions", () => ({ getSavedFlags: async () => ({}), toggleBookmark: async () => ({ saved: true }) }));
 vi.mock("next-intl/server", async () => {
   const { createTranslator } = await import("next-intl");
   return {

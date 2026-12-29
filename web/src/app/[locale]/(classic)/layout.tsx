@@ -5,8 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { routing } from "@/i18n/routing";
-import { SITE_URL } from "@/lib/seo";
-import { shared } from "@/lib/share";
+import { siteMetadata } from "@/lib/site-metadata";
 import { ActiveNotice } from "@/components/ActiveNotice";
 import { BackButton } from "@/components/BackButton";
 import { ActivityTracker } from "@/components/ActivityTracker";
@@ -18,7 +17,7 @@ import { Header } from "@/components/Header";
 import { PageTracker } from "@/components/PageTracker";
 import { popFlash } from "@/lib/flash";
 import { readDeployStatus } from "@/lib/deploy-status";
-import "../globals.css";
+import "../../globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,6 +54,10 @@ const inter = Inter({
   display: "swap",
 });
 
+/* The root layout of the pages that still have the old look, and of /admin, which keeps it. The pages
+ * in the new look live in `(sky)`, with a root layout of their own (src/sky/README.md). Going from one
+ * to the other loads the whole page, so their styles never meet. */
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -69,18 +72,7 @@ export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "App" });
-  return {
-    metadataBase: new URL(SITE_URL),
-    title: { default: t("name"), template: `%s · ${t("name")}` },
-    description: t("description"),
-    // For the pages without an `openGraph` of their own: their title and description, this picture.
-    openGraph: shared({ locale, picture: "" }),
-    // favicon.ico + apple-icon.png are auto-emitted from src/app/ (Next
-    // file convention). The PWA manifest (android-chrome icons) lives in
-    // public/favicon_io/ and is referenced here.
-    manifest: "/favicon_io/site.webmanifest",
-  };
+  return siteMetadata(locale);
 }
 
 export default async function RootLayout({

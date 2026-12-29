@@ -166,7 +166,7 @@ export async function uploadFlyerAssetAction(formData: FormData): Promise<void> 
   });
 
   invalidateAssetCache();
-  revalidatePath("/[locale]/admin/system/flyer-assets", "page");
+  revalidatePath("/[locale]/(classic)/admin/system/flyer-assets", "page");
 }
 
 /** Delete an asset by id. Also removes the underlying file from disk
@@ -212,5 +212,5 @@ export async function deleteFlyerAssetAction(formData: FormData): Promise<void> 
   });
 
   invalidateAssetCache();
-  revalidatePath("/[locale]/admin/system/flyer-assets", "page");
+  revalidatePath("/[locale]/(classic)/admin/system/flyer-assets", "page");
 }

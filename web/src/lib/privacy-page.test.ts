@@ -8,12 +8,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import en from "../../messages/en.json";
 import id from "../../messages/id.json";
+import { routeFile } from "@/test/route-file";
 
 /**
  * The privacy page, held against the code. Until 28 December 2026 it said "only two cookies", "this
  * list is complete" and "we never log your IP address", and none of the three was so.
  */
-const page = readFileSync("src/app/[locale]/privacy/page.tsx", "utf8");
+const page = readFileSync(routeFile("privacy/page.tsx"), "utf8");
 const numbers = (name: string) => page.match(new RegExp(`const ${name} = \\[([\\d, ]+)\\]`))![1].split(", ").map(Number);
 const keys = (prefix: string) =>
   Object.keys(id.Privacy)
@@ -103,7 +104,7 @@ describe("the privacy page", () => {
   });
 
   it("a deleted account leaves nothing behind that points to it", async () => {
-    const { removeUserAction } = await import("@/app/[locale]/admin/actions");
+    const { removeUserAction } = await import("@/app/[locale]/(classic)/admin/actions");
     const form = new FormData();
     form.set("user_id", "u1");
     await removeUserAction(form);

@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* The pages in the new look have styles of their own and never load this sheet (src/sky/README.md). */
+@source not "../sky";
+@source not "./[locale]/(sky)";
 
 @theme {
   --color-background: #ffffff;

@@ -9,6 +9,7 @@ import {
   briefingListedSql,
   isBriefingListed,
 } from "./briefing-listing";
+import { routeFile } from "@/test/route-file";
 
 const DAY = 86_400_000;
 const NOW = new Date("2026-10-29T05:00:00Z"); // 12:00 WIB
@@ -64,7 +65,7 @@ describe("briefingListedSql", () => {
 const LISTING_USES: Array<[string, number]> = [
   ["./briefing-data.ts", 9],
   ["./discussions-data.ts", 1],
-  ["../app/[locale]/flyers/public/page.tsx", 3],
+  [routeFile("flyers/public/page.tsx"), 3],
   ["../app/sitemap.ts", 1],
 ];
 
@@ -83,8 +84,8 @@ describe("every briefing listing applies the listing window", () => {
       /newestEdition\(latest, BRIEFING_GROUPS\)\.filter\(\(b\) => isBriefingListed\(b\)\)/,
     );
     for (const rel of [
-      "../app/[locale]/briefings/page.tsx",
-      "../app/[locale]/groups/[slug]/page.tsx",
+      routeFile("briefings/page.tsx"),
+      routeFile("groups/[slug]/page.tsx"),
     ]) {
       expect(read(rel), rel).toMatch(/getThemeBriefings\(\)/);
       expect(read(rel), rel).not.toMatch(/FROM briefings|schema\.briefings/);
@@ -93,9 +94,9 @@ describe("every briefing listing applies the listing window", () => {
 
   // A briefing's page and the same page at another address take theirs from one place.
   it.each([
-    "../app/[locale]/briefings/[id]/page.tsx",
-    "../app/[locale]/briefings/[id]/[deliverable]/page.tsx",
-    "../app/[locale]/d/[brief]/page.tsx",
+    routeFile("briefings/[id]/page.tsx"),
+    routeFile("briefings/[id]/[deliverable]/page.tsx"),
+    routeFile("d/[brief]/page.tsx"),
   ])("%s takes its metadata from briefing-metadata", (rel) => {
     const src = readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
     expect(src).toMatch(/return briefingMetadata\(/);
@@ -103,8 +104,8 @@ describe("every briefing listing applies the listing window", () => {
 
   it.each([
     "./briefing-metadata.ts",
-    "../app/[locale]/d/[brief]/[deliverable]/page.tsx",
-    "../app/[locale]/m/[id]/page.tsx",
+    routeFile("d/[brief]/[deliverable]/page.tsx"),
+    routeFile("m/[id]/page.tsx"),
   ])("%s noindexes an unlisted briefing", (rel) => {
     const src = readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
     expect(src).toMatch(/robots: isBriefingListed\(\w+\) \? undefined : \{ index: false, follow: true \}/);

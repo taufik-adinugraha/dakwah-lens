@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import { localeAwareFormatDateTime } from "@/lib/date-id";
-import { deleteComment } from "@/app/[locale]/admin/system/actions";
+import { deleteComment } from "@/app/[locale]/(classic)/admin/system/actions";
 import { failureKey } from "@/lib/form-failure";
 
 type ReplyItem = {

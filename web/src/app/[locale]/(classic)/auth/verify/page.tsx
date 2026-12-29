@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { CheckCircle2, MailX } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
-import { verifyEmailAction } from "@/app/[locale]/login/actions";
+import { verifyEmailAction } from "@/app/[locale]/(classic)/login/actions";
 
 /**
  * Click-through from the verification email.

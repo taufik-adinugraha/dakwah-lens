@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { Overlay } from "./Overlay";
+import { routeFile } from "@/test/route-file";
 
 const SRC = join(__dirname, "..");
 const files = readdirSync(SRC, { recursive: true, encoding: "utf8" }).filter(
@@ -32,7 +33,7 @@ describe("windows that open over a page", () => {
   });
 
   it("have a button that says it closes, not that it opens", () => {
-    const grid = readFileSync(join(SRC, "app/[locale]/flyers/FlyerGrid.tsx"), "utf8");
+    const grid = readFileSync(routeFile("flyers/FlyerGrid.tsx"), "utf8");
     expect(grid).toContain("closeLabel={labels.close}");
   });
 });

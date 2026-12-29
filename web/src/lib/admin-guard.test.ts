@@ -8,7 +8,7 @@ import { describe, expect, it } from "vitest";
  * enough: Next.js renders a page beside its layout, so a signed-in member could receive the page's data
  * although the layout sends them away. proxy.ts only asks whether somebody is signed in.
  */
-const ADMIN = join(__dirname, "../app/[locale]/admin");
+const ADMIN = join(__dirname, "../app/[locale]/(classic)/admin");
 
 function pages(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {

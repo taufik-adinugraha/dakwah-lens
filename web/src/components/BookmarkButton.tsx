@@ -3,7 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { Bookmark, BookmarkCheck } from "lucide-react";
 
-import { toggleBookmark } from "@/app/[locale]/saved/actions";
+import { toggleBookmark } from "@/app/[locale]/(classic)/saved/actions";
 import type { SavedKind } from "@/lib/saved";
 
 /**
