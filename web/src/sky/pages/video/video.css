@@ -502,10 +502,10 @@
   .jarak-km.sampai small {
     opacity: 1;
   }
-  .tempat-film .kata {
+  .jarak-km {
     transition: opacity 0.5s;
   }
-  .tempat-film .kata.menunggu:not(.berangkat) {
+  .jarak-km.menunggu:not(.berangkat) {
     opacity: 0;
   }
   .jarak-km b {

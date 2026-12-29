@@ -427,9 +427,8 @@ function globe(W, way) {
     Q = null,
     uT = 0,
     nL = -1;
-  const b_ = $("b", jr),
-    kt = jr.parentNode;
-  kt.classList.add("menunggu");
+  const b_ = $("b", jr);
+  jr.classList.add("menunggu"); // the number waits for the light; the name of the place stands there from the start
   S.saatUkur(() => {
     const w = S.W,
       H = S.H,
@@ -531,21 +530,23 @@ function globe(W, way) {
         q = pr(b3, 1);
       return [Math.hypot(p[0] - q[0], p[1] - q[1]), p[1] - q[1]];
     })(); /* two cities close together: the name of the northern one stands above its dot */
-    const nama = (c, n, al, besar) => {
+    /* `besar`: the place of the story; `tiba`: how far the light has arrived there, 0 to 1 */
+    const nama = (c, n, al, besar, tiba = 0) => {
       const q = pr(Bumi.vek(...c), 1);
       if (q[2] < 0.12 || al <= 0) return;
       g.globalAlpha = al * halus(0.12, 0.3, q[2]);
-      const nyala = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], besar ? 26 : 15);
+      const jauh = 15 + 11 * tiba,
+        nyala = g.createRadialGradient(q[0], q[1], 0, q[0], q[1], jauh);
       nyala.addColorStop(0, "rgba(255,226,140,.95)");
       nyala.addColorStop(0.35, "rgba(255,200,80,.45)");
       nyala.addColorStop(1, "rgba(255,190,60,0)");
       g.fillStyle = nyala;
       g.beginPath();
-      g.arc(q[0], q[1], besar ? 26 : 15, 0, 7);
+      g.arc(q[0], q[1], jauh, 0, 7);
       g.fill();
       g.fillStyle = "#fff";
       g.beginPath();
-      g.arc(q[0], q[1], besar ? 5 : 4, 0, 7);
+      g.arc(q[0], q[1], 4 + tiba, 0, 7);
       g.fill();
       g.font = `560 ${Q.hp ? 16 : 19}px ${family}`;
       const l = g.measureText(n).width;
@@ -568,8 +569,8 @@ function globe(W, way) {
       g.fillText(n, x, y);
       g.globalAlpha = 1;
     };
-    nama(from.at, from.name, halus(0, 0.06, u) || (u ? 1 : 0), 0);
-    nama(way.at, way.name, halus(0.94, 1, u), 1);
+    nama(from.at, from.name, Q.al, 0);
+    nama(way.at, way.name, Q.al, 1, halus(0.94, 1, u));
   }
   S.atur((o, _, dt) => {
     if (!Q) return;
@@ -591,7 +592,8 @@ function globe(W, way) {
       B.lat = 2.4;
     }
     if (!B.ada) return;
-    if (!mulaiT && masuk > 0.62) {
+    Q.al = TENANG ? 1 : halus(0.2, 0.5, masuk); // a globe without a name says nothing
+    if (!mulaiT && masuk > (TENANG ? 0 : 0.62)) {
       mulaiT = performance.now() + (TENANG ? -9e3 : 700);
       if (S.lukis) {
         if (TENANG) {
@@ -608,8 +610,8 @@ function globe(W, way) {
     const n = Math.round((way.km * uT) / 10) * 10;
     if (n !== nL) {
       nL = n;
-      /* the name appears with the number when the light sets out: it never stands at 0 */
-      kt.classList.toggle("berangkat", n > 0);
+      /* the number appears when the light sets out: it never stands at 0 */
+      jr.classList.toggle("berangkat", n > 0);
       jr.classList.toggle("sampai", uT >= 1);
       b_.textContent = nf.format(n || way.km) + " km";
     }
