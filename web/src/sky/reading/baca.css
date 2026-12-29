@@ -377,6 +377,9 @@
   .taut[data-simpan][aria-pressed="true"] {
     --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='%23000' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v22l-8-6-8 6Z'/%3E%3C/svg%3E");
   }
+  .taut[data-cetak] {
+    --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V4h14v7M9 23H7a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2'/%3E%3Cpath d='M9 19h14v9H9Z'/%3E%3C/svg%3E");
+  }
   .taut.buka-isi {
     --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9h.1M6 16h.1M6 23h.1M12 9h14M12 16h14M12 23h10'/%3E%3C/svg%3E");
   }
@@ -872,51 +875,51 @@
     opacity: 0;
     pointer-events: none;
   }
-  .di-lembar .maju-b {
+  &.di-lembar .maju-b {
     opacity: 1;
   }
   &.mimbar .maju-b {
     opacity: 1;
   }
   /* the menu above the sheet takes the ink of the sheet */
-  .di-lembar .atas {
+  &.di-lembar .atas {
     --tinta-atas: var(--b-tinta);
     --h: var(--b-aksen);
   }
-  .di-lembar .atas .nama,
-  .di-lembar .atas .alat a,
-  .di-lembar .atas .bagian a {
+  &.di-lembar .atas .nama,
+  &.di-lembar .atas .alat a,
+  &.di-lembar .atas .bagian a {
     color: var(--b-tinta);
     text-shadow: none;
   }
-  .di-lembar .atas .bagian [aria-current] {
+  &.di-lembar .atas .bagian [aria-current] {
     color: var(--b-aksen);
   }
-  .di-lembar .atas::before {
+  &.di-lembar .atas::before {
     background: linear-gradient(var(--lembar) 74%, transparent);
     height: 92px;
   }
   /* phone: the lower menu takes the colour of the sheet; while one reads its place belongs to the tools */
   @media (max-width: 899px) {
-    .lembar-bawah .bagian {
+    &.lembar-bawah .bagian {
       color: var(--b-tinta);
     }
     &[data-baca].lembar-bawah .bagian::before {
       background: var(--lembar);
       border-top: 1px solid var(--b-garis);
     }
-    .lembar-bawah .atas .bagian [aria-current] {
+    &.lembar-bawah .atas .bagian [aria-current] {
       color: var(--b-aksen);
     }
-    .di-lembar.lembar-bawah .bagian {
+    &.di-lembar.lembar-bawah .bagian {
       visibility: hidden;
     }
     /* end of the page: the sheet is above already, but the lower menu stands over the sea */
-    .di-lembar:not(.lembar-bawah) .atas .bagian a {
+    &.di-lembar:not(.lembar-bawah) .atas .bagian a {
       color: #fff;
       text-shadow: 0 1px 3px rgb(2 20 62/0.7);
     }
-    .di-lembar:not(.lembar-bawah) .atas .bagian [aria-current] {
+    &.di-lembar:not(.lembar-bawah) .atas .bagian [aria-current] {
       color: #ffd76a;
     }
   }
@@ -1030,7 +1033,7 @@
     opacity: 0;
     transition: opacity 0.2s;
   }
-  .di-lembar.lembar-bawah:not(.turun) .bantu-b {
+  &.di-lembar.lembar-bawah:not(.turun) .bantu-b {
     visibility: visible;
     opacity: 1;
   }
@@ -1072,7 +1075,7 @@
       top: 21px;
       bottom: 21px;
     }
-    .di-lembar:not(.turun) .daftar-b.buka {
+    &.di-lembar:not(.turun) .daftar-b.buka {
       visibility: visible;
     }
   }
@@ -1475,7 +1478,7 @@
     .bantu-b .buka-isi {
       display: none;
     }
-    .di-lembar.lembar-bawah.turun .bantu-b {
+    &.di-lembar.lembar-bawah.turun .bantu-b {
       visibility: visible;
       opacity: 1;
     }

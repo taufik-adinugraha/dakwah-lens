@@ -53,9 +53,14 @@ for (const name of pages)
         const y = await page.evaluate((p) => {
           if (/^end(-\d+)?$/.test(p)) return document.documentElement.scrollHeight + Number(p.slice(3));
           if (/^\d+$/.test(p)) return Number(p);
-          const box = document.querySelector(p).getBoundingClientRect();
+          const box = document.querySelector(p)?.getBoundingClientRect();
+          if (!box) return null;
           return Math.max(0, Math.round(box.top + scrollY + box.height / 2 - innerHeight / 2));
         }, place);
+        if (y === null) {
+          console.log(id, `has no ${place}`);
+          continue;
+        }
         if (y || i) {
           // Scrolled in steps, as by hand; `--up` ends with a small move back.
           await page.evaluate(

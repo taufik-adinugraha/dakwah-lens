@@ -12,7 +12,7 @@ import { localeAwareFormat } from "@/lib/date-id";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
 import { shared } from "@/lib/share";
 import { extractMahasiswaContent } from "@/lib/flyer/content";
-import { ShareButton } from "../../d/[brief]/[deliverable]/ShareButton";
+import { ShareButton } from "./ShareButton";
 import { Article } from "./Article";
 import { DiscussionSection } from "./DiscussionSection";
 import { OtherRoomsSection } from "./OtherRoomsSection";

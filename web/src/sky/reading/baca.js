@@ -5,6 +5,7 @@ import { changeSaved, readSaved } from "@/lib/saved-readings";
 import { track } from "@/lib/track";
 
 import { b_bersama } from "../engine/b_bersama";
+import { copyText } from "./copy-text";
 
 export function baca(W) {
   if (!W.B) b_bersama(W);
@@ -89,7 +90,9 @@ export function baca(W) {
     track("copy", "link");
   });
   tekan("[data-salin]", async (b) => {
-    await B.salin(data.copy, b);
+    const isi = $$(".naskah").map(copyText);
+    const jaga = $(".habis-b .jaga");
+    await B.salin([data.title, ...isi, jaga && jaga.textContent, data.url].filter(Boolean).join("\n\n"), b);
     track("copy", "text");
   });
   tekan("[data-cetak]", () => window.print());

@@ -1,5 +1,4 @@
 import {
-  arabicShare,
   CITATION,
   CLOSING_FORMULA,
   foldArabic,
@@ -280,6 +279,7 @@ export function shortName(title: string): string {
   const plain = title.replace(/[\p{Extended_Pictographic}\u200D\uFE0F\u{1F3FB}-\u{1F3FF}]/gu, "").replace(/\s+/g, " ").trim();
   const cut = plain
     .replace(NUMBERED, "")
+    .replace(/^\([^()]*\)\s*[—–:-]\s*/, "")
     .replace(/\s*\([^()]*\)\s*[.:]?$/, "")
     .replace(/^["“](.*)["”]$/, "$1")
     .replace(/[\s.:,;—–-]+$/, "")
@@ -638,5 +638,3 @@ function contentsOf(parts: Part[], kind: ReadingKind, idFor: (name: string) => s
   if (!titled && out.length >= 2 && !parts[0].pieces[0]?.id && !parts[0].id) out.unshift(opening);
   return out.length >= 3 ? out.slice(0, 16) : [];
 }
-
-export { arabicShare };

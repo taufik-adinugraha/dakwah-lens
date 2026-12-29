@@ -1,0 +1,138 @@
+/* The reader against real texts: whatever a week brings, every word of it has to be on the page, in its order.
+ * The example pages of sky-preview are read here. More of them (they are not in this public repository):
+ *   READING_TEXTS=~/some/folder npx vitest run src/sky/reading
+ * reads every briefing below that folder (*.md). */
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import Markdown from "react-markdown";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+
+import { DELIVERABLE_HEADING_PATTERNS, extractDeliverableSection } from "@/lib/briefing-data";
+import { messages, renderSky, textOf } from "@/sky/test/render";
+
+import { closeTanwin, openTanwin } from "../arabic";
+import { arrange, shortName, type Piece, type Reading, type ReadingKind, type ReadingNames } from "./arrange";
+import { ReadingText } from "./ReadingText";
+
+const words = messages.Reading;
+const NAMES: ReadingNames = {
+  opening: words.opening,
+  story: words.story,
+  before: words.before,
+  first: words.first_sermon,
+  sit: words.sit,
+  second: words.second_sermon,
+  dua: words.dua,
+  questions: words.questions,
+  costs: words.costs,
+};
+const kindOf = (part: string): ReadingKind =>
+  part.startsWith("artikel") ? "fiqh" : part.startsWith("tafsir") ? "tafsir" : part === "genz" ? "article" : (part as ReadingKind);
+const read = (body: string, kind: ReadingKind) => arrange(body, kind, NAMES);
+const draw = (reading: Reading) => renderSky(<ReadingText reading={reading} names={NAMES} name="x" />);
+
+const FIXTURES = path.resolve(__dirname, "../../../scripts/sky-preview/fixtures");
+type Example = { from: string; part: string; body: string };
+const examples: Example[] = readdirSync(FIXTURES)
+  .filter((f) => /^deliverable.*\.json$/.test(f))
+  .map((f) => {
+    const { part, body } = JSON.parse(readFileSync(path.join(FIXTURES, f), "utf8")).props;
+    return { from: f, part, body };
+  });
+const folder = process.env.READING_TEXTS;
+if (folder && existsSync(folder))
+  for (const file of readdirSync(folder, { recursive: true, encoding: "utf8" })) {
+    if (!file.endsWith(".md")) continue;
+    const text = readFileSync(path.join(folder, file), "utf8");
+    for (const part of Object.keys(DELIVERABLE_HEADING_PATTERNS) as (keyof typeof DELIVERABLE_HEADING_PATTERNS)[]) {
+      const found = extractDeliverableSection(text, part);
+      if (found) examples.push({ from: `${file} ${part}`, part, body: found.body });
+    }
+  }
+const example = (part: string) => examples.find((e) => e.part === part)!;
+
+/** Without spaces, little pictures and the difference between the two ways to write an open tanwin. */
+const letters = (s: string) =>
+  openTanwin(s).replace(/[\p{Extended_Pictographic}\u200D\uFE0F\u{1F3FB}-\u{1F3FF}]/gu, "").replace(/\s+/g, "");
+
+/** What is wrong with the page of this text. */
+function faults({ part, body }: Example): string[] {
+  const reading = read(body, kindOf(part));
+  const html = draw(reading);
+  const out: string[] = [];
+  const own = html.replace(/<(cite|h2|table|section)([^>]*) data-tambahan=""[^>]*>[\s\S]*?<\/\1>/g, "");
+  const got = letters(textOf(own));
+  const want = letters(textOf(renderToStaticMarkup(<Markdown>{body}</Markdown>)));
+  if (got !== want) {
+    let i = 0;
+    while (got[i] === want[i]) i += 1;
+    out.push(`reads «${got.slice(i - 20, i + 40)}», the text has «${want.slice(i - 20, i + 40)}»`);
+  }
+  const stray = textOf(html.replace(/<(\w+)[^>]* lang="ar"[^>]*>[\s\S]*?<\/\1>/g, "")).match(/[\u0600-\u06FF]+/);
+  if (stray) out.push(`Arabic that isn't marked as Arabic: ${stray[0]}`);
+  const ids = [...html.matchAll(/ id="([^"]*)"/g)].map((m) => m[1]);
+  if (new Set(ids).size !== ids.length) out.push("two places with one id");
+  for (const { id } of reading.contents) if (!ids.includes(id)) out.push(`the contents lead to #${id}, which isn't there`);
+  if (closeTanwin(openTanwin(body)) !== body) out.push("a copy would not be the text again");
+  return out;
+}
+
+const pieces = (reading: Reading): Piece[] =>
+  reading.sermons.flatMap((s) => s.parts.flatMap((p) => p.pieces.flatMap((q) => (q.is === "asked" ? q.pieces : [q]))));
+const tones = (reading: Reading) => reading.sermons.flatMap((s) => s.parts.flatMap((p) => p.tone ?? []));
+
+describe("the reader", () => {
+  it(`shows every word of a text, in its order (${examples.length} texts)`, () => {
+    const found = examples.flatMap((e) => faults(e).map((fault) => `${e.from}: ${fault}`));
+    expect(found).toEqual([]);
+  }, 600_000);
+
+  it("finds both sermons of a khutbah, the sitting between them and the du'a at its end", () => {
+    const reading = read(example("khutbah").body, "khutbah");
+    expect(reading.sermons).toHaveLength(2);
+    expect(reading.contents.map((c) => c.name)).toEqual([NAMES.opening, NAMES.first, NAMES.sit, NAMES.second, NAMES.dua]);
+    expect(pieces(reading).filter((p) => p.dua?.first)).toHaveLength(1);
+    expect(draw(reading)).toContain('id="duduk"');
+  });
+
+  it("knows a verse from a hadith, and leads to both where they can be read", () => {
+    const html = draw(read(example("kajian").body, "kajian"));
+    expect(html).toContain('class="ayat quran"');
+    expect(html).toContain('class="ayat hadith"');
+    expect(html).toMatch(/<a class="ke-dalil[^"]*" href="\/id\/kitab\?q=[^"]+" rel="nofollow">/);
+  });
+
+  it("sets questions, lesson, source and costs apart from the text", () => {
+    expect(tones(read(example("kajian").body, "kajian"))).toContain("questions");
+    expect(tones(read(example("kisah").body, "kisah"))).toEqual(["lesson", "source"]);
+    const action = read(example("action").body, "action");
+    expect(tones(action)).toContain("costs");
+    const costs = action.sermons[0].parts.find((p) => p.costs)!.costs!;
+    for (const { amount } of costs) expect(example("action").body.replace(/\./g, "")).toContain(String(amount));
+  });
+
+  it("gives a script for a video only what is spoken", () => {
+    const { spoken } = read(example("content").body, "content");
+    expect(spoken.length).toBeGreaterThan(1);
+    for (const line of spoken) expect(line).not.toMatch(/^(HOOK|CTA|CAPTION)/i);
+  });
+
+  it("leaves a text it doesn't understand as it is", () => {
+    const plain = "Satu paragraf saja.\n\n- butir\n- butir lain\n\n1. langkah\n\n> kutipan\n\n```\nkode\n```\n\n---\n\nHabis.";
+    for (const kind of ["khutbah", "kajian", "kisah", "home", "action", "fiqh", "article"] as ReadingKind[]) {
+      const reading = read(plain, kind);
+      expect(reading.contents).toEqual([]);
+      const html = draw(reading);
+      for (const tag of ["<p>", "<ul>", "<ol", "<blockquote>", "<pre>", "<hr/>"]) expect(html).toContain(tag);
+    }
+    expect(textOf(draw(read("", "kajian")))).toBe("");
+  });
+
+  it("names a chapter without its number and its minutes", () => {
+    expect(shortName("Poin Pertama: Duduk di Sebelah Anak")).toBe("Duduk di Sebelah Anak");
+    expect(shortName("Langkah 2 — Kenapa orang tua temanku pisah? (6 menit).")).toBe("Kenapa orang tua temanku pisah?");
+    expect(shortName("Percakapan 3 (opsional) — Bangku yang kosong")).toBe("Bangku yang kosong");
+    expect(shortName("Sesi Tanya Jawab")).toBe("Sesi Tanya Jawab");
+  });
+});
