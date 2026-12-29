@@ -140,7 +140,7 @@ export function ExerciseShell({
   return (
     <section
       aria-labelledby={headingId}
-      className="rounded-2xl border border-hairline bg-white p-5 sm:p-6"
+      className="rounded-2xl white-card p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className={compact ? "sr-only" : "min-w-0"}>
@@ -346,7 +346,7 @@ export function OptionMark({
   state: "right" | "wrong";
   /** Overrides the default "Jawaban benar" / "Pilihan Anda". */
   label?: string;
-  /** Paper text, for a mark on a forest fill. */
+  /** White text, for a mark on the green fill. */
   inverse?: boolean;
 }) {
   const t = useTranslations("Exercise");
@@ -370,8 +370,10 @@ export function OptionMark({
 
 /**
  * A full-width answer option: 48px for text, 56px for Arabic, a 2px border
- * at rest (border-ui, ≥3:1) and in every state, so nothing shifts when it
- * changes. Taps on a settled question are ignored by the quiz, not disabled,
+ * at rest (≥3:1) and in every state, so nothing shifts when it changes. Its
+ * text is centred (owner 2026-12-29: "the text inside this kind of content
+ * better to be centered"); each child is as wide as its text, so a sentence
+ * longer than one line fills the option and is read from the left. Taps on a settled question are ignored by the quiz, not disabled,
  * so focus never drops out of the list.
  */
 export function OptionButton({
@@ -395,11 +397,11 @@ export function OptionButton({
       onClick={onClick}
       data-option={optionKey}
       className={clsx(
-        "flex w-full flex-col justify-center gap-1 rounded-xl border-2 px-4 py-2 text-base text-ink transition-colors",
-        arabic ? "min-h-14 items-center text-center" : "min-h-12 items-start text-left",
-        state === "right" && "border-forest bg-ok-bg",
+        "flex w-full flex-col items-center justify-center gap-1 rounded-xl border-2 px-4 py-2 text-base text-ink transition-colors",
+        arabic ? "min-h-14 text-center" : "min-h-12 text-left",
+        state === "right" && "border-good bg-ok-bg",
         state === "wrong" && "border-case-nasb bg-notice-bg",
-        state === "idle" && "border-border-ui bg-white hover:border-forest",
+        state === "idle" && "tile hover:border-forest",
       )}
     >
       {children}

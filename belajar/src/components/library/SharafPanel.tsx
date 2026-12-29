@@ -53,7 +53,7 @@ export function SharafPanel({
 }) {
   if (!lexeme.tashrif && lexeme.ilal.length === 0) return null;
   return (
-    <details open={defaultOpen} className="mt-3 rounded-xl border border-hairline bg-white">
+    <details open={defaultOpen} className="mt-3 rounded-xl white-card">
       <summary className="disclosure-row px-4 text-ink">
         <span>
           <MixedText text={labels.heading} />

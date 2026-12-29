@@ -59,7 +59,7 @@ function ShellHeader() {
 
 function Notice({ title, body, children }: { title: string; body: string; children?: ReactNode }) {
   return (
-    <section className="mt-8 rounded-2xl border border-hairline bg-white p-5 sm:p-8">
+    <section className="mt-8 rounded-2xl white-card p-5 sm:p-8">
       <h2 className="font-display text-2xl font-medium text-ink">{title}</h2>
       <p className="mt-2 max-w-prose text-pretty text-lg text-ink-muted">{body}</p>
       {children ? <div className="mt-6 flex flex-wrap gap-3">{children}</div> : null}
@@ -155,7 +155,7 @@ function ReportForAnswers({ src, rules, dalil }: { src: Ada; rules: ReportRules;
 
   const fromLink =
     src.from === "tautan" ? (
-      <p className="mt-6 flex items-start gap-2 rounded-xl border border-hairline bg-white px-4 py-3 text-base text-ink" data-print="hide">
+      <p className="mt-6 flex items-start gap-2 rounded-xl white-card px-4 py-3 text-base text-ink" data-print="hide">
         <Link2 className="mt-1 h-5 w-5 shrink-0 text-forest" aria-hidden />
         <span>{t("dari_tautan")}</span>
       </p>

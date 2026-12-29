@@ -5,7 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { zeroExamplesFor, zeroMediaFor, zeroSequence } from "@/components/autoplay/build";
 import { BackLink } from "@/components/BackLink";
-import { ForestGlow } from "@/components/ForestGlow";
+import { SkyGlow } from "@/components/SkyGlow";
 import { LessonStage } from "@/components/lesson/LessonStage";
 import { ConceptCard } from "@/components/library/ConceptCard";
 import { MixedText } from "@/components/library/MixedText";
@@ -79,7 +79,7 @@ export default async function IntroPage({ params }: PageProps<"/[locale]/quran/p
 
   return (
     <div className="relative isolate">
-      <ForestGlow />
+      <SkyGlow />
       <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-8">
         <BackLink href={quranHref()} label={t("eyebrow")} hint={t("back_hint")} />
         <h1 className="mt-2 text-balance font-display text-3xl font-medium">

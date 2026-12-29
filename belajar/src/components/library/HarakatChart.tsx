@@ -140,7 +140,7 @@ export function HarakatChart({
           );
         })}
       </ul>
-      <p className="mt-3 text-xs text-ink-soft">
+      <p className="mt-3 text-sm text-ink-soft">
         <MixedText text={labels.credit} />
       </p>
     </ClipPlayerProvider>

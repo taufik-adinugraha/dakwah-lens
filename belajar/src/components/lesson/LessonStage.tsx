@@ -716,7 +716,7 @@ export function LessonStage({
                       key={v}
                       className={clsx(
                         "flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 py-2",
-                        on ? "border-2 border-forest bg-forest-tint" : "border-[1.5px] border-border-ui bg-white hover:border-forest",
+                        on ? "border-2 border-forest bg-forest-tint" : "tile border-[1.5px] hover:border-forest",
                       )}
                     >
                       <input
@@ -768,7 +768,7 @@ export function LessonStage({
           </div>
 
           <div className="mt-6">
-            <TextSizeOptions showLegend />
+            <TextSizeOptions />
           </div>
 
           <button type="button" onClick={closeSettings} className="btn-secondary mt-6">
@@ -1000,8 +1000,8 @@ export function LessonStage({
           sound takes a while to start, 2026-10-11), the caption (not
           during an exercise: its prompt stays above it), then the controls.
           Three colours by role (operator, 2026-10-11): play / pause / resume
-          forest (btn-primary), the replay amber (btn-replay), Sebelumnya and
-          Berikutnya one warm grey and the same size (btn-nav). Phones: two
+          the action colour (btn-primary), the replay amber (btn-replay),
+          Sebelumnya and Berikutnya one quiet tile and the same size (btn-nav). Phones: two
           rows — the main control and "↺ Ulangi" (3 : 2), then ‹ Sebelumnya ·
           Berikutnya › in equal halves. From sm the row wrappers dissolve
           (display: contents) into one 4-column grid, the order utilities
@@ -1011,7 +1011,7 @@ export function LessonStage({
         <div
           ref={barRef}
           data-autoplay="panel"
-          className="sticky bottom-0 z-20 rounded-b-2xl border-t border-hairline bg-white/95 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] low:pt-2 low:pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_28px_-14px_rgb(14_90_60/0.35)] backdrop-blur-sm sm:px-7"
+          className="sticky bottom-0 z-20 rounded-b-2xl border-t border-hairline bg-white/95 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] low:pt-2 low:pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_28px_-14px_rgb(2_8_40/0.3)] backdrop-blur-sm sm:px-7"
         >
           {notices}
           {loadingStatus}

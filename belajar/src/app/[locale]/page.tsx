@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, ArrowUpRight, BookOpen, BookText, CirclePlay, Library, Scale } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { ForestGlow } from "@/components/ForestGlow";
+import { SkyGlow } from "@/components/SkyGlow";
 import { MixedText } from "@/components/library/MixedText";
 import { AiChip } from "@/components/waris/report/AiChip";
 import { MainSiteBridge } from "@/components/MainSiteBridge";
@@ -130,7 +130,7 @@ export default async function HubPage({ params }: PageProps<"/[locale]">) {
 
   return (
     <div className="relative isolate">
-      <ForestGlow />
+      <SkyGlow />
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
         <section className="max-w-2xl">
           {/* Copy naming surahs goes through MixedText: "Al-Qur'an", "Al-Fatihah"
@@ -181,7 +181,7 @@ export default async function HubPage({ params }: PageProps<"/[locale]">) {
                   <Link href={href} className="glow-card flex h-full flex-col p-5 sm:p-6">
                     <span className="flex items-start justify-between gap-3">
                       <Icon className="h-7 w-7 text-forest" aria-hidden />
-                      <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-forest" />
+                      <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-action" />
                     </span>
                     <h3 className="mt-3 font-display text-2xl font-medium text-ink">
                       <MixedText text={title} />

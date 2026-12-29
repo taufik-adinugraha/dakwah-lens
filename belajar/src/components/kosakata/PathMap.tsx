@@ -10,7 +10,7 @@ import { MixedText } from "@/components/library/MixedText";
 import { useKosakataProgress } from "@/hooks/useKosakataProgress";
 import { Link } from "@/i18n/navigation";
 import { percent } from "@/lib/kosakata-core";
-import { batchId, batchOrder, coveredPercent, isOpen, nextBatch, NO_PROGRESS, parseBatchId } from "@/lib/kosakata-path-core";
+import { batchId, batchOrder, coveredPercent, goOnKey, isOpen, nextBatch, NO_PROGRESS, parseBatchId } from "@/lib/kosakata-path-core";
 import type { MapLevel } from "@/lib/kosakata-path-data";
 import { kosakataBatchHref, kosakataLevelTestHref } from "@/lib/routes";
 
@@ -44,7 +44,7 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
           role="img"
           aria-label={t("band_label", { levels: words.map((l) => t("band_level", { n: l.n, pct: pct(percent(l.cum ?? 0)) })).join(", ") })}
           data-path-band=""
-          className="flex h-9 overflow-hidden rounded-xl border border-teal-line bg-paper-deep"
+          className="flex h-9 overflow-hidden rounded-xl border border-border-ui bg-paper-deep"
         >
           {words.map((l, i) => {
             const before = i === 0 ? 0 : (words[i - 1].cum ?? 0);
@@ -52,7 +52,7 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
               <span
                 key={l.n}
                 style={{ width: `${((l.cum ?? 0) - before) / 100}%` }}
-                className={clsx("flex min-w-0 items-center justify-center overflow-hidden border-e border-white text-xs font-semibold", allPassed(l) ? "bg-forest text-paper" : "bg-forest-tint text-forest")}
+                className={clsx("flex min-w-0 items-center justify-center overflow-hidden border-e border-border-ui text-xs font-semibold", allPassed(l) ? "bg-forest text-paper" : "text-ink")}
               >
                 L{l.n}
               </span>
@@ -75,7 +75,7 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
       <div className="mt-5">
         {next ? (
           <Link href={kosakataBatchHref(parseBatchId(next).level, parseBatchId(next).batch)} data-path-continue={next} className="btn-primary">
-            {t("continue", { level: parseBatchId(next).level, batch: parseBatchId(next).batch })}
+            {t(goOnKey(p), parseBatchId(next))}
           </Link>
         ) : (
           <p className="font-semibold text-forest">{t("all_done")}</p>
@@ -84,7 +84,7 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
 
       <div className="mt-6 space-y-3">
         {levels.map((l) => (
-          <details key={l.n} open={l.n === (nextLevel ?? 0)} data-path-level={l.n} className="rounded-2xl border border-hairline bg-white p-4">
+          <details key={l.n} open={l.n === (nextLevel ?? 0)} data-path-level={l.n} className="rounded-2xl white-card p-4">
             <summary className="cursor-pointer">
               <span className="text-lg font-semibold text-ink">
                 {l.n === 0 ? t("level0_title") : t("level_title", { n: l.n, from: l.from ?? 0, to: l.to ?? 0 })}
@@ -112,7 +112,7 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
                         data-state={state}
                         className={clsx(
                           "flex min-h-14 flex-col items-center justify-center rounded-xl font-semibold tabular-nums",
-                          passed ? "border border-forest bg-forest text-paper" : "border-2 border-forest bg-white text-forest",
+                          passed ? "border border-forest bg-forest text-paper" : "tile border-2 text-ink",
                         )}
                       >
                         {nf.format(i + 1)}
@@ -135,7 +135,7 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
               })}
             </ul>
             <div className="mt-4">
-              <Link href={kosakataLevelTestHref(l.n)} data-path-level-test={l.n} className="chip-link min-h-12! bg-white">
+              <Link href={kosakataLevelTestHref(l.n)} data-path-level-test={l.n} className="chip-link min-h-12!">
                 {t("level_test")}
               </Link>
               <p className="mt-1 text-sm text-ink-soft">{t("level_test_sub", { n: l.questions, pct: passPercent })}</p>

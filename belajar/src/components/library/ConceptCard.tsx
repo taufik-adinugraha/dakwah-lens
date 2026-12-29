@@ -134,7 +134,7 @@ export function ConceptCard({
       className={
         // Compact, in a lesson's "Pelajari lebih dalam" row (a @container): narrow padding while
         // that row is under 16rem (from Besar up on a phone), so its words fit (CI 2026-10-11).
-        page ? "stage-card p-5 sm:p-8" : "flex h-full flex-col rounded-2xl border border-hairline bg-white p-3 @3xs:p-5"
+        page ? "stage-card p-5 sm:p-8" : "flex h-full flex-col rounded-2xl white-card p-3 @3xs:p-5"
       }
     >
       {page ? <p className="text-sm font-semibold text-forest">{kind}</p> : null}
@@ -222,7 +222,7 @@ export function ConceptCard({
       )}
 
       {examples.length > 0 || parts.length > 0 ? (
-        <p className="mt-4 text-xs text-ink-soft">
+        <p className="mt-4 text-sm text-ink-soft">
           <MixedText text={tc("credit")} />
         </p>
       ) : null}

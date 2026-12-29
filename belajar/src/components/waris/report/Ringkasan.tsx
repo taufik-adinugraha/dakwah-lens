@@ -120,7 +120,7 @@ function Outcome({ o, g }: { o: OutcomeView; g: RingkasanView }) {
   const { R } = useReportText();
   const t = useTranslations("Report.ui");
   return (
-    <div className="wr-keep rounded-2xl border border-hairline bg-white p-4">
+    <div className="wr-keep rounded-2xl white-card p-4">
       <p className="font-semibold text-ink">{R(o.option)}</p>
       {o.base ? <p className="text-sm text-ink-soft">{t("dipakai_di_tabel")}</p> : null}
       {(["fikih", "court"] as const).map((col) => {
@@ -214,7 +214,7 @@ export function Ringkasan({
       ) : null}
 
       {g.preLines.length > 0 ? (
-        <div className="wr-keep mt-6 rounded-xl border border-hairline bg-white p-4">
+        <div className="wr-keep mt-6 rounded-xl white-card p-4">
           <p className="font-semibold text-ink">{R(msg("laporan.ringkasan.diambil_dulu"))}</p>
           <ul className="mt-2 space-y-3">
             {g.preLines.map((p) => (

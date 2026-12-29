@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { connection } from "next/server";
 
-import { ForestGlow } from "@/components/ForestGlow";
+import { SkyGlow } from "@/components/SkyGlow";
 import { KosakataTabs } from "@/components/kosakata/KosakataTabs";
 import { PathMap } from "@/components/kosakata/PathMap";
 import { MixedText } from "@/components/library/MixedText";
@@ -42,7 +42,7 @@ export default async function KosakataPathPage({ params }: PageProps<"/[locale]/
   const path = kosakataPath();
   return (
     <div className="relative isolate">
-      <ForestGlow />
+      <SkyGlow />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
         {/* The section's name, as on the list: this is where the section opens, and the tab below names this page. */}
         <h1 className="text-balance font-display text-3xl font-medium tracking-[-0.015em] sm:text-4xl">

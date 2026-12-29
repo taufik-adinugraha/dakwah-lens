@@ -96,7 +96,7 @@ export function Catatan({ c, g, qNotes }: { c: CatatanView; g: RingkasanView; qN
       ) : null}
 
       {c.raddNote ? (
-        <p className="mt-6 text-pretty rounded-xl border border-hairline bg-white p-4 text-base text-ink">
+        <p className="mt-6 text-pretty rounded-xl white-card p-4 text-base text-ink">
           <span className="font-semibold">{colLabel("court")}: </span>
           {R(c.raddNote.court.text)}
         </p>
@@ -152,7 +152,7 @@ export function Catatan({ c, g, qNotes }: { c: CatatanView; g: RingkasanView; qN
           <h3 className="text-xl font-semibold text-ink">{R(c.otherTitle)}</h3>
           <ul className="mt-3 space-y-3">
             {c.other.map((o) => (
-              <li key={o.rule.ruleId} className="rounded-xl border border-hairline bg-white p-4">
+              <li key={o.rule.ruleId} className="rounded-xl white-card p-4">
                 <p className="text-sm font-semibold text-ink-muted">{o.columns.map(colLabel).join(", ")}</p>
                 <RuleNote rule={o.rule} />
               </li>

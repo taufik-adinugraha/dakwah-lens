@@ -191,9 +191,9 @@ export function Spotlight({
     const anims = rings.map((el) =>
       el.animate(
         [
-          { boxShadow: "0 0 0 3px #ffffff" },
-          { boxShadow: "0 0 0 3px #ffffff, 0 0 0 12px rgb(14 90 60 / 0.35)" },
-          { boxShadow: "0 0 0 3px #ffffff" },
+          { boxShadow: "0 0 0 3px var(--color-white)" },
+          { boxShadow: "0 0 0 3px var(--color-white), 0 0 0 12px color-mix(in srgb, var(--color-forest) 35%, transparent)" },
+          { boxShadow: "0 0 0 3px var(--color-white)" },
         ],
         { duration: 900, iterations: 3, easing: "ease-in-out" },
       ),
@@ -216,14 +216,14 @@ export function Spotlight({
                 ))}
               </mask>
             </defs>
-            <rect width="100%" height="100%" fill="#1b1a17" fillOpacity={0.2} mask={`url(#${maskId})`} />
+            <rect width="100%" height="100%" style={{ fill: "var(--color-ink)" }} fillOpacity={0.2} mask={`url(#${maskId})`} />
           </svg>
           {shown.map((b) => (
             <div key={b.target}>
               <div
                 data-spotlight-ring=""
                 className="absolute rounded-2xl border-4 border-forest"
-                style={{ left: b.x, top: b.y, width: b.w, height: b.h, boxShadow: "0 0 0 3px #ffffff" }}
+                style={{ left: b.x, top: b.y, width: b.w, height: b.h, boxShadow: "0 0 0 3px var(--color-white)" }}
               />
               {/* The label straddles the ring's edge, so it covers as little
                   as possible of what is around the target (the caption). */}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ChevronLeft, ChevronRight, Search } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { ForestGlow } from "@/components/ForestGlow";
+import { SkyGlow } from "@/components/SkyGlow";
 import { JsonLd } from "@/components/JsonLd";
 import { KosakataTabs } from "@/components/kosakata/KosakataTabs";
 import { ClipButton, ClipPageStatus, ClipPlayerProvider } from "@/components/library/ClipButton";
@@ -81,7 +81,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
           )}
         />
       )}
-      <ForestGlow />
+      <SkyGlow />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
         <h1 className="text-balance font-display text-3xl font-medium tracking-[-0.015em] sm:text-4xl">
           <MixedText text={t("title")} />
@@ -102,7 +102,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
                 <li key={n}>
                   <Link
                     href={`${kosakataHref()}?hal=${pageOfRank(n)}`}
-                    className="block rounded-2xl border border-hairline bg-white p-3 transition-shadow hover:shadow-sm"
+                    className="block rounded-2xl white-card p-3 transition-colors hover:border-forest"
                   >
                     <span className="block text-sm text-ink-muted">{t("reach_words", { n })}</span>
                     <span className="mt-0.5 block font-display text-2xl font-medium text-forest tabular-nums">
@@ -130,9 +130,9 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
               defaultValue={query}
               maxLength={60}
               placeholder={t("search_placeholder")}
-              className="min-h-12 min-w-0 flex-1 rounded-xl border border-hairline bg-white px-4 text-base text-ink"
+              className="min-h-12 min-w-0 flex-1 rounded-xl white-card px-4 text-base text-ink"
             />
-            <button type="submit" className="chip-link min-h-12! cursor-pointer bg-white">
+            <button type="submit" className="chip-link min-h-12! cursor-pointer">
               <Search aria-hidden className="size-4" />
               {t("search_button")}
             </button>
@@ -151,7 +151,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
           </p>
           {found ? (
             <p className="mt-1 text-sm">
-              <Link href={`${kosakataHref()}?hal=1`} className="font-semibold text-forest underline underline-offset-2">
+              <Link href={`${kosakataHref()}?hal=1`} className="font-semibold text-action underline underline-offset-2">
                 {t("search_clear")}
               </Link>
             </p>
@@ -159,7 +159,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
 
           {shown.length > 0 ? (
             <ClipPlayerProvider>
-              <ol className="mt-3 divide-y divide-hairline rounded-2xl border border-hairline bg-white">
+              <ol className="mt-3 divide-y divide-hairline rounded-2xl white-card">
                 {shown.map((r) => {
                   const voice = rowVoice(r.v);
                   return (
@@ -191,7 +191,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
         {found ? null : (
           <nav aria-label={t("pager_label")} className="mt-6 flex items-center justify-between gap-3">
             {page > 1 ? (
-              <Link href={`${kosakataHref()}?hal=${page - 1}`} rel="prev" className="chip-link min-h-12! bg-white">
+              <Link href={`${kosakataHref()}?hal=${page - 1}`} rel="prev" className="chip-link min-h-12!">
                 <ChevronLeft aria-hidden className="size-4" />
                 {t("prev")}
               </Link>
@@ -200,7 +200,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
             )}
             <span className="text-sm text-ink-muted tabular-nums">{t("pager_status", { page, pages })}</span>
             {page < pages ? (
-              <Link href={`${kosakataHref()}?hal=${page + 1}`} rel="next" className="chip-link min-h-12! bg-white">
+              <Link href={`${kosakataHref()}?hal=${page + 1}`} rel="next" className="chip-link min-h-12!">
                 {t("next")}
                 <ChevronRight aria-hidden className="size-4" />
               </Link>

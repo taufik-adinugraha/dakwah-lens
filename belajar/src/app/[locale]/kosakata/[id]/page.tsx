@@ -113,7 +113,7 @@ export default async function LexemePage({ params }: PageProps<"/[locale]/kosaka
         </div>
       </div>
 
-      <dl className="mt-6 space-y-4 rounded-2xl border border-hairline bg-white p-5">
+      <dl className="mt-6 space-y-4 rounded-2xl white-card p-5">
         <div>
           <dt className="text-sm font-semibold text-ink-muted">{t("pos")}</dt>
           <dd className="text-base text-ink">
@@ -152,9 +152,6 @@ export default async function LexemePage({ params }: PageProps<"/[locale]/kosaka
           </dt>
             <dd className="text-base text-ink">
               {t("occurrences_value", { count: lex.occurrences.count, ayat: lex.occurrences.ayat })}
-              <span className="mt-1 block text-sm text-ink-soft">
-                <MixedText text={lex.occurrences.method} />
-              </span>
             </dd>
           </div>
         )}
@@ -200,7 +197,7 @@ export default async function LexemePage({ params }: PageProps<"/[locale]/kosaka
                   {open ? (
                     <Link
                       href={ayahHref(s.slug, a.ayah, w.loc)}
-                      className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-hairline bg-white px-4 py-2 transition-colors hover:border-forest"
+                      className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 rounded-xl white-card px-4 py-2 transition-colors hover:border-forest"
                     >
                       {row}
                     </Link>

@@ -101,7 +101,7 @@ export function RuleNote({ rule, refs = true }: { rule: RuleRefView; refs?: bool
       {rule.method ? <p className="mt-1 text-pretty text-ink-muted">{rule.method}</p> : null}
       {refs ? <RefLinks dalilIds={rule.dalilIds} legal={rule.legal} /> : null}
       {rule.ikhtilaf ? (
-        <details className="mt-2 rounded-xl border border-hairline bg-white px-4">
+        <details className="mt-2 rounded-xl white-card px-4">
           <summary className="disclosure-row text-ink">
             {R(msg("laporan.dalil.pendapat_lain"))}
             <ChevronDown className="chev h-5 w-5 shrink-0" aria-hidden />

@@ -29,7 +29,7 @@ import { useReportText } from "./text";
  * final frame. Every number comes from the report model (that is, from solve()).
  */
 
-const INK = "#1b1a17";
+const INK = "var(--color-ink)";
 
 /** Monochrome SVG patterns, distinct in black-and-white print. */
 function PatternDef({ id, index }: { id: string; index: number }) {
@@ -96,7 +96,7 @@ export function PatternFill({ id, seg }: { id: string; seg: BarSegment }) {
       <defs>
         <PatternDef id={id} index={seg.pattern} />
       </defs>
-      <rect width="100%" height="100%" fill="#ffffff" />
+      <rect width="100%" height="100%" fill="var(--color-white)" />
       <rect width="100%" height="100%" fill={`url(#${id})`} fillOpacity="0.55" />
     </svg>
   );
@@ -113,7 +113,7 @@ function ToggleFigure({ title, caption, graphic, table }: { title: string; capti
   const { R } = useReportText();
   const [asTable, setAsTable] = useState(false);
   return (
-    <figure className="wr-keep mt-6 rounded-2xl border border-hairline bg-white p-4 sm:p-6">
+    <figure className="wr-keep mt-6 rounded-2xl white-card p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-lg font-semibold text-ink">{title}</p>
         <button type="button" className="btn-secondary" aria-pressed={asTable} onClick={() => setAsTable((v) => !v)} data-print="hide">

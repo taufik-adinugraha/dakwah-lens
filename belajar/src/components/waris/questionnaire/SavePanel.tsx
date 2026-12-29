@@ -38,7 +38,7 @@ export function SavePanel({ answers, onUlang }: { answers: Answers; onUlang: () 
   const same = saved !== null && saved === serialize(answers);
 
   return (
-    <section aria-labelledby="waris-save-heading" className="rounded-2xl border border-hairline bg-white p-4 sm:p-5 print:hidden">
+    <section aria-labelledby="waris-save-heading" className="rounded-2xl white-card p-4 sm:p-5 print:hidden">
       <h2 id="waris-save-heading" className="text-lg font-semibold text-ink">
         {t("ui.jawaban_judul")}
       </h2>

@@ -23,7 +23,7 @@ export function IntroCard({ eyebrow, title, hint, cta }: { eyebrow: string; titl
         <MixedText text={hint} />
       </span>
       <span className="mt-3 flex justify-end">
-        <span className="inline-flex items-center gap-1.5 text-base font-semibold text-forest">
+        <span className="inline-flex items-center gap-1.5 text-base font-semibold text-action">
           {cta}
           <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
         </span>

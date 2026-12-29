@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { BackLink } from "@/components/BackLink";
-import { ForestGlow } from "@/components/ForestGlow";
+import { SkyGlow } from "@/components/SkyGlow";
 import { IntroCard } from "@/components/lesson/IntroCard";
 import { MixedText } from "@/components/library/MixedText";
 import { AyahDialogProvider } from "@/components/surah/AyahDialog";
@@ -15,6 +15,7 @@ import { availableExercises, exerciseProgressId } from "@/lib/autoplay/exercises
 import { surahNamesFor } from "@/lib/ayat";
 import { getSurah, SURAHS } from "@/lib/content";
 import { ZERO_HOST } from "@/lib/curriculum";
+import { withoutFootnoteMarks } from "@/lib/footnotes";
 import { TERMS } from "@/lib/library";
 import { quizAyah } from "@/lib/quiz-content";
 import { ayahHref, quranHref, surahHref } from "@/lib/routes";
@@ -63,7 +64,7 @@ export default async function SurahPage({ params }: PageProps<"/[locale]/quran/[
 
   return (
     <div className="relative isolate">
-      <ForestGlow />
+      <SkyGlow />
       <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
         <BackLink href={quranHref()} label={tb("quran")} />
         <header className="mt-3 flex flex-wrap items-end justify-between gap-4">
@@ -103,7 +104,7 @@ export default async function SurahPage({ params }: PageProps<"/[locale]/quran/[
                   </p>
                 </div>
                 <p className="mt-3 text-pretty text-base text-ink sm:pl-13">
-                  <MixedText text={a.translation.text} />
+                  <MixedText text={withoutFootnoteMarks(a.translation.text)} />
                 </p>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-3 sm:pl-13">
                   {/* A progress key in the learner's storage, not a URL: it
@@ -112,7 +113,7 @@ export default async function SurahPage({ params }: PageProps<"/[locale]/quran/[
                   <AyahProgressMark
                     ids={availableExercises(quizAyah(s.slug, a.ayah)).map((k) => exerciseProgressId(`${s.slug}/${a.ayah}`, k))}
                   />
-                  <span className="inline-flex items-center gap-1.5 text-base font-semibold text-forest">
+                  <span className="inline-flex items-center gap-1.5 text-base font-semibold text-action">
                     {t("learn_ayah")}
                     <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
                   </span>

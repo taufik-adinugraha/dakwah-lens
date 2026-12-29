@@ -31,7 +31,7 @@ function NextBar({ children }: { children: ReactNode }) {
     <div
       ref={ref}
       data-next-bar=""
-      className="sticky bottom-0 z-20 -mx-4 mt-4 border-t border-hairline bg-paper/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-12px_28px_-14px_rgb(14_90_60/0.35)] backdrop-blur-md sm:-mx-6 sm:px-6"
+      className="sticky bottom-0 z-20 -mx-4 mt-4 sky-bar border-t border-hairline bg-paper/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-14px_30px_-16px_rgb(2_8_40/0.8)] backdrop-blur-md sm:-mx-6 sm:px-6"
     >
       {children}
     </div>

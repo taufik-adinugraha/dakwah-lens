@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { ForestGlow } from "@/components/ForestGlow";
+import { SkyGlow } from "@/components/SkyGlow";
 import { MarkCircle } from "@/components/library/MarkCircle";
 import { Headword, TermText } from "@/components/library/TermText";
 import { Link } from "@/i18n/navigation";
@@ -59,7 +59,7 @@ export default async function ConceptIndex({ params }: PageProps<"/[locale]/kons
 
   return (
     <div className="relative isolate">
-      <ForestGlow />
+      <SkyGlow />
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
         <h1 className="text-balance font-display text-3xl font-medium tracking-[-0.015em] sm:text-4xl">
           {t("index_title")}
@@ -94,7 +94,7 @@ export default async function ConceptIndex({ params }: PageProps<"/[locale]/kons
                             <MarkCircle key={i} mark={m.mark} size="sm" />
                           ))}
                         </span>
-                        <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-forest" />
+                        <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-action" />
                       </span>
                     </Link>
                   </li>
@@ -132,7 +132,7 @@ export default async function ConceptIndex({ params }: PageProps<"/[locale]/kons
                         </span>
                         {/* The card is a link: the arrow says so, as on the hub and track cards. */}
                         <span className="mt-2 flex justify-end">
-                          <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-forest" />
+                          <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-action" />
                         </span>
                       </Link>
                     </li>

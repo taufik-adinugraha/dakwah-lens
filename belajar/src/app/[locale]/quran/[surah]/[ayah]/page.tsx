@@ -12,7 +12,7 @@ import { TapWord } from "@/components/exercises/TapWord";
 import { WaznFactory } from "@/components/exercises/WaznFactory";
 import { WhyHarakat } from "@/components/exercises/WhyHarakat";
 import { WordKind } from "@/components/exercises/WordKind";
-import { ForestGlow } from "@/components/ForestGlow";
+import { SkyGlow } from "@/components/SkyGlow";
 import { MainSiteBridge } from "@/components/MainSiteBridge";
 import { ShareButton } from "@/components/ShareButton";
 import { LessonStage, WordListenButton } from "@/components/lesson/LessonStage";
@@ -98,10 +98,10 @@ export async function generateMetadata({
  */
 function Deeper({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details className="rounded-2xl border border-hairline bg-white">
+    <details className="rounded-2xl white-card">
       <summary className="disclosure-row px-3 py-2 text-ink @2xs:px-5">
         <span>{title}</span>
-        <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0 text-forest" />
+        <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0 text-action" />
       </summary>
       <div className="px-3 pt-1 pb-5 @2xs:px-5">{children}</div>
     </details>
@@ -277,7 +277,7 @@ export default async function AyahPage({
 
   return (
     <div className="relative isolate">
-      <ForestGlow />
+      <SkyGlow />
       <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-8">
         {/* 1. Where am I: one way back, one short title. */}
         <BackLink href={surahHref(s.slug)} label={s.name_id} hint={t("back_to_surah")} />

@@ -224,7 +224,7 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
     <FamilyTree rows={rows} skipped={skipped} summary={summary} label={label} onEdit={(k) => ubah(k)} growKey={String(rev)} />
   );
   const phoneTree = (
-    <details className="mt-8 rounded-2xl border border-hairline bg-white lg:hidden print:hidden">
+    <details className="mt-8 rounded-2xl white-card lg:hidden print:hidden">
       <summary className="disclosure-row min-h-14 px-4">
         <span>{t("ui.keluarga_bar", { n: peopleCount(preview) })}</span>
         <ChevronDown className="chev h-5 w-5 shrink-0" aria-hidden />
@@ -412,7 +412,7 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
       </div>
       {showTree ? (
         <aside aria-labelledby="waris-tree-heading" className="hidden lg:block print:hidden">
-          <div className="sticky rounded-2xl border border-hairline bg-white p-4" style={{ top: "calc(env(safe-area-inset-top, 0px) + 5.5rem)" }}>
+          <div className="sticky rounded-2xl white-card p-4" style={{ top: "calc(env(safe-area-inset-top, 0px) + 5.5rem)" }}>
             <h2 id="waris-tree-heading" className="text-lg font-semibold text-ink">
               {t("ui.keluarga_judul")}
             </h2>

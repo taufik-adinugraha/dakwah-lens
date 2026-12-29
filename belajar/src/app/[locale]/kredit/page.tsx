@@ -29,7 +29,7 @@ function VersionList({ title, versions }: { title: string; versions: Record<stri
   return (
     <div>
       <h3 className="text-base font-semibold text-ink">{title}</h3>
-      <dl className="mt-2 divide-y divide-hairline rounded-xl border border-hairline bg-white">
+      <dl className="mt-2 divide-y divide-hairline rounded-xl white-card">
         {Object.entries(versions).map(([k, v]) => (
           <div key={k} className="px-4 py-2">
             <dt className="text-sm font-medium text-ink-muted">{k}</dt>
@@ -69,7 +69,7 @@ export default async function CreditsPage({
         {SOURCES.map((s) => (
           <li
             key={s.name}
-            className="rounded-2xl border border-hairline bg-white p-5"
+            className="rounded-2xl white-card p-5"
           >
             <p className="text-lg font-semibold">{s.name}</p>
             <p className="mt-1 text-base text-ink-muted">{s.role}</p>
@@ -120,7 +120,7 @@ export default async function CreditsPage({
           <p className="mt-1 max-w-prose text-base text-ink-muted">{t("recitation_body")}</p>
           <ul className="mt-3 space-y-2">
             {recitationCredits.map((c) => (
-              <li key={c} className="rounded-xl border border-hairline bg-white px-4 py-3 text-sm text-ink">
+              <li key={c} className="rounded-xl white-card px-4 py-3 text-sm text-ink">
                 {c}
               </li>
             ))}
@@ -140,7 +140,7 @@ export default async function CreditsPage({
         <p className="mt-2 max-w-prose text-base text-ink-muted">
           {t("data_versions_body")}
         </p>
-        <details className="mt-4 rounded-2xl border border-hairline bg-white px-5">
+        <details className="mt-4 rounded-2xl white-card px-5">
           <summary className="disclosure-row text-ink">
             {t("data_versions_summary")}
             <ChevronDown className="chev h-5 w-5 shrink-0 text-ink-muted" aria-hidden />

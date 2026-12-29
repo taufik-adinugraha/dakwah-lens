@@ -113,13 +113,25 @@ describe("the header's Menu", () => {
     expect(nav["aria-label"]).toBe("Menu");
   });
 
+  it("holds the text size, first; the header has no other button (owner 2026-12-29)", () => {
+    for (const locale of ["id", "en"] as const) {
+      const html = render(locale, "/");
+      const { inner } = menuOf(html);
+      const samples = inner.indexOf('data-text-size-samples=""');
+      expect(samples).toBeGreaterThan(-1);
+      expect(samples).toBeLessThan(inner.indexOf("<ul"));
+      expect([...inner.matchAll(/<input\b[^>]*type="radio"[^>]*value="([^"]+)"/g)].map((m) => m[1])).toEqual(["normal", "besar", "sangat-besar"]);
+      expect(html.replace(inner, "").match(/<button\b/g)).toHaveLength(1);
+    }
+  });
+
   it("has the label in both message files", () => {
     expect(id.App.nav_home).toBe("Halaman Belajar");
     expect(en.App.nav_home).toBe("Learn home page");
     expect(Object.keys(en.App).sort()).toEqual(Object.keys(id.App).sort());
   });
 
-  it("is wired as lib/dismiss.ts expects: its panel and button, an outside press for the Menu only, links that close it", () => {
+  it("is wired as lib/dismiss.ts expects: its panel and button, an outside press, links that close it", () => {
     const src = read("src/components/HeaderControls.tsx");
     // The home link goes through the module's routes and the app's Link, never a written path.
     expect(src).toContain("href={hubHref()}");
@@ -128,7 +140,7 @@ describe("the header's Menu", () => {
     // The listeners come from the one helper, in the effect that runs while a panel is open,
     // and its cleanup is what the effect returns (closing or unmounting removes them).
     expect(src).toMatch(/return listenForDismiss\(document, \{/);
-    expect(src).toContain('outside: open === "menu",');
+    expect(src).toContain("outside: true,");
     expect(src).toContain("ref={menuPanel}");
     expect(src).not.toMatch(/document\.addEventListener/);
     // Choosing an in-app link closes the Menu (the layout, and so the header, stays mounted).

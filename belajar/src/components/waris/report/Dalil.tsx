@@ -3,6 +3,7 @@
 import { BookOpen, ChevronDown, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { openTanwin } from "@/lib/openTanwin";
 import { msg, type ArabicView, type DalilCard, type DalilRow, type DalilSectionView, type LegalRefView } from "@/lib/waris/report";
 
 import { FracFigure, RuleNote, Section } from "./bits";
@@ -13,7 +14,8 @@ import { useReportText } from "./text";
  * Section 4, "Dalil untuk setiap bagian" (plan §6 row 4, D10). One 48px disclosure row per heir,
  * collapsed on screen and opened for print. Inside: the RuleNotes, then each dalil card once
  * (a card shown earlier is linked, not repeated). Arabic is the model's ArabicView text, which the
- * report checks rebuild byte for byte from dalil.json; it is never typed here. Qur'an in .quran,
+ * report checks rebuild byte for byte from dalil.json; it is never typed here, and only drawn through
+ * openTanwin (Amiri's small meem). Qur'an in .quran,
  * other Arabic in .arabic-inline, never below text-ar-sm (24px) on screen and 16pt in print. A
  * translation shows only when the corpus has one, with its exact source label; otherwise the card
  * says it is shown in Arabic only. Each citation links to its source passage.
@@ -27,7 +29,7 @@ function Arabic({ v, heading }: { v: ArabicView; heading?: boolean }) {
       dir="rtl"
       className={`${quran ? "quran wr-ar-quran" : "arabic-inline wr-ar"} ${heading ? "font-bold" : ""} text-pretty text-right text-ink`}
     >
-      {v.text}
+      {openTanwin(v.text)}
     </p>
   );
 }
@@ -38,7 +40,7 @@ export function DalilCardView({ card }: { card: DalilCard }) {
   const anchor = cardAnchor(card.id);
   const c = card.citation;
   return (
-    <article id={anchor} tabIndex={-1} className="wr-dalil-card scroll-mt-24 rounded-2xl border border-hairline bg-white p-4 sm:p-5">
+    <article id={anchor} tabIndex={-1} className="wr-dalil-card scroll-mt-24 rounded-2xl white-card p-4 sm:p-5">
       <p className="flex flex-wrap items-center gap-2">
         <BookOpen className="h-5 w-5 shrink-0 text-forest" aria-hidden />
         {c.url ? (
@@ -109,7 +111,7 @@ function Row({ row, seeAbove, figure }: { row: DalilRow; seeAbove: string; figur
   const { R } = useReportText();
   const cards = useCards();
   return (
-    <details id={row.anchor} className="scroll-mt-24 rounded-2xl border border-hairline bg-white px-4">
+    <details id={row.anchor} className="scroll-mt-24 rounded-2xl white-card px-4">
       <summary className="disclosure-row text-ink">
         <span className="flex min-w-0 flex-wrap items-baseline gap-x-2">
           <span>{R({ ...row.title, cap: true })}</span>
@@ -203,7 +205,7 @@ export function DalilSection({ v, allCards }: { v: DalilSectionView; allCards: r
         ))}
       </div>
       {rest.length > 0 ? (
-        <details className="mt-3 rounded-2xl border border-hairline bg-white px-4">
+        <details className="mt-3 rounded-2xl white-card px-4">
           <summary className="disclosure-row text-ink">
             {t("dalil_lain", { jumlah: rest.length })}
             <ChevronDown className="chev h-5 w-5 shrink-0" aria-hidden />

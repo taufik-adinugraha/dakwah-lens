@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { BackLink } from "@/components/BackLink";
 import { CurriculumOutline, NextLevelList } from "@/components/curriculum/CurriculumOutline";
-import { ForestGlow } from "@/components/ForestGlow";
+import { SkyGlow } from "@/components/SkyGlow";
 import { MixedText } from "@/components/library/MixedText";
 import { Link } from "@/i18n/navigation";
 import { CURRICULUM, introOpen } from "@/lib/curriculum";
@@ -85,7 +85,7 @@ export default async function CurriculumPage({ params }: PageProps<"/[locale]/qu
 
   return (
     <div className="relative isolate">
-      <ForestGlow />
+      <SkyGlow />
       <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
         <BackLink href={quranHref()} label={tb("quran")} />
         <header className="mt-3">

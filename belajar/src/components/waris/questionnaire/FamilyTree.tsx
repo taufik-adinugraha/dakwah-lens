@@ -87,7 +87,7 @@ export function FamilyTree({
 }
 
 const HATCH: CSSProperties = {
-  backgroundImage: "repeating-linear-gradient(135deg, var(--color-paper-deep) 0 6px, #ffffff 6px 12px)",
+  backgroundImage: "repeating-linear-gradient(135deg, var(--color-paper-deep) 0 6px, var(--color-white) 6px 12px)",
 };
 
 function flagKey(f: TreeFlag): string {
@@ -180,7 +180,7 @@ function TreeList({ rows, label }: { rows: TreeRow[]; label: (role: string) => s
           <li
             key={n.id}
             data-baru={n.baru ? "true" : undefined}
-            className="flex min-h-12 flex-wrap items-center gap-x-2 rounded-xl border border-hairline bg-white px-3 py-2 text-base text-ink"
+            className="flex min-h-12 flex-wrap items-center gap-x-2 rounded-xl white-card px-3 py-2 text-base text-ink"
           >
             <span className="font-semibold">{label(n.role)}</span>
             {n.count > 1 ? <span>{t("ui.keluarga_kali", { n: n.count })}</span> : null}

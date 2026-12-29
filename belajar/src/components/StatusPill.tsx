@@ -7,14 +7,14 @@ import { MixedText } from "@/components/library/MixedText";
  * A status note on a hub card as a coloured pill (operator 2026-10-14: "write the subtitle/note
  * in colored pills"). Colour is never the only cue: a label pill carries its icon and its words
  * ("Tersedia sekarang", "Segera hadir"), the item pills the names. Both tones are the module's own
- * pair: `ok` the forest tint, `soon` the calm amber of the notices (the AI chip's). The text goes
+ * pair: `ok` the green of what is right, `soon` the calm amber of the notices (the AI chip's). The text goes
  * through MixedText inside ONE span: in a flex pill each piece of it would otherwise be a flex item
  * of its own and lose its kept box (CI line breaks, 2026-10-14).
  */
 export type PillTone = "ok" | "soon";
 
 const TONE: Record<PillTone, string> = {
-  ok: "border-forest bg-ok-bg text-forest",
+  ok: "border-good bg-ok-bg text-forest",
   soon: "border-notice bg-notice-bg text-notice",
 };
 

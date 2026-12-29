@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { BackLink } from "@/components/BackLink";
-import { ForestGlow } from "@/components/ForestGlow";
+import { SkyGlow } from "@/components/SkyGlow";
 import { MixedText } from "@/components/library/MixedText";
 import { RumusSheetView } from "@/components/rumus/RumusSheet";
 import { Link } from "@/i18n/navigation";
@@ -69,7 +69,7 @@ export default async function RumusPage({ params }: PageProps<"/[locale]/quran/r
 
   return (
     <div className="relative isolate">
-      <ForestGlow />
+      <SkyGlow />
       <div data-rumus-sheet="" className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
         <div data-print-hide="">
           <BackLink href={quranHref()} label={tb("quran")} />

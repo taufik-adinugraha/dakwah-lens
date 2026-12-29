@@ -160,7 +160,7 @@ export function WordCard({
   });
 
   return (
-    <article id={id} className="flex h-full flex-col rounded-2xl border border-hairline bg-white p-5">
+    <article id={id} className="flex h-full flex-col rounded-2xl white-card p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-semibold text-ink-muted">{t("word_n", { n })}</p>
         {listen ?? null}
@@ -300,7 +300,7 @@ export function WordCard({
               // Narrower sides while the word grid (a @container) is narrow: inside the card, inside
               // "Materi lengkap", the 202px left at Sangat besar on a phone is narrower than
               // "membolehkannya," (rule 15, 2026-10-11: the column holds the word, nothing cuts it).
-              <details className="rounded-xl border border-hairline bg-white">
+              <details className="rounded-xl white-card">
                 <summary className="disclosure-row px-3 text-ink @2xs:px-4">
                   <span>{t("other_views_toggle", { n: word.ikhtilaf.length })}</span>
                   <ChevronDown aria-hidden="true" className="chev h-5 w-5 shrink-0 text-ink-muted" />

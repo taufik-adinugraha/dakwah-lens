@@ -615,7 +615,7 @@ const SIZES = [null, "besar", "sangat-besar"];
 const MAIN = "https://dakwah-lens.id";
 const UTM = (campaign) => `utm_source=belajar&utm_medium=referral&utm_campaign=${campaign}`;
 
-/** Sets the learner's text size the way the "Aa" panel does (the attribute on <html>). */
+/** Sets the learner's text size the way the Menu's "Ukuran huruf" does (the attribute on <html>). */
 async function setTextSizeAttr(page, size) {
   await page.evaluate((s) => {
     if (s) document.documentElement.dataset.textSize = s;
@@ -625,13 +625,11 @@ async function setTextSizeAttr(page, size) {
 }
 
 /**
- * The header holds ONE brand mark (the Dakwah-Lens logo with "Dakwah-Lens" over "Belajar"), the
- * "Aa" button and ONE Menu, and stays uncluttered: measured on the hub and a lesson at every text
- * size. The logo is a rendered <img alt="Dakwah-Lens"> that actually loaded (next/image); each
- * of the two words stays on one line; nothing overlaps or scrolls sideways; "Aa" and Menu share
- * a row; the header is one row on the desktop and at most two on a phone (the buttons under the
- * mark: they do not fit beside it below about 440px). Shots of the header at the normal and the
- * largest size.
+ * The header holds ONE brand mark (the Dakwah-Lens emblem and its name, linking to the site's home page)
+ * and ONE Menu, nothing else (owner 2026-12-29): measured on the hub and a lesson at every text size. The
+ * emblem actually loaded (next/image; its alt is empty, the name stands beside it); the name stays on one
+ * line; nothing overlaps or scrolls sideways; both stand on one row, on a phone too. Shots of the header at
+ * the normal and the largest size.
  */
 async function headerShots(page, vp) {
   for (const path of ["/belajar/id", AYAH_1]) {
@@ -641,23 +639,23 @@ async function headerShots(page, vp) {
       await setTextSizeAttr(page, size);
       const m = await page.locator("header").evaluate((header) => {
         const brand = header.querySelector("[data-brand]");
-        const img = brand?.querySelector('img[alt="Dakwah-Lens"]');
+        const img = brand?.querySelector("img");
         const box = (el) => {
           const r = el.getBoundingClientRect();
           return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, mid: r.top + r.height / 2 };
         };
-        const lines = [...(brand?.querySelectorAll("span > span") ?? [])].map((s) => {
+        const lines = [...(brand?.querySelectorAll("span") ?? [])].map((s) => {
           const range = document.createRange();
           range.selectNodeContents(s);
           return { text: s.textContent, lines: new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size };
         });
-        const size = header.querySelector("[data-text-size-toggle]");
         const menu = header.querySelector("[data-header-menu-toggle]");
         return {
           img: img ? { loaded: img.complete && img.naturalWidth > 0, src: img.currentSrc, w: img.getBoundingClientRect().width } : null,
           lines,
           brand: brand ? box(brand) : null,
-          size: size ? box(size) : null,
+          href: brand?.getAttribute("href"),
+          buttons: [...header.querySelectorAll("button")].filter((b) => b.checkVisibility()).length,
           menu: menu ? box(menu) : null,
           height: header.getBoundingClientRect().height,
           overflow: document.documentElement.scrollWidth - window.innerWidth,
@@ -665,16 +663,16 @@ async function headerShots(page, vp) {
       });
       const where = `${vp} ${path} [${size ?? "normal"}]`;
       const problems = [];
-      if (!m.img) problems.push('no <img alt="Dakwah-Lens"> in the brand mark');
+      if (!m.img) problems.push("no emblem in the brand mark");
       else if (!m.img.loaded) problems.push(`the logo did not load (${m.img.src})`);
-      if (m.lines.length !== 2 || m.lines.some((l) => l.lines !== 1)) problems.push(`brand words wrap: ${JSON.stringify(m.lines)}`);
-      if (!m.brand || !m.size || !m.menu) problems.push("brand, Aa or Menu not rendered");
+      if (m.lines.length !== 1 || m.lines[0].text !== "Dakwah-Lens" || m.lines[0].lines !== 1) problems.push(`the name is not "Dakwah-Lens" on one line: ${JSON.stringify(m.lines)}`);
+      if (m.href !== "/id") problems.push(`the brand mark leads to ${m.href}, not to the site's home page`);
+      if (m.buttons !== 1) problems.push(`${m.buttons} buttons in the header, expected the Menu alone`);
+      if (!m.brand || !m.menu) problems.push("brand or Menu not rendered");
       else {
         const overlap = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-        if (overlap(m.brand, m.size) || overlap(m.brand, m.menu)) problems.push("the brand mark overlaps a button");
-        if (Math.abs(m.size.mid - m.menu.mid) > 4) problems.push("Aa and Menu are not on one row");
-        const rows = Math.abs(m.brand.mid - m.size.mid) > 4 ? 2 : 1;
-        if (vp === "desktop" && rows !== 1) problems.push("the desktop header is not one row");
+        if (overlap(m.brand, m.menu)) problems.push("the brand mark overlaps the Menu button");
+        if (Math.abs(m.brand.mid - m.menu.mid) > 4) problems.push("the header is not one row");
       }
       if (m.overflow > 0) problems.push(`the page scrolls sideways by ${m.overflow}px`);
       if (problems.length) throw new Error(`${where}: header — ${problems.join("; ")}`);
@@ -1599,7 +1597,8 @@ async function kosakataPathChecks(page, vp) {
       if (t.bottom > viewportHeight) fail(`a tab ends ${t.bottom}px down, below the first screen`);
     }
     if (tabs[0].top !== tabs[1].top || tabs[0].height !== tabs[1].height) fail("the two tabs are not one even row");
-    if (tabs[0].bg !== "rgb(14, 90, 60)" || tabs[1].bg !== "rgb(255, 255, 255)") fail(`the tabs' fills are ${tabs[0].bg} and ${tabs[1].bg}: on its page a tab is filled, the other outlined`);
+    // Yellow is the action colour on the sky in every light; the other tab is a pane of glass.
+    if (tabs[0].bg !== "rgb(255, 206, 69)" || tabs[1].bg === tabs[0].bg) fail(`the tabs' fills are ${tabs[0].bg} and ${tabs[1].bg}: on its page a tab is filled, the other outlined`);
     await page.locator('[data-kosakata-tabs] a[href$="?hal=1"]').click();
     await page.waitForSelector("main button[data-clip]", { timeout: 8000 });
     if (!page.url().endsWith("/kosakata?hal=1")) fail(`the list's tab went to ${page.url()}`);
@@ -2125,10 +2124,22 @@ async function assertKaraokeLayout(page, vp) {
 }
 const fmt = (b) => `${Math.round(b.top)}–${Math.round(b.bottom)}`;
 
-/** The module's forest and paper as getComputedStyle reports them (globals.css --color-forest,
- *  --color-paper). */
+/** On the white card, as getComputedStyle reports them (globals.css `white-card`): the green of a meaning
+ *  (--text-color-forest) and the text on what is filled (--text-color-paper). Both are the same in all four
+ *  lights; the fill itself is not (fillOf). */
 const FOREST = "rgb(14, 90, 60)";
-const PAPER = "rgb(251, 250, 246)";
+const PAPER = "rgb(255, 255, 255)";
+
+/** The fill of what is chosen or being said (`bg-forest`) where `locator` stands: the light's own colour. */
+const fillOf = (locator) =>
+  locator.first().evaluate((el) => {
+    const probe = document.createElement("i");
+    probe.style.cssText = "display: none; color: var(--color-forest)";
+    el.append(probe);
+    const { color } = getComputedStyle(probe);
+    probe.remove();
+    return color;
+  });
 
 /** How every emphasised meaning in `scope` ([data-emph="meaning"]: MixedText's overlay, a karaoke
  *  word) looks right now: its text, weight and colour, whether it is the word being said, and
@@ -3695,7 +3706,8 @@ async function composeShots(page, vp, index) {
     if (!lastFrameLines.includes(joined.line ?? "")) joinedProblems.push(`the caption is line ${joined.line ?? "—"}, not a line said over the last frame (${lastFrameLines.join(", ")})`);
     // (a tile that changes shows the form it changes from first, then the form it becomes: the last)
     if (joined.tiles.length !== 1 || lastTile?.ar.at(-1) !== word1.ar) joinedProblems.push(`the last frame does not show the one word as the ayah writes it (tiles: ${JSON.stringify(joined.tiles.map((t) => t.ar))})`);
-    if (joined.tiles.some((t) => t.bg === FOREST)) joinedProblems.push(`a tile of the last frame is filled forest, as if the imam were reciting the joined word (${joined.tiles.map((t) => t.bg).join(", ")})`);
+    const fill = await fillOf(comp);
+    if (joined.tiles.some((t) => t.bg === fill)) joinedProblems.push(`a tile of the last frame is filled, as if the imam were reciting the joined word (${joined.tiles.map((t) => t.bg).join(", ")})`);
     if (joinedProblems.length) throw new Error(`${vp}: word 1's joined word — ${joinedProblems.join("; ")}`);
     await assertComposeFits(page, `${vp}: word 1 joined`);
     await shot("autoplay-ayah1-compose-5-joined");
@@ -3753,7 +3765,7 @@ async function composeShots(page, vp, index) {
     if (stop.step !== `w${lastWord}:compose` || stop.frame !== String(stopUnit.frames.length)) stopProblems.push(`the stage is on step "${stop.step}", frame ${stop.frame}, not on the last frame (${stopUnit.frames.length}) of w${lastWord}:compose`);
     if (stop.line !== stopLine) stopProblems.push(`the caption is line ${stop.line ?? "—"}, not the composition's last line (${stopLine}), which says the imam stops on this word`);
     if (stop.tiles.length !== 1 || stop.tiles[0].ar.at(-1) !== stopWord.ar) stopProblems.push(`the frame does not show the one word as the ayah writes it (tiles: ${JSON.stringify(stop.tiles.map((t) => t.ar))})`);
-    else if (stop.tiles[0].bg === "rgb(255, 255, 255)" || stop.tiles[0].bg === stop.tiles[0].fg) stopProblems.push(`the recited tile is ${stop.tiles[0].fg} on ${stop.tiles[0].bg}`);
+    else if (stop.tiles[0].bg !== fill || stop.tiles[0].bg === stop.tiles[0].fg) stopProblems.push(`the recited tile is ${stop.tiles[0].fg} on ${stop.tiles[0].bg}`);
     if (stopProblems.length) throw new Error(`${vp}: the ayah's last word recited once more — ${stopProblems.join("; ")}`);
     console.log(`  last word (${stopWord.translit}): recited after ${stopLine}, frame ${stop.frame} "recited", tile ${stop.tiles[0].fg} on ${stop.tiles[0].bg}`);
     await assertComposeFits(page, `${vp}: word ${lastWord} recited`);
@@ -3967,8 +3979,9 @@ async function exampleChecks(page, vp, index) {
       const fill = await comp.locator("[data-compose-layer] [data-compose-tile]").evaluateAll((els) =>
         els.map((el) => ({ bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el.querySelector('[lang="ar"]') ?? el).color })),
       );
-      const filled = fill.find((t) => t.bg === FOREST);
-      if (!filled) fail(`while the bentuk dasar's recording plays, no tile is filled forest (tiles: ${fill.map((t) => t.bg).join(", ")})`);
+      const wanted = await fillOf(comp);
+      const filled = fill.find((t) => t.bg === wanted);
+      if (!filled) fail(`while the bentuk dasar's recording plays, no tile is filled ${wanted} (tiles: ${fill.map((t) => t.bg).join(", ")})`);
       // The filled tile's word must stay readable: the review found a filled tile's word in the
       // tile's own colour (2026-10-10; checked on the joined word's tile until plan L24 took its
       // recitation away).

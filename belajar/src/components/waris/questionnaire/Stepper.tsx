@@ -27,7 +27,7 @@ export function Stepper({
   const atMin = value <= min;
   const atMax = value >= max;
   return (
-    <div className="rounded-2xl border border-hairline bg-white p-4">
+    <div className="rounded-2xl white-card p-4">
       <p id={`${id}-label`} className="text-lg font-semibold text-ink">
         {label}
       </p>

@@ -59,7 +59,7 @@ export function AyahChip({ loc, label }: { loc: string; label: string }) {
       data-ayah-chip={loc}
       aria-haspopup="dialog"
       onClick={(e) => open?.(loc, e.currentTarget)}
-      className="chip-link min-h-12! cursor-pointer bg-white"
+      className="chip-link min-h-12! cursor-pointer"
     >
       {label}
     </button>
@@ -223,7 +223,7 @@ export function AyahDialogProvider({ names, children }: { names: Readonly<Record
                     ))}
                   </ul>
                 )}
-                <figcaption className="mt-2 text-xs text-ink-soft">
+                <figcaption className="mt-2 text-sm text-ink-soft">
                   <MixedText text={`${ayah.translation.source_label} · ${ayah.translation.version}`} />
                 </figcaption>
               </figure>
@@ -279,7 +279,7 @@ export function AyahDialogProvider({ names, children }: { names: Readonly<Record
                 )}
               </p>
             </div>
-            <p className="mt-2 text-xs text-ink-soft">{t("recitation_credit")}</p>
+            <p className="mt-2 text-sm text-ink-soft">{t("recitation_credit")}</p>
           </div>
         )}
       </div>

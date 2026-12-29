@@ -10,9 +10,9 @@ import { ClipNote } from "@/components/library/ClipNote";
 import { MixedText } from "@/components/library/MixedText";
 import { useKosakataProgress } from "@/hooks/useKosakataProgress";
 import { Link } from "@/i18n/navigation";
-import { isOpen } from "@/lib/kosakata-path-core";
+import { goOnKey, isOpen, nextBatch, parseBatchId } from "@/lib/kosakata-path-core";
 import type { Card, PartCard, WordCard } from "@/lib/kosakata-path-data";
-import { conceptHref, kosakataLevelTestHref, kosakataPathHref } from "@/lib/routes";
+import { conceptHref, kosakataBatchHref, kosakataLevelTestHref, kosakataPathHref } from "@/lib/routes";
 
 import { AyahText, AyahTranslation } from "./AyahLineView";
 import { NextBarPage } from "./NextBarPage";
@@ -43,7 +43,7 @@ function WordCardView({ card, source }: { card: WordCard; source: string }) {
   const locale = useLocale();
   const mine = locale === "en" ? "en" : "id";
   return (
-    <article data-path-card={card.key} className="space-y-5 rounded-2xl border border-hairline bg-white p-5">
+    <article data-path-card={card.key} className="space-y-5 rounded-2xl white-card p-5">
       <div className="text-center">
         <p lang="ar" dir="rtl" className="arabic-inline ar-clear text-ar-xl text-ink">
           {card.ar}
@@ -57,7 +57,7 @@ function WordCardView({ card, source }: { card: WordCard; source: string }) {
           {card.senses.map((s, i) => (
             <li key={`${s.id}-${s.en}`} className="flex flex-wrap items-baseline gap-x-2">
               <span className={clsx(i === 0 ? "text-xl font-semibold text-forest" : "text-base font-semibold text-forest")}>{s[mine]}</span>
-              {i === 0 && card.tested ? <span className="rounded-full bg-forest-tint px-2 text-xs font-semibold text-forest">{t("tested")}</span> : null}
+              {i === 0 && card.tested ? <span className="rounded-full bg-forest-tint px-2 text-sm font-semibold text-forest">{t("tested")}</span> : null}
             </li>
           ))}
         </ol>
@@ -81,7 +81,7 @@ function PartCardView({ card }: { card: PartCard }) {
   const locale = useLocale();
   const mine = locale === "en" ? "en" : "id";
   return (
-    <article data-path-card={card.key} className="space-y-5 rounded-2xl border border-hairline bg-white p-5">
+    <article data-path-card={card.key} className="space-y-5 rounded-2xl white-card p-5">
       <div className="text-center">
         <p lang="ar" dir="rtl" className="arabic-inline ar-clear text-ar-xl text-ink">
           {card.ar}
@@ -92,7 +92,7 @@ function PartCardView({ card }: { card: PartCard }) {
         <h2 className="text-lg font-semibold text-ink">{t("meanings")}</h2>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-2">
           <span className="text-xl font-semibold text-forest">{card.meaning[mine]}</span>
-          <span className="rounded-full bg-forest-tint px-2 text-xs font-semibold text-forest">{t("tested")}</span>
+          <span className="rounded-full bg-forest-tint px-2 text-sm font-semibold text-forest">{t("tested")}</span>
         </p>
         <p className="mt-2 text-sm text-ink-soft">{t("count", { count: card.count })}</p>
       </section>
@@ -110,7 +110,7 @@ function PartCardView({ card }: { card: PartCard }) {
         <p className="mt-1 text-sm text-ink-soft">{card.pieces[mine]}</p>
         {card.concept ? (
           <p className="mt-2">
-            <Link href={conceptHref(card.concept)} className="font-semibold text-forest underline underline-offset-2">
+            <Link href={conceptHref(card.concept)} className="font-semibold text-action underline underline-offset-2">
               {t("concept_link")}
             </Link>
           </p>
@@ -137,17 +137,24 @@ export function BatchLearn({ level, batch, cards, order, testHref, source }: { l
     </Link>
   );
   if (progress && !isOpen(progress, order, id)) {
+    // Locked means a batch before it is not passed yet: that one is the way in, so it comes first.
+    const next = nextBatch(progress, order);
     return (
       <div data-path-locked="">
         {back}
         <h1 className="mt-4 font-display text-2xl font-medium">{t("locked_title")}</h1>
         <p className="mt-2 text-base text-ink-muted">{t("locked_body")}</p>
         <div className="mt-4 flex flex-wrap gap-3">
+          {next ? (
+            <Link href={kosakataBatchHref(parseBatchId(next).level, parseBatchId(next).batch)} data-path-continue={next} className="btn-primary">
+              {t(goOnKey(progress), parseBatchId(next))}
+            </Link>
+          ) : null}
+          <Link href={kosakataLevelTestHref(level)} className="btn-nav">
+            {t("level_test")}
+          </Link>
           <Link href={kosakataPathHref()} className="btn-nav">
             {t("to_map")}
-          </Link>
-          <Link href={kosakataLevelTestHref(level)} className="btn-primary">
-            {t("level_test")}
           </Link>
         </div>
       </div>
@@ -198,7 +205,7 @@ export function BatchLearn({ level, batch, cards, order, testHref, source }: { l
                 onClick={() => go(k)}
                 className={clsx(
                   "size-10 cursor-pointer rounded-full border text-sm tabular-nums",
-                  k === i ? "border-forest bg-forest font-semibold text-paper" : "border-border-ui bg-white text-ink-muted",
+                  k === i ? "border-forest bg-forest font-semibold text-paper" : "tile text-ink-muted",
                 )}
               >
                 {k + 1}

@@ -237,7 +237,7 @@ function SortCaseRound({
                     // row never shifts when the selection moves.
                     isSel
                       ? "border-[3px] border-forest bg-forest-tint"
-                      : "m-px border-2 border-border-ui bg-paper-deep hover:border-forest",
+                      : "tile m-px border-2 hover:border-forest",
                   )}
                 >
                   <span lang="ar" className="quran ar-clear text-ar-md">

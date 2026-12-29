@@ -19,8 +19,8 @@ export type CaseMeta = {
 /**
  * Case display (plan §4.1; senior-ux §3.2): colour AND shape AND a text
  * label, so the meaning never rests on colour alone. The colour is graphic
- * only (shape fill + border); the label text is always ink, which keeps it
- * at 13.9–14.9:1 whatever the case. Shapes follow the gesture metaphor the
+ * only (shape fill + border); the label text is always ink, whatever the case
+ * and on both grounds (the sky, a white card). Shapes follow the gesture metaphor the
  * lessons teach: raf' rises (▲), nashb stands level (◆), jarr goes down (▼),
  * jazm is cut short (●), mabni is fixed (■).
  */
@@ -28,31 +28,31 @@ export const CASE_META: Record<CaseState, CaseMeta> = {
   marfu: {
     label: "marfū'",
     shape: "▲",
-    className: "bg-case-raf/12 text-ink border-case-raf ring-case-raf",
+    className: "case-gloss bg-case-raf/12 text-ink border-case-raf ring-case-raf",
     color: "var(--color-case-raf)",
   },
   manshub: {
     label: "manshūb",
     shape: "◆",
-    className: "bg-case-nasb/12 text-ink border-case-nasb ring-case-nasb",
+    className: "case-gloss bg-case-nasb/12 text-ink border-case-nasb ring-case-nasb",
     color: "var(--color-case-nasb)",
   },
   majrur: {
     label: "majrūr",
     shape: "▼",
-    className: "bg-case-jarr/12 text-ink border-case-jarr ring-case-jarr",
+    className: "case-gloss bg-case-jarr/12 text-ink border-case-jarr ring-case-jarr",
     color: "var(--color-case-jarr)",
   },
   majzum: {
     label: "majzūm",
     shape: "●",
-    className: "bg-case-mabni/12 text-ink border-case-mabni ring-case-mabni",
+    className: "case-gloss bg-case-mabni/12 text-ink border-case-mabni ring-case-mabni",
     color: "var(--color-case-mabni)",
   },
   mabni: {
     label: "mabnī",
     shape: "■",
-    className: "bg-case-mabni/12 text-ink border-case-mabni ring-case-mabni",
+    className: "case-gloss bg-case-mabni/12 text-ink border-case-mabni ring-case-mabni",
     color: "var(--color-case-mabni)",
   },
   none: {

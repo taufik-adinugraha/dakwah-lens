@@ -56,7 +56,7 @@ function Unit({ unit, headingId }: { unit: SheetUnit; headingId: string }) {
   // common noun, so it has a message (the curriculum page's own).
   const name = unit.surah ? unit.name : tc("intro_unit");
   return (
-    <section data-rumus-unit={unit.id} aria-labelledby={headingId} className="rounded-2xl border border-hairline bg-white p-5 sm:p-7">
+    <section data-rumus-unit={unit.id} aria-labelledby={headingId} className="rounded-2xl white-card p-5 sm:p-7">
       <h3 id={headingId} className="font-display text-2xl font-medium text-ink">
         <MixedText text={name} />
       </h3>
@@ -132,7 +132,7 @@ function Step({ step, unit }: { step: SheetStep; unit: string }) {
                   <MixedText {...glossSlot((g) => `${word.translit} · ${g}`, word.gloss)} />
                 </span>
               </p>
-              <Link href={step.example.href} data-rumus-example-link="" className="mt-1 inline-flex min-h-12 items-center gap-1.5 text-base font-semibold text-forest">
+              <Link href={step.example.href} data-rumus-example-link="" className="mt-1 inline-flex min-h-12 items-center gap-1.5 text-base font-semibold text-action">
                 <span className="link-text">
                   <MixedText
                     text={t("example_open", { unit: step.example.unit, ayah: step.example.ayah, n: Number(step.example.loc.split(":")[2]) })}

@@ -44,7 +44,7 @@ export function MaterialsDisclosure({ title, hint, children }: { title: string; 
     <details
       ref={ref}
       data-materials=""
-      className="rounded-2xl border-[1.5px] border-teal-line bg-white shadow-[0_18px_44px_-26px_rgb(14_90_60/0.4),0_1px_0_rgb(13_148_136/0.08)]"
+      className="tile rounded-2xl border-[1.5px] shadow-[0_24px_54px_-26px_rgb(2_8_40/0.7)]"
     >
       <summary className="disclosure-row px-5 py-3 text-ink">
         <span className="flex min-w-0 flex-col">

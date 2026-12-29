@@ -35,7 +35,7 @@ export function TidakMendapat({ v, g }: { v: TidakMendapatView; g: RingkasanView
               {grp.entries.length > 0 ? (
                 <ul className="mt-3 space-y-4">
                   {grp.entries.map((e, i) => (
-                    <li key={`${e.label.key}-${i}`} className="wr-keep rounded-2xl border border-hairline bg-white p-4">
+                    <li key={`${e.label.key}-${i}`} className="wr-keep rounded-2xl white-card p-4">
                       <p className="flex items-start gap-2 text-lg font-semibold text-ink">
                         {grp.kind === "bukan" ? (
                           <CircleMinus className="mt-1 h-5 w-5 shrink-0 text-ink-soft" aria-hidden />
@@ -98,7 +98,7 @@ export function TidakMendapat({ v, g }: { v: TidakMendapatView; g: RingkasanView
               {grp.notAsked.length > 0 ? (
                 <ul className="mt-3 space-y-3">
                   {grp.notAsked.map((n, i) => (
-                    <li key={i} className="rounded-2xl border border-hairline bg-white p-4">
+                    <li key={i} className="rounded-2xl white-card p-4">
                       <p className="text-pretty text-ink">{R(n.text)}</p>
                       {n.rule ? (
                         <div className="mt-2">

@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { SURAHS } from "@/lib/content";
 import { lessonShareable } from "@/lib/share";
 
+import { CARD_COLOURS } from "./card";
 import { type CardText, curriculumCard, hubCard, lessonCard, rumusCard, trackCard, translationExcerpt, translitLine } from "./text";
 
 // The share cards (lib/og/card.tsx) are drawn by satori, which cannot shape Arabic and which
@@ -122,7 +123,7 @@ describe("share cards (lib/og)", () => {
   });
 
   it("only uses characters the committed fonts draw, so satori never fetches a font", () => {
-    const covered = new Set([...cmap("assets/og/Inter-Regular.ttf"), ...cmap("assets/og/Fraunces-Medium.ttf")]);
+    const covered = cmap("assets/og/NunitoSans-Regular.ttf");
     expect(covered.size).toBeGreaterThan(500);
     const missing = new Set<string>();
     for (const [name, card] of cards) {
@@ -131,6 +132,14 @@ describe("share cards (lib/og)", () => {
       }
     }
     expect([...missing]).toEqual([]);
+  });
+
+  it("wears the module's day colours (satori reads no stylesheet)", () => {
+    const light = read("src/app/light.css").toString("utf8");
+    const day = light.slice(light.indexOf('[data-cahaya="siang"]'), light.indexOf('[data-cahaya="pagi"]'));
+    const globals = read("src/app/globals.css").toString("utf8");
+    const sky = globals.slice(globals.indexOf("@theme static {"), globals.indexOf("@utility white-card"));
+    for (const [name, value] of Object.entries(CARD_COLOURS)) expect((name.startsWith("--sky") ? day : sky), name).toContain(`${name}: ${value};`);
   });
 
   it("carries the lesson's own transliteration and translation, with the surah and ayah", () => {
@@ -160,6 +169,6 @@ describe("share cards (lib/og)", () => {
   });
 
   it("ships the fonts' licence beside them", () => {
-    for (const f of ["OFL-Inter.txt", "OFL-Fraunces.txt"]) expect(read(`assets/og/${f}`).toString("utf8")).toMatch(/SIL Open Font License, Version 1\.1/);
+    for (const f of ["OFL-Nunito-Sans.txt", "OFL-Marcellus.txt"]) expect(read(`assets/og/${f}`).toString("utf8")).toMatch(/SIL Open Font License, Version 1\.1/);
   });
 });

@@ -54,7 +54,7 @@ export default async function WarisTrackPage({ params }: PageProps<"/[locale]/wa
           {t("method_heading")}
         </h2>
         <p className="mt-2 font-display text-xl font-medium text-ink">{t("label")}</p>
-        <details className="mt-3 rounded-xl border border-hairline bg-white px-4">
+        <details className="mt-3 rounded-xl white-card px-4">
           <summary className="disclosure-row text-ink">
             {t("label_more")}
             <ChevronDown className="chev h-5 w-5 shrink-0" aria-hidden />
@@ -70,7 +70,7 @@ export default async function WarisTrackPage({ params }: PageProps<"/[locale]/wa
         <h2 id="hitung" className="sr-only">
           {t("door_title")}
         </h2>
-        <div className="max-w-2xl rounded-2xl border border-hairline bg-white p-5 shadow-sm sm:p-8">
+        <div className="max-w-2xl rounded-2xl white-card p-5 sm:p-8">
           <Calculator className="h-7 w-7 text-forest" aria-hidden />
           <p className="mt-3 font-display text-2xl font-medium text-ink">{t("door_title")}</p>
           <p className="mt-2 text-pretty text-base text-ink-muted">{t("door_body")}</p>

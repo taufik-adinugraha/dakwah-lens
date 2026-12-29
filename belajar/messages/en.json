@@ -370,7 +370,7 @@
     "pos": "Word class",
     "root": "Root",
     "occurrences": "Occurrences in the Qur'an",
-    "occurrences_value": "{count} times in {ayat} ayat",
+    "occurrences_value": "{count, number} times in {ayat, number} ayat",
     "in_lessons": "Appears in the lessons",
     "loc_label": "{surah} · ayah {ayah}, word {word}",
     "lemma_caption": "Headword (lemma) as listed in the Quranic Arabic Corpus"
@@ -476,15 +476,11 @@
     "aria_primer": "Harakat: {marks}. Examples: {examples}."
   },
   "Settings": {
-    "button": "Text size",
-    "button_short": "Text",
     "group_label": "Text size",
     "size_normal": "Normal",
     "size_besar": "Large",
     "size_sangat_besar": "Extra large",
     "selected": "Selected",
-    "panel_title": "Text size",
-    "panel_body": "All text grows, Arabic included. Your choice is saved on this device.",
     "close": "Close"
   },
   "Kosakata": {
@@ -539,6 +535,7 @@
     "cov_level": "Level {n} covers {pct}% of the words in the Qur'an.",
     "cov_levels": "Levels {from} to {to} cover {pct}% of the words in the Qur'an.",
     "cov": "The batches you have passed cover {pct}% of the words in the Qur'an.",
+    "begin": "Start: Level {level}, Batch {batch}",
     "continue": "Continue: Level {level}, Batch {batch}",
     "all_done": "Every batch is passed.",
     "band_label": "Share of the words in the Qur'an each level covers: {levels}",

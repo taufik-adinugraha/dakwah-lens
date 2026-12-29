@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Amiri, Fraunces, Inter } from "next/font/google";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -8,41 +7,24 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { FooterDisclaimer } from "@/components/FooterDisclaimer";
 import { HeaderControls } from "@/components/HeaderControls";
 import { LineFit } from "@/components/LineFit";
+import { SkyClock } from "@/components/SkyClock";
 import { VisitCount } from "@/components/visits/VisitCount";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { layoutRobots } from "@/lib/indexing";
+import { LIGHT_SCRIPT } from "@/lib/light";
 import { mainSiteHref } from "@/lib/mainSite";
-import { creditsHref, hubHref } from "@/lib/routes";
+import { creditsHref } from "@/lib/routes";
 
+import { fontVariables } from "../fonts";
 import "../globals.css";
 
-const amiri = Amiri({
-  variable: "--font-amiri",
-  weight: ["400", "700"],
-  subsets: ["arabic"],
-  display: "swap",
-});
-// latin-ext: the transliteration's ā, ī, ū, ḥ, ṣ, ḍ, ṭ, ẓ, ṡ and ż. Without it these fall back to another
-// font, and the display face drew qāla as "qaɫa" in a word page's heading (CI screenshot, 2026-11-03). The
-// browser fetches this subset only for a page that uses those letters.
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
 /**
- * Applies the learner's text size ("Ukuran huruf") before first paint, so
- * statically rendered pages never flash at the wrong size. Keys and values
- * must match src/hooks/useTextSize.ts.
+ * Before the first paint: the light of the sky (src/lib/light.ts), and the learner's text size
+ * ("Ukuran huruf"), so statically rendered pages never flash in the wrong light or at the wrong size.
+ * The size's key and values must match src/hooks/useTextSize.ts.
  */
-const PRE_PAINT = `(function(){try{var d=document.documentElement,s=localStorage.getItem("belajar:v1:text-size");if(s==="besar"||s==="sangat-besar")d.dataset.textSize=s}catch(e){}})();`;
+const PRE_PAINT = `${LIGHT_SCRIPT}(function(){try{var d=document.documentElement,s=localStorage.getItem("belajar:v1:text-size");if(s==="besar"||s==="sangat-besar")d.dataset.textSize=s}catch(e){}})();`;
 
 /**
  * Ilmu Waris namespaces (messages/waris/*.json, merged in i18n/request.ts). Kept out of the
@@ -95,18 +77,18 @@ export default async function LocaleLayout({
   const all = await getMessages();
   const clientMessages = Object.fromEntries(Object.entries(all).filter(([ns]) => !WARIS_NAMESPACES.has(ns)));
 
-  // suppressHydrationWarning: the pre-paint script sets data-text-size on
-  // <html> before React hydrates.
+  // suppressHydrationWarning: the pre-paint script sets data-cahaya and
+  // data-text-size on <html> before React hydrates.
   return (
     <html
       lang={locale}
-      className={`${amiri.variable} ${fraunces.variable} ${inter.variable}`}
+      className={fontVariables}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: PRE_PAINT }} />
       </head>
-      <body className="min-h-dvh bg-paper font-body text-ink">
+      <body className="min-h-dvh font-body text-ink">
         <NextIntlClientProvider messages={clientMessages}>
           <a
             href="#isi"
@@ -114,43 +96,30 @@ export default async function LocaleLayout({
           >
             {t("skip_to_content")}
           </a>
-          {/* One quiet row (operator, 2026-10-10: "too many links and
-              buttons on screen"): the brand, back to the hub; the "Aa" text
-              size; ONE "Menu" holding the rest (HeaderControls). Sticky only
-              on wide screens: on phones and tablets the row can wrap at
-              large text sizes, and a sticky header would then cover a large
-              part of the reading area. Positioned at every width because
-              both panels hang under it.
-              The brand is ONE mark, the Dakwah-Lens logo with the words
-              "Dakwah-Lens" over "Belajar" (operator, 2026-10-10: "at least we
-              should put logo there"), so the brand reads as words, not only
-              as an icon. The logo's alt carries the name and the visible
-              "Dakwah-Lens" is hidden from screen readers, so the link is read
-              once: "Dakwah-Lens Belajar". On a phone (below about 440px) the
-              mark and the two buttons do not fit one row at any text size:
-              the buttons take a second row, at the right (HeaderControls),
-              measured in CI (scripts/ci/screenshots.mjs headerShots). */}
-          <header className="relative z-30 border-b border-hairline bg-paper/95 backdrop-blur-md lg:sticky lg:top-0">
+          {/* One quiet row (operator, 2026-10-10: "too many links and buttons on screen"): the brand and
+              ONE "Menu" holding the rest, the text size with it (owner 2026-12-29; HeaderControls).
+              Sticky only on wide screens: at large text sizes the row can wrap on a phone, and a sticky
+              header would then cover a large part of the reading area. Positioned at every width because
+              the Menu's panel hangs under it.
+              The brand is the emblem and "Dakwah-Lens", the same on every page of the site, and leads to
+              the site's home page (owner 2026-12-29: before, only here a second line said "Belajar"). A
+              plain <a>: another app. The way back to the hub is "Halaman Belajar" in the Menu. The name
+              is written beside the emblem, so the emblem's alt is empty and a screen reader says it once. */}
+          <header className="sky-bar relative z-30 border-b border-hairline bg-paper/95 backdrop-blur-md lg:sticky lg:top-0">
             <div className="mx-auto flex min-h-16 max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 sm:px-6">
-              <Link href={hubHref()} data-brand="" className="inline-flex min-h-12 shrink-0 items-center gap-2.5 text-ink">
-                {/* 40px at the normal size, growing with the text size (rem);
-                    next/image serves a 48px and a 96px rendition (crisp at
-                    2x). The basePath is part of src (next.config.ts). */}
+              <a href={`/${locale}`} data-brand="" className="inline-flex min-h-12 shrink-0 items-center gap-2.5 text-ink">
+                {/* 36px at the normal size, growing with the text size (rem); next/image serves it crisp
+                    at 2x. The basePath is part of src (next.config.ts). */}
                 <Image
                   src="/belajar/dakwah-lens-logo-short-removebg.png"
-                  alt="Dakwah-Lens"
-                  width={40}
-                  height={40}
+                  alt=""
+                  width={36}
+                  height={36}
                   loading="eager"
-                  className="h-10 w-10 shrink-0 object-contain"
+                  className="h-9 w-9 shrink-0 object-contain"
                 />
-                <span className="flex flex-col">
-                  <span aria-hidden className="whitespace-nowrap text-sm/tight font-semibold text-forest">
-                    Dakwah-Lens
-                  </span>
-                  <span className="whitespace-nowrap font-display text-xl/tight font-medium">{t("name")}</span>
-                </span>
-              </Link>
+                <span className="whitespace-nowrap text-[1.0625rem]/tight font-semibold">Dakwah-Lens</span>
+              </a>
               <HeaderControls locale={locale} />
             </div>
           </header>
@@ -159,6 +128,8 @@ export default async function LocaleLayout({
           {/* Kept-together text wider than its line breaks in the paragraph's flow
               (line breaks, operator 2026-10-10; src/lib/lineFit.ts). */}
           <LineFit />
+          {/* The light follows the clock while the page stays open (src/lib/light.ts). */}
+          <SkyClock />
           {/* The anonymous count of this page view (operator 2026-11-04; plan L40). */}
           <VisitCount />
 

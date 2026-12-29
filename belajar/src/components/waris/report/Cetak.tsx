@@ -3,6 +3,7 @@
 import { useId, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 
+import { openTanwin } from "@/lib/openTanwin";
 import { Q_TEXT, type QTextKey } from "@/lib/waris/questionnaire";
 import {
   msg,
@@ -544,7 +545,7 @@ function Primary({ p, card, note, seeAbove }: { p: PrimaryDalilView; card: Dalil
     <div className="wr-c-primary">
       <p lang="ar" dir="rtl" className="wr-c-ar">
         {p.cut.start ? "… " : ""}
-        {p.arabic.text}
+        {openTanwin(p.arabic.text)}
         {p.cut.end ? " …" : ""}
       </p>
       <p className="wr-c-s">

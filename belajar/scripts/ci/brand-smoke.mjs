@@ -4,8 +4,8 @@
 // least we should put logo there".
 //
 // What the server renders (the rendered DOM, layout and clicks are scripts/ci/screenshots.mjs):
-//   - the header: an <img alt="Dakwah-Lens"> of the logo, served by next/image (fetched: 200, an
-//     image); the head: the main site's favicon and apple-touch icon under /belajar, the same bytes;
+//   - the header: the emblem, served by next/image (fetched: 200, an image; its alt is empty, the name
+//     stands beside it), and "Dakwah-Lens", both one link to the site's home page; the head: the main site's favicon and apple-touch icon under /belajar, the same bytes;
 //   - the footer: "Bagian dari Dakwah-Lens" / "Part of Dakwah-Lens" linking to the main site's home
 //     in the page's locale, UTM-tagged. Matched inside <header> / <footer> only: next-intl puts the
 //     whole message catalogue into every page's scripts, so a plain grep for the words would pass
@@ -88,8 +88,10 @@ const LABELS = {
 async function chrome(path, locale) {
   const html = await page(path);
   const header = region(html, "header");
-  const logo = tags(header, "img").find((i) => i.alt === "Dakwah-Lens");
-  if (!logo) fail(path, 'no <img alt="Dakwah-Lens"> in <header>');
+  const brand = /<a\b[^>]*data-brand=""[^>]*>[\s\S]*?<\/a>/.exec(header)?.[0] ?? "";
+  const logo = tags(brand, "img")[0];
+  if (tags(brand, "a")[0]?.href !== `/${locale}`) fail(path, `the header's brand mark leads to ${tags(brand, "a")[0]?.href ?? "nowhere"}, expected /${locale}`);
+  if (!logo) fail(path, "no emblem in the header's brand mark");
   else {
     const src = logo.src ?? "";
     if (!src.startsWith("/belajar/_next/image?url=%2Fbelajar%2Fdakwah-lens-logo-short-removebg.png")) {
@@ -98,7 +100,7 @@ async function chrome(path, locale) {
       const img = await get(src);
       if (img.status !== 200 || !img.type.startsWith("image/")) fail(path, `header logo ${src} → ${img.status} ${img.type}`);
     }
-    if (!/Dakwah-Lens/.test(text(header))) fail(path, "the header shows no 'Dakwah-Lens' words beside the logo");
+    if (text(brand) !== "Dakwah-Lens") fail(path, `the header's brand mark says "${text(brand)}", expected "Dakwah-Lens"`);
   }
   const links = tags(html, "link");
   const icon = links.find((l) => l.rel === "icon")?.href ?? "";

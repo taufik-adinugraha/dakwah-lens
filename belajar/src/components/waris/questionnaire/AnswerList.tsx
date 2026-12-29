@@ -35,7 +35,7 @@ export function ReviewList({ rows, onUbah }: { rows: readonly AnswerRow[]; onUba
           </h3>
           <ul className="mt-2 space-y-2">
             {g.rows.map((r) => (
-              <li key={r.key} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-hairline bg-white px-4 py-3">
+              <li key={r.key} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl white-card px-4 py-3">
                 <div className="min-w-0 flex-1 basis-60">
                   <p className="text-base text-ink-muted">{r.question}</p>
                   <p className="text-lg font-semibold text-ink">{r.answer}</p>

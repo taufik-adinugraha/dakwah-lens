@@ -48,7 +48,7 @@ function Tile({ ar, marked = false, large = false, label = null }: { ar: string;
       data-path-mark={marked ? "" : undefined}
       className={clsx(
         "flex min-w-[4.5rem] max-w-full flex-col items-center rounded-xl px-4 py-0.5 text-center",
-        marked ? "mark-tile border-2" : "border-[1.5px] border-teal-line bg-white text-ink",
+        marked ? "mark-tile border-2" : "tile border-[1.5px] text-ink",
       )}
     >
       <span lang="ar" dir="rtl" className={clsx("arabic-inline ar-clear whitespace-nowrap", large ? "text-ar-lg" : "text-ar-md")}>

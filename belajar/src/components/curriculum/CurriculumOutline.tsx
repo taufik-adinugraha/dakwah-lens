@@ -60,7 +60,7 @@ function Unit({ unit, headingId }: { unit: OutlineUnit; headingId: string }) {
   // file's own word, in Indonesian; curriculum-page.test.ts holds the two equal).
   const name = unit.surah ? unit.name : t("intro_unit");
   return (
-    <section data-unit={unit.id} aria-labelledby={headingId} className="rounded-2xl border border-hairline bg-white p-5 sm:p-7">
+    <section data-unit={unit.id} aria-labelledby={headingId} className="rounded-2xl white-card p-5 sm:p-7">
       <h3 id={headingId} className="font-display text-2xl font-medium text-ink">
         <MixedText text={name} />
       </h3>
@@ -137,7 +137,7 @@ function Lesson({ lesson, unit }: { lesson: OutlineLesson; unit: string }) {
       </div>
 
       {lesson.href !== null ? (
-        <Link href={lesson.href} data-lesson-link="" className="mt-2 inline-flex min-h-12 items-center gap-1.5 text-base font-semibold text-forest">
+        <Link href={lesson.href} data-lesson-link="" className="mt-2 inline-flex min-h-12 items-center gap-1.5 text-base font-semibold text-action">
           {/* The underline on the text's own parent: MixedText's kept words take it from there. */}
           <span className="link-text">
             <MixedText text={open} />
@@ -200,7 +200,7 @@ export function NextLevelList({ groups }: { groups: { kind: Concept["kind"]; lab
             <h3 id={`lanjut-${kind}`} className="text-lg font-semibold text-ink">
               <MixedText text={label} />
             </h3>
-            <ul className="mt-3 divide-y divide-hairline rounded-2xl border border-hairline bg-white px-5">
+            <ul className="mt-3 divide-y divide-hairline rounded-2xl white-card px-5">
               {items.map((c) => {
                 const { tokens, head } = c.marked ? titleParts(c.marked.title, new Scope(), TERMS) : { tokens: [{ kind: "text" as const, text: c.title }], head: [] };
                 return (
@@ -212,7 +212,7 @@ export function NextLevelList({ groups }: { groups: { kind: Concept["kind"]; lab
                         </span>
                         <Headword head={head} className="text-ar-sm" />
                       </span>
-                      <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-forest" />
+                      <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-action" />
                     </Link>
                   </li>
                 );

@@ -118,7 +118,9 @@ describe("brand in the header and footer", () => {
     const layout = read("src/app/[locale]/layout.tsx");
     expect(layout).toContain('data-brand=""');
     expect(layout).toContain('src="/belajar/dakwah-lens-logo-short-removebg.png"');
-    expect(layout).toContain('alt="Dakwah-Lens"');
+    // The name stands beside the emblem; both lead to the site's home page, not to the hub (owner 2026-12-29).
+    expect(layout).toContain('<a href={`/${locale}`} data-brand=""');
+    expect(layout).toMatch(/font-semibold">Dakwah-Lens<\/span>/);
     expect(layout).toContain('data-main-site="footer"');
     expect(read("src/components/autoplay/SurahEndCard.tsx")).toContain('<MainSiteBridge id="surah_end"');
     expect(read("src/components/MainSiteBridge.tsx")).toContain("data-main-site={id}");

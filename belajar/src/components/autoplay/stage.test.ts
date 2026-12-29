@@ -427,7 +427,7 @@ describe("autoplay stage: messages and markers", () => {
       }
     }
     const header = read("src/components/HeaderControls.tsx");
-    for (const marker of ["data-header-menu-toggle", "data-header-menu=", "data-text-size-toggle"]) expect(header).toContain(marker);
+    for (const marker of ["data-header-menu-toggle", "data-header-menu=", "<TextSizeSamples />"]) expect(header).toContain(marker);
     const shots = read("scripts/ci/screenshots.mjs");
     for (const sel of ['[data-autoplay="start"]', "[data-spotlight-ring]", '[data-autoplay="settings-toggle"]', '[data-autoplay="settings"]', "[data-header-menu-toggle]", "[data-header-menu]", '[data-autoplay="loading"]']) {
       expect(shots).toContain(sel);

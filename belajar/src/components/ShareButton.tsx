@@ -77,7 +77,7 @@ export function ShareButton({ url, text, className }: { url: string; text: strin
         aria-label={t("panel")}
         hidden={!open}
         data-share-panel=""
-        className="mt-3 max-w-prose rounded-2xl border border-hairline bg-white p-4"
+        className="mt-3 max-w-prose rounded-2xl white-card p-4"
       >
         <div className="flex flex-wrap gap-3">
           <a

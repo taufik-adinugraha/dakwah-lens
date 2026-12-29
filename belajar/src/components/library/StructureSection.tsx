@@ -60,7 +60,7 @@ export function StructureSection({
   });
   return (
     <section
-      className={hideHeading ? undefined : "mt-10 rounded-2xl border border-hairline bg-white p-5 sm:p-6"}
+      className={hideHeading ? undefined : "mt-10 rounded-2xl white-card p-5 sm:p-6"}
       aria-labelledby={hideHeading ? undefined : "structure"}
     >
       {hideHeading ? null : (

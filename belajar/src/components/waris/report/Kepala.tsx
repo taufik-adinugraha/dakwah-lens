@@ -58,7 +58,7 @@ export function Kepala({ k }: { k: KepalaView }) {
       <div className="mt-5 space-y-2 text-base text-ink">
         <p className="text-pretty">{R(k.route)}</p>
         <p className="text-pretty">{R(k.musyawarah)}</p>
-        <details className="rounded-xl border border-hairline bg-white px-4">
+        <details className="rounded-xl white-card px-4">
           <summary className="disclosure-row text-ink">
             {t("dasar_musyawarah")}
             <ChevronDown className="chev h-5 w-5 shrink-0" aria-hidden />

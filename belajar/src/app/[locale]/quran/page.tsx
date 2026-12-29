@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight, BookOpenCheck, ChevronDown, Clock, Library, Mic } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { ForestGlow } from "@/components/ForestGlow";
+import { SkyGlow } from "@/components/SkyGlow";
 import { IntroCard } from "@/components/lesson/IntroCard";
 import { MixedText } from "@/components/library/MixedText";
 import { MainSiteBridge } from "@/components/MainSiteBridge";
@@ -94,7 +94,7 @@ export default async function QuranTrackPage({ params }: PageProps<"/[locale]/qu
 
   return (
     <div className="relative isolate">
-      <ForestGlow />
+      <SkyGlow />
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
         <section className="max-w-2xl">
           {/* Copy naming surahs goes through MixedText: "Al-Qur'an", "Al-Fatihah"
@@ -176,7 +176,7 @@ export default async function QuranTrackPage({ params }: PageProps<"/[locale]/qu
                     </span>
                     {/* No "Uji coba" chip (operator, 2026-10-11); the arrow is the link's cue. */}
                     <span className="mt-4 flex justify-end">
-                      <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-forest" />
+                      <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-action" />
                     </span>
                   </Link>
                 </li>
@@ -206,10 +206,10 @@ export default async function QuranTrackPage({ params }: PageProps<"/[locale]/qu
 
           {/* Straight to any ayah, folded away: one quiet row instead of a
               chip per ayah on every card. */}
-          <details className="mt-4 rounded-2xl border border-hairline bg-white px-5">
+          <details className="mt-4 rounded-2xl white-card px-5">
             <summary className="disclosure-row text-ink">
               <span>{t("jump_heading")}</span>
-              <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0 text-forest" />
+              <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0 text-action" />
             </summary>
             <div className="space-y-4 pt-1 pb-5">
               {available.map((s) => (
@@ -243,7 +243,7 @@ export default async function QuranTrackPage({ params }: PageProps<"/[locale]/qu
           </p>
           <Link href={curriculumHref()} data-curriculum-link="" className="btn-secondary mt-4">
             <span>{t("curriculum_link")}</span>
-            <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-forest" />
+            <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-action" />
           </Link>
           {/* Beside it, the cheat sheet (plan L32): one sentence and ONE link. */}
           <p className="mt-6 max-w-prose text-pretty text-base text-ink">
@@ -251,7 +251,7 @@ export default async function QuranTrackPage({ params }: PageProps<"/[locale]/qu
           </p>
           <Link href={rumusHref()} data-rumus-link="" className="btn-secondary mt-4">
             <span>{t("rumus_link")}</span>
-            <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-forest" />
+            <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-action" />
           </Link>
         </section>
 
@@ -259,12 +259,12 @@ export default async function QuranTrackPage({ params }: PageProps<"/[locale]/qu
             "make these sections collapsable"): the same quiet row as "Langsung ke ayat tertentu",
             closed until opened. The heading stays a real h2, inside its summary. */}
         <section className="mt-12" aria-labelledby="how">
-          <details className="rounded-2xl border border-hairline bg-white px-5">
+          <details className="rounded-2xl white-card px-5">
             <summary className="disclosure-row text-ink">
               <h2 id="how" className="text-lg font-semibold text-ink">
                 {t("how_heading")}
               </h2>
-              <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0 text-forest" />
+              <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0 text-action" />
             </summary>
             <ol className="max-w-prose space-y-3 pt-1 pb-5">
               {steps.map((step, i) => (
@@ -285,12 +285,12 @@ export default async function QuranTrackPage({ params }: PageProps<"/[locale]/qu
         </section>
 
         <section className="mt-12" aria-labelledby="principles">
-          <details className="rounded-2xl border border-hairline bg-white px-5">
+          <details className="rounded-2xl white-card px-5">
             <summary className="disclosure-row text-ink">
               <h2 id="principles" className="text-lg font-semibold text-ink">
                 {t("principles_heading")}
               </h2>
-              <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0 text-forest" />
+              <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0 text-action" />
             </summary>
             {/* Container query, not a media query: columns collapse as the
                 learner's text size grows (senior-ux.md §3.4). */}

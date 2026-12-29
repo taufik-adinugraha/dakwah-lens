@@ -370,7 +370,7 @@
     "pos": "Jenis kata",
     "root": "Akar kata",
     "occurrences": "Kemunculan dalam Al-Qur'an",
-    "occurrences_value": "{count} kali dalam {ayat} ayat",
+    "occurrences_value": "{count, number} kali dalam {ayat, number} ayat",
     "in_lessons": "Muncul dalam pelajaran",
     "loc_label": "{surah} · ayat {ayah}, kata ke-{word}",
     "lemma_caption": "Bentuk dasar (lema) menurut Quranic Arabic Corpus"
@@ -476,15 +476,11 @@
     "aria_primer": "Harakat: {marks}. Contoh: {examples}."
   },
   "Settings": {
-    "button": "Ukuran huruf",
-    "button_short": "Huruf",
     "group_label": "Ukuran huruf",
     "size_normal": "Normal",
     "size_besar": "Besar",
     "size_sangat_besar": "Sangat besar",
     "selected": "Dipilih",
-    "panel_title": "Ukuran huruf",
-    "panel_body": "Semua tulisan ikut membesar, termasuk huruf Arab. Pilihan Anda di-save di perangkat ini.",
     "close": "Tutup"
   },
   "Kosakata": {
@@ -539,6 +535,7 @@
     "cov_level": "Level {n} mencakup {pct}% kata dalam Al-Qur'an.",
     "cov_levels": "Level {from} sampai {to} mencakup {pct}% kata dalam Al-Qur'an.",
     "cov": "Batch yang sudah lulus mencakup {pct}% kata dalam Al-Qur'an.",
+    "begin": "Mulai: Level {level}, Batch {batch}",
     "continue": "Lanjutkan: Level {level}, Batch {batch}",
     "all_done": "Semua batch sudah lulus.",
     "band_label": "Porsi kata dalam Al-Qur'an yang dicakup tiap level: {levels}",

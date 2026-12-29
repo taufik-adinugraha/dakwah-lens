@@ -116,7 +116,7 @@ function Runner({ data, level, batch, passPercent, order, source, ayahSounds = {
     return (
       <div data-path-result={run.passed ? "passed" : "failed"}>
         {back}
-        <section className="mt-4 rounded-2xl border border-hairline bg-white p-5">
+        <section className="mt-4 rounded-2xl white-card p-5">
           <p className="text-sm font-semibold text-forest">{title}</p>
           <p className={clsx("mt-1 font-display text-4xl font-medium tabular-nums", run.passed ? "text-forest" : "text-notice")}>{pct}%</p>
           <p className="mt-2 text-base text-ink">
@@ -152,7 +152,7 @@ function Runner({ data, level, batch, passPercent, order, source, ayahSounds = {
         {run.missed.length > 0 ? (
           <section className="mt-5">
             <h2 className="text-lg font-semibold text-ink">{t("missed")}</h2>
-            <ul className="mt-2 divide-y divide-hairline rounded-2xl border border-hairline bg-white">
+            <ul className="mt-2 divide-y divide-hairline rounded-2xl white-card">
               {run.missed.map((m) => (
                 <li key={m.key} data-path-missed={m.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-3">
                   <p className="min-w-0 text-base text-ink">
@@ -234,7 +234,7 @@ function Runner({ data, level, batch, passPercent, order, source, ayahSounds = {
       <div role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={run.i + (answered ? 1 : 0)} className="mt-2 h-2 overflow-hidden rounded-full bg-paper-deep">
         <div style={{ width: `${((run.i + (answered ? 1 : 0)) * 100) / total}%` }} className="h-full bg-forest" />
       </div>
-      <section className="mt-4 space-y-4 rounded-2xl border border-hairline bg-white p-5">
+      <section className="mt-4 space-y-4 rounded-2xl white-card p-5">
         <h1 className="text-lg font-semibold text-ink">{t(q.kind === "part" ? "q_part" : q.kind === "hear" ? "q_hear" : q.kind === "ayah" ? "q_ayah" : "q_word")}</h1>
         {q.kind === "part" && item.word ? <PartTiles word={item.word} /> : null}
         {q.kind === "word" ? (
@@ -265,16 +265,17 @@ function Runner({ data, level, batch, passPercent, order, source, ayahSounds = {
                 data-path-option={o.key}
                 onClick={() => pick(i)}
                 className={clsx(
-                  "flex min-h-14 w-full items-center gap-3 rounded-2xl px-4 py-2 text-start text-lg",
-                  !answered && "cursor-pointer border border-border-ui bg-white text-ink hover:bg-forest-tint",
-                  answered && isAnswer && "border-2 border-forest bg-ok-bg font-semibold text-ink",
+                  "relative flex min-h-14 w-full items-center justify-center rounded-2xl px-11 py-2 text-left text-lg",
+                  !answered && "tile cursor-pointer border text-ink hover:border-forest",
+                  answered && isAnswer && "border-2 border-good bg-ok-bg font-semibold text-ink",
                   answered && !isAnswer && chosen && "border-2 border-notice bg-notice-bg text-ink",
-                  answered && !isAnswer && !chosen && "border border-hairline bg-white text-ink-muted",
+                  answered && !isAnswer && !chosen && "border border-hairline text-ink-muted",
                 )}
               >
-                <span className="min-w-0 flex-1">{o.meaning[lang]}</span>
-                {answered && isAnswer ? <Check aria-hidden className="size-5 shrink-0 text-forest" /> : null}
-                {answered && !isAnswer && chosen ? <X aria-hidden className="size-5 shrink-0 text-notice" /> : null}
+                {/* Centred; a meaning longer than one line fills it and is read from the left. */}
+                <span className="min-w-0">{o.meaning[lang]}</span>
+                {answered && isAnswer ? <Check aria-hidden className="absolute right-4 size-5 text-forest" /> : null}
+                {answered && !isAnswer && chosen ? <X aria-hidden className="absolute right-4 size-5 text-notice" /> : null}
               </button>
             );
           })}

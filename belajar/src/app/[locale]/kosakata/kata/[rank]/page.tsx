@@ -10,7 +10,7 @@ import { MixedText } from "@/components/library/MixedText";
 import { AyahChip, AyahDialogProvider } from "@/components/surah/AyahDialog";
 import { Link } from "@/i18n/navigation";
 import { parseAyahLoc } from "@/lib/ayah";
-import { kosakataWordsIndexed } from "@/lib/features";
+import { englishOff, kosakataWordsIndexed } from "@/lib/features";
 import { kosakataIndex, kosakataWord } from "@/lib/kosakata";
 import { pageOfRank, parseRank, placeOf, wordClip } from "@/lib/kosakata-core";
 import { kosakataHref, kosakataWordHref, lexemeHref } from "@/lib/routes";
@@ -103,7 +103,7 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
         </div>
 
         <ClipPlayerProvider prefetch={[word.voice.url]}>
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-hairline bg-white p-4">
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl white-card p-4">
             <ClipButton
               loc={word.voice.loc}
               clip={wordClip(word.voice)}
@@ -129,10 +129,11 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
           <p className="mt-1 text-sm text-ink-soft">{t("meanings_hint")}</p>
           <ul className="mt-3 space-y-3">
             {word.senses.map((s) => (
-              <li key={`${s.id}-${s.en}`} className="rounded-2xl border border-hairline bg-white p-4">
-                {/* A meaning is always forest (plan L22); the other language under it. */}
+              <li key={`${s.id}-${s.en}`} className="rounded-2xl white-card p-4">
+                {/* A meaning is always green (plan L22); the other language under it, unless the site is
+                    Indonesian only for now. */}
                 <p className="text-lg font-semibold text-forest">{locale === "en" ? s.en : s.id}</p>
-                <p className="text-sm text-ink-muted">{locale === "en" ? s.id : s.en}</p>
+                {englishOff() ? null : <p className="text-sm text-ink-muted">{locale === "en" ? s.id : s.en}</p>}
                 <div className="mt-3 flex flex-wrap gap-2">
                   {s.ayat.map((loc) => (
                     <AyahChip key={loc} loc={loc} label={t("chip", { loc })} />
@@ -143,7 +144,7 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
           </ul>
         </section>
 
-        <dl className="mt-6 space-y-4 rounded-2xl border border-hairline bg-white p-5">
+        <dl className="mt-6 space-y-4 rounded-2xl white-card p-5">
           <div>
             <dt className="text-sm font-semibold text-ink-muted">{t("occurrences")}</dt>
             <dd className="text-base text-ink">
@@ -178,7 +179,7 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
 
         {word.lexeme ? (
           <p className="mt-4">
-            <Link href={lexemeHref(word.lexeme)} className="font-semibold text-forest underline underline-offset-2">
+            <Link href={lexemeHref(word.lexeme)} className="font-semibold text-action underline underline-offset-2">
               {t("full_entry")}
             </Link>
           </p>
@@ -186,7 +187,7 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
 
         <nav aria-label={t("word_pager_label")} className="mt-6 flex items-center justify-between gap-3">
           {rank > 1 ? (
-            <Link href={kosakataWordHref(rank - 1)} rel="prev" className="chip-link min-h-12! bg-white">
+            <Link href={kosakataWordHref(rank - 1)} rel="prev" className="chip-link min-h-12!">
               <ChevronLeft aria-hidden className="size-4" />
               {t("prev_word")}
             </Link>
@@ -194,7 +195,7 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
             <span />
           )}
           {rank < total ? (
-            <Link href={kosakataWordHref(rank + 1)} rel="next" className="chip-link min-h-12! bg-white">
+            <Link href={kosakataWordHref(rank + 1)} rel="next" className="chip-link min-h-12!">
               {t("next_word")}
               <ChevronRight aria-hidden className="size-4" />
             </Link>

@@ -122,7 +122,7 @@ export function ShareActions({
   };
 
   return (
-    <section aria-labelledby="bagikan-judul" className="mt-12 rounded-2xl border border-hairline bg-white p-5 sm:p-6" data-print="hide">
+    <section aria-labelledby="bagikan-judul" className="mt-12 rounded-2xl white-card p-5 sm:p-6" data-print="hide">
       <h2 id="bagikan-judul" className="font-display text-2xl font-medium text-ink">
         {t("bagikan_judul")}
       </h2>

@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { ForestGlow } from "@/components/ForestGlow";
+import { SkyGlow } from "@/components/SkyGlow";
 import { ConceptCard } from "@/components/library/ConceptCard";
 import { HarakatChart } from "@/components/library/HarakatChart";
 import { MixedText } from "@/components/library/MixedText";
@@ -69,10 +69,10 @@ export default async function ConceptPage({ params }: PageProps<"/[locale]/konse
 
   return (
     <div className="relative isolate">
-      <ForestGlow />
+      <SkyGlow />
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
         <nav aria-label={t("index_title")}>
-          <Link href={conceptIndexHref()} className="chip-link bg-white">
+          <Link href={conceptIndexHref()} className="chip-link">
             <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
             {t("index_title")}
           </Link>
@@ -191,7 +191,7 @@ function Related({ concepts, heading }: { concepts: Concept[]; heading: string }
           const { head } = c.marked ? titleParts(c.marked.title, new Scope(), TERMS) : { head: [] };
           return (
             <li key={c.id}>
-              <Link href={conceptHref(c.id)} className="chip-link bg-white">
+              <Link href={conceptHref(c.id)} className="chip-link">
                 {/* MixedText: "jar-majrur" is never cut (rule 15, CI 2026-10-11). */}
                 <span>
                   <MixedText text={c.title} />

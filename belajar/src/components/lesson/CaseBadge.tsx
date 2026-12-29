@@ -29,11 +29,18 @@ export function CaseShape({ state, className }: { state: CaseState; className?: 
   );
 }
 
+/** The chip (owner 2026-12-29: "the text inside this kind of content better to be centered"): the shape, the
+ *  label and the sign centred, the sign on a line of its own when they don't fit on one, so its corners are
+ *  round without being half circles, and no dot stands between the two (it was left hanging at the start of
+ *  the second line). */
+const CHIP =
+  "inline-flex max-w-full flex-wrap items-center justify-center gap-x-[0.7rem] gap-y-0.5 rounded-[1.35rem] border-[1.5px] px-4 py-1 text-center text-sm font-semibold";
+
 /**
  * Case chip: case-colour tint, ink label, 1.5px case-colour border, shape
  * then label then sign — never colour alone (WCAG 1.4.1). In a quiz the label
  * and the sign carry their Arabic from the verified term table ("majrur
- * (مَجْرُور) · kasrah (كَسْرَة)", content/quiz; operator 2026-10-10: "write the
+ * (مَجْرُور) kasrah (كَسْرَة)", content/quiz; operator 2026-10-10: "write the
  * arabic word in quiz as well").
  */
 export function CaseBadge({
@@ -55,23 +62,19 @@ export function CaseBadge({
   const m = CASE_META[state];
   if (labelTokens || signTokens) {
     return (
-      <span
-        className={`inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-0.5 rounded-full border-[1.5px] px-3 py-1 text-sm font-semibold ${m.className}`}
-      >
+      <span className={`${CHIP} ${m.className}`}>
         <CaseShape state={state} />
         <span>{labelTokens ? <TermText tokens={labelTokens} links={false} /> : m.label}</span>
         {signTokens && signTokens.length ? (
           <span className="min-w-0 font-normal">
-            <TermText tokens={[{ kind: "text", text: "· " }, ...signTokens]} links={false} />
+            <TermText tokens={signTokens} links={false} />
           </span>
         ) : null}
       </span>
     );
   }
   return (
-    <span
-      className={`inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-0.5 rounded-full border-[1.5px] px-3 py-1 text-sm font-semibold ${m.className}`}
-    >
+    <span className={`${CHIP} ${m.className}`}>
       <CaseShape state={state} />
       {label ? (
         <span>
@@ -80,14 +83,11 @@ export function CaseBadge({
       ) : (
         m.label
       )}
-      {/* The dot is glued to the sign's first word (textUnits: a leading separator joins the
-          word after it, and with a term its Arabic), so it never sits alone at the end of a row
-          (line breaks, 2026-10-10). Not nowrap: "dibuangnya huruf 'illah (ya')" on one line made
-          the word card wider than a phone (CI 2026-10-11); a long sign moves under the label
-          (flex-wrap) and wraps there. */}
+      {/* Not nowrap: "dibuangnya huruf 'illah (ya')" on one line made the word card wider than a phone
+          (CI 2026-10-11); a long sign moves under the label (flex-wrap) and wraps there. */}
       {sign && sign !== "—" ? (
         <span className="min-w-0 font-normal">
-          <MixedText text={`· ${sign}`} />
+          <MixedText text={sign} />
         </span>
       ) : null}
     </span>
