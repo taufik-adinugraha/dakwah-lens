@@ -356,5 +356,6 @@ export function ruang(W) {
     });
   W.on(document, "cahaya", () => R.gambar());
   R.gambar();
-  W.setTimeout(() => R.pasang(), 0);
+  /* only pages of this kind (pages.ts, sky: "ruang"): the home page and Progres have a sky and a ground of their own */
+  if (akar.hasAttribute("data-ruang")) W.setTimeout(() => R.pasang(), 0);
 }
