@@ -6,10 +6,8 @@ import { getBriefingBySlug } from "@/lib/briefing-data";
  * GET /api/briefings/{slug}/markdown
  *
  * Returns the raw `summary_md` (or `summary_md_en` when `?lang=en`) as
- * a `.md` file download. Used by:
- *   - BriefDownloadMenu's "Markdown" option
- *   - BriefShareMenu's "Copy as markdown" (fetches the text, then
- *     navigator.clipboard.writeText)
+ * a `.md` file download. Used by "Copy sebagai markdown" on the
+ * briefing's page (sky/pages/briefing/script.js).
  *
  * Public — same access policy as the briefing page itself.
  */

@@ -11,8 +11,8 @@ import { getBriefingBySlug } from "@/lib/briefing-data";
  * slug + briefing UUID, so re-requests for the same brief are cheap.
  *
  * Until Playwright is provisioned on the API side, this endpoint
- * returns 503 — the BriefDownloadMenu's "Print" option (which uses
- * window.print()) still works as a manual alternative.
+ * returns 503 — "Print" on the briefing's page (window.print()) works
+ * as a manual alternative.
  */
 export async function GET(
   _request: Request,

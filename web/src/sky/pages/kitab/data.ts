@@ -115,7 +115,7 @@ function firstParagraphs(text: string, max: number): string {
 }
 
 /** Notes our own translation work left between the words; they are not part of any kitab. */
-const WORK_NOTE = /\s*\[[^\]\n]{0,160}\b(?:chunk|parsing|artefak)\b[^\]\n]{0,160}\]/gi;
+export const WORK_NOTE = /\s*\[[^\]\n]{0,160}\b(?:chunk|parsing|artefak)\b[^\]\n]{0,160}\]/gi;
 
 const NUMBERED: readonly KitabCorpus[] = ["bukhari", "muslim", "riyad", "bulugh"];
 

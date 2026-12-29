@@ -2,8 +2,7 @@
  * Design tokens for the shareable briefing flyer (1080×1080 PNG).
  *
  * Single source of truth for colors per deliverable kind / segment so
- * the flyer matches the on-screen card UI (BriefDeliverableCards) and
- * the brief-body section accents (BriefingNarrative).
+ * every flyer of a kind looks alike.
  *
  * The flyer is rendered via `ImageResponse` (next/og under the hood ->
  * Satori). Satori supports a SUBSET of CSS: flexbox layouts work, but
@@ -26,9 +25,7 @@ export type SegmentSlug =
   | "youth"
   | "justice";
 
-/** Per-deliverable palette. Mirrors KIND_ICON_TONE / KIND_TONE in
- *  BriefDeliverableCards.tsx so the flyer reads as a continuation of
- *  the card the user clicked. */
+/** Per-deliverable palette. */
 export const DELIVERABLE_PALETTE: Record<
   DeliverableSlug,
   {

@@ -6,6 +6,7 @@ A changed picture gets a new name: browsers keep these for a week. One line here
 |---|---|---|
 | `peta-bumi*.webp`, `peta-awan-bumi.webp`, `bumi-*.webp` | The Earth: land by day and by night, sea, clouds, the small one, and the still one in each light | NASA Blue Marble, Black Marble (public domain), calmed and cut by us |
 | `nusantara.webp` | The islands of Indonesia with their mountains in relief | ETOPO1 heights (NOAA, public domain), drawn by us |
+| `src/sky/pages/briefing/towns.json` | Where 500 towns lie on that map, for the light of a briefing's news | Places of [GeoNames](https://www.geonames.org), CC BY 4.0, reduced to names and points by us |
 | `awan-*.webp` | Clouds | Our own, computed |
 | `kitab-*.webp`, `mushaf-*.webp`, `rol-*.webp`, `lentera-*.webp`, `orbit-*.webp` | Books, mushaf, scroll, lanterns, and the objects of the home page's orbit, each in the four lights | Our own, computed |
 | `kitab-buka-*.mp4` | The kitab of the home page that opens: colour above, transparency below | Our own, computed; its page is Sahih Muslim 223 from our kitab data |

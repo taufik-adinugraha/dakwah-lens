@@ -28,7 +28,7 @@ import { briefingListedSql, isBriefingListed } from "@/lib/briefing-listing";
  * noise in the published briefing.
  *
  * Applied at every data-access boundary that returns `summary_md` /
- * `summary_md_en` so downstream renderers (BriefingNarrative,
+ * `summary_md_en` so downstream renderers (the briefing's page,
  * deliverable share pages, .md/.pdf/.txt downloads, flyer compose,
  * Mahasiswa article extract) all see clean copy.
  *
@@ -437,9 +437,7 @@ export type LatestBriefing = {
 };
 
 /** Section-4 deliverable slugs that map H3 sub-headings to URL keys.
- *  The matcher pattern is the same one used by
- *  BriefDeliverableCards.classifyHeading — kept here so both server
- *  pages (/d/{brief}/{deliverable}) and the modal card grid agree. */
+ *  Every page that takes a piece out of a briefing uses these matchers. */
 /** NOTE: literal-keyed (`satisfies`, not `Record<string,…>`) so that
  *  `keyof typeof DELIVERABLE_HEADING_PATTERNS` is the exact slug union —
  *  any `Record<DeliverableSlug, …>` map elsewhere then FAILS TO COMPILE
@@ -1272,3 +1270,36 @@ export async function getBriefingNavigation(
   };
 }
 
+/** One week of a theme as its own briefing counted it (`totals` and `sentiment` of headline_stats). */
+export type BriefingWeek = { periodStart: Date; periodEnd: Date; headlineStats: unknown };
+
+/** Until then another model judged the tone of the posts; its shares can't stand beside today's. */
+const TONES_COMPARE_FROM = "2026-11-05";
+
+/** The last weeks of a theme up to a briefing, the newest first, one for each day a briefing was made. */
+export async function getBriefingWeeks(group: string, until: Date, weeks = 7): Promise<BriefingWeek[]> {
+  const rows = (await db.execute(sql`
+    SELECT * FROM (
+      SELECT DISTINCT ON ((generated_at AT TIME ZONE 'Asia/Jakarta')::date)
+        period_start AS "periodStart",
+        period_end AS "periodEnd",
+        jsonb_build_object(
+          'totals', headline_stats->'totals',
+          'sentiment', headline_stats->'sentiment'
+        ) AS "headlineStats"
+      FROM briefings
+      WHERE theme_group = ${group}
+        AND occasion_slug IS NULL
+        AND generated_at >= ${TONES_COMPARE_FROM}::date
+        AND generated_at <= ${until.toISOString()}::timestamptz
+      ORDER BY (generated_at AT TIME ZONE 'Asia/Jakarta')::date DESC, generated_at DESC
+    ) AS weeks
+    ORDER BY "periodEnd" DESC
+    LIMIT ${weeks}
+  `)) as unknown as Array<{ periodStart: Date | string; periodEnd: Date | string; headlineStats: unknown }>;
+  return rows.map((row) => ({
+    periodStart: new Date(row.periodStart),
+    periodEnd: new Date(row.periodEnd),
+    headlineStats: row.headlineStats,
+  }));
+}
