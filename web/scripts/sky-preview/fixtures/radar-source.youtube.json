@@ -1,0 +1,741 @@
+{
+ "page": "radar-source",
+ "path": "/radar/youtube",
+ "props": {
+  "platform": "youtube",
+  "paused": false,
+  "scope": "all",
+  "region": null,
+  "empty": null,
+  "total": 9208,
+  "authors": 4145,
+  "tone": [
+   712,
+   3955,
+   1648
+  ],
+  "outlets": [
+   {
+    "name": "METRO TV",
+    "count": 215
+   },
+   {
+    "name": "tvOneNews",
+    "count": 170
+   },
+   {
+    "name": "Tribunnews",
+    "count": 140
+   },
+   {
+    "name": "Kompas.com",
+    "count": 140
+   },
+   {
+    "name": "KOMPASTV",
+    "count": 135
+   },
+   {
+    "name": "Official iNews",
+    "count": 111
+   },
+   {
+    "name": "SINDOnews",
+    "count": 89
+   },
+   {
+    "name": "BeritaSatu",
+    "count": 76
+   }
+  ],
+  "topics": [
+   {
+    "name": "Kematian Bos Showroom di Depok dan Tuntutan Autopsi Ulang",
+    "count": 146,
+    "days": [
+     16,
+     64,
+     27,
+     21,
+     14,
+     4
+    ]
+   },
+   {
+    "name": "Peringatan 22 Tahun Tsunami Aceh",
+    "count": 128,
+    "days": [
+     2,
+     10,
+     18,
+     36,
+     60,
+     2
+    ]
+   },
+   {
+    "name": "Lingkungan, Cuaca, dan Bencana",
+    "count": 122,
+    "days": [
+     4,
+     21,
+     55,
+     3,
+     6,
+     33
+    ]
+   },
+   {
+    "name": "Hukum dan Kriminalitas",
+    "count": 121,
+    "days": [
+     22,
+     42,
+     27,
+     25,
+     2,
+     3
+    ]
+   },
+   {
+    "name": "Longsor Wisata Pandan View Mandeh Pesisir Selatan",
+    "count": 118,
+    "days": [
+     0,
+     5,
+     0,
+     26,
+     79,
+     8
+    ]
+   },
+   {
+    "name": "Sidang Tertutup Kasus Kematian Siswi SMAN 7 Malang di PN Surabaya",
+    "count": 106,
+    "days": [
+     31,
+     53,
+     15,
+     7,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "Ekonomi dan Bisnis",
+    "count": 86,
+    "days": [
+     22,
+     17,
+     17,
+     15,
+     8,
+     7
+    ]
+   },
+   {
+    "name": "Konser BTS Arirang di GBK dan Penipuan Tiket",
+    "count": 85,
+    "days": [
+     0,
+     6,
+     10,
+     23,
+     36,
+     10
+    ]
+   },
+   {
+    "name": "Pemerintahan dan Kebijakan",
+    "count": 82,
+    "days": [
+     11,
+     50,
+     8,
+     2,
+     7,
+     4
+    ]
+   },
+   {
+    "name": "Konflik Iran, Israel, dan AS",
+    "count": 82,
+    "days": [
+     11,
+     25,
+     11,
+     20,
+     11,
+     4
+    ]
+   },
+   {
+    "name": "Arus Mudik dan Pengamanan Libur Nataru 2026/2027",
+    "count": 76,
+    "days": [
+     11,
+     17,
+     40,
+     1,
+     2,
+     5
+    ]
+   },
+   {
+    "name": "Perayaan Natal 2026",
+    "count": 72,
+    "days": [
+     18,
+     4,
+     39,
+     11,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "Sosial dan Keluarga",
+    "count": 31,
+    "days": [
+     19,
+     11,
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "name": "Konflik dan Geopolitik",
+    "count": 24,
+    "days": [
+     1,
+     5,
+     11,
+     6,
+     1,
+     0
+    ]
+   },
+   {
+    "name": "Teknologi dan Siber",
+    "count": 24,
+    "days": [
+     1,
+     8,
+     7,
+     4,
+     4,
+     0
+    ]
+   },
+   {
+    "name": "Kesehatan",
+    "count": 21,
+    "days": [
+     2,
+     12,
+     6,
+     0,
+     0,
+     1
+    ]
+   },
+   {
+    "name": "Kehidupan Beragama dan Toleransi",
+    "count": 11,
+    "days": [
+     0,
+     4,
+     2,
+     3,
+     0,
+     2
+    ]
+   },
+   {
+    "name": "Pekerja dan Pertanian Rakyat",
+    "count": 5,
+    "days": [
+     0,
+     4,
+     1,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "Politik, Partai, dan Pemilu",
+    "count": 5,
+    "days": [
+     0,
+     3,
+     1,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "Olahraga",
+    "count": 1,
+    "days": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   {
+    "name": "Pendidikan dan SDM",
+    "count": 1,
+    "days": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "days": [
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-26",
+   "2026-12-27"
+  ],
+  "regions": [],
+  "reach": [
+   {
+    "name": "Hukum & Keadilan",
+    "slug": "hukum-keadilan",
+    "value": 43100000,
+    "percent": -25
+   },
+   {
+    "name": "Lingkungan & Bencana",
+    "slug": "lingkungan-bencana",
+    "value": 6800000,
+    "percent": -53
+   },
+   {
+    "name": "Pemerintahan & Kebijakan",
+    "slug": "pemerintahan-kebijakan",
+    "value": 25200000,
+    "percent": -44
+   },
+   {
+    "name": "Ekonomi & Bisnis",
+    "slug": "ekonomi-bisnis",
+    "value": 7000000,
+    "percent": -16
+   },
+   {
+    "name": "Konflik & Geopolitik",
+    "slug": "konflik-geopolitik",
+    "value": 9200000,
+    "percent": 15
+   },
+   {
+    "name": "Kesehatan & Kehidupan",
+    "slug": "kesehatan-kehidupan",
+    "value": 3000000,
+    "percent": 70
+   },
+   {
+    "name": "Pendidikan & SDM",
+    "slug": "pendidikan-sdm",
+    "value": 1100000,
+    "percent": 241
+   },
+   {
+    "name": "Pekerja & Pertanian Rakyat",
+    "slug": "pekerja-pertanian-rakyat",
+    "value": 837500,
+    "percent": 10
+   },
+   {
+    "name": "Sosial & Keluarga",
+    "slug": "sosial-keluarga",
+    "value": 1100000,
+    "percent": 17
+   },
+   {
+    "name": "Aqidah & Ibadah",
+    "slug": "aqidah-ibadah",
+    "value": 3000000,
+    "percent": -74
+   },
+   {
+    "name": "Inspirasi & Kisah Pribadi",
+    "slug": "inspirasi-kisah-pribadi",
+    "value": 6900000,
+    "percent": 307
+   },
+   {
+    "name": "Teknologi & AI",
+    "slug": "teknologi-ai",
+    "value": 2100000,
+    "percent": 162
+   },
+   {
+    "name": "Toleransi & Lintas-Iman",
+    "slug": "toleransi-lintas-iman",
+    "value": 315400,
+    "percent": 512
+   },
+   {
+    "name": "Patologi Sosial Digital",
+    "slug": "patologi-sosial-digital",
+    "value": 7900,
+    "percent": -99
+   }
+  ],
+  "reachUnit": "views",
+  "rising": [
+   {
+    "title": "Tiket Konser BTS Dia Asli, tapi Sudah Diambil Orang Lain",
+    "channel": "Isi Otak",
+    "url": "https://www.youtube.com/watch?v=rx71ENOoip0",
+    "video": "rx71ENOoip0",
+    "views": 182700,
+    "all": 189300,
+    "share": 96,
+    "likes": null,
+    "comments": null
+   },
+   {
+    "title": "Sisa 8 Hari Lagi Daftar Bansos Digital Melalui Perlinsos | Cek Caranya",
+    "channel": "Budi Sometimes",
+    "url": "https://www.youtube.com/watch?v=qR0u-RmN7nI",
+    "video": "qR0u-RmN7nI",
+    "views": 97700,
+    "all": 103600,
+    "share": 94,
+    "likes": null,
+    "comments": null
+   },
+   {
+    "title": "Orang Ini Pakein Tiket Konser BTS Orang Lain",
+    "channel": "Animelorian",
+    "url": "https://www.youtube.com/watch?v=z8YzbDUx3Sk",
+    "video": "z8YzbDUx3Sk",
+    "views": 97100,
+    "all": 3100000,
+    "share": 3,
+    "likes": null,
+    "comments": null
+   },
+   {
+    "title": "Bansos Seumur Hidup untuk Lansia & Disabilitas, Setuju atau Tidak Setuju?",
+    "channel": "Abdullah Igo",
+    "url": "https://www.youtube.com/watch?v=6vvnt9Vwhog",
+    "video": "6vvnt9Vwhog",
+    "views": 92700,
+    "all": 94400,
+    "share": 98,
+    "likes": null,
+    "comments": null
+   },
+   {
+    "title": "Bansos Berubah Mulai 2027! Perlinsos Digital Ditargetkan Berjalan April | ASTA CITA 08",
+    "channel": "ntvnewsdotid",
+    "url": "https://www.youtube.com/watch?v=4pHSRkqGq0w",
+    "video": "4pHSRkqGq0w",
+    "views": 75700,
+    "all": 87000,
+    "share": 87,
+    "likes": null,
+    "comments": null
+   },
+   {
+    "title": "Maaf Ya, Jangan Kaget! Ciri Pemilik KK & KTP Ini Tidak Dapat Bansos Mulai 1 Januari 2027",
+    "channel": "INFO BANSOS",
+    "url": "https://www.youtube.com/watch?v=neCV1DMs8YY",
+    "video": "neCV1DMs8YY",
+    "views": 43900,
+    "all": 55600,
+    "share": 79,
+    "likes": null,
+    "comments": null
+   },
+   {
+    "title": "Update Perang Timur Tengah: Iran Siapkan Cara Kasar Lawan Kepungan AS, Prancis Jebol Blokade Israel",
+    "channel": "Tribun Video",
+    "url": "https://www.youtube.com/watch?v=eU90vMd4vAg",
+    "video": "eU90vMd4vAg",
+    "views": 19400,
+    "all": 79100,
+    "share": 24,
+    "likes": null,
+    "comments": null
+   },
+   {
+    "title": "MUI PERLU TEGAS KATAKAN TAK ADA PENGHARAMAN SELAMAT NATAL DALAM ISLAM I Logika Ade Armando",
+    "channel": "COKRO TV",
+    "url": "https://www.youtube.com/watch?v=SHl_WuvEAkg",
+    "video": "SHl_WuvEAkg",
+    "views": 17600,
+    "all": 36500,
+    "share": 48,
+    "likes": null,
+    "comments": null
+   },
+   {
+    "title": "KABAR TERBARU BANSOS TAHUN 2027, KPM INI AKAN DAPAT BANSOS SELAMANYA",
+    "channel": "CEK BANSOS",
+    "url": "https://www.youtube.com/watch?v=dm4VuAAXwQo",
+    "video": "dm4VuAAXwQo",
+    "views": 17200,
+    "all": 29500,
+    "share": 58,
+    "likes": null,
+    "comments": null
+   },
+   {
+    "title": "Penipu Tiket BTS Dikerumuni ARMY hingga Ditangkap Polisi | iNews Terkini",
+    "channel": "Official iNews",
+    "url": "https://www.youtube.com/watch?v=E3OjuPiZGgE",
+    "video": "E3OjuPiZGgE",
+    "views": 10600,
+    "all": 12200,
+    "share": 87,
+    "likes": null,
+    "comments": null
+   }
+  ],
+  "watched": [
+   {
+    "title": "PULAU - KHW PART 402 - SUMATERA UTARA",
+    "channel": "Nadia Omara",
+    "url": "https://www.youtube.com/watch?v=CJy7n5zOCd0",
+    "video": "CJy7n5zOCd0",
+    "views": 15200000,
+    "all": null,
+    "share": null,
+    "likes": 306100,
+    "comments": 19200
+   },
+   {
+    "title": "PESIKOPET PART 11 - Dhot Design",
+    "channel": "Dhot Design",
+    "url": "https://www.youtube.com/watch?v=JUcIAqzc2xs",
+    "video": "JUcIAqzc2xs",
+    "views": 10500000,
+    "all": null,
+    "share": null,
+    "likes": 321100,
+    "comments": 48900
+   },
+   {
+    "title": "TUSUK KONDE PART 9 - @babplayanimasi",
+    "channel": "Dhot Design",
+    "url": "https://www.youtube.com/watch?v=SZjTDovTJHw",
+    "video": "SZjTDovTJHw",
+    "views": 10400000,
+    "all": null,
+    "share": null,
+    "likes": 266100,
+    "comments": 17100
+   },
+   {
+    "title": "Mimpi Buruk Kemarin PART 13 (TAMAT) - Dhot Design",
+    "channel": "Dhot Design",
+    "url": "https://www.youtube.com/watch?v=aBVbt_xYj6g",
+    "video": "aBVbt_xYj6g",
+    "views": 9600000,
+    "all": null,
+    "share": null,
+    "likes": 240400,
+    "comments": 29700
+   },
+   {
+    "title": "PESIKOPET PART 1 - Dhot Design",
+    "channel": "Dhot Design",
+    "url": "https://www.youtube.com/watch?v=K1albwnhi-g",
+    "video": "K1albwnhi-g",
+    "views": 8199999.999999999,
+    "all": null,
+    "share": null,
+    "likes": 235100,
+    "comments": 19400
+   },
+   {
+    "title": "Tuan Rungkad PART 14 (TAMAT) - Dhot Design",
+    "channel": "Dhot Design",
+    "url": "https://www.youtube.com/watch?v=FlBfB-I6VPo",
+    "video": "FlBfB-I6VPo",
+    "views": 7900000,
+    "all": null,
+    "share": null,
+    "likes": 223900,
+    "comments": 16700
+   },
+   {
+    "title": "PIHAK RUBEN JELASKAN SEMUANYA....",
+    "channel": "CURHAT BANG Denny Sumargo",
+    "url": "https://www.youtube.com/watch?v=GSsm9_sk_YE",
+    "video": "GSsm9_sk_YE",
+    "views": 6300000,
+    "all": null,
+    "share": null,
+    "likes": 96900,
+    "comments": 42900
+   },
+   {
+    "title": "SARWENDAH CERITAKAN VERSINYA…",
+    "channel": "CURHAT BANG Denny Sumargo",
+    "url": "https://www.youtube.com/watch?v=-xTZ9BK-Vy8",
+    "video": "-xTZ9BK-Vy8",
+    "views": 6100000,
+    "all": null,
+    "share": null,
+    "likes": 73100,
+    "comments": 111300
+   },
+   {
+    "title": "KALAU GUE SUDAH BEGINI, INI SUDAH FATAL‼️ - RUBEN ONSU",
+    "channel": "Deddy Corbuzier",
+    "url": "https://www.youtube.com/watch?v=p0mFvSNWLhU",
+    "video": "p0mFvSNWLhU",
+    "views": 5900000,
+    "all": null,
+    "share": null,
+    "likes": 173900,
+    "comments": 24800
+   },
+   {
+    "title": "B1*D^B!! SALAH SATU PENYIKS*^N TERSAAAADD….IS TERHADAP WANITA‼️",
+    "channel": "CURHAT BANG Denny Sumargo",
+    "url": "https://www.youtube.com/watch?v=1p4fAaUEpqI",
+    "video": "1p4fAaUEpqI",
+    "views": 5500000,
+    "all": null,
+    "share": null,
+    "likes": 133500,
+    "comments": 35600
+   }
+  ],
+  "engaged": [],
+  "stories": [
+   {
+    "title": "22 Tahun Tsunami Aceh: Doa yang Diajarkan Nabi Saat Musibah #shorts",
+    "author": "Belajar Sejarah Islam",
+    "url": "https://www.youtube.com/watch?v=gISGJ36MfOQ",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 80
+   },
+   {
+    "title": "22 Tahun Tsunami Aceh 🤲 5 Hikmah di Balik Musibah #dakwah",
+    "author": "Andrisman Satria",
+    "url": "https://www.youtube.com/watch?v=J3eUTapCOBo",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 85
+   },
+   {
+    "title": "22 Tahun Tsunami Aceh, Refleksi Musibah Untuk Merawat Iman dan Perdamaian",
+    "author": "Puja TV Official",
+    "url": "https://www.youtube.com/watch?v=nnEC-QmfSro",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 80
+   },
+   {
+    "title": "Tetangga Saya LDII, Harus Bagaimana? Pesan MUI yang Terlewat | Drone Emprit",
+    "author": "Narasi Drone Emprit",
+    "url": "https://www.youtube.com/watch?v=Mb9SyONyJio",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 72
+   },
+   {
+    "title": "Abi Muhammad Sufi Paloh Gadeng | Tausiah Mengenang 22 Tahun Tsunami Aceh",
+    "author": "Zulfikri ID",
+    "url": "https://www.youtube.com/watch?v=sXPv0k2ymt0",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 80
+   },
+   {
+    "title": "Saran Untuk LDII Setelah Mendapat Fatwa Sesat MUI",
+    "author": "Kawan Hijrah LDII",
+    "url": "https://www.youtube.com/watch?v=JO3UJeXRGEs",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 65
+   },
+   {
+    "title": "Ketua MPU Aceh Ajak Masyarakat Jadikan 22 Tahun Tsunami Aceh Momentum Muhasabah",
+    "author": "Serambinews",
+    "url": "https://www.youtube.com/watch?v=dDdoyfBNt1c",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 75
+   },
+   {
+    "title": "[LIVE] Kajian Maghrib | \"Mengenang 22 Tahun Tsunami Aceh\" | Ustadz Dr. Amri Fatmi, Lc., M.A.",
+    "author": "Masjid Oman Al-Makmur",
+    "url": "https://www.youtube.com/watch?v=cnXtfm4KK5U",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 80
+   },
+   {
+    "title": "Refleksi 22 Tahun Tsunami Aceh || Syafril Lubis dan Agus Susilo",
+    "author": "Rasil TV",
+    "url": "https://www.youtube.com/watch?v=YevhESBJ__8",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 70
+   },
+   {
+    "title": "Aceh Peringati 22 Tahun Tsunami dengan Zikir dan Doa [Top News]",
+    "author": "METRO TV",
+    "url": "https://www.youtube.com/watch?v=sL3UFlEq91Y",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 70
+   },
+   {
+    "title": "Mengapa MUI Mengeluarkan Fatwa Sesat kepada LDII? Ini Isi Dokumennya | Drone Emprit",
+    "author": "Narasi Drone Emprit",
+    "url": "https://www.youtube.com/watch?v=vmYXlJ6LR1w",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 65
+   },
+   {
+    "title": "Rutin Ziarah usai 22 Tahun Tsunami, Doakan 4 Anaknya yang Hilang dan Jasadnya Tak Pernah Diketahui",
+    "author": "kumparan",
+    "url": "https://www.youtube.com/watch?v=GDC4KWEr_tA",
+    "tone": "negative",
+    "theme": "Inspirasi & Kisah Pribadi",
+    "match": 70
+   },
+   {
+    "title": "Peringatan 22 Tahun Gempa Bumi dan Tsunami Aceh [Metro Hari Ini]",
+    "author": "METRO TV",
+    "url": "https://www.youtube.com/watch?v=0Wt5vORaPsU",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 70
+   }
+  ],
+  "storyCounts": {
+   "all": 300,
+   "positive": 75,
+   "neutral": 106,
+   "negative": 119
+  },
+  "toneFilter": null,
+  "allStories": false
+ }
+}

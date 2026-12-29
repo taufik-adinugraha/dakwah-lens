@@ -1,0 +1,36 @@
+{
+ "page": "radar-source",
+ "path": "/radar/facebook",
+ "props": {
+  "platform": "facebook",
+  "paused": true,
+  "scope": "all",
+  "region": null,
+  "empty": "paused",
+  "total": 0,
+  "authors": 0,
+  "tone": [
+   0,
+   0,
+   0
+  ],
+  "outlets": [],
+  "topics": [],
+  "days": [],
+  "regions": [],
+  "reach": [],
+  "reachUnit": "posts",
+  "rising": [],
+  "watched": [],
+  "engaged": [],
+  "stories": [],
+  "storyCounts": {
+   "all": 0,
+   "positive": 0,
+   "neutral": 0,
+   "negative": 0
+  },
+  "toneFilter": null,
+  "allStories": true
+ }
+}

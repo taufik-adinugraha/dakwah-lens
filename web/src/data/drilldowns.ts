@@ -1,6 +1,6 @@
 /**
  * The platforms that have a page of their own under /radar/<platform>: where
- * each page takes its words from and how many stories it lists.
+ * each page takes its words from.
  *
  * Until 2026-12-28 this file also held example clusters, topics and outlets
  * with invented figures; a platform or region without posts showed them under
@@ -24,17 +24,15 @@ export type DrilldownConfig = {
     | "X"
     | "Instagram"
     | "Facebook";
-  /** Number of stories rendered in the "Top stories" section. */
-  storyCount: number;
 };
 
 export const DRILLDOWN_CONFIGS: Record<PlatformKey, DrilldownConfig> = {
-  mainstream: { namespace: "Mainstream", storyCount: 6 },
-  youtube: { namespace: "Youtube", storyCount: 5 },
-  tiktok: { namespace: "Tiktok", storyCount: 5 },
-  x: { namespace: "X", storyCount: 5 },
-  instagram: { namespace: "Instagram", storyCount: 5 },
-  facebook: { namespace: "Facebook", storyCount: 5 },
+  mainstream: { namespace: "Mainstream" },
+  youtube: { namespace: "Youtube" },
+  tiktok: { namespace: "Tiktok" },
+  x: { namespace: "X" },
+  instagram: { namespace: "Instagram" },
+  facebook: { namespace: "Facebook" },
 };
 
 export const PLATFORM_SLUGS: readonly PlatformKey[] = [

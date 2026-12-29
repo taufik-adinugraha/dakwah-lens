@@ -50,7 +50,6 @@ export function start(W) {
     const cv = $("canvas", wadah),
       slot = $$(o.slot, wadah),
       bn = slot.map((s) => $("b", s)),
-      n = slot.length,
       P = BT.panggung(cv, {
         mata: (w, h) => (o.rebah || hp() ? [0.62, 1 + 560 / h] : [0.5, 1.16]),
         jauh: () => (o.rebah || hp() ? 4200 : 1050),

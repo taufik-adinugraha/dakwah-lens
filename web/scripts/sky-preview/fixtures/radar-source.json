@@ -1,0 +1,617 @@
+{
+ "page": "radar-source",
+ "path": "/radar/mainstream",
+ "props": {
+  "platform": "mainstream",
+  "paused": false,
+  "scope": "all",
+  "region": null,
+  "empty": null,
+  "total": 9968,
+  "authors": 27,
+  "tone": [
+   1871,
+   6395,
+   1557
+  ],
+  "outlets": [
+   {
+    "name": "Republika",
+    "count": 642
+   },
+   {
+    "name": "Tribunnews",
+    "count": 612
+   },
+   {
+    "name": "Okezone",
+    "count": 589
+   },
+   {
+    "name": "RRI",
+    "count": 564
+   },
+   {
+    "name": "Antara",
+    "count": 546
+   },
+   {
+    "name": "Detik",
+    "count": 522
+   },
+   {
+    "name": "Tribun Aceh",
+    "count": 410
+   },
+   {
+    "name": "Banjarmasin Post",
+    "count": 410
+   },
+   {
+    "name": "Pos Kupang",
+    "count": 408
+   },
+   {
+    "name": "Tribun Kaltim",
+    "count": 407
+   },
+   {
+    "name": "Tribun Sumut",
+    "count": 402
+   },
+   {
+    "name": "CNBC Indonesia",
+    "count": 396
+   }
+  ],
+  "topics": [
+   {
+    "name": "Perayaan Natal 2026",
+    "count": 477,
+    "days": [
+     19,
+     38,
+     157,
+     183,
+     40,
+     40
+    ]
+   },
+   {
+    "name": "Arus Mudik dan Pengamanan Libur Nataru 2026/2027",
+    "count": 377,
+    "days": [
+     34,
+     56,
+     76,
+     62,
+     52,
+     97
+    ]
+   },
+   {
+    "name": "Lingkungan, Cuaca, dan Bencana",
+    "count": 352,
+    "days": [
+     32,
+     42,
+     46,
+     84,
+     56,
+     92
+    ]
+   },
+   {
+    "name": "Pemerintahan dan Kebijakan",
+    "count": 348,
+    "days": [
+     57,
+     72,
+     61,
+     40,
+     64,
+     54
+    ]
+   },
+   {
+    "name": "Hukum dan Kriminalitas",
+    "count": 342,
+    "days": [
+     53,
+     48,
+     57,
+     50,
+     51,
+     83
+    ]
+   },
+   {
+    "name": "Ekonomi dan Bisnis",
+    "count": 192,
+    "days": [
+     21,
+     42,
+     30,
+     25,
+     24,
+     50
+    ]
+   },
+   {
+    "name": "Konser BTS Arirang di GBK dan Penipuan Tiket",
+    "count": 132,
+    "days": [
+     1,
+     2,
+     1,
+     17,
+     53,
+     58
+    ]
+   },
+   {
+    "name": "Olahraga",
+    "count": 128,
+    "days": [
+     16,
+     11,
+     5,
+     16,
+     38,
+     42
+    ]
+   },
+   {
+    "name": "Kesehatan",
+    "count": 79,
+    "days": [
+     8,
+     19,
+     13,
+     16,
+     12,
+     11
+    ]
+   },
+   {
+    "name": "Pekerja dan Pertanian Rakyat",
+    "count": 71,
+    "days": [
+     10,
+     12,
+     6,
+     17,
+     9,
+     17
+    ]
+   },
+   {
+    "name": "Kematian Bos Showroom di Depok dan Tuntutan Autopsi Ulang",
+    "count": 69,
+    "days": [
+     7,
+     24,
+     9,
+     6,
+     13,
+     10
+    ]
+   },
+   {
+    "name": "Peringatan 22 Tahun Tsunami Aceh",
+    "count": 67,
+    "days": [
+     2,
+     6,
+     7,
+     11,
+     23,
+     18
+    ]
+   },
+   {
+    "name": "Longsor Wisata Pandan View Mandeh Pesisir Selatan",
+    "count": 55,
+    "days": [
+     1,
+     6,
+     4,
+     12,
+     16,
+     16
+    ]
+   },
+   {
+    "name": "Pendidikan dan SDM",
+    "count": 54,
+    "days": [
+     5,
+     17,
+     2,
+     11,
+     9,
+     10
+    ]
+   },
+   {
+    "name": "Kehidupan Beragama dan Toleransi",
+    "count": 53,
+    "days": [
+     2,
+     4,
+     11,
+     5,
+     13,
+     18
+    ]
+   },
+   {
+    "name": "Sidang Tertutup Kasus Kematian Siswi SMAN 7 Malang di PN Surabaya",
+    "count": 51,
+    "days": [
+     9,
+     16,
+     11,
+     6,
+     4,
+     5
+    ]
+   },
+   {
+    "name": "Sosial dan Keluarga",
+    "count": 49,
+    "days": [
+     20,
+     13,
+     5,
+     5,
+     2,
+     4
+    ]
+   },
+   {
+    "name": "Politik, Partai, dan Pemilu",
+    "count": 42,
+    "days": [
+     4,
+     7,
+     11,
+     3,
+     10,
+     7
+    ]
+   },
+   {
+    "name": "Konflik dan Geopolitik",
+    "count": 41,
+    "days": [
+     1,
+     5,
+     7,
+     14,
+     7,
+     7
+    ]
+   },
+   {
+    "name": "Teknologi dan Siber",
+    "count": 36,
+    "days": [
+     1,
+     7,
+     7,
+     5,
+     12,
+     4
+    ]
+   },
+   {
+    "name": "Konflik Iran, Israel, dan AS",
+    "count": 32,
+    "days": [
+     2,
+     5,
+     1,
+     2,
+     13,
+     9
+    ]
+   }
+  ],
+  "days": [
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-26",
+   "2026-12-27"
+  ],
+  "regions": [
+   {
+    "key": "sumatera",
+    "count": 1056,
+    "tone": [
+     249,
+     594,
+     199
+    ]
+   },
+   {
+    "key": "jabodetabek",
+    "count": 314,
+    "tone": [
+     65,
+     211,
+     37
+    ]
+   },
+   {
+    "key": "jawa_barat",
+    "count": 369,
+    "tone": [
+     64,
+     252,
+     46
+    ]
+   },
+   {
+    "key": "jawa_tengah_diy",
+    "count": 732,
+    "tone": [
+     141,
+     409,
+     171
+    ]
+   },
+   {
+    "key": "jawa_timur",
+    "count": 386,
+    "tone": [
+     99,
+     201,
+     81
+    ]
+   },
+   {
+    "key": "kalimantan",
+    "count": 817,
+    "tone": [
+     138,
+     558,
+     114
+    ]
+   },
+   {
+    "key": "sulawesi",
+    "count": 712,
+    "tone": [
+     132,
+     464,
+     110
+    ]
+   },
+   {
+    "key": "indonesia_timur",
+    "count": 912,
+    "tone": [
+     113,
+     683,
+     101
+    ]
+   },
+   {
+    "key": "national",
+    "count": 4670,
+    "tone": [
+     870,
+     3023,
+     698
+    ]
+   }
+  ],
+  "reach": [
+   {
+    "name": "Hukum & Keadilan",
+    "slug": "hukum-keadilan",
+    "value": 1100,
+    "percent": -27
+   },
+   {
+    "name": "Lingkungan & Bencana",
+    "slug": "lingkungan-bencana",
+    "value": 1200,
+    "percent": -24
+   },
+   {
+    "name": "Pemerintahan & Kebijakan",
+    "slug": "pemerintahan-kebijakan",
+    "value": 1100,
+    "percent": -31
+   },
+   {
+    "name": "Ekonomi & Bisnis",
+    "slug": "ekonomi-bisnis",
+    "value": 513,
+    "percent": -33
+   },
+   {
+    "name": "Konflik & Geopolitik",
+    "slug": "konflik-geopolitik",
+    "value": 187,
+    "percent": -19
+   },
+   {
+    "name": "Kesehatan & Kehidupan",
+    "slug": "kesehatan-kehidupan",
+    "value": 178,
+    "percent": -1
+   },
+   {
+    "name": "Pendidikan & SDM",
+    "slug": "pendidikan-sdm",
+    "value": 162,
+    "percent": -55
+   },
+   {
+    "name": "Pekerja & Pertanian Rakyat",
+    "slug": "pekerja-pertanian-rakyat",
+    "value": 162,
+    "percent": -39
+   },
+   {
+    "name": "Sosial & Keluarga",
+    "slug": "sosial-keluarga",
+    "value": 135,
+    "percent": 32
+   },
+   {
+    "name": "Aqidah & Ibadah",
+    "slug": "aqidah-ibadah",
+    "value": 74,
+    "percent": 45
+   },
+   {
+    "name": "Inspirasi & Kisah Pribadi",
+    "slug": "inspirasi-kisah-pribadi",
+    "value": 59,
+    "percent": -11
+   },
+   {
+    "name": "Teknologi & AI",
+    "slug": "teknologi-ai",
+    "value": 66,
+    "percent": -28
+   },
+   {
+    "name": "Toleransi & Lintas-Iman",
+    "slug": "toleransi-lintas-iman",
+    "value": 118,
+    "percent": 337
+   },
+   {
+    "name": "Patologi Sosial Digital",
+    "slug": "patologi-sosial-digital",
+    "value": 50,
+    "percent": 39
+   }
+  ],
+  "reachUnit": "articles",
+  "rising": [],
+  "watched": [],
+  "engaged": [],
+  "stories": [
+   {
+    "title": "MUI Nyatakan Ajaran LDII Sesat dan Menyesatkan, Minta Kejagung-Polri Bertindak",
+    "author": "Tribunnews",
+    "url": "https://www.tribunnews.com/nasional/7930000/mui-nyatakan-ajaran-ldii-sesat-dan-menyesatkan-minta-kejagung-polri-bertindak",
+    "tone": "negative",
+    "theme": "Aqidah & Ibadah",
+    "match": 85
+   },
+   {
+    "title": "Setujui Proses Autopsi, Ibu Korban Dugaan Perundungan SDN Tajem Segera Datangi Mapolresta Sleman",
+    "author": "Tribun Jogja",
+    "url": "https://jogja.tribunnews.com/diy/1231428/setujui-proses-autopsi-ibu-korban-dugaan-perundungan-sdn-tajem-segera-datangi-mapolresta-sleman",
+    "tone": "negative",
+    "theme": "Sosial & Keluarga",
+    "match": 85
+   },
+   {
+    "title": "MOTIF Ayah di Deli Serdang Tega Aniaya Anaknya Pakai Batu Bata, Tes Urine Positif Narkoba",
+    "author": "Tribun Sumut",
+    "url": "https://medan.tribunnews.com/news/1825434/motif-ayah-di-deli-serdang-tega-aniaya-anaknya-pakai-batu-bata-tes-urine-positif-narkoba",
+    "tone": "positive",
+    "theme": "Hukum & Keadilan",
+    "match": 85
+   },
+   {
+    "title": "Kisah Pilu Raffasya Bocah 8 Tahun Meninggal Diduga jadi Korban Bully, Polisi Segera Lakukan Autopsi",
+    "author": "Tribun Jateng",
+    "url": "https://jateng.tribunnews.com/news/1276908/kisah-pilu-raffasya-bocah-8-tahun-meninggal-diduga-jadi-korban-bully-polisi-segera-lakukan-autopsi",
+    "tone": "negative",
+    "theme": "Hukum & Keadilan",
+    "match": 90
+   },
+   {
+    "title": "Tidak Hanya Nabi Muhammad, Nabi Musa dan Nabi Isa Juga Melaksanakan Sholat",
+    "author": "Republika",
+    "url": "https://khazanah.republika.co.id/berita/tqp3iw483/tidak-hanya-nabi-muhammad-nabi-musa-dan-nabi-isa-juga-melaksanakan-sholat",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 85
+   },
+   {
+    "title": "Hadapi Badai yang Menerjang di Laut, Sufi Ini Ingatkan tentang Kematian",
+    "author": "Republika",
+    "url": "https://khazanah.republika.co.id/berita/tqoze1483/hadapi-badai-yang-menerjang-di-laut-sufi-ini-ingatkan-tentang-kematian",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 85
+   },
+   {
+    "title": "MUI Nyatakan LDII Sesat",
+    "author": "CNN Indonesia",
+    "url": "https://www.cnnindonesia.com/nasional/20261227131948-20-1443328/mui-nyatakan-ldii-sesat",
+    "tone": "negative",
+    "theme": "Aqidah & Ibadah",
+    "match": 85
+   },
+   {
+    "title": "Zakiyuddin Minta Masjid di Medan Lebih Peduli Warga Miskin, Jangan Hanya Megah dan Kumpulkan Infak",
+    "author": "Tribun Sumut",
+    "url": "https://medan.tribunnews.com/medan-terkini/1825438/zakiyuddin-minta-masjid-di-medan-lebih-peduli-warga-miskin-jangan-hanya-megah-dan-kumpulkan-infak",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 80
+   },
+   {
+    "title": "Sejarah LDII yang Dinyatakan Sesat oleh MUI",
+    "author": "CNN Indonesia",
+    "url": "https://www.cnnindonesia.com/nasional/20261227142036-20-1443334/sejarah-ldii-yang-dinyatakan-sesat-oleh-mui",
+    "tone": "negative",
+    "theme": "Aqidah & Ibadah",
+    "match": 80
+   },
+   {
+    "title": "Pertanyaan-Pertanyaan yang akan Ditanyakan Kelak Hari Kiamat Sebagaimana Diungkap Alquran",
+    "author": "Republika",
+    "url": "https://khazanah.republika.co.id/berita/tqmvaj320/pertanyaanpertanyaan-yang-akan-ditanyakan-kelak-hari-kiamat-sebagaimana-diungkap-alquran",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 92
+   },
+   {
+    "title": "Zikir dan Doa Bergema di Masjid Raya Baiturrahman, Ketua MPU: Jauhi Kesombongan",
+    "author": "Tribun Aceh",
+    "url": "https://aceh.tribunnews.com/nanggroe/1061083/zikir-dan-doa-bergema-di-masjid-raya-baiturrahman-ketua-mpu-jauhi-kesombongan",
+    "tone": "neutral",
+    "theme": "Aqidah & Ibadah",
+    "match": 80
+   },
+   {
+    "title": "PBB Laporkan Perempuan Hamil di Yaman Terpaksa Melahirkan tanpa Bantuan Medis | LPP RRI",
+    "author": "RRI",
+    "url": "https://www.rri.co.id/internasional/3012114/pbb-laporkan-perempuan-hamil-di-yaman-terpaksa-melahirkan-tanpa-bantuan-medis",
+    "tone": "negative",
+    "theme": "Konflik & Geopolitik",
+    "match": 75
+   },
+   {
+    "title": "KSP Turun ke Sukabumi, Aduan Sertipikat Tanah hingga Pekerja 27 Tahun Tak Digaji di Riyadh Disorot",
+    "author": "Tribun Jabar",
+    "url": "https://jabar.tribunnews.com/jabar-region/1193664/ksp-turun-ke-sukabumi-aduan-sertipikat-tanah-hingga-pekerja-27-tahun-tak-digaji-di-riyadh-disorot",
+    "tone": "negative",
+    "theme": "Pekerja & Pertanian Rakyat",
+    "match": 75
+   }
+  ],
+  "storyCounts": {
+   "all": 300,
+   "positive": 101,
+   "neutral": 67,
+   "negative": 132
+  },
+  "toneFilter": null,
+  "allStories": false
+ }
+}
