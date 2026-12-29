@@ -18,6 +18,7 @@ const jsonUnder = (dir: string): string[] =>
 
 const BA = "\u0628";
 const OPEN_PAIRS = ["\u064B\u06ED", "\u064C\u06ED", "\u064D\u06E2"];
+const COPY = "ar_quran_json";
 const IQLAB_PAIRS = ["\u064B\u06E2", "\u064C\u06E2", "\u064D\u06ED"];
 
 describe("openTanwin", () => {
@@ -32,7 +33,8 @@ describe("openTanwin", () => {
     expect(openTanwin(openTanwin(BA + OPEN_PAIRS[0]))).toBe(`${BA}\u08F0`);
   });
 
-  it("repairs every passage of the inheritance pages, and changes nothing else in them", () => {
+  it("repairs every such pair of a real passage, and changes nothing else in it", () => {
+    // The inheritance records' second copy of the Qur'an text: the only file here that has the pairs.
     const before = jsonUnder("content/waris").map(plain).join("");
     const after = openTanwin(before);
     const count = (text: string, pairs: string[]) => pairs.map((p) => text.split(p).length - 1);
@@ -42,10 +44,14 @@ describe("openTanwin", () => {
     expect(count(after, ["\u08F0", "\u08F1", "\u08F2"])).toEqual(count(before, OPEN_PAIRS));
   });
 
-  it("no other text of the module has such a pair (if this fails, draw that text through openTanwin)", () => {
-    const others = [...jsonUnder("content"), ...jsonUnder("messages")].filter((f) => !f.startsWith(join("content", "waris")));
-    expect(others.length).toBeGreaterThan(100);
-    expect(others.filter((f) => { const text = plain(f); return openTanwin(text) !== text; })).toEqual([]);
+  it("no text the module draws has such a pair (if this fails, draw that text through openTanwin)", () => {
+    const files = [...jsonUnder("content"), ...jsonUnder("messages")];
+    expect(files.length).toBeGreaterThan(100);
+    // `ar_quran_json` is kept to compare with, and read by no page.
+    const drawn = (rel: string) => JSON.stringify(JSON.parse(read(rel), (key, value) => (key === COPY ? undefined : value)));
+    expect(files.filter((f) => { const text = drawn(f); return openTanwin(text) !== text; })).toEqual([]);
+    const code = (readdirSync(join(BELAJAR, "src"), { recursive: true, encoding: "utf8" }) as string[]).filter((f) => /\.tsx?$/.test(f) && !f.includes("openTanwin"));
+    expect(code.filter((f) => read(join("src", f)).includes(COPY))).toEqual([]);
   });
 
   it("is what the inheritance pages draw their Arabic through", () => {

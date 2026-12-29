@@ -11,8 +11,12 @@
  * HIGH meem, U+064D with the LOW one. They stay as they are.
  *
  * For DISPLAY only: call it where the text is drawn. What is stored, compared with a source or used as a
- * key keeps its own letters. Only the inheritance pages' passages carry such a pair (openTanwin.test.ts
- * says so if another file ever does). The code points are written as escapes on purpose.
+ * key keeps its own letters. The code points are written as escapes on purpose.
+ *
+ * A GUARD, not a repair, as of 2026-12-29: no text the module draws carries such a pair. Its Qur'an text
+ * is Tanzil's, which has the plain tanwin there; only the inheritance records' second copy
+ * (`ar_quran_json`, kept to compare, drawn nowhere) has the pairs. The inheritance pages draw their
+ * passages through it all the same, and openTanwin.test.ts fails when any other text brings one in.
  */
 const OPEN: Record<string, string> = {
   "\u064B\u06ED": "\u08F0",
