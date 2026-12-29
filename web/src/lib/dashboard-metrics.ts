@@ -100,9 +100,7 @@ export async function getTopIssues(limit = 3): Promise<TopIssue[]> {
     -- Exclude the canonical catch-all bucket "Lainnya — Tidak
     -- Terklasifikasi" and any historical variants (added 2026-06-07).
     -- With ~25% of weekly posts landing in the fallback it would
-    -- otherwise dominate the trending list AND the bar-width
-    -- normalization in TrendingTopicsList — the filtered universe
-    -- here re-normalises the bars to the actually-trending themes.
+    -- otherwise dominate the trending list and the length of its bars.
     WHERE t.label NOT ILIKE 'lainnya%'
     GROUP BY t.id, t.label, t.platform, t.keywords
     HAVING count(p.id) >= 2
@@ -599,19 +597,6 @@ export function sentimentOf(rows: WeekRow[]): SentimentBreakdown {
   };
 }
 
-export type SentimentByPlatformRow = SentimentBreakdown & { platform: string };
-
-/**
- * The same per platform, in a fixed order and including platforms without
- * posts, so the "Lihat per platform" window always has the same rows.
- */
-export function sentimentByPlatformOf(rows: WeekRow[]): SentimentByPlatformRow[] {
-  return ["mainstream", "x", "youtube", "tiktok", "instagram"].map((platform) => ({
-    platform,
-    ...sentimentOf(rows.filter((r) => r.platform === platform)),
-  }));
-}
-
 export type GroupCount = { group: string; posts: number };
 
 /**
@@ -630,20 +615,6 @@ export function groupsOf(rows: WeekRow[]): GroupCount[] {
     { group: LAINNYA_GROUP, posts: posts(LAINNYA_GROUP) },
   ];
 }
-
-export type TopicBucket = {
-  id: string;
-  label: string;
-  platform: string;
-  keywords: string[];
-  count: number;
-  pct: number;
-  /** Coarse-grained group (e.g. "Hukum & Keadilan", "Ekonomi & Bisnis").
-   *  Derived from the topic label via THEME_GROUPS regex matching.
-   *  UI can use this to render a collapsed group-first view that
-   *  expands into the fine themes. */
-  group: string;
-};
 
 /** Maps fine-grained topic labels to coarse-grained groups. Each group
  *  has 0+ regex patterns; the first match wins. Labels that match no
@@ -846,161 +817,51 @@ export const GROUP_BY_SLUG: Readonly<Record<string, string>> = Object.freeze(
 /** All 14 group labels in canonical reading order (matches THEME_GROUPS). */
 export const ALL_GROUP_LABELS: readonly string[] = THEME_GROUPS.map((tg) => tg.group);
 
-/**
- * Top N topics by post count in the last 7 days. Distinguishes from
- * `getTopIssues` (which returns 3 with full sentiment+sample details
- * for the hero cards) — this returns a leaner list of ~10 for the
- * "everything else" distribution card. No sentiment / sample posts;
- * just `(label, platform, count, pct)`.
- *
- * `pct` is share of TOTAL 7d posts (not topic-only), so reading
- * "X% of all this week's posts cluster here" is correct.
- */
-export async function getTopicDistribution7d(
-  limit = 10,
-): Promise<TopicBucket[]> {
-  // One round-trip — JOIN topics → counted posts, scalar subquery for
-  // the per-topic-classified total. The Lainnya catch-all is excluded
-  // from BOTH the result set AND the denominator since 2026-06-04:
-  // including it visually drowned out signal-bearing topics + inflated
-  // the denominator so every real topic's pct looked smaller than its
-  // share-of-conversation actually was. Posts with NULL topic_id are
-  // also excluded (they're effectively uncategorized).
-  const rows = (await db.execute(sql`
-    WITH classified AS (
-      SELECT sp.id, sp.topic_id
-      FROM social_posts sp
-      JOIN topics t ON sp.topic_id = t.id
-      WHERE sp.created_at >= ${WEEK_START}
-        AND t.label != 'Lainnya — Tidak Terklasifikasi'
-    ),
-    total AS (SELECT count(*)::int AS n FROM classified)
-    SELECT
-      t.id::text AS id,
-      t.label,
-      t.platform,
-      t.keywords AS keywords,
-      count(c.id)::int AS post_count,
-      (SELECT n FROM total) AS corpus_total
-    FROM topics t
-    LEFT JOIN classified c ON c.topic_id = t.id
-    WHERE t.label != 'Lainnya — Tidak Terklasifikasi'
-    GROUP BY t.id, t.label, t.platform, t.keywords
-    HAVING count(c.id) > 0
-    ORDER BY post_count DESC
-    LIMIT ${limit}
-  `)) as unknown as Array<{
-    id: string;
-    label: string;
-    platform: string;
-    keywords: unknown;
-    post_count: number;
-    corpus_total: number;
-  }>;
-
-  return rows.map((r) => {
-    const kw = Array.isArray(r.keywords)
-      ? (r.keywords as string[])
-      : typeof r.keywords === "string"
-        ? (JSON.parse(r.keywords) as string[])
-        : [];
-    const total = Number(r.corpus_total ?? 0);
-    const count = Number(r.post_count);
-    return {
-      id: r.id,
-      label: r.label,
-      platform: r.platform,
-      keywords: kw.slice(0, 5),
-      count,
-      pct: total > 0 ? (count / total) * 100 : 0,
-      group: classifyThemeGroup(r.label),
-    };
-  });
-}
-
-export type TopicByPlatformGroup = {
+export type TopicDayRow = {
+  topic_id: string;
   platform: string;
-  topics: Array<{
-    id: string;
-    label: string;
-    count: number;
-    pct: number;
-    /** Coarse-grained group, derived from label via THEME_GROUPS. */
-    group: string;
-  }>;
+  /** "2026-12-24": the day the post went up, in Jakarta; for a feed without dates the day it arrived. */
+  day: string;
+  sentiment: string | null;
+  posts: number;
 };
 
 /**
- * Top N topics per platform for the 7d window. Returns one entry per
- * product-supported platform in fixed order (mainstream, x, youtube,
- * tiktok, instagram) — empty `topics: []` if the platform has no
- * topics yet. `pct` is share of that platform's total topic volume
- * (so percentages sum to ~100 within each platform, not across).
- *
- * Topics are now UNIFIED (cluster_topics clusters all platforms into one
- * set, `topics.platform = "all"`), so the per-platform breakdown is
- * derived from each POST's own `social_posts.platform`: for each
- * platform, the top unified topics that have posts from it in the 7d
- * window. A topic can therefore appear under multiple platforms (e.g. a
- * theme discussed on both mainstream and YouTube).
- *
- * Used by the "topics by platform" dialog on the coverage breakdown.
+ * The week's posts per topic, platform, day and sentiment: one question to the database for the
+ * stream, the tone of a topic and the topics of each platform on /radar. Posts the clustering put
+ * nowhere ("Lainnya", or no topic yet) are not in here.
  */
-export async function getTopicsByPlatform7d(
-  perPlatform = 5,
-): Promise<TopicByPlatformGroup[]> {
-  // Lainnya catch-all excluded from both the result set AND the
-  // platform_total denominator (since 2026-06-04) so per-topic
-  // percentages represent share-of-classified-content, not share-of-
-  // all-content (which Lainnya would skew downward).
+export async function readTopicWeek(): Promise<TopicDayRow[]> {
   const rows = (await db.execute(sql`
-    SELECT platform, id, label, post_count, platform_total
-    FROM (
-      SELECT
-        sp.platform AS platform,
-        t.id::text AS id,
-        t.label AS label,
-        count(sp.id) AS post_count,
-        SUM(count(sp.id)) OVER (PARTITION BY sp.platform) AS platform_total,
-        row_number() OVER (
-          PARTITION BY sp.platform ORDER BY count(sp.id) DESC
-        ) AS rn
-      FROM topics t
-      JOIN social_posts sp
-        ON sp.topic_id = t.id
-       AND sp.created_at >= ${WEEK_START}
-      WHERE t.label != 'Lainnya — Tidak Terklasifikasi'
-      GROUP BY sp.platform, t.id, t.label
-    ) ranked
-    WHERE rn <= ${perPlatform}
-    ORDER BY platform, post_count DESC
-  `)) as unknown as Array<{
-    platform: string;
-    id: string;
-    label: string;
-    post_count: number;
-    platform_total: number;
-  }>;
+    SELECT
+      sp.topic_id::text AS topic_id,
+      sp.platform,
+      to_char(COALESCE(sp.posted_at, sp.created_at) AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD') AS day,
+      sp.sentiment_label AS sentiment,
+      count(*)::int AS posts
+    FROM social_posts sp
+    JOIN topics t ON t.id = sp.topic_id
+    WHERE sp.created_at >= ${WEEK_START}
+      AND t.label NOT ILIKE 'lainnya%'
+    GROUP BY 1, 2, 3, 4
+  `)) as unknown as TopicDayRow[];
+  return [...rows].map((r) => ({ ...r, posts: Number(r.posts) }));
+}
 
-  const byPlatform = new Map<string, TopicByPlatformGroup["topics"]>();
-  for (const r of rows) {
-    const total = Number(r.platform_total ?? 0);
-    const count = Number(r.post_count);
-    const entry = {
-      id: r.id,
-      label: r.label,
-      count,
-      pct: total > 0 ? (count / total) * 100 : 0,
-      group: classifyThemeGroup(r.label),
-    };
-    const list = byPlatform.get(r.platform) ?? [];
-    list.push(entry);
-    byPlatform.set(r.platform, list);
-  }
+export type RegionWeekRow = {
+  /** null = a national outlet */
+  region: string | null;
+  sentiment: string | null;
+  posts: number;
+};
 
-  const ORDER = ["mainstream", "x", "youtube", "tiktok", "instagram"];
-  return ORDER.map((platform) => ({
-    platform,
-    topics: byPlatform.get(platform) ?? [],
-  }));
+/** The week's news per region and sentiment, for the map on /radar/mainstream. */
+export async function readRegionWeek(): Promise<RegionWeekRow[]> {
+  const rows = (await db.execute(sql`
+    SELECT region, sentiment_label AS sentiment, count(*)::int AS posts
+    FROM social_posts
+    WHERE platform = 'mainstream' AND created_at >= ${WEEK_START}
+    GROUP BY 1, 2
+  `)) as unknown as RegionWeekRow[];
+  return [...rows].map((r) => ({ ...r, posts: Number(r.posts) }));
 }
