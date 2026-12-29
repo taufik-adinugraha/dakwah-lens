@@ -38,7 +38,7 @@ export function sectionTitle(heading: string): string | null {
 }
 
 /** Share of letters that are Arabic script (0..1). */
-function arabicShare(s: string): number {
+export function arabicShare(s: string): number {
   const letters = s.replace(/[\s\d\p{P}\p{S}]/gu, "");
   if (!letters) return 0;
   return (letters.match(ARABIC_CHAR) ?? []).length / letters.length;
@@ -107,13 +107,13 @@ const FORMULAIC =
 
 // A sentence that only introduces a quotation ("… Allah berfirman:",
 // "… Allah Ta'ala berfirman,").
-const QUOTE_INTRO =
+export const QUOTE_INTRO =
   /(?::|\b(?:berfirman|bersabda|berkata|bersyair|berdoa)\s*,?)\s*$/i;
 
 /** A citation of one of the retrieved corpora (the Qur'an and the kitab
  *  whitelist), as the composers print it. Anything else in bold — a
  *  "Khutbah Kedua" label, a step lead — is not a citation. */
-const CITATION =
+export const CITATION =
   /^(?:QS\.|Sahih\s|Riyad\s|Bulugh\s|Tafsir\s|Adab\s+al-|Bidayatul\s|Fath\s+al-|Ash-Shama|Nashaihul\s|['’]Aqidat\s|Thalathat\s|Al-Bidayah\s)/;
 
 /** First paragraph that reads as the section's own message: not a
@@ -149,14 +149,14 @@ export function leadParagraph(
 
 // Harakat, Qur'anic marks and tatweel, then the alef/ya variants — so a
 // formula matches however it was voweled ("لِيْ" / "لي", "اللّٰهُ" / "الله").
-function foldArabic(s: string): string {
+export function foldArabic(s: string): string {
   return s
     .replace(/[ً-ٰٟۖ-ۭـ]/g, "")
     .replace(/[أإآٱ]/g, "ا")
     .replace(/ى/g, "ي");
 }
 
-const CLOSING_FORMULA = /بارك\s*الله\s*لي\s*ولكم|اقول\s*قولي\s*هذا/;
+export const CLOSING_FORMULA = /بارك\s*الله\s*لي\s*ولكم|اقول\s*قولي\s*هذا/;
 
 /** A paragraph about the week, preferred over the first eligible one when
  *  summarising a khutbah: a khutbah's first paragraphs are takwa reminders
@@ -394,7 +394,7 @@ const PETITION =
 const REPORTS =
   /\b(?:berfirman|firman|bersabda|sabda|berkata|mengabadikan|diabadikan|mengisahkan|menceritakan)\b/i;
 
-function introducesDua(sentence: string): boolean {
+export function introducesDua(sentence: string): boolean {
   return PETITION.test(sentence) || (DUA_WORD.test(sentence) && !REPORTS.test(sentence));
 }
 
@@ -404,14 +404,14 @@ function introducesDua(sentence: string): boolean {
 const DUA_ARABIC_FOLDED = /^(?:اللهم|ربنا|الهي)/;
 const RABBI = /^رَ?ب(?:ِّ|ِّ)/;
 
-function opensAsDua(arabic: string): boolean {
+export function opensAsDua(arabic: string): boolean {
   const raw = arabic.replace(/ـ/g, "").replace(/^[^ء-ي]+/, "");
   return DUA_ARABIC_FOLDED.test(foldArabic(raw)) || RABBI.test(raw);
 }
 
 /** The last sentence of a block, without splitting at the "QS." / "HR."
  *  / "No." abbreviations ("… dalam QS. Ash-Shu'araa: 169:"). */
-function lastSentence(text: string): string {
+export function lastSentence(text: string): string {
   const parts = stripInlineMarkdown(text)
     .replace(/\b(QS|HR|No|no|Hlm|hlm)\.(?=\s)/g, "$1․")
     .split(/[.!?]["”’)]*\s+/);

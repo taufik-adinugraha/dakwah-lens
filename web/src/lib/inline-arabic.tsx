@@ -108,30 +108,39 @@ export function wrapInlineArabic(children: ReactNode): ReactNode {
   });
 }
 
-function splitArabicRuns(text: string, baseKey: string | number): ReactNode {
-  const parts: ReactNode[] = [];
+/** The pieces of a text, Arabic and not, in their order. A run with fewer than `least` Arabic signs stays
+ *  with its neighbours. */
+export function arabicRuns(text: string, least = 3): { text: string; arabic: boolean }[] {
+  const pieces: { text: string; arabic: boolean }[] = [];
   let cursor = 0;
-  let i = 0;
   for (const match of text.matchAll(ARABIC_RUN_RE)) {
-    if (countArabic(match[0]) < 3) continue;
+    if (countArabic(match[0]) < least) continue;
     const start = match.index;
     const end = endOfRun(text, start, start + match[0].length);
-    if (start > cursor) parts.push(text.slice(cursor, start));
-    parts.push(
-      <bdi
-        key={`${baseKey}-ar-${i++}`}
-        dir="rtl"
-        lang="ar"
-        className="font-arabic text-[1.1em]"
-      >
-        {text.slice(start, end)}
-      </bdi>,
-    );
+    if (start > cursor) pieces.push({ text: text.slice(cursor, start), arabic: false });
+    pieces.push({ text: text.slice(start, end), arabic: true });
     cursor = end;
   }
-  if (!parts.length) return text;
-  if (cursor < text.length) parts.push(text.slice(cursor));
-  return <Fragment key={`${baseKey}-frag`}>{parts}</Fragment>;
+  if (cursor < text.length || !pieces.length) pieces.push({ text: text.slice(cursor), arabic: false });
+  return pieces;
+}
+
+function splitArabicRuns(text: string, baseKey: string | number): ReactNode {
+  const runs = arabicRuns(text);
+  if (!runs.some((run) => run.arabic)) return text;
+  return (
+    <Fragment key={`${baseKey}-frag`}>
+      {runs.map((run, i) =>
+        run.arabic ? (
+          <bdi key={`${baseKey}-ar-${i}`} dir="rtl" lang="ar" className="font-arabic text-[1.1em]">
+            {run.text}
+          </bdi>
+        ) : (
+          run.text
+        ),
+      )}
+    </Fragment>
+  );
 }
 
 function mapChildren(
