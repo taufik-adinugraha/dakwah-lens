@@ -67,6 +67,20 @@ describe("a moved page", () => {
     }
   });
 
+  it.each(moved)("%s writes a state of <html> as `&.state`, and takes no name of the frame's", (page) => {
+    const dir = join(__dirname, "pages", page);
+    const text = (end: RegExp) =>
+      readdirSync(dir)
+        .filter((f) => end.test(f) && !f.includes(".test."))
+        .map((f) => readFileSync(join(dir, f), "utf8"))
+        .join("\n");
+    const css = text(/\.css$/);
+    const states = [...text(/\.js$/).matchAll(/\b(?:html|akar|documentElement)\.classList\.\w+\("([\w-]+)"/g)];
+    // The css stands inside :where([data-halaman]), so ".state .thing" would look for a state below <html>.
+    for (const [, state] of states) expect(css).not.toMatch(new RegExp(`(^|[\\s,])\\.${state}(?![\\w-])`, "m"));
+    expect(css).not.toMatch(/\.(akun|balik|ke-atas|kabar-kaca|pengumuman|tempel)(?![\w-])/);
+  });
+
   describe.each(fixtures)("$file", ({ page, path, props = {} }) => {
     const html = async () => {
       const views: Record<string, ComponentType<Record<string, unknown>>> = await import(`./pages/${page}/View.tsx`);

@@ -63,13 +63,13 @@
   .terbalik .badan {
     transform: rotateY(180deg);
   }
-  .putar-video .badan,
+  &.putar-video .badan,
   &.jauh .badan,
   &.sembunyi .badan {
     animation-play-state: paused;
   }
   .muka,
-  .balik {
+  .belakang {
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
     border-radius: calc(var(--sw, 300) * 0.058px);
@@ -127,7 +127,7 @@
     outline-offset: 6px;
   }
   /* the back: what the video is about */
-  .balik {
+  .belakang {
     position: absolute;
     top: 0;
     bottom: 0;
@@ -149,29 +149,29 @@
     visibility: hidden;
     transition: visibility 0s 0.5s;
   }
-  .terbalik .balik {
+  .terbalik .belakang {
     visibility: visible;
     transition-delay: 0s;
   }
   .terbalik .muka {
     pointer-events: none;
   }
-  .balik p {
+  .belakang p {
     margin: 0;
   }
-  .balik .asal {
+  .belakang .asal {
     font-size: 15px;
     line-height: 1.4;
     color: var(--h);
   }
-  .balik .uraian {
+  .belakang .uraian {
     font-family: var(--judul);
     letter-spacing: var(--sj);
     font-size: clamp(17px, calc(var(--sw, 300) * 0.061px), 21px);
     line-height: 1.42;
     text-wrap: pretty;
   }
-  .balik .jaga {
+  .belakang .jaga {
     margin-top: auto;
     font-size: 13.5px;
     line-height: 1.4;
@@ -300,20 +300,20 @@
     pointer-events: none;
     transition: opacity 1s;
   }
-  .putar-video .gelap {
+  &.putar-video .gelap {
     opacity: 0.94;
     pointer-events: auto;
   }
-  .putar-video body {
+  &.putar-video body {
     overflow: hidden;
   }
-  .putar-video .sampul {
+  &.putar-video .sampul {
     position: fixed;
   }
-  .putar-video .aksi-putar {
+  &.putar-video .aksi-putar {
     position: fixed;
   }
-  .putar-video .sampul::before {
+  &.putar-video .sampul::before {
     opacity: 0.18;
   }
   .atas > * {
@@ -321,12 +321,12 @@
       opacity 0.5s,
       visibility 0.5s;
   }
-  .putar-video .atas > * {
+  &.putar-video .atas > * {
     opacity: 0;
     visibility: hidden;
   }
-  .putar-video .atas::before,
-  .putar-video .atas::after {
+  &.putar-video .atas::before,
+  &.putar-video .atas::after {
     opacity: 0;
   }
   .layar::before,
@@ -586,17 +586,17 @@
     .lintas .garis {
       stroke-width: 1.7;
     }
-    .balik {
+    .belakang {
       padding: 18px 18px 8px;
       gap: 9px;
     }
-    .balik .asal {
+    .belakang .asal {
       font-size: 14px;
     }
-    .balik .jaga {
+    .belakang .jaga {
       font-size: 12.5px;
     }
-    .balik .uraian {
+    .belakang .uraian {
       font-size: clamp(15.5px, 2.05svh, 18px);
       line-height: 1.38;
     }
@@ -629,10 +629,10 @@
     }
   }
   @media (max-height: 719px) and (max-width: 759px) {
-    .balik .asal br {
+    .belakang .asal br {
       display: none;
     }
-    .balik .asal {
+    .belakang .asal {
       font-size: 13.5px;
     }
   }
@@ -691,7 +691,7 @@
     .sampul,
     .badan,
     .muka,
-    .balik {
+    .belakang {
       position: static;
       width: auto;
       height: auto;
@@ -716,7 +716,7 @@
       width: min(640px, 100%);
       aspect-ratio: 16/9;
     }
-    .balik {
+    .belakang {
       flex: 0 1 380px;
     }
     .tempat-film {

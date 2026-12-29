@@ -57,7 +57,7 @@ export function start(W) {
   };
   const cover = $("#sampul"),
     front = $("#muka"),
-    back = $("#balik"),
+    back = $("#belakang"),
     main = $("#putar"),
     layer = $("#layar"),
     end = $("#akhir"),
@@ -87,7 +87,7 @@ export function start(W) {
       set(main.parentNode, hp || wide ? { bx: X, by: t + h + 12 } : { bx: X + l / 2 + 110, by: S.H / 2 - 24 });
       return;
     }
-    const h = hp ? Math.min(H * 0.54, (w - 90) / ratio) : Math.min(H * 0.66, 640, (w - 500) / ratio),
+    const h = hp ? Math.min(H * 0.54, (w - 90) / ratio) : Math.min(H * 0.66, 640, (w - (wide ? 660 : 500)) / ratio),
       l = h * ratio,
       t = hp ? 72 : 88;
     set(cover, { sx: X - l / 2, sy: t, sw: l, sh: h });

@@ -59,7 +59,7 @@ export function VideoView({ video, videos }: { video: MediaVideo; videos: MediaV
             </SkyLink>
           </li>
           <li data-g={TOOLS.about}>
-            <button type="button" id="isinya" aria-expanded="false" aria-controls="balik">
+            <button type="button" id="isinya" aria-expanded="false" aria-controls="belakang">
               <span>{t("about")}</span>
             </button>
           </li>
@@ -80,7 +80,7 @@ export function VideoView({ video, videos }: { video: MediaVideo; videos: MediaV
             <button type="button" className="muka" id="muka" aria-label={t("play_this", { title: video.title })}>
               <CoverPicture video={video} sizes="(max-width: 759px) 60vw, 360px" fetchPriority="high" />
             </button>
-            <div className="balik" id="balik">
+            <div className="belakang" id="belakang">
               <p className="asal">
                 {video.about ?? t(`series_${video.series}`)} <br />
                 {uploadDay(video.published, locale)}
