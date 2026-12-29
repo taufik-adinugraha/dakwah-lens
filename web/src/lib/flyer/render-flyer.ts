@@ -6,7 +6,7 @@ import { resolveAssets } from "./images/resolve";
 import { LAYOUTS } from "./layouts";
 import { SocialFooter } from "./layouts/decor";
 import { buildHtmlDocument } from "./render/document";
-import { snapHtmlToPdf, snapHtmlToPng } from "./render/snap";
+import { snapHtmlToPdf, snapHtmlToPictures, snapHtmlToPng } from "./render/snap";
 
 /**
  * End-to-end: briefing context → composed flyer → PNG buffer.
@@ -21,6 +21,15 @@ import { snapHtmlToPdf, snapHtmlToPng } from "./render/snap";
  * this single pipeline.
  */
 export async function renderFlyerPng(ctx: FlyerContext): Promise<Buffer> {
+  return await snapHtmlToPng(await flyerHtml(ctx));
+}
+
+/** The same, with a small picture for a gallery. */
+export async function renderFlyerPictures(ctx: FlyerContext) {
+  return await snapHtmlToPictures(await flyerHtml(ctx));
+}
+
+async function flyerHtml(ctx: FlyerContext): Promise<string> {
   const { layoutId, composition, layoutVariant } = await composeFlyer(ctx);
   const assets = await resolveAssets(composition.image);
 
@@ -37,8 +46,7 @@ export async function renderFlyerPng(ctx: FlyerContext): Promise<Buffer> {
   const footer = layoutId.startsWith("poster")
     ? undefined
     : createElement(SocialFooter);
-  const html = await buildHtmlDocument(tree, undefined, footer);
-  return await snapHtmlToPng(html);
+  return await buildHtmlDocument(tree, undefined, footer);
 }
 
 /**

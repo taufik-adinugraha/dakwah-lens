@@ -65,10 +65,22 @@ async function applyAutofit(page: Page): Promise<void> {
  * cached by the browser across renders on the same Chromium instance.
  */
 
-export async function snapHtmlToPng(
+export async function snapHtmlToPng(html: string, options: SnapOptions = {}): Promise<Buffer> {
+  return (await snap(html, options)).full;
+}
+
+/** The picture as it is downloaded and shared, and a small one of the same for a gallery. */
+export async function snapHtmlToPictures(html: string): Promise<{ full: Buffer; small: Buffer }> {
+  const { full, small } = await snap(html, { small: 0.5 });
+  return { full, small: small! };
+}
+
+type SnapOptions = { width?: number; height?: number; deviceScaleFactor?: number };
+
+async function snap(
   html: string,
-  options: { width?: number; height?: number; deviceScaleFactor?: number } = {},
-): Promise<Buffer> {
+  options: SnapOptions & { small?: number },
+): Promise<{ full: Buffer; small?: Buffer }> {
   const width = options.width ?? FLYER_WIDTH;
   const height = options.height ?? FLYER_HEIGHT;
   // 1 = native 1080×1080. Bumping to 2 doubles file size for retina but
@@ -116,7 +128,13 @@ export async function snapHtmlToPng(
       omitBackground: false,
       clip: { x: 0, y: 0, width, height },
     });
-    return Buffer.from(png);
+    if (!options.small) return { full: Buffer.from(png) };
+    const small = await page.screenshot({
+      type: "webp",
+      quality: 80,
+      clip: { x: 0, y: 0, width, height, scale: options.small },
+    });
+    return { full: Buffer.from(png), small: Buffer.from(small) };
   } finally {
     await page.close().catch(() => {});
   }
