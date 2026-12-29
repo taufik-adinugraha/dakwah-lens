@@ -10,11 +10,12 @@ import { pageLook } from "./pages";
 import { renderSky, textOf } from "./test/render";
 
 vi.mock("@/app/auth-actions", () => ({ signOutAction: async () => {} }));
-vi.mock("@/app/[locale]/(sky)/saved/actions", () => ({}));
+vi.mock("@/app/[locale]/(sky)/saved/actions", () => ({ savePassage: async () => ({ saved: true }), releaseSaved: async () => ({ saved: false }) }));
+vi.mock("@/app/[locale]/(classic)/admin/system/actions", () => ({ deleteComment: async () => {} }));
 vi.mock("@/app/[locale]/(sky)/login/actions", () => ({ googleSignInAction: async () => {} }));
+vi.mock("@/app/[locale]/(sky)/groups/[slug]/actions", () => ({ loadGroupPosts: async () => ({ posts: [], more: false }) }));
 // Reads the texts through Next; here they are all there.
 vi.mock("./messages", () => ({ WithMessages: ({ children }: { children: React.ReactNode }) => children }));
-vi.mock("@/app/[locale]/(classic)/admin/system/actions", () => ({ deleteComment: async () => {} }));
 
 const WEB = join(__dirname, "../..");
 const LOCALE = join(WEB, "src/app/[locale]");
@@ -75,7 +76,7 @@ describe("a moved page", () => {
 
     it("is a page that pages.ts knows, with css of that name", () => {
       const { name } = pageLook(path);
-      expect(name).not.toBe("lost");
+      if (!["lost", "failed"].includes(page)) expect(name).not.toBe("lost");
       const css = readdirSync(join(__dirname, "pages", page)).filter((f) => f.endsWith(".css"));
       for (const file of css)
         expect(readFileSync(join(__dirname, "pages", page, file), "utf8")).toContain(`[data-halaman="${name}"]`);

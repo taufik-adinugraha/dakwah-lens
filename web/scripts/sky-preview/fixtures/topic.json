@@ -1,0 +1,300 @@
+{
+ "page": "topic",
+ "path": "/groups/sosial-keluarga",
+ "props": {
+  "slug": "sosial-keluarga",
+  "theme": "Sosial & Keluarga",
+  "topics": [
+   {
+    "id": "928cd28f-3048-4219-baee-7309b758f4ba",
+    "name": "Sosial dan Keluarga",
+    "posts": 80,
+    "keywords": [
+     "hari ibu",
+     "keluarga",
+     "pemberdayaan perempuan",
+     "ibu tunggal",
+     "kesetaraan gender"
+    ],
+    "byWords": true
+   }
+  ],
+  "chosen": null,
+  "days": [
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-26",
+   "2026-12-27",
+   "2026-12-28"
+  ],
+  "growing": 2,
+  "layers": [
+   {
+    "platform": "mainstream",
+    "days": [
+     26,
+     38,
+     26,
+     10,
+     15,
+     14,
+     13,
+     15
+    ]
+   },
+   {
+    "platform": "youtube",
+    "days": [
+     7,
+     9,
+     5,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   }
+  ],
+  "tone": [
+   77,
+   103,
+   126
+  ],
+  "briefing": {
+   "href": "/briefings/2026-12-24-sosial-keluarga",
+   "date": null
+  },
+  "posts": [
+   {
+    "id": "p0",
+    "title": "Viral Mahasiswa UNS Becanda Mesum soal Anak, KPAI Dorong Aparat Bertindak",
+    "author": "Detik",
+    "url": "https://news.detik.com/berita/d-8817558/viral-mahasiswa-uns-becanda-mesum-soal-anak-kpai-dorong-aparat-bertindak",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p1",
+    "title": "Cerita Repida Ibu Siswa SD Korban Bully, 7 Bulan Kritis di RS Adam Malik Kini Kesulitan Biaya",
+    "author": "Tribun Sumut",
+    "url": "https://medan.tribunnews.com/medan-terkini/1825556/cerita-repida-ibu-siswa-sd-korban-bully-7-bulan-kritis-di-rs-adam-malik-kini-kesulitan-biaya",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p2",
+    "title": "Lawan Fatherlessness, Belasan Ayah dan Anak Motoran Bareng Keliling Banda Aceh",
+    "author": "Tribun Aceh",
+    "url": "https://aceh.tribunnews.com/nanggroe/1061273/lawan-fatherlessness-belasan-ayah-dan-anak-motoran-bareng-keliling-banda-aceh",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "positive"
+   },
+   {
+    "id": "p3",
+    "title": "Ucapan Ahmad Fadhil Mahasiswa UNS Viral Bikin Netter Murka: Ga Ada Ruang Hidup Buat Pdf, DO dan Usut",
+    "author": "Tribun Timur",
+    "url": "https://makassar.tribunnews.com/news/1862156/ucapan-ahmad-fadhil-mahasiswa-uns-viral-bikin-netter-murka-ga-ada-ruang-hidup-buat-pdf-do-dan-usut",
+    "platform": "youtube",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p4",
+    "title": "22 Rumah Tak Layak Huni di Kota Pekalongan Dapat Suntikan Bantuan Rp330 Juta",
+    "author": "Tribun Jateng",
+    "url": "https://jateng.tribunnews.com/pekalongan-kota/1277034/22-rumah-tak-layak-huni-di-kota-pekalongan-dapat-suntikan-bantuan-rp330-juta",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "positive"
+   },
+   {
+    "id": "p5",
+    "title": "Ketahuan Bawa Wanita Lain, ASN Diteriaki Maling oleh Istri di SPBU",
+    "author": "Tribun Sumut",
+    "url": "https://medan.tribunnews.com/asahan/1825548/ketahuan-bawa-wanita-lain-asn-diteriaki-maling-oleh-istri-di-spbu",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p6",
+    "title": "Mensos Beri 8 Arahan ke Kepsek Sekolah Rakyat, Tekankan Perlindungan Siswa",
+    "author": "Detik",
+    "url": "https://news.detik.com/berita/d-8817415/mensos-beri-8-arahan-ke-kepsek-sekolah-rakyat-tekankan-perlindungan-siswa",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "neutral"
+   },
+   {
+    "id": "p7",
+    "title": "BPN Nganjuk Cek Lokasi Rumah Warga yang Ditutup Tetangga, Pastikan Batas Tanah",
+    "author": "Tribun Surabaya",
+    "url": "https://surabaya.tribunnews.com/jawa-timur/1957999/bpn-nganjuk-cek-lokasi-rumah-warga-yang-ditutup-tetangga-pastikan-batas-tanah",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p8",
+    "title": "Densus 88 Polri: 1.524 Anak di 34 Provinsi Terpapar Konten Ekstremisme",
+    "author": "Tribunnews",
+    "url": "https://www.tribunnews.com/nasional/7930311/densus-88-polri-1524-anak-di-34-provinsi-terpapar-konten-ekstremisme",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p9",
+    "title": "Bocah SD di Kediri Meninggal, Diduga Jadi Korban Bullying",
+    "author": "CNN Indonesia",
+    "url": "https://www.cnnindonesia.com/nasional/20261228172558-12-1443775/bocah-sd-di-kediri-meninggal-diduga-jadi-korban-bullying",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p10",
+    "title": "Densus 88: 1.524 Anak Terpapar Ekstremisme, 34 Indikasi Niat Kekerasan",
+    "author": "Detik",
+    "url": "https://news.detik.com/berita/d-8817191/densus-88-1-524-anak-terpapar-ekstremisme-34-indikasi-niat-kekerasan",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p11",
+    "title": "Peduli Sesama, PLN Indonesia Power UBP Pangkalan Susu Bedah Rumah Bagi Masyarakat",
+    "author": "Tribun Sumut",
+    "url": "https://medan.tribunnews.com/adv/1825519/peduli-sesama-pln-indonesia-power-ubp-pangkalan-susu-bedah-rumah-bagi-masyarakat",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "positive"
+   },
+   {
+    "id": "p12",
+    "title": "Diteriaki Maling oleh Istri saat Kepergok Bawa Wanita Lain, ASN Tanjungbalai Kabur ke Kantor Polisi",
+    "author": "Tribun Sumut",
+    "url": "https://medan.tribunnews.com/sumut-terkini/1825500/diteriaki-maling-oleh-istri-saat-kepergok-bawa-wanita-lain-asn-tanjungbalai-kabur-ke-kantor-polisi",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p13",
+    "title": "Anniversary ke-13, YNVC Makassar Bakti Sosial di Panti Asuhan Arafah",
+    "author": "Tribun Timur",
+    "url": "https://makassar.tribunnews.com/citizen-reporter/1862081/anniversary-ke-13-ynvc-makassar-bakti-sosial-di-panti-asuhan-arafah",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "positive"
+   },
+   {
+    "id": "p14",
+    "title": "Buntut Kasus Siswa Sekolah Rakyat Banyuwangi Tewas Tenggelam, Benarkah Ada Kelalaian?",
+    "author": "Tribun Surabaya",
+    "url": "https://surabaya.tribunnews.com/jawa-timur/1957953/buntut-kasus-siswa-sekolah-rakyat-banyuwangi-tewas-tenggelam-benarkah-ada-kelalaian",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p15",
+    "title": "Warga Abdya Bertahan Hidup Pelataran Krueng Aceh, Bupati Safaruddin Turunkan Tim Penjemput",
+    "author": "Tribun Aceh",
+    "url": "https://aceh.tribunnews.com/nanggroe/1061144/warga-abdya-bertahan-hidup-pelataran-krueng-aceh-bupati-safaruddin-turunkan-tim-penjemput",
+    "platform": "mainstream",
+    "day": "27 Desember",
+    "tone": "positive"
+   },
+   {
+    "id": "p16",
+    "title": "Ketua AMPI Rote Ndao Salurkan Sembako bagi Anak Yatim Piatu",
+    "author": "Pos Kupang",
+    "url": "https://kupang.tribunnews.com/regional-ntt/991631/ketua-ampi-rote-ndao-salurkan-sembako-bagi-anak-yatim-piatu",
+    "platform": "mainstream",
+    "day": "27 Desember",
+    "tone": "positive"
+   },
+   {
+    "id": "p17",
+    "title": "Setujui Proses Autopsi, Ibu Korban Dugaan Perundungan SDN Tajem Segera Datangi Mapolresta Sleman",
+    "author": "Tribun Jogja",
+    "url": "https://jogja.tribunnews.com/diy/1231428/setujui-proses-autopsi-ibu-korban-dugaan-perundungan-sdn-tajem-segera-datangi-mapolresta-sleman",
+    "platform": "mainstream",
+    "day": "27 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p18",
+    "title": "Publik Menuntut Kejelasan Perlindungan Anak di Sulut, Polisi Harus Turun Tangan",
+    "author": "Tribun Manado",
+    "url": "https://manado.tribunnews.com/opini/1905221/publik-menuntut-kejelasan-perlindungan-anak-di-sulut-polisi-harus-turun-tangan",
+    "platform": "mainstream",
+    "day": "27 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p19",
+    "title": "Buku tentang Pencegahan Perceraian Terbit, Penulis Serahkan kepada Bupati Haili Yoga",
+    "author": "Tribun Aceh",
+    "url": "https://aceh.tribunnews.com/nanggroe/1061121/buku-tentang-pencegahan-perceraian-terbit-penulis-serahkan-kepada-bupati-haili-yoga",
+    "platform": "mainstream",
+    "day": "27 Desember",
+    "tone": "positive"
+   },
+   {
+    "id": "p20",
+    "title": "Kisah Pilu Pasutri Lansia Panjat Tangga Setiap Hari demi Keluar Masuk Rumah yang Diblokade Tetangga",
+    "author": "Tribun Jateng",
+    "url": "https://jateng.tribunnews.com/news/1276939/kisah-pilu-pasutri-lansia-panjat-tangga-setiap-hari-demi-keluar-masuk-rumah-yang-diblokade-tetangga",
+    "platform": "mainstream",
+    "day": "27 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p21",
+    "title": "Hadirkan Interaksi, UI dan Warga Cikini Sulap Gang Sempit Jadi Panggung Seni",
+    "author": "Wartakota",
+    "url": "https://wartakota.tribunnews.com/jakarta/911102/hadirkan-interaksi-ui-dan-warga-cikini-sulap-gang-sempit-jadi-panggung-seni",
+    "platform": "mainstream",
+    "day": "27 Desember",
+    "tone": "positive"
+   },
+   {
+    "id": "p22",
+    "title": "Kisah Warga Balikpapan Lepas dari Jerat Harga Air Eceran Tinggi, Konsisten dan Guyub Kompak",
+    "author": "Tribun Kaltim",
+    "url": "https://kaltim.tribunnews.com/tribun-etam/1179326/kisah-warga-balikpapan-lepas-dari-jerat-harga-air-eceran-tinggi-konsisten-dan-guyub-kompak",
+    "platform": "mainstream",
+    "day": "27 Desember",
+    "tone": "positive"
+   },
+   {
+    "id": "p23",
+    "title": "Psikolog Ungkap Penyebab Bullying Bisa Semakin Parah, Berawal dari Kebiasaan Dianggap Bercanda",
+    "author": "Tribunnews",
+    "url": "https://www.tribunnews.com/kesehatan/7929860/psikolog-ungkap-penyebab-bullying-bisa-semakin-parah-berawal-dari-kebiasaan-dianggap-bercanda",
+    "platform": "mainstream",
+    "day": "27 Desember",
+    "tone": "neutral"
+   },
+   {
+    "id": "p24",
+    "title": "Cekcok Istri Picu Ayah di Makassar Hendak Akhiri Hidup Sambil Gendong Bayi, Kapolsek: Ingat Allah",
+    "author": "Tribun Timur",
+    "url": "https://makassar.tribunnews.com/makassar/1861999/cekcok-istri-picu-ayah-di-makassar-hendak-akhiri-hidup-sambil-gendong-bayi-kapolsek-ingat-allah",
+    "platform": "mainstream",
+    "day": "27 Desember",
+    "tone": "negative"
+   }
+  ],
+  "more": true
+ }
+}
