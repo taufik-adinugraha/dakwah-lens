@@ -25,16 +25,22 @@ const SHADDAH = "ّ";
 const SMALL_ALIF = "ٰ";
 const FATHATAN = "ً";
 const DAMMATAN = "ٌ";
+/** The open tanwin, drawn where the other stands (src/lib/openTanwin.ts). */
+const OPEN_FATHATAN = "\u08F0";
+const OPEN_DAMMATAN = "\u08F1";
 const DAMMAH = "ُ";
 const MADDAH = "ٓ";
 const HAMZA_ABOVE = "ٔ";
 const ALIF = "ا";
 const ALIF_HAMZA_ABOVE = "أ";
+const TANWIN_ABOVE = new Set([FATHATAN, DAMMATAN, OPEN_FATHATAN, OPEN_DAMMATAN]);
 /** Marks drawn over the letter (harakat, tanwin, shaddah, sukun, maddah, hamza, small alif, the
  *  mushaf's small high signs). */
-const ABOVE = new Set(
-  "ًٌَُّْٰٓٔۖۗۘۙۚۛۜ۟ۡۢۥۦ۪ۭۨ۫۬",
-);
+const ABOVE = new Set([
+  ..."ًٌَُّْٰٓٔۖۗۘۙۚۛۜ۟ۡۢۥۦ۪ۭۨ۫۬",
+  OPEN_FATHATAN,
+  OPEN_DAMMATAN,
+]);
 const MARK = /\p{M}/u;
 
 /** The letters of `text` with their marks: one cluster per base character. */
@@ -51,10 +57,10 @@ function clusters(text: string): string[] {
 export function tallStack(text: string): boolean {
   for (const c of clusters(text)) {
     const marks = [...c].slice(1);
-    if (marks.includes(SHADDAH) && marks.some((m) => m === SMALL_ALIF || m === FATHATAN || m === DAMMATAN || m === MADDAH)) return true;
+    if (marks.includes(SHADDAH) && marks.some((m) => m === SMALL_ALIF || TANWIN_ABOVE.has(m) || m === MADDAH)) return true;
     if (marks.filter((m) => ABOVE.has(m)).length >= 3) return true;
     const hamzaAlif = c[0] === ALIF_HAMZA_ABOVE || (c[0] === ALIF && marks.includes(HAMZA_ABOVE));
-    if (hamzaAlif && (marks.includes(DAMMAH) || marks.includes(DAMMATAN))) return true;
+    if (hamzaAlif && marks.some((m) => m === DAMMAH || m === DAMMATAN || m === OPEN_DAMMATAN)) return true;
   }
   return false;
 }
