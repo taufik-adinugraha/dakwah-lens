@@ -98,3 +98,23 @@ jobs:
       - name: Build
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build
+
+      # The built module, kept for a day, so its pages can be walked through on a computer without a build of
+      # its own (`node server.js` in the unpacked folder; layout as in belajar/Dockerfile).
+      - name: Pack the build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pack && cp -r .next/standalone/. /tmp/pack/
+          mkdir -p /tmp/pack/.next && cp -r .next/static /tmp/pack/.next/static
+          cp -r public assets /tmp/pack/
+          mkdir -p /tmp/pack/content && cp -r content/kosakata /tmp/pack/content/
+          tar -czf /tmp/belajar-build.tgz -C /tmp/pack .
+          ls -la /tmp/belajar-build.tgz
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        with:
+          name: belajar-build
+          path: /tmp/belajar-build.tgz
+          retention-days: 1
