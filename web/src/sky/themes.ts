@@ -24,14 +24,22 @@ export const THEME_OBJECTS: Record<string, readonly [number, number, string]> = 
   "toleransi-lintas-iman": [407, 465, "a6a364"],
 };
 
+/** Themes whose address (slugifyGroup) is longer than the name of their object. */
+const SHORTER: Record<string, string> = {
+  "pekerja-pertanian-rakyat": "pekerja-pertanian",
+  "inspirasi-kisah-pribadi": "inspirasi-kisah",
+};
+const nameOf = (slug: string) => SHORTER[slug] ?? slug;
+
 /** The name of the object for `data-benda`; a theme without one gets the scroll. */
 export function themeObject(slug: string): string {
-  return slug in THEME_OBJECTS ? `tema-${slug}` : "rol";
+  return nameOf(slug) in THEME_OBJECTS ? `tema-${nameOf(slug)}` : "rol";
 }
 
 /** The address of a theme's object in a light. */
 export function themePicture(slug: string, light: Light, large: boolean): string {
-  const object = THEME_OBJECTS[slug];
+  const name = nameOf(slug);
+  const object = THEME_OBJECTS[name];
   if (!object) return `/langit/rol-${light}.webp`;
-  return `/langit/tema-${slug}-${light === "malam" ? "malam" : "siang"}${large ? "" : "-k"}.webp?v=${object[2]}`;
+  return `/langit/tema-${name}-${light === "malam" ? "malam" : "siang"}${large ? "" : "-k"}.webp?v=${object[2]}`;
 }
