@@ -13,7 +13,7 @@ export function start(W) {
     B = W.Bagian,
     { group, line } = choices(W);
   W.Ruang.pasang({ rapat: [1.9, 2.3], awan: 1, bulanRendah: true });
-  W.Ruang.tinta($$(".ayat-tutup, .arti-tutup, #s-toples"));
+  W.Ruang.tinta($$(".ayat-tutup, .arti-tutup, .lanjut a, #s-toples"));
   group($("#toples"), $("#s-toples"));
   group($("#cookie"), $("#s-cookie"));
   line($("#hak"));

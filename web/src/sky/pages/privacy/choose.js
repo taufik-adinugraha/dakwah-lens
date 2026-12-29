@@ -25,10 +25,13 @@ export function choices(W) {
     s.append(rest);
     p.replaceChildren(s);
   };
-  /** Brings a sentence into view that appeared below the screen (a phone), and no further than that. */
+  /** Brings a sentence into view that appeared below the screen or above it (a phone), and no further than that. */
   const inView = (p) => {
-    const over = p.getBoundingClientRect().bottom - (window.innerHeight - (hp() ? 78 : 16));
-    if (over > 0) window.scrollBy({ top: over, behavior: TENANG ? "auto" : "smooth" });
+    const r = p.getBoundingClientRect(),
+      top = hp() ? 70 : 84,
+      over = Math.min(r.bottom - (window.innerHeight - (hp() ? 78 : 16)), r.top - top),
+      by = over > 0 ? over : Math.min(0, r.top - top);
+    if (by) window.scrollBy({ top: by, behavior: TENANG ? "auto" : "smooth" });
   };
   /** Buttons with `data-isi` in `box`, one sentence in `p`. `more(i)` runs after a choice. */
   const group = (box, p, more) => {

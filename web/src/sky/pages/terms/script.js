@@ -9,7 +9,7 @@ export function start(W) {
   const { $, $$ } = W.Situs,
     { line } = choices(W);
   W.Ruang.pasang({ rapat: [1.9, 2.3], awan: 1, bulanRendah: true });
-  W.Ruang.tinta($$(".ayat-tutup, .arti-tutup"));
+  W.Ruang.tinta($$(".ayat-tutup, .arti-tutup, .lanjut a"));
   line($("#boleh"));
   line($("#jangan"));
 }
