@@ -1,8 +1,10 @@
 /* Orbit: the objects that turn round the Earth on the home page (scroll, open mushaf, books under a glass, three
- * video covers), each with its own light, and the line they travel on. Call `orbit(W)` in the page script. */
+ * video covers), each with its own light, and the line they travel on. Call `orbit(W, covers)` in the page script;
+ * `covers(put)` hands over a canvas with the three covers side by side (864x512): `put(canvas)` at once, and again whenever
+ * a cover has come. */
 import { ORBIT } from "./orbit_pictures";
 
-export function orbit(W) {
+export function orbit(W, covers) {
   const { LAP, warnaDi } = W.Lapang,
     hx = (s) => [0, 2, 4].map((i) => parseInt(s.substr(i, 2), 16)),
     n3 = (c) => [c[0] / 255, c[1] / 255, c[2] / 255],
@@ -76,31 +78,34 @@ void main(){vec2 q=p-uC.xy;float at=-.56*uC.w,lu=step(q.y,at);q.y=max(q.y,at);ve
     const OB = {},
       unggah = (n, src) =>
         new Promise((ok) => {
-          const im = new Image();
-          im.onload = () => {
-            const t = K.T[n] || (K.T[n] = gl.createTexture());
-            gl.activeTexture(gl.TEXTURE0);
-            gl.bindTexture(gl.TEXTURE_2D, t);
-            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, n.slice(0, 4) !== "o_n_" || n === "o_n_kata");
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
-            gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-            if (g2) gl.generateMipmap(gl.TEXTURE_2D);
-            for (const [k, v] of [
-              [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
-              [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
-              [gl.TEXTURE_MIN_FILTER, g2 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR],
-              [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
-            ])
-              gl.texParameteri(gl.TEXTURE_2D, k, v);
-            termuat();
-            ok();
-          };
+          const im = new Image(),
+            pasang = (im) => {
+              const t = K.T[n] || (K.T[n] = gl.createTexture());
+              gl.activeTexture(gl.TEXTURE0);
+              gl.bindTexture(gl.TEXTURE_2D, t);
+              gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, n.slice(0, 4) !== "o_n_" || n === "o_n_kata");
+              gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
+              gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+              if (g2) gl.generateMipmap(gl.TEXTURE_2D);
+              for (const [k, v] of [
+                [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],
+                [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+                [gl.TEXTURE_MIN_FILTER, g2 ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR],
+                [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+              ])
+                gl.texParameteri(gl.TEXTURE_2D, k, v);
+              termuat();
+              ok();
+              W.Situs && W.Situs.minta(1);
+            };
+          if (typeof src === "function") return void src(pasang);
+          im.onload = () => pasang(im);
           im.src = src;
         });
     const muatBenda = (c) => {
       if (OB[c]) return;
       OB[c] = 1;
-      const q = ORBIT[c];
+      const q = c === "n" ? { ...ORBIT.n, sampul: covers } : ORBIT[c];
       Promise.all(Object.keys(q).map((n) => unggah("o_" + c + "_" + n, q[n]))).then(() => {
         OB[c] = 2;
         W.Situs && W.Situs.minta(1);

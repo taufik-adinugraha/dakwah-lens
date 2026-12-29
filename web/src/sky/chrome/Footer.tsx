@@ -4,20 +4,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { ACTIVITY_FROM } from "@/lib/activity";
 import { localeAwareFormat } from "@/lib/date-id";
 import { DONATIONS_OPEN } from "@/lib/donations";
-import { SOCIAL_ACCOUNTS, SOCIAL_ICON_PATHS, type SocialPlatform } from "@/lib/social-accounts";
 
 import { SkyLink } from "../SkyLink";
 import { FOOT_LINKS, MOSQUE, WIDE, type FootLink } from "./footer-lines";
 import { LanguageChoice } from "./LanguageChoice";
-
-/** In this order in the foot; the addresses are the ones every page of the site uses. */
-const SOCIAL_ORDER: readonly SocialPlatform[] = ["youtube", "instagram", "tiktok", "facebook"];
-
-/** `--l` of a logo: its shape as a mask, so the colours (styles/kaki.css) show through it. */
-const logoMask = (platform: SocialPlatform) =>
-  `url("data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${SOCIAL_ICON_PATHS[platform]}"/></svg>`,
-  )}")`;
+import { SocialLogos } from "./SocialLogos";
 
 /**
  * The foot of every page: one line of light that draws the eight links and the small mosque. On a phone
@@ -69,24 +60,7 @@ export function Footer({ now }: { now: number }) {
               </>
             )}
           </p>
-          <div className="logo bawah">
-            {SOCIAL_ORDER.map((platform, i) => {
-              const account = SOCIAL_ACCOUNTS.find((a) => a.platform === platform)!;
-              return (
-                <a
-                  key={platform}
-                  className={platform}
-                  href={account.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={tFooter("social_link", { platform: account.name })}
-                  style={{ "--i": i, "--l": logoMask(platform) } as CSSProperties}
-                >
-                  <span />
-                </a>
-              );
-            })}
-          </div>
+          <SocialLogos className="bawah" />
           <LanguageChoice />
           <p className="hak">© {new Date(now).getFullYear()} Sukses &amp; Berkah Group</p>
         </div>

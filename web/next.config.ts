@@ -21,6 +21,8 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "connect-src 'self'",
+  // The film of the opening book on the home page is read in full first and then played from memory.
+  "media-src 'self' blob:",
   // YouTube's privacy-enhanced player, for the videos on /media/video.
   "frame-src https://www.youtube-nocookie.com",
   "frame-ancestors 'none'",

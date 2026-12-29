@@ -1029,5 +1029,21 @@ void main(){vec4 m=texture2D(uAw,uUv.xy+t*uUv.zw);vec3 c=m.r*uA+m.g*uB+m.b*uC+(1
     };
     return l;
   }
-  W.Lapang = { mendarat, lapis, titip, RASIO, LAP, langit, css, jenjang, warnaDi };
+  /* without WebGL: the hills and palms as one picture on a flat canvas (class "darat"), in the colour of the light */
+  function darat(k) {
+    const w = k.clientWidth,
+      h = k.clientHeight;
+    if (!w || !h) return;
+    const p = Math.min(2, devicePixelRatio || 1),
+      g = k.getContext("2d"),
+      T = topeng(2);
+    k.width = w * p;
+    k.height = h * p;
+    for (let x = 0; x < w; x += 2048)
+      g.drawImage(T, 0, 0, 4096, 256, x * p, (h - 128) * p, 2048 * p, 128 * p);
+    g.globalCompositeOperation = "source-in";
+    g.fillStyle = getComputedStyle(akar).getPropertyValue("--tanah").trim() || "#3f8fc4";
+    g.fillRect(0, 0, k.width, k.height);
+  }
+  W.Lapang = { mendarat, lapis, titip, RASIO, LAP, langit, darat, css, jenjang, warnaDi };
 }

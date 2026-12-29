@@ -1,0 +1,11 @@
+{
+  "page": "home",
+  "path": "/",
+  "props": {
+    "videos": [],
+    "khutbah": [],
+    "thisWeek": false,
+    "kitabCount": 19,
+    "donationsOpen": false
+  }
+}
