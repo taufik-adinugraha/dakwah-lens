@@ -15,6 +15,11 @@
  * adversarially re-checked. Literal `src` paths (not DB ids) so the pool
  * survives registry pruning. DO NOT hand-edit individual entries to
  * "kind-of-fits" photos — re-run the curation pass instead.
+ *
+ * 2026-12-29: two photos taken out by the owner (a ceiling with dragons, a
+ * gate with birds and a sun with a face). Two vetted photos stand in their
+ * places a second time, so the list keeps its length and every other du'a
+ * flyer keeps its background.
  */
 export const DUA_BACKGROUND_SRCS: readonly string[] = [
   "/flyer-assets/photos/mosque-interior.jpg",
@@ -33,8 +38,8 @@ export const DUA_BACKGROUND_SRCS: readonly string[] = [
   "/flyer-assets/photos/uploads/indonesia-nature-25-4Fzp6z40.jpg",
   "/flyer-assets/photos/uploads/islamic-calligraphy-03-fk_RMyFK.jpg",
   "/flyer-assets/photos/uploads/islamic-calligraphy-06-iZf6K_OC.jpg",
-  "/flyer-assets/photos/uploads/islamic-calligraphy-12-bB0H-7PE.jpg",
-  "/flyer-assets/photos/uploads/islamic-calligraphy-14-UumoXmNz.jpg",
+  "/flyer-assets/photos/uploads/sky-light-04-a5rm25OL.jpg",
+  "/flyer-assets/photos/uploads/mosque-17-Cg-HD932.jpg",
   "/flyer-assets/photos/uploads/islamic-calligraphy-15-8rDPYpI1.jpg",
   "/flyer-assets/photos/uploads/islamic-calligraphy-19-Q4XF0fCw.jpg",
   "/flyer-assets/photos/uploads/islamic-calligraphy-20-LiWrNTFI.jpg",
