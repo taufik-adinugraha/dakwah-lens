@@ -1,0 +1,24 @@
+{
+ "page": "video",
+ "path": "/media/video/ukdmzbrLGms",
+ "props": {
+  "video": {
+   "youtubeId": "ukdmzbrLGms",
+   "title": "Seleksi CPNS: 1 dari 20 yang Lolos",
+   "blurb": "",
+   "series": "kabar",
+   "published": "2026-11-29T22:40:27-08:00",
+   "shape": "wide"
+  },
+  "videos": [
+   {
+    "youtubeId": "ukdmzbrLGms",
+    "title": "Seleksi CPNS: 1 dari 20 yang Lolos",
+    "blurb": "",
+    "series": "kabar",
+    "published": "2026-11-29T22:40:27-08:00",
+    "shape": "wide"
+   }
+  ]
+ }
+}

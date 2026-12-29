@@ -542,12 +542,3 @@ export async function newestVideos(n: number, waitMs = 1_500): Promise<MediaVide
   const feed = feedVideos().catch(() => []);
   return (await Promise.race([feed, late]).finally(() => clearTimeout(timer))).slice(0, n);
 }
-
-/** The list for the browser: without the blurbs, which only a video's own page shows. */
-export function videoCards(videos: MediaVideo[]): VideoCard[] {
-  return videos.map((v) => {
-    const card: VideoCard & { blurb?: string } = { ...v };
-    delete card.blurb;
-    return card;
-  });
-}

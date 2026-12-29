@@ -1,0 +1,1130 @@
+/* Progres saya: five rings, one large in front, four small beside it, on a phone below it. Where they stand and how large they are is worked out in script.js. */
+
+@keyframes progress-float {
+  0%,
+  100% {
+    transform: translateY(-1.1%);
+  }
+  50% {
+    transform: translateY(1.3%);
+  }
+}
+@keyframes progress-breathe {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes progress-sweep {
+  0% {
+    opacity: 0;
+    transform: rotate(0);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(1turn);
+  }
+}
+@keyframes progress-first {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+@keyframes progress-sway {
+  0%,
+  100% {
+    transform: rotate(-1.7deg);
+  }
+  50% {
+    transform: rotate(1.7deg);
+  }
+}
+:where([data-halaman="dashboard"]) {
+  #lima {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+    overflow: clip;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    --byg: 0 0 20px rgb(6 26 84/0.66), 0 0 6px rgb(6 26 84/0.45);
+    color: var(--tubuh);
+  }
+  &[data-cahaya="pagi"] #lima {
+    --byg: 0 0 20px rgb(36 26 104/0.72), 0 0 6px rgb(36 26 104/0.5);
+  }
+  &[data-cahaya="sore"] #lima {
+    --byg: 0 0 20px rgb(40 12 64/0.66), 0 0 6px rgb(40 12 64/0.45);
+  }
+  /* the page that is open, in the row above: the colour of Belajar */
+  .atas .alat [aria-current] {
+    color: var(--h);
+  }
+  #lima > * {
+    position: absolute;
+  }
+  .lima5 {
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+  }
+  .ling {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: var(--D);
+    height: var(--D);
+    margin: calc(var(--D) / -2) 0 0 calc(var(--D) / -2);
+    transform-origin: 50% 50%;
+  }
+  .ling canvas {
+    position: absolute;
+    left: -15%;
+    top: -15%;
+    width: 130%;
+    height: 130%;
+    pointer-events: none;
+  }
+  .ling button {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ling button::before {
+    content: "";
+    position: absolute;
+    inset: -4%;
+  }
+  .ling button:focus-visible {
+    outline: max(3px, calc(3px / var(--k, 1))) solid #fff;
+    outline-offset: calc(5px / var(--k, 1));
+  }
+  /* a soft light behind the thing in the middle, as strong as the ring is full */
+  .ling::before {
+    content: "";
+    position: absolute;
+    inset: 11%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(var(--w) / 0.34), rgb(var(--w) / 0.13) 46%, transparent 71%);
+    mix-blend-mode: screen;
+    opacity: calc(0.35 + 0.65 * var(--f, 0));
+    pointer-events: none;
+  }
+  /* at night no star behind the word: it could be read as the dot of a letter */
+  &[data-cahaya="malam"] .ling.l-kata::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 9%;
+    border-radius: 50%;
+    background: radial-gradient(circle, #0c1238 0 54%, transparent 71%);
+  }
+  /* the thing in the middle floats slowly */
+  .bd {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template: 100%/100%;
+    place-items: center;
+    pointer-events: none;
+    transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .bd > * {
+    grid-area: 1/1;
+  }
+  .bd .ap {
+    display: grid;
+    grid-template: 100%/100%;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    animation: progress-float var(--lama, 7s) ease-in-out infinite;
+  }
+  .bd .ap > * {
+    grid-area: 1/1;
+  }
+  .bd img,
+  .bd canvas {
+    position: static;
+    filter: drop-shadow(0 calc(var(--D) * 0.03) calc(var(--D) * 0.028) rgb(0 8 40/0.42));
+  }
+  .b-ayat img {
+    width: 56%;
+    height: auto;
+    transform: translateY(1%);
+  }
+  .b-tempat img {
+    width: 57%;
+    height: auto;
+  }
+  .bd .b-titik {
+    position: relative;
+    z-index: 1;
+    width: 57%;
+    height: 57%;
+    filter: none;
+    left: auto;
+    top: auto;
+  }
+  .b-bahan img {
+    width: auto;
+    height: auto;
+    max-width: 60%;
+    max-height: 61%;
+  }
+  .bd .b-kata {
+    width: 74%;
+    height: 74%;
+    left: auto;
+    top: auto;
+  }
+  .b-video .hp {
+    position: relative;
+    height: 62%;
+    aspect-ratio: 5/9;
+    background: #04102e;
+    border-radius: calc(var(--D) * 0.032);
+    overflow: hidden;
+    transform: perspective(900px) rotateY(-13deg) rotateX(3deg);
+    box-shadow:
+      0 0 0 calc(var(--D) * 0.006) #f4f8ff,
+      calc(var(--D) * 0.01) calc(var(--D) * 0.006) 0 calc(var(--D) * 0.006) #8fa3c0,
+      0 calc(var(--D) * 0.055) calc(var(--D) * 0.06) calc(var(--D) * -0.02) rgb(0 8 40/0.62);
+  }
+  .b-video .hp img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: none;
+  }
+  .lebar img {
+    object-fit: contain;
+  }
+  .b-video .hp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(116deg, rgb(255 255 255/0.42), rgb(255 255 255/0.1) 28%, transparent 29%);
+  }
+  /* a video half watched: a thin line as long as what was seen */
+  .b-video .hp b {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: calc(var(--D) * 0.014);
+    background: rgb(var(--w));
+  }
+  &[data-cahaya="malam"] .bd img {
+    filter: brightness(0.94) drop-shadow(0 calc(var(--D) * 0.03) calc(var(--D) * 0.028) rgb(0 0 20/0.5));
+  }
+  &[data-cahaya="malam"] .b-video .hp img {
+    filter: brightness(0.94);
+  }
+  .ling:not(.besar):hover .bd,
+  .ling:not(.besar):has(:focus-visible) .bd {
+    transform: scale(1.07);
+  }
+  /* full: the light runs round once, then shines calmly, and the thing rises a little */
+  .penuh .bd {
+    transform: translateY(-3%) scale(1.04);
+  }
+  .penuh::before {
+    animation: progress-breathe 5.5s ease-in-out infinite;
+  }
+  .sapu {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    background: conic-gradient(transparent 0 58%, rgb(255 255 255/0.25) 78%, #fff 99%, transparent);
+    -webkit-mask: radial-gradient(closest-side, transparent 80.5%, #000 82.5%, #000 97%, transparent 99.5%);
+    mask: radial-gradient(closest-side, transparent 80.5%, #000 82.5%, #000 97%, transparent 99.5%);
+  }
+  .sapu.jalan {
+    animation: progress-sweep 1.7s cubic-bezier(0.45, 0.05, 0.35, 1);
+  }
+  /* the place that is pointed at: one bright bead on the ring */
+  .mata {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      transform 0.16s linear;
+    pointer-events: none;
+  }
+  .mata::before {
+    content: "";
+    position: absolute;
+    --z: calc(var(--D) * 0.056);
+    width: var(--z);
+    height: var(--z);
+    left: calc(var(--z) / -2);
+    top: calc(var(--D) * -0.451 - var(--z) / 2);
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 30%, #fff, #f2f8ff 55%, #cfe0f6);
+    box-shadow:
+      0 0 0 calc(var(--D) * 0.009) rgb(4 14 52/0.82),
+      0 calc(var(--D) * 0.012) calc(var(--D) * 0.016) rgb(0 6 40/0.5);
+  }
+  .sorot .mata {
+    opacity: 1;
+  }
+  .mata:not(.sorot .mata) {
+    transition: opacity 0.2s;
+  }
+  /* empty: the first piece breathes */
+  .ling .awal {
+    opacity: 0;
+  }
+  .kosong.besar .awal {
+    animation: progress-first 2.6s ease-in-out infinite;
+  }
+
+  .ket {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    color: var(--tubuh);
+    text-shadow: var(--byg);
+    pointer-events: none;
+    z-index: 9;
+  }
+  .ket span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  .ket b {
+    font-family: var(--judul);
+    font-weight: 400;
+    font-size: 25px;
+    margin-right: 0.26em;
+  }
+  .ket.tinta-gelap,
+  .pusat.tinta-gelap,
+  .lain.tinta-gelap {
+    text-shadow: none;
+  }
+  .pusat {
+    left: var(--m);
+    right: var(--m);
+    top: var(--py);
+    text-align: center;
+    color: var(--tubuh);
+    text-shadow: var(--byg);
+    z-index: 12;
+    pointer-events: none;
+    transition: opacity 0.22s;
+  }
+  .pusat a {
+    pointer-events: auto;
+    text-shadow: none;
+  }
+  .ganti .pusat > * {
+    opacity: 0;
+    transition-duration: 0.16s;
+  }
+  .pusat > * {
+    transition: opacity 0.4s;
+  }
+  .angka {
+    color: var(--h);
+    font-family: var(--judul);
+    font-weight: 400;
+    font-size: var(--ang);
+    line-height: 1;
+    letter-spacing: -0.012em;
+    font-variant-numeric: lining-nums;
+  }
+  .angka.belum {
+    color: var(--tubuh);
+  }
+  .angka small {
+    font-size: 0.5em;
+    letter-spacing: 0;
+    color: var(--tubuh);
+  }
+  .angka i {
+    font-style: normal;
+    font-size: 0.62em;
+    line-height: 1.61;
+    display: block;
+    letter-spacing: 0;
+  }
+  /* the word below the number opens the ring as well */
+  .satu {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    max-width: 100%;
+    margin-top: 0.12em;
+    padding-inline: 14px;
+    color: inherit;
+    font-size: 17px;
+    line-height: 1.3;
+    text-shadow: inherit;
+    pointer-events: auto;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .satu span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .satu svg {
+    flex: none;
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: var(--h);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .satu:hover svg {
+    transform: translateY(3px);
+  }
+  .buka .satu svg {
+    transform: rotate(180deg);
+  }
+  #lima:has(.sorot) .satu svg,
+  .buka-s .satu svg {
+    display: none;
+  }
+  .pusat .tombol {
+    margin-top: var(--jt, 16px);
+    min-height: 48px;
+  }
+  &[data-cahaya="sore"] .salam {
+    color: #1c0a26;
+  }
+  &[data-cahaya="malam"] .salam {
+    text-shadow:
+      0 0 14px rgb(8 8 40),
+      0 0 8px rgb(8 8 40/0.95),
+      0 0 4px rgb(8 8 40/0.85);
+  }
+  &[data-cahaya="sore"] .salam {
+    color: #fff;
+    text-shadow:
+      0 0 14px rgb(38 6 44/0.95),
+      0 0 7px rgb(38 6 44/0.85),
+      0 0 3px rgb(38 6 44/0.7);
+  }
+  .lain button {
+    text-shadow: inherit;
+  }
+  .salam {
+    right: var(--m);
+    bottom: 8px;
+    z-index: 23;
+    font-size: 15px;
+    line-height: 44px;
+    color: var(--tinta);
+  }
+  /* below the first screen, above the foot */
+  .disini {
+    padding: clamp(26px, 3vw, 46px) var(--m) calc(26px + max(0px, 15vw - 165px));
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--tubuh);
+    text-wrap: balance;
+  }
+  &[data-cahaya="siang"] .disini {
+    color: #01070f;
+  }
+  @media (max-width: 759px) {
+    #lima {
+      min-height: 560px;
+    }
+    .ket span {
+      font-size: 14.5px;
+    }
+    .ket b {
+      font-size: 21px;
+      margin-right: 0.22em;
+    }
+    .satu {
+      font-size: 15.5px;
+    }
+    .salam {
+      bottom: 61px;
+      right: 20px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #lima * {
+      transition: none !important;
+      animation: none !important;
+    }
+    .kosong.besar .awal {
+      opacity: 0.7;
+    }
+  }
+
+  /* what the ring in front holds: left and right of it, on a phone where the four small ones were */
+  .ling {
+    transition: opacity 0.45s;
+  }
+  .buka .ling:not(.besar) {
+    opacity: 0;
+  }
+  .ket {
+    transition: opacity 0.3s;
+  }
+  .buka .ket,
+  .ganti .ket {
+    opacity: 0 !important;
+  }
+  .sisi {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: 2px 20px;
+    z-index: 10;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.5s 0.1s,
+      visibility 0s 0.6s;
+    color: var(--tubuh);
+  }
+  .buka .sisi {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s 0.15s;
+  }
+  .sisi.ukur {
+    align-content: flex-start;
+    justify-content: flex-start;
+  }
+  .ganti .lewat {
+    opacity: 0.28;
+    transition-duration: 0.22s;
+  }
+  .sisi {
+    pointer-events: none;
+  }
+  .sisi > * {
+    pointer-events: auto;
+    color: var(--tubuh);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1),
+      color 0.2s;
+  }
+  .kt {
+    font-family: var(--ar);
+    font-size: calc(19px + 31px * var(--u)) !important;
+    line-height: 1.72;
+    min-width: 44px;
+    min-height: 44px;
+    text-align: center;
+    text-shadow: var(--byg);
+  }
+  .kt:hover,
+  .kt:focus-visible {
+    transform: scale(1.12);
+  }
+  .kt.pilih {
+    color: var(--h);
+    transform: scale(1.16);
+  }
+  .s-ayat {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-content: stretch;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+  }
+  .ay {
+    font-size: clamp(22px, 2.15vw, 33px) !important;
+    line-height: 2;
+    text-align: center !important;
+    opacity: 0.62;
+    text-shadow: var(--byg);
+  }
+  .ay.ada {
+    opacity: 1;
+  }
+  .ay:hover,
+  .ay:focus-visible {
+    opacity: 1;
+    color: var(--h);
+    transform: scale(1.04);
+  }
+  .s-tempat {
+    gap: 16px 34px;
+  }
+  .tp {
+    display: flex;
+    align-items: center;
+    font-family: var(--judul);
+    font-size: clamp(21px, 2.1vw, 30px);
+    line-height: 1.5;
+    min-height: 44px;
+    text-shadow: var(--byg);
+  }
+  .tp:hover,
+  .tp:focus-visible {
+    color: var(--h);
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.24em;
+  }
+  .s-video,
+  .s-bahan {
+    gap: 20px 22px;
+  }
+  .sp {
+    height: min(43%, 190px);
+    aspect-ratio: 5/9;
+    background: #04102e;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255/0.75),
+      0 16px 20px -12px rgb(0 8 40/0.6);
+  }
+  .sp img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sp:hover,
+  .sp:focus-visible {
+    transform: translateY(-5px) scale(1.05);
+  }
+  .banyak {
+    gap: 11px 12px;
+  }
+  .banyak .sp {
+    height: calc(25% - 10px);
+    border-radius: 6px;
+  }
+  .s-bahan {
+    gap: 18px 26px;
+  }
+  .gl {
+    width: min(42%, 170px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.25;
+    text-shadow: var(--byg);
+  }
+  .gl span {
+    display: grid;
+    grid-template: 100%/100%;
+    place-items: center;
+    height: 118px;
+    width: 100%;
+  }
+  .gl img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    filter: drop-shadow(0 10px 9px rgb(0 8 40/0.4));
+  }
+  .gl:not(.ada) img {
+    opacity: 0.62;
+  }
+  .gl:hover,
+  .gl:focus-visible {
+    transform: translateY(-5px);
+    color: var(--h);
+  }
+  .gl:hover img,
+  .gl:focus-visible img {
+    opacity: 1;
+  }
+  @media (max-width: 759px) {
+    .sisi {
+      gap: 0 9px;
+    }
+    .kt {
+      font-size: calc(17px + 17px * var(--u)) !important;
+      line-height: 1.6;
+    }
+    .s-ayat {
+      gap: 0;
+    }
+    .ay {
+      font-size: var(--ay) !important;
+      line-height: 1.9;
+      white-space: nowrap;
+    }
+    .ay:nth-child(n + 2):last-child {
+      white-space: normal;
+    }
+    .s-tempat {
+      gap: 4px 24px;
+    }
+    .s-video,
+    .s-bahan {
+      gap: 10px 12px;
+    }
+    .sp {
+      height: min(80%, 150px);
+    }
+    .banyak {
+      gap: 6px;
+    }
+    .banyak .sp {
+      height: calc(33% - 6px);
+      border-radius: 4px;
+    }
+    .s-bahan {
+      gap: 6px min(10px, 1.6vw);
+    }
+    .gl {
+      width: auto;
+      font-size: 14.5px;
+    }
+    .gl span {
+      height: 64px;
+      width: 72px;
+    }
+    .satu {
+      padding-inline: 0;
+    }
+    #lima:has(.sorot) .satu span {
+      white-space: normal;
+      text-wrap: balance;
+    }
+  }
+  /* on a bright sky (phone, day and morning) it is written in dark ink */
+  .sisi.tinta-gelap :is(.kt, .ay, .tp, .gl, .lm),
+  .sisi.tinta-gelap > * {
+    text-shadow: none;
+  }
+  .tp.bg {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.36em;
+  }
+  .tp.bg svg {
+    width: 0.86em;
+    height: 0.86em;
+    fill: var(--h);
+  }
+  .sp {
+    position: relative;
+  }
+  .sp b {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--video) var(--s), rgb(4 12 50/0.62) var(--s));
+  }
+  /* briefings: the object of the theme, a dot for each part that was opened; the ones of earlier weeks are smaller */
+  .gl i {
+    height: 7px;
+    width: calc(var(--n) * 13px);
+    margin: 7px 0 4px;
+    background: radial-gradient(circle, var(--h) 0 2.8px, transparent 3.3px) 0 0/13px 7px;
+  }
+  .lm {
+    flex-basis: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 16px;
+    line-height: 1.25;
+    text-shadow: var(--byg);
+  }
+  .lm img {
+    width: auto;
+    height: auto;
+    max-width: 42px;
+    max-height: 40px;
+    filter: drop-shadow(0 4px 4px rgb(0 8 40/0.4));
+  }
+  .lm small {
+    font-size: 15px;
+  }
+  .lm:hover,
+  .lm:focus-visible {
+    color: var(--h);
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.28em;
+  }
+
+  /* ---------- what is saved: a ribbon from the upper edge ---------- */
+  /* the clear box of the menu does not cover the ribbon */
+  .atas .bagian {
+    pointer-events: none;
+  }
+  .atas .bagian a {
+    pointer-events: auto;
+  }
+  .pita {
+    left: 0;
+    top: 0;
+    z-index: 9;
+    transform-origin: 50% 0;
+    transition:
+      transform 0.85s cubic-bezier(0.3, 0.9, 0.25, 1),
+      opacity 0.4s;
+    -webkit-tap-highlight-color: transparent;
+    filter: drop-shadow(0 calc(5px / var(--k, 1)) calc(5px / var(--k, 1)) rgb(0 8 40/0.42));
+  }
+  .pita::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-14px / var(--k, 1)) calc(-6px / var(--k, 1));
+  }
+  .pita > span {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 0;
+    animation: progress-sway 6.8s ease-in-out infinite;
+  }
+  .pita svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: visible;
+  }
+  .pita i {
+    position: absolute;
+    inset: 0;
+    font-style: normal;
+    -webkit-mask: linear-gradient(transparent 0 10%, #000 22%) 0 100%/100% 150%;
+    mask: linear-gradient(transparent 0 10%, #000 22%) 0 100%/100% 150%;
+    transition:
+      -webkit-mask-position 0.7s,
+      mask-position 0.7s;
+    margin: 0 calc(var(--T) * -0.08) calc(var(--T) * -0.02);
+    padding: 0 calc(var(--T) * 0.08);
+  }
+  .pita i svg {
+    left: calc(var(--T) * 0.08);
+  }
+  .buka-s .pita i {
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+  }
+  .pita b {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 66%;
+    transform: translateY(-50%);
+    text-align: center;
+    font-family: var(--judul);
+    font-weight: 400;
+    font-size: calc(var(--T) * 0.52);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums;
+    color: #fff0c4;
+    text-shadow: 0 calc(var(--T) * 0.012) calc(var(--T) * 0.02) rgb(60 0 10/0.8);
+  }
+  .pita:hover > span,
+  .pita:focus-visible > span {
+    animation-play-state: paused;
+  }
+  .pita:not([aria-expanded="true"]):hover i {
+    filter: brightness(1.1);
+  }
+  .pita:focus-visible {
+    outline: calc(3px / var(--k, 1)) solid #fff;
+    outline-offset: calc(4px / var(--k, 1));
+  }
+  .pita.tiada {
+    opacity: 0;
+    transition:
+      transform 0.6s ease-in,
+      opacity 0.3s 0.4s;
+  }
+  &[data-cahaya="malam"] .pita i,
+  &[data-cahaya="malam"] .tl > svg {
+    filter: brightness(0.92);
+  }
+  .buka-s .ling {
+    opacity: 0;
+  }
+  .s-simpan {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-content: stretch;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: visible;
+  }
+  .s-simpan.kn {
+    align-items: flex-end;
+  }
+  .tl {
+    position: relative;
+    flex: none;
+    filter: drop-shadow(0 7px 7px rgb(0 8 40/0.38));
+    transition: transform 0.26s cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  .sisi.s-simpan .tl {
+    transform: translateX(-104%);
+  }
+  .sisi.s-simpan .tl.kn {
+    transform: translateX(104%);
+  }
+  .buka-s .sisi.s-simpan .tl {
+    transform: none;
+    transition: transform 0.6s calc(0.12s + var(--j) * 0.06s) cubic-bezier(0.2, 0.85, 0.25, 1);
+  }
+  .tl > svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: visible;
+  }
+  .tl.kn > svg {
+    transform: scaleX(-1);
+  }
+  .tl .nm {
+    position: absolute;
+    inset: 0 30px 0 0;
+    padding-left: max(18px, min(var(--m), 40px));
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--tubuh);
+    font-size: 17px;
+    line-height: 1.2;
+    text-align: left;
+    text-decoration: none;
+    text-shadow: 0 1px 3px rgb(0 0 30/0.6);
+  }
+  .tl.kn .nm {
+    inset: 0 0 0 24px;
+    padding-left: 12px;
+  }
+  .tl .nm span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tl:hover .nm span,
+  .tl:focus-visible .nm span {
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.26em;
+  }
+  .tl:focus-visible {
+    outline-offset: 2px;
+  }
+  .tl .ik {
+    flex: none;
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: #ffe9b4;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  /* ---------- under the button: the levels, or where all of it is ---------- */
+  .lain {
+    left: var(--m);
+    right: var(--m);
+    z-index: 12;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 6px;
+    min-height: 44px;
+    font-size: 16px;
+    line-height: 1.35;
+    color: var(--tubuh);
+    text-shadow: var(--byg);
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s;
+  }
+  .buka .lain {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.5s 0.3s;
+  }
+  .lain :is(button, a:not(.tingkat)) {
+    display: grid;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 10px;
+    color: inherit;
+    text-decoration: underline 1.2px;
+    text-underline-offset: 0.3em;
+  }
+  .lain .ya {
+    font-weight: var(--wk);
+  }
+  .lain :is(button, a:not(.tingkat)):hover {
+    text-decoration-thickness: 2.4px;
+  }
+  .s-video {
+    transition: opacity 0.3s;
+  }
+  .tanya .s-video {
+    opacity: 0.2 !important;
+    pointer-events: none;
+  }
+  .tingkat {
+    display: flex;
+    gap: 9px;
+    padding: 4px;
+  }
+  .tingkat span {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    color: var(--tubuh);
+    font: 400 17px/1 var(--judul);
+    text-shadow: var(--byg);
+  }
+  .tinta-gelap .tingkat span {
+    text-shadow: none;
+  }
+  .tingkat span::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(#86e25c var(--p, 0%), rgb(6 18 62/0.6) 0);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255/0.4);
+    -webkit-mask: radial-gradient(closest-side, transparent 76%, #000 79%);
+    mask: radial-gradient(closest-side, transparent 76%, #000 79%);
+  }
+  .tingkat .tuntas::before {
+    background: conic-gradient(#fff3b8, #ffc42c 30%, #c87a08 62%, #ffe07a 84%, #fff3b8);
+  }
+  .tingkat:hover span {
+    color: var(--h);
+  }
+  @media (max-width: 759px) {
+    .lain {
+      font-size: 15px;
+    }
+    .lain span {
+      flex-basis: 100%;
+    }
+    .tanya .lain {
+      transform: translateY(-34px);
+    }
+    .tanya .s-video {
+      opacity: 0 !important;
+    }
+    .lm {
+      font-size: 15px;
+      min-height: 40px;
+      flex-basis: auto;
+    }
+    .gl i {
+      margin: 4px 0 2px;
+      width: calc(var(--n) * 9px);
+      background-size: 9px 7px;
+    }
+    .tl .nm {
+      font-size: 16px;
+    }
+  }
+  /* on a phone the sky behind these two lines is dark blue by day and in the morning too, so they are white in every light */
+  @media (max-width: 759px) {
+    &[data-cahaya] .salam,
+    &[data-cahaya] .disini {
+      color: #fff;
+      text-shadow:
+        0 1px 2px rgb(4 26 74/0.85),
+        0 0 7px rgb(4 26 74/0.7),
+        0 0 18px rgb(4 26 74/0.6);
+    }
+  }
+  /* somebody sent here from a page that isn't theirs */
+  .tolak {
+    padding-bottom: 0;
+    font-weight: var(--wk);
+  }
+  /* without scripts: the five parts as links */
+  .tanpa {
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font: 400 clamp(26px, 3vw, 38px)/1.3 var(--judul);
+    text-shadow: var(--byg);
+  }
+  .tanpa a {
+    display: grid;
+    align-items: center;
+    min-height: 48px;
+    color: var(--tubuh);
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.24em;
+  }
+  .tanpa a:hover {
+    color: var(--h);
+  }
+  .tanpa-k {
+    max-width: 30em;
+    margin-top: 12px;
+    padding: 0 var(--m);
+    font: var(--wt) 16px/1.5 var(--huruf);
+    text-align: center;
+    text-wrap: balance;
+  }
+  &.hidup .tanpa,
+  &:not(.hidup) .lima5 {
+    display: none;
+  }
+  &:not(.hidup) #judul {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}

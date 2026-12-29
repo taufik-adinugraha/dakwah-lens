@@ -1,0 +1,21 @@
+{
+ "page": "media",
+ "path": "/media",
+ "props": {
+  "newest": [
+   {
+    "youtubeId": "Q8yAZcLrMw8",
+    "shape": "vertical"
+   },
+   {
+    "youtubeId": "p1grif4xLwk",
+    "shape": "vertical"
+   },
+   {
+    "youtubeId": "IdojE6VOaMk",
+    "shape": "vertical"
+   }
+  ],
+  "count": 35
+ }
+}
