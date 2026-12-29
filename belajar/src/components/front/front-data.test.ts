@@ -13,6 +13,7 @@ import { kosakataAyah, kosakataIndex, kosakataPath } from "@/lib/kosakata";
 
 import { frontData, titleParts } from "./data";
 import { ayahStates, ayahToOffer, hear, heardWords, knownWords, passedBatches, type Store } from "./known";
+import { pieces } from "./pieces";
 import { jar, star, tree } from "./shapes";
 
 const surah = getSurah("al-fatihah")!;
@@ -85,6 +86,14 @@ describe("its drawings", () => {
     expect(full.length).toBeGreaterThan(half.length);
     expect(half.every((w) => w.y > 143 - 103 * 0.6 && w.x > 14 && w.x < 106)).toBe(true);
     expect(star().match(/ /g)).toHaveLength(16);
+  });
+});
+
+describe("a hyphenated word", () => {
+  it("is one piece with what is written against it, and nothing else is", () => {
+    expect(pieces("jalan orang-orang (makhluk-Nya), di Al-Qur'an.")).toEqual(["jalan ", "orang-orang", " ", "(makhluk-Nya),", " di ", "Al-Qur'an.", ""]);
+    expect(pieces("Jamak -ūna/-īna, wa – atau")).toEqual(["Jamak -ūna/-īna, wa – atau"]);
+    for (const text of [data.verse.text, ...data.ayat.map((a) => a.text)]) expect(pieces(text).join("")).toBe(text);
   });
 });
 

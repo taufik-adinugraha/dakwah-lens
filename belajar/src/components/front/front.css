@@ -36,6 +36,18 @@
     opacity: 1;
   }
 }
+/* until the sky runs, and without a script: deep where the first words stand (src/sky/styles/ruang.css has its light band there) */
+html[data-halaman="belajar"][data-ruang]:not(.siap) body {
+  background: linear-gradient(
+    transparent 0,
+    rgb(18 53 111/0.72) 38svh,
+    #12356f 86svh,
+    #0a1c4c 180svh,
+    #060f30 60%,
+    #12356f calc(100% - 90svh),
+    #0a2350
+  );
+}
 :where([data-halaman="belajar"]) {
   /* the reader's own text size (src/hooks/useTextSize.ts, the same steps as in the lessons) */
   & {
@@ -59,9 +71,6 @@
   }
   main :is(.kecil, .tombol, .taut) {
     font-size: calc(16px * var(--hb));
-  }
-  .u {
-    white-space: nowrap;
   }
   .tiga-benda {
     --s: min(330px, 38svh);
@@ -828,6 +837,11 @@
     gap: 2px 34px;
     margin-top: 22px;
   }
+  .pintu .waris {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
   .bagi > div {
     display: flex;
     flex-direction: column;
@@ -883,6 +897,8 @@
     display: none;
   }
   .tanpa-skrip {
+    width: max-content;
+    margin: 0 auto;
     text-align: left;
     line-height: 2;
   }
@@ -926,6 +942,10 @@
     }
     .terbit i {
       font-size: 25px;
+    }
+    /* the words end their way below the names of the other two */
+    .benda-b:not([data-k="tata"]) .terbit {
+      --naik: -0.14;
     }
     .gugus {
       margin-top: 18px;
@@ -1002,6 +1022,10 @@
     .terbit i {
       animation: none;
       opacity: 1;
+    }
+    /* they rest above the open pages, and above the lid */
+    .benda-b:not([data-k="tata"]) .terbit i {
+      transform: translateY(calc(var(--s) * -0.1));
     }
     .sepuluh li,
     .toples :is(circle, text) {

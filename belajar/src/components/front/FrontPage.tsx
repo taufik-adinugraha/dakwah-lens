@@ -11,6 +11,7 @@ import { SkyPicture } from "@/sky/SkyPicture";
 import type { FrontData } from "./data";
 import { Jar, Paints } from "./Jar";
 import { arabicNumber, star, tree } from "./shapes";
+import { Whole } from "./Whole";
 
 /** The Belajar video (owner 2026-11-27: "show belajar video"): "Berapa Kata di Dalam Al-Qur'an?" (2:13, vertical).
  *  A link in a new tab: the module's CSP allows no frames, and nothing here loads from YouTube until asked. */
@@ -126,7 +127,7 @@ export function FrontPage({ data, coming, vocabulary, waris }: FrontPageProps) {
         </ul>
         <div className="papar" aria-live="polite">
           <h2 className="gelar" id="nama">
-            {things[0].line}
+            <Whole>{things[0].line}</Whole>
           </h2>
           <p>
             <a className="tombol" id="buka" href={things[0].href}>
@@ -139,7 +140,7 @@ export function FrontPage({ data, coming, vocabulary, waris }: FrontPageProps) {
 
       <section className="fatihah" id="fatihah" aria-labelledby="h-fatihah">
         <h2 className="gelar tepi" id="h-fatihah">
-          {surah.name}
+          <Whole>{surah.name}</Whole>
         </h2>
         <div className="gugus" id="gugus">
           <svg className="garis-bintang" aria-hidden="true">
@@ -165,7 +166,7 @@ export function FrontPage({ data, coming, vocabulary, waris }: FrontPageProps) {
           <div className="ayat-besar tepi" id="ayat-besar" aria-live="polite">
             <ArabicText id="ay-ar">{ayat[0].ar}</ArabicText>
             <p className="terj" id="ay-t">
-              {ayat[0].text}
+              <Whole>{ayat[0].text}</Whole>
             </p>
             <p>
               <a className="tombol" id="ay-b" href={to(ayat[0].href)}>
@@ -197,7 +198,7 @@ export function FrontPage({ data, coming, vocabulary, waris }: FrontPageProps) {
         <>
           <section className="kosakata" id="kosakata" aria-labelledby="h-kosakata">
             <h2 className="gelar tepi" id="h-kosakata">
-              {t("words_line")}
+              <Whole>{t("words_line")}</Whole>
             </h2>
             <ul className="sepuluh" aria-label={t("ten_words")}>
               {data.words.map((w, i) => (
@@ -247,7 +248,7 @@ export function FrontPage({ data, coming, vocabulary, waris }: FrontPageProps) {
 
           <section className="kursi tepi" id="kursi" aria-labelledby="h-kursi">
             <h2 className="gelar" id="h-kursi">
-              {t("verse_title")}
+              <Whole>{t("verse_title")}</Whole>
             </h2>
             <div className="ayat-kursi" dir="rtl" lang="ar" id="ayat-kursi">
               {data.verse.words.map((w, i) => {
@@ -270,7 +271,9 @@ export function FrontPage({ data, coming, vocabulary, waris }: FrontPageProps) {
             <p className="kecil">{t("verse_ref")}</p>
             <details>
               <summary className="buka">{t("verse_translation")}</summary>
-              <p className="terj">{data.verse.text}</p>
+              <p className="terj">
+                <Whole>{data.verse.text}</Whole>
+              </p>
             </details>
           </section>
           <div className="celah tipis" aria-hidden="true" />
@@ -352,11 +355,11 @@ export function FrontPage({ data, coming, vocabulary, waris }: FrontPageProps) {
           </a>
           <p data-main-site="hub">
             <a className="taut" href={mainSiteHref(locale, "home", "hub")}>
-              {t("bridge")}
+              <Whole>{t("bridge")}</Whole>
             </a>
           </p>
           {waris && (
-            <p>
+            <p className="waris">
               <a className="taut" href={to(waris.href)}>
                 {waris.title}
               </a>{" "}

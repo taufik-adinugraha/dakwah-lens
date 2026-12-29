@@ -5,6 +5,7 @@ import { grafik } from "@/sky/engine/grafik";
 
 import { ayahStates, ayahToOffer, hear, heardWords, knownWords, passedBatches } from "./known";
 import { nextBatch, batchOrder, parseBatchId } from "@/lib/kosakata-path-core";
+import { pieces } from "./pieces";
 
 const CHOSEN_KEY = "belajar:v1:depan-benda";
 const OPENED_KEY = "belajar:v1:depan-konsep";
@@ -42,6 +43,16 @@ export function start(W) {
       el.classList.remove("ganti");
     }, FADE);
   };
+  /* a text, its hyphenated words never cut at the end of a line (Whole.tsx) */
+  const whole = (words_) =>
+    pieces(words_).map((piece, i) => {
+      if (i % 2 === 0) return piece;
+      const word = D.createElement("span");
+      word.className = "u";
+      word.textContent = piece;
+      return word;
+    });
+  const say = (el, words_) => el.replaceChildren(...whole(words_));
   /* a link that only shows something here: a button, as long as this script runs */
   const asButton = (a, press) => {
     a.setAttribute("role", "button");
@@ -99,7 +110,7 @@ export function start(W) {
     swap(
       board,
       () => {
-        line.textContent = words_;
+        say(line, words_);
         open.textContent = cta;
         open.href = u;
       },
@@ -218,7 +229,7 @@ export function start(W) {
       verse,
       () => {
         ar.textContent = a.dataset.ar;
-        text.textContent = a.dataset.t;
+        say(text, a.dataset.t);
         go.textContent = a.dataset.b;
         go.href = a.getAttribute("href");
         fit();
@@ -276,7 +287,7 @@ export function start(W) {
       if (known.percent > 0) {
         const b = D.createElement("b");
         b.textContent = `${known.percent.toLocaleString(D.documentElement.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
-        sum.replaceChildren(b, ` ${t.known}`);
+        sum.replaceChildren(b, " ", ...whole(t.known));
       } else sum.textContent = t.clickWord;
     };
     const learn = (rank, el) => {
@@ -353,8 +364,8 @@ export function start(W) {
       at.removeAttribute("aria-current");
       at = a;
       a.setAttribute("aria-current", "true");
-      name.textContent = a.dataset.title;
-      note.textContent = a.dataset.note;
+      say(name, a.dataset.title);
+      say(note, a.dataset.note);
       button.textContent = a.dataset.b;
       button.href = a.getAttribute("href");
     };
