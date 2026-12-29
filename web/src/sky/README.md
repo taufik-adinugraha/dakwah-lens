@@ -18,6 +18,8 @@ The two never share a style: going from one to the other loads the whole page. A
 | `engine/` | what paints and moves, as the design made it; `W` (below) is one run of it |
 | `styles/base.css` | on every page. `buku.css` (the turning book), `bagian.css` (scroll, line with drawings), `grafik.css` (graphs): imported by the page that uses them |
 | `SkyLink`, `ArabicText`, `SkyPicture`, `ThemePicture`, `Scroll`, `Book` | parts for a View |
+| `Cover`, `styles/film.css`, `films.ts` | the cover of a video as a link, with what this browser has watched of it (videos, Progres) |
+| `styles/petikan.css` | a passage of a kitab on the two pages of the book: Kitab and Tersimpan |
 | `Quiet`, `styles/sepi.css` | a page that says one thing in the open sky: one object, one sentence, one button (login, the links from a mail, the 404, a page that failed) |
 | `public/langit/` | pictures, each with a line in its `CREDITS.md` |
 | `scripts/sky-preview/` | looks at a page without Next |
