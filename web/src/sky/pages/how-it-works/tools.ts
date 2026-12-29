@@ -2,10 +2,11 @@ import type { LOGOS } from "./logos";
 
 type Group = {
   id: "frontend" | "backend" | "data" | "ai" | "infra";
-  items: { name: string; role: string; logos: (keyof typeof LOGOS)[] }[];
+  items: { name: string; role: string; logos: (keyof typeof LOGOS)[]; paused?: true }[];
 };
 
-/** Every tool the site is built with, in five groups. What each is for: `HowItWorks.stack_…`. */
+/** Every tool the site is built with, in five groups. What each is for: `HowItWorks.stack_…`.
+ *  `paused`: in the code, but nothing runs through it today. Only the technical version names it, and says so. */
 export const TOOLS: Group[] = [
   {
     id: "frontend",
@@ -53,8 +54,14 @@ export const TOOLS: Group[] = [
       { name: "Docker Compose", role: "stack_infra_docker", logos: ["docker"] },
       { name: "IDCloudHost VPS", role: "stack_infra_vps", logos: [] },
       { name: "Resend", role: "stack_infra_resend", logos: ["resend"] },
-      { name: "Apify", role: "stack_infra_apify", logos: [] },
+      { name: "Apify", role: "stack_infra_apify", logos: [], paused: true },
       { name: "YouTube Data API v3", role: "stack_infra_youtube", logos: ["youtube"] },
     ],
   },
 ];
+
+/** The tools at work today: the stars, and the number in their headline. */
+export const TOOLS_IN_USE = TOOLS.map((group) => ({
+  ...group,
+  items: group.items.filter((tool) => !tool.paused),
+}));

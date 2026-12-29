@@ -8,7 +8,7 @@ import { SkyPicture, ThemePicture } from "@/sky/SkyPicture";
 import { HowItWorksScript } from "./HowItWorksScript";
 import { GITHUB_MARK, LOGOS } from "./logos";
 import { GITHUB_URL, Technical } from "./Technical";
-import { TOOLS } from "./tools";
+import { TOOLS_IN_USE } from "./tools";
 
 import "@/sky/styles/buku.css";
 import "@/sky/styles/bagian.css";
@@ -44,7 +44,7 @@ const THEMES = 14;
 /** `river` is null when the numbers can't be read: the page goes on without it. */
 export function HowItWorksView({ river }: { river: River | null }) {
   const t = useTranslations("HowItWorks");
-  const tools = TOOLS.flatMap((group) => group.items).length;
+  const tools = TOOLS_IN_USE.flatMap((group) => group.items).length;
   return (
     <>
       <section id="awal" aria-labelledby="judul">
@@ -110,7 +110,7 @@ export function HowItWorksView({ river }: { river: River | null }) {
           {t("tools_title", { count: tools })}
         </h2>
         <ul className="lima-rasi">
-          {TOOLS.map(({ id, items }) => (
+          {TOOLS_IN_USE.map(({ id, items }) => (
             <li key={id} className="rasi5" data-n={items.length}>
               <h3>{t(`tools_${id}`)}</h3>
               <svg aria-hidden="true">

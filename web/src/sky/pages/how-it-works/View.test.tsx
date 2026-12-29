@@ -6,7 +6,7 @@ import example from "../../../../scripts/sky-preview/fixtures/how-it-works.json"
 import many from "../../../../scripts/sky-preview/fixtures/how-it-works.many.json";
 
 import { riverOf } from "./river";
-import { TOOLS } from "./tools";
+import { TOOLS_IN_USE } from "./tools";
 import { HowItWorksView, type River } from "./View";
 
 vi.mock("server-only", () => ({}));
@@ -18,7 +18,12 @@ const plain = (words: string) => words.replace(/<\/?b>|`/g, "").replace(/\s/g, "
 describe("Cara Kerja", () => {
   it("says all of the technical version without a script", () => {
     // Without spaces: textOf puts one around every <code>.
-    const text = textOf(page()).replace(/\s/g, "") + page().match(/aria-label="[^"]*"/g)!.join().replace(/\s/g, "");
+    const text =
+      textOf(page()).replace(/\s/g, "") +
+      page()
+        .match(/aria-label="[^"]*"/g)!
+        .join()
+        .replace(/\s/g, "");
     // Only for the tab, and texts with numbers in them (below).
     const elsewhere = ["page_title"];
     const missing = Object.entries(messages.HowItWorks as Record<string, string>)
@@ -26,7 +31,6 @@ describe("Cara Kerja", () => {
       .filter(([, words]) => !text.includes(plain(words)))
       .map(([key]) => key);
     expect(missing).toEqual([]);
-    expect(text).toContain("Dibangundengan25alat");
   });
 
   it("says the same schedule everywhere: topics on Mondays and Thursdays, labels every night", () => {
@@ -45,8 +49,17 @@ describe("Cara Kerja", () => {
     expect(text).toContain("$18,17 $111 · Rp 2.000.000");
   });
 
-  it("has a place for every tool: the constellations have 3, 5 or 7 stars", () => {
-    expect(TOOLS.map((group) => group.items.length)).toEqual([7, 7, 3, 3, 5]);
+  it("has a place for every tool: the constellations have 3, 4, 5 or 7 stars", () => {
+    expect(TOOLS_IN_USE.map((group) => group.items.length)).toEqual([7, 7, 3, 3, 4]);
+  });
+
+  it("counts the tools at work today; a paused one is only in the technical version, which says so", () => {
+    const html = page();
+    const text = textOf(html);
+    expect(text).toContain("Dibangun dengan 24 alat");
+    expect(html.match(/class="titik( polos)?"/g)).toHaveLength(24);
+    expect(html.slice(0, html.indexOf('id="g-teknis"'))).not.toContain("Apify");
+    expect(text).toContain("Dijeda: tidak ada yang berjalan lewat Apify saat ini.");
   });
 });
 
@@ -92,7 +105,12 @@ describe("the river of the week", () => {
       youtube: 20,
       outside: 35,
       edition: [
-        { slug: "hukum-keadilan", name: "Hukum & Keadilan", posts: 75, href: "/briefings/2026-12-31-hukum-keadilan" },
+        {
+          slug: "hukum-keadilan",
+          name: "Hukum & Keadilan",
+          posts: 75,
+          href: "/briefings/2026-12-31-hukum-keadilan",
+        },
       ],
     });
     expect(riverOf(week, new Map())).toBeNull();
