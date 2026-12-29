@@ -49,12 +49,12 @@ void main(){vec2 s=vec2(p.x-uC.x,uC.y-p.y)/uC.z;vec3 O=vec3(0.,.10,3.1),d=vec3(s
      of the spark, length of its tail (angle), direction, strength; uHp: where it is on the screen; uGl: its colour */
   const FJ = `precision highp float;varying vec2 p;uniform vec4 uC,uHd;uniform vec2 uD,uHp;uniform float uKk,uPx;uniform vec3 uLc,uGl;uniform vec4 uMk[7];
 vec2 cc(vec2 q){float m=uD.x-uD.y,z=q.y*uD.x/(uC.w*m+q.y*uD.y),s=m/(uD.x-uD.y*z);return vec2(q.x/(uC.z*s),z);}
-void main(){vec2 q=p-uC.xy;vec2 c=cc(q);float f=length(c)-1.,fx=length(cc(q+vec2(1.,0.)))-1.-f,fy=length(cc(q+vec2(0.,1.)))-1.-f;float d=abs(f)/max(length(vec2(fx,fy)),1e-5);float z=c.y,te=mix(.26,.44,smoothstep(-1.,1.,z)),ga=1.-smoothstep(te,te+uPx,d),pd=exp(-d*d/(6.+14.*max(0.,z)));
+void main(){vec2 q=p-uC.xy;float at=-.56*uC.w,lu=step(q.y,at);q.y=max(q.y,at);vec2 c=cc(q);float f=length(c)-1.,fx=length(cc(q+vec2(1.,0.)))-1.-f,fy=length(cc(q+vec2(0.,1.)))-1.-f;float d=abs(f)/max(length(vec2(fx,fy)),1e-5)+lu*1e3;float z=c.y,te=mix(.26,.44,smoothstep(-1.,1.,z)),ga=1.-smoothstep(te,te+uPx,d),pd=exp(-d*d/(6.+14.*max(0.,z)));
  float a=(ga*mix(.46,.80,smoothstep(-1.,1.,z))+pd*mix(.09,.07,smoothstep(-1.,0.,z)))*uKk,ms=1.;
  for(int i=0;i<7;i++){float r=length(max(abs(p-uMk[i].xy)-uMk[i].zw,0.));ms*=clamp(smoothstep(1.,6.5,r)+1.-min(1.,uMk[i].w/6.5),0.,1.);}
  a=clamp(a*ms,0.,1.);vec3 w=uLc*a;
  if(uHd.w>.003){float an=atan(c.x,c.y),dl=mod((uHd.x-an)*uHd.z+3.14159265,6.2831853)-3.14159265;float k=dl>=0.?exp(-dl/uHd.y*3.1)*(1.-smoothstep(uHd.y*.9,uHd.y*1.5,dl)):exp(-pow(dl/(uHd.y*.035),2.)),l=mix(.95,1.15,smoothstep(-1.,1.,z)),e=length(p-uHp)/l;
-  float it=exp(-d*d/(1.7*l*l))*k,ha=exp(-d/(3.6*l))*k*.52;it=min(1.,it+exp(-e*e/6.5));ha+=exp(-e/4.6)*.55+exp(-e/22.)*.20;float q1=uHd.w*mix(.22,1.,ms);it*=q1;ha*=q1*(1.-it);float b=clamp(it+ha*.62,0.,1.);w=w*(1.-b)+mix(uGl,vec3(1.),.90)*it+uGl*ha;a=a*(1.-b)+b;}
+  float it=exp(-d*d/(1.7*l*l))*k,ha=exp(-d/(3.6*l))*k*.52*smoothstep(at,at*.72,q.y);it=min(1.,it+exp(-e*e/6.5));ha+=exp(-e/4.6)*.55+exp(-e/22.)*.20;float q1=uHd.w*mix(.22,1.,ms);it*=q1;ha*=q1*(1.-it);float b=clamp(it+ha*.62,0.,1.);w=w*(1.-b)+mix(uGl,vec3(1.),.90)*it+uGl*ha;a=a*(1.-b)+b;}
  gl_FragColor=vec4(min(w,vec3(1.)),a);}`;
   /* a gleam along the upper edge of the Earth as the spark passes in front: uKl = 0 left, 1 right */
   const FT2 =
@@ -155,8 +155,9 @@ void main(){vec2 q=p-uC.xy;vec2 c=cc(q);float f=length(c)-1.,fx=length(cc(q+vec2
         const mk = new Float32Array(28);
         (j.sela || []).forEach((q, i) => i < 7 && mk.set(q, i * 4));
         gl.uniform4fv(Jj.u.uMk, mk);
-        K.kotak(Jj, j.x - j.X * 0.64 - 70, j.y - j.Y * 0.56, j.X * 1.28 + 140, j.Y * 1.81 + 60);
-        /* as wide as its glow, so no edge shows */
+        const at = j.sinar ? 70 : 0;
+        K.kotak(Jj, j.x - j.X * 0.64 - 70, j.y - j.Y * 0.56 - at, j.X * 1.28 + 140, j.Y * 1.81 + 60 + at);
+        /* as wide as its glow, so no edge shows; above its line (`lu`) only the glow of the running light is left */
       }
       for (const b of l.benda) {
         const tg = (b.r || b.s) * 1.3;

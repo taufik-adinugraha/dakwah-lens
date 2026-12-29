@@ -107,6 +107,7 @@ The preview is not Next: routing, server actions, caches and `page.tsx` itself r
 It was made as plain scripts in `~/.dakwah/desain_2026/d_bumi` (the owner's design trial, not in this repository), and
 its names were kept, so a repair there can be carried over: `alat_pindah/ambil.sh baru`, then
 `git merge-file web/src/sky/engine/x.js dasar_port/js/x.js baru/js/x.js` (styles likewise), then `baru` replaces `dasar_port`.
+What the design's `lapang.js` draws of the home page's objects stands in `orbit.js` here: carry a change there over by hand.
 
 Left out on purpose, because no page of the site uses it: the painter of the older sky with water (`langit.js`; the engine's
 file keeps only the light and the colours), the older foot, the classes `.layar .kilat .main .cermin .bumi .nama-tempat
