@@ -643,6 +643,7 @@
   }
   .hampa .tombol {
     margin-top: 26px;
+    text-shadow: none;
   }
   .hampa .pilih-bulan {
     margin-top: 18px;
