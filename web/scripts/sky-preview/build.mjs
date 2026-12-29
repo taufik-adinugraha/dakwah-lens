@@ -49,12 +49,12 @@ const withoutNext = {
     // Reads the texts through Next; here every page has all of them.
     b.onResolve({ filter: /(^|\/)messages$/ }, stub("messages.tsx"));
     b.onResolve({ filter: /^@\// }, ({ path: p, ...rest }) => b.resolve(`./src/${p.slice(2)}`, { ...rest, resolveDir: WEB }));
-    // Server actions answer nothing here.
+    // Server actions answer nothing here, unless the page is given an answer: `globalThis.actions = { name: async (form) => … }`.
     b.onLoad({ filter: /\/web\/src\/.*\.tsx?$/ }, ({ path: file }) => {
       const code = fs.readFileSync(file, "utf8");
       if (!/^\s*(\/\*[\s\S]*?\*\/\s*|\/\/.*\n\s*)*["']use server["']/.test(code)) return undefined;
       const actions = [...code.matchAll(/export (?:async )?(?:function|const) (\w+)/g)].map((m) => m[1]);
-      return { contents: actions.map((a) => `export const ${a} = async () => undefined;`).join("\n"), loader: "js" };
+      return { contents: actions.map((a) => `export const ${a} = async (...given) => globalThis.actions?.${a}?.(...given);`).join("\n"), loader: "js" };
     });
   },
 };

@@ -18,3 +18,6 @@ export function notFound(): never {
 export function redirect(href: string): never {
   throw new Error(`redirect(${href})`);
 }
+/** lib/form-failure.ts: nothing here redirects, and no action is from an older release. */
+export const unstable_rethrow = (_err: unknown) => {};
+export const unstable_isUnrecognizedActionError = (_err: unknown) => false;
