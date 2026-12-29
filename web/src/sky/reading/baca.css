@@ -1722,8 +1722,8 @@
     .maju-b,
     .ujung-b,
     .lanjut-b,
+    .tombol-d,
     .kaki-lapang,
-    .lompat,
     .celah,
     #papan-mimbar,
     .prompter {
@@ -1753,7 +1753,6 @@
     }
     * {
       color: #000 !important;
-      text-shadow: none !important;
     }
     .pisah {
       --xi: #000 !important;
@@ -1771,7 +1770,7 @@
       font-size: 19pt;
       line-height: 2.05;
     }
-    .naskah figure {
+    .naskah :is(figure, .doa-d) {
       break-inside: avoid;
     }
     .naskah :is(h2, h3) {
@@ -1875,7 +1874,13 @@
   .prompter {
     position: fixed;
     inset: 0;
-    z-index: 40;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
     background: #050b22;
     color: #fff;
     overflow: hidden;

@@ -204,7 +204,7 @@ export function DeliverableView(props: DeliverableProps) {
       </section>
 
       {script && (
-        <div className="prompter" role="dialog" aria-modal="true" aria-label={t("script")} hidden>
+        <dialog className="prompter" aria-label={t("script")}>
           <div className="gerbong">
             {reading.spoken.map((words, i) => (
               <p key={i}>{words}</p>
@@ -225,7 +225,7 @@ export function DeliverableView(props: DeliverableProps) {
               {t("done")}
             </button>
           </p>
-        </div>
+        </dialog>
       )}
       <ReadingMarks pulpit={sermon} />
       {!paper && <DeliverableScript data={{ reading: data }} />}

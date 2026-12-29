@@ -543,9 +543,10 @@ export function start(W) {
     const by = S.posisi($(".dua-jenis")),
       jl = hp ? Math.min(150, V * 0.38) : Math.min(260, V * 0.17),
       ruangHp = H - (by.y + by.h) - 96;
-    jauh.forEach((b, z) => {
+    jauh.forEach((b) => {
+      const kanan = b.classList.contains("kanan");
       b.style.setProperty("--jl", jl.toFixed(0));
-      b.style.setProperty("--jx", (hp ? V * (z ? 0.77 : 0.23) : V * (z ? 0.885 : 0.115)).toFixed(0));
+      b.style.setProperty("--jx", (V * (hp ? (kanan ? 0.77 : 0.23) : kanan ? 0.885 : 0.115)).toFixed(0));
       b.style.setProperty(
         "--jy",
         (hp

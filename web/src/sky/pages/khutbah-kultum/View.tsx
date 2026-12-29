@@ -65,6 +65,10 @@ export function LibraryView({ kind, week, pinned, scripts, others }: LibraryProp
   const nameOf = (s: Script) => (s.special ? t("special", { name: s.name }) : s.name);
   const titleOf = (s: Script, k: Kind) => s.title ?? t(`tab_${k}`);
   const front = scripts[kind][0];
+  // Time runs from left to right, everywhere on the page: the older week hangs on the left, the newer on the right.
+  const weeks = others.toSorted((a, b) => a.start.localeCompare(b.start));
+  const older = week && weeks.findLast((w) => w.start < week.start);
+  const newer = week && weeks.find((w) => w.start > week.start);
 
   return (
     <>
@@ -137,18 +141,21 @@ export function LibraryView({ kind, week, pinned, scripts, others }: LibraryProp
                 ))}
               </nav>
             </div>
-            {others.slice(0, 2).map((w, i) => (
-              <SkyLink
-                key={w.start}
-                className={`rak-jauh perlu-skrip ${i ? "kanan" : "kiri"}`}
-                data-pekan={w.start}
-                href={address(kind, w.start)}
-                aria-label={w.now ? t("now") : t("week_of", { week: w.name })}
-              >
-                <canvas aria-hidden="true" />
-                <span>{w.now ? t("now") : w.name}</span>
-              </SkyLink>
-            ))}
+            {[older, newer].map(
+              (w) =>
+                w && (
+                  <SkyLink
+                    key={w.start}
+                    className={`rak-jauh perlu-skrip ${w === newer ? "kanan" : "kiri"}`}
+                    data-pekan={w.start}
+                    href={address(kind, w.start)}
+                    aria-label={w.now ? t("now") : t("week_of", { week: w.name })}
+                  >
+                    <canvas aria-hidden="true" />
+                    <span>{w.now ? t("now") : w.name}</span>
+                  </SkyLink>
+                ),
+            )}
             <p className="sr" id="kabar" role="status" />
           </>
         ) : (
@@ -217,7 +224,7 @@ export function LibraryView({ kind, week, pinned, scripts, others }: LibraryProp
           ))}
           {others.length > 0 && (
             <nav className="pekan-lain tepi" aria-label={t("other_weeks")}>
-              {others.map((w) => (
+              {weeks.map((w) => (
                 <SkyLink key={w.start} data-pekan={w.start} href={address(kind, w.start)}>
                   {w.now ? t("now") : t("week_of", { week: w.name })}
                 </SkyLink>

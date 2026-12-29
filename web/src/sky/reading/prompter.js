@@ -1,9 +1,11 @@
+import { backCloses } from "@/lib/back-closes";
+
 /* The script of a video that runs over the screen while one records: start and pause, faster and slower, or pushed by
-   hand. Space on the button starts, the arrows change the speed, Escape ends. */
+   hand. Space on the button starts, the arrows change the speed, Escape and the phone's Back end it. */
 export function prompter(W) {
   const S = W.Situs,
     B = W.B,
-    { $, $$ } = S,
+    { $ } = S,
     { jepit } = W.Langit,
     D = document,
     pr = $(".prompter");
@@ -20,7 +22,8 @@ export function prompter(W) {
     jalan = false,
     t0 = 0,
     id = 0,
-    asal = null;
+    asal = null,
+    langkah = null;
   const gerak = (t) => {
       const dt = Math.min(0.05, Math.max(0, t - t0) / 1000);
       t0 = t;
@@ -45,8 +48,11 @@ export function prompter(W) {
       id = W.requestAnimationFrame(gerak);
     };
   const tutup = () => {
+      if (!langkah) return;
+      langkah.stop();
+      langkah = null;
       henti();
-      pr.hidden = true;
+      pr.close();
       D.body.style.overflow = "";
       B.nyala(false);
       if (asal) asal.focus();
@@ -54,13 +60,12 @@ export function prompter(W) {
     cepat = (f) => {
       laju = jepit(laju * f, 14, 190);
     };
-  W.atEnd(() => {
-    D.body.style.overflow = "";
-  });
+  W.atEnd(tutup);
   pr.style.touchAction = "none";
   W.on($("#rekam"), "click", (e) => {
     asal = e.currentTarget;
-    pr.hidden = false;
+    pr.showModal();
+    langkah = backCloses(window, tutup);
     y = 0;
     gb.style.transform = "";
     D.body.style.overflow = "hidden";
@@ -69,7 +74,13 @@ export function prompter(W) {
     pj.focus();
   });
   W.on(pj, "click", () => (jalan ? henti() : mulai()));
-  W.on($("#p-selesai"), "click", tutup);
+  W.on($("#p-selesai"), "click", () => langkah?.close());
+  W.on(pr, "cancel", (e) => {
+    e.preventDefault();
+    langkah?.close();
+  });
+  /* a browser may close it by itself at a second Escape */
+  W.on(pr, "close", () => langkah?.close());
   W.on($("#p-cepat"), "click", () => cepat(1.25));
   W.on($("#p-lambat"), "click", () => cepat(0.8));
   let dy = null;
@@ -97,15 +108,8 @@ export function prompter(W) {
     { passive: false },
   );
   W.on(pr, "keydown", (e) => {
-    if (e.key === "Escape") tutup();
-    else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-      e.preventDefault();
-      cepat(e.key === "ArrowUp" ? 0.8 : 1.25);
-    } else if (e.key === "Tab") {
-      const b = $$("button", pr),
-        i = b.indexOf(D.activeElement);
-      e.preventDefault();
-      b[(i + (e.shiftKey ? -1 : 1) + b.length) % b.length].focus();
-    }
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+    e.preventDefault();
+    cepat(e.key === "ArrowUp" ? 0.8 : 1.25);
   });
 }

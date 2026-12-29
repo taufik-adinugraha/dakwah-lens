@@ -92,10 +92,10 @@ describe("every briefing listing applies the listing window", () => {
     }
   });
 
-  // A briefing's page and the same page at another address take theirs from one place.
+  // A briefing's page and the same page at another address take theirs from one place. Those of a piece have theirs too:
+  // sky/pages/deliverable/page-data.test.ts, which also proves its noindex.
   it.each([
     routeFile("briefings/[id]/page.tsx"),
-    routeFile("briefings/[id]/[deliverable]/page.tsx"),
     routeFile("d/[brief]/page.tsx"),
   ])("%s takes its metadata from briefing-metadata", (rel) => {
     const src = readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
@@ -104,7 +104,7 @@ describe("every briefing listing applies the listing window", () => {
 
   it.each([
     "./briefing-metadata.ts",
-    routeFile("d/[brief]/[deliverable]/page.tsx"),
+    "../sky/pages/deliverable/page-data.tsx",
     routeFile("m/[id]/page.tsx"),
   ])("%s noindexes an unlisted briefing", (rel) => {
     const src = readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");

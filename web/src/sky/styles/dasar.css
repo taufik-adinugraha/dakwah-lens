@@ -1063,8 +1063,12 @@ input:focus ~ .ketikan i {
 }
 @media print {
   #langit,
-  .atas {
+  .atas,
+  .lompat {
     display: none;
+  }
+  html * {
+    text-shadow: none !important;
   }
   html,
   html::before {

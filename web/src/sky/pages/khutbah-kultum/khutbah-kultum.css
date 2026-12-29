@@ -704,4 +704,69 @@
       min-height: calc(max(560px, 114svh) - var(--buka));
     }
   } /* on a phone the space below the menu (ruang.css) */
+  /* on paper: the list of this week, with the steps and passages of every script */
+  @media print {
+    .rak,
+    .bawah-rak,
+    .rak-jauh,
+    .pekan-lain,
+    .celah,
+    .kaki-lapang {
+      display: none !important;
+    }
+    #awal.awal-rak {
+      min-height: 0;
+      padding: 0;
+    }
+    .pekan-kini {
+      position: static;
+      text-align: left;
+    }
+    * {
+      color: #000 !important;
+    }
+    .semua,
+    .jaga {
+      padding: 0;
+      text-align: left;
+    }
+    .jaga {
+      margin: 8mm 0 0;
+    }
+    .daftar-naskah {
+      grid-template-columns: 1fr;
+      gap: 6mm;
+      max-width: none;
+      margin-top: 6mm;
+    }
+    .daftar-naskah > li {
+      break-inside: avoid;
+    }
+    .daftar-naskah a {
+      min-height: 0;
+    }
+    .simpul {
+      padding-left: 6mm;
+      list-style: decimal;
+    }
+    .simpul li {
+      padding: 0;
+    }
+    .simpul li::before,
+    .simpul li::after,
+    .daftar-naskah img,
+    .segel summary::before,
+    .segel summary::after {
+      display: none;
+    }
+    .segel summary {
+      min-height: 0;
+      font-size: inherit;
+    }
+    .rincian {
+      display: block !important;
+      padding: 0;
+      font-size: 11pt;
+    }
+  }
 }

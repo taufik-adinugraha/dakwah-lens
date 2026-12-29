@@ -1077,7 +1077,11 @@
     .muka-r > p {
       display: none !important;
     }
-    .papan-q :is(#judul) {
+    /* the haze over the sheet would lie over the question */
+    .bacaan::before {
+      content: none;
+    }
+    .papan-q #judul {
       font-size: 26pt !important;
     }
     .muka-r {

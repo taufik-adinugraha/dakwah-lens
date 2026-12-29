@@ -77,6 +77,26 @@ describe("the library of khutbah and kultum", () => {
     expect(newest).toContain('href="/id/khutbah-kultum?tab=kultum" data-j="kultum"');
   });
 
+  it("hangs the older week on the left and the newer on the right", () => {
+    const sides = (html: string) =>
+      [...html.matchAll(/class="rak-jauh perlu-skrip (\w+)" data-pekan="([\d-]+)"/g)].map(([, side, week]) => [
+        side,
+        week,
+      ]);
+    expect(sides(page("khutbah-kultum.few"))).toEqual([
+      ["kiri", "2026-12-21"],
+      ["kanan", "2027-01-04"],
+    ]);
+    // From the newest week there is only an older one.
+    expect(sides(page("khutbah-kultum"))).toEqual([["kiri", "2026-12-14"]]);
+    const list = page("khutbah-kultum.few").match(/<nav class="pekan-lain[\s\S]*?<\/nav>/)![0];
+    expect([...list.matchAll(/data-pekan="([\d-]+)"/g)].map(([, week]) => week)).toEqual([
+      "2026-12-14",
+      "2026-12-21",
+      "2027-01-04",
+    ]);
+  });
+
   it("puts special editions first and says that they are", () => {
     const { scripts } = fixture("khutbah-kultum.few");
     expect(scripts.kultum.map((s) => s.special)).toEqual([true, false, false, false, false]);
@@ -121,16 +141,20 @@ it.runIf(texts && existsSync(texts))("reads the texts of every week", () => {
       const [script] = scriptsOf([row], kind, "id");
       expect(script, `${file} ${kind}`).toBeDefined();
       seen += 1;
-      // Nothing is reworded: every piece stands in the text itself.
-      const source = summaryMd.replace(/[*_]/g, "").replace(/\s+/g, " ");
+      // Nothing is reworded: every piece stands in the text itself; a long one is cut, with '…',
+      // and a step after "Pertama," starts with a capital.
+      const source = summaryMd.replace(/[*_]/g, "").replace(/\s+/g, " ").toLowerCase();
       const said = [
         script.title,
         ...script.steps.map((s) => s.replace(/[.:]$/, "")),
-        script.lead?.replace(/…$/, ""),
+        script.lead,
         ...script.passages.flatMap((p) => [p.name, p.arabic, p.translation]),
       ];
       for (const piece of said)
-        if (piece) expect(source, `${file} ${kind}`).toContain(piece.replace(/[*_]/g, "").replace(/\s+/g, " "));
+        if (piece)
+          expect(source, `${file} ${kind}`).toContain(
+            piece.replace(/…$/, "").replace(/[*_]/g, "").replace(/\s+/g, " ").toLowerCase(),
+          );
       expect(script.title, `${file} ${kind}`).toBeTruthy();
       expect(script.steps.length + (script.lead ? 1 : 0), `${file} ${kind}`).toBeGreaterThan(0);
     }
