@@ -58,16 +58,6 @@ function endOfRun(text: string, start: number, end: number): number {
   return end;
 }
 
-/** The plain text of rendered markdown. */
-export function plainText(node: ReactNode): string {
-  if (typeof node === "string" || typeof node === "number") return String(node);
-  if (Array.isArray(node)) return node.map(plainText).join("");
-  if (isValidElement(node)) {
-    return plainText((node as React.ReactElement<{ children?: ReactNode }>).props.children);
-  }
-  return "";
-}
-
 /**
  * A paragraph that is itself Arabic (a verse, a hadith, a du'a on its own lines), as against Indonesian
  * prose that quotes some. Such a paragraph is set right to left as one block, never as inline runs.

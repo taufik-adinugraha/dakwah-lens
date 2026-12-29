@@ -14,6 +14,7 @@ vi.mock("@/app/[locale]/(sky)/saved/actions", () => ({}));
 vi.mock("@/app/[locale]/(sky)/login/actions", () => ({ googleSignInAction: async () => {} }));
 // Reads the texts through Next; here they are all there.
 vi.mock("./messages", () => ({ WithMessages: ({ children }: { children: React.ReactNode }) => children }));
+vi.mock("@/app/[locale]/(classic)/admin/system/actions", () => ({ deleteComment: async () => {} }));
 
 const WEB = join(__dirname, "../..");
 const LOCALE = join(WEB, "src/app/[locale]");

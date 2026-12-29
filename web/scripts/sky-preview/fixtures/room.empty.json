@@ -1,0 +1,161 @@
+{
+ "page": "room",
+ "path": "/m/2026-12-24-fiqh-pekan-ini",
+ "props": {
+  "room": "2026-12-24-fiqh-pekan-ini",
+  "theme": {
+   "slug": "fiqh-pekan-ini",
+   "name": "Fiqh Pekan Ini"
+  },
+  "question": "",
+  "article": "",
+  "qa": [],
+  "opening": "",
+  "date": "24 Desember 2026",
+  "url": "https://dakwah-lens.id/id/m/2026-12-24-fiqh-pekan-ini",
+  "pdf": "/api/m/2026-12-24-fiqh-pekan-ini/pdf?lang=id",
+  "qr": [
+   33,
+   "3fd5ff27f82e523a0dd2c2a176eb8e7abb749c985d822e3a20ff55555fc03e926016e89ae4bd8cbbd37811925ee2c5bab650745261388858a4a75b5cf0510f68a79a184727dd88dc2c7eccfd3e72dbc06069a43f2c6eced11961b28b157538df082cb5d4e5bd7f500e4558d7f6588d460bc26e3f7484b7f7bac623165d5517592093f0d6bfd63c8d0"
+  ],
+  "discussion": {
+   "token": "contoh",
+   "muted": false,
+   "moderator": false,
+   "more": false,
+   "items": []
+  },
+  "others": [
+   {
+    "room": "2026-12-24-sosial-keluarga",
+    "question": "Kalau hukuman dijatuhkan kepada satu orang, kenapa anaknya yang ikut berhenti sekolah?",
+    "theme": {
+     "slug": "sosial-keluarga",
+     "name": "Sosial & Keluarga"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-toleransi-lintas-iman",
+    "question": "Kalau toleransi cuma berarti tidak saling ganggu, apa bedanya dengan tidak saling peduli?",
+    "theme": {
+     "slug": "toleransi-lintas-iman",
+     "name": "Toleransi & Lintas-Iman"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-teknologi-ai",
+    "question": "Kalau mesin membuat semuanya lebih murah, siapa yang sebenarnya sedang membayar selisih harganya?",
+    "theme": {
+     "slug": "teknologi-ai",
+     "name": "Teknologi & AI"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-pendidikan-sdm",
+    "question": "Kalau kebijakan pendidikan dibuat untuk pelajar, kapan suara pelajar mulai ikut membentuk isinya?",
+    "theme": {
+     "slug": "pendidikan-sdm",
+     "name": "Pendidikan & SDM"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-pemerintahan-kebijakan",
+    "question": "Kalau jabatan bisa membuat orang berhenti mendengar, siapa yang tugasnya mengingatkan dia?",
+    "theme": {
+     "slug": "pemerintahan-kebijakan",
+     "name": "Pemerintahan & Kebijakan"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-pekerja-pertanian-rakyat",
+    "question": "Kalau uji kelayakan kendaraan melindungi penumpang, siapa yang menemani sopir yang kendaraannya sudah terlalu tua?",
+    "theme": {
+     "slug": "pekerja-pertanian-rakyat",
+     "name": "Pekerja & Pertanian Rakyat"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-patologi-sosial-digital",
+    "question": "Kalau semua orang disuruh cek fakta sendiri, siapa yang sebenarnya membayar harga sebuah kebohongan?",
+    "theme": {
+     "slug": "patologi-sosial-digital",
+     "name": "Patologi Sosial Digital"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-lingkungan-bencana",
+    "question": "Kalau musibah terjadi dengan izin Allah, apakah menyiapkan tas darurat berarti kurang percaya kepada-Nya?",
+    "theme": {
+     "slug": "lingkungan-bencana",
+     "name": "Lingkungan & Bencana"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-konflik-geopolitik",
+    "question": "Kalau keadilan memang untuk semua, siapa yang berani menagih hak orang lemah kepada yang kuat?",
+    "theme": {
+     "slug": "konflik-geopolitik",
+     "name": "Konflik & Geopolitik"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-kesehatan-kehidupan",
+    "question": "Dalam urusan kesehatan, kapan kita butuh angka, dan kapan kita butuh mendengar cerita satu orang?",
+    "theme": {
+     "slug": "kesehatan-kehidupan",
+     "name": "Kesehatan & Kehidupan"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-inspirasi-kisah-pribadi",
+    "question": "Kalau setiap kisah sukses punya awal dan akhir, ke mana perginya bagian tengahnya?",
+    "theme": {
+     "slug": "inspirasi-kisah-pribadi",
+     "name": "Inspirasi & Kisah Pribadi"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-hukum-keadilan",
+    "question": "Kalau semua dokumen sudah lengkap, kenapa uang masih bisa salah alamat?",
+    "theme": {
+     "slug": "hukum-keadilan",
+     "name": "Hukum & Keadilan"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-ekonomi-bisnis",
+    "question": "Kalau hemat pangkal kaya, kenapa ada orang yang sudah sangat hemat tetap hidup sempit?",
+    "theme": {
+     "slug": "ekonomi-bisnis",
+     "name": "Ekonomi & Bisnis"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "page": "room-mail",
+ "path": "/m/2026-12-24-sosial-keluarga/confirm",
+ "props": {
+  "about": "confirm",
+  "state": "ask",
+  "room": "2026-12-24-sosial-keluarga",
+  "token": "contoh"
+ }
+}

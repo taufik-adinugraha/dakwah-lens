@@ -8,7 +8,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import en from "../../messages/en.json";
 import id from "../../messages/id.json";
-import { routeFile } from "@/test/route-file";
 
 /**
  * Two ways the login page used to leave people stuck, until 28 December 2026: a verification link
