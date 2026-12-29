@@ -1,0 +1,707 @@
+/* Khutbah and kultum: scrolls on a round rack. The one at the front is half open, a tap opens it. Long = khutbah,
+   short = kultum. script.js works out where everything hangs. */
+
+:where([data-halaman="khutbah-kultum"]) {
+  [hidden] {
+    display: none !important;
+  }
+  .tombol {
+    text-shadow: none !important;
+  }
+  #awal.awal-rak {
+    height: auto;
+    min-height: max(560px, 113svh);
+    padding-bottom: 104px;
+    text-align: center;
+  }
+  .pekan-kini {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--lp, 92) * 1px);
+    z-index: 6;
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: var(--wk);
+    text-shadow: var(--teduh);
+  }
+  .rak {
+    position: relative;
+    padding-top: calc(var(--gt, 214) * 1px);
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .rak > svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: calc(var(--gt, 214) * 1px + 60px);
+    overflow: visible;
+    fill: none;
+    pointer-events: none;
+  }
+  .rel {
+    stroke: var(--h);
+    stroke-width: 2.4;
+    filter: drop-shadow(0 0 5px var(--h));
+  }
+  .rel.belakang {
+    stroke-width: 1.5;
+    opacity: 0.5;
+    filter: none;
+  }
+  .tali-g {
+    stroke: #fff5dc;
+    stroke-width: 1.5;
+    opacity: 0.72;
+  }
+  .gantung {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gantung li {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+  .gantung .batang {
+    position: absolute;
+    left: -250px;
+    top: -39px;
+    width: 500px;
+    height: 78px;
+    pointer-events: none;
+  }
+  .gantung .batang img {
+    display: block;
+    width: 500px;
+    height: 78px;
+    rotate: -2.1deg;
+  }
+  .gantung .bt {
+    position: absolute;
+    left: -52px;
+    top: -52px;
+    width: 104px;
+    height: 104px;
+    object-fit: contain;
+    pointer-events: none;
+    filter: drop-shadow(0 7px 6px rgb(20 14 50/0.42));
+  }
+  .gantung button {
+    position: absolute;
+    left: -44px;
+    top: 0;
+    width: 88px;
+    height: calc(var(--pt, 210) * 1px);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gantung li.muka button {
+    left: -150px;
+    width: 300px;
+    top: -6px;
+    height: 96px;
+  }
+  .gantung button b {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    translate: -50% 0;
+    white-space: nowrap;
+    font-size: 16px;
+    font-weight: var(--wk);
+    line-height: 1.3;
+    color: var(--h2);
+    text-shadow:
+      0 0 10px rgb(4 14 50/0.9),
+      0 0 3px rgb(4 14 50/0.8);
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+  }
+  .gantung li:not(.muka) button:is(:hover, :focus-visible) b {
+    opacity: 1;
+  }
+  .gantung li:not(.muka) button:hover ~ .bt {
+    scale: 1.14;
+  }
+  .gantung .bt {
+    transition: scale 0.25s;
+  }
+  .gantung button:focus-visible {
+    outline: none;
+  }
+  .gantung li.muka button:focus-visible {
+    outline: 2.5px solid #fff;
+    outline-offset: 2px;
+    border-radius: 14px;
+  }
+  .gantung .khas {
+    position: absolute;
+    left: -15px;
+    top: -50px;
+    width: 30px;
+    height: 30px;
+    pointer-events: none;
+    border-radius: 50%;
+    box-shadow: 7px 5px 0 0 #ffe9ab;
+    rotate: -30deg;
+    scale: 0.6;
+  }
+  /* the scroll at the front */
+  .g-rak {
+    width: calc(var(--lg, 440) * 1px);
+    max-width: calc(100% - 30px);
+    z-index: 25;
+    transform: translateX(calc(var(--gx, 0) * 1px));
+    cursor: pointer;
+  }
+  .g-rak .lembar {
+    margin-top: 0;
+    grid-template-rows: auto auto;
+    clip-path: inset(0 -10px calc((1 - var(--b, 1)) * 100%) -10px);
+    transition: none;
+  }
+  .g-rak > .rol {
+    translate: 0 calc((var(--b, 1) - 1) * var(--ph, 200) * 1px);
+    rotate: -2deg;
+  }
+  .g-rak.tiada {
+    visibility: hidden;
+  }
+  .judul-g {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-content: center;
+    min-height: calc(3.75em + 92px);
+    padding: 58px 8% 34px;
+    font-family: var(--judul);
+    font-weight: var(--wj);
+    letter-spacing: var(--sj);
+    font-size: clamp(22px, 1.95vw, 29px);
+    line-height: 1.25;
+    text-wrap: balance;
+    color: #2b1708;
+  }
+  .g-rak:hover {
+    filter: drop-shadow(0 30px 30px rgb(3 14 46/0.42)) brightness(1.03);
+  }
+  .rinci {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 1s cubic-bezier(0.3, 0.7, 0.2, 1);
+    text-align: left;
+  }
+  .rinci > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .g-rak.lebar .rinci {
+    grid-template-rows: 1fr;
+  }
+  .rinci[inert] {
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.5s,
+      visibility 0s 0.5s;
+  }
+  .isi-rinci {
+    padding: 4px clamp(22px, 9%, 58px) 46px;
+    font-size: 18px;
+    line-height: 1.5;
+    color: #2b1708;
+  }
+  .isi-rinci h4 {
+    font: var(--wj) 23px/1.3 var(--judul);
+    color: #5a2d86;
+    margin-top: 26px;
+  }
+  .isi-rinci h4:first-of-type {
+    margin-top: 14px;
+  }
+  .isi-rinci h4:first-child {
+    margin-top: 0;
+  }
+  .isi-rinci .pembuka {
+    font-family: var(--judul);
+    font-size: 21px;
+    line-height: 1.5;
+  }
+  .tema-g {
+    font-weight: var(--wk);
+    color: #5a2d86;
+    text-align: center;
+  }
+  /* three steps = three knots in one rope */
+  .simpul {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .simpul li {
+    position: relative;
+    padding: 9px 0 9px 42px;
+  }
+  .simpul li::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #8d5a1c, #d9a45a 45%, #8d5a1c);
+  }
+  .simpul li::after {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 12px;
+    width: 22px;
+    height: 19px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 36% 30%, #ffe1a6, #c98a3a 45%, #7c4a12);
+    box-shadow: 0 2px 3px rgb(60 30 0/0.35);
+  }
+  /* three passages = three wax seals */
+  .segel {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .segel summary::-webkit-details-marker {
+    display: none;
+  }
+  .segel summary {
+    --c1: #e8647c;
+    --c2: #a3173a;
+    --c3: #5e0520;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 54px;
+    padding: 5px 0;
+    list-style: none;
+    text-align: left;
+    font-size: 18px;
+    font-weight: var(--wk);
+    line-height: 1.35;
+    color: #2b1708;
+    text-wrap: balance;
+    cursor: pointer;
+  }
+  .segel summary::before {
+    content: "";
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 47% 53% 51% 49%/52% 48% 53% 47%;
+    background:
+      radial-gradient(circle at 50% 50%, transparent 0 11px, rgb(255 255 255/0.2) 11.5px 12.6px, transparent 13.4px),
+      radial-gradient(circle at 36% 28%, var(--c1), var(--c2) 48%, var(--c3));
+    box-shadow:
+      0 3px 5px rgb(60 20 0/0.36),
+      inset 0 1px 1px rgb(255 255 255/0.5);
+    transition:
+      rotate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      scale 0.2s;
+  }
+  .segel summary::after {
+    content: "";
+    flex: none;
+    margin-left: auto;
+    width: 11px;
+    height: 11px;
+    border: solid #6b3a06;
+    border-width: 0 2.6px 2.6px 0;
+    rotate: 45deg;
+    translate: -4px -3px;
+    transition: rotate 0.3s;
+  }
+  .segel [open] > summary::after {
+    rotate: 225deg;
+    translate: -4px 3px;
+  }
+  .segel .quran {
+    --c1: #5fd0a4;
+    --c2: #0d7a5c;
+    --c3: #03402f;
+  }
+  .segel .kitab {
+    --c1: #7fb0f5;
+    --c2: #1f55b8;
+    --c3: #0a2966;
+  }
+  .segel summary:hover::before {
+    scale: 1.08;
+  }
+  .segel [open] > summary::before {
+    rotate: 40deg;
+  }
+  .segel summary:focus-visible {
+    outline: 2.5px solid #5a2d86;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  .segel details {
+    interpolate-size: allow-keywords;
+  }
+  .segel details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.45s cubic-bezier(0.3, 0.7, 0.2, 1),
+      content-visibility 0.45s allow-discrete;
+  }
+  .segel details[open]::details-content {
+    block-size: auto;
+  }
+  .segel .ar {
+    font-family: var(--ar);
+    font-size: 29px;
+    line-height: 2.05;
+    text-align: center;
+    padding-top: 6px;
+  }
+  .segel .bab {
+    font-size: 22px;
+    line-height: 1.9;
+    text-align: right;
+  }
+  .isi-rinci .bab {
+    color: #5b3d17;
+  }
+  .segel p:not(.ar) {
+    padding: 6px 0 14px;
+  }
+  .g-rak.lebar {
+    cursor: default;
+  }
+  /* the button and the two lengths of scroll */
+  .bawah-rak {
+    position: relative;
+    z-index: 26;
+  }
+  .bawah-rak > p {
+    margin-top: calc(var(--jb, 20) * 1px);
+  }
+  .dua-jenis {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: clamp(26px, 4vw, 60px);
+    margin-top: calc(var(--jj, 18) * 1px);
+  }
+  .dua-jenis a {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-width: 88px;
+    min-height: 62px;
+    padding: 0 4px;
+    font-size: 17px;
+    line-height: 1.3;
+    font-weight: var(--wt);
+    text-shadow: var(--teduh);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dua-jenis a:is(:hover, :focus-visible) {
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.3em;
+  }
+  .dua-jenis img {
+    display: block;
+    height: auto;
+    margin: 0 auto 8px;
+    opacity: 0.74;
+    transition:
+      scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.3s,
+      filter 0.3s;
+    filter: saturate(0.7);
+  }
+  .dua-jenis [data-j="khutbah"] img {
+    width: 186px;
+  }
+  .dua-jenis [data-j="kultum"] img {
+    width: 104px;
+    transform: scaleY(1.25);
+  }
+  .dua-jenis a:hover img {
+    scale: 1.06;
+    opacity: 1;
+  }
+  .dua-jenis [aria-current] {
+    font-weight: var(--wk);
+  }
+  .dua-jenis [aria-current] img {
+    opacity: 1;
+    filter: drop-shadow(0 0 7px rgb(255 226 150/0.8));
+  }
+  /* the racks of other weeks, far off in the haze */
+  .rak-jauh {
+    position: absolute;
+    z-index: 4;
+    left: calc(var(--jx) * 1px);
+    top: calc(var(--jy) * 1px);
+    width: calc(var(--jl, 230) * 1px);
+    margin-left: calc(var(--jl, 230) * -0.5px);
+    padding-bottom: 4px;
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: var(--wt);
+    text-shadow: var(--teduh);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #awal:has(.g-rak.lebar) .rak-jauh {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.4s,
+      visibility 0s 0.4s;
+  }
+  .rak-jauh canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 230/104;
+    opacity: 0.72;
+    transition:
+      opacity 0.3s,
+      scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .rak-jauh:is(:hover, :focus-visible) canvas {
+    opacity: 1;
+    scale: 1.1;
+  }
+  .rak-jauh:is(:hover, :focus-visible) span {
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.3em;
+  }
+  .rak .arah {
+    top: calc(var(--pt-arah, 300) * 1px);
+    z-index: 27;
+  }
+  .kosong-rak {
+    padding: calc(var(--lp, 92) * 1px + 13svh) var(--m) 7svh;
+    font: var(--wj) clamp(21px, 2vw, 28px) / 1.35 var(--judul);
+    letter-spacing: var(--sj);
+    text-wrap: balance;
+    text-shadow: var(--teduh);
+  }
+  /* every title at a glance */
+  .semua {
+    text-align: center;
+  }
+  .daftar-naskah {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 6vw;
+    max-width: 1080px;
+    margin: 44px auto 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+  }
+  .daftar-naskah a {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 84px;
+    text-decoration: none;
+  }
+  .daftar-naskah img {
+    flex: none;
+    width: 78px;
+    height: 78px;
+    object-fit: contain;
+    filter: drop-shadow(0 8px 7px rgb(3 14 46/0.4));
+    transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .daftar-naskah a:is(:hover, :focus-visible) img {
+    scale: 1.13;
+  }
+  .daftar-naskah h3 {
+    display: block;
+    font: var(--wj) clamp(19px, 1.6vw, 23px)/1.32 var(--judul);
+    letter-spacing: var(--sj);
+    text-wrap: balance;
+    color: var(--h2);
+  }
+  .daftar-naskah a:is(:hover, :focus-visible) h3 {
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.24em;
+  }
+  .daftar-naskah .tema-n {
+    margin-top: 3px;
+    font-size: 16px;
+    color: var(--h2);
+  }
+  .jaga {
+    max-width: 34em;
+    margin: 58px auto 0;
+    text-align: center;
+    font-size: 15.5px;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+  .darat-lagi {
+    height: 56svh;
+  }
+  .pekan-lain {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 34px;
+    margin-top: 58px;
+  }
+  .pekan-lain a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 17px;
+    font-weight: var(--wt);
+    text-underline-offset: 0.3em;
+    text-shadow: var(--teduh);
+  }
+  .pekan-lain + .jaga {
+    margin-top: 34px;
+  }
+  /* what the scroll at the front shows */
+  &.hidup .rincian {
+    display: none;
+  }
+  /* without a script: no rack, every scroll's steps and passages under its title */
+  &:not(.hidup) {
+    .perlu-skrip {
+      display: none;
+    }
+    #awal.awal-rak {
+      min-height: 100svh;
+      padding: 100px var(--m);
+      display: grid;
+      align-content: center;
+    }
+    .pekan-kini {
+      position: static;
+    }
+    .daftar-naskah {
+      gap: 54px 6vw;
+    }
+    .rincian {
+      padding-left: 98px;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+    .rincian :is(h4, .pembuka) {
+      margin-top: 14px;
+      font-weight: var(--wk);
+    }
+    .rincian .pembuka {
+      font-weight: var(--wt);
+    }
+    .segel summary {
+      color: inherit;
+    }
+    .segel summary::after {
+      border-color: currentcolor;
+    }
+  }
+  @media (max-width: 759px) {
+    .pekan-kini {
+      font-size: 15px;
+    }
+    .gantung .batang {
+      scale: 1;
+    }
+    .judul-g {
+      font-size: clamp(20px, 5.7vw, 23px);
+      padding: 50px 7% 26px;
+      min-height: calc(3.75em + 76px);
+    }
+    .dua-jenis a {
+      font-size: 16px;
+    }
+    .dua-jenis [data-j="khutbah"] img {
+      width: 150px;
+    }
+    .dua-jenis [data-j="kultum"] img {
+      width: 84px;
+    }
+    .rak-jauh {
+      font-size: 15px;
+    }
+    .rak .arah {
+      width: 52px;
+      height: 52px;
+      padding: 2px;
+    }
+    .isi-rinci {
+      font-size: 17px;
+      padding-inline: 20px;
+    }
+    .segel .ar {
+      font-size: 26px;
+    }
+    .segel .bab {
+      font-size: 21px;
+    }
+    .daftar-naskah {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .daftar-naskah a {
+      gap: 16px;
+    }
+    .daftar-naskah img {
+      width: 64px;
+      height: 64px;
+    }
+    .daftar-naskah .tema-n {
+      font-size: 15px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rinci,
+    .segel details::details-content,
+    .segel summary::before {
+      transition: none;
+    }
+  }
+
+  @media (min-width: 760px) and (max-height: 719px) {
+    #awal.awal-rak {
+      min-height: 117svh;
+    }
+  }
+  @media (max-width: 1099px) and (max-aspect-ratio: 10/11) {
+    #awal.awal-rak {
+      min-height: 114svh;
+    }
+  }
+  #awal {
+    --turun: 1;
+  }
+  @media screen and (max-width: 759px) {
+    #awal.awal-rak {
+      min-height: calc(max(560px, 114svh) - var(--buka));
+    }
+  } /* on a phone the space below the menu (ruang.css) */
+}

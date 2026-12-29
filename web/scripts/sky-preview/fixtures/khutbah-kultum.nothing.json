@@ -1,0 +1,14 @@
+{
+ "page": "khutbah-kultum",
+ "path": "/khutbah-kultum",
+ "props": {
+  "kind": "khutbah",
+  "week": null,
+  "pinned": false,
+  "scripts": {
+   "khutbah": [],
+   "kultum": []
+  },
+  "others": []
+ }
+}
