@@ -28,7 +28,13 @@ const NAMES: ReadingNames = {
   costs: words.costs,
 };
 const kindOf = (part: string): ReadingKind =>
-  part.startsWith("artikel") ? "fiqh" : part.startsWith("tafsir") ? "tafsir" : part === "genz" ? "article" : (part as ReadingKind);
+  part.startsWith("artikel")
+    ? "fiqh"
+    : part.startsWith("tafsir")
+      ? "tafsir"
+      : part === "genz"
+        ? "article"
+        : (part as ReadingKind);
 const read = (body: string, kind: ReadingKind) => arrange(body, kind, NAMES);
 const draw = (reading: Reading) => renderSky(<ReadingText reading={reading} names={NAMES} name="x" />);
 
@@ -54,7 +60,9 @@ const example = (part: string) => examples.find((e) => e.part === part)!;
 
 /** Without spaces, little pictures and the difference between the two ways to write an open tanwin. */
 const letters = (s: string) =>
-  openTanwin(s).replace(/[\p{Extended_Pictographic}\u200D\uFE0F\u{1F3FB}-\u{1F3FF}]/gu, "").replace(/\s+/g, "");
+  openTanwin(s)
+    .replace(/[\p{Extended_Pictographic}\u200D\uFE0F\u{1F3FB}-\u{1F3FF}]/gu, "")
+    .replace(/\s+/g, "");
 
 /** What is wrong with the page of this text. */
 function faults({ part, body }: Example): string[] {
@@ -73,7 +81,8 @@ function faults({ part, body }: Example): string[] {
   if (stray) out.push(`Arabic that isn't marked as Arabic: ${stray[0]}`);
   const ids = [...html.matchAll(/ id="([^"]*)"/g)].map((m) => m[1]);
   if (new Set(ids).size !== ids.length) out.push("two places with one id");
-  for (const { id } of reading.contents) if (!ids.includes(id)) out.push(`the contents lead to #${id}, which isn't there`);
+  for (const { id } of reading.contents)
+    if (!ids.includes(id)) out.push(`the contents lead to #${id}, which isn't there`);
   if (closeTanwin(openTanwin(body)) !== body) out.push("a copy would not be the text again");
   return out;
 }
@@ -91,7 +100,13 @@ describe("the reader", () => {
   it("finds both sermons of a khutbah, the sitting between them and the du'a at its end", () => {
     const reading = read(example("khutbah").body, "khutbah");
     expect(reading.sermons).toHaveLength(2);
-    expect(reading.contents.map((c) => c.name)).toEqual([NAMES.opening, NAMES.first, NAMES.sit, NAMES.second, NAMES.dua]);
+    expect(reading.contents.map((c) => c.name)).toEqual([
+      NAMES.opening,
+      NAMES.first,
+      NAMES.sit,
+      NAMES.second,
+      NAMES.dua,
+    ]);
     expect(pieces(reading).filter((p) => p.dua?.first)).toHaveLength(1);
     expect(draw(reading)).toContain('id="duduk"');
   });
@@ -119,7 +134,8 @@ describe("the reader", () => {
   });
 
   it("leaves a text it doesn't understand as it is", () => {
-    const plain = "Satu paragraf saja.\n\n- butir\n- butir lain\n\n1. langkah\n\n> kutipan\n\n```\nkode\n```\n\n---\n\nHabis.";
+    const plain =
+      "Satu paragraf saja.\n\n- butir\n- butir lain\n\n1. langkah\n\n> kutipan\n\n```\nkode\n```\n\n---\n\nHabis.";
     for (const kind of ["khutbah", "kajian", "kisah", "home", "action", "fiqh", "article"] as ReadingKind[]) {
       const reading = read(plain, kind);
       expect(reading.contents).toEqual([]);

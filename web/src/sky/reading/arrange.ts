@@ -18,16 +18,7 @@ import { blockText, isElement, readBlocks, textOf, type Block, type Inline } fro
  * good page. Blocks are only put together and marked here, never rewritten and never put in another order.
  */
 export type ReadingKind =
-  | "khutbah"
-  | "kultum"
-  | "kajian"
-  | "kisah"
-  | "home"
-  | "content"
-  | "action"
-  | "fiqh"
-  | "tafsir"
-  | "article";
+  "khutbah" | "kultum" | "kajian" | "kisah" | "home" | "content" | "action" | "fiqh" | "tafsir" | "article";
 
 /** Where an evidence comes from decides its colour. */
 export type EvidenceFrom = "quran" | "hadith" | "story" | "dua";
@@ -35,8 +26,8 @@ export type EvidenceFrom = "quran" | "hadith" | "story" | "dua";
 type Mark = {
   /** Belongs to the sheet of du'a; the first and the last block of that sheet close it. */
   dua?: { first: boolean; last: boolean; verse?: boolean };
-  /** Its opening words in bold are the title of a step, or only stand out. */
-  lead?: "title" | "label";
+  /** Its opening words in bold are the title of a step, or only stand out; or it is one of the students' lenses. */
+  lead?: "title" | "label" | "lens";
   /** Can be reached from the list of contents. */
   id?: string;
   /** Said aloud in front of the camera (the script of a video). */
@@ -91,11 +82,19 @@ export type ReadingNames = {
   costs: string;
 };
 
+/** How the students' article opens a paragraph that looks at the question through one lens. */
+export const LENS_OPENING =
+  /^\W*(lensa\s+(?:ke-?\w+|pertama|kedua|ketiga|keempat|kelima|keenam|terakhir|\d+)|(?:first|second|third|fourth|fifth|last)\s+lens)\b/i;
+
 /* ---------- what one block is ---------- */
 
 const SALAWAT = /^اللهم\s+صل/;
 const VERSE_OF_SALAWAT = /^ان\s+الله\s+وملايكته\s+يصلون/;
-const folded = (block: Block) => foldArabic(blockText(block)).replace(/[ًٌٍۭۢؐ-ؚ]/g, "").replace(/^[^ء-ي]+/, "").replace(/ئ/g, "ي");
+const folded = (block: Block) =>
+  foldArabic(blockText(block))
+    .replace(/[ًٌٍۭۢؐ-ؚ]/g, "")
+    .replace(/^[^ء-ي]+/, "")
+    .replace(/ئ/g, "ي");
 
 /** The text without what surrounds a source: "— **Sahih Muslim 2563a**.", "(QS. Al-Ahqaf: 15)", "Dalil: …". */
 const bare = (text: string) =>
@@ -112,7 +111,8 @@ export function citation(text: string): string | null {
   if (t.length > 170 || /["“”«»]/.test(t)) return null;
   return /^(?:Q\.?\s?S\.?\s|Al-Qur['’]?an\b)/.test(t) || CITATION.test(t) || parseReference(t) ? t : null;
 }
-const isVerse = (cite: string) => /^(?:Q\.?\s?S\.?\s|Al-Qur['’]?an\b)/.test(cite) || parseReference(cite)?.corpus === "quran";
+const isVerse = (cite: string) =>
+  /^(?:Q\.?\s?S\.?\s|Al-Qur['’]?an\b)/.test(cite) || parseReference(cite)?.corpus === "quran";
 
 /** A paragraph that is nothing but a source. */
 const citeLine = (block: Block | undefined): string | null =>
@@ -126,7 +126,9 @@ const PLAIN_VERSE = /\bQS\.?\s[A-Z][\p{L}'’-]+(?:\s[A-Z][\p{L}'’-]+)?\s?:\s?
 /** The last source named in a paragraph. */
 function namedSource(block: Block | undefined): string | null {
   if (block?.is !== "words") return null;
-  const bold = boldSpans(block.nodes).map(citation).filter((c) => c !== null);
+  const bold = boldSpans(block.nodes)
+    .map(citation)
+    .filter((c) => c !== null);
   if (bold.length) return bold[bold.length - 1];
   const plain = blockText(block).match(PLAIN_VERSE);
   return plain ? plain[plain.length - 1] : null;
@@ -198,7 +200,8 @@ function evidences(blocks: Block[], kind: ReadingKind): Piece[] {
       const said = after.filter((a) => !a.cite).length;
       if (cite && !after.some((a) => a.cite)) after.push({ block: next, cite: true });
       else if (!cite && said === 0 && isTranslation(next, blocks[k + 1])) after.push({ block: next, cite: false });
-      else if (!cite && said > 0 && said < end - i + 1 && /^["“]/.test(blockText(next))) after.push({ block: next, cite: false });
+      else if (!cite && said > 0 && said < end - i + 1 && /^["“]/.test(blockText(next)))
+        after.push({ block: next, cite: false });
       else break;
     }
 
@@ -220,7 +223,8 @@ function evidences(blocks: Block[], kind: ReadingKind): Piece[] {
       out.pop();
       lines.push({ block: before as Extract<Block, { is: "words" }>, cite: true });
     }
-    for (const b of blocks.slice(from, end + 1)) lines.push({ block: b as Extract<Block, { is: "arabic" }>, cite: false });
+    for (const b of blocks.slice(from, end + 1))
+      lines.push({ block: b as Extract<Block, { is: "arabic" }>, cite: false });
     lines.push(...after);
     const source = printed ?? named;
     const dua =
@@ -269,14 +273,24 @@ const TONES: [Tone, RegExp][] = [
   ["lesson", /^(?:\W*)(?:pelajaran|ibrah|hikmah|catatan ibrah|the lesson|lessons?)\b/i],
   ["source", /^(?:\W*)(?:sumber|teks asli|rujukan asli|original (?:source|text)|source)\b/i],
 ];
-const NUMBER = "(?:\\d+|ke-?\\w+|pertama|kedua|ketiga|keempat|kelima|keenam|satu|dua|tiga|empat|lima|one|two|three|four|five)";
-const STEP = new RegExp(`^\\W*(?:langkah|percakapan|sesi|kegiatan|hari|poin|bagian|step|point|session)\\s+${NUMBER}\\b`, "i");
+const NUMBER =
+  "(?:\\d+|ke-?\\w+|pertama|kedua|ketiga|keempat|kelima|keenam|satu|dua|tiga|empat|lima|one|two|three|four|five)";
+const STEP = new RegExp(
+  `^\\W*(?:langkah|percakapan|sesi|kegiatan|hari|poin|bagian|step|point|session)\\s+${NUMBER}\\b`,
+  "i",
+);
 /** "Poin Pertama: ", "Langkah 2 — ", "3. " in front of a title. */
-const NUMBERED = new RegExp(`^(?:(?:langkah|percakapan|sesi|kegiatan|hari|poin|bagian|step|point|session)\\s+${NUMBER}\\b\\s*[:.—–-]?\\s*|\\d+[.)]\\s+)`, "i");
+const NUMBERED = new RegExp(
+  `^(?:(?:langkah|percakapan|sesi|kegiatan|hari|poin|bagian|step|point|session)\\s+${NUMBER}\\b\\s*[:.—–-]?\\s*|\\d+[.)]\\s+)`,
+  "i",
+);
 
 /** A name for the list of contents: without number, minutes and little pictures. */
 export function shortName(title: string): string {
-  const plain = title.replace(/[\p{Extended_Pictographic}\u200D\uFE0F\u{1F3FB}-\u{1F3FF}]/gu, "").replace(/\s+/g, " ").trim();
+  const plain = title
+    .replace(/[\p{Extended_Pictographic}\u200D\uFE0F\u{1F3FB}-\u{1F3FF}]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
   const cut = plain
     .replace(NUMBERED, "")
     .replace(/^\([^()]*\)\s*[—–:-]\s*/, "")
@@ -322,7 +336,8 @@ function chapters(blocks: Block[]): { title?: { depth: number; nodes: Inline[] }
 
 const ASK = /^(?:tanya|t|q|pertanyaan|question)\s*\d*\s*[.:]/i;
 const ANSWER = /^(?:jawab|j|a|jawaban|answer)\s*\d*\s*[.:]/i;
-const CLOSING = /^(?:wassalam|demikian|mari(?:lah)? (?:kita )?(?:tutup|berdoa|akhiri)|ibu-ibu,? mari|semoga allah|sebagai penutup|penutup)/i;
+const CLOSING =
+  /^(?:wassalam|demikian|mari(?:lah)? (?:kita )?(?:tutup|berdoa|akhiri)|ibu-ibu,? mari|semoga allah|sebagai penutup|penutup)/i;
 
 /** Under a heading that announces questions they need no mark of their own: `**Ibu A:** "…?"`, `*"…?"*`, `**…?** …`. */
 function asks(piece: Piece): boolean {
@@ -339,7 +354,14 @@ function questions(pieces: Piece[], announced: boolean): Piece[] {
     for (const piece of pieces) {
       const open = out[out.length - 1];
       if (asks(piece)) out.push({ is: "asked", pieces: [piece] });
-      else if (open?.is === "asked" && !(open.pieces.length > 1 && piece.is === "words" && (CLOSING.test(blockText(piece)) || PETITION.test(blockText(piece)))))
+      else if (
+        open?.is === "asked" &&
+        !(
+          open.pieces.length > 1 &&
+          piece.is === "words" &&
+          (CLOSING.test(blockText(piece)) || PETITION.test(blockText(piece)))
+        )
+      )
         open.pieces.push(piece);
       else out.push(piece);
     }
@@ -351,7 +373,10 @@ function questions(pieces: Piece[], announced: boolean): Piece[] {
   const more = (from: number) => pieces.slice(from).some((p) => p.is === "words" && ASK.test(blockText(p)));
   pieces.forEach((piece, i) => {
     const text = piece.is === "words" ? blockText(piece).trim() : "";
-    if (ASK.test(text) && (more(i + 1) || pieces.slice(i + 1, i + 6).some((p) => p.is === "words" && ANSWER.test(blockText(p))))) {
+    if (
+      ASK.test(text) &&
+      (more(i + 1) || pieces.slice(i + 1, i + 6).some((p) => p.is === "words" && ANSWER.test(blockText(p))))
+    ) {
       open = { is: "asked", pieces: [piece] };
       answered = false;
       out.push(open);
@@ -360,7 +385,12 @@ function questions(pieces: Piece[], announced: boolean): Piece[] {
     if (open) {
       if (ANSWER.test(text)) answered = true;
       // The last answer: where it ends is not written. Passages and lists still belong to it, a farewell doesn't.
-      const goesOn = !answered || piece.is !== "words" || ANSWER.test(text) || more(i + 1) || !(CLOSING.test(text) || PETITION.test(text));
+      const goesOn =
+        !answered ||
+        piece.is !== "words" ||
+        ANSWER.test(text) ||
+        more(i + 1) ||
+        !(CLOSING.test(text) || PETITION.test(text));
       if (goesOn) {
         open.pieces.push(piece);
         return;
@@ -379,7 +409,8 @@ function duas(pieces: Piece[], closing: boolean): void {
   const is = pieces.map((p, i) => {
     if (p.is === "evidence") return p.from === "dua";
     // Praise and salawat at the opening of a sermon are no du'a sheet.
-    if (p.is === "arabic") return isDuaArabic(p) && (i > spoken && spoken >= 0 ? true : !SALAWAT.test(folded(p)) && i > 0);
+    if (p.is === "arabic")
+      return isDuaArabic(p) && (i > spoken && spoken >= 0 ? true : !SALAWAT.test(folded(p)) && i > 0);
     if (p.is !== "words") return false;
     const text = blockText(p);
     return PETITION.test(text) && !/^["“]/.test(text.trim()) && (closing ? i >= pieces.length * 0.5 : true);
@@ -388,7 +419,12 @@ function duas(pieces: Piece[], closing: boolean): void {
   for (let i = 1; i < pieces.length - 1; i += 1) {
     if (is[i] || !is[i - 1] || !is[i + 1]) continue;
     const p = pieces[i];
-    if (p.is === "arabic" || (p.is === "words" && blockText(p).length < 200) || (p.is === "evidence" && p.from === "quran")) is[i] = true;
+    if (
+      p.is === "arabic" ||
+      (p.is === "words" && blockText(p).length < 200) ||
+      (p.is === "evidence" && p.from === "quran")
+    )
+      is[i] = true;
   }
   // The verse of the salawat goes with the salawat that closes the du'a.
   let i = 0;
@@ -430,7 +466,14 @@ function sermons(blocks: Block[]): { title?: Inline[]; blocks: Block[] }[] {
     const closes = (b: Block) => b.is === "arabic" && CLOSING_FORMULA.test(foldArabic(blockText(b)));
     let last = blocks.findIndex(closes);
     if (last < 0) return [cutFirst(blocks)];
-    while (blocks[last + 1] && (closes(blocks[last + 1]) || (blocks[last + 1].is === "arabic" && !/^(?:ان )?الحمد/.test(folded(blocks[last + 1])) && !SALAWAT.test(folded(blocks[last + 1]))))) last += 1;
+    while (
+      blocks[last + 1] &&
+      (closes(blocks[last + 1]) ||
+        (blocks[last + 1].is === "arabic" &&
+          !/^(?:ان )?الحمد/.test(folded(blocks[last + 1])) &&
+          !SALAWAT.test(folded(blocks[last + 1]))))
+    )
+      last += 1;
     at = last + 1;
     // A rule or a translation of the formula still belongs to the first sermon.
     while (blocks[at] && (blocks[at].is === "rule" || isTranslation(blocks[at], undefined))) at += 1;
@@ -463,7 +506,12 @@ function script(pieces: Piece[]): string[] {
     const blocks = p.is === "evidence" ? p.lines.map((l) => l.block) : [p];
     for (const b of blocks) {
       const nodes = marks[i] && b === p ? b.nodes.slice(1) : b.nodes;
-      const text = textOf(nodes).replace(/^[\s:.—–-]+/, "").replace(/\s+/g, " ").trim().replace(/^["“]([\s\S]*)["”]$/, "$1").trim();
+      const text = textOf(nodes)
+        .replace(/^[\s:.—–-]+/, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .replace(/^["“]([\s\S]*)["”]$/, "$1")
+        .trim();
       if (text) out.push(text);
     }
   });
@@ -491,7 +539,15 @@ export function arrange(markdown: string, kind: ReadingKind, names: ReadingNames
   const words = blocks.map(blockText).join(" ").split(/\s+/).filter(Boolean).length;
   const taken = new Set(["awal", "judul", "isi", "naskah", "duduk", "kedua", "doa", "panggung"]);
   const idFor = (name: string) => {
-    const base = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40).replace(/-+$/, "") || "bagian";
+    const base =
+      name
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 40)
+        .replace(/-+$/, "") || "bagian";
     let id = base;
     for (let n = 2; taken.has(id); n += 1) id = `${base}-${n}`;
     taken.add(id);
@@ -507,7 +563,17 @@ export function arrange(markdown: string, kind: ReadingKind, names: ReadingNames
   return { sermons: read, contents, spoken, minutes: Math.max(1, Math.round(words / WORDS_A_MINUTE)) };
 }
 
-function partsOf(blocks: Block[], kind: ReadingKind, idFor: (name: string) => string, names: ReadingNames, sermon: boolean): Part[] {
+/** A few paragraphs on their own (an answer), with their evidences found, but no chapters. */
+export const passagesOf = (markdown: string, kind: ReadingKind): Piece[] =>
+  evidences(unquote(readBlocks(markdown)), kind);
+
+function partsOf(
+  blocks: Block[],
+  kind: ReadingKind,
+  idFor: (name: string) => string,
+  names: ReadingNames,
+  sermon: boolean,
+): Part[] {
   const read = chapters(blocks);
   const parts: Part[] = [];
   const costs: { name: string; amount: number }[] = [];
@@ -516,7 +582,13 @@ function partsOf(blocks: Block[], kind: ReadingKind, idFor: (name: string) => st
   read.forEach((chapter, i) => {
     const text = chapter.title ? textOf(chapter.title.nodes) : "";
     const tone = chapter.title ? TONES.find(([, re]) => re.test(text))?.[0] : undefined;
-    let pieces = questions(evidences(chapter.blocks.filter((b) => b.is !== "rule" || tone !== "source"), tone === "source" ? "kisah" : kind), tone === "questions");
+    let pieces = questions(
+      evidences(
+        chapter.blocks.filter((b) => b.is !== "rule" || tone !== "source"),
+        tone === "source" ? "kisah" : kind,
+      ),
+      tone === "questions",
+    );
     let rest: Piece[] = [];
 
     // A closing word in the last group of a plan speaks of all groups; one after the last answer is no answer.
@@ -583,7 +655,8 @@ function steps(parts: Part[], kind: ReadingKind): void {
     const at = pieces.filter((p) => STEP.test(leadOf(p) ?? ""));
     if (at.length >= 2) for (const p of at) p.lead = "title";
     if (kind === "home" || kind === "action")
-      for (const p of pieces) if (p.is === "words" && !p.lead && labelEnd(p.nodes) > 0 && labelEnd(p.nodes) <= 32) p.lead = "label";
+      for (const p of pieces)
+        if (p.is === "words" && !p.lead && labelEnd(p.nodes) > 0 && labelEnd(p.nodes) <= 32) p.lead = "label";
   }
 }
 
@@ -611,10 +684,18 @@ function khutbahContents(read: { parts: Part[] }[], names: ReadingNames): Readin
   return contents.length >= 3 ? contents : [];
 }
 
-function contentsOf(parts: Part[], kind: ReadingKind, idFor: (name: string) => string, names: ReadingNames): Reading["contents"] {
+function contentsOf(
+  parts: Part[],
+  kind: ReadingKind,
+  idFor: (name: string) => string,
+  names: ReadingNames,
+): Reading["contents"] {
   // Read in a few minutes, or in front of a camera: nobody needs a list.
   if (kind === "kultum" || kind === "content") return [];
-  const opening = { id: "naskah", name: kind === "kisah" ? names.story : kind === "home" ? names.before : names.opening };
+  const opening = {
+    id: "naskah",
+    name: kind === "kisah" ? names.story : kind === "home" ? names.before : names.opening,
+  };
   const out: Reading["contents"] = [];
   const titled = parts.filter((p) => p.title && p.tone !== "questions").length;
   const leads = (pieces: Piece[], every: boolean) => {
@@ -629,7 +710,11 @@ function contentsOf(parts: Part[], kind: ReadingKind, idFor: (name: string) => s
   // The headings of the text; without them its steps, or the words in bold its paragraphs open with.
   parts.forEach((part, i) => {
     if (part.id) {
-      const name = part.title ? shortName(textOf(part.title.nodes)) : part.tone === "costs" ? names.costs : names.questions;
+      const name = part.title
+        ? shortName(textOf(part.title.nodes))
+        : part.tone === "costs"
+          ? names.costs
+          : names.questions;
       out.push({ id: part.id, name });
     } else if (i === 0 && titled) out.push(opening);
     if (part.id) return;

@@ -6,8 +6,17 @@ import { parseReference } from "@/lib/kitab-reference";
 
 import { address } from "../address";
 import { openTanwin } from "../arabic";
-import { citation, labelEnd, type Part, type Piece, type Reading, type ReadingNames, type Tone } from "./arrange";
-import { isElement, textOf, type Block, type Inline } from "./markdown";
+import {
+  citation,
+  labelEnd,
+  LENS_OPENING,
+  type Part,
+  type Piece,
+  type Reading,
+  type ReadingNames,
+  type Tone,
+} from "./arrange";
+import { blockText, isElement, readBlocks, textOf, type Block, type Inline } from "./markdown";
 
 /**
  * Draws a text that `arrange` has read. All words come from the text itself; what the page adds (the name of a
@@ -16,7 +25,9 @@ import { isElement, textOf, type Block, type Inline } from "./markdown";
 
 /** A pause mark stays with its word: it must never open a line. Only for what is drawn. */
 const forScreen = (arabic: string) =>
-  openTanwin(arabic).replace(/[ \n](?=[\u06D6-\u06DC\u06DE\u06E9])/g, "\u00A0").replace(/[ \n](?=\u200F?[.،؛:!؟]\u200F?(?:\s|$))/g, "\u00A0");
+  openTanwin(arabic)
+    .replace(/[ \n](?=[\u06D6-\u06DC\u06DE\u06E9])/g, "\u00A0")
+    .replace(/[ \n](?=\u200F?[.،؛:!؟]\u200F?(?:\s|$))/g, "\u00A0");
 
 type Ink = {
   locale: string;
@@ -113,11 +124,31 @@ function labelled(nodes: Inline[], ink: Ink): ReactNode {
   );
 }
 
+/** "Lensa pertama, bahasa dan kekuasaan. …": its first words in the colour of the text's titles. */
+function throughLens(nodes: Inline[], ink: Ink): ReactNode {
+  const [first, ...rest] = nodes;
+  const bold = isElement(first, "strong");
+  const words = first ? textOf(first) : "";
+  const opening = LENS_OPENING.exec(words)?.[0];
+  if (!opening || !(bold || first?.type === "text")) return inline(nodes, ink);
+  return (
+    <>
+      <b className="rona">{plain(opening, ink)}</b>
+      {bold
+        ? inline([{ ...first, children: [{ type: "text", value: words.slice(opening.length) }] }], ink)
+        : plain(words.slice(opening.length), ink)}
+      {inline(rest, ink)}
+    </>
+  );
+}
+
 const classes = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(" ") || undefined;
 
 function sheet(piece: Piece): string | false {
   if (!piece.dua) return false;
-  return ["dz", piece.dua.first && "dz-a", piece.dua.last && "dz-z", piece.dua.verse && "dz-q"].filter(Boolean).join(" ");
+  return ["dz", piece.dua.first && "dz-a", piece.dua.last && "dz-z", piece.dua.verse && "dz-q"]
+    .filter(Boolean)
+    .join(" ");
 }
 
 function drawBlock(block: Block, ink: Ink, key: number): ReactNode {
@@ -149,17 +180,25 @@ function drawBlock(block: Block, ink: Ink, key: number): ReactNode {
 
 type ListLike = { ordered: boolean; start?: number; items: Block[][] };
 
-function drawList(list: ListLike, ink: Ink, key: number, labels: boolean, more: { id?: string; className?: string } = {}): ReactNode {
+function drawList(
+  list: ListLike,
+  ink: Ink,
+  key: number,
+  labels: boolean,
+  more: { id?: string; className?: string } = {},
+): ReactNode {
   const items = list.items.map((item, i) => {
     const [first, ...rest] = item;
     return (
       <li key={i}>
         {/* One paragraph needs no paragraph of its own in its item. */}
-        {first?.is === "words" ? (
-          labels ? labelled(first.nodes, ink) : inline(first.nodes, ink)
-        ) : first ? (
-          drawBlock(first, ink, 0)
-        ) : null}
+        {first?.is === "words"
+          ? labels
+            ? labelled(first.nodes, ink)
+            : inline(first.nodes, ink)
+          : first
+            ? drawBlock(first, ink, 0)
+            : null}
         {rest.map((block, k) => drawBlock(block, ink, k + 1))}
       </li>
     );
@@ -178,20 +217,34 @@ function drawList(list: ListLike, ink: Ink, key: number, labels: boolean, more: 
 function drawEvidence(piece: Extract<Piece, { is: "evidence" }>, ink: Ink, key: number): ReactNode {
   const { lines, from, cite, id } = piece;
   const lastArabic = lines.findLastIndex((l) => l.block.is === "arabic");
-  const source = (nodes: Inline[], i: number) => (
-    <cite key={i}>{inline(nodes, ink)}</cite>
-  );
+  const source = (nodes: Inline[], i: number) => <cite key={i}>{inline(nodes, ink)}</cite>;
   const under = lines.slice(lastArabic + 1);
   const only = under.filter((l) => !l.cite).length === 1;
   return (
-    <figure key={key} id={id} className={classes(piece.dua ? "doa" : "ayat", !piece.dua && from !== "dua" && from, from === "dua" && !piece.dua && "doa", sheet(piece), piece.spoken && "bagian-v")}>
-      {lines.slice(0, lastArabic + 1).map(({ block, cite: isCite }, i) =>
-        isCite ? source(block.nodes, i) : drawBlock(block, ink, i),
+    <figure
+      key={key}
+      id={id}
+      className={classes(
+        piece.dua ? "doa" : "ayat",
+        !piece.dua && from !== "dua" && from,
+        from === "dua" && !piece.dua && "doa",
+        sheet(piece),
+        piece.spoken && "bagian-v",
       )}
+    >
+      {lines
+        .slice(0, lastArabic + 1)
+        .map(({ block, cite: isCite }, i) => (isCite ? source(block.nodes, i) : drawBlock(block, ink, i)))}
       {(under.length > 0 || cite) && (
         <figcaption>
           {under.map(({ block, cite: isCite }, i) =>
-            isCite ? source(block.nodes, i) : only ? <Fragment key={i}>{inline(block.nodes, { ...ink, dua: Boolean(piece.dua) })}</Fragment> : drawBlock(block, ink, i),
+            isCite ? (
+              source(block.nodes, i)
+            ) : only ? (
+              <Fragment key={i}>{inline(block.nodes, { ...ink, dua: Boolean(piece.dua) })}</Fragment>
+            ) : (
+              drawBlock(block, ink, i)
+            ),
           )}
           {cite && <cite data-tambahan="">{sourceLink(cite, ink, plain(cite, { ...ink, linked: true }))}</cite>}
         </figcaption>
@@ -219,7 +272,11 @@ function drawPiece(piece: Piece, ink: Ink, key: number): ReactNode {
     const own = { ...ink, dua: Boolean(piece.dua) };
     const [first, ...rest] = piece.nodes;
     return (
-      <p key={key} id={id} className={classes(sheet(piece), piece.spoken && "bagian-v")}>
+      <p
+        key={key}
+        id={id}
+        className={classes(sheet(piece), piece.spoken && "bagian-v", piece.lead === "lens" && "par-l")}
+      >
         {piece.lead === "title" && isElement(first) ? (
           <>
             <strong className="judul-p">{inline(first.children, own)}</strong>
@@ -227,13 +284,16 @@ function drawPiece(piece: Piece, ink: Ink, key: number): ReactNode {
           </>
         ) : piece.lead === "label" ? (
           labelled(piece.nodes, own)
+        ) : piece.lead === "lens" ? (
+          throughLens(piece.nodes, own)
         ) : (
           inline(piece.nodes, own)
         )}
       </p>
     );
   }
-  if (piece.is === "list") return drawList(piece, ink, key, piece.labels, { id, className: piece.labels ? "ruas-l" : undefined });
+  if (piece.is === "list")
+    return drawList(piece, ink, key, piece.labels, { id, className: piece.labels ? "ruas-l" : undefined });
   return drawBlock(piece, ink, key);
 }
 
@@ -269,7 +329,9 @@ function drawPart(part: Part, i: number, all: Part[], names: ReadingNames, ink: 
               <tr key={k}>
                 <th scope="row">{name}</th>
                 <td className="btg">
-                  <i style={{ width: `${Math.round((amount / Math.max(...costs.map((c) => c.amount))) * 1000) / 10}%` }} />
+                  <i
+                    style={{ width: `${Math.round((amount / Math.max(...costs.map((c) => c.amount))) * 1000) / 10}%` }}
+                  />
                 </td>
                 <td>{rupiah(amount)}</td>
               </tr>
@@ -287,6 +349,20 @@ function drawPart(part: Part, i: number, all: Part[], names: ReadingNames, ink: 
       {inside}
     </section>
   );
+}
+
+/** Some paragraphs on their own: an answer. */
+export function Passages({ pieces }: { pieces: Piece[] }) {
+  const ink: Ink = { locale: useLocale() };
+  return pieces.map((piece, i) => drawPiece(piece, ink, i));
+}
+
+/** One line of a text (a question), without a paragraph around it. */
+export function Line({ children }: { children: string }) {
+  const ink: Ink = { locale: useLocale() };
+  return readBlocks(children).map((block, i) => (
+    <Fragment key={i}>{block.is === "words" ? inline(block.nodes, ink) : blockText(block)}</Fragment>
+  ));
 }
 
 export function ReadingText({ reading, names, name }: { reading: Reading; names: ReadingNames; name: string }) {

@@ -67,7 +67,23 @@ const kindOf = (part: string): ReadingKind =>
   part.startsWith("artikel-") ? "fiqh" : part.startsWith("tafsir-") ? "tafsir" : (part as ReadingKind);
 
 export function DeliverableView(props: DeliverableProps) {
-  const { part, briefing, theme, title, body, opening, date, older, url, pdf, pieces, khutbah = [], sameWeek, flyers, paper } = props;
+  const {
+    part,
+    briefing,
+    theme,
+    title,
+    body,
+    opening,
+    date,
+    older,
+    url,
+    pdf,
+    pieces,
+    khutbah = [],
+    sameWeek,
+    flyers,
+    paper,
+  } = props;
   const t = useTranslations("Reading");
   const names = useReadingNames();
   const words = useReadingWords();

@@ -12,9 +12,7 @@ import {
   briefingSlug,
   DELIVERABLE_HEADING_PATTERNS,
   extractDeliverableSection,
-  FIQH_GROUP,
   getBriefingBySlug,
-  TAFSIR_GROUP,
 } from "@/lib/briefing-data";
 import { isBriefingListed } from "@/lib/briefing-listing";
 import { partLine } from "@/lib/briefing-metadata";
@@ -39,10 +37,6 @@ const isPart = (s: string): s is Part => s in DELIVERABLE_HEADING_PATTERNS;
 
 const inLocale = (row: { summaryMd: string; summaryMdEn: string | null }, locale: string) =>
   locale === "en" && row.summaryMdEn ? row.summaryMdEn : row.summaryMd;
-
-/** The object of a briefing's theme (sky/themes.ts); an occasion has none and gets the scroll. */
-const themeSlug = (group: string | null) =>
-  group === FIQH_GROUP ? "fiqh" : group === TAFSIR_GROUP ? "tafsir" : group ? slugifyGroup(group) : "";
 
 export async function deliverableMetadata(locale: string, briefing: string, part: string): Promise<Metadata> {
   if (!isPart(part)) return { title: "Dakwah-Lens" };
@@ -77,7 +71,13 @@ export async function deliverableMetadata(locale: string, briefing: string, part
   };
 }
 
-export async function DeliverablePage({ locale, briefing, part, paper, twin }: {
+export async function DeliverablePage({
+  locale,
+  briefing,
+  part,
+  paper,
+  twin,
+}: {
   locale: string;
   briefing: string;
   part: string;
@@ -113,31 +113,29 @@ export async function DeliverablePage({ locale, briefing, part, paper, twin }: {
   return (
     <>
       <JsonLd
-        data={
-          [
-            articleSchema({
-              url,
-              headline: section.heading,
-              bodyMarkdown: section.body,
-              datePublished: row.generatedAt,
-              locale,
-              section: row.themeGroup,
-            }),
-            breadcrumbSchema([
-              { name: "Home", url: `${SITE_URL}/${locale}` },
-              { name: "Briefing", url: `${SITE_URL}/${locale}/briefings` },
-              { name, url: `${SITE_URL}/${locale}/d/${slug}` },
-              { name: section.heading, url },
-            ]),
-            faqSchemaFromSection(section.body),
-          ].filter((s) => s !== null)
-        }
+        data={[
+          articleSchema({
+            url,
+            headline: section.heading,
+            bodyMarkdown: section.body,
+            datePublished: row.generatedAt,
+            locale,
+            section: row.themeGroup,
+          }),
+          breadcrumbSchema([
+            { name: "Home", url: `${SITE_URL}/${locale}` },
+            { name: "Briefing", url: `${SITE_URL}/${locale}/briefings` },
+            { name, url: `${SITE_URL}/${locale}/d/${slug}` },
+            { name: section.heading, url },
+          ]),
+          faqSchemaFromSection(section.body),
+        ].filter((s) => s !== null)}
       />
       <BriefingOpened slug={slug} name={name} part={part} />
       <DeliverableView
         part={part}
         briefing={slug}
-        theme={{ slug: themeSlug(row.themeGroup), name }}
+        theme={{ slug: slugifyGroup(row.themeGroup ?? ""), name }}
         title={sectionTitle(section.heading) ?? section.heading}
         body={section.body}
         opening={leadParagraph(section.body, { max: 260 }) ?? ""}
@@ -155,7 +153,11 @@ export async function DeliverablePage({ locale, briefing, part, paper, twin }: {
         khutbah={khutbah
           .filter((k) => k.href !== here)
           .slice(0, 4)
-          .map((k) => ({ href: k.href, title: k.title, theme: { slug: slugifyGroup(k.themeGroup), name: k.themeGroup } }))}
+          .map((k) => ({
+            href: k.href,
+            title: k.title,
+            theme: { slug: slugifyGroup(k.themeGroup), name: k.themeGroup },
+          }))}
         sameWeek={!older}
         flyers={BRIEFING_GROUPS.includes(row.themeGroup ?? "")}
         paper={paper}

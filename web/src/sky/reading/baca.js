@@ -92,7 +92,10 @@ export function baca(W) {
   tekan("[data-salin]", async (b) => {
     const isi = $$(".naskah").map(copyText);
     const jaga = $(".habis-b .jaga");
-    await B.salin([data.title, ...isi, jaga && jaga.textContent, data.url].filter(Boolean).join("\n\n"), b);
+    await B.salin(
+      [data.title, data.heading, ...isi, jaga && jaga.textContent, data.url].filter(Boolean).join("\n\n"),
+      b,
+    );
     track("copy", "text");
   });
   tekan("[data-cetak]", () => window.print());
@@ -210,9 +213,7 @@ export function baca(W) {
     if (da.length && y + H >= S.tinggi - 4) k = da.length - 1;
     if (k !== kn) {
       kn = k;
-      da.forEach((a, i) =>
-        i === k ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"),
-      );
+      da.forEach((a, i) => (i === k ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
     }
     if (adegan) R.pasang({ diam: y + H * 0.5 > T0 });
     else R.dalam = di || y + H < K - H * 0.34;
@@ -226,8 +227,7 @@ export function baca(W) {
       diam: true,
       awan: 0,
       mtKuat: 1,
-      bulanDi: (nm, tn, w, H, y) =>
-        nm === "malam" && w >= 1240 ? [w * 0.87, H * 0.21 - y] : [w * 0.5, -H * 3],
+      bulanDi: (nm, tn, w, H, y) => (nm === "malam" && w >= 1240 ? [w * 0.87, H * 0.21 - y] : [w * 0.5, -H * 3]),
     });
   }
   /* a still sky is painted again only where it can be seen and the page has moved */

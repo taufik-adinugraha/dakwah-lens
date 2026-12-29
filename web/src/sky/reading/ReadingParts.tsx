@@ -17,6 +17,8 @@ export type ReadingData = {
   ref: string;
   url: string;
   title: string;
+  /** A second title that belongs to the text; copied with it. */
+  heading?: string;
   /** Kept when the reader saves it, so /saved can show it without asking the server. */
   saved: { name: string; payload: { section: string; theme: string; text: string } };
   words: Record<string, string | string[]>;
@@ -54,7 +56,7 @@ export function useReadingNames(): ReadingNames {
   };
 }
 
-function Sizes() {
+export function Sizes() {
   const t = useTranslations("Reading");
   return (
     <span className="dua-a perlu-skrip" role="group" aria-label={t("size")}>
@@ -68,15 +70,23 @@ function Sizes() {
   );
 }
 
-/** Save, share, download; `all` = copy and print too, at the end of the text. */
-export function Tools({ pdf, all = false }: { pdf?: string; all?: boolean }) {
+type ToolsProps = { pdf?: string; all?: boolean; copy?: boolean; print?: boolean };
+
+/** Save, share, download; `copy` too where there is room for it; `all` = copy and print, at the end of the text. */
+export function Tools({ pdf, all = false, copy = all, print = all }: ToolsProps) {
   const t = useTranslations("Reading");
   return (
     <>
       <button type="button" className="taut perlu-skrip" data-simpan="" aria-pressed="false">
         {t("save")}
       </button>
-      <button type="button" className="taut perlu-skrip" data-bagi="" data-tersalin={t("link_copied")} data-gagal={t("not_copied")}>
+      <button
+        type="button"
+        className="taut perlu-skrip"
+        data-bagi=""
+        data-tersalin={t("link_copied")}
+        data-gagal={t("not_copied")}
+      >
         {t("share")}
       </button>
       {pdf && (
@@ -84,10 +94,18 @@ export function Tools({ pdf, all = false }: { pdf?: string; all?: boolean }) {
           {t("download")}
         </a>
       )}
-      <button type="button" className={all ? "taut perlu-skrip" : "taut perlu-skrip hanya-lebar"} data-salin="" data-tersalin={t("copied")} data-gagal={t("not_copied")}>
-        {t("copy")}
-      </button>
-      {all && (
+      {copy && (
+        <button
+          type="button"
+          className={all ? "taut perlu-skrip" : "taut perlu-skrip hanya-lebar"}
+          data-salin=""
+          data-tersalin={t("copied")}
+          data-gagal={t("not_copied")}
+        >
+          {t("copy")}
+        </button>
+      )}
+      {print && (
         <button type="button" className="taut perlu-skrip" data-cetak="">
           {t("print")}
         </button>
@@ -101,19 +119,35 @@ type HeadProps = {
   theme?: { slug: string; name: string };
   /** Another picture than that of the theme. */
   picture?: ReactNode;
-  kind: string;
+  kind: ReactNode;
   date?: string;
-  minutes: number;
+  minutes?: number;
   title: string;
+  /** Where the second colour begins, when the title shouldn't be cut in the middle. */
+  parts?: [string, string];
   /** The one large button: the pulpit, or the running script. */
   main?: ReactNode;
   pdf?: string;
+  /** A page without a PDF of its own can still be printed. */
+  print?: boolean;
   notes?: ReactNode[];
 };
 
-export function ReadingHead({ theme, picture, kind, date, minutes, title, main, pdf, notes = [] }: HeadProps) {
+export function ReadingHead({
+  theme,
+  picture,
+  kind,
+  date,
+  minutes,
+  title,
+  parts,
+  main,
+  pdf,
+  print,
+  notes = [],
+}: HeadProps) {
   const t = useTranslations("Reading");
-  const [first, second] = halves(title);
+  const [first, second] = parts ?? halves(title);
   return (
     <section id="awal" className="kepala-baca" aria-labelledby="judul">
       <i className="kabut-b" aria-hidden="true" />
@@ -121,7 +155,8 @@ export function ReadingHead({ theme, picture, kind, date, minutes, title, main, 
         {/* On paper, where the buttons are gone. */}
         <p className="cetak">dakwah-lens.id</p>
         <p className="asal-b">
-          {picture ?? (theme && <ThemePicture className="benda-baca" slug={theme.slug} width={112} height={112} alt="" />)}
+          {picture ??
+            (theme && <ThemePicture className="benda-baca" slug={theme.slug} width={112} height={112} alt="" />)}
           <span>
             <b>{kind}</b>
             {theme && (
@@ -130,8 +165,8 @@ export function ReadingHead({ theme, picture, kind, date, minutes, title, main, 
                 <i>{theme.name}</i>
               </>
             )}
-            <span className="ln"> </span>
-            {date && <i>{date}</i>} <i>{t("minutes", { n: minutes })}</i>
+            {theme ? <span className="ln"> </span> : " "}
+            {date && <i>{date}</i>} {minutes && <i>{t("minutes", { n: minutes })}</i>}
           </span>
         </p>
         <h1 id="judul" className="gelar">
@@ -140,7 +175,7 @@ export function ReadingHead({ theme, picture, kind, date, minutes, title, main, 
         <p className="alat-baca">
           {main}
           {main && <span className="putus" />}
-          <Tools pdf={pdf} />
+          <Tools pdf={pdf} copy={!main && !print} print={print} />
           <Sizes />
         </p>
         {notes.map((note, i) => (
@@ -154,7 +189,15 @@ export function ReadingHead({ theme, picture, kind, date, minutes, title, main, 
 }
 
 /** The even sheet with the text on it: contents at its side, tools at its lower edge. */
-export function Sheet({ contents, children, end }: { contents: Reading["contents"]; children: ReactNode; end?: ReactNode }) {
+export function Sheet({
+  contents,
+  children,
+  end,
+}: {
+  contents: Reading["contents"];
+  children: ReactNode;
+  end?: ReactNode;
+}) {
   const t = useTranslations("Reading");
   return (
     <div className="bacaan">
@@ -218,7 +261,9 @@ export function ReadingMarks({ pulpit = false }: { pulpit?: boolean }) {
   );
 }
 
-const box = {} as { Ikon: { d: (name: string, x: number, y: number, size: number) => string; w: (name: string, size: number) => number } };
+const box = {} as {
+  Ikon: { d: (name: string, x: number, y: number, size: number) => string; w: (name: string, size: number) => number };
+};
 ikon(box);
 
 /** One of the small drawings made of one line, standing in a line that runs on to its neighbours. */

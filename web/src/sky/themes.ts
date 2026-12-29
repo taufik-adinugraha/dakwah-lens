@@ -28,6 +28,8 @@ export const THEME_OBJECTS: Record<string, readonly [number, number, string]> = 
 const SHORTER: Record<string, string> = {
   "pekerja-pertanian-rakyat": "pekerja-pertanian",
   "inspirasi-kisah-pribadi": "inspirasi-kisah",
+  "fiqh-pekan-ini": "fiqh",
+  "tafsir-pekan-ini": "tafsir",
 };
 const nameOf = (slug: string) => SHORTER[slug] ?? slug;
 

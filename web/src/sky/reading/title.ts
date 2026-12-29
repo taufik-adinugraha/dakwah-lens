@@ -15,7 +15,9 @@ export function halves(title: string): [string, string] {
     // A little right of the middle is best: the coloured half is the shorter one.
     const pause = /[,:?!;—–]$/.test(words[i - 1]) ? size * 0.3 : 0;
     // A short word ("di", "dan", "yang") begins the second half, it doesn't end the first.
-    const hanging = /^(?:di|ke|dari|dan|yang|untuk|pada|atau|dengan|itu|si|para|tak|tidak|bukan)$/i.test(words[i - 1]) ? size * 0.2 : 0;
+    const hanging = /^(?:di|ke|dari|dan|yang|untuk|pada|atau|dengan|itu|si|para|tak|tidak|bukan)$/i.test(words[i - 1])
+      ? size * 0.2
+      : 0;
     const off = Math.abs(length - size * 0.55) + hanging - pause;
     if (off < least) [best, least] = [i, off];
   }

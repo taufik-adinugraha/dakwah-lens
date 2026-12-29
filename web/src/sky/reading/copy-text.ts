@@ -15,7 +15,10 @@ function words(nodes: Node[]): string {
       : node.nodeName === "BR"
         ? "\n"
         : [...node.childNodes].map(read).join("");
-  return closeTanwin(nodes.map(read).join("")).replace(/\u00A0/g, " ").replace(/[ \t]*\n[ \t]*/g, "\n").trim();
+  return closeTanwin(nodes.map(read).join(""))
+    .replace(/\u00A0/g, " ")
+    .replace(/[ \t]*\n[ \t]*/g, "\n")
+    .trim();
 }
 
 export function copyText(root: Element): string {

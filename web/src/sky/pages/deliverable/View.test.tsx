@@ -8,8 +8,10 @@ import { DeliverableView, type DeliverableProps } from "./View";
 
 const words = messages.Reading;
 const fixture = (name: string): DeliverableProps =>
-  JSON.parse(readFileSync(path.resolve(__dirname, `../../../../scripts/sky-preview/fixtures/${name}.json`), "utf8")).props;
-const page = (name: string, more: Partial<DeliverableProps> = {}) => renderSky(<DeliverableView {...fixture(name)} {...more} />);
+  JSON.parse(readFileSync(path.resolve(__dirname, `../../../../scripts/sky-preview/fixtures/${name}.json`), "utf8"))
+    .props;
+const page = (name: string, more: Partial<DeliverableProps> = {}) =>
+  renderSky(<DeliverableView {...fixture(name)} {...more} />);
 
 describe("one piece of a briefing", () => {
   it("has a pulpit only where one stands on it, and a running script only for a video", () => {
