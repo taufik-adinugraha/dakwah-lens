@@ -167,7 +167,7 @@
     pointer-events: none;
   }
   /* ---------- reading the answers ---------- */
-  .baca {
+  #awal.baca {
     --bh: max(clamp(360px, 56svh, 560px), var(--perlu, 0px));
   }
   .baca .pena {
@@ -738,8 +738,30 @@
       right: -7%;
       bottom: -1%;
     }
-    .baca {
+    #awal.baca {
       --bh: max(clamp(430px, 62svh, 540px), var(--perlu, 0px));
+    }
+    /* nothing found: first what is the matter, then words to try, one below the other */
+    .baca .hal:has(.kosongan) {
+      flex: none;
+    }
+    .baca .isi:has(.kosongan) {
+      height: auto;
+      padding: 34px 26px 0;
+    }
+    .baca .hal:has(.misal) {
+      order: 2;
+    }
+    .baca .misal {
+      position: relative;
+      inset: auto;
+      height: auto;
+      padding: 26px 20px 28px;
+      gap: 6px;
+    }
+    .kosongan {
+      height: auto;
+      gap: 12px;
     }
     .isi .arti {
       padding: 4px 0;

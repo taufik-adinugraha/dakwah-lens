@@ -261,7 +261,9 @@
       -2px 2px 0 -0.5px #d8c6a0,
       -4px 4px 0 -1px #f3e6cb;
   }
-  .hal {
+  .hal,
+  .hal.kiri,
+  .hal.kanan {
     background: none !important;
     border-radius: 0;
     box-shadow: none;

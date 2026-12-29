@@ -187,8 +187,17 @@
     min-height: 0;
     border: 0;
   }
+  /* the words are white and the sky behind them can be nearly white too: a dark hollow under the line of light */
   .garis-cari {
-    --gt: 0.34;
+    --gk: 8 20 74;
+    --gt: 0.62;
+  }
+  .garis-cari::before {
+    opacity: 1;
+  }
+  .garis-cari:not(:has(input:focus))::after {
+    background: rgb(234 244 255/0.86);
+    box-shadow: 0 0 9px rgb(234 244 255/0.55);
   }
   .garis-cari input {
     width: 100%;
@@ -197,10 +206,13 @@
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6.4'/%3E%3Cpath d='M15.300 15.300l5.200 5.200'/%3E%3C/svg%3E")
       5px 50%/24px no-repeat;
     border: 0;
-    color: var(--tinta);
-    font: var(--wt) 17px/46px var(--huruf);
+    color: #fff;
+    font: var(--wk) 18px/46px var(--huruf);
     outline: 0;
     text-shadow: var(--teduh);
+  }
+  .garis-cari input::-webkit-search-cancel-button {
+    filter: brightness(0) invert(1);
   }
   .garis-cari input::placeholder {
     color: rgb(255 255 255/0.94);
