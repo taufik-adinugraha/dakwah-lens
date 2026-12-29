@@ -824,7 +824,8 @@ async function selfTest(page, fixture) {
  *  .compose-ar, ar-clear): a case with data-expect must report those kinds, one without nothing.
  *  The operator's tile (label "isim" over رَبُّ at line height 1.8, as the composition drew it
  *  until 2026-10-17) and the same with ar-clear, outside and inside a composition figure (its own
- *  room, globals.css); a chip whose border the shaddah + dhammah cross, and with ar-clear; the
+ *  room, globals.css); a chip whose border the shaddah + dhammah cross, and with ar-clear, and both
+ *  drawn larger and smaller (the front page's chosen verse, its rising words); the
  *  tile's "rabbu · “Tuhan”" in a right-to-left row, without and with its LTR isolate; ٱلنَّفَّٰثَٰتِ
  *  inline under a line of Latin, without and with ar-tall (CI 2026-10-17); and two things a
  *  clipping ancestor hides, which must not count: a long ayah scrolled under a footer (the ayah
@@ -853,6 +854,12 @@ const INK_CASES = `
   </div>
   <div data-ink-case="chip-clear" style="padding:2rem 1rem;background:#fff">
     <bdi lang="ar" dir="rtl" class="arabic-inline ar-clear" style="display:inline-block;--ar-lh:1.6;line-height:1.6;font-size:24px;border:1px solid #0e5a3c;border-radius:6px;padding-inline:6px">{{BU}}</bdi>
+  </div>
+  <div data-ink-case="scaled-border" data-expect="ink-border" style="padding:3rem 2rem;background:#fff">
+    <bdi lang="ar" dir="rtl" class="arabic-inline" style="display:inline-block;scale:1.34;--ar-lh:1.6;line-height:1.6;font-size:24px;border:1px solid #0e5a3c;border-radius:6px;padding-inline:6px">{{BU}}</bdi>
+  </div>
+  <div data-ink-case="scaled-clear" style="padding:3rem 2rem;background:#fff">
+    <div style="transform:translateY(-3px) scale(0.5)"><bdi lang="ar" dir="rtl" class="arabic-inline ar-clear" style="display:inline-block;scale:1.34;--ar-lh:1.6;line-height:1.6;font-size:24px;border:1px solid #0e5a3c;border-radius:6px;padding-inline:6px">{{BU}}</bdi></div>
   </div>
   <div data-ink-case="quote-rtl" data-expect="quote-order" dir="rtl" style="font-size:16px"><span style="display:block">rabbu · “Tuhan”</span></div>
   <div data-ink-case="quote-ltr" dir="rtl" style="font-size:16px"><span dir="ltr" style="display:block">rabbu · “Tuhan”</span></div>

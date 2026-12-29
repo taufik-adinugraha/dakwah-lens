@@ -731,6 +731,28 @@ export function inkMeasure({ scope = null, mode = "metrics", calibrate = null, j
     for (let e = el; e; e = e.parentElement) if (/^(fixed|sticky|absolute)$/.test(style(e).position) || isMoved(style(e))) return e;
     return null;
   });
+  /** How large its text is drawn against its font size: the even scales of the element and its
+   *  ancestors, multiplied (the front page's chosen verse number stands at 1.34, its rising words
+   *  change size). 1 when one of them turns, skews or stretches it: its box then gives no baseline
+   *  and is reported below. */
+  const scaleOf = cached((el) => {
+    let k = 1;
+    for (let e = el; e; e = e.parentElement) {
+      const s = style(e);
+      if (s.rotate && s.rotate !== "none") return 1;
+      if (s.scale && s.scale !== "none") {
+        const [x, y = x] = s.scale.split(" ").map(Number);
+        if (!(x > 0) || Math.abs(x - y) > 0.001) return 1;
+        k *= x;
+      }
+      if (s.transform && s.transform !== "none") {
+        const m = new DOMMatrix(s.transform);
+        if (!m.is2D || !(m.a > 0) || Math.abs(m.b) > 0.001 || Math.abs(m.c) > 0.001 || Math.abs(m.a - m.d) > 0.001) return 1;
+        k *= m.a;
+      }
+    }
+    return k;
+  });
   /** What its clipping ancestors show of an element's content (overflow other than visible, x and y
    *  apart), from the element itself up. */
   const clipOf = cached((el) => {
@@ -819,14 +841,17 @@ export function inkMeasure({ scope = null, mode = "metrics", calibrate = null, j
       }
       // A text box is the font's content area (ascent over the baseline, descent under it): the
       // baseline is its top + the ascent — and its bottom − the descent, or this is no text box.
-      const odd = a.raw.find((r) => Math.abs(r.top + v.ascent - (r.bottom - v.descent)) > 1.5);
+      // Drawn larger or smaller (scaleOf), all of it is: the box, the baseline and the ink.
+      const k = scaleOf(a.el);
+      const odd = a.raw.find((r) => Math.abs(r.top + v.ascent * k - (r.bottom - v.descent * k)) > 1.5 * Math.max(1, k));
       if (odd) {
-        push("check-error", a.el, `its text box (${odd.top.toFixed(1)}–${odd.bottom.toFixed(1)}) is not the font's ascent ${v.ascent} + descent ${v.descent}: no baseline`, short(n.data));
+        push("check-error", a.el, `its text box (${odd.top.toFixed(1)}–${odd.bottom.toFixed(1)}) is not the font's ascent ${v.ascent} + descent ${v.descent}${k === 1 ? "" : `, drawn at ${k.toFixed(2)}`}: no baseline`, short(n.data));
         return;
       }
-      const lines = a.raw.map((r) => ({ left: r.left, right: r.right, baseline: r.top + v.ascent }));
-      const top = Math.min(...lines.map((l) => l.baseline)) - v.above - TOL - 2;
-      const bottom = Math.max(...lines.map((l) => l.baseline)) + v.below + TOL + 2;
+      const lines = a.raw.map((r) => ({ left: r.left, right: r.right, baseline: r.top + v.ascent * k }));
+      const [above, below] = [v.above * k, v.below * k];
+      const top = Math.min(...lines.map((l) => l.baseline)) - above - TOL - 2;
+      const bottom = Math.max(...lines.map((l) => l.baseline)) + below + TOL + 2;
       const neighbours = [];
       for (const m of nodes) {
         if (m === n) continue;
@@ -862,7 +887,7 @@ export function inkMeasure({ scope = null, mode = "metrics", calibrate = null, j
       const fig = a.el.closest(COMPOSE);
       if (fig) units.add(fig.getAttribute("data-compose-kind") === "primer" ? "primer" : `word ${fig.getAttribute("data-compose-word")}`);
       const em = (px) => `${(px / size).toFixed(3)}em`;
-      for (const o of judgeRun({ lines, above: v.above, below: v.below, neighbours, edges, clip: clipOf(a.el) })) {
+      for (const o of judgeRun({ lines, above, below, neighbours, edges, clip: clipOf(a.el) })) {
         const ink = `ink ${em(v.above)} above / ${em(v.below)} below its baseline, ${s.fontSize}`;
         if (o.kind === "ink-overlap") push(o.kind, a.el, `${ink}: its marks run ${o.depth.toFixed(1)}px into “${short(o.with, 30)}”`, short(n.data));
         else push(o.kind, a.el, `${ink}: its marks cross the border ${o.side === "top" ? "above" : "below"} it by ${o.depth.toFixed(1)}px`, short(n.data));
