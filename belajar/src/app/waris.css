@@ -167,9 +167,12 @@
 
 /* ── Checklist boxes (Langkah berikutnya): real 48px targets on screen ────────────────────── */
 .waris .wr-check {
+  flex: none;
   width: 1.5rem;
   height: 1.5rem;
   accent-color: var(--color-forest);
+  /* On the sky too a white box with a tick, not the browser's own grey one for dark pages. */
+  color-scheme: light;
 }
 
 /* ── Print and "Save sebagai PDF" (plan §6; ux.md §5.3) ───────────────────────────────────── */

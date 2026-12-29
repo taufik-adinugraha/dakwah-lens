@@ -27,11 +27,29 @@ describe("colours", () => {
       .filter((f) => !f.includes("/lib/og/"))
       .flatMap((f) => [...code(f).matchAll(/#[0-9a-f]{6}\b|\brgba?\(\s*\d+[^)]*\)|\b(?:bg|text|border)-(?:gray|slate|zinc|stone|green|emerald|red|amber|yellow|blue)-\d+/gi)].map((m) => `${relative(SRC, f)}: ${m[0]}`));
     // A shadow is a darkness, not a colour of the palette.
-    expect(own.filter((o) => !/rgb\(2 8 (?:34|40)/.test(o))).toEqual([]);
+    expect(own.filter((o) => !/rgb\(2[ _]8[ _](?:34|40)/.test(o))).toEqual([]);
   });
 
   it("a panel a learner reads in is `white-card`, never a white ground alone (it would be glass on the sky)", () => {
     for (const f of files) expect(code(f), relative(SRC, f)).not.toMatch(/border border-hairline bg-white(?!\/)/);
+  });
+
+  it("what is drawn into <body> brings its own card, and darkens the page behind it", () => {
+    const portals = files.filter((f) => /createPortal/.test(code(f)));
+    expect(portals.map((f) => relative(SRC, f))).toEqual([join("components", "surah", "AyahDialog.tsx")]);
+    for (const f of portals) {
+      expect(code(f)).toMatch(/className="[^"]*\bwhite-card\b[^"]*\bbackdrop:bg-\[rgb\(2_8_40\//);
+    }
+  });
+});
+
+describe("on paper", () => {
+  it("no sky and no shadow is printed: the header's letters are dark there", () => {
+    const css = readFileSync(join(SRC, "app/globals.css"), "utf8");
+    const print = css.slice(css.lastIndexOf("@media print {"));
+    expect(print).toMatch(/:root \{\s*@apply white-card;/);
+    expect(print).toMatch(/\.sky-bar,\s*\.sky-sheet \{\s*background-image: none;/);
+    expect(print).toMatch(/box-shadow: none !important;/);
   });
 });
 
