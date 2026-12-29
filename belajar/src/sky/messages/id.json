@@ -1,0 +1,38 @@
+{
+  "Sky": {
+    "skip": "Langsung ke isi",
+    "parts": "Bagian utama",
+    "part": {
+      "atlas": "Atlas<i> Dunia Islam</i>",
+      "video": "Video",
+      "bahan": "Bahan<i> Dakwah</i>",
+      "belajar": "Belajar<i> Al-Qur'an</i>",
+      "kitab": "Kitab<i> & Doa</i>"
+    },
+    "search": "Cari",
+    "progress": "Progres<i> saya</i>",
+    "other_pages": "Halaman lain",
+    "foot": {
+      "about": "Tentang Kami",
+      "how_it_works": "Cara Kerja",
+      "transparency": "Transparansi",
+      "contact": "Kontak",
+      "discussions": "Diskusi",
+      "login": "Masuk",
+      "privacy": "Privasi",
+      "terms": "Ketentuan"
+    },
+    "tagline": "Dakwah yang berpijak pada <b>denyut zaman</b>.",
+    "free": "Gratis untuk siapa saja.",
+    "donate": "Donasi",
+    "account": "Akun"
+  },
+  "App": {
+    "back": "Kembali",
+    "back_to_top": "Kembali ke atas"
+  },
+  "Footer": {
+    "privacy_changes": "berubah mulai {date}",
+    "social_link": "Dakwah-Lens di {platform}"
+  }
+}

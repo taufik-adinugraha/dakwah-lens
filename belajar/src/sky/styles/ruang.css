@@ -1,0 +1,334 @@
+/* The pages that climb from the ground into the deep sky (html[data-ruang], engine/ruang.js).
+   One object in the sky is the page, and that object is itself the way to choose. No boxes, no rows of underlined links. */
+[data-ruang] {
+  --tinta: #fff;
+  --tinta-atas: #fff;
+  --tinta-bawah: #fff;
+  --lawan: #01070f;
+  --tali: #fff;
+  --teduh: 0 0 22px rgb(6 26 74/0.5), 0 0 3px rgb(6 26 74/0.34);
+}
+#awal {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+}
+/* the sky between two parts: clouds only */
+.celah {
+  height: 44svh;
+  pointer-events: none;
+}
+.gelar {
+  font-family: var(--judul);
+  font-weight: var(--wj);
+  letter-spacing: var(--sj);
+  font-size: clamp(26px, 2.85vw, 41px);
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.ruang-kabar {
+  font-size: 16px;
+  line-height: 1.5;
+}
+/* an object: a transparent picture, floating slowly */
+.benda {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.benda img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.apung {
+  animation: apung var(--ma, 6.9s) var(--mu, 0s) ease-in-out infinite alternate;
+}
+@keyframes apung {
+  from {
+    translate: 0 calc(var(--ay, 8px) * -1);
+  }
+  to {
+    translate: 0 var(--ay, 8px);
+  }
+}
+.jauh .apung,
+.sembunyi .apung {
+  animation-play-state: paused;
+}
+/* a dot of light: one choice with its name */
+.titik {
+  position: relative;
+  display: inline-block;
+  min-width: 48px;
+  padding: 0 6px 6px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--tinta);
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: var(--wt);
+  text-shadow: var(--teduh);
+  white-space: nowrap;
+  cursor: pointer;
+  background: none;
+}
+.titik > i {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto -6px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 0 2.6px, rgb(226 243 255/0.85) 4px, transparent 6.5px),
+    radial-gradient(circle, rgb(190 226 255/0.52), transparent 60%);
+  transition:
+    transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.2s;
+}
+.titik:hover > i,
+.titik:focus-visible > i {
+  transform: scale(1.5);
+}
+.titik:focus-visible {
+  outline: none;
+}
+.titik:focus-visible > span {
+  outline: 2.5px solid #fff;
+  outline-offset: 4px;
+}
+.titik:is([aria-pressed="true"], [aria-current]) {
+  font-weight: var(--wk);
+  color: var(--h);
+}
+.titik:is([aria-pressed="true"], [aria-current]) > i {
+  transform: scale(1.55);
+  background:
+    radial-gradient(circle, #fff 0 3px, var(--h) 5px, transparent 8px),
+    radial-gradient(circle, color-mix(in srgb, var(--h) 55%, transparent), transparent 62%);
+}
+/* the arrows of yellow metal (chrome/Marks.tsx has the gradient #emas) */
+.arah {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  padding: 4px;
+  z-index: 6;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.arah svg {
+  width: 48px;
+  height: 48px;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 3px rgb(2 14 50/0.42));
+}
+.arah .b {
+  stroke: #a65c00;
+  stroke-width: 8.4;
+  transform: translateY(1.3px);
+}
+.arah .m {
+  stroke: url(#emas);
+  stroke-width: 7;
+}
+.arah .k {
+  stroke: rgb(255 255 255/0.92);
+  stroke-width: 1.8;
+}
+.arah:hover {
+  transform: scale(1.14);
+}
+.arah:active {
+  transform: scale(0.94);
+}
+.arah[disabled] {
+  opacity: 0;
+  pointer-events: none;
+}
+/* the paper scroll: its sheet opens from above (engine/bagian.js) */
+.gulung {
+  position: relative;
+  width: min(100%, 680px);
+  margin-inline: auto;
+  color: #2b1708;
+  filter: drop-shadow(0 26px 26px rgb(3 14 46/0.32));
+}
+.gulung .rol {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 114%;
+  max-width: none;
+  margin: 0 -7%;
+  pointer-events: none;
+}
+.gulung .lembar {
+  position: relative;
+  z-index: 1;
+  margin: -3.4% 2.1%;
+  overflow: hidden;
+  background: var(--kertas, #f1e2c0);
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 1.1s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.gulung .lembar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgb(70 38 8/0.4), transparent 46px, transparent calc(100% - 46px), rgb(70 38 8/0.34)),
+    linear-gradient(
+      90deg,
+      rgb(120 78 28/0.2),
+      transparent 9%,
+      rgb(255 250 232/0.3) 40%,
+      transparent 90%,
+      rgb(120 78 28/0.24)
+    );
+}
+.gulung .lembar > div {
+  min-height: 0;
+  overflow: hidden;
+}
+/* rolled up only where a script can open it again */
+.hidup .gulung.tutup .lembar {
+  grid-template-rows: 0fr;
+}
+/* on paper every scroll is open */
+@media print {
+  .hidup .gulung.tutup .lembar {
+    grid-template-rows: 1fr;
+    transition: none;
+  }
+  .gulung .lembar > div[hidden] {
+    display: block !important;
+    content-visibility: visible;
+  }
+  .buka-gulung {
+    display: none;
+  }
+}
+[data-cahaya="malam"] .gulung {
+  --kertas: #d9ceb4;
+}
+[data-cahaya="sore"] .gulung {
+  --kertas: #f2d9b0;
+}
+[data-cahaya="pagi"] .gulung {
+  --kertas: #f5e4c4;
+}
+[data-ruang] .papan {
+  color: #01070f;
+}
+/* without WebGL and before the scripts run: the same deep sky from CSS */
+html[data-ruang]:not(.siap) body {
+  background: linear-gradient(
+    transparent 0,
+    transparent 60svh,
+    #12356f 130svh,
+    #0a1c4c 180svh,
+    #060f30 60%,
+    #12356f calc(100% - 90svh),
+    #0a2350
+  );
+}
+/* without WebGL the sky is deep from top to bottom, so all ink is light */
+html.tanpa-gl[data-ruang] body {
+  background: linear-gradient(
+    transparent 0,
+    rgb(18 53 111/0.72) 38svh,
+    #12356f 86svh,
+    #0a1c4c 180svh,
+    #060f30 60%,
+    #12356f calc(100% - 90svh),
+    #0a2350
+  );
+}
+.tanpa-gl .tinta-gelap {
+  --h-tua: #fff;
+  color: #fff !important;
+  text-shadow:
+    0 0 9px rgb(4 20 68/0.7),
+    0 1px 2px rgb(4 20 68/0.5) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gulung .lembar {
+    transition: none;
+  }
+}
+
+/* text on the bright sky (Ruang.tinta) */
+[data-ruang] .nm,
+[data-ruang] h2.gelar {
+  transition: color 0.3s;
+}
+/* between the two: still light, with a thicker shadow */
+.tinta-tengah {
+  text-shadow:
+    0 0 24px rgb(4 20 68/0.85),
+    0 0 14px rgb(4 20 68/0.8),
+    0 0 8px rgb(4 20 68/0.8),
+    0 0 4px rgb(4 20 68/0.8),
+    0 1px 2px rgb(4 20 68/0.6) !important;
+}
+.tinta-gelap {
+  color: #06205a !important;
+  text-shadow:
+    0 0 14px rgb(255 255 255/0.62),
+    0 0 7px rgb(255 255 255/0.55),
+    0 0 3px rgb(255 255 255/0.5) !important;
+}
+/* names below the line drawings: the same light as the line, white with a thin glow over a dark shade, so they can be read in all four lights */
+:root {
+  --gelap: 4 30 92;
+}
+[data-cahaya="pagi"] {
+  --gelap: 52 22 104;
+}
+[data-cahaya="sore"] {
+  --gelap: 34 18 88;
+}
+[data-cahaya="malam"] {
+  --gelap: 8 8 40;
+}
+:is(.seri, .jenis, .alat-film, .pilih-enam) :is(button, a, li > span) {
+  color: #fff;
+  text-shadow:
+    0 0 9px rgb(150 210 255/0.8),
+    0 0 2px rgb(var(--gelap) / 0.85),
+    0 0 14px rgb(var(--gelap) / 0.75),
+    0 1px 26px rgb(var(--gelap) / 0.7);
+  transition: text-shadow 0.25s;
+}
+:is(.seri, .jenis, .alat-film, .pilih-enam) :is(button, a, li > span):is(:hover, :focus-visible) {
+  text-shadow:
+    0 0 4px rgb(214 238 255/0.95),
+    0 0 15px rgb(150 210 255/0.95),
+    0 0 14px rgb(var(--gelap) / 0.75),
+    0 1px 26px rgb(var(--gelap) / 0.7);
+}
+:is(.seri, .jenis, .alat-film, .pilih-enam)
+  :is(button, a, li > span):is([aria-pressed="true"], [aria-expanded="true"]) {
+  color: var(--h);
+}
+/* phone: open sky below the header. A page whose first part doesn't fill the screen sets --turun on #awal (1 = the usual; without it nothing moves); --pas = the height of a screen it just fills, where the room is nothing. The content moves down, the ground stays (the height shrinks by as much; a page with a min-height of its own takes it off itself); svh, so nothing jumps when the browser's bar goes */
+@media screen and (max-width: 759px) {
+  #awal {
+    --buka: calc(max(0px, 100svh - var(--pas, 580px)) * 0.16 * var(--turun, 0));
+    top: var(--buka);
+    height: calc(100svh - var(--buka));
+    margin-bottom: var(--buka);
+  }
+}

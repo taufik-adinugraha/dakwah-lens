@@ -1,0 +1,345 @@
+/* The foot on a phone (below 760 px): a winding road of light to the mosque. On a laptop everything is as in kaki.css.
+   Without scripts, without motion and on paper: a list that stands still. The script (engine/kaki_jalan.js) gives .kaki-lapang the class "berjalan". */
+.tapak,
+.penutup {
+  display: contents;
+}
+.kj,
+.denyut .ih {
+  display: none;
+}
+@media (max-width: 759px), print {
+  .kaki-lapang .jalan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 46px 0;
+    height: auto;
+    aspect-ratio: auto;
+    margin: 0;
+    padding: 52px 14px 30px;
+    position: relative;
+  }
+  .jalan::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 2px;
+    background: linear-gradient(var(--w2), var(--w1) 40%, transparent);
+    opacity: 0.55;
+  }
+  .kaki-lapang .jalan > img {
+    display: none;
+  }
+  .kaki-lapang .jalan a {
+    position: static;
+    transform: none;
+    width: auto;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 1.25;
+    color: color-mix(in srgb, var(--n1), var(--n2) calc(var(--j, 0) * 14%));
+  }
+  .jalan a:nth-of-type(even) {
+    --j: 7;
+  }
+  .kaki-lapang .jalan a i {
+    display: none;
+  }
+  .denyut.jalan .ih {
+    display: block;
+    position: static;
+    width: 1px;
+    height: 62px;
+    overflow: visible;
+    pointer-events: none;
+    fill: none;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke: color-mix(in srgb, var(--w1), var(--w3) calc(var(--j, 0) * 14%));
+  }
+  .jalan .ih path,
+  .jalan .ih use {
+    transform: translateY(62px) scale(0.62);
+  }
+  .jalan .ih path {
+    stroke-width: 2.5;
+  }
+  .jalan .ih use {
+    stroke-width: 6;
+    opacity: 0.24;
+  }
+  .jalan .ih use + use {
+    stroke-width: 12;
+    opacity: 0.1;
+  }
+  .kj {
+    display: block;
+    position: relative;
+    height: 270px;
+  }
+  .kj canvas {
+    display: none;
+  }
+  .rumah {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 236px;
+    height: 164px;
+    margin-left: -118px;
+  }
+  .rumah::before {
+    content: "";
+    position: absolute;
+    left: -30%;
+    right: -30%;
+    top: -40%;
+    bottom: -60%;
+    background: radial-gradient(50% 50%, var(--w2), transparent);
+    opacity: 0.3;
+  }
+  .rumah svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    stroke: url(#kjg);
+  }
+  .rumah .w1 {
+    stop-color: var(--w1);
+  }
+  .rumah .w2 {
+    stop-color: var(--w2);
+  }
+  .rumah .w3 {
+    stop-color: var(--w3);
+  }
+  .rumah .isi {
+    stroke: none;
+    fill: var(--w2);
+    fill-opacity: 0.13;
+  }
+  .rumah #kjr {
+    stroke: none;
+  }
+  .rumah .h1 {
+    stroke-width: 11;
+    opacity: 0.1;
+  }
+  .rumah .h2 {
+    stroke-width: 5.5;
+    opacity: 0.24;
+  }
+  .rumah .dekat {
+    stroke-width: 2;
+  }
+  .rumah .jauh {
+    stroke-width: 6;
+    opacity: 0;
+  }
+  .rumah img {
+    position: absolute;
+    left: 50%;
+    top: 60%;
+    width: 28%;
+    height: auto;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 10px rgb(255 226 150/0.55));
+  }
+}
+@media screen and (max-width: 759px) {
+  .berjalan.kaki-lapang {
+    display: block;
+    height: 260vh;
+    height: calc(100lvh + 160svh);
+    padding: 0;
+    margin: -10svh 0 0;
+    pointer-events: none;
+  }
+  main:has(.darat-lagi) ~ .berjalan.kaki-lapang {
+    margin-top: -26svh;
+  }
+  /* on a short screen the door (login) and the letter (contact) are taller than their own part: the foot makes room */
+  main:has(.gerbang) ~ .berjalan.kaki-lapang {
+    margin-top: max(-10svh, 590px - 80svh);
+  }
+  main:has(.surat) ~ .berjalan.kaki-lapang {
+    margin-top: max(-10svh, 1100px - 149svh);
+  }
+  .berjalan::before {
+    display: none;
+  }
+  .berjalan .tapak {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100lvh;
+    overflow: clip;
+    contain: layout paint;
+  }
+  .berjalan .tapak::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: calc(var(--ufuk, 29svh) - 10px);
+    bottom: 0;
+    background: var(--tanah);
+    -webkit-mask-image: linear-gradient(transparent, #000 84px);
+    mask-image: linear-gradient(transparent, #000 84px);
+  }
+  .berjalan .kj {
+    position: static;
+    height: 0;
+  }
+  .berjalan .kj canvas {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: var(--ufuk, 29svh);
+    width: 100%;
+    height: calc(100% - var(--ufuk, 29svh));
+    pointer-events: none;
+  }
+  .berjalan.kaki-lapang .jalan {
+    display: block;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100svh;
+    padding: 0;
+  }
+  .berjalan .jalan::before {
+    display: none;
+  }
+  .berjalan .rumah {
+    left: 0;
+    top: 0;
+    bottom: auto;
+    margin: 0;
+    transform-origin: 50% 100%;
+    will-change: transform;
+  }
+  .berjalan.kaki-lapang .jalan a {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: block;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    font-size: calc(21px * var(--q, 1));
+    pointer-events: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .berjalan .jalan a.ada {
+    pointer-events: auto;
+  }
+  .berjalan .jalan a :is(i, span, .ih) {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+  }
+  .berjalan .jalan.lihat-kaki a :is(i, span, .ih) {
+    will-change: transform;
+  }
+  .berjalan.kaki-lapang .jalan a i {
+    display: block;
+    width: 148px;
+    height: 166px;
+    margin: -122px 0 0 -74px;
+    transform-origin: 74px 122px;
+    border-radius: 22px;
+    background: radial-gradient(
+      50% 44% at 50% 44%,
+      color-mix(in srgb, var(--w1), var(--w3) calc(var(--j, 0) * 14%)),
+      transparent
+    );
+    opacity: 0.24;
+    animation: none;
+  }
+  .berjalan .denyut.jalan .ih {
+    height: 1px;
+    overflow: visible;
+  }
+  .berjalan .jalan .ih path,
+  .berjalan .jalan .ih use {
+    transform: scale(var(--q, 1));
+  }
+  .berjalan .jalan a span {
+    width: max-content;
+    padding: 0 4px;
+    line-height: 1.2;
+  }
+  .berjalan .jalan a:active .ih {
+    stroke: #fff;
+  }
+  .berjalan .jalan a:focus-visible {
+    outline: 0;
+  }
+  .berjalan .jalan a:focus-visible i {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+    opacity: 0.5;
+  }
+  .berjalan .penutup {
+    display: block;
+    pointer-events: auto;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--teks, 56svh);
+    opacity: 0;
+    visibility: hidden;
+  }
+  .berjalan .penutup .moto {
+    margin-top: 0;
+  }
+}
+/* on paper: black ink without a background, because browsers don't print backgrounds */
+@media print {
+  .kaki-lapang {
+    color: #000;
+    --w1: #333;
+    --w2: #333;
+    --w3: #333;
+    --n1: #000;
+    --n2: #000;
+  }
+  .kaki-lapang::before,
+  .rumah::before,
+  .kaki-lapang .jalan .lebar,
+  .jalan .ih use,
+  .rumah .h1,
+  .rumah .h2,
+  .kaki-lapang .logo,
+  .kaki-lapang .moto::after {
+    display: none;
+  }
+  .kaki-lapang .jalan a {
+    break-inside: avoid;
+    color: #000;
+  }
+  .kaki-lapang :is(a, p, span) {
+    text-shadow: none !important;
+  }
+  .kaki-lapang .penutup :is(p, b) {
+    color: #000;
+  }
+  .rumah img {
+    filter: none;
+  }
+}
