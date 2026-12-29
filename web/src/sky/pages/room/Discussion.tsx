@@ -54,6 +54,8 @@ const NAME_MAX = 40;
 const BODY_MAX = 500;
 /** As in the route that takes edits, which has the last word. */
 const EDIT_WINDOW = 15 * 60_000;
+const clock = () => Date.now();
+const localId = () => `local-${clock()}`;
 const DAY = 24 * 60 * 60_000;
 const OFFICIAL = /^dakwah[\s.\-_·]*lens/i;
 
@@ -229,7 +231,7 @@ export function Discussion({ room, token, muted, moderator, items: first, more: 
       setBody("");
       if (got.answer.status === "pending") return tell(["tunda", "success_pending"]);
       remember({ name: said.name, room, email: mail, notify });
-      const id = got.answer.id ?? `local-${Date.now()}`;
+      const id = got.answer.id ?? localId();
       if (got.answer.id) mine(id);
       const written: Comment = {
         id,
@@ -242,7 +244,7 @@ export function Discussion({ room, token, muted, moderator, items: first, more: 
         const at = all.findIndex((c) => !c.pinned);
         return at < 0 ? [...all, written] : all.toSpliced(at, 0, written);
       });
-      setNow(Date.now());
+      setNow(clock());
       setNotice({
         tone: "baik",
         words: got.answer.subscribed ? `${t("success_published")} ${t("success_notify")}` : t("success_published"),
@@ -271,7 +273,7 @@ export function Discussion({ room, token, muted, moderator, items: first, more: 
       close(to.id);
       if (got.answer.status === "pending") return tell(["tunda", "success_pending"], to.id);
       remember({ name: name.trim() });
-      const id = got.answer.id ?? `local-${Date.now()}`;
+      const id = got.answer.id ?? localId();
       if (got.answer.id) mine(id);
       const written: Comment = { id, displayName: name.trim(), body: said.trim(), createdAt: new Date().toISOString() };
       setItems((all) =>
@@ -281,7 +283,7 @@ export function Discussion({ room, token, muted, moderator, items: first, more: 
           replies: [...(c.replies ?? []), written],
         })),
       );
-      setNow(Date.now());
+      setNow(clock());
       tell(["baik", "success_published"], to.id);
     } catch (err) {
       tell(unsent(err), to.id);
