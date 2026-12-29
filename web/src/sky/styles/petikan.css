@@ -1,0 +1,255 @@
+/* One passage from a kitab on the pages of the book (buku.css): its text, the foot with copy, share and save, and what
+   happens when it is longer than the page. Used by Kitab and by Yang Anda simpan; pages/kitab/turning.js moves it. */
+
+/* a long passage reads like a page of a kitab, not like a verse on a wall */
+.isi.arab.panjang .ar {
+  text-align: right;
+  text-wrap: wrap;
+}
+.isi .ruj {
+  outline: none;
+}
+.teks > * + * {
+  margin-top: 0.62em;
+}
+.teks h3 {
+  font: var(--wj) 1.12em/1.35 var(--judul);
+  font-size: calc(var(--f, 20) * 1.1px);
+  color: #6b3a06;
+}
+.teks :is(li, blockquote, td, th) {
+  font-size: calc(var(--f, 20) * 1px);
+  line-height: 1.5;
+  font-weight: 460;
+}
+.teks :is(ul, ol) {
+  padding-left: 1.25em;
+}
+.teks :is(ul, ol) ul {
+  list-style: circle;
+}
+.teks ul {
+  list-style: disc;
+}
+.teks ol {
+  list-style: decimal;
+}
+.teks blockquote {
+  margin-left: 0;
+  padding-left: 0.9em;
+  border-left: 2px solid rgb(138 82 8/0.45);
+}
+.teks hr {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(138 82 8/0.5), transparent);
+}
+.teks table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.teks :is(td, th) {
+  padding: 0.3em 0.5em 0.3em 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid rgb(138 82 8/0.28);
+}
+.teks a {
+  color: #6b3a06;
+  text-underline-offset: 0.16em;
+}
+.teks .ar-kecil {
+  font-family: var(--ar);
+  font-size: 1.12em;
+  line-height: 1.7;
+}
+.teks .ar {
+  font-size: calc(var(--f, 20) * 1.25px);
+  text-align: right;
+}
+.isi .arti .tanpa {
+  color: #5b3d17;
+}
+/* longer than the book is high: it runs on below the edge of the page, and "Baca utuh" makes the book longer */
+.potong .isi.arab {
+  justify-content: flex-start;
+}
+.potong .isi.arab .ar {
+  max-height: var(--ma, 100%);
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#000 calc(100% - 110px), transparent);
+  mask: linear-gradient(#000 calc(100% - 110px), transparent);
+}
+.potong .isi .arti {
+  justify-content: flex-start;
+  max-height: var(--mt, none);
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#000 calc(100% - 90px), transparent);
+  mask: linear-gradient(#000 calc(100% - 90px), transparent);
+}
+.potong .muat-a .ar,
+.potong .muat-t .arti {
+  max-height: none;
+  -webkit-mask: none;
+  mask: none;
+}
+.terbuka[hidden] {
+  display: none;
+}
+/* until the script has chosen the opening */
+:where(html).hidup .buku:not(.jalan) .terbuka ~ .terbuka {
+  visibility: hidden;
+}
+/* all openings one below the other: without scripts, and for who wants to run through all of them */
+:where(html):not(.hidup) .baca .buku,
+.semua .buku {
+  height: auto;
+  display: block;
+}
+:where(html):not(.hidup) .baca .terbuka,
+.semua .terbuka {
+  position: relative;
+  inset: auto;
+  min-height: 250px;
+  scroll-margin-top: 90px;
+  --f: 21;
+}
+:is(:where(html):not(.hidup) .baca, .semua) .isi.arab {
+  --f: 33;
+}
+:is(:where(html):not(.hidup) .baca, .semua) .isi.arab.panjang {
+  --f: 25;
+}
+:is(:where(html):not(.hidup) .baca, .semua) .terbuka + .terbuka {
+  margin-top: 26px;
+}
+.semua .terbuka.potong {
+  height: min(78svh, 640px);
+}
+.semua .buku .arah {
+  display: none;
+}
+/* the old page that waits for the leaf (turning.js) */
+.tahan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 3;
+  overflow: hidden;
+  color: #2a1a08;
+  --kt: #fdf6e6;
+  background: var(--kt);
+}
+[data-cahaya="pagi"] .tahan {
+  --kt: #fcf0db;
+}
+[data-cahaya="sore"] .tahan {
+  --kt: #f9e7ca;
+}
+[data-cahaya="malam"] .tahan {
+  --kt: #eadfc5;
+}
+.tahan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.tahan.sisi-kanan {
+  left: 50%;
+}
+.tahan.sisi-kiri {
+  left: 0;
+}
+.kakihal {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  margin: 0 -8px;
+}
+.kakihal button,
+.kakihal a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 9px;
+  font-size: 15px;
+  font-weight: var(--wk);
+  color: #4a2c08;
+  text-decoration: none;
+  cursor: pointer;
+}
+.kakihal svg {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: #7a4a10;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: translate 0.2s;
+}
+.kakihal :is(button, a):hover svg {
+  translate: 0 -3px;
+}
+.kakihal :is(button, a):focus-visible {
+  outline-color: #4a2c08;
+  outline-offset: 0;
+}
+.kakihal :is(button, a)[hidden] {
+  display: none;
+}
+.kakihal form {
+  display: contents;
+}
+.kakihal [role="status"] {
+  align-self: center;
+  font-size: 14.5px;
+  color: #8c2a12;
+}
+.kakihal [aria-pressed="true"] .t-ribbon {
+  fill: #d9931b;
+  stroke: #8a5208;
+}
+.kakihal .no {
+  margin-left: auto;
+  padding: 0 9px 10px;
+  font-family: var(--judul);
+  font-size: 19px;
+  color: #5b3d17;
+}
+@media (max-width: 759px) {
+  .kakihal {
+    margin: 0 -6px;
+  }
+  .kakihal button,
+  .kakihal a {
+    padding: 0 5px;
+    font-size: 14.5px;
+  }
+  .kakihal .no {
+    padding: 0 4px 11px;
+    font-size: 16px;
+  }
+  @media (max-width: 419px) {
+    .kakihal {
+      gap: 0;
+    }
+    .kakihal button,
+    .kakihal a {
+      padding: 0 4px;
+      font-size: 14px;
+      gap: 5px;
+    }
+    .kakihal svg {
+      width: 22px;
+      height: 22px;
+    }
+    .kakihal .no {
+      padding: 0 2px 11px;
+      font-size: 15px;
+    }
+  }
+}

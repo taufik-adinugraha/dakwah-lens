@@ -1,0 +1,148 @@
+{
+ "page": "saved",
+ "path": "/saved",
+ "visitor": {
+  "email": "aisyah@example.id",
+  "name": "Aisyah Putri",
+  "role": "user"
+ },
+ "props": {
+  "items": [
+   {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "when": "2026-12-28",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "quran",
+     "citation": "QS. Ar-Rahman: 13",
+     "arabic": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+     "translation": "Maka nikmat Tuhan kamu yang manakah yang kamu dustakan?",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS.+Ar-Rahman:+13",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "when": "2026-12-27",
+    "kind": "post",
+    "platform": "media",
+    "author": "Tribun Aceh",
+    "text": "Lawan Fatherlessness, Belasan Ayah dan Anak Motoran Bareng Keliling Banda Aceh",
+    "url": "https://aceh.tribunnews.com/nanggroe/1061273/lawan-fatherlessness-belasan-ayah-dan-anak-motoran-bareng-keliling-banda-aceh"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "when": "2026-12-27",
+    "kind": "post",
+    "platform": "media",
+    "author": "Republika",
+    "text": "Dua Tim Madrasah Asal Jaksel Ini Raih Medali Emas di Kompetisi Riset Internasional UGM",
+    "url": "https://news.republika.co.id/berita/tqpefv483/dua-tim-madrasah-asal-jaksel-ini-raih-medali-emas-di-kompetisi-riset-internasional-ugm"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "when": "2026-12-26",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 2564b",
+     "arabic": "حَدَّثَنِي أَبُو الطَّاهِرِ، أَحْمَدُ بْنُ عَمْرِو بْنِ سَرْحٍ حَدَّثَنَا ابْنُ وَهْبٍ، عَنْ أُسَامَةَ، - وَهُوَ ابْنُ زَيْدٍ - أَنَّهُ سَمِعَ أَبَا سَعِيدٍ، مَوْلَى عَبْدِ اللَّهِ بْنِ عَامِرِ بْنِ كُرَيْزٍ يَقُولُ سَمِعْتُ أَبَا، هُرَيْرَةَ يَقُولُ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم . فَذَكَرَ نَحْوَ حَدِيثِ دَاوُدَ وَزَادَ وَنَقَصَ وَمِمَّا زَادَ فِيهِ إِنَّ اللَّهَ لاَ يَنْظُرُ إِلَى أَجْسَادِكُمْ وَلاَ إِلَى صُوَرِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ . وَأَشَارَ بِأَصَابِعِهِ إِلَى صَدْرِهِ .",
+     "translation": "Hadits ini diriwayatkan dari Abu Hurairah dari Rasulullah ﷺ semisal hadits Dāwūd, dengan tambahan dan pengurangan. Di antara tambahannya: “Sesungguhnya Allah tidak melihat kepada jasad-jasad kalian dan tidak pula kepada rupa-rupa kalian, tetapi Dia melihat kepada hati-hati kalian.” Beliau berisyarat dengan jari-jarinya ke dadanya.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+2564b",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000005",
+    "when": "2026-12-25",
+    "kind": "post",
+    "platform": "youtube",
+    "author": "Dakwah-Lens",
+    "text": "Hajar Aswad Pernah Hilang Hampir 22 Tahun",
+    "url": "https://www.youtube.com/watch?v=W927M4I_sTE"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000006",
+    "when": "2026-12-24",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 2586a",
+     "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ عَبْدِ اللَّهِ بْنِ نُمَيْرٍ، حَدَّثَنَا أَبِي، حَدَّثَنَا زَكَرِيَّاءُ، عَنِ الشَّعْبِيِّ، عَنِ النُّعْمَانِ بْنِ بَشِيرٍ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم مَثَلُ الْمُؤْمِنِينَ فِي تَوَادِّهِمْ وَتَرَاحُمِهِمْ وَتَعَاطُفِهِمْ مَثَلُ الْجَسَدِ إِذَا اشْتَكَى مِنْهُ عُضْوٌ تَدَاعَى لَهُ سَائِرُ الْجَسَدِ بِالسَّهَرِ وَالْحُمَّى .",
+     "translation": "An-Nu'mān bin Basyīr berkata: Rasulullah ﷺ bersabda: “Perumpamaan kaum mukminin dalam saling mencintai, saling menyayangi, dan saling berkasih sayang — adalah seperti satu jasad: apabila satu anggota mengeluh sakit, seluruh jasad turut merasakannya dengan tidak bisa tidur dan demam.”",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+2586a",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000007",
+    "when": "2026-12-23",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "quran",
+     "citation": "QS. Asy-Syarh: 6",
+     "arabic": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا",
+     "translation": "sesungguhnya sesudah kesulitan itu ada kemudahan.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS.+Asy-Syarh:+6",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000008",
+    "when": "2026-12-22",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 223",
+     "arabic": "حَدَّثَنَا إِسْحَاقُ بْنُ مَنْصُورٍ، حَدَّثَنَا حَبَّانُ بْنُ هِلاَلٍ، حَدَّثَنَا أَبَانٌ، حَدَّثَنَا يَحْيَى، أَنَّ زَيْدًا، حَدَّثَهُ أَنَّ أَبَا سَلاَّمٍ حَدَّثَهُ عَنْ أَبِي مَالِكٍ الأَشْعَرِيِّ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم الطُّهُورُ شَطْرُ الإِيمَانِ وَالْحَمْدُ لِلَّهِ تَمْلأُ الْمِيزَانَ . وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلآنِ - أَوْ تَمْلأُ - مَا بَيْنَ السَّمَوَاتِ وَالأَرْضِ وَالصَّلاَةُ نُورٌ وَالصَّدَقَةُ بُرْهَانٌ وَالصَّبْرُ ضِيَاءٌ وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ كُلُّ النَّاسِ يَغْدُو فَبَائِعٌ نَفْسَهُ فَمُعْتِقُهَا أَوْ مُوبِقُهَا",
+     "translation": "Telah menceritakan kepada kami Ishaq bin Manshur, telah menceritakan kepada kami Habban bin Hilal, telah menceritakan kepada kami Aban, telah menceritakan kepada kami Yahya, bahwasanya Zaid menceritakan kepadanya, bahwa Abu Sallam menceritakan kepadanya dari Abu Malik al-Asy'ari, ia berkata: Rasulullah ﷺ bersabda, “Bersuci itu setengah dari iman. Alhamdulillah memenuhi timbangan. Subhanallah dan alhamdulillah memenuhi (apa) antara langit dan bumi. Salat itu cahaya, sedekah itu bukti, sabar itu cahaya terang, dan al-Qur'an itu hujjah untukmu atau melawanmu. Setiap manusia berangkat di pagi hari sebagai penjual diri—ada yang memerdekakan dirinya, dan ada yang membinasakannya.”",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+223",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000009",
+    "when": "2026-12-22",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "quran",
+     "citation": "QS. Al-Baqarah: 153",
+     "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
+     "translation": "Hai orang-orang yang beriman, jadikanlah sabar dan shalat sebagai penolongmu, sesungguhnya Allah beserta orang-orang yang sabar.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS.+Al-Baqarah:+153",
+     "saved": true
+    }
+   }
+  ],
+  "only": null,
+  "counts": {
+   "kitab": 6,
+   "post": 3
+  },
+  "opened": false
+ }
+}

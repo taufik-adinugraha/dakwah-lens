@@ -123,8 +123,7 @@ const KITAB_THRESHOLDS: Record<KitabCorpus, number> = {
  * Per-corpus top-K cap for `searchKitabBrowse`. After applying the
  * per-corpus threshold floor, each corpus contributes at most this many
  * hits to the merged result list. Combined with the threshold filter,
- * this is the effective cap on result size (the legacy `opts.limit` is
- * kept for API stability but no longer drives the cap).
+ * this is the cap on result size.
  *
  * Tiers mirror KITAB_THRESHOLDS — caps are smaller where the score
  * distribution is weaker, so a noisy AR-only kitab can't dominate the
@@ -201,6 +200,8 @@ const EMBEDDING_MODEL =
  */
 export type KitabHit = {
   corpus: KitabCorpus;
+  /** Its number in the database: with it one passage can be opened again (`getPassage`). */
+  id?: number;
   arabic: string;
   /** Locale-appropriate translation (id or en, picked by `locale`). */
   translation: string;
@@ -313,7 +314,7 @@ export async function lookupReference(
       with_vector: false,
     });
     const hits = points.map((p) => ({
-      hit: normalizeHit(ref.corpus, { payload: p.payload }, locale),
+      hit: normalizeHit(ref.corpus, p, locale),
       printed: String(p.payload?.citation_en ?? ""),
     }));
     if (ref.corpus === "quran") {
@@ -324,6 +325,30 @@ export async function lookupReference(
     return { hits: (exact.length > 0 ? exact : hits).map((h) => h.hit), state: "ok" };
   } catch (err) {
     console.error("[kitab-search] lookup failed:", err instanceof Error ? err.message : err);
+    return { hits: [], state: isMissing(err) ? "ok" : "broken" };
+  }
+}
+
+/** What an address says about one passage: "bn-120", the kitab and the number in the database. */
+export function parsePassageKey(key: string): { corpus: KitabCorpus; id: number } | null {
+  const [, corpus, id] = /^([a-z0-9]+)-(\d{1,15})$/.exec(key) ?? [];
+  if (!corpus || !Object.hasOwn(COLLECTION_NAMES, corpus)) return null;
+  return { corpus: corpus as KitabCorpus, id: Number(id) };
+}
+
+/** One passage, whole, from our own database: no embedding, no model, nothing to pay. No hits: not there. */
+export async function getPassage(key: string, locale: "id" | "en"): Promise<KitabSearch> {
+  const found = parsePassageKey(key);
+  if (!found) return { hits: [], state: "ok" };
+  try {
+    const points = await getQdrant().retrieve(COLLECTION_NAMES[found.corpus], {
+      ids: [found.id],
+      with_payload: true,
+      with_vector: false,
+    });
+    return { hits: points.map((p) => normalizeHit(found.corpus, p, locale)), state: "ok" };
+  } catch (err) {
+    console.error("[kitab-search] passage failed:", err instanceof Error ? err.message : err);
     return { hits: [], state: isMissing(err) ? "ok" : "broken" };
   }
 }
@@ -436,23 +461,15 @@ Expanded query:`;
  *    research)
  *  - No throws: `state` tells "nothing matched" from "could not look"
  *  - Over-fetch (limit=10) per corpus, then threshold-filter, then take
- *    the top KITAB_TOP_K[corpus] survivors. This is the effective cap —
- *    `opts.limit` is retained for API stability but no longer drives
- *    result count.
+ *    the top KITAB_TOP_K[corpus] survivors.
  *
  * Used by the public `/kitab` page so any visitor can semantic-search
  * the corpus without needing a login.
  */
 export async function searchKitabBrowse(
   query: string,
-  opts: { corpora: KitabCorpus[]; limit: number; locale: "id" | "en" },
+  opts: { corpora: KitabCorpus[]; locale: "id" | "en" },
 ): Promise<KitabSearch> {
-  // `opts.limit` is kept for backwards compatibility with the public
-  // `/kitab` page caller but no longer drives the cap — per-corpus
-  // top-K + threshold IS the cap now. Reference it to keep linters
-  // quiet and document the deprecation in one place.
-  void opts.limit;
-
   if (!query.trim() || opts.corpora.length === 0) return { hits: [], state: "ok" };
 
   const openai = getOpenai();
@@ -532,7 +549,8 @@ async function queryCorpus(
     const results = await qdrant.search(COLLECTION_NAMES[corpus], {
       vector,
       limit,
-      with_payload: true,
+      // The whole commentary on an ayah is up to 50,000 characters, five times over: read when it is opened.
+      with_payload: corpus === "tafsir" ? { exclude: ["ayah_text_en"] } : true,
     });
     return results.map((r) => normalizeHit(corpus, r, locale));
   } catch (err) {
@@ -548,11 +566,16 @@ async function queryCorpus(
 }
 
 type QdrantHit = {
+  id?: string | number;
   score?: number;
   payload?: Record<string, unknown> | null;
 };
 
-function normalizeHit(
+function normalizeHit(corpus: KitabCorpus, hit: QdrantHit, locale: "id" | "en"): KitabHit {
+  return { ...(typeof hit.id === "number" ? { id: hit.id } : {}), ...passageOf(corpus, hit, locale) };
+}
+
+function passageOf(
   corpus: KitabCorpus,
   hit: QdrantHit,
   locale: "id" | "en",

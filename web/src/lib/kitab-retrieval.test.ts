@@ -46,6 +46,9 @@ const server = createServer(async (req: IncomingMessage, res) => {
       status: "ok",
     });
   }
+  if (/\/points(\?|$)/.test(req.url ?? "") && Array.isArray(body.ids)) {
+    return send(200, { result: body.ids.flatMap((id: number) => (points[id] ? [{ id, payload: points[id] }] : [])), status: "ok" });
+  }
   if (req.url?.includes("/points/search")) {
     return send(200, { result: points.map((payload, id) => ({ id, version: 1, score: 0.6, payload })), status: "ok" });
   }
@@ -87,7 +90,7 @@ beforeEach(() => {
 
 const citations = (r: { hits: Array<{ citation: string }> }) => r.hits.map((h) => h.citation);
 const search = (corpora: Parameters<typeof lib.searchKitabBrowse>[1]["corpora"]) =>
-  lib.searchKitabBrowse("sabar", { corpora, limit: 20, locale: "id" });
+  lib.searchKitabBrowse("sabar", { corpora, locale: "id" });
 
 describe("a passage by its number", () => {
   it("brings that hadith, and pays for nothing", async () => {
@@ -111,6 +114,32 @@ describe("a passage by its number", () => {
     expect(await lib.lookupReference({ corpus: "bukhari", number: 99999 }, "id")).toEqual({ hits: [], state: "ok" });
     down.add("bukhari");
     expect(await lib.lookupReference({ corpus: "bukhari", number: 1469 }, "id")).toEqual({ hits: [], state: "broken" });
+  });
+});
+
+describe("a passage by its key", () => {
+  it("brings exactly that one, with its key, and pays for nothing", async () => {
+    const { hits, state } = await lib.getPassage("muslim-1", "id");
+    expect(state).toBe("ok");
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).toMatchObject({ corpus: "muslim", id: 1, citation: "Sahih Muslim 2564a", translation: "Janganlah saling mendengki" });
+    expect(paid.calls).toBe(0);
+  });
+
+  it("finds nothing under a key that makes no sense or is not there", async () => {
+    for (const key of ["", "muslim", "muslim-99", "nobody-1", "constructor-1", "muslim-1 or 1", "../muslim-1"]) {
+      expect(await lib.getPassage(key, "id"), key).toEqual({ hits: [], state: "ok" });
+    }
+  });
+
+  it("says when the database does not answer", async () => {
+    down.add("muslim");
+    expect(await lib.getPassage("muslim-1", "id")).toEqual({ hits: [], state: "broken" });
+  });
+
+  it("every answer of a search can be opened again", async () => {
+    const { hits } = await search(["muslim"]);
+    for (const h of hits) expect((await lib.getPassage(`${h.corpus}-${h.id}`, "id")).hits[0].citation).toBe(h.citation);
   });
 });
 

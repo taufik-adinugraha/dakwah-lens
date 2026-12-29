@@ -1,0 +1,300 @@
+{
+ "page": "kitab",
+ "path": "/kitab",
+ "props": {
+  "query": "Sahih Muslim 223",
+  "here": "/kitab?q=Sahih+Muslim+223",
+  "shelf": [
+   {
+    "corpus": "quran",
+    "count": 6236,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.96,
+    "on": true
+   },
+   {
+    "corpus": "bukhari",
+    "count": 7554,
+    "language": "en",
+    "leather": "#57297a",
+    "thick": 0.98,
+    "on": true
+   },
+   {
+    "corpus": "muslim",
+    "count": 7218,
+    "language": "id",
+    "leather": "#3f4d17",
+    "thick": 0.98,
+    "on": true
+   },
+   {
+    "corpus": "riyad",
+    "count": 1896,
+    "language": "en",
+    "leather": "#7d1f2d",
+    "thick": 0.81,
+    "on": true
+   },
+   {
+    "corpus": "bulugh",
+    "count": 1767,
+    "language": "en",
+    "leather": "#80420f",
+    "thick": 0.8,
+    "on": true
+   },
+   {
+    "corpus": "tafsir",
+    "count": 11843,
+    "language": "en",
+    "leather": "#6d1b52",
+    "thick": 1.04,
+    "on": true
+   },
+   {
+    "corpus": "bn",
+    "count": 2529,
+    "language": "ar",
+    "leather": "#17407f",
+    "thick": 0.85,
+    "on": true
+   },
+   {
+    "corpus": "umm",
+    "count": 1332,
+    "language": "ar",
+    "leather": "#0c5b6d",
+    "thick": 0.77,
+    "on": true
+   },
+   {
+    "corpus": "fs",
+    "count": 866,
+    "language": "ar",
+    "leather": "#7d1f2d",
+    "thick": 0.71,
+    "on": true
+   },
+   {
+    "corpus": "hs",
+    "count": 747,
+    "language": "ar",
+    "leather": "#80420f",
+    "thick": 0.69,
+    "on": true
+   },
+   {
+    "corpus": "sirah",
+    "count": 228,
+    "language": "ar",
+    "leather": "#6d1b52",
+    "thick": 0.55,
+    "on": true
+   },
+   {
+    "corpus": "fqarib",
+    "count": 183,
+    "language": "id",
+    "leather": "#17407f",
+    "thick": 0.52,
+    "on": true
+   },
+   {
+    "corpus": "fmuin",
+    "count": 112,
+    "language": "ar",
+    "leather": "#0c5b6d",
+    "thick": 0.46,
+    "on": true
+   },
+   {
+    "corpus": "adab",
+    "count": 97,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.44,
+    "on": true
+   },
+   {
+    "corpus": "syamail",
+    "count": 74,
+    "language": "id",
+    "leather": "#57297a",
+    "thick": 0.41,
+    "on": true
+   },
+   {
+    "corpus": "nashaih",
+    "count": 34,
+    "language": "id",
+    "leather": "#3f4d17",
+    "thick": 0.31,
+    "on": true
+   },
+   {
+    "corpus": "bidayat",
+    "count": 28,
+    "language": "id",
+    "leather": "#17407f",
+    "thick": 0.28,
+    "on": true
+   },
+   {
+    "corpus": "aqidah",
+    "count": 12,
+    "language": "id",
+    "leather": "#0c5b6d",
+    "thick": 0.18,
+    "on": true
+   },
+   {
+    "corpus": "ts3",
+    "count": 3,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.01,
+    "on": true
+   }
+  ],
+  "answer": {
+   "state": "ok",
+   "passages": [
+    {
+     "key": "muslim-1000",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 223",
+     "arabic": "حَدَّثَنَا إِسْحَاقُ بْنُ مَنْصُورٍ، حَدَّثَنَا حَبَّانُ بْنُ هِلاَلٍ، حَدَّثَنَا أَبَانٌ، حَدَّثَنَا يَحْيَى، أَنَّ زَيْدًا، حَدَّثَهُ أَنَّ أَبَا سَلاَّمٍ حَدَّثَهُ عَنْ أَبِي مَالِكٍ الأَشْعَرِيِّ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ الطُّهُورُ شَطْرُ الإِيمَانِ وَالْحَمْدُ لِلَّهِ تَمْلأُ الْمِيزَانَ ‏.‏ وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلآنِ - أَوْ تَمْلأُ - مَا بَيْنَ السَّمَوَاتِ وَالأَرْضِ وَالصَّلاَةُ نُورٌ وَالصَّدَقَةُ بُرْهَانٌ وَالصَّبْرُ ضِيَاءٌ وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ كُلُّ النَّاسِ يَغْدُو فَبَائِعٌ نَفْسَهُ فَمُعْتِقُهَا أَوْ مُوبِقُهَا ‏\"‏ ‏.‏",
+     "translation": "Telah menceritakan kepada kami Ishaq bin Manshur, telah menceritakan kepada kami Habban bin Hilal, telah menceritakan kepada kami Aban, telah menceritakan kepada kami Yahya, bahwasanya Zaid menceritakan kepadanya, bahwa Abu Sallam menceritakan kepadanya dari Abu Malik al-Asy'ari, ia berkata: Rasulullah ﷺ bersabda, “Bersuci itu setengah dari iman. Alhamdulillah memenuhi timbangan. Subhanallah dan alhamdulillah memenuhi (apa) antara langit dan bumi. Salat itu cahaya, sedekah itu bukti, sabar itu cahaya terang, dan al-Qur'an itu hujjah untukmu atau melawanmu. Setiap manusia berangkat di pagi hari sebagai penjual diri—ada yang memerdekakan dirinya, dan ada yang membinasakannya.”",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+223",
+     "saved": false
+    }
+   ],
+   "low": false,
+   "asked": "number",
+   "bulugh": false
+  },
+  "doa": {
+   "total": 321,
+   "topics": [
+    {
+     "slug": "perlindungan",
+     "name": "Doa Perlindungan",
+     "short": "Perlindungan",
+     "lead": "memohon perlindungan Allah dari keburukan",
+     "count": 69
+    },
+    {
+     "slug": "ampunan",
+     "name": "Doa Minta Ampunan",
+     "short": "Minta ampunan",
+     "lead": "memohon ampunan Allah atas dosa",
+     "count": 66
+    },
+    {
+     "slug": "tobat",
+     "name": "Doa Taubat",
+     "short": "Taubat",
+     "lead": "kembali kepada Allah setelah berbuat dosa",
+     "count": 52
+    },
+    {
+     "slug": "hidayah",
+     "name": "Doa Minta Hidayah",
+     "short": "Minta hidayah",
+     "lead": "memohon petunjuk dan keteguhan di jalan yang lurus",
+     "count": 24
+    },
+    {
+     "slug": "syukur",
+     "name": "Doa Syukur",
+     "short": "Syukur",
+     "lead": "mensyukuri nikmat yang Allah berikan",
+     "count": 21
+    },
+    {
+     "slug": "rezeki",
+     "name": "Doa Minta Rezeki",
+     "short": "Minta rezeki",
+     "lead": "memohon rezeki yang halal dan berkah",
+     "count": 21
+    },
+    {
+     "slug": "wafat-kubur",
+     "name": "Doa untuk Orang Meninggal",
+     "short": "Orang meninggal",
+     "lead": "mendoakan yang telah wafat",
+     "count": 20
+    },
+    {
+     "slug": "waktu-sulit",
+     "name": "Doa Saat Susah",
+     "short": "Saat susah",
+     "lead": "memohon jalan keluar saat hidup terasa berat",
+     "count": 18
+    },
+    {
+     "slug": "fitnah",
+     "name": "Doa Terhindar dari Fitnah",
+     "short": "Terhindar fitnah",
+     "lead": "memohon dijauhkan dari fitnah dan ujian",
+     "count": 14
+    },
+    {
+     "slug": "sabar",
+     "name": "Doa Minta Kesabaran",
+     "short": "Minta kesabaran",
+     "lead": "memohon kesabaran dalam menghadapi ujian",
+     "count": 13
+    },
+    {
+     "slug": "sakit-syifa",
+     "name": "Doa untuk Orang Sakit",
+     "short": "Orang sakit",
+     "lead": "memohon kesembuhan bagi yang sakit",
+     "count": 13
+    },
+    {
+     "slug": "pagi-petang",
+     "name": "Dzikir Pagi dan Petang",
+     "short": "Dzikir pagi & petang",
+     "lead": "dibaca di pagi dan sore hari",
+     "count": 11
+    },
+    {
+     "slug": "safar",
+     "name": "Doa Safar dan Naik Kendaraan",
+     "short": "Safar & kendaraan",
+     "lead": "dibaca ketika bepergian",
+     "count": 9
+    },
+    {
+     "slug": "keluarga-anak",
+     "name": "Doa untuk Anak dan Keluarga",
+     "short": "Anak & keluarga",
+     "lead": "mendoakan keluarga dan keturunan",
+     "count": 6
+    },
+    {
+     "slug": "ilmu",
+     "name": "Doa Menuntut Ilmu",
+     "short": "Menuntut ilmu",
+     "lead": "memohon ilmu yang bermanfaat",
+     "count": 6
+    },
+    {
+     "slug": "hutang",
+     "name": "Doa Lunas Hutang",
+     "short": "Lunas hutang",
+     "lead": "memohon dilunaskan dari beban hutang",
+     "count": 4
+    }
+   ]
+  },
+  "signedIn": false
+ }
+}
