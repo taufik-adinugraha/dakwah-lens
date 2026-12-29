@@ -1,0 +1,100 @@
+name: Design branch check
+
+# The new look is built on the branch `desain-langit` and stays there until the
+# operator decides. This run only tests that the branch lints, passes its tests
+# and builds. It deploys nothing and uses no secrets; the deploy workflows start
+# on `main` alone. Remove this file when the branch is merged.
+on:
+  push:
+    branches: [desain-langit]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The steps of the `verify` job in deploy.yml. Each step runs even when the one
+  # before it failed, so one run shows every fault.
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install
+        id: install
+        run: npm ci --prefer-offline --no-audit
+
+      - name: Lint
+        run: npx eslint .
+
+      - name: Test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm test
+
+      # `next build` stops at the first type error; this lists them all.
+      - name: Typecheck (all errors at once)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npx next typegen && npx tsc --noEmit -p .
+
+      - name: Build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build
+
+  # The steps of the `verify` job in deploy-belajar.yml. Its image and browser
+  # jobs can be run on this branch by hand (`workflow_dispatch`); they ship
+  # nothing outside `main`.
+  belajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: belajar
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: belajar/package-lock.json
+
+      - name: Install
+        id: install
+        run: npm ci --no-audit --no-fund
+
+      - name: Design-token parity with web/
+        run: node scripts/check-token-parity.mjs
+
+      - name: Lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npx eslint .
+
+      - name: Test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm test
+
+      - name: Pipeline inputs are covered by the gate
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node scripts/check-pipeline-inputs.mjs
+
+      - name: Typecheck (all errors at once)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npx next typegen && npx tsc --noEmit -p .
+
+      - name: Build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: npm run build

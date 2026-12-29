@@ -1,6 +1,6 @@
 {
   "page": "login",
   "path": "/login",
-  "visitor": { "email": "siti@contoh.id", "name": "Siti", "role": "user" },
+  "visitor": { "email": "aisyah@contoh.id", "name": "Aisyah", "role": "user" },
   "props": { "signedIn": true }
 }
