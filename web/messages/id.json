@@ -1929,7 +1929,9 @@
     "stories_none": "Tidak ada yang nadanya {tone} di antara pilihan ini.",
     "more": "Tampilkan lebih banyak",
     "failed": "Daftarnya belum bisa dibuka. Coba lagi.",
-    "to_radar": "Kembali ke Radar"
+    "to_radar": "Kembali ke Radar",
+    "word_articles": "berita",
+    "word_videos": "video"
   },
   "Reading": {
     "contents": "Isi bacaan",

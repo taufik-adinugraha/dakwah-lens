@@ -1929,7 +1929,9 @@
     "stories_none": "None of these has a {tone} tone.",
     "more": "Show more",
     "failed": "The list can't be opened right now. Try again.",
-    "to_radar": "Back to Radar"
+    "to_radar": "Back to Radar",
+    "word_articles": "articles",
+    "word_videos": "videos"
   },
   "Reading": {
     "contents": "Contents",
