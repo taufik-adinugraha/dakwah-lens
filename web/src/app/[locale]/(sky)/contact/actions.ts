@@ -53,6 +53,14 @@ export type ContactResult =
   | { ok: true }
   | { ok: false; error: string };
 
+/** The same for a form that is sent without JavaScript: the page comes back with the answer in it. */
+export async function sendContactForm(
+  _before: ContactResult | null,
+  formData: FormData,
+): Promise<ContactResult> {
+  return sendContactMessage(formData);
+}
+
 export async function sendContactMessage(
   formData: FormData,
 ): Promise<ContactResult> {

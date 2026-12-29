@@ -1,0 +1,327 @@
+/* Kontak: a letter written on the sheet itself; once it is sent it folds into a paper plane and flies */
+@keyframes contact-sampai {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+:where([data-halaman="contact"]) {
+  main > section {
+    text-align: center;
+  }
+  #awal {
+    min-height: 100svh;
+    padding: clamp(88px, 12svh, 122px) var(--m) 150px;
+  }
+  #judul {
+    font-size: clamp(30px, 3.6vw, 52px);
+    line-height: 1.2;
+    text-shadow: var(--teduh);
+    text-wrap: balance;
+  }
+  .jeda {
+    height: 16svh;
+  }
+  .meja {
+    position: relative;
+    width: min(720px, 100%);
+    margin: 26px auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .meja > * {
+    grid-area: 1/1;
+  }
+  .surat {
+    position: relative;
+    --g: 42px;
+    padding: 46px 58px 38px 92px;
+    text-align: left;
+    color: #2b1708;
+    background:
+      linear-gradient(90deg, transparent 66px, rgb(196 84 62/0.42) 66px 67.5px, transparent 67.5px),
+      linear-gradient(100deg, #f7ecd0, #fff8e4 38%, #f6e8c6);
+    border-radius: 3px 5px 4px 6px;
+    box-shadow:
+      0 34px 44px -20px rgb(2 12 44/0.62),
+      0 2px 0 #fffdf2 inset;
+    rotate: -1.1deg;
+    transition: opacity 0.25s;
+  }
+  .surat.pergi {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .isian {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 1.5px solid rgb(74 104 150/0.62);
+    min-height: 52px;
+  }
+  .isian label {
+    flex: none;
+    font-size: 17px;
+    color: #6b3a06;
+  }
+  .isian small {
+    font-size: 0.86em;
+    color: #75552c;
+  }
+  .isian :is(input, textarea) {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    background: none;
+    color: #10234f;
+    font: var(--wj) 23px/1.3 var(--judul);
+    height: 51px;
+    padding: 0 6px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+  }
+  .isian:focus-within {
+    border-bottom-color: #0d3f95;
+    box-shadow: 0 1.5px 0 #0d3f95;
+  }
+  .isian:focus-within label {
+    color: #0d3f95;
+    font-weight: var(--wk);
+  }
+  .panjang {
+    display: block;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding-top: 14px;
+  }
+  .panjang label {
+    display: block;
+  }
+  .isian textarea {
+    display: block;
+    height: calc(var(--g) * 5);
+    line-height: var(--g);
+    padding: 0 6px;
+    resize: none;
+    background: repeating-linear-gradient(
+      transparent 0 calc(var(--g) - 1.5px),
+      rgb(74 104 150/0.5) calc(var(--g) - 1.5px) var(--g)
+    );
+    background-attachment: local;
+  }
+  .isian textarea:focus {
+    background-image: repeating-linear-gradient(
+      transparent 0 calc(var(--g) - 1.5px),
+      #3b67ad calc(var(--g) - 1.5px) var(--g)
+    );
+  }
+  .isian ::placeholder {
+    color: #6d6a66;
+    opacity: 1;
+    font-family: var(--huruf);
+    font-size: 18px;
+  }
+  .surat .cap {
+    position: absolute;
+    right: 30px;
+    top: 16px;
+    width: 128px;
+    height: 128px;
+    fill: none;
+    stroke: #a5301f;
+    stroke-width: 2.6;
+    rotate: 13deg;
+    opacity: 0.88;
+    mix-blend-mode: multiply;
+  }
+  .cap text {
+    stroke: none;
+    fill: #a5301f;
+  }
+  .cap .k {
+    font: 700 14.5px/1 var(--huruf);
+  }
+  .cap .n {
+    font: 400 62px/1 var(--judul);
+  }
+  #name,
+  #email {
+    padding-right: 150px;
+  }
+  .salah {
+    min-height: 26px;
+    margin-top: 10px;
+    color: #9b1c10;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .surat .tombol {
+    margin-top: 6px;
+    min-width: 172px;
+  }
+  .terbang {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .terbang svg {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 100vw;
+    height: 100%;
+    margin-left: -50vw;
+    overflow: visible;
+  }
+  .terbang[hidden],
+  .sampai[hidden] {
+    display: none;
+  }
+  .pesawat polygon {
+    stroke: rgb(150 118 66/0.4);
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+  .ekor-t {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-dasharray: 2 13;
+    filter: drop-shadow(0 0 5px rgb(170 214 255/0.95));
+  }
+  .sampai {
+    align-self: center;
+    outline: none;
+    animation: contact-sampai 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .sampai p {
+    max-width: 30em;
+    margin: 14px auto 0;
+    font-size: 18px;
+    line-height: 1.55;
+    text-shadow: var(--teduh);
+    text-wrap: balance;
+  }
+  .sampai .tombol {
+    margin-top: 12px;
+  }
+  .sampai h2 {
+    text-shadow: var(--teduh);
+  }
+  .lagi {
+    margin-top: 18px;
+    min-height: 46px;
+    padding: 0 18px;
+    color: var(--tinta);
+    font-size: 17px;
+    text-shadow: var(--teduh);
+    cursor: pointer;
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.3em;
+  }
+  .kirim-k {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    margin-top: 6px;
+  }
+  .surat .kirim-k .tombol {
+    margin: 0;
+    flex: none;
+  }
+  .janji {
+    font-size: 16px;
+    line-height: 1.4;
+    color: #66400f;
+    text-wrap: balance;
+  }
+  .janji a {
+    color: inherit;
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.25em;
+  }
+  @media (max-width: 759px) {
+    #awal {
+      padding-bottom: 120px;
+    }
+    .meja {
+      margin-top: 46px;
+    }
+    .surat {
+      padding: 40px 18px 28px 40px;
+      --g: 38px;
+      background:
+        linear-gradient(90deg, transparent 26px, rgb(196 84 62/0.42) 26px 27.5px, transparent 27.5px),
+        linear-gradient(100deg, #f7ecd0, #fff8e4 38%, #f6e8c6);
+    }
+    .isian {
+      display: block;
+      padding-top: 10px;
+    }
+    .isian label {
+      display: block;
+      font-size: 16px;
+    }
+    .isian :is(input, textarea) {
+      font-size: 20px;
+      height: 44px;
+    }
+    .isian textarea {
+      height: calc(var(--g) * 5);
+    }
+    .surat .cap {
+      width: 98px;
+      height: 98px;
+      right: 10px;
+      top: 12px;
+    }
+    #name {
+      padding-right: 104px;
+    }
+    #email {
+      padding-right: 6px;
+    }
+    .surat .tombol {
+      width: 100%;
+    }
+    .kirim-k {
+      display: block;
+    }
+    .janji {
+      margin-top: 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sampai {
+      animation: none;
+    }
+  }
+
+  .sambut {
+    max-width: 34em;
+    margin: 14px auto 0;
+    font-size: 18px;
+    line-height: 1.5;
+    text-shadow: var(--teduh);
+    text-wrap: balance;
+  }
+  .jebak {
+    position: absolute;
+    left: -9999px;
+    width: 0;
+    height: 0;
+    opacity: 0;
+  }
+  .surat .tombol[aria-disabled] {
+    cursor: progress;
+  }
+  .sampai h2 {
+    text-wrap: balance;
+  }
+}

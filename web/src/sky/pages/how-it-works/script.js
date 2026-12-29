@@ -270,7 +270,7 @@ function sungai(W, f) {
     taruh("all", 0.3, c);
     taruh("outside", tegak ? 0.59 : 0.53, tegak ? C - 62 : a + T + up * 0.74 + 40);
     taruh("within", 0.475, a + D / 2);
-    taruh("rest", tegak ? 0.632 : 0.74, tegak ? a + N / 2 - up * 0.24 : a - up * 0.74 - 48);
+    taruh("rest", tegak ? 0.632 : 0.74, tegak ? a + N / 2 - up * 0.1 : a - up * 0.74 - 48);
     taruh("chosen", tegak ? 0.685 : 0.655, tegak ? C - 70 : cl + L / 2 + 44);
     br.forEach((b, i) => {
       b.style.left = (tegak ? sela(i) : P * tb) + "px";

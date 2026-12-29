@@ -178,7 +178,7 @@ describe("a request that got no answer", () => {
 
   it.each([
     "src/components/LoginForm.tsx",
-    routeFile("contact/ContactForm.tsx"),
+    "src/sky/pages/contact/Letter.tsx",
     routeFile("login/reset/ResetPasswordForm.tsx"),
     routeFile("m/[id]/CommentForm.tsx"),
   ])("%s catches it", (file) => {
