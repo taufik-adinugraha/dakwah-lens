@@ -23,8 +23,9 @@ const code = (path: string) => readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\
 describe("colours", () => {
   it("no component writes a colour of its own", () => {
     // The share cards are pictures drawn on the server, in the day's light (lib/og, checked in og.test.ts).
+    // The front page has the main site's sky and colours (src/sky), and paints glass, light and leaves.
     const own = files
-      .filter((f) => !f.includes("/lib/og/"))
+      .filter((f) => !/\/(lib\/og|sky|components\/front)\//.test(f))
       .flatMap((f) => [...code(f).matchAll(/#[0-9a-f]{6}\b|\brgba?\(\s*\d+[^)]*\)|\b(?:bg|text|border)-(?:gray|slate|zinc|stone|green|emerald|red|amber|yellow|blue)-\d+/gi)].map((m) => `${relative(SRC, f)}: ${m[0]}`));
     // A shadow is a darkness, not a colour of the palette.
     expect(own.filter((o) => !/rgb\(2[ _]8[ _](?:34|40)/.test(o))).toEqual([]);

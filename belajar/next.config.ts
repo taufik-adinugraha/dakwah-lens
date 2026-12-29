@@ -115,6 +115,8 @@ const nextConfig: NextConfig = {
       // out of search engines, now that the module is public (docs/belajar-plan.md L42). The pages' own
       // rule, and the share cards', is src/proxy.ts (lib/indexing.ts); the proxy does not run on /api.
       { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
+      // The front page's pictures (public/langit): a changed one gets a new name, as on the main site.
+      { source: "/langit/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=604800" }] },
     ];
   },
 };

@@ -11,28 +11,30 @@ import { SkyClock } from "@/components/SkyClock";
 import { VisitCount } from "@/components/visits/VisitCount";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { layoutRobots } from "@/lib/indexing";
 import { LIGHT_SCRIPT } from "@/lib/light";
 import { mainSiteHref } from "@/lib/mainSite";
+import { moduleMetadata, TEXT_SIZE_SCRIPT } from "@/lib/moduleMetadata";
 import { creditsHref } from "@/lib/routes";
 
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
+/* The root layout of every page but the front page, which has the moving sky and a layout of its own
+ * (app/(front)/[locale]/layout.tsx). */
+
 /**
  * Before the first paint: the light of the sky (src/lib/light.ts), and the learner's text size
  * ("Ukuran huruf"), so statically rendered pages never flash in the wrong light or at the wrong size.
- * The size's key and values must match src/hooks/useTextSize.ts.
  */
-const PRE_PAINT = `${LIGHT_SCRIPT}(function(){try{var d=document.documentElement,s=localStorage.getItem("belajar:v1:text-size");if(s==="besar"||s==="sangat-besar")d.dataset.textSize=s}catch(e){}})();`;
+const PRE_PAINT = `${LIGHT_SCRIPT}${TEXT_SIZE_SCRIPT}`;
 
 /**
- * Ilmu Waris namespaces (messages/waris/*.json, merged in i18n/request.ts). Kept out of the
- * module-wide client provider: about 60 KB that no other page reads. The calculator and the
- * report pages wrap their client trees in their own provider with exactly what those trees read;
- * "Track" is read on the server only.
+ * Kept out of the module-wide client provider. Ilmu Waris (messages/waris/*.json, merged in
+ * i18n/request.ts) is about 60 KB that no other page reads: the calculator and the report pages wrap their
+ * client trees in their own provider with exactly what those trees read; "Track" is read on the server
+ * only. "Front" and "Sky" are the front page's.
  */
-const WARIS_NAMESPACES: ReadonlySet<string> = new Set(["Q", "Exit", "Report", "Track"]);
+const NOT_FOR_LESSONS: ReadonlySet<string> = new Set(["Q", "Exit", "Report", "Track", "Front", "Sky"]);
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -41,27 +43,7 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "App" });
-  // Icons: src/app/favicon.ico and src/app/apple-icon.png (Next file convention, so the basePath
-  // is in their links: /belajar/favicon.ico), byte copies of the main site's set
-  // (web/public/favicon_io; web/src/app carries the same two files) — operator, 2026-10-10: the
-  // module wears the Dakwah-Lens brand. Before them a tab showed the main favicon only through the
-  // browser's /favicon.ico guess, and a phone's home screen got no icon. The main site's PWA
-  // manifest is not linked: it describes the main app, not this module.
-  //
-  // robots: the module is public (lib/flags.ts) and the Indonesian pages are indexable, so they carry
-  // no robots tag at all; the English ones (not yet a complete version, src/i18n/routing.ts
-  // INDEXED_LOCALES) and every page of a module that is not public carry `noindex, follow`. A page
-  // that must stay out of the index in a locale that is indexed says so itself (waris, the Kosakata
-  // flow pages), or the proxy does, per request (lib/indexing.ts; src/proxy.ts). Never blocked in
-  // robots.txt: Google cannot see a noindex on a page it may not fetch.
-  return {
-    metadataBase: new URL("https://dakwah-lens.id"),
-    title: { default: t("name"), template: t("title_template") },
-    description: t("description"),
-    robots: layoutRobots(locale),
-  };
+  return moduleMetadata((await params).locale);
 }
 
 export default async function LocaleLayout({
@@ -75,7 +57,7 @@ export default async function LocaleLayout({
   const tf = await getTranslations("Footer");
   const tw = await getTranslations("Track");
   const all = await getMessages();
-  const clientMessages = Object.fromEntries(Object.entries(all).filter(([ns]) => !WARIS_NAMESPACES.has(ns)));
+  const clientMessages = Object.fromEntries(Object.entries(all).filter(([ns]) => !NOT_FOR_LESSONS.has(ns)));
 
   // suppressHydrationWarning: the pre-paint script sets data-cahaya and
   // data-text-size on <html> before React hydrates.

@@ -1,6 +1,7 @@
 import { ChevronRight } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
+import { hubHref } from "@/lib/routes";
 
 export type Crumb = { label: string; href?: string };
 
@@ -31,7 +32,7 @@ export function Breadcrumb({
                 <ChevronRight aria-hidden className="h-5 w-5 shrink-0 text-ink-soft" />
               ) : null}
               {c.href && !current ? (
-                <Link href={c.href} className="link-text inline-flex min-h-11 items-center px-1">
+                <Link href={c.href} prefetch={c.href === hubHref() ? false : undefined} className="link-text inline-flex min-h-11 items-center px-1">
                   {c.label}
                 </Link>
               ) : (

@@ -96,7 +96,7 @@ describe("the end of a surah offers only a published one (useUpNext.ts)", () => 
 describe("every place that lists or links surahs reads the switch", () => {
   it("the pages that list or link surahs read it at request time", () => {
     for (const page of [
-      "src/app/[locale]/page.tsx",
+      "src/app/(front)/[locale]/page.tsx",
       "src/app/[locale]/quran/page.tsx",
       "src/app/[locale]/quran/kurikulum/page.tsx",
       "src/app/[locale]/quran/rumus/page.tsx",
@@ -130,6 +130,7 @@ describe("every place that lists or links surahs reads the switch", () => {
     const allowed = new Set([
       "src/lib/routes.ts", // the helpers themselves
       "src/app/[locale]/quran/page.tsx", // published surahs only; the others are "Segera hadir" cards
+      "src/components/front/data.ts", // the front page's stars: its page hands in a published surah only
       "src/lib/curriculumOutline.ts", // the curriculum page's lessons: a written ayah of a published surah; the others plain text
       "src/lib/rumusSheet.ts", // the cheat sheet's example links: only a step whose lesson lessonLink() gives a page (a published surah)
       "src/lib/sitemap-paths.ts", // the sitemap's lessons: each address is asked lib/indexing.ts noindexReason, which says no to an unpublished surah
@@ -161,9 +162,8 @@ describe("every place that lists or links surahs reads the switch", () => {
     expect(id.Guided.end_repeat).toBe("Ulangi {surah}");
     for (const msgs of [id, en]) {
       expect(msgs.Guided.end_soon).toContain("{surah}");
-      // The hub card's two notes are pills (StatusPill, 2026-10-14): a label and the names.
-      expect(msgs.Hub.status_available).toBeTruthy();
-      expect(msgs.Hub.status_coming).toBe(msgs.Quran.coming_soon);
+      // The front page names the hidden surahs under the same words.
+      expect(msgs.Front.coming).toBe(msgs.Quran.coming_soon);
     }
     const card = read("src/components/autoplay/SurahEndCard.tsx");
     for (const m of ['data-autoplay="end-soon"', 'data-autoplay="end-next"', 'data-autoplay="end-repeat"']) {

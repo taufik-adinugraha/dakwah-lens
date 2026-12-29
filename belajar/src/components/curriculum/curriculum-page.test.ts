@@ -443,7 +443,8 @@ describe("metadata: as the track page does it", () => {
       // rest: lib/indexing.ts layoutRobots): the page sets none of its own.
       expect(meta.robots).toBeUndefined();
     }
-    expect(read("src/app/[locale]/layout.tsx")).toContain("robots: layoutRobots(locale)");
+    expect(read("src/lib/moduleMetadata.ts")).toContain("robots: layoutRobots(locale)");
+    expect(read("src/app/[locale]/layout.tsx")).toContain("return moduleMetadata(");
     // Its card is drawn by a route in the page's own folder, as the track's.
     expect(existsSync(join(BELAJAR, "src/app/[locale]/quran/kurikulum/og/route.ts"))).toBe(true);
     expect(read("src/app/[locale]/quran/kurikulum/og/route.ts")).toContain("cardResponse(curriculumCard(t))");

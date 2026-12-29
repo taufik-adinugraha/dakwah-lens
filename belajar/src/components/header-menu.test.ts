@@ -30,8 +30,8 @@ const at = vi.hoisted(() => ({ locale: "id" as "id" | "en", pathname: "/" }));
 // usePathname gives, without the locale.
 vi.mock("@/i18n/navigation", () => ({
   usePathname: () => at.pathname,
-  Link: ({ href, children, ...rest }: { href: unknown; children?: ReactNode }) =>
-    createElement("a", { ...rest, href: `/belajar/${at.locale}${href === "/" ? "" : String(href)}` }, children),
+  Link: ({ href, children, prefetch, ...rest }: { href: unknown; children?: ReactNode; prefetch?: boolean }) =>
+    createElement("a", { ...rest, "data-prefetch": prefetch, href: `/belajar/${at.locale}${href === "/" ? "" : String(href)}` }, children),
 }));
 
 const BELAJAR = fileURLToPath(new URL("../../", import.meta.url));

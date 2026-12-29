@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { createElement, type ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 
-import { generateMetadata as hub } from "@/app/[locale]/page";
+import { generateMetadata as hub } from "@/app/(front)/[locale]/page";
 import { generateMetadata as konsepIndex } from "@/app/[locale]/konsep/page";
 import { generateMetadata as konsep } from "@/app/[locale]/konsep/[id]/page";
 import { generateMetadata as lexeme } from "@/app/[locale]/kosakata/[id]/page";

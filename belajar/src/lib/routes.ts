@@ -37,7 +37,8 @@ export const SURAH_AYAT: Readonly<Record<(typeof SURAH_SLUGS)[number], number>> 
   "an-nas": 6,
 };
 
-/** The hub: /belajar/{locale} */
+/** The hub, the front page: /belajar/{locale}. It has a root layout of its own (app/(front)), so every link to
+ *  it carries prefetch={false}: a lesson must not fetch the sky's styles and fonts beforehand. */
 export const hubHref = () => "/";
 
 /** The Qur'an track's landing page (surah list). */

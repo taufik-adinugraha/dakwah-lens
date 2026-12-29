@@ -100,6 +100,7 @@ export function HeaderControls({ locale }: { locale: string }) {
                     tracks (operator, 2026-10-17). */}
                 <Link
                   href={hubHref()}
+                  prefetch={false}
                   onClick={leave}
                   aria-current={current(hubHref())}
                   data-header-menu-home=""
