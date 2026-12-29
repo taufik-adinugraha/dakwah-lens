@@ -112,6 +112,12 @@
     text-shadow: var(--teduh);
   }
 }
+/* Without a script the sky is a still one, light at its lower edge, and the texts can't take their colour from it. */
+:where(html):not(.hidup) .keadaan {
+  --teduh:
+    0 0 14px rgb(4 20 68 / 0.85), 0 0 8px rgb(4 20 68 / 0.85), 0 0 4px rgb(4 20 68 / 0.9),
+    0 1px 2px rgb(4 20 68 / 0.8);
+}
 @media (max-width: 759px) {
   #awal.sepi {
     min-height: max(94svh, 600px);
@@ -315,4 +321,102 @@
       opacity: 1;
     }
   }
+}
+
+/* The kite of an address nobody has a page for (pages/lost): it flies over the whole first screen, the words stand low.
+   Without a script it stands still above them. */
+.layangan {
+  width: auto;
+  height: clamp(190px, 38svh, 360px);
+  margin-bottom: 14px;
+  overflow: visible;
+}
+.hidup .keadaan:has(> .layangan) {
+  position: relative;
+  justify-content: flex-end;
+  padding-bottom: clamp(70px, 11svh, 120px);
+
+  > :not(svg) {
+    position: relative;
+    z-index: 1;
+  }
+}
+.hidup .layangan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+#layang {
+  cursor: grab;
+  touch-action: none;
+  filter: drop-shadow(0 16px 14px rgb(2 12 50 / 0.34));
+}
+#layang.pegang {
+  cursor: grabbing;
+}
+#ekor {
+  filter: drop-shadow(0 6px 5px rgb(2 12 50 / 0.3));
+}
+@media (max-width: 759px) {
+  .hidup .keadaan:has(> .layangan) {
+    padding-bottom: 17svh;
+  }
+}
+
+/* The lantern that has gone out (a page that failed, pages/failed); it is lit when one tries again. */
+.lentera-s {
+  position: relative;
+  width: clamp(126px, 22svh, 190px);
+  margin: calc(clamp(76px, 10svh, 104px) * -1) 0 26px;
+  padding-top: clamp(120px, 22svh, 220px);
+  transform-origin: 50% 0;
+  animation: lentera-ayun 6.4s ease-in-out infinite alternate;
+
+  i {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 2.4px;
+    height: calc(clamp(120px, 22svh, 220px) + 5px);
+    margin-left: -1.2px;
+    background: linear-gradient(#ffe9b400, #ffe3a0 30%);
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: opacity 0.7s;
+  }
+  img + img {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    opacity: 0;
+  }
+  &.nyala img {
+    opacity: 0;
+  }
+  &.nyala img + img {
+    opacity: 1;
+    filter: drop-shadow(0 0 34px rgb(255 206 110 / 0.9));
+  }
+}
+@keyframes lentera-ayun {
+  from {
+    rotate: -2.2deg;
+  }
+  to {
+    rotate: 2.2deg;
+  }
+}
+.kode {
+  color: var(--h);
+  font-weight: var(--wk);
+  font-variant-numeric: lining-nums tabular-nums;
+  user-select: all;
+  -webkit-user-select: all;
 }

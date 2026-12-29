@@ -98,8 +98,8 @@ describe("a moved page", () => {
 
     it("marks Arabic as Arabic", async () => {
       const without = (await html()).replace(/<(\w+)[^>]* lang="ar"[^>]*>[\s\S]*?<\/\1>/g, "");
-      // The salawat and the salam signs stand in Indonesian sentences too.
-      expect(textOf(without).match(/[\u0600-\u06FF]+/g)).toBeNull();
+      // Letters only: the salawat, the star between two lines of a poem and a stray mark stand in Indonesian too.
+      expect(textOf(without).match(/[\u0620-\u06D3]+/g)).toBeNull();
     });
   });
 });
