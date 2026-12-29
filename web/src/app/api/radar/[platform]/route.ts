@@ -11,7 +11,7 @@ import { sourceQuery, storiesOf } from "@/sky/pages/radar-source/data";
  * when somebody wants more or chooses a tone. The same kept figures as the page (lib/radar-data.ts),
  * nothing about the reader.
  */
-export async function GET(request: NextRequest, { params }: RouteContext<"/api/radar/[platform]">) {
+export async function GET(request: NextRequest, { params }: { params: Promise<{ platform: string }> }) {
   const { platform } = await params;
   if (!Object.hasOwn(DRILLDOWN_CONFIGS, platform)) return NextResponse.json({ stories: [] }, { status: 404 });
   const { scope, region } = sourceQuery(platform, Object.fromEntries(request.nextUrl.searchParams));
