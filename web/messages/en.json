@@ -713,7 +713,8 @@
     "b_poster": "Poster for a campus notice board",
     "b_poster_picture": "View",
     "b_made": "Made on {date} WIB",
-    "b_topic_rest": "Mixed news"
+    "b_topic_rest": "Mixed news",
+    "b_flyers_count": "{count, plural, one {# flyer} other {# flyers}}"
   },
   "Youtube": {
     "page_title": "YouTube",

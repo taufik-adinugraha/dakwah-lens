@@ -243,24 +243,20 @@ function Whole(props: BriefingProps) {
             ))}
           </ul>
         )}
-        {(others.previous || others.next) && (
-          <p className="edisi">
-            {others.previous && (
-              <SkyLink href={others.previous.href} rel="prev">
-                {t("brief_nav_previous_edition")}, {others.previous.date}
-              </SkyLink>
-            )}
-            {others.next && (
-              <SkyLink href={others.next.href} rel="next">
-                {t("brief_nav_next_edition")}, {others.next.date}
-              </SkyLink>
-            )}
-          </p>
-        )}
-        <p>
+        <p className="deret-t">
           <SkyLink className="tombol" href="/briefings">
             {t("brief_nav_view_all")}
           </SkyLink>
+          {others.previous && (
+            <SkyLink className="tombol putih" href={others.previous.href} rel="prev">
+              {t("brief_nav_previous_edition")}, {others.previous.date}
+            </SkyLink>
+          )}
+          {others.next && (
+            <SkyLink className="tombol putih" href={others.next.href} rel="next">
+              {t("brief_nav_next_edition")}, {others.next.date}
+            </SkyLink>
+          )}
         </p>
       </Chapter>
 
@@ -492,7 +488,17 @@ function References({
   const alone = evidence
     .filter((e) => !references.some((ref) => ref.source === e.source))
     .map(
-      (e) => ({ ...e, grade: null, arabic: "", translation: "", language: "id", other: "", markdown: false }) as const,
+      (e) =>
+        ({
+          ...e,
+          grade: null,
+          arabic: "",
+          translation: "",
+          language: "id",
+          other: "",
+          markdown: false,
+          about: "",
+        }) as const,
     );
   const all = [...references, ...alone];
   if (!all.length) return null;
@@ -505,6 +511,7 @@ function References({
             <details name="rujukan">
               <summary>
                 <span lang="id">{shortSource(ref.source)}</span>
+                {ref.about && <small lang={ref.language}>{ref.about}</small>}
               </summary>
               <div>
                 {!!arabicTitle(ref.source)?.index && (
@@ -590,12 +597,19 @@ function Materials({
               <li>
                 <a href="#flyer" data-g="flyer">
                   <span>{t("hub_kind_flyer")}</span>
+                  <em>{t("b_flyers_count", { count: flyers.length })}</em>
                 </a>
               </li>
             )}
           </ul>
-          <p className="judul-b" id="judul-b" aria-hidden="true" />
         </div>
+      )}
+      {onLine.length > 0 && (
+        <p className="judul-b perlu-skrip" aria-live="polite" lang="id">
+          <SkyLink className="lanjut-t" id="judul-b" href={onLine[0].href}>
+            {onLine[0].title}
+          </SkyLink>
+        </p>
       )}
       {articles.length > 0 && (
         <ol className="artikel-b" lang="id">
@@ -662,7 +676,10 @@ function Materials({
       {(flyers.length > 0 || poster) && (
         <dialog className="lihat" id="lihat" aria-labelledby="l-judul">
           <div className="l-isi">
-            <img id="l-gb" width={1080} height={1080} alt="" />
+            <div className="l-gb">
+              <img id="l-gb" width={1080} height={1080} alt="" />
+              <p className="kertas" lang="id" aria-hidden="true" />
+            </div>
             <div className="l-ket">
               <h2 className="gelar" id="l-judul" />
               <p>

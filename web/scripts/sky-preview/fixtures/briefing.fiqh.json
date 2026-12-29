@@ -154,6 +154,7 @@
     "language": "id",
     "other": "Ibn 'Umar, through another chain of transmitters; reported Allah's Messenger (ﷺ) having said this:Every intoxicant is Khamr and every intoxicant is forbidden",
     "markdown": false,
+    "about": "",
     "note": "Sabda Nabi ﷺ bahwa setiap yang memabukkan adalah khamr dan setiap yang memabukkan adalah haram."
    },
    {
@@ -164,6 +165,7 @@
     "language": "id",
     "other": "",
     "markdown": true,
+    "about": "Had Minum Khamr atau yang Memabukkan",
     "note": "Catatan Fathul Qarib bahwa muntah dan bau khamr tidak cukup untuk menetapkan hadd, dilaporkan sebagai posisi kitab dalam madzhab Syafi'i."
    },
    {
@@ -174,6 +176,7 @@
     "language": "id",
     "other": "They ask you about wine and gambling. Say, \"In them is great sin and [yet, some] benefit for people. But their sin is greater than their benefit.\" And they ask you what they should spend. Say, \"The excess [beyond needs].\" Thus Allah makes clear to you the verses [of revelation] that you might give thought.",
     "markdown": false,
+    "about": "",
     "note": "Ayat tentang dosa besar dan beberapa manfaat pada khamr dan judi, dengan dosa yang lebih besar dari manfaatnya; yang dibahas pada Artikel 1 adalah khamr."
    },
    {
@@ -184,6 +187,7 @@
     "language": "en",
     "other": "",
     "markdown": false,
+    "about": "",
     "note": "Penjelasan Ibnu Katsir atas ayat tentang khamr dan judi: riwayat 'Umar tentang pengharaman yang bertahap, beserta ayat Surah al-Ma'idah yang dikutipnya; terjemahan Indonesianya disusun dari teks sumbernya."
    },
    {
@@ -194,6 +198,7 @@
     "language": "en",
     "other": "",
     "markdown": false,
+    "about": "",
     "note": "Sabda Nabi ﷺ bahwa apa yang banyaknya memabukkan, maka sedikitnya haram; diriwayatkan Ahmad, Abu Dawud, at-Tirmidzi, dan Ibnu Majah, dan diterjemahkan langsung dari teks Arabnya."
    },
    {
@@ -204,6 +209,7 @@
     "language": "id",
     "other": "Narrated Ibn `Umar:I heard `Umar while he was on the pulpit of the Prophet (ﷺ) saying, \"Now then O people! The revelation about the prohibition of alcoholic drinks was revealed; and alcoholic drinks are extracted from five things: Grapes, dates, honey, wheat and barley. And the alcoholic drink is that which confuses and stupefies the mind",
     "markdown": false,
+    "about": "",
     "note": "Ucapan 'Umar di atas mimbar Nabi ﷺ bahwa khamr ialah apa yang menutupi akal; bukan sabda Nabi ﷺ."
    },
    {
@@ -214,6 +220,7 @@
     "language": "id",
     "other": "",
     "markdown": true,
+    "about": "Mira' (Berbantah-bantahan), Jadal, dan Berdebat dengan Manusia dalam Pembicaraan",
     "note": ""
    },
    {
@@ -224,6 +231,7 @@
     "language": "id",
     "other": "",
     "markdown": true,
+    "about": "Tempat Terbaik untuk Menghafal",
     "note": ""
    },
    {
@@ -234,6 +242,7 @@
     "language": "id",
     "other": "For you the animals marked for sacrifice are benefits for a specified term; then their place of sacrifice is at the ancient House.",
     "markdown": false,
+    "about": "",
     "note": "Ayat yang menyebut tempat hadyu ke Baitul Atiq; kata \"wajib\", \"menyembelihnya\", dan \"setelah sampai\", sebutan \"binatang-binatang hadyu\", serta keterangan dalam kurung pada terjemahannya adalah penjelasan penerjemah."
    },
    {
@@ -244,6 +253,7 @@
     "language": "id",
     "other": "",
     "markdown": true,
+    "about": "Lanjutan Syarat Hewan Qurban",
     "note": ""
    },
    {
@@ -254,6 +264,7 @@
     "language": "id",
     "other": "Abdullah b. Abu Qatada reported:My father went with the Messenger of Allah (ﷺ) in the year of Hudaibiya. His Companions entered upon the state of Ihram whereas he did not, for it was conveyed to the Messenger of Allah (ﷺ) that the enemy (was hiding at) Ghaiqa. The Messenger of Allah (ﷺ) went forward. He (Abu Qatada) said: Meanwhile I was along with his Companions, some of them smiled (to one another) As I cast a glance I saw a wild ass. I attacked It with a spear and held it, and begged for their (i. e. of his companions) assistance, but they refused to help me and we ate its meat. But we were afraid lest we should be separated (from the Messenger of Allah). So I proceeded on (with a view …",
     "markdown": false,
+    "about": "",
     "note": ""
    },
    {
@@ -264,6 +275,7 @@
     "language": "en",
     "other": "",
     "markdown": false,
+    "about": "",
     "note": "Penjelasan Ibnu Katsir tentang makna tamattu' dan hadyu yang mudah didapat, paling sedikit seekor kambing; terjemahan Indonesianya disusun dari teks sumbernya."
    },
    {
@@ -274,6 +286,7 @@
     "language": "en",
     "other": "",
     "markdown": false,
+    "about": "",
     "note": "Ucapan Ibnu 'Abbas tentang hewan hadyu dan bersekutu dalam satu sembelihan; bukan sabda Nabi ﷺ, dan diterjemahkan langsung dari teks Arabnya."
    },
    {
@@ -284,6 +297,7 @@
     "language": "en",
     "other": "",
     "markdown": false,
+    "about": "",
     "note": "Riwayat Jabir tentang seekor unta dan seekor sapi untuk tujuh orang pada tahun Hudaibiyah, diriwayatkan Muslim; dikutip hanya untuk jumlah orang yang berbagi."
    },
    {
@@ -294,6 +308,7 @@
     "language": "id",
     "other": "",
     "markdown": true,
+    "about": "Tentang Penghidupan (Cara Hidup) Rasulullah ﷺ",
     "note": ""
    },
    {
@@ -304,6 +319,7 @@
     "language": "id",
     "other": "",
     "markdown": true,
+    "about": "Adab Puasa",
     "note": ""
    },
    {
@@ -314,6 +330,7 @@
     "language": "id",
     "other": "Safiyya reported from some of the wives of Allah's Apostle (ﷺ) Allah's Apostle (ﷺ) having said:He who visits a diviner ('Arraf) and asks him about anything, his prayers extending to forty nights will not be accepted",
     "markdown": false,
+    "about": "",
     "note": "Hadits tentang orang yang mendatangi peramal lalu bertanya tentang sesuatu; penjelasan bahwa kewajiban shalatnya tetap berjalan adalah penjelasan ulama, bukan bunyi hadits."
    },
    {
@@ -324,6 +341,7 @@
     "language": "en",
     "other": "",
     "markdown": false,
+    "about": "",
     "note": ""
    },
    {
@@ -334,6 +352,7 @@
     "language": "id",
     "other": "Say, \"I hold not for myself [the power of] benefit or harm, except what Allah has willed. And if I knew the unseen, I could have acquired much wealth, and no harm would have touched me. I am not except a warner and a bringer of good tidings to a people who believe.\"",
     "markdown": false,
+    "about": "",
     "note": "Ayat yang memerintahkan Nabi ﷺ menyatakan bahwa beliau tidak mengetahui yang ghaib."
    },
    {
@@ -344,6 +363,7 @@
     "language": "en",
     "other": "",
     "markdown": false,
+    "about": "",
     "note": "Sabda Nabi ﷺ tentang para *kuhhan*, \"Mereka bukan apa-apa,\" dan kalimat benar yang dicampur dengan lebih dari seratus kedustaan; diterjemahkan langsung dari teks Arabnya."
    },
    {
@@ -354,6 +374,7 @@
     "language": "en",
     "other": "",
     "markdown": false,
+    "about": "",
     "note": "Hadits muttafaq 'alaih tentang tiga hal yang dilarang, termasuk upah dukun peramal (*kahin*); diterjemahkan langsung dari teks Arabnya, dan catatan pentahqiqnya dilaporkan terpisah dari bunyi hadits."
    },
    {
@@ -364,6 +385,7 @@
     "language": "id",
     "other": "",
     "markdown": true,
+    "about": "Empat Gelap, Empat Cahaya Hati",
     "note": ""
    },
    {
@@ -374,6 +396,7 @@
     "language": "id",
     "other": "",
     "markdown": true,
+    "about": "Bila Dicaci",
     "note": ""
    },
    {
@@ -384,6 +407,7 @@
     "language": "id",
     "other": "",
     "markdown": true,
+    "about": "Membersihkan Ilmu dari Menjadi Tangga Dunia",
     "note": ""
    },
    {
@@ -394,6 +418,7 @@
     "language": "id",
     "other": "Ibn Umar reported Allah's Messenger (ﷺ) as saying:Gabriel impressed upon me (the kind treatment) towards the neighbour (so much) that I thought as if he would soon confer upon him the (right) of inheritance",
     "markdown": false,
+    "about": "",
     "note": "Sabda Nabi ﷺ tentang Jibril yang terus mewasiatkan perihal tetangga; dikutip pada Artikel 4 untuk kedua belah pihak."
    },
    {
@@ -404,6 +429,7 @@
     "language": "en",
     "other": "",
     "markdown": false,
+    "about": "",
     "note": "Hadits tentang syuf'ah tetangga apabila jalan keduanya satu; tentang hak membeli lebih dahulu, bukan izin melintas, dan diterjemahkan langsung dari teks Arabnya."
    },
    {
@@ -414,6 +440,7 @@
     "language": "id",
     "other": "Allah does not forbid you from those who do not fight you because of religion and do not expel you from your homes - from being righteous toward them and acting justly toward them. Indeed, Allah loves those who act justly.",
     "markdown": false,
+    "about": "",
     "note": ""
    },
    {
@@ -424,6 +451,7 @@
     "language": "id",
     "other": "",
     "markdown": true,
+    "about": "Akad Damai dengan Selain Jenis Hak yang Disengketakan",
     "note": "Keterangan Fathul Qarib tentang damai atas sebagian benda yang digugat dan tentang balkon di atas jalan umum, dilaporkan sebagai posisi kitab dalam madzhab Syafi'i."
    },
    {
@@ -434,6 +462,7 @@
     "language": "en",
     "other": "",
     "markdown": false,
+    "about": "",
     "note": "Hadits muttafaq 'alaih tentang tetangga yang menancapkan kayu pada dinding; tentang dinding, bukan jalan, dan diterjemahkan langsung dari teks Arabnya."
    },
    {
@@ -444,6 +473,7 @@
     "language": "id",
     "other": "",
     "markdown": true,
+    "about": "Hari Terbaik",
     "note": "Nasihat Ibnu Jama'ah bagi pelajar yang tinggal dalam satu madrasah; bukan hadits, dan terjemahannya disusun dari teks Arabnya."
    },
    {
@@ -454,6 +484,7 @@
     "language": "en",
     "other": "",
     "markdown": false,
+    "about": "",
     "note": ""
    }
   ],

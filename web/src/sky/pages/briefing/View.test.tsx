@@ -125,7 +125,7 @@ it("names a passage shortly, with the Arabic title of its chapter inside", () =>
   expect(sources.length).toBeGreaterThan(0);
   for (const source of sources) {
     const [name, title] = source.split(" — ");
-    expect(html).toContain(`<summary><span lang="id">${name.replace(/'/g, "&#x27;")}</span></summary>`);
+    expect(html).toContain(`<summary><span lang="id">${name.replace(/'/g, "&#x27;")}</span>`);
     expect(textOf(html)).toContain(title);
   }
   expect(textOf(html)).toContain("Tafsir Contoh 4:1");

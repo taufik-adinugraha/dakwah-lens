@@ -124,7 +124,7 @@ describe("the weeks before", () => {
     const { weeks, weeksInRow } = weeksOf([week("2026-12-10", 3), week("2026-12-03", 2), week("2026-11-26", 1)], "id");
     expect(weeks.map((w) => [w.label.join(" "), w.posts])).toEqual([
       ["19–26 Nov", 1],
-      ["26 Nov –3 Des", 2],
+      ["26 Nov – 3 Des", 2],
       ["3–10 Des", 3],
     ]);
     expect(weeksInRow).toBe(true);
@@ -173,6 +173,7 @@ describe("the passages", () => {
         language: "id",
         other: "one",
         markdown: true,
+        about: "",
         note: "",
       },
       {
@@ -183,8 +184,18 @@ describe("the passages", () => {
         language: "en",
         other: "",
         markdown: false,
+        about: "",
         note: "sebabnya",
       },
     ]);
+  });
+
+  it("of the classics say what they are about, in the words of their translation", () => {
+    const about = (translation_id: string) =>
+      referencesOf([[ref({ citation: "Contoh 1", corpus: "contoh", translation_id })]], new Map(), "id")[0].about;
+    expect(about("### Nau' Kedelapan: Berakhlak Mulia\n\nIsi.")).toBe("Berakhlak Mulia");
+    expect(about("## Lanjutan Nau' 5 — Hari **Terbaik**\n\nIsi.")).toBe("Hari Terbaik");
+    expect(about("## Bab 50 — Tentang Penghidupan\n\nIsi.")).toBe("Tentang Penghidupan");
+    expect(about("Tanpa judul.")).toBe("");
   });
 });

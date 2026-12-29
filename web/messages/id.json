@@ -713,7 +713,8 @@
     "b_poster": "Poster untuk papan pengumuman kampus",
     "b_poster_picture": "Lihat",
     "b_made": "Dibuat {date} WIB",
-    "b_topic_rest": "Kabar campuran"
+    "b_topic_rest": "Kabar campuran",
+    "b_flyers_count": "{count} flyer"
   },
   "Youtube": {
     "page_title": "YouTube",

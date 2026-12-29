@@ -44,7 +44,7 @@ export function numbersData({ numbers, weeks }: Pick<BriefingProps, "numbers" | 
       posts: weeks.map((week) => week.posts),
       negative: weeks.map((week) => week.negative),
       usual: weeks.map((week) => week.usual),
-      label: weeks.map((week) => week.label.join(" ").replace(" –", "–")),
+      label: weeks.map((week) => week.label.join(" ")),
     },
   };
 }

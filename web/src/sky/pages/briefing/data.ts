@@ -44,6 +44,8 @@ export type Reference = {
   other: string;
   /** The translations of the classics are written in markdown; those of verses, hadith and tafsir are plain lines. */
   markdown: boolean;
+  /** What a passage of the classics is about, as its translation heads it: three from one kitab look alike without it. */
+  about: string;
   /** Why the briefing names it. */
   note: string;
 };
@@ -93,6 +95,17 @@ const DAY = 24 * 60 * 60 * 1000;
 const PLAIN = /^(?:quran|bukhari|muslim|riyad|bulugh|tafsir)/;
 const clean = (text: string | null | undefined) => (text ?? "").replace(WORK_NOTE, "").trim();
 
+/** "### <Arabic> — Nau' Kedelapan: Berakhlak Mulia kepada Manusia" → "Berakhlak Mulia kepada Manusia". */
+const headOf = (markdown: string) =>
+  /^#{1,6}[ \t]+(.+)$/m
+    .exec(markdown)?.[1]
+    .split(/\s+—\s+/)
+    .filter((part) => /\p{Script=Latin}{3}/u.test(part))
+    .at(-1)
+    ?.replace(/^[^:(]{2,24}:\s+/, "")
+    .replace(/[*_]/g, "")
+    .trim() ?? "";
+
 const sameSource = (source: string) =>
   source
     .toLowerCase()
@@ -116,6 +129,7 @@ export function referencesOf(
         : (["translation_id", "translation_en"] as const);
     const words = clean(ref[own]);
     const second = clean(ref[other]);
+    const markdown = !!ref.corpus && !PLAIN.test(ref.corpus);
     found.set(key, {
       source: ref.citation.trim(),
       grade: hadithGrade(ref.corpus ?? "", ref.arabic ?? ""),
@@ -123,7 +137,8 @@ export function referencesOf(
       translation: words || second,
       language: (words ? own : other) === "translation_en" ? "en" : "id",
       other: words && second !== words ? second : "",
-      markdown: !!ref.corpus && !PLAIN.test(ref.corpus),
+      markdown,
+      about: markdown ? headOf(words || second) : "",
       note: notes.get(key) ?? "",
     });
   }
@@ -155,8 +170,8 @@ export function weeksOf(weeks: readonly BriefingWeek[], locale: string): Pick<Br
       const label = periodOf(periodStart, periodEnd, locale, { day: "numeric", month: "short" });
       const [from, to] = label.split(/\s*–\s*/);
       return {
-        // "17–24" + "Des", "26 Nov" + "–3 Des".
-        label: /\s/.test(from) ? [from, `–${to}`] : [`${from}–${to.split(" ")[0]}`, to.split(" ").slice(1).join(" ")],
+        // "17–24" + "Des", "26 Nov" + "– 3 Des".
+        label: /\s/.test(from) ? [from, `– ${to}`] : [`${from}–${to.split(" ")[0]}`, to.split(" ").slice(1).join(" ")],
         posts: numbers.posts,
         negative: numbers.sentiment.negative,
         usual: numbers.baselineNegative,

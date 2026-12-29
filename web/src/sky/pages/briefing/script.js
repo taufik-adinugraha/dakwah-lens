@@ -64,22 +64,35 @@ export function start(W) {
       }),
     );
 
-  /* ---------- the materials: pointed at, a drawing says the title of its piece ---------- */
+  /* ---------- the materials: one of them is lit and says its title, which leads to it as the drawing does. A finger can't
+   * point: its first touch only says the title ---------- */
   const line = $(".sembilan");
   if (line) {
-    Bg.garis(line, { lebar: 1000, sk: 0.86, skHp: 0.8 });
-    const title = $("#judul-b");
-    $$("a", line).forEach((a) => {
-      const say = () => {
-        title.textContent = $("em", a) ? $("em", a).textContent : "";
-      };
-      const hush = () => {
-        title.textContent = "";
-      };
-      W.on(a, "pointerenter", (e) => e.pointerType === "mouse" && say());
-      W.on(a, "pointerleave", hush);
-      W.on(a, "focus", say);
-      W.on(a, "blur", hush);
+    const choose = Bg.garis(line, { lebar: 1000, sk: 0.86, skHp: 0.8 }),
+      title = $("#judul-b"),
+      pieces = $$("li a", line);
+    let now = -1,
+      finger = false;
+    const say = (i) => {
+      if (i === now) return;
+      now = i;
+      choose(i);
+      pieces.forEach((a, k) => a.classList.toggle("kini", k === i));
+      title.textContent = $("em", pieces[i]).textContent;
+      title.href = pieces[i].href;
+    };
+    say(0);
+    pieces.forEach((a, i) => {
+      W.on(a, "pointerdown", (e) => {
+        finger = e.pointerType !== "mouse";
+      });
+      W.on(a, "pointerenter", (e) => e.pointerType === "mouse" && say(i));
+      W.on(a, "focus", () => a.matches(":focus-visible") && say(i));
+      W.on(a, "click", (e) => {
+        if (finger && i !== now) e.preventDefault();
+        finger = false;
+        say(i);
+      });
     });
     W.Ruang.tinta([$("#h-bahan"), ...$$("a span", line)]);
   }
@@ -159,38 +172,47 @@ function aside(W) {
 
 /** A flyer, or the poster, opens large in this page, with a button to keep it and one to pass it on. */
 function flyers(W) {
-  const { $, $$ } = W.Situs,
-    dialog = $("#lihat");
+  const { $, $$ } = W.Situs;
+  /* Until its picture has come a flyer is a faint square with its name; if none comes, the name stands on paper. */
+  $$(".flyer-p img").forEach((img) => {
+    const failed = () => img.parentNode.classList.add("gagal");
+    if (img.complete && img.currentSrc && !img.naturalWidth) failed();
+    else W.on(img, "error", failed);
+  });
+  const dialog = $("#lihat");
   if (!dialog || !dialog.showModal) return;
   const picture = $("#l-gb"),
     name = $("#l-judul"),
-    load = $("#l-unduh");
+    load = $("#l-unduh"),
+    share = $("#l-bagi");
   let shown = null;
-  /* A picture that doesn't come leaves the flyer's name on its paper, without the browser's mark for a broken one. */
-  $$(".flyer-p img").forEach((img) => {
-    const gone = () => {
-      img.hidden = true;
-    };
-    if (img.complete && !img.naturalWidth && img.currentSrc) gone();
-    else W.on(img, "error", gone);
-  });
+  const failed = (yes) => {
+    dialog.classList.toggle("gagal", yes);
+    load.hidden = share.hidden = yes;
+    if (yes) $(".tutup-l", dialog).focus();
+  };
   $$(".flyer-p a, .poster-p a[data-nama]").forEach((a) => {
     a.setAttribute("aria-haspopup", "dialog");
     W.on(a, "click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       shown = a;
-      const small = $("img", a);
+      const img = $("img", a);
+      failed(false);
       /* The small one is here already: it stands in until the large one has come. */
-      picture.src = small && small.naturalWidth ? small.currentSrc : "";
+      if (img?.naturalWidth) picture.src = img.currentSrc;
+      else picture.removeAttribute("src");
       picture.alt = [a.dataset.nama, a.dataset.teks].filter(Boolean).join("\n\n");
       const large = new Image();
       large.onload = () => {
         if (shown === a) picture.src = large.src;
       };
+      large.onerror = () => {
+        if (shown === a) failed(true);
+      };
       large.src = a.href;
       dialog.classList.toggle("tegak", "tegak" in a.dataset);
-      name.textContent = a.dataset.nama;
+      name.textContent = $(".l-gb .kertas").textContent = a.dataset.nama;
       load.href = a.href;
       load.download = a.dataset.file;
       dialog.showModal();
@@ -204,7 +226,7 @@ function flyers(W) {
     shown?.focus({ preventScroll: true });
     shown = null;
   });
-  W.on($("#l-bagi"), "click", async (e) => {
+  W.on(share, "click", async (e) => {
     const button = e.currentTarget,
       a = shown;
     if (!a) return;

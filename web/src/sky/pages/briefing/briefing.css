@@ -711,7 +711,10 @@
     left: 0;
     right: 0;
     top: 4px;
-    padding: 0 74px;
+    max-width: 860px;
+    margin-inline: auto;
+    padding: 0 52px;
+    text-wrap: balance;
     text-shadow: var(--teduh);
   }
   &:not(.hidup) .tiga-kabar h3 {
@@ -751,10 +754,10 @@
     top: -3px;
   }
   .papan-t .arah.kiri {
-    left: max(0px, calc(50% - 350px));
+    left: max(0px, calc(50% - 440px));
   }
   .papan-t .arah.kanan {
-    right: max(0px, calc(50% - 350px));
+    right: max(0px, calc(50% - 440px));
   }
   .tiga-kabar .teks {
     margin-top: clamp(30px, 5svh, 48px);
@@ -799,7 +802,7 @@
     display: grid;
     max-width: 860px;
     margin: 64px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
   }
   &.hidup .isi-poin > article {
     grid-area: 1/1;
@@ -938,6 +941,7 @@
       gap: 14px;
     }
     #bagi-p {
+      margin-block: -6px;
       font-size: 16px;
     }
     /* two rows: the line leaves on the right and comes in again on the left */
@@ -1126,7 +1130,7 @@
   .lama {
     max-width: 44em;
     margin: 18px auto 0;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     font-size: 16.5px;
     line-height: 1.5;
     text-align: center;
@@ -1253,6 +1257,15 @@
     list-style: none;
     -webkit-tap-highlight-color: transparent;
   }
+  .rujukan summary small {
+    display: block;
+    margin-top: 2px;
+    font-size: 15.5px;
+    color: var(--h2);
+  }
+  .rujukan details[open] > summary small {
+    display: none;
+  }
   .rujukan summary::-webkit-details-marker {
     display: none;
   }
@@ -1352,8 +1365,9 @@
   .catatan {
     max-width: 44em;
     margin-inline: auto;
-    padding: 0 var(--m);
+    padding: 0 min(var(--m), 66px);
     line-height: 1.5;
+    text-align: center;
     text-wrap: balance;
   }
   /* the materials */
@@ -1367,21 +1381,28 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
+  /* its room is there from the start: one line on a wide screen, two on a phone */
   .judul-b {
-    height: 0;
+    min-height: 1.3em;
+    margin: 4px 0 30px;
     padding: 0 var(--m);
-    font: var(--wj) clamp(20px, 1.8vw, 26px) / 1.3 var(--judul);
-    color: var(--h);
-    white-space: nowrap;
+    font: var(--wj) clamp(21px, 1.9vw, 27px) / 1.3 var(--judul);
     text-shadow: var(--teduh);
-    transition: opacity 0.2s;
+    text-wrap: balance;
   }
-  .sembilan .judul-b {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -40px;
-    pointer-events: none;
+  .judul-b .lanjut-t {
+    display: inline;
+    margin: 0;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+  }
+  .judul-b .lanjut-t:hover {
+    text-decoration: underline 1.6px;
+  }
+  .pilih-enam a.kini {
+    font-weight: var(--wk);
+    color: var(--h);
   }
   .artikel-b {
     display: grid;
@@ -1427,9 +1448,13 @@
     aspect-ratio: 1;
     border-radius: 3px;
     overflow: hidden;
-    background: #f8f1e2;
-    box-shadow: 0 24px 30px -18px rgb(2 10 40/0.8);
+    color: rgb(255 255 255/0.72);
+    background: rgb(255 255 255/0.09);
     transition: translate 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .flyer-p .gagal {
+    color: #3a2408;
+    background: #f8f1e2;
   }
   .flyer-p a:is(:hover, :focus-visible) {
     translate: 0 -6px;
@@ -1445,7 +1470,7 @@
     place-items: center;
     padding: 14px;
     font: var(--wj) 19px/1.25 var(--judul);
-    color: #3a2408;
+    color: inherit;
     text-align: center;
   }
   .flyer-p img {
@@ -1455,7 +1480,7 @@
     height: 100%;
     object-fit: cover;
   }
-  .flyer-p img[hidden] {
+  .flyer-p .gagal img {
     display: none;
   }
   .poster-p {
@@ -1502,6 +1527,31 @@
     align-items: center;
     gap: clamp(28px, 4vw, 64px);
     padding: 24px 92px;
+  }
+  .l-gb {
+    position: relative;
+  }
+  .l-gb .kertas {
+    display: none;
+  }
+  .lihat.gagal .kertas {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 12%;
+    font: var(--wj) clamp(26px, 3vw, 44px) / 1.25 var(--judul);
+    color: #3a2408;
+    background: #f8f1e2;
+    border-radius: 4px;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .lihat.gagal .l-ket h2 {
+    display: none;
+  }
+  .lihat [hidden] {
+    display: none;
   }
   #l-gb {
     display: block;
@@ -1590,20 +1640,6 @@
   }
   .serupa a:is(:hover, :focus-visible) b {
     text-decoration: underline 1.6px;
-    text-underline-offset: 0.26em;
-  }
-  .edisi {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 34px;
-    margin: 30px 0 26px;
-    font-size: 17px;
-    text-shadow: var(--teduh);
-  }
-  .edisi a {
-    padding: 8px 0;
-    color: var(--h);
     text-underline-offset: 0.26em;
   }
   .serupa + p {
@@ -1743,7 +1779,7 @@
       gap: 12px;
     }
     .judul-b {
-      display: none;
+      min-height: 2.6em;
     }
     .serupa li {
       width: 104px;
