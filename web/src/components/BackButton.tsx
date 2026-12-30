@@ -4,6 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { usePathname, useRouter } from "@/i18n/navigation";
+import { backStaysHere } from "@/lib/step-back";
 
 /**
  * Dynamic "back" control — a FLOATING fixed pill at the top-left, just
@@ -28,9 +29,8 @@ import { usePathname, useRouter } from "@/i18n/navigation";
  * `usePathname()` from next-intl returns the path WITHOUT the locale
  * prefix, so the checks compare against unprefixed paths.
  *
- * Direct-entry fallback: when there's no prior history entry in this tab
- * (e.g. the page was opened from a shared link in a fresh tab), going
- * "back" would leave the site — so we route home instead, and from a
+ * Direct-entry fallback: when the step before was not on this site
+ * (a shared link, Google, WhatsApp), going "back" would leave the site — so we route home instead, and from a
  * reading page to the briefings.
  */
 const OWN_BACK_LINK = /^\/(login(\/reset)?|media\/video(\/.+)?)$/;
@@ -40,7 +40,7 @@ function useGoBack() {
   const pathname = usePathname();
   const router = useRouter();
   return () => {
-    if (window.history.length > 1) router.back();
+    if (backStaysHere(window)) router.back();
     else router.push(READING_PAGE.test(pathname) ? "/briefings" : "/");
   };
 }

@@ -2,6 +2,7 @@
  * come to the middle, the line of the seven ayat, the ten words that sound and light up, the jar and its
  * graph, and the tree. What this browser knows is read from the lessons' own notes (known.ts). */
 import { grafik } from "@/sky/engine/grafik";
+import { backStaysHere } from "@/sky/lib/step-back";
 
 import { ayahStates, ayahToOffer, hear, heardWords, knownWords, passedBatches } from "./known";
 import { nextBatch, batchOrder, parseBatchId } from "@/lib/kosakata-path-core";
@@ -71,7 +72,7 @@ export function start(W) {
 
   W.Ruang.pasang({ rapat: [2.2, 2.6], awan: 1, bulanRendah: true });
   W.on($(".balik"), "click", (e) => {
-    if (history.length < 2 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || !backStaysHere(window)) return;
     e.preventDefault();
     history.back();
   });

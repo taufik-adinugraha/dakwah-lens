@@ -47,6 +47,15 @@ describe("pages.ts", () => {
     expect(pageLook("/id/briefings/x/khutbah").name).toBe(pageLook("/id/d/x/khutbah").name);
     expect(pageLook("/id/tidak-ada").name).toBe("lost");
   });
+
+  it("leads one step up to a page that exists, and from a page inside a part never straight home", () => {
+    const all = [...addresses("(classic)"), ...addresses("(sky)")].map((a) => a.replace(/\[[^\]]+\]/g, "x"));
+    for (const { above } of all.map(pageLook)) if (above) expect(pageLook(above).name, above).not.toBe("lost");
+    expect(pageLook("/doa/rezeki").above).toBe("/doa");
+    const parts = ["/briefings", "/kitab", "/media/video"];
+    const lone = all.map((a) => ({ a, look: pageLook(a) })).filter(({ a, look }) => look.marked && !look.above && !parts.includes(a));
+    expect(lone.map(({ a }) => a)).toEqual([]);
+  });
 });
 
 describe("a moved page", () => {

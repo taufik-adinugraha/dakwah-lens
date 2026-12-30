@@ -17,7 +17,7 @@ export type PageLook = {
   sky: "ruang" | "bilah" | "none";
   /** Reading pages: `<html data-baca>`. */
   reading?: "1" | "bawah";
-  /** Where the arrow back leads when there is nothing to go back to (a shared link in a new tab); home without it. */
+  /** The page one step up: where the arrow back leads somebody who came from outside (a shared link, Google); home without it. */
   above?: string;
 };
 
@@ -40,25 +40,25 @@ const PAGES: readonly (readonly [RegExp, PageLook])[] = [
   [/^\/terms$/, page("terms", "atlas")],
   [/^\/login$/, page("login", "atlas")],
   [/^\/login\/reset$/, page("reset", "atlas", { above: "/login" })],
-  [/^\/auth\/verify$/, page("verify", "atlas")],
+  [/^\/auth\/verify$/, page("verify", "atlas", { above: "/login" })],
   [/^\/briefings$/, page("briefings", "bahan", marked)],
-  [/^\/(briefings|d)\/[^/]+$/, page("briefing", "bahan", marked)],
+  [/^\/(briefings|d)\/[^/]+$/, page("briefing", "bahan", { ...marked, above: "/briefings" })],
   [/^\/(briefings|d)\/[^/]+\/.+$/, page("deliverable", "bahan", { ...marked, reading: "1", above: "/briefings" })],
   [/^\/m\/[^/]+$/, page("room", "bahan", { ...marked, reading: "bawah", above: "/briefings" })],
-  [/^\/m\/[^/]+\/.+$/, page("room-mail", "bahan", marked)],
-  [/^\/discussions$/, page("discussions", "bahan", marked)],
-  [/^\/khutbah-kultum$/, page("khutbah-kultum", "bahan", marked)],
-  [/^\/radar$/, page("radar", "bahan", marked)],
-  [/^\/radar\/.+$/, page("radar-source", "bahan", marked)],
-  [/^\/groups\/.+$/, page("topic", "bahan", marked)],
-  [/^\/flyers\/public$/, page("flyers", "bahan", marked)],
-  [/^\/media$/, page("media", "bahan", marked)],
+  [/^\/m\/[^/]+\/.+$/, page("room-mail", "bahan", { ...marked, above: "/discussions" })],
+  [/^\/discussions$/, page("discussions", "bahan", { ...marked, above: "/briefings" })],
+  [/^\/khutbah-kultum$/, page("khutbah-kultum", "bahan", { ...marked, above: "/briefings" })],
+  [/^\/radar$/, page("radar", "bahan", { ...marked, above: "/briefings" })],
+  [/^\/radar\/.+$/, page("radar-source", "bahan", { ...marked, above: "/radar" })],
+  [/^\/groups\/.+$/, page("topic", "bahan", { ...marked, above: "/radar" })],
+  [/^\/flyers\/public$/, page("flyers", "bahan", { ...marked, above: "/briefings" })],
+  [/^\/media$/, page("media", "bahan", { ...marked, above: "/briefings" })],
   [/^\/media\/video$/, page("videos", "video", marked)],
   [/^\/media\/video\/.+$/, page("video", "video", { ...marked, above: "/media/video" })],
   [/^\/kitab$/, page("kitab", "kitab", marked)],
-  [/^\/doa$/, page("doa", "kitab", marked)],
-  [/^\/doa\/.+$/, page("doa-topic", "kitab", { ...marked, reading: "1" })],
-  [/^\/saved$/, page("saved", "kitab")],
+  [/^\/doa$/, page("doa", "kitab", { ...marked, above: "/kitab" })],
+  [/^\/doa\/.+$/, page("doa-topic", "kitab", { ...marked, reading: "1", above: "/doa" })],
+  [/^\/saved$/, page("saved", "kitab", { above: "/dashboard" })],
   [/^\/dashboard$/, page("dashboard", "belajar", { sky: "bilah" })],
 ];
 

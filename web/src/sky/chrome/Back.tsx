@@ -3,6 +3,8 @@
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "next/navigation";
 
+import { backStaysHere } from "@/lib/step-back";
+
 import { address } from "../address";
 import { pageLook } from "../pages";
 
@@ -10,9 +12,9 @@ import { pageLook } from "../pages";
  * The way back, a thin arrow in the header's own row beside the emblem: it goes away and comes back with
  * the header, so it never lies on the page. (The round button it replaces covered the text on a phone.)
  *
- * It does what the browser's own back button does. Opened from a shared link in a new tab there is
- * nothing to go back to: then it leads to the page above this one (`above` in ../pages.ts), or home. That is
- * also the plain address of the link.
+ * It does what the browser's own back button does, as long as that stays on this website. For somebody who
+ * came from Google, WhatsApp or a shared link it leads to the page above this one (`above` in ../pages.ts),
+ * or home. That is also the plain address of the link.
  */
 export function Back() {
   const t = useTranslations("App");
@@ -26,7 +28,7 @@ export function Back() {
       aria-label={t("back")}
       title={t("back")}
       onClick={(e) => {
-        if (window.history.length < 2 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        if (e.metaKey || e.ctrlKey || e.shiftKey || !backStaysHere(window)) return;
         e.preventDefault();
         window.history.back();
       }}

@@ -1,5 +1,4 @@
-/** Marks the history entry an open window stands on. */
-const MARK = "dlOverlay";
+import { OPEN_WINDOW as MARK } from "./step-back";
 
 /**
  * The phone's Back closes the open window and leaves the page where it was.
