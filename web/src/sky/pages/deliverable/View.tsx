@@ -103,7 +103,9 @@ export function DeliverableView(props: DeliverableProps) {
 
   const notes: ReactNode[] = [];
   if (older) notes.push(t.rich("older", { date, a: (chunks) => <SkyLink href="/briefings">{chunks}</SkyLink> }));
-  if (part === "khutbah") notes.push(t("ai_sermon"));
+  /** The same line on every material: above it, before anyone reads, and at its end. */
+  const ai = t("ai_sermon");
+  notes.push(ai);
 
   const data: ReadingData = {
     ref: `d/${briefing}/${part}`,
@@ -135,7 +137,7 @@ export function DeliverableView(props: DeliverableProps) {
           ) : undefined
         }
       />
-      <Sheet contents={reading.contents} end={<SheetEnd pdf={pdf}>{t(sermon ? "ai_sermon" : "ai")}</SheetEnd>}>
+      <Sheet contents={reading.contents} end={<SheetEnd pdf={pdf}>{ai}</SheetEnd>}>
         <ReadingText reading={reading} names={names} name={title} />
       </Sheet>
 

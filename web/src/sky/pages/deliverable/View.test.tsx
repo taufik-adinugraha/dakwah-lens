@@ -39,8 +39,9 @@ describe("one piece of a briefing", () => {
   });
 
   it("says that it is no fatwa, and that a text of a past week is one", () => {
-    expect(textOf(page("deliverable.kajian"))).toContain(words.ai);
-    expect(textOf(page("deliverable"))).toContain(words.ai_sermon);
+    // Above every material, before anyone reads it, and once more at its end.
+    for (const name of ["deliverable", "deliverable.kajian", "deliverable.kisah", "deliverable.action", "deliverable.tafsir"])
+      expect(textOf(page(name)).split(words.ai_sermon), name).toHaveLength(3);
     const older = words.older.split("{date}")[0];
     expect(textOf(page("deliverable.older"))).toContain(older);
     expect(textOf(page("deliverable"))).not.toContain(older);
