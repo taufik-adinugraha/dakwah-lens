@@ -10,7 +10,7 @@ import { MixedText } from "@/components/library/MixedText";
 import { useKosakataProgress } from "@/hooks/useKosakataProgress";
 import { Link } from "@/i18n/navigation";
 import { percent } from "@/lib/kosakata-core";
-import { batchId, batchOrder, coveredPercent, goOnKey, isOpen, nextBatch, NO_PROGRESS, parseBatchId } from "@/lib/kosakata-path-core";
+import { batchId, batchOrder, cardAt, coveredPercent, goOnKey, isOpen, nextBatch, NO_PROGRESS, parseBatchId } from "@/lib/kosakata-path-core";
 import type { MapLevel } from "@/lib/kosakata-path-data";
 import { kosakataBatchHref, kosakataLevelTestHref } from "@/lib/routes";
 
@@ -75,7 +75,7 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
       <div className="mt-5">
         {next ? (
           <Link href={kosakataBatchHref(parseBatchId(next).level, parseBatchId(next).batch)} data-path-continue={next} className="btn-primary">
-            {t(goOnKey(p), parseBatchId(next))}
+            {t(goOnKey(p, next), { ...parseBatchId(next), n: cardAt(p, next) + 1 })}
           </Link>
         ) : (
           <p className="font-semibold text-forest">{t("all_done")}</p>
@@ -151,7 +151,7 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
         <p>
           <MixedText text={t("counts_note")} />
         </p>
-        {Object.keys(p.passed).length > 0 ? (
+        {Object.keys({ ...p.passed, ...p.seen }).length > 0 ? (
           <button
             type="button"
             data-path-reset=""
