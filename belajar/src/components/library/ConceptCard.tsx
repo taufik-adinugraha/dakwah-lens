@@ -1,4 +1,5 @@
-import { ArrowRight, ChevronDown } from "lucide-react";
+import type { ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import type { Clip, Concept } from "@/content/schema";
@@ -9,9 +10,10 @@ import { surahPublished } from "@/lib/features";
 import { glossSlot } from "@/lib/emphasis";
 import { hasWaqfNote } from "@/lib/heard";
 import { getBasic, parseLoc, partsFor, TERMS } from "@/lib/library";
-import { ayahHref, conceptHref } from "@/lib/routes";
+import { ayahHref, conceptHref, conceptIndexHref } from "@/lib/routes";
 import { annotate, noteWithoutWord, type PartsChange, prepareParts, Scope, soundsOf, titleParts, type Token } from "@/lib/terms";
 
+import { PageHead, Sheet } from "../frame/PageHead";
 import { ClipButton, ClipPlayerProvider } from "./ClipButton";
 import { ClipNote, clipNoteId } from "./ClipNote";
 import { MixedText } from "./MixedText";
@@ -66,8 +68,11 @@ export function ConceptCard({
   compact = false,
   page = false,
   scope,
+  children,
 }: {
   concept: Concept;
+  /** `page` only: what stands at the end of the sheet. */
+  children?: ReactNode;
   labels: ConceptLabels;
   /** Surah number → slug + name (examples may come from any lesson surah). */
   surahs: Record<number, { slug: string; name: string }>;
@@ -81,6 +86,7 @@ export function ConceptCard({
 }) {
   const t = useTranslations("Concept");
   const tc = useTranslations("Clip");
+  const app = useTranslations("App");
   const sc = scope ?? new Scope();
   const mk = concept.marked;
   // Annotated in reading order, so "first use" is the first one the reader meets.
@@ -126,35 +132,14 @@ export function ConceptCard({
             : t("parts_change_nth", { part: c.part, n: c.n }),
   };
 
-  const Title = page ? "h1" : "h3";
-  const kind = concept.kind === "nahwu" ? labels.nahwu : labels.sharaf;
-
-  const card = (
-    <article
-      className={
-        // Compact, in a lesson's "Pelajari lebih dalam" row (a @container): narrow padding while
-        // that row is under 16rem (from Besar up on a phone), so its words fit (CI 2026-10-11).
-        page ? "stage-card p-5 sm:p-8" : "flex h-full flex-col rounded-2xl white-card p-3 @3xs:p-5"
-      }
-    >
-      {page ? <p className="text-sm font-semibold text-forest">{kind}</p> : null}
-      <Title
-        className={
-          page
-            ? "mt-1 text-balance font-display text-3xl font-medium text-ink sm:text-4xl"
-            : "font-display text-xl font-medium text-ink"
-        }
-      >
-        {/* A title's gloss ("sandaran kata: “nama Allah”") is a meaning like any other (plan L22). */}
-        <TermText tokens={title.tokens} emphasis="meaning" />
-      </Title>
-      <Headword head={title.head} className={page ? "mt-2 text-ar-lg" : "mt-1 text-ar-sm"} />
-      <p className={`max-w-prose text-pretty text-ink ${page ? "mt-4 text-lg" : "mt-2 text-base"}`}>
-        <TermText tokens={summary} emphasis />
-      </p>
+  /* A title's gloss ("sandaran kata: “nama Allah”") is a meaning like any other (plan L22). */
+  const name = <TermText tokens={title.tokens} emphasis="meaning" />;
+  const lead = <TermText tokens={summary} emphasis />;
+  const text = (
+    <>
 
       {explanation.length > 0 && (
-        <div className="mt-5 max-w-prose space-y-4 text-pretty text-base text-ink">
+        <div className="max-w-prose space-y-4 text-pretty text-base text-ink">
           {explanation.map((p, i) => (
             <p key={i}>
               <TermText tokens={p} emphasis />
@@ -190,7 +175,7 @@ export function ConceptCard({
       )}
 
       {bridge && (
-        <p className={`mt-6 max-w-prose rounded-xl bg-paper-deep text-base text-ink ${page ? "p-4" : "px-2 py-3 @3xs:p-4"}`}>
+        <p className="mt-6 max-w-prose text-base text-ink">
           <span className="font-semibold">{labels.bridge}:</span> <TermText tokens={bridge} emphasis />
         </p>
       )}
@@ -227,16 +212,34 @@ export function ConceptCard({
         </p>
       ) : null}
 
-      <div className="mt-auto pt-3">
-        {compact ? (
-          <Link href={conceptHref(concept.id)} className="chip-link">
+      {compact ? null : <SourcesDisclosure sources={concept.sources} label={labels.sources} className="mt-6" />}
+    </>
+  );
+  // On the sheet there is nothing around it: a thin line above each one of a list (`piece`).
+  const card = page ? (
+    <article className="[--kolom:44rem]">
+      <PageHead up={{ href: conceptIndexHref(), label: app("nav_concepts") }} meta={concept.kind === "nahwu" ? labels.nahwu : labels.sharaf} title={name}>
+        <Headword head={title.head} className="mt-1 text-ar-lg" />
+        <p className="mt-2 max-w-prose text-pretty text-lg">{lead}</p>
+      </PageHead>
+      <Sheet>
+        {text}
+        {children}
+      </Sheet>
+    </article>
+  ) : (
+    <article className="piece flex h-full flex-col">
+      <h3 className="font-display text-xl font-medium text-ink">{name}</h3>
+      <Headword head={title.head} className="mt-1 text-ar-sm" />
+      <p className="mt-2 max-w-prose text-pretty text-base text-ink">{lead}</p>
+      {text}
+      {compact ? (
+        <div className="mt-auto pt-2">
+          <Link href={conceptHref(concept.id)} className="chip-link -ml-3.5">
             {labels.more}
-            <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
           </Link>
-        ) : (
-          <SourcesDisclosure sources={concept.sources} label={labels.sources} className="mt-4" />
-        )}
-      </div>
+        </div>
+      ) : null}
     </article>
   );
   // One player for the card's example voices (a page shows one concept card in full).
