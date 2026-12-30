@@ -39,7 +39,9 @@ type Ink = {
 };
 
 const LETTER = /[\u0620-\u064A\u0660-\u06D3]/;
-const PLAIN_VERSE = /(\bQS\.?\s[A-Z][\p{L}'’-]+(?:\s[A-Z][\p{L}'’-]+)?\s?:\s?\d+(?:\s?[-–]\s?\d+)?)/u;
+/** A verse or a hadith named in the middle of a sentence, by a number that the kitab page knows (parseReference). */
+const PLAIN_SOURCE =
+  /(\bQS\.?\s[A-Z][\p{L}'’-]+(?:\s[A-Z][\p{L}'’-]+)?\s?:\s?\d+(?:\s?[-–]\s?\d+)?|\b(?:Sahih (?:al-)?Bukhari|Sahih Muslim|HR\.? (?:al-)?(?:Bukhari|Muslim)(?: no\.)?|Riyad(?:hus)? (?:as-|ash-)?S(?:h)?alihin|Bulugh(?:ul)? (?:al-)?Maram) \d{1,5}[a-z]?\b)/u;
 const CALL = /(\b(?:Ya (?:Allah|Rabbana|Rabb|Tuhan kami|Tuhan)|O Allah)\b)/;
 
 /** Where a source can be read: the kitab page finds it by its number. */
@@ -68,8 +70,8 @@ function plain(text: string, ink: Ink): ReactNode {
       );
     // The sign of the salawat never opens a line.
     const words = run.text.replace(/ (?=ﷺ)/g, "\u00A0");
-    const verses = ink.linked ? [words] : words.split(PLAIN_VERSE);
-    return verses.map((piece, k) => {
+    const pieces = ink.linked ? [words] : words.split(PLAIN_SOURCE);
+    return pieces.map((piece, k) => {
       if (k % 2) return <Fragment key={`${i}-${k}`}>{sourceLink(piece, ink, piece)}</Fragment>;
       if (!ink.dua) return piece;
       return piece.split(CALL).map((part, n) =>

@@ -120,6 +120,17 @@ describe("the reader", () => {
     expect(html).toMatch(/<a class="ke-dalil[^"]*" href="\/id\/kitab\?q=[^"]+" rel="nofollow">/);
   });
 
+  it("leads to a verse and to a hadith named in the middle of a sentence", () => {
+    const html = draw(
+      read("Lihat QS. Al-Baqarah: 153, Sahih Muslim 223 dan Riyadhus Shalihin 25 untuk bekal pekan ini.", "kajian"),
+    );
+    expect([...html.matchAll(/href="\/id\/kitab\?q=([^"]+)"[^>]*>([^<]+)</g)].map((m) => m[2])).toEqual([
+      "QS. Al-Baqarah: 153",
+      "Sahih Muslim 223",
+      "Riyadhus Shalihin 25",
+    ]);
+  });
+
   it("sets questions, lesson, source and costs apart from the text", () => {
     expect(tones(read(example("kajian").body, "kajian"))).toContain("questions");
     expect(tones(read(example("kisah").body, "kisah"))).toEqual(["lesson", "source"]);
