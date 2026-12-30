@@ -1565,6 +1565,32 @@ no marked twin (it is never drawn), and held to rule 1. A `why_basic` that names
 later fails through the term check like any line. Nine words of Al-Fatihah have one. The
 exercise's own on-screen feedback (`content/quiz` `why`) still shows `why`.
 
+## Urutan pelajaran (since 2026-12-30: the meaning first)
+
+An ayah lesson goes in this order (owner 2026-12-30: "new things after the words, no coming later
+list"; `src/lib/autoplay/sequence.ts`, held by `checks.ts` `sequenceProblems` and by
+`src/components/autoplay/meaning-first.test.ts`, which walks every ayah of every surah in every
+pace):
+
+1. `intro`: which ayah, and its translation; 2. `recite`: the imam recites it;
+3. every word, one after another, heard once and then its meaning (steps `w1:recite` … `wN:recite`,
+   each with its line `meaning:<n>`), no grammar;
+4. `map:learnt`: what comes up again here, before the warm-up that asks for it — not in the first
+   lesson with an ayah, where nothing was learnt from an ayah yet;
+5. the warm-up "isim, fi'il, atau huruf?" (`ex:word-kind`); in Al-Fatihah 1 it opens with
+   `ex:word-kind:kinds`, what the three kinds are;
+6. `words_again` (`shared:words_again`): back to the first word, then each word in its parts
+   (`w<n>`, `w<n>:compose`);
+7. `map:new`: what is new here, right before it is taught (`concept:<id>` and its examples);
+8. the structure, the exercises, `learned`, the recap and `next` / `done`, as before.
+
+What a later lesson teaches is **neither said nor shown** any more: the lines `map:later` and
+`map:focus` stay in the manifests (recorded, checked), no step plays them (`checks.ts` counts them
+as parked). A lesson left half-way in the old order opens at the same thing in the new one
+(`persist.ts` `fromOldOrder`). A `meaning:<n>` line without a recording is read on the caption, like
+any line. The sections below keep the wording of their day where they speak of the lines; for the
+ORDER of the steps this section counts.
+
 ## Peta pelajaran (the lesson map: what is new, what we have learnt so far, what comes later)
 
 Operator, 2026-10-13 (plan L23): "at the beginning of the ayat, better to inform what concept we
@@ -1629,8 +1655,8 @@ file that disagrees with it fails `next build`) and by the engine checks.
 
 **The lines** (operator 2026-10-15; `build_narration.map_new` / `map_again` /
 `map_later` / `map_focus` / `map_closing` / `map_total`; ids `${slug}:${ayah}:map:new`,
-`:map:again`, `:map:later`, `:map:focus` right after `recite`, and
-`${slug}:${ayah}:learned`, `:map:total` right before `recap`; highlight `[]`, no word card; never
+`:map:again`, `:map:later`, `:map:focus` (where the first two are said: "Urutan pelajaran"; the last
+two are said nowhere since 2026-12-30), and `${slug}:${ayah}:learned`, `:map:total` right before `recap`; highlight `[]`, no word card; never
 split). The operator's rule: a sentence that COUNTS steps also NAMES every one of them — "Sebelum
 ayat ini, kita sudah mempelajari dua hal, yaitu XXX dan YYY. Yang kita temui lagi di ayat ini adalah
 YYY."; "Dengan itu, sudah empat hal yang kita pelajari, yaitu A, B, C, D" — "similar sentences
@@ -1642,12 +1668,12 @@ steps in teaching order, then the ayah's new ones. A next-level topic is still c
 in all), each such sentence is ONE LINE of its own, so no line is split (MAX_LINE 400 spoken
 characters; the longest, `al-fatihah:7:map:total`, is 321). A step of the lesson keeps its card
 while its lines are said one after the other (src/lib/autoplay/lessonMap.ts `MAP_LINES`: the step
-`map:learnt` says `map:again` alone since 2026-10-17, `map:later` says `map:later` + `map:focus`, `learned`
-says `learned` + `map:total`). And what an ayah puts aside is followed by a reassurance (operator,
+`map:learnt` says `map:again` alone since 2026-10-17, `learned` says `learned` + `map:total`; the step
+`map:later`, which said `map:later` + `map:focus`, is gone since 2026-12-30). And what an ayah puts aside is followed by a reassurance (operator,
 the same day: "Sekarang Anda tidak perlu menghafal ketiganya, mari kita fokus pada pelajaran XXX
 dan YYY terlebih dahulu" — and the same for the next-level topics, and with nothing new "we focus
 on repeating what we already learnt"). A group with nothing in it has no line
-(`validate_narration.map_opening_parts`, `map_closing_parts`; twin `lessonMap.ts mapOpening`,
+(`validate_narration.map_opening_parts`, `map_closing_parts`; twin `lessonMap.ts mapSteps`,
 `MAP_LINES`). A name with a "dan" of its own is joined by ", serta". The templates (N, T: the
 counts in words; lists `_names`):
 
@@ -1829,8 +1855,8 @@ machine with the masters, and "Before a deploy" that they are still served.
 "pending-ear-check 2026-10-13"`: listen to `al-fatihah:3:concept:alif-lam` after the render.
 
 Until then: `scripts/ci/screenshots.mjs` `aheadChecks` (phone) stops at its first line — it follows
-the lesson map's first line of ayah 1 (`al-fatihah:1:map:new`) as the file fetched two steps ahead
-and needs it rendered. Every pipeline check, the vitest suite and the other browser checks pass
+the line of the lesson's third step (then the lesson map's first line of ayah 1, `al-fatihah:1:map:new`;
+since 2026-12-30 `al-fatihah:1:meaning:1`) as the file fetched two steps ahead and needs it rendered. Every pipeline check, the vitest suite and the other browser checks pass
 rendered or not (a line without audio is caption-only by design).
 
 ### The words are the narrator's (2026-10-14): the lines that said "imam" of a single word
@@ -2519,14 +2545,15 @@ hosts it (intro, primer:k, concept:<id>, next; see "Pelajaran nol"):
 |---|---|---|---|
 | `intro` | every ayah | which ayah, its translation (QuranEnc, in quotes on the caption), how many words | `[0]` |
 | `recite` | every ayah | one line before the imam recites the ayah | `[0]` |
-| `map:new`, `map:again`, `map:later`, `map:focus` | every ayah of a surah with a lesson map (`content/map/<slug>.json`; "Peta pelajaran"), one step per group, ONE SENTENCE PER LINE (2026-10-15); `map:again` (the step `map:learnt`; its learnt-so-far line `map:learnt` was removed 2026-10-17) once anything was learnt, `map:later` + `map:focus` when the ayah has a postponed or a next-level topic | what is new in the ayah; how many steps were learnt before it, then which come up again here; what a later lesson teaches (with the ayah) and how many next-level topics there are (counted, never named); the reassurance: that need not be learnt now, focus on the new steps — every counted step named, in teaching order | `[]`, focus `null` (its card is on the stage) |
+| `meaning:${n}` | every word of the ayah | the word's place, itself and its meaning, after the word itself was heard, before any grammar (2026-12-30) | `[n]`, focus = that word |
+| `map:new`, `map:again`, `map:later`, `map:focus` | every ayah of a surah with a lesson map (`content/map/<slug>.json`; "Peta pelajaran"; `map:later` and `map:focus` are played by no step since 2026-12-30), one step per group, ONE SENTENCE PER LINE (2026-10-15); `map:again` (the step `map:learnt`; its learnt-so-far line `map:learnt` was removed 2026-10-17) once anything was learnt, `map:later` + `map:focus` when the ayah has a postponed or a next-level topic | what is new in the ayah; how many steps were learnt before it, then which come up again here; what a later lesson teaches (with the ayah) and how many next-level topics there are (counted, never named); the reassurance: that need not be learnt now, focus on the new steps — every counted step named, in teaching order | `[]`, focus `null` (its card is on the stage) |
 | `primer:${k}` | the lesson the harakat primer plays in: lesson zero ("ayah 0" of Al-Fatihah) since 2026-10-13, where its lines light nothing | the k-th sentence of the primer's frames | `[]` in lesson zero (no ayah on the stage); in an ayah's lesson the words whose letters its frame shows as they are (بِ: `[1]`); focus `null` |
 | `w${n}` | every word | "Kata ke-n artinya: “gloss”." + the word's `why`, sanitised (its `why_basic` when it has one: see "why_basic") — or, when the word has a composition, + its `lead` ("Kata ini terdiri dari dua bagian."), since the frames say the why part by part | `[n]`, focus = that word |
 | `w${n}:compose:${k}` | a word with a composition | the k-th sentence of its frames (strict: no Qur'anic word, spoken as authored) | `[n]`, focus = that word (the animation takes the card's place) |
 | `concept:${id}` | each step the ayah's lesson teaches that has a text, in the curriculum's order (`content/curriculum.json` `lessons[].lines`; "Kurikulum"): `id` the Konsep record's for a record taught whole, the step's for a step with a text of its own (`teach`) | "Konsep baru: title. summary" (a term spoken from Arabic script right after "Konsep baru:" is shown capitalised, as the caption shows it) | the words the step occurs on in this ayah (the curriculum's `words`: every majrur word for the step majrur; for a record, the words whose `concepts` list it and the words of the ayah's `structure.groups` of that concept — idhafah of 1:4: [1, 2, 3]) |
 | `structure` | every ayah with `structure` and no `structure.items` | the structure summary, sanitised | `[0]` |
 | `structure:${k}` | each item of an ayah whose `structure` has `items` (see "Susunan kalimat per butir") | the item's `say`, spoken as authored (strict), the first after "Sekarang susunan kalimatnya." | the item's `words`, focus `null` |
-| `ex:${key}:intro` | each exercise of the ayah's quiz (`content/quiz/<slug>.json`): the warm-up `word-kind` BEFORE the first word's lines (after `map:*` and the primer), every other one after the structure | what the exercise is, how many questions, the case groups of a sort (the form names of a wazan quiz: no basic lesson has one since 2026-10-13) | `[0]` for `tap-word` and `word-kind`, else `[]` |
+| `ex:${key}:intro` | each exercise of the ayah's quiz (`content/quiz/<slug>.json`): the warm-up `word-kind` after the words' meanings and `map:again`, BEFORE the words are taken apart, every other one after the structure | what the exercise is, how many questions, the case groups of a sort (the form names of a wazan quiz: no basic lesson has one since 2026-10-13) | `[0]` for `tap-word` and `word-kind`, else `[]` |
 | `ex:${key}:${n}:why` | each question n of those exercises | the ONE short explanation of the correct answer, said after "Benar." and after "Ini jawabannya." (operator 2026-10-10): warm-up — its one sentence, built from data in `quiz.py` (the part's place, its kind, the kind's plain meaning, a sign an earlier lesson taught); tap — the word's place and gloss; why / sort — the word's `why_basic` when it has one, else its `why` (+ "Jadi, kata ini <state>." when it does not name the state); role — "Perannya: <role head>." + the `why`; wazan — "Itu bentuk <label>" + its Konsep card's title. Only sourced fields, sanitised like every line | `[]` |
 | `learned`, `map:total` | every ayah of a surah with a lesson map | what the ayah taught: its new steps, as the `map:new` line named them; then the running total with every step learnt by then ("Dengan itu, sudah empat hal yang kita pelajari, yaitu harakat, tiga jenis kata, majrur, dan huruf jar.") | `[]`, focus `null` |
 | `recap` | every ayah | before the imam recites the ayah again | `[0]` |
@@ -3096,8 +3123,9 @@ fixed the plan; `quiz.py`'s docstring has the rules.
 Operator, 2026-10-13: "i think it's better in every ayat we identify first each words fall into
 which category: ismu, fi'il or harf. it's kind of exercise, kind of warming up" — and he approved
 the main session's proposal: the learner guesses first, and the answer gives the visible sign.
-An exercise with the key `word-kind` that OPENS every ayah lesson of a surah with a lesson map
-(`authored/<slug>.map.json`): after the map's lines, before the first word. It also gives
+An exercise with the key `word-kind`, the FIRST of every ayah lesson of a surah with a lesson map
+(`authored/<slug>.map.json`): after the words' meanings (since 2026-12-30, "Urutan pelajaran"), before
+the first word is taken apart. It also gives
 Al-Fatihah 1 a grammar exercise again (it had tap-word only). `quiz.py` ("the warm-up") has the
 rules; it is **derived, never authored** (a plan that lists it stops the build).
 
