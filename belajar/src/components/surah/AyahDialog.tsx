@@ -191,7 +191,7 @@ export function AyahDialogProvider({ names, children }: { names: Readonly<Record
       onClose={onClose}
       onPointerDown={onBackdropDown}
       onClick={onBackdrop}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(44rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-2xl white-card border-[1.5px] border-forest-teal p-0 text-base text-ink backdrop:bg-[rgb(2_8_40/0.6)]"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(44rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-2xl white-card p-0 text-base text-ink backdrop:bg-[rgb(2_8_40/0.6)]"
     >
       <div className="flex max-h-[calc(100dvh-2rem)] min-w-0 flex-col">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-hairline px-4 py-3 sm:px-6">

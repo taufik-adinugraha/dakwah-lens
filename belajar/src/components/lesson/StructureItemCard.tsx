@@ -32,7 +32,7 @@ export function StructureItemCard({ n, total, words }: { n: number; total: numbe
       data-autoplay="structure-item"
       data-item={n}
       aria-label={t("structure_item_label")}
-      className="mx-auto max-w-xl rounded-2xl border-[1.5px] border-forest bg-forest-tint px-4 py-2 sm:py-3"
+      className="mx-auto max-w-xl rounded-2xl bg-forest-tint px-4 py-2 sm:py-3"
     >
       <h3 className="flex items-center gap-2 text-base font-semibold text-forest sm:justify-center">
         <ListTree aria-hidden className="h-5 w-5 shrink-0" />

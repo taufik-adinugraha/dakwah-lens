@@ -120,7 +120,7 @@ export function WordComposition({
       // 2026-10-17) given back where the figure already rides up over the end of the mushaf line.
       // On its side (low) a phone has room for the word and a figure of about 130px: what changes
       // stands beside the tiles, which are those of a phone held upright.
-      className="mx-auto flex max-w-xl flex-col rounded-2xl border-[1.5px] border-forest bg-forest-tint px-3 py-1.5 sm:min-h-56 sm:px-5 sm:py-3 low:min-h-0 low:max-w-3xl low:py-1"
+      className="mx-auto flex max-w-xl flex-col rounded-2xl bg-forest-tint px-3 py-1.5 sm:min-h-56 sm:px-5 sm:py-3 low:min-h-0 low:max-w-3xl low:py-1"
     >
       <figcaption className="sr-only">{describe}</figcaption>
       {/* pb-1: a frame may open with a mark's term ("dhammah (ضَمَّة)", the chips' line height 1.6),

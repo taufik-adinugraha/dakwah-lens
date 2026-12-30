@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import { type ReactNode, useEffect, useRef } from "react";
 
+import { Sheet } from "../frame/PageHead";
 import { MixedText } from "../library/MixedText";
 
 /**
@@ -44,20 +45,22 @@ export function MaterialsDisclosure({ title, hint, children }: { title: string; 
     <details
       ref={ref}
       data-materials=""
-      className="tile rounded-2xl border-[1.5px] shadow-[0_24px_54px_-26px_rgb(2_8_40/0.7)]"
+      className="mt-8"
     >
-      <summary className="disclosure-row px-5 py-3 text-ink">
+      <summary className="kolom-h disclosure-row py-2 text-ink">
         <span className="flex min-w-0 flex-col">
-          <span className="text-lg font-semibold">{title}</span>
+          <span className="font-display text-xl">{title}</span>
           <span className="text-sm font-normal text-ink-muted">
             <MixedText text={hint} />
           </span>
         </span>
-        <ChevronDown aria-hidden className="chev h-6 w-6 shrink-0 text-forest" />
+        <ChevronDown aria-hidden className="chev h-6 w-6 shrink-0" />
       </summary>
       {/* A container: the cards nested inside ("Pelajari lebih dalam" rows and their cards) size
           their padding by the room they have, not by the screen (CI 2026-10-11). */}
-      <div className="@container border-t border-hairline px-4 pt-6 pb-8 sm:px-6">{children}</div>
+      <Sheet wide>
+        <div className="@container">{children}</div>
+      </Sheet>
     </details>
   );
 }

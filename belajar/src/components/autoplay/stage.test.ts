@@ -315,7 +315,7 @@ describe("autoplay stage: messages and markers", () => {
       for (const k of ["play_ayah", "restart", "hint_tap", "pause"]) expect(msgs.Player[k], `Player.${k}`).toBeUndefined();
       expect(msgs.Guided.settings_button).toBeTruthy();
       expect(msgs.Lesson.materials).toBeTruthy();
-      expect(msgs.App.menu).toBeTruthy();
+      expect(msgs.Settings.larger).toBeTruthy();
     }
     expect(id.Guided.settings_button).toBe("Pengaturan");
     expect(id.Lesson.materials).toBe("Materi lengkap ayat ini");
@@ -426,10 +426,12 @@ describe("autoplay stage: messages and markers", () => {
         for (const st of stageSequence(s, a, "id").steps) expect([st.id, isOpening.test(st.id)]).toEqual([st.id, st.kind === "recite_word"]);
       }
     }
-    const header = read("src/components/HeaderControls.tsx");
-    for (const marker of ["data-header-menu-toggle", "data-header-menu=", "<TextSizeSamples />"]) expect(header).toContain(marker);
+    const letters = read("src/components/frame/LetterSize.tsx");
+    for (const marker of ["data-letter-size=", "data-letter-size-larger=", "data-letter-size-smaller="]) expect(letters).toContain(marker);
+    // While the lesson runs its bar has the lower edge of the screen (frame.css), and nothing else has.
+    expect(stage).toMatch(/data-autoplay="panel"\s+data-lower-edge=""/);
     const shots = read("scripts/ci/screenshots.mjs");
-    for (const sel of ['[data-autoplay="start"]', "[data-spotlight-ring]", '[data-autoplay="settings-toggle"]', '[data-autoplay="settings"]', "[data-header-menu-toggle]", "[data-header-menu]", '[data-autoplay="loading"]']) {
+    for (const sel of ['[data-autoplay="start"]', "[data-spotlight-ring]", '[data-autoplay="settings-toggle"]', '[data-autoplay="settings"]', "[data-letter-size-larger]", "[data-letter-size-smaller]", '[data-autoplay="loading"]']) {
       expect(shots).toContain(sel);
     }
   });
