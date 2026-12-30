@@ -31,6 +31,7 @@ export function QuestionCard({
   showHint,
   onAnswer,
   onA3,
+  onPending,
   onBack,
 }: {
   node: NodeView;
@@ -44,21 +45,25 @@ export function QuestionCard({
   showHint: boolean;
   onAnswer: (value: AnswerValue) => void;
   onA3: (selection: A3UiOption[]) => void;
+  /** What stands on this screen, not yet confirmed with "Lanjut" (null: nothing chosen), so that
+   *  "Save" keeps it too. A3 reports its raw selection, as in onA3. */
+  onPending: (now: { value: AnswerValue } | { a3: A3UiOption[] } | null) => void;
   onBack: () => void;
 }) {
   const t = useTranslations("Q");
   const question = t(node.text.tanya, vars);
   const whyCount = node.why.filter((id) => pack.rules[id] !== undefined).length;
   const nav = { canBack, onBack };
+  const onNow: Now = (value) => onPending(value === null ? null : { value });
 
   let answer: ReactNode;
-  if (node.id === "A3") answer = <A3Answer node={node} vars={vars} legend={question} onA3={onA3} nav={nav} />;
-  else if (node.kind === "pilih" || node.kind === "peran") answer = <ChoiceAnswer node={node} vars={vars} legend={question} onAnswer={onAnswer} nav={nav} />;
-  else if (node.kind === "pilih_banyak") answer = <MultiAnswer node={node} vars={vars} legend={question} onAnswer={onAnswer} nav={nav} />;
+  if (node.id === "A3") answer = <A3Answer node={node} vars={vars} legend={question} onA3={onA3} onNow={(a3) => onPending({ a3 })} nav={nav} />;
+  else if (node.kind === "pilih" || node.kind === "peran") answer = <ChoiceAnswer node={node} vars={vars} legend={question} onAnswer={onAnswer} onNow={onNow} nav={nav} />;
+  else if (node.kind === "pilih_banyak") answer = <MultiAnswer node={node} vars={vars} legend={question} onAnswer={onAnswer} onNow={onNow} nav={nav} />;
   else if (node.kind === "jumlah" && node.min === 0 && node.max === 1)
-    answer = <YesNoCount node={node} legend={question} onAnswer={onAnswer} nav={nav} />;
-  else if (node.kind === "jumlah") answer = <CountAnswer node={node} onAnswer={onAnswer} nav={nav} />;
-  else answer = <PairAnswer node={node} onAnswer={onAnswer} nav={nav} />;
+    answer = <YesNoCount node={node} legend={question} onAnswer={onAnswer} onNow={onNow} nav={nav} />;
+  else if (node.kind === "jumlah") answer = <CountAnswer node={node} onAnswer={onAnswer} onNow={onNow} nav={nav} />;
+  else answer = <PairAnswer node={node} onAnswer={onAnswer} onNow={onNow} nav={nav} />;
 
   return (
     <section aria-labelledby="waris-q-heading" className="max-w-2xl">
@@ -71,6 +76,7 @@ export function QuestionCard({
       >
         {question}
       </h2>
+      {node.text.siapa ? <p className="mt-2 max-w-prose text-pretty text-lg text-ink">{t(node.text.siapa, vars)}</p> : null}
 
       {edit ? (
         <p role="status" className="mt-3 rounded-xl border-[1.5px] border-dashed border-notice bg-notice-bg px-4 py-2 text-base text-ink">
@@ -120,6 +126,8 @@ export function QuestionCard({
 // ---------------------------------------------------------------------------------------------
 
 type Nav = { canBack: boolean; onBack: () => void };
+/** The value this screen would give with "Lanjut" now; null = it can't be answered yet. */
+type Now = (value: AnswerValue | null) => void;
 
 function NavRow({ nav, onNext, nextDisabled }: { nav: Nav; onNext: () => void; nextDisabled: boolean }) {
   const t = useTranslations("Q");
@@ -191,12 +199,14 @@ function ChoiceAnswer({
   vars,
   legend,
   onAnswer,
+  onNow,
   nav,
 }: {
   node: NodeView;
   vars: Vars;
   legend: string;
   onAnswer: (v: AnswerValue) => void;
+  onNow: Now;
   nav: Nav;
 }) {
   const t = useTranslations("Q");
@@ -204,6 +214,10 @@ function ChoiceAnswer({
   const v = node.value;
   const offered = typeof v === "string" && (node.options.some((o) => o.id === v) || (v === TIDAK_TAHU && node.allowUnknown));
   const [sel, setSel] = useState<string | null>(offered ? v : null);
+  const pick = (id: string) => {
+    setSel(id);
+    onNow(id);
+  };
   return (
     <>
       <fieldset className="mt-6">
@@ -211,11 +225,11 @@ function ChoiceAnswer({
         <p className="text-base text-ink-muted">{t("ui.pilih_satu")}</p>
         <div className="mt-3 space-y-3">
           {node.options.map((o) => (
-            <OptionRow key={o.id} type="radio" name={node.key} checked={sel === o.id} onChange={() => setSel(o.id)} text={t(o.text, vars)} />
+            <OptionRow key={o.id} type="radio" name={node.key} checked={sel === o.id} onChange={() => pick(o.id)} text={t(o.text, vars)} />
           ))}
           {node.allowUnknown ? (
             <div className="pt-2">
-              <OptionRow type="radio" name={node.key} checked={sel === TIDAK_TAHU} onChange={() => setSel(TIDAK_TAHU)} text={t("umum.tidak_tahu")} dashed />
+              <OptionRow type="radio" name={node.key} checked={sel === TIDAK_TAHU} onChange={() => pick(TIDAK_TAHU)} text={t("umum.tidak_tahu")} dashed />
               <p className="mt-2 max-w-prose text-base text-ink-soft">{t("ui.tidak_tahu_info")}</p>
             </div>
           ) : null}
@@ -251,12 +265,14 @@ function MultiAnswer({
   vars,
   legend,
   onAnswer,
+  onNow,
   nav,
 }: {
   node: NodeView;
   vars: Vars;
   legend: string;
   onAnswer: (v: AnswerValue) => void;
+  onNow: Now;
   nav: Nav;
 }) {
   const t = useTranslations("Q");
@@ -265,11 +281,12 @@ function MultiAnswer({
     // keep only options the node still offers
     return { ...init, sel: init.sel.filter((x) => node.options.some((o) => o.id === x)), unknown: init.unknown && node.allowUnknown };
   });
-  const chosen = m.sel.length > 0 || m.none || m.unknown;
-  const submit = () => {
-    if (m.unknown) onAnswer(TIDAK_TAHU);
-    else if (m.none) onAnswer([]);
-    else onAnswer(node.options.map((o) => o.id).filter((id) => m.sel.includes(id)));
+  const valueOf = (x: Multi): AnswerValue | null =>
+    x.unknown ? TIDAK_TAHU : x.none ? [] : x.sel.length > 0 ? node.options.map((o) => o.id).filter((id) => x.sel.includes(id)) : null;
+  const value = valueOf(m);
+  const pick = (x: Multi) => {
+    setM(x);
+    onNow(valueOf(x));
   };
   return (
     <>
@@ -283,7 +300,7 @@ function MultiAnswer({
               type="checkbox"
               name={`${node.key}-${o.id}`}
               checked={m.sel.includes(o.id)}
-              onChange={() => setM((x) => toggle(x, o.id))}
+              onChange={() => pick(toggle(m, o.id))}
               text={t(o.text, vars)}
             />
           ))}
@@ -291,7 +308,7 @@ function MultiAnswer({
             type="checkbox"
             name={`${node.key}-tidak-ada`}
             checked={m.none}
-            onChange={() => setM((x) => ({ sel: [], none: !x.none, unknown: false }))}
+            onChange={() => pick({ sel: [], none: !m.none, unknown: false })}
             text={t("umum.tidak_ada")}
           />
           {node.allowUnknown ? (
@@ -300,7 +317,7 @@ function MultiAnswer({
                 type="checkbox"
                 name={`${node.key}-tidak-tahu`}
                 checked={m.unknown}
-                onChange={() => setM((x) => ({ sel: [], none: false, unknown: !x.unknown }))}
+                onChange={() => pick({ sel: [], none: false, unknown: !m.unknown })}
                 text={t("umum.tidak_tahu")}
                 dashed
               />
@@ -309,7 +326,7 @@ function MultiAnswer({
           ) : null}
         </div>
       </fieldset>
-      <NavRow nav={nav} onNext={submit} nextDisabled={!chosen} />
+      <NavRow nav={nav} onNext={() => (value === null ? undefined : onAnswer(value))} nextDisabled={value === null} />
     </>
   );
 }
@@ -320,12 +337,14 @@ function A3Answer({
   vars,
   legend,
   onA3,
+  onNow,
   nav,
 }: {
   node: NodeView;
   vars: Vars;
   legend: string;
   onA3: (selection: A3UiOption[]) => void;
+  onNow: (selection: A3UiOption[]) => void;
   nav: Nav;
 }) {
   const t = useTranslations("Q");
@@ -336,12 +355,12 @@ function A3Answer({
     const xs = v as readonly string[];
     return xs.length === 0 ? ["k0"] : A3_UI_OPTIONS.filter((o) => xs.includes(o));
   });
-  const pick = (o: A3UiOption) =>
-    setSel((xs) => {
-      if (o === "k0") return xs.includes("k0") ? [] : ["k0"];
-      const rest = xs.filter((x) => x !== "k0");
-      return rest.includes(o) ? rest.filter((x) => x !== o) : [...rest, o];
-    });
+  const pick = (o: A3UiOption) => {
+    const rest = sel.filter((x) => x !== "k0");
+    const now: A3UiOption[] = o === "k0" ? (sel.includes("k0") ? [] : ["k0"]) : rest.includes(o) ? rest.filter((x) => x !== o) : [...rest, o];
+    setSel(now);
+    onNow(now);
+  };
   return (
     <>
       <fieldset className="mt-6">
@@ -383,41 +402,52 @@ function UnknownButton({ onAnswer }: { onAnswer: (v: AnswerValue) => void }) {
 
 /** A count bounded to 0–1 asked as a yes/no question (B3 with one spouse: "Apakah … beragama
  *  Islam?"): Ya = 1, Tidak = 0; the stored answer stays the count the model expects. */
-function YesNoCount({ node, legend, onAnswer, nav }: { node: NodeView; legend: string; onAnswer: (v: AnswerValue) => void; nav: Nav }) {
+function YesNoCount({ node, legend, onAnswer, onNow, nav }: { node: NodeView; legend: string; onAnswer: (v: AnswerValue) => void; onNow: Now; nav: Nav }) {
   const t = useTranslations("Q");
   const [sel, setSel] = useState<number | "tt" | null>(() =>
     node.value === TIDAK_TAHU && node.allowUnknown ? "tt" : node.value === 0 || node.value === 1 ? node.value : null,
   );
+  const valueOf = (x: number | "tt" | null): AnswerValue | null => (x === "tt" ? TIDAK_TAHU : x);
+  const value = valueOf(sel);
+  const pick = (x: number | "tt") => {
+    setSel(x);
+    onNow(valueOf(x));
+  };
   return (
     <>
       <fieldset className="mt-6">
         <legend className="sr-only">{legend}</legend>
         <p className="text-base text-ink-muted">{t("ui.pilih_satu")}</p>
         <div className="mt-3 space-y-3">
-          <OptionRow type="radio" name={node.key} checked={sel === 1} onChange={() => setSel(1)} text={t("umum.ya")} />
-          <OptionRow type="radio" name={node.key} checked={sel === 0} onChange={() => setSel(0)} text={t("umum.tidak")} />
+          <OptionRow type="radio" name={node.key} checked={sel === 1} onChange={() => pick(1)} text={t("umum.ya")} />
+          <OptionRow type="radio" name={node.key} checked={sel === 0} onChange={() => pick(0)} text={t("umum.tidak")} />
           {node.allowUnknown ? (
             <div className="pt-2">
-              <OptionRow type="radio" name={node.key} checked={sel === "tt"} onChange={() => setSel("tt")} text={t("umum.tidak_tahu")} dashed />
+              <OptionRow type="radio" name={node.key} checked={sel === "tt"} onChange={() => pick("tt")} text={t("umum.tidak_tahu")} dashed />
               <p className="mt-2 max-w-prose text-base text-ink-soft">{t("ui.tidak_tahu_info")}</p>
             </div>
           ) : null}
         </div>
       </fieldset>
-      <NavRow nav={nav} onNext={() => (sel === null ? undefined : onAnswer(sel === "tt" ? TIDAK_TAHU : sel))} nextDisabled={sel === null} />
+      <NavRow nav={nav} onNext={() => (value === null ? undefined : onAnswer(value))} nextDisabled={value === null} />
     </>
   );
 }
 
-function CountAnswer({ node, onAnswer, nav }: { node: NodeView; onAnswer: (v: AnswerValue) => void; nav: Nav }) {
+function CountAnswer({ node, onAnswer, onNow, nav }: { node: NodeView; onAnswer: (v: AnswerValue) => void; onNow: Now; nav: Nav }) {
   const t = useTranslations("Q");
   const [n, setN] = useState<number>(() => clamp(typeof node.value === "number" ? node.value : node.min, node.min, node.max));
+  const count = (x: number) => {
+    const now = clamp(x, node.min, node.max);
+    setN(now);
+    onNow(now);
+  };
   return (
     <>
       <div className="mt-6">
         <p className="text-base text-ink-muted">{t("ui.jumlah_petunjuk")}</p>
         <div className="mt-3 max-w-sm">
-          <Stepper id={`${node.key}-n`} label={t("ui.jumlah")} value={n} min={node.min} max={node.max} onChange={(x) => setN(clamp(x, node.min, node.max))} />
+          <Stepper id={`${node.key}-n`} label={t("ui.jumlah")} value={n} min={node.min} max={node.max} onChange={count} />
         </div>
         {node.allowUnknown ? <UnknownButton onAnswer={onAnswer} /> : null}
       </div>
@@ -426,7 +456,7 @@ function CountAnswer({ node, onAnswer, nav }: { node: NodeView; onAnswer: (v: An
   );
 }
 
-function PairAnswer({ node, onAnswer, nav }: { node: NodeView; onAnswer: (v: AnswerValue) => void; nav: Nav }) {
+function PairAnswer({ node, onAnswer, onNow, nav }: { node: NodeView; onAnswer: (v: AnswerValue) => void; onNow: Now; nav: Nav }) {
   const t = useTranslations("Q");
   const maxL = node.maxLP ? node.maxLP.L : node.max;
   const maxP = node.maxLP ? node.maxLP.P : node.max;
@@ -436,7 +466,13 @@ function PairAnswer({ node, onAnswer, nav }: { node: NodeView; onAnswer: (v: Ans
   });
   // A3b (how many adopted children) needs at least one; every other count may be zero.
   const needOne = node.id === "A3b";
-  const valid = !needOne || v.L + v.P > 0;
+  const ok = (x: LP) => !needOne || x.L + x.P > 0;
+  const valid = ok(v);
+  const count = (x: LP) => {
+    const now = { L: clamp(x.L, 0, maxL), P: clamp(x.P, 0, maxP) };
+    setV(now);
+    onNow(ok(now) ? now : null);
+  };
   return (
     <>
       <div className="mt-6">
@@ -448,7 +484,7 @@ function PairAnswer({ node, onAnswer, nav }: { node: NodeView; onAnswer: (v: Ans
             value={v.L}
             min={0}
             max={maxL}
-            onChange={(x) => setV((cur) => ({ ...cur, L: clamp(x, 0, maxL) }))}
+            onChange={(L) => count({ ...v, L })}
           />
           <Stepper
             id={`${node.key}-P`}
@@ -456,7 +492,7 @@ function PairAnswer({ node, onAnswer, nav }: { node: NodeView; onAnswer: (v: Ans
             value={v.P}
             min={0}
             max={maxP}
-            onChange={(x) => setV((cur) => ({ ...cur, P: clamp(x, 0, maxP) }))}
+            onChange={(P) => count({ ...v, P })}
           />
         </div>
         {needOne && !valid ? <p className="mt-2 text-base text-ink-muted">{t("ui.harus_ada")}</p> : null}

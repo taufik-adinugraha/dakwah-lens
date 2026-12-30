@@ -172,7 +172,7 @@ export function ExitPage({
         </div>
       ) : null}
 
-      {print && answers ? <AnswerPrintout rows={answers} code={code} printedOn={printedOn} /> : null}
+      {print && answers ? <AnswerPrintout rows={answers} vars={vars} code={code} printedOn={printedOn} /> : null}
     </section>
   );
 }

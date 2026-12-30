@@ -1172,7 +1172,7 @@ export interface NodeView {
   /** For two-stepper Muslim counts: the bound per sex. */
   maxLP?: LP;
   /** Text keys in Q_TEXT (text.ts): question, "Kenapa kami tanyakan ini?", help. */
-  text: { tanya: string; mengapa: string; bantuan: string | null };
+  text: { tanya: string; siapa: string | null; mengapa: string; bantuan: string | null };
   /** RuleNotes behind "Kenapa kami tanyakan ini?" (plan D10). */
   why: NodeDef["why"];
   value?: AnswerValue;
@@ -1237,10 +1237,23 @@ export function nodeView(w: Walk, key: QKey, value?: AnswerValue): NodeView | nu
     min: b.min,
     max: b.max,
     ...(b.maxLP ? { maxLP: b.maxLP } : {}),
-    text: { tanya: questionKey(p.id, before, b.max), mengapa: `${p.id}.mengapa`, bantuan: HAS_HELP.has(p.id) ? `${p.id}.bantuan` : null },
+    text: { tanya: questionKey(p.id, before, b.max), siapa: whoKey(p.id, before), mengapa: `${p.id}.mengapa`, bantuan: HAS_HELP.has(p.id) ? `${p.id}.bantuan` : null },
     why: def.why,
     ...(value !== undefined ? { value } : {}),
   };
+}
+
+/**
+ * The line right under a question that says whose child, parent or grandparent is meant. Most people count for
+ * their own father or mother: they forgot themselves among the children, and took "ayah dan ibu" for their own.
+ * Not in one's own simulation, where the question itself says "Anda".
+ */
+function whoKey(id: NodeId, a: Answers): string | null {
+  const kind = pewarisKind(a);
+  if (kind === "anda") return null;
+  if (id === "C1") return "C1.siapa";
+  if (id === "D1" || id === "D3") return kind === "beliau" ? `${id}.siapa_beliau` : `${id}.siapa`;
+  return null;
 }
 
 /** Nodes with a help line in Q_TEXT (kept in sync by the text-key check). */

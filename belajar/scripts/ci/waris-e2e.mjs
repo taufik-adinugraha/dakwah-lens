@@ -148,6 +148,10 @@ async function waitText(locator, want, timeout = 5000) {
   throw new Error(`expected "${want}", found "${got}"`);
 }
 
+/** The questionnaire ignores a press in the half second after a new screen (HitungApp.tsx SETTLE_MS: a
+ *  double press on "Lanjut" must not answer the next question); a hand is slower than this script. */
+const SETTLE_MS = 550;
+
 async function act(page, a) {
   if (a.do === "label") {
     // OptionRow: the native input is visually hidden inside its 56px label; click the label.
@@ -192,6 +196,7 @@ async function answerAll(page, c, where, onScreen) {
       return false;
     }
     if (onScreen) await onScreen(i, s);
+    await page.waitForTimeout(SETTLE_MS);
     try {
       for (const a of s.actions) await act(page, a);
       await page.locator(s.next).click({ timeout: T });
@@ -210,6 +215,7 @@ async function answerAll(page, c, where, onScreen) {
     return false;
   }
   if (onScreen) await onScreen(c.steps.length, null);
+  await page.waitForTimeout(SETTLE_MS);
   await review.locator("button.btn-primary").click();
   try {
     await page.waitForURL(/\/waris\/laporan/, { timeout: T });
@@ -573,10 +579,12 @@ try {
         await page.goto(BASE + plan.routes.hitung, { waitUntil: "domcontentloaded" });
         for (const s of [a1, a2]) {
           await page.locator(s.probe).first().waitFor({ state: "attached" });
+          await page.waitForTimeout(SETTLE_MS);
           for (const a of s.actions) await act(page, a);
           await page.locator(s.next).click();
         }
         await page.locator(a3.probe).first().waitFor({ state: "attached" });
+        await page.waitForTimeout(SETTLE_MS);
         await act(page, { do: "label", input: 'input[type="checkbox"][name="A3-k6"]', nth: 0 });
         await page.locator(a3.next).click();
         await page.locator('section[aria-labelledby="waris-exit-heading"]').waitFor();

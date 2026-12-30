@@ -19,6 +19,7 @@ import {
   messageVars,
   modeOf,
   nodeView,
+  pewarisKind,
   progress,
   reduce,
   shareToken,
@@ -82,6 +83,10 @@ function initState(b: Boot): QState {
   return b.kind === "tautan" || b.kind === "sesi" ? reduce(initialState(), { type: "muat", answers: b.answers }) : initialState();
 }
 
+/** A press this soon after the screen changed was meant for the screen before it (a double press on
+ *  "Lanjut" ticked whatever stood there next). */
+const SETTLE_MS = 500;
+
 /** Sections whose questions are about who was alive at the death (ux.md §4.1 item 2). */
 const HINT_SECTIONS: ReadonlySet<SectionId> = new Set<SectionId>(["pasangan", "anak", "orang_tua", "saudara", "kerabat"]);
 
@@ -99,6 +104,9 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
   const [edited, setEdited] = useState(false);
   const [rev, setRev] = useState(0);
   const [printedOn, setPrintedOn] = useState<string | null>(null);
+  /** What stands on the open screen and is not confirmed yet: "Save" keeps it too. */
+  const [pending, setPending] = useState<{ key: QKey; value: AnswerValue } | null>(null);
+  const [round, setRound] = useState(0);
 
   // Autosave the working copy (never the cursor, never k6: QState cannot hold it), and keep the
   // report's in-memory copy equal to it (the report prefers memory over sessionStorage, so a
@@ -121,6 +129,7 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
 
   // ── handlers (events only: nothing here runs during render) ────────────────────────────────
   const answer = (key: QKey, value: AnswerValue, wasEdit: boolean) => {
+    setPending(null);
     setLast({ key, prev: state.answers[key] });
     setEdited(wasEdit);
     setFinalExit(null);
@@ -136,22 +145,33 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
     answer("A3", r.value, wasEdit);
   };
   const back = () => {
+    setPending(null);
     setEdited(false);
     dispatch({ type: "kembali" });
   };
   const ubah = (key: QKey) => {
+    setPending(null);
     setEdited(false);
     setFinalExit(null);
     dispatch({ type: "ubah", key });
   };
   const ulang = () => {
     clearDraft();
+    setPending(null);
+    setRound((r) => r + 1);
     setFinalExit(null);
     setLast(null);
     setEdited(false);
     setBunuh(false);
     setRev((r) => r + 1);
     dispatch({ type: "ulang" });
+  };
+  // The answers with the open screen's own: what "Save" writes, and this tab's copy with it.
+  const withScreen =
+    v.kind === "tanya" && pending !== null && pending.key === v.node.key ? reduce(state, { type: "jawab", ...pending }).answers : state.answers;
+  const saved = () => {
+    writeDraft(withScreen);
+    handOffToReport(withScreen);
   };
   const lihatLaporan = () => {
     const ev = evaluate(state.answers);
@@ -186,11 +206,13 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
             : "ringkasan";
   const mainRef = useRef<HTMLDivElement>(null);
   const firstScreen = useRef(true);
+  const shownAt = useRef(-SETTLE_MS);
   useEffect(() => {
     if (firstScreen.current) {
       firstScreen.current = false;
       return;
     }
+    shownAt.current = performance.now();
     const h = mainRef.current?.querySelector<HTMLElement>("[data-screen-heading]");
     if (!h) return;
     h.focus({ preventScroll: true });
@@ -215,7 +237,7 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
     dan,
   );
   const skipped = w.notAsked.map((na) => {
-    const kelompok = t(`kelompok.${na.group}`);
+    const kelompok = t(`kelompok.${na.group}`, vars);
     return na.because.length > 0
       ? t("lewati.karena", { kelompok, penghalang: joinList(na.because.map((r) => lowerFirst(t(`peran.${r}`))), dan) })
       : t("lewati.tanpa_alasan", { kelompok });
@@ -240,12 +262,22 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
     const q = t(nv.text.tanya, vars);
     return nv.instance > 0 ? `${t("ui.anak_ke", { n: nv.instance })}: ${q}` : q;
   };
+  // A child of the deceased calls the wife "ibu": beside a wife, the mother in the list says whose mother she is
+  // (and beside a husband, the father).
+  const parentNote = (key: QKey, value: AnswerValue): string | undefined => {
+    const kind = pewarisKind(w.eff);
+    if (key !== "D1" || kind === "anda" || !preview.some((p) => p.role === "istri" || p.role === "suami")) return undefined;
+    const father = vars.pasangan === "suami";
+    if (value !== (father ? "ayah" : "ibu") && value !== "keduanya") return undefined;
+    if (father) return t(kind === "beliau" ? "ui.catatan_ayah_beliau" : "ui.catatan_ayah");
+    return t(kind === "beliau" ? "ui.catatan_ibu_beliau" : "ui.catatan_ibu");
+  };
   const answerRows = (): AnswerRow[] =>
     answerSummary(state).flatMap((s) => {
       const nv = nodeView(w, s.key, s.value);
       const question = questionText(s.key);
       if (!nv || question === null) return [];
-      return [{ key: s.key, section: s.section, question, answer: answerParts(nv, s.value).map(text).join(", ") }];
+      return [{ key: s.key, section: s.section, question, answer: answerParts(nv, s.value).map(text).join(", "), note: parentNote(s.key, s.value) }];
     });
 
   // ── the screen ─────────────────────────────────────────────────────────────────────────────
@@ -302,10 +334,10 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
     const wasEdit = v.edit;
     content = (
       <>
-        <ProgressLine sections={progress(state)} step={stepNumber(w, v.node.key)} />
+        <ProgressLine sections={progress(state)} step={stepNumber(w, v.node.key)} vars={vars} />
         <div className="mt-6">
           <QuestionCard
-            key={`${v.node.key}:${v.edit ? "ubah" : "baru"}`}
+            key={`${v.node.key}:${v.edit ? "ubah" : "baru"}:${round}`}
             node={v.node}
             edit={v.edit}
             vars={vars}
@@ -315,12 +347,18 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
             showHint={HINT_SECTIONS.has(v.node.section) && modeOf(w.eff) === "wafat"}
             onAnswer={(value) => answer(v.node.key, value, wasEdit)}
             onA3={(sel) => onA3(sel, wasEdit)}
+            onPending={(now) => {
+              // The killer option is never kept, saved or not (plan §5.6, §9.4).
+              const a3 = now && "a3" in now ? (now.a3.length > 0 ? a3Route(now.a3) : null) : null;
+              const value = now && "value" in now ? now.value : a3 && a3.kind !== "bunuh" ? a3.value : undefined;
+              setPending(value === undefined ? null : { key: v.node.key, value });
+            }}
             onBack={back}
           />
         </div>
         {phoneTree}
         <div className="mt-8">
-          <SavePanel answers={state.answers} onUlang={ulang} />
+          <SavePanel answers={withScreen} onSaved={saved} onUlang={ulang} />
         </div>
       </>
     );
@@ -370,14 +408,14 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
     showTree = true;
     content = (
       <>
-        <ProgressLine sections={progress(state)} step={null} />
+        <ProgressLine sections={progress(state)} step={null} vars={vars} />
         <section aria-labelledby="waris-review-heading" className="mt-6 max-w-2xl">
           <h2 id="waris-review-heading" data-screen-heading tabIndex={-1} className="text-balance font-display text-2xl font-medium text-ink sm:text-3xl">
             {t("umum.ringkasan_judul")}
           </h2>
           <p className="mt-2 max-w-prose text-base text-ink-muted">{t("ui.ringkasan_intro")}</p>
           <div className="mt-6">
-            <ReviewList rows={answerRows()} onUbah={ubah} />
+            <ReviewList rows={answerRows()} vars={vars} onUbah={ubah} />
           </div>
           <p className="mt-6 max-w-prose text-base text-ink-muted">{t("ui.laporan_info")}</p>
           <div className="mt-4 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -393,7 +431,7 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
         </section>
         {phoneTree}
         <div className="mt-8">
-          <SavePanel answers={state.answers} onUlang={ulang} />
+          <SavePanel answers={withScreen} onSaved={saved} onUlang={ulang} />
         </div>
       </>
     );
@@ -401,7 +439,15 @@ function Session({ boot, pack, locale, backHref }: { boot: Boot; pack: RulePack;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <div ref={mainRef} className="min-w-0">
+      <div
+        ref={mainRef}
+        className="min-w-0"
+        onClickCapture={(e) => {
+          if (performance.now() - shownAt.current >= SETTLE_MS) return;
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+      >
         {fromLink && rev === 0 && !resume ? (
           <p role="status" className="mb-4 flex max-w-prose gap-2 rounded-xl bg-forest-tint px-4 py-3 text-base text-ink">
             <Link2 className="mt-1 h-5 w-5 shrink-0 text-forest" aria-hidden />

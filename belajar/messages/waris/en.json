@@ -24,7 +24,7 @@
       "pasangan": "Pasangan",
       "anak": "Anak",
       "orang_tua": "Orang tua",
-      "saudara": "Saudara",
+      "saudara": "Saudara {pewaris}",
       "kerabat": "Kerabat lain",
       "wasiat": "Wasiat"
     },
@@ -79,7 +79,7 @@
         "cucu": "Cucu dan keturunannya",
         "orang_tua": "Ayah atau ibu",
         "kakek_nenek": "Kakek atau nenek",
-        "saudara": "Saudara",
+        "saudara": "Saudara {pewaris}",
         "kerabat": "Keponakan, paman, atau sepupu"
       }
     },
@@ -119,7 +119,7 @@
         "ibu": "Ibu",
         "kakek": "Kakek",
         "nenek": "Nenek",
-        "saudara": "Saudara",
+        "saudara": "Saudara {pewaris}",
         "kerabat": "Keponakan, paman, atau sepupu"
       }
     },
@@ -144,7 +144,7 @@
         "ibu": "Ibu",
         "kakek": "Kakek",
         "nenek": "Nenek",
-        "saudara": "Saudara",
+        "saudara": "Saudara {pewaris}",
         "kerabat": "Keponakan, paman, atau sepupu"
       }
     },
@@ -181,6 +181,7 @@
     },
     "C1": {
       "tanya": "Berapa anak kandung {pewaris} yang masih hidup {saat}?",
+      "siapa": "Hitung semua anak kandungnya, termasuk Anda bila Anda anaknya.",
       "mengapa": "Anak adalah ahli waris terdekat. Adanya anak juga mengubah bagian pasangan dan orang tua.",
       "bantuan": "Termasuk anak dari pernikahan sebelumnya dan dari pernikahan yang tidak dicatat. Anak tiri dan anak angkat tidak dihitung di sini."
     },
@@ -252,6 +253,8 @@
     },
     "D1": {
       "tanya": "Siapa orang tua {pewaris} yang masih hidup {saat}?",
+      "siapa": "Maksudnya ayah dan ibu dari orang yang meninggal. Bila yang meninggal ayah atau ibu Anda, ini kakek dan nenek Anda.",
+      "siapa_beliau": "Maksudnya ayah dan ibu beliau. Bila beliau ayah atau ibu Anda, ini kakek dan nenek Anda.",
       "mengapa": "Ayah dan ibu mendapat bagian dan tidak terhalang oleh kerabat lain, kecuali bila berbeda agama atau ada penghalang. Ayah juga menghalangi kakek dan saudara.",
       "opsi": {
         "keduanya": "Ayah dan ibu",
@@ -275,6 +278,8 @@
     },
     "D3": {
       "tanya": "Siapa kakek atau nenek {pewaris} yang masih hidup {saat}?",
+      "siapa": "Maksudnya kakek dan nenek dari orang yang meninggal. Bila yang meninggal ayah atau ibu Anda, ini buyut Anda.",
+      "siapa_beliau": "Maksudnya kakek dan nenek beliau. Bila beliau ayah atau ibu Anda, ini buyut Anda.",
       "mengapa": "Kakek dan nenek menempati posisi ayah atau ibu yang sudah tiada. Ibu menghalangi semua nenek; ayah menghalangi kakek dan nenek dari pihak ayah.",
       "bantuan": "Kakek dari pihak ibu (ayah dari ibu) tidak termasuk di sini. Kami hanya menanyakan yang bisa mengubah pembagian.",
       "opsi": {
@@ -470,10 +475,10 @@
       "anak_tiri": "Anak tiri"
     },
     "kelompok": {
-      "saudara": "Saudara",
-      "saudara_kandung": "Saudara kandung",
-      "saudara_seayah": "Saudara seayah",
-      "saudara_seibu": "Saudara seibu",
+      "saudara": "Saudara {pewaris}",
+      "saudara_kandung": "Saudara kandung {pewaris}",
+      "saudara_seayah": "Saudara seayah {pewaris}",
+      "saudara_seibu": "Saudara seibu {pewaris}",
       "keponakan": "Keponakan",
       "paman": "Paman",
       "sepupu": "Sepupu",
@@ -637,7 +642,6 @@
       "keluarga_catatan": "Bagian waris belum dihitung di sini. Bagian setiap orang tampil di laporan.",
       "keluarga_pewaris": "{Pewaris}",
       "keluarga_tanda_pewaris": "pewaris",
-      "keluarga_baru": "baru",
       "keluarga_beda_agama": "berbeda agama",
       "keluarga_wafat_dulu": "wafat lebih dulu",
       "keluarga_bukan_ahli": "bukan ahli waris",
@@ -673,7 +677,11 @@
       "dari_tautan": "Jawaban dimuat dari link yang Anda buka.",
       "ringkasan_intro": "Periksa setiap jawaban. Tekan Ubah untuk memperbaikinya.",
       "laporan_info": "Rekomendasi dihitung di perangkat ini dari jawaban di atas.",
-      "ubah_label": "Ubah jawaban: {pertanyaan}"
+      "ubah_label": "Ubah jawaban: {pertanyaan}",
+      "catatan_ibu": "ibu dari orang yang meninggal, bukan istrinya",
+      "catatan_ibu_beliau": "ibu beliau, bukan istrinya",
+      "catatan_ayah": "ayah dari orang yang meninggal, bukan suaminya",
+      "catatan_ayah_beliau": "ayah beliau, bukan suaminya"
     }
   },
   "Exit": {
@@ -836,10 +844,10 @@
         "beda_agama": "{kerabat} yang berbeda agama"
       },
       "kelompok": {
-        "saudara": "saudara",
-        "saudara_kandung": "saudara kandung",
-        "saudara_seayah": "saudara seayah",
-        "saudara_seibu": "saudara seibu",
+        "saudara": "saudara {pewaris}",
+        "saudara_kandung": "saudara kandung {pewaris}",
+        "saudara_seayah": "saudara seayah {pewaris}",
+        "saudara_seibu": "saudara seibu {pewaris}",
         "keponakan": "anak laki-laki dari saudara laki-laki",
         "paman": "paman",
         "sepupu": "sepupu",
@@ -905,7 +913,7 @@
         "label_quranenc": "Terjemahan Berbahasa Indonesia - Kementerian Agama, sebagaimana dinamai QuranEnc (indonesian_affairs v1.0.1)",
         "label_muslim": "Terjemahan internal, bukan terjemahan terbitan",
         "catatan_penerjemah": "Catatan penerjemah",
-        "tanpa_terjemah": "Teks ini ditampilkan dalam bahasa Arab aslinya. Kami tidak menerjemahkannya sendiri agar maknanya tidak berubah; penjelasan aturannya ada pada catatan di atasnya.",
+        "tanpa_terjemah": "Teks ini ditampilkan dalam bahasa Arab aslinya; penjelasan aturannya ada pada catatan di atasnya.",
         "atsar_muadh": "Putusan Mu'adh bin Jabal (atsar)",
         "bulugh": "Dikutip dalam Bulugh al-Maram; nama para perawi tercantum di akhir teks Arab.",
         "diringkas": "Bagian teks yang dilewati ditandai dengan tanda elipsis.",
@@ -1040,6 +1048,7 @@
       "orang_ke": "Person {n}",
       "dipakai_di_tabel": "This is the reading detailed in the table below.",
       "perlu_konfirmasi": "To be confirmed",
+      "kembali_tabel": "Kembali ke tabel",
       "sama_dengan_kolom_utama": "Same as the main column",
       "sisa_rupiah": "Remaining: {jumlah}",
       "langkah": "Step",
@@ -1073,7 +1082,8 @@
       "rp_hapus": "Clear values",
       "rp_terapan": "The rupiah values are now in the report above.",
       "bagikan_judul": "Save and share",
-      "bagikan_peringatan": "The link and the summary contain your answers, without names. Anyone who receives them, including the chat app they pass through, can read them. Rupiah values are included only if you tick the box below.",
+      "bagikan_peringatan": "Link dan ringkasan memuat jawaban Anda, tanpa nama. Siapa pun yang menerimanya, termasuk aplikasi chat yang dilaluinya, dapat membacanya.",
+      "bagikan_rupiah": "Nilai rupiah hanya ikut bila Anda mencentang kotak di bawah.",
       "sertakan_rupiah": "Include rupiah values",
       "salin_tautan": "Copy report link",
       "salin_teks": "Copy text summary",

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Minus } from "lucide-react";
+import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import type { SectionId } from "@/lib/waris/questionnaire";
@@ -10,9 +10,18 @@ type Status = "selesai" | "sekarang" | "nanti" | "dilewati";
 /**
  * Progress as named sections without a total (plan §5.1, §5.7 "Progress": conditional sections
  * would change "dari 6" mid-way), plus "Langkah N" for the screen itself. Each state carries an
- * icon or weight AND a visually hidden word, never colour alone.
+ * icon or weight AND a visually hidden word, never colour alone. A section that isn't asked is only paler: struck
+ * through, "Saudara" read as "you get nothing".
  */
-export function ProgressLine({ sections, step }: { sections: { section: SectionId; status: Status }[]; step: number | null }) {
+export function ProgressLine({
+  sections,
+  step,
+  vars,
+}: {
+  sections: { section: SectionId; status: Status }[];
+  step: number | null;
+  vars: Record<string, string>;
+}) {
   const t = useTranslations("Q");
   return (
     <div className="print:hidden">
@@ -33,14 +42,11 @@ export function ProgressLine({ sections, step }: { sections: { section: SectionI
                     ? "border-[1.5px] border-forest bg-forest-tint font-semibold text-ink"
                     : s.status === "selesai"
                       ? "text-ink"
-                      : s.status === "dilewati"
-                        ? "text-ink-soft line-through"
-                        : "text-ink-soft"
+                      : "text-ink-soft"
                 }`}
               >
                 {s.status === "selesai" ? <Check className="h-4 w-4 text-forest" aria-hidden /> : null}
-                {s.status === "dilewati" ? <Minus className="h-4 w-4" aria-hidden /> : null}
-                {t(`bagian.${s.section}`)}
+                {t(`bagian.${s.section}`, vars)}
                 <span className="sr-only">
                   {" "}
                   ({t(`ui.status_${s.status}`)})

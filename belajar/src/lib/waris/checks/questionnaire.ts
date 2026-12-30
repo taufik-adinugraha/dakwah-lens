@@ -890,7 +890,7 @@ export function runTextChecks(ruleNoteIds?: ReadonlySet<string>): { checked: num
       else if (ruleNoteIds && !ruleNoteIds.has(r)) failures.push(`${d.id}: why ${r} has no RuleNote`);
     }
   }
-  for (const k of ["B1.opsi.ya_satu", "B1.opsi.ya_satu_P", "D1m.opsi.ya_satu", "D1m.opsi.tidak_satu", "C4b.opsi.keturunan_jauh_L", "C4b.opsi.keturunan_jauh_P", "C4b.opsi.anak_cucu_perempuan", "C4b.opsi.cicit_dari_cucu_hidup", "B3.tanya_satu", "D1m.tanya_satu", "G4.tanya_satu", "C4b.muslim.tanya", "F1.muslim.tanya", "F2.muslim.tanya", "F3.muslim.tanya", "F4.muslim.tanya", "F5.muslim.tanya", "A3.opsi.k0", "A3.opsi.k6", "exit.E-HIDUP.lanjut"]) need(k);
+  for (const k of ["B1.opsi.ya_satu", "B1.opsi.ya_satu_P", "D1m.opsi.ya_satu", "D1m.opsi.tidak_satu", "C4b.opsi.keturunan_jauh_L", "C4b.opsi.keturunan_jauh_P", "C4b.opsi.anak_cucu_perempuan", "C4b.opsi.cicit_dari_cucu_hidup", "B3.tanya_satu", "D1m.tanya_satu", "G4.tanya_satu", "C4b.muslim.tanya", "F1.muslim.tanya", "F2.muslim.tanya", "F3.muslim.tanya", "F4.muslim.tanya", "F5.muslim.tanya", "A3.opsi.k0", "A3.opsi.k6", "exit.E-HIDUP.lanjut", "C1.siapa", "D1.siapa", "D1.siapa_beliau", "D3.siapa", "D3.siapa_beliau"]) need(k);
   for (const x of A3_UI_OPTIONS) need(`A3.opsi.${x}`);
   for (const ex of EXIT_IDS) for (const part of ["judul", "situasi", "alasan", "langkah"]) need(`exit.${ex}.${part}`);
   for (const ex of EXIT_IDS) for (const r of EXITS[ex].rules) if (!isRuleId(r)) failures.push(`${ex}: ${r} is not a rule id`);

@@ -38,7 +38,7 @@ export const Q_TEXT = {
   "bagian.pasangan": "Pasangan",
   "bagian.anak": "Anak",
   "bagian.orang_tua": "Orang tua",
-  "bagian.saudara": "Saudara",
+  "bagian.saudara": "Saudara {pewaris}",
   "bagian.kerabat": "Kerabat lain",
   "bagian.wasiat": "Wasiat",
 
@@ -76,7 +76,7 @@ export const Q_TEXT = {
   "A3a.opsi.cucu": "Cucu dan keturunannya",
   "A3a.opsi.orang_tua": "Ayah atau ibu",
   "A3a.opsi.kakek_nenek": "Kakek atau nenek",
-  "A3a.opsi.saudara": "Saudara",
+  "A3a.opsi.saudara": "Saudara {pewaris}",
   "A3a.opsi.kerabat": "Keponakan, paman, atau sepupu",
   "A3b.tanya": "Berapa anak angkat {pewaris}?",
   "A3b.mengapa": "Anak angkat bukan ahli waris, tetapi Pengadilan Agama dapat menetapkan wasiat wajibah untuknya.",
@@ -104,7 +104,7 @@ export const Q_TEXT = {
   "A3c.opsi.ibu": "Ibu",
   "A3c.opsi.kakek": "Kakek",
   "A3c.opsi.nenek": "Nenek",
-  "A3c.opsi.saudara": "Saudara",
+  "A3c.opsi.saudara": "Saudara {pewaris}",
   "A3c.opsi.kerabat": "Keponakan, paman, atau sepupu",
   "A3d.opsi.anak": "Anak {pewaris}",
   "A3d.opsi.cucu": "Cucu {pewaris}",
@@ -117,7 +117,7 @@ export const Q_TEXT = {
   "A3e.opsi.ibu": "Ibu",
   "A3e.opsi.kakek": "Kakek",
   "A3e.opsi.nenek": "Nenek",
-  "A3e.opsi.saudara": "Saudara",
+  "A3e.opsi.saudara": "Saudara {pewaris}",
   "A3e.opsi.kerabat": "Keponakan, paman, atau sepupu",
 
   // --- B. Pasangan -------------------------------------------------------------------------
@@ -143,6 +143,7 @@ export const Q_TEXT = {
 
   // --- C. Anak -----------------------------------------------------------------------------
   "C1.tanya": "Berapa anak kandung {pewaris} yang masih hidup {saat}?",
+  "C1.siapa": "Hitung semua anak kandungnya, termasuk Anda bila Anda anaknya.",
   "C1.mengapa": "Anak adalah ahli waris terdekat. Adanya anak juga mengubah bagian pasangan dan orang tua.",
   "C1.bantuan": "Termasuk anak dari pernikahan sebelumnya dan dari pernikahan yang tidak dicatat. Anak tiri dan anak angkat tidak dihitung di sini.",
   "C1m.tanya": "Berapa di antara anak-anak itu yang beragama Islam {saat}?",
@@ -182,6 +183,8 @@ export const Q_TEXT = {
 
   // --- D. Orang tua ------------------------------------------------------------------------
   "D1.tanya": "Siapa orang tua {pewaris} yang masih hidup {saat}?",
+  "D1.siapa": "Maksudnya ayah dan ibu dari orang yang meninggal. Bila yang meninggal ayah atau ibu Anda, ini kakek dan nenek Anda.",
+  "D1.siapa_beliau": "Maksudnya ayah dan ibu beliau. Bila beliau ayah atau ibu Anda, ini kakek dan nenek Anda.",
   "D1.mengapa": "Ayah dan ibu mendapat bagian dan tidak terhalang oleh kerabat lain, kecuali bila berbeda agama atau ada penghalang. Ayah juga menghalangi kakek dan saudara.",
   "D1.opsi.keduanya": "Ayah dan ibu",
   "D1.opsi.ayah": "Hanya ayah",
@@ -197,6 +200,8 @@ export const Q_TEXT = {
   "D1m.opsi.ya_satu": "Ya",
   "D1m.opsi.tidak_satu": "Tidak",
   "D3.tanya": "Siapa kakek atau nenek {pewaris} yang masih hidup {saat}?",
+  "D3.siapa": "Maksudnya kakek dan nenek dari orang yang meninggal. Bila yang meninggal ayah atau ibu Anda, ini buyut Anda.",
+  "D3.siapa_beliau": "Maksudnya kakek dan nenek beliau. Bila beliau ayah atau ibu Anda, ini buyut Anda.",
   "D3.mengapa": "Kakek dan nenek menempati posisi ayah atau ibu yang sudah tiada. Ibu menghalangi semua nenek; ayah menghalangi kakek dan nenek dari pihak ayah.",
   "D3.bantuan": "Kakek dari pihak ibu (ayah dari ibu) tidak termasuk di sini. Kami hanya menanyakan yang bisa mengubah pembagian.",
   "D3.opsi.kakek": "Kakek (ayah dari ayah)",
@@ -326,10 +331,10 @@ export const Q_TEXT = {
   "peran.anak_tiri": "Anak tiri",
 
   // --- groups not asked ("… tidak ditanyakan karena …") ---------------------------------------
-  "kelompok.saudara": "Saudara",
-  "kelompok.saudara_kandung": "Saudara kandung",
-  "kelompok.saudara_seayah": "Saudara seayah",
-  "kelompok.saudara_seibu": "Saudara seibu",
+  "kelompok.saudara": "Saudara {pewaris}",
+  "kelompok.saudara_kandung": "Saudara kandung {pewaris}",
+  "kelompok.saudara_seayah": "Saudara seayah {pewaris}",
+  "kelompok.saudara_seibu": "Saudara seibu {pewaris}",
   "kelompok.keponakan": "Keponakan",
   "kelompok.paman": "Paman",
   "kelompok.sepupu": "Sepupu",
