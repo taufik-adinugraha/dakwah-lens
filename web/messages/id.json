@@ -108,7 +108,7 @@
     "atlas_door_kordoba_when": "Andalusia, sekitar 971 M",
     "atlas_door_kapal": "Kapal Belitung",
     "atlas_door_kapal_when": "Berlayar sekitar 830 M",
-    "hero_video_cta": "Dakwah-Lens dalam 3 menit",
+    "hero_video_cta": "Tonton video 3 menitnya",
     "daleel_moment_eyebrow": "Landasan kami",
     "meta_title": "Sejarah Islam, Video, Doa, dan Bahan Khutbah · Dakwah-Lens",
     "belajar_fatihah_cta": "Buka Al-Fatihah, ayat 1",
@@ -118,6 +118,7 @@
   },
   "Home": {
     "title": "Dakwah-Lens: jelajahi, pelajari, sampaikan. Sejarah Islam, video, Al-Qur'an, dan bahan dakwah.",
+    "what": "Khutbah, doa, video, dan pelajaran <u>Al-Qur'an.</u>",
     "previous": "Sebelumnya",
     "next": "Berikutnya",
     "pause": "Jeda",

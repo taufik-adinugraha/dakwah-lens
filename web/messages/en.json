@@ -108,7 +108,7 @@
     "atlas_door_kordoba_when": "al-Andalus, about 971 CE",
     "atlas_door_kapal": "The Belitung ship",
     "atlas_door_kapal_when": "Sailing about 830 CE",
-    "hero_video_cta": "Dakwah-Lens in 3 minutes (in Indonesian)",
+    "hero_video_cta": "Watch the 3-minute video (in Indonesian)",
     "daleel_moment_eyebrow": "Our foundation",
     "meta_title": "Islamic History, Videos, Du'a, and Khutbah Material · Dakwah-Lens",
     "belajar_fatihah_cta": "Open Al-Fatihah, ayah 1",
@@ -118,6 +118,7 @@
   },
   "Home": {
     "title": "Dakwah-Lens: explore, learn, share. Islamic history, videos, the Qur'an, and da'wah material.",
+    "what": "Sermons, du'a, videos and lessons on the <u>Qur'an.</u>",
     "previous": "Previous",
     "next": "Next",
     "pause": "Pause",

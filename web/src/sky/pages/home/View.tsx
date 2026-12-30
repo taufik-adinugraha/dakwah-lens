@@ -88,6 +88,9 @@ export function HomeView({
         <h1 id="judul" className="sr">
           {t("title")}
         </h1>
+        <p className="ini-apa">
+          <span>{t.rich("what", nowrap)}</span> <span>{tSky("free")}</span>
+        </p>
         <canvas className="darat" aria-hidden="true" />
         {/* What moves can be stopped first: before the ring in the keyboard's order, in the corner to the eye. */}
         <div className="waktu-c">
@@ -141,6 +144,7 @@ export function HomeView({
         <p className="kabar" aria-hidden="true" />
         <div className="papar" data-zone="doors">
           <article data-bagian="atlas" className="kini masa">
+            <h2>{tNav("atlas")}</h2>
             <p className="tahun" aria-hidden="true">
               <b>
                 <Digits>1240</Digits>&nbsp;M
@@ -150,7 +154,6 @@ export function HomeView({
                 <Digits>637–638</Digits> H
               </span>
             </p>
-            <h2>{tNav("atlas")}</h2>
             <a className="tombol" href={ATLAS_URL}>
               {t("atlas_open")}
             </a>
@@ -297,6 +300,9 @@ export function HomeView({
             ))}
           </ul>
           <p className="deret">
+            <a className="tombol" href={ATLAS_URL}>
+              {t("atlas_open")}
+            </a>
             <a className="taut" href={ATLAS_ROOMS_URL}>
               {tOld("atlas_rooms_all")}
             </a>
@@ -340,7 +346,7 @@ export function HomeView({
               ))}
             </ul>
             <p className="deret">
-              <SkyLink className="taut" href="/radar">
+              <SkyLink className="tombol" href="/radar">
                 {t("statistics")}
               </SkyLink>
             </p>

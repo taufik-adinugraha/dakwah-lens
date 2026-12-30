@@ -72,8 +72,33 @@
     --s: clamp(150px, min(41.5svh - 73px, 25vw), 330px);
     --xs: min(64svh, 32vw);
     --ys: 21.6svh;
-    --cy: 23.4svh;
+    /* below the line on top, whose lower edge the objects at the back don't touch */
+    --cy: max(23.4svh, 100px + var(--ys) * 0.224 + var(--s) * 0.14);
     touch-action: pan-y;
+  }
+  /* what this is, in one line: in the middle between the header and the ring */
+  .ini-apa {
+    position: absolute;
+    z-index: 3;
+    left: var(--m);
+    right: var(--m);
+    top: 62px;
+    height: calc(var(--cy) - var(--ys) * 0.224 - var(--s) * 0.15 - 62px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 0 0.35em;
+    text-wrap: balance;
+    font-size: 17.5px;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--tinta-cincin);
+    text-shadow:
+      0 0 13px rgb(10 20 84/0.7),
+      0 0 4px rgb(10 20 84/0.6);
+    opacity: var(--pudar, 1);
+    pointer-events: none;
   }
   .cincin {
     position: absolute;
@@ -361,7 +386,7 @@
   }
   /* the running year, both calendars; every digit as wide as the others, so it doesn't shake */
   .papar .tahun {
-    margin: 0 0 6px;
+    margin: 2px 0 0;
     max-width: none;
     display: flex;
     justify-content: center;
@@ -369,15 +394,15 @@
     gap: 0.3em;
     font-family: var(--judul);
     letter-spacing: var(--sj);
-    font-size: clamp(29px, 5.1svh, 46px);
-    line-height: 1.1;
+    font-size: clamp(21px, 3.4svh, 30px);
+    line-height: 1.2;
     white-space: nowrap;
   }
   .papar .masa {
     margin-top: -1svh;
   }
   .papar .masa h2 {
-    font-size: clamp(21px, 3.2svh, 29px);
+    font-size: clamp(28px, 4.8svh, 43px);
   }
   .papar .masa .tombol {
     margin-top: 20px;
@@ -496,7 +521,7 @@
   }
   /* a breath of light (at night: of dark) behind both, so that no palm or hill swallows them */
   :is(.waktu-c button, .suara-c) {
-    --napas: rgb(255 255 255/0.62);
+    --napas: rgb(255 255 255/0.78);
     background: radial-gradient(closest-side, var(--napas) 40%, transparent);
     scroll-margin-bottom: -110px; /* they stand in the lowest edge of the screen on purpose: the keyboard moves no page */
   }
@@ -797,7 +822,7 @@
       margin-top: 0;
     }
     .papar .tahun {
-      font-size: 34px;
+      font-size: 24px;
     }
     .papar .tombol,
     .papar .masa .tombol {
@@ -876,8 +901,12 @@
       --s: clamp(96px, 30svh, 168px);
       --xs: min(34vw, 72svh);
       --ys: 17svh;
-      --cy: 26svh;
+      --cy: max(26svh, 82px + var(--ys) * 0.224 + var(--s) * 0.14);
       min-height: 340px;
+    }
+    .ini-apa {
+      top: 50px;
+      height: calc(var(--cy) - var(--ys) * 0.224 - var(--s) * 0.15 - 50px);
     }
     .lima b {
       font-size: 13.5px;
@@ -1915,7 +1944,7 @@
       margin-bottom: 4px;
     }
     .papar .masa h2 {
-      font-size: 21px;
+      font-size: 32px;
     }
   }
   /* a small Earth: the name of an event in two short lines, so it stands whole inside the Earth */
