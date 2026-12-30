@@ -154,6 +154,7 @@ export const ID_TEXTS: AutoplayTexts = {
     reminder: "Silakan dicoba, tidak perlu terburu-buru.",
     skip_offer: "Jika ingin melanjutkan tanpa latihan ini, klik “Lewati latihan”.",
     surah_done: "Pilihan berikutnya ada di layar.",
+    words_again: "Sekarang kita kembali ke kata pertama, dan melihat bagaimana setiap kata disusun.",
   },
   guide: {
     mushafLine: "Ayat yang dibacakan",

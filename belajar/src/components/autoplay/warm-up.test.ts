@@ -262,7 +262,10 @@ describe("its lines: the introduction, and one sentence per question — the one
     const ids = Object.keys(LINES);
     for (const a of FATIHAH.ayat) {
       const qs = questionsOf("al-fatihah", a.ayah);
-      const want = [`al-fatihah:${a.ayah}:ex:word-kind:intro`, ...qs.map((q) => `al-fatihah:${a.ayah}:ex:word-kind:${q.n}:why`)];
+      // The first ayah says before it what isim, fi'il and huruf are (the meaning first, 2026-12-30).
+      const kinds = a.ayah === FATIHAH.ayat[0].ayah ? [`al-fatihah:${a.ayah}:ex:word-kind:kinds`] : [];
+      const own = [`al-fatihah:${a.ayah}:ex:word-kind:intro`, ...qs.map((q) => `al-fatihah:${a.ayah}:ex:word-kind:${q.n}:why`)];
+      const want = [...kinds, ...own];
       const have = ids.filter((k) => k.startsWith(`al-fatihah:${a.ayah}:ex:word-kind:`));
       expect(have, a.loc).toEqual(want);
       // In the file where the lesson says them: after the map's lines, before the first word's.
@@ -271,10 +274,10 @@ describe("its lines: the introduction, and one sentence per question — the one
       expect(ids[at + want.length], a.loc).toBe(`al-fatihah:${a.ayah}:w1`);
       // The introduction lights the whole ayah (the exercise is about its words); an explanation
       // lights nothing: the exercise shows the word.
-      expect([LINES[want[0]].highlight, LINES[want[0]].focus], a.loc).toEqual([[0], null]);
-      for (const k of want.slice(1)) expect([LINES[k].highlight, LINES[k].focus], k).toEqual([[], null]);
+      expect([LINES[own[0]].highlight, LINES[own[0]].focus], a.loc).toEqual([[0], null]);
+      for (const k of [...kinds, ...own.slice(1)]) expect([LINES[k].highlight, LINES[k].focus], k).toEqual([[], null]);
     }
-    expect(ids.filter((k) => k.includes(":ex:word-kind:")).length).toBe(7 + 37);
+    expect(ids.filter((k) => k.includes(":ex:word-kind:")).length).toBe(1 + 7 + 37);
     // The prompt of its three buttons is a shared line, like every exercise's.
     expect(Object.keys(SHARED_NARRATION?.lines ?? {}).filter((k) => k.includes("word-kind"))).toEqual(["shared:ex:word-kind:options", "shared:ex:word-kind:reveal", "shared:ex:word-kind:next"]);
   });

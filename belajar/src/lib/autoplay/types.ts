@@ -54,7 +54,8 @@
  *    "Ini jawabannya." — operator 2026-10-10; the questions are
  *    content/quiz/${slug}.json's)
  *   "shared:${key}"             start | resume | correct | revealed |
- *                               reminder | skip_offer | surah_done
+ *                               reminder | skip_offer | surah_done |
+ *                               words_again
  *   "shared:ex:${exerciseKey}:${part}"   the prompt for one control of an
  *                               exercise, the same on every ayah — unless the
  *                               ayah's manifest has its own
@@ -162,6 +163,8 @@ export const SHARED_KEYS = [
   "reminder",
   "skip_offer",
   "surah_done",
+  // Said between the meanings of an ayah's words (with its warm-up) and its first word in parts.
+  "words_again",
 ] as const;
 export type SharedKey = (typeof SHARED_KEYS)[number];
 

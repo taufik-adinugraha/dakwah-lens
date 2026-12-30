@@ -17,6 +17,9 @@ import {
 export type LinePart =
   | "intro"
   | "recite"
+  /** What word n means, one after another before any grammar ("the meaning first", owner
+   *  2026-12-30). Recorded; no step of a lesson says it yet. */
+  | `meaning:${number}`
   /** The lesson map's lines (lessonMap.ts MAP_LINES): the opening's per group, and the closing's
    *  running total, "map:total", after "learned". */
   | `map:${"new" | "again" | "later" | "focus" | "total"}`
@@ -58,7 +61,7 @@ export const promptLineId = (key: ExerciseKey, part: GuidePart): string => `shar
 const SLUG = "[a-z0-9]+(?:-[a-z0-9]+)*";
 const ID = "[a-z0-9]+(?:-[a-z0-9]+)*";
 const EX = EXERCISE_KEYS.join("|");
-const PART = `intro|recite|map:(?:new|again|later|focus|total(?::[1-9][0-9]{0,2})?)|primer:[1-9][0-9]{0,2}|w[1-9][0-9]{0,2}(?::compose:[1-9][0-9]{0,2})?|structure(?::[1-9][0-9]{0,2})?|concept:${ID}(?::lead|:ex:[1-9][0-9]{0,2})?|ex:(?:${EX}):(?:[a-z]+(?:_[a-z]+)*|[1-9][0-9]{0,2}:why)|learned|recap|next|done`;
+const PART = `intro|recite|meaning:[1-9][0-9]{0,2}|map:(?:new|again|later|focus|total(?::[1-9][0-9]{0,2})?)|primer:[1-9][0-9]{0,2}|w[1-9][0-9]{0,2}(?::compose:[1-9][0-9]{0,2})?|structure(?::[1-9][0-9]{0,2})?|concept:${ID}(?::lead|:ex:[1-9][0-9]{0,2})?|ex:(?:${EX}):(?:[a-z]+(?:_[a-z]+)*|[1-9][0-9]{0,2}:why)|learned|recap|next|done`;
 const SHARED = `${SHARED_KEYS.join("|")}|ex:(?:${EX}):(?:${GUIDE_PARTS.join("|")})`;
 /** A split part of a long line: ":a", ":b", … */
 const SPLIT = "(?::[a-z])?";

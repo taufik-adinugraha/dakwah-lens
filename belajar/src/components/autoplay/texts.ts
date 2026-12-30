@@ -170,6 +170,7 @@ const EN: AutoplayTexts = {
     reminder: "Take your time, there is no hurry.",
     skip_offer: "To continue without this practice, click “Skip practice”.",
     surah_done: "Your next choices are on the screen.",
+    words_again: "Now we go back to the first word, and see how each word is put together.",
   },
   guide: {
     mushafLine: "The ayah being recited",
