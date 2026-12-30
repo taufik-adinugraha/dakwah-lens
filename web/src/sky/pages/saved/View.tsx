@@ -149,7 +149,8 @@ function ItemOpening({ item, date, whole, hidden }: { item: SavedItem; date: str
     <>
       <ReleaseButton id={item.id} name={name} />
       <time className="no" dateTime={item.when} title={t("saved_on", { date })}>
-        {date}
+        {new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(item.when))}
+        <span> {item.when.slice(0, 4)}</span>
       </time>
     </>
   );

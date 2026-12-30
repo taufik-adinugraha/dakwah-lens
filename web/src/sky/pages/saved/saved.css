@@ -15,6 +15,7 @@
   #awal {
     --bw: min(1040px, 100vw - 2 * var(--m) - 132px, 150svh);
     --bh: clamp(272px, 44svh, 470px);
+    --tengah: clamp(136px, 22svh, 235px);
     --T: 104px;
     height: auto;
     min-height: max(100svh, 600px);
@@ -76,6 +77,12 @@
     font-size: 15px;
     color: #5b3d17;
     white-space: nowrap;
+  }
+  /* here the page is too narrow for the year, it would lie in the fold */
+  @media (min-width: 760px) and (max-width: 1099px) {
+    .kakihal .no span {
+      display: none;
+    }
   }
   /* a post: a cutting from a newspaper */
   .guntingan {

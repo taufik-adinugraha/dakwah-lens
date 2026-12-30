@@ -225,6 +225,26 @@
   font-size: 19px;
   color: #5b3d17;
 }
+/* a narrow or enlarged laptop: the number of the page keeps clear of the fold */
+@media (min-width: 760px) and (max-width: 1099px) {
+  .kakihal {
+    gap: 2px;
+  }
+  .kakihal button,
+  .kakihal a {
+    gap: 5px;
+    padding: 0 5px;
+    font-size: 14px;
+  }
+  .kakihal svg {
+    width: 22px;
+    height: 22px;
+  }
+  .kakihal .no {
+    padding: 0 2px 11px;
+    font-size: 16px;
+  }
+}
 @media (max-width: 759px) {
   .kakihal {
     flex-wrap: wrap;

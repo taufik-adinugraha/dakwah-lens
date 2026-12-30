@@ -21,6 +21,7 @@
     text-align: center;
     --bw: min(1040px, 100vw - 2 * var(--m) - 132px, 150svh);
     --bh: clamp(316px, 46svh, 470px);
+    --tengah: clamp(158px, 23svh, 235px);
     --lb: 40px;
   }
   #judul {
@@ -161,6 +162,7 @@
   /* ---------- reading the answers ---------- */
   #awal.baca {
     --bh: max(clamp(360px, 56svh, 560px), var(--perlu, 0px));
+    --tengah: clamp(180px, 28svh, 280px);
   }
   .baca .pena {
     display: none;
@@ -424,11 +426,11 @@
     cursor: pointer;
   }
   .punggung:has(input:not(:checked)) {
-    filter: brightness(0.56) saturate(0.55);
+    filter: brightness(0.8) saturate(0.7);
     translate: 0 13px;
   }
   .punggung:has(input:not(:checked)):hover {
-    filter: brightness(0.8) saturate(0.8);
+    filter: brightness(0.92) saturate(0.9);
     translate: 0 6px;
   }
   /* after a search: how many above each spine; the one that lies open stands forward and glows */
@@ -445,7 +447,7 @@
     text-shadow: var(--teduh);
   }
   .baca .punggung:not([data-n]) {
-    filter: brightness(0.52) saturate(0.5);
+    filter: brightness(0.74) saturate(0.65);
     translate: 0 8px;
     cursor: default;
   }
@@ -669,6 +671,12 @@
     }
     .baca .rak {
       gap: 62px;
+    }
+  }
+  /* a low screen has a lower book: three examples, the fourth would be cut by its edge */
+  @media (min-width: 760px) and (max-height: 728px) {
+    .misal button:nth-child(4) {
+      display: none;
     }
   }
   @media (min-width: 760px) and (max-width: 1023px) {
