@@ -1,10 +1,11 @@
 "use client";
 
 import clsx from "clsx";
-import { ArrowLeft, Check, X } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { PageHead } from "@/components/frame/PageHead";
 import { ClipButton, ClipPageStatus, ClipPlayerProvider, useClipPlayerContext } from "@/components/library/ClipButton";
 import { MixedText } from "@/components/library/MixedText";
 import { useKosakataProgress } from "@/hooks/useKosakataProgress";
@@ -44,7 +45,7 @@ function Verdict({ right, children }: { right: boolean; children: ReactNode }) {
     ref.current?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
   }, []);
   return (
-    <div ref={ref} role="status" data-path-feedback={right ? "right" : "wrong"} className={clsx("mt-4 rounded-2xl p-4", right ? "bg-ok-bg" : "bg-notice-bg")}>
+    <div ref={ref} role="status" data-path-feedback={right ? "right" : "wrong"} className={clsx("mt-5 rounded-2xl p-4", right ? "bg-ok-bg" : "bg-notice-bg")}>
       <p className={clsx("font-semibold", right ? "text-forest" : "text-notice")}>{t(right ? "right" : "wrong")}</p>
       {children}
     </div>
@@ -70,12 +71,7 @@ function Runner({ data, level, batch, passPercent, order, source, ayahSounds = {
   const { progress, save } = useKosakataProgress();
   const [run, setRun] = useState<Run | null>(null);
   const title = batch === null ? t("test_title_level", { level }) : t("test_title_batch", { level, batch });
-  const back = (
-    <Link href={kosakataPathHref()} className="inline-flex items-center gap-1 text-sm font-semibold text-forest">
-      <ArrowLeft aria-hidden className="size-4" />
-      {t("back")}
-    </Link>
-  );
+  const up = { href: kosakataPathHref(), label: t("back") };
 
   // Built inside the click: questions are drawn at random, which a server render could not match, and
   // the click lets the first "listen" question sound.
@@ -95,13 +91,14 @@ function Runner({ data, level, batch, passPercent, order, source, ayahSounds = {
     const review = batch === null ? 0 : Math.min(data.review, data.earlier.length);
     return (
       <div data-path-test-intro="">
-        {back}
-        <h1 className="mt-4 font-display text-2xl font-medium">{title}</h1>
-        <p className="mt-2 text-base text-ink-muted">{t("test_intro", { n: total, pct: passPercent, k: passMark(total, passPercent) })}</p>
-        {review > 0 ? <p className="mt-1 text-base text-ink-muted">{t("test_intro_review", { r: review })}</p> : null}
-        <button type="button" data-path-begin="" className="btn-primary mt-5" onClick={start}>
-          {t("test_start")}
-        </button>
+        <PageHead up={up} title={title} />
+        <div className="kolom-h mt-3">
+          <p className="max-w-prose text-lg">{t("test_intro", { n: total, pct: passPercent, k: passMark(total, passPercent) })}</p>
+          {review > 0 ? <p className="mt-1 max-w-prose text-base text-ink-muted">{t("test_intro_review", { r: review })}</p> : null}
+          <button type="button" data-path-begin="" className="btn-primary mt-6" onClick={start}>
+            {t("test_start")}
+          </button>
+        </div>
       </div>
     );
   }
@@ -115,15 +112,13 @@ function Runner({ data, level, batch, passPercent, order, source, ayahSounds = {
     const nextName = next ? t("what_batch", { level: parseBatchId(next).level, batch: parseBatchId(next).batch }) : null;
     return (
       <div data-path-result={run.passed ? "passed" : "failed"}>
-        {back}
-        <section className="mt-4 rounded-2xl white-card p-5">
-          <p className="text-sm font-semibold text-forest">{title}</p>
-          <p className={clsx("mt-1 font-display text-4xl font-medium tabular-nums", run.passed ? "text-forest" : "text-notice")}>{pct}%</p>
-          <p className="mt-2 text-base text-ink">
+        <PageHead up={up} meta={title} title={<span className={clsx("text-5xl tabular-nums", run.passed ? "text-good" : "text-notice")}>{pct}%</span>} />
+        <section className="kolom-h mt-2">
+          <p className="max-w-prose text-lg text-ink">
             <strong className="font-semibold">{t(run.passed ? "pass" : "fail")}</strong> {t("score", { score: run.score, n: total })} {t("need", { pct: passPercent, k: passMark(total, passPercent), n: total })}
           </p>
-          {run.passed && nextName ? <p className="mt-1 text-base text-ink">{t("opened", { what: nextName })}</p> : null}
-          <div className="mt-4 flex flex-wrap gap-3">
+          {run.passed && nextName ? <p className="mt-1 text-lg text-ink">{t("opened", { what: nextName })}</p> : null}
+          <div className="mt-6 flex flex-wrap gap-3">
             {run.passed ? (
               <>
                 {next ? (
@@ -150,11 +145,11 @@ function Runner({ data, level, batch, passPercent, order, source, ayahSounds = {
           </div>
         </section>
         {run.missed.length > 0 ? (
-          <section className="mt-5">
-            <h2 className="text-lg font-semibold text-ink">{t("missed")}</h2>
-            <ul className="mt-2 divide-y divide-hairline rounded-2xl white-card">
+          <section className="kolom-h mt-10">
+            <h2 className="font-display text-2xl text-ink">{t("missed")}</h2>
+            <ul className="mt-2 divide-y divide-hairline">
               {run.missed.map((m) => (
-                <li key={m.key} data-path-missed={m.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 p-3">
+                <li key={m.key} data-path-missed={m.key} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-2">
                   <p className="min-w-0 text-base text-ink">
                     <MixedText text={t("answer", { word: m.ar, translit: m.translit, meaning: m.meaning[lang] })} />
                   </p>
@@ -166,7 +161,7 @@ function Runner({ data, level, batch, passPercent, order, source, ayahSounds = {
             <ClipPageStatus />
           </section>
         ) : (
-          <p className="mt-4 text-base text-ink-muted">{t("all_right")}</p>
+          <p className="kolom-h mt-6 text-base text-ink-muted">{t("all_right")}</p>
         )}
       </div>
     );
@@ -220,6 +215,7 @@ function Runner({ data, level, batch, passPercent, order, source, ayahSounds = {
     <NextBarPage
       data-path-question={item.key}
       data-q-kind={q.kind}
+      head={<PageHead up={up} title={title} />}
       bar={
         answered ? (
           <button type="button" data-path-next-q="" className="btn-primary w-full" onClick={advance}>
@@ -228,14 +224,12 @@ function Runner({ data, level, batch, passPercent, order, source, ayahSounds = {
         ) : null
       }
     >
-      {back}
-      <p className="mt-4 text-sm font-semibold text-forest">{title}</p>
-      <p className="text-base text-ink-muted">{t("q_of", { i: run.i + 1, n: total })}</p>
-      <div role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={run.i + (answered ? 1 : 0)} className="mt-2 h-2 overflow-hidden rounded-full bg-paper-deep">
+      <p className="text-sm text-ink-muted tabular-nums">{t("q_of", { i: run.i + 1, n: total })}</p>
+      <div role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={run.i + (answered ? 1 : 0)} className="mt-3 h-1.5 overflow-hidden rounded-full bg-paper-deep">
         <div style={{ width: `${((run.i + (answered ? 1 : 0)) * 100) / total}%` }} className="h-full bg-forest" />
       </div>
-      <section className="mt-4 space-y-4 rounded-2xl white-card p-5">
-        <h1 className="text-lg font-semibold text-ink">{t(q.kind === "part" ? "q_part" : q.kind === "hear" ? "q_hear" : q.kind === "ayah" ? "q_ayah" : "q_word")}</h1>
+      <section className="mt-5 space-y-4">
+        <h2 className="text-lg font-semibold text-ink">{t(q.kind === "part" ? "q_part" : q.kind === "hear" ? "q_hear" : q.kind === "ayah" ? "q_ayah" : "q_word")}</h2>
         {q.kind === "part" && item.word ? <PartTiles word={item.word} /> : null}
         {q.kind === "word" ? (
           <p lang="ar" dir="rtl" className="arabic-inline ar-clear text-center text-ar-xl text-ink">
@@ -266,10 +260,10 @@ function Runner({ data, level, batch, passPercent, order, source, ayahSounds = {
                 onClick={() => pick(i)}
                 className={clsx(
                   "relative flex min-h-14 w-full items-center justify-center rounded-2xl px-11 py-2 text-left text-lg",
-                  !answered && "tile cursor-pointer border text-ink hover:border-forest",
+                  !answered && "tile cursor-pointer border-2 text-ink hover:border-forest",
                   answered && isAnswer && "border-2 border-good bg-ok-bg font-semibold text-ink",
                   answered && !isAnswer && chosen && "border-2 border-notice bg-notice-bg text-ink",
-                  answered && !isAnswer && !chosen && "border border-hairline text-ink-muted",
+                  answered && !isAnswer && !chosen && "border-2 border-transparent text-ink-muted",
                 )}
               >
                 {/* Centred; a meaning longer than one line fills it and is read from the left. */}

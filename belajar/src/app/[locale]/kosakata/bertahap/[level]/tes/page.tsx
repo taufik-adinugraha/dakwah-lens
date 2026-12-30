@@ -27,7 +27,7 @@ export default async function KosakataLevelTestPage({ params }: PageProps<"/[loc
   const level = levelOf(src, rawLevel);
   if (!level) notFound();
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <div className="[--kolom:44rem]">
       <PathTest
         data={testData(src, level, null)}
         level={level.n}

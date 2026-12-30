@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Check, Lock } from "lucide-react";
+import { Check, ChevronDown, Lock } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -44,7 +44,7 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
           role="img"
           aria-label={t("band_label", { levels: words.map((l) => t("band_level", { n: l.n, pct: pct(percent(l.cum ?? 0)) })).join(", ") })}
           data-path-band=""
-          className="flex h-9 overflow-hidden rounded-xl border border-border-ui bg-paper-deep"
+          className="tabung flex h-10"
         >
           {words.map((l, i) => {
             const before = i === 0 ? 0 : (words[i - 1].cum ?? 0);
@@ -52,14 +52,15 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
               <span
                 key={l.n}
                 style={{ width: `${((l.cum ?? 0) - before) / 100}%` }}
-                className={clsx("flex min-w-0 items-center justify-center overflow-hidden border-e border-border-ui text-xs font-semibold", allPassed(l) ? "bg-forest text-paper" : "text-ink")}
+                data-full={allPassed(l) ? "" : undefined}
+                className="flex min-w-0 items-center justify-center overflow-hidden text-sm text-ink"
               >
                 L{l.n}
               </span>
             );
           })}
         </div>
-        <p className="mt-2 text-sm text-ink-muted" data-path-covered={Math.round(covered)}>
+        <p className="mt-3 text-base text-ink-muted" data-path-covered={Math.round(covered)}>
           {line.kind === "none"
             ? t("cov_none", { pct: pct(percent(first.cum ?? 0)) })
             : line.kind === "first"
@@ -78,24 +79,25 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
             {t(goOnKey(p, next), { ...parseBatchId(next), n: cardAt(p, next) + 1 })}
           </Link>
         ) : (
-          <p className="font-semibold text-forest">{t("all_done")}</p>
+          <p className="text-lg text-forest">{t("all_done")}</p>
         )}
       </div>
 
-      <div className="mt-6 space-y-3">
+      <div className="mt-8 divide-y divide-hairline">
         {levels.map((l) => (
-          <details key={l.n} open={l.n === (nextLevel ?? 0)} data-path-level={l.n} className="rounded-2xl white-card p-4">
-            <summary className="cursor-pointer">
-              <span className="text-lg font-semibold text-ink">
+          <details key={l.n} open={l.n === (nextLevel ?? 0)} data-path-level={l.n}>
+            <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-4 [&::-webkit-details-marker]:hidden">
+              <span className="font-display text-xl text-ink">
                 {l.n === 0 ? t("level0_title") : t("level_title", { n: l.n, from: l.from ?? 0, to: l.to ?? 0 })}
               </span>
-              <span className="mt-0.5 block text-sm text-ink-soft">
+              <ChevronDown aria-hidden className="chev row-span-2 size-5 transition-transform" />
+              <span className="mt-0.5 text-base text-ink-muted">
                 {l.n === 0
                   ? t("level0_sub", { parts: partCount, batches: l.batches, pct: pct(percent(attachedShare)) })
                   : t("level_sub", { batches: l.batches, pct: pct(percent(l.cum ?? 0)) })}
               </span>
             </summary>
-            <ul className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(3.5rem,1fr))] gap-2">
+            <ul className="mt-1 grid grid-cols-[repeat(auto-fill,minmax(3.25rem,1fr))] gap-2">
               {Array.from({ length: l.batches }, (_, i) => {
                 const id = batchId(l.n, i + 1);
                 const passed = id in p.passed;
@@ -111,12 +113,12 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
                         data-path-tile={id}
                         data-state={state}
                         className={clsx(
-                          "flex min-h-14 flex-col items-center justify-center rounded-xl font-semibold tabular-nums",
-                          passed ? "border border-forest bg-forest text-paper" : "tile border-2 text-ink",
+                          "flex min-h-14 flex-col items-center justify-center rounded-2xl tabular-nums",
+                          passed ? "tile text-ink" : "glass font-semibold",
                         )}
                       >
                         {nf.format(i + 1)}
-                        {passed ? <Check aria-hidden className="size-4" /> : null}
+                        {passed ? <Check aria-hidden className="size-4 text-good" strokeWidth={3} /> : null}
                       </Link>
                     ) : (
                       <span
@@ -124,7 +126,7 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
                         aria-label={label}
                         data-path-tile={id}
                         data-state={state}
-                        className="flex min-h-14 flex-col items-center justify-center rounded-xl border border-hairline bg-paper-deep font-semibold text-ink-soft tabular-nums"
+                        className="flex min-h-14 flex-col items-center justify-center text-ink-soft tabular-nums"
                       >
                         {nf.format(i + 1)}
                         <Lock aria-hidden className="size-3.5" />
@@ -134,17 +136,17 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
                 );
               })}
             </ul>
-            <div className="mt-4">
-              <Link href={kosakataLevelTestHref(l.n)} data-path-level-test={l.n} className="chip-link min-h-12!">
+            <div className="mt-3 mb-6">
+              <Link href={kosakataLevelTestHref(l.n)} data-path-level-test={l.n} className="link-text inline-flex min-h-12 items-center text-base">
                 {t("level_test")}
               </Link>
-              <p className="mt-1 text-sm text-ink-soft">{t("level_test_sub", { n: l.questions, pct: passPercent })}</p>
+              <p className="text-sm text-ink-soft">{t("level_test_sub", { n: l.questions, pct: passPercent })}</p>
             </div>
           </details>
         ))}
       </div>
 
-      <div className="mt-6 max-w-prose space-y-1 text-sm text-ink-soft">
+      <div className="mt-8 max-w-prose space-y-2 text-sm text-ink-soft">
         <p>
           <MixedText text={t("progress_note")} />
         </p>
@@ -155,7 +157,7 @@ export function PathMap({ levels, partCount, attachedShare, totalTokens, passPer
           <button
             type="button"
             data-path-reset=""
-            className="min-h-11 cursor-pointer font-semibold text-ink underline underline-offset-2"
+            className="link-text min-h-12 cursor-pointer text-base text-ink"
             onClick={() => {
               if (!armed) {
                 setArmed(true);

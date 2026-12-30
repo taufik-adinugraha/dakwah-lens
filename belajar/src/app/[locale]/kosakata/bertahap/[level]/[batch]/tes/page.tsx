@@ -27,7 +27,7 @@ export default async function KosakataBatchTestPage({ params }: PageProps<"/[loc
   if (!level || !batch) notFound();
   const data = testData(src, level, batch);
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <div className="[--kolom:44rem]">
       <PathTest
         data={data}
         ayahSounds={ayahSounds(src, data)}
