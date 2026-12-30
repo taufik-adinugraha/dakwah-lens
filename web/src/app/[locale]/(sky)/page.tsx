@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { JsonLd } from "@/components/JsonLd";
 import { DONATIONS_OPEN } from "@/lib/donations";
@@ -20,7 +20,8 @@ import { HomeView } from "@/sky/pages/home/View";
  */
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
-  return { alternates: localeAlternates({ locale, canonicalPath: "" }) };
+  const t = await getTranslations({ locale, namespace: "Landing" });
+  return { title: { absolute: t("meta_title") }, alternates: localeAlternates({ locale, canonicalPath: "" }) };
 }
 
 export default async function HomePage({ params }: PageProps<"/[locale]">) {

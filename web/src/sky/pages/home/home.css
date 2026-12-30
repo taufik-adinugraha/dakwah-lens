@@ -851,13 +851,9 @@
     #awal {
       overflow: clip visible;
     }
+    /* no room beside the ring; the foot has them too */
     #awal .logo {
-      bottom: auto;
-      top: calc(100% + 3svh);
-      opacity: 1;
-    }
-    .celah.satu {
-      height: 46svh;
+      display: none;
     }
   }
   @media (max-width: 759px) and (orientation: portrait) and (max-height: 600px) {
@@ -959,20 +955,30 @@
   .lanjutan .taut {
     font-size: 16px;
   }
+  /* One scroll, one whole screen. Every part fills the screen, its content in the middle of what the bars leave free.
+     The state layar-penuh (script.js) makes the page stop only there, as long as every part fits. No empty sky in between:
+     the clouds pass over the seams. */
   .celah {
-    height: 46svh;
+    height: 0;
   }
-  .celah.satu {
-    height: 58svh;
+  .lanjutan > section {
+    min-height: 100svh;
+    padding-block: 80px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
-  .celah.tipis {
-    height: 36svh;
+  &.layar-penuh {
+    scroll-snap-type: y mandatory;
+    scroll-padding: 0;
   }
-  .celah.darat-lagi {
-    height: 60svh;
+  &.layar-penuh :is(#awal, .lanjutan > section, .celah[data-celah="darat-lagi"], .kaki-lapang) {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
   }
   #khutbah {
     display: grid;
+    align-content: center;
     grid-template-columns: minmax(0, 1fr) min(36vw, 64svh);
     align-items: center;
     gap: 6vw;
@@ -999,7 +1005,6 @@
     text-align: center;
   }
   #tema {
-    padding-top: 24svh;
     padding-left: max(var(--m), 5vw);
     padding-right: max(var(--m), 5vw);
   }
@@ -1097,7 +1102,6 @@
   }
   /* du'a: five glass lanterns on a string of light */
   .lentera {
-    margin: 19svh calc(0px - var(--m)) 0;
     position: relative;
   }
   .lentera nav {
@@ -1198,9 +1202,6 @@
     color: var(--a);
   }
   @media (max-width: 759px) {
-    #tema {
-      padding-top: 16svh;
-    }
     #tema ul {
       flex-wrap: wrap;
       gap: clamp(16px, 3.4svh, 30px) 4%;
@@ -1225,9 +1226,6 @@
     #tema b {
       font-size: 17px;
       margin-top: clamp(8px, 1.8svh, 16px);
-    }
-    .lentera {
-      margin-top: 13svh;
     }
     .lentera nav {
       height: 530px;
@@ -1265,23 +1263,6 @@
     .lentera nav a b {
       font-size: 16px;
       margin-top: 8px;
-    }
-  }
-  @media (max-width: 759px) and (max-height: 620px) {
-    .lentera nav {
-      height: 456px;
-    }
-    .tali.dua {
-      top: 212px;
-    }
-    .lentera nav a:nth-of-type(n + 4) {
-      top: calc(var(--yh) + 212px);
-    }
-    .lentera nav a img {
-      width: 76px;
-    }
-    .lentera nav a b {
-      margin-top: 4px;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1354,7 +1335,7 @@
   /* three newest videos: one near, two further away and smaller */
   #video {
     position: relative;
-    height: max(100svh, 640px);
+    height: max(100svh, 540px);
   }
   .film {
     position: absolute;
@@ -1458,7 +1439,7 @@
   }
   .film.dua {
     right: 9.5vw;
-    top: 0;
+    top: 9svh;
     width: min(10vw, 19svh);
     --r: 14px;
   }
@@ -1467,7 +1448,7 @@
   }
   .film.tiga {
     right: max(var(--m), 4vw);
-    top: 44svh;
+    top: 50svh;
     width: min(12vw, 20svh);
     --r: 16px;
   }
@@ -1494,10 +1475,10 @@
   }
   .bintang {
     position: relative;
-    height: 51svh;
-    min-height: 350px;
+    width: 100%;
+    height: clamp(280px, 100svh - 476px, 480px);
     max-width: 1180px;
-    margin: 3svh auto 0;
+    margin: 2svh auto 0;
   }
   .bintang li {
     position: absolute;
@@ -1738,20 +1719,11 @@
     .lanjutan p {
       font-size: 16px;
     }
-    .celah {
-      height: 40svh;
-    }
-    .celah.satu {
-      height: 30svh;
-    }
-    .celah.tipis {
-      height: 30svh;
-    }
-    .celah.darat-lagi {
-      height: 62svh;
+    .lanjutan > section {
+      padding-block: 64px 76px;
     }
     #khutbah {
-      display: block;
+      display: flex;
       padding-left: var(--m);
       padding-right: var(--m);
     }
@@ -1759,12 +1731,12 @@
       margin-top: 18px;
     }
     .gulungan {
-      width: min(100%, 360px);
-      margin: 9svh auto 0;
+      width: min(100%, 360px, 42svh);
+      margin: 4svh auto 0;
     }
     /* three covers on one screen: the newest large in front, the other two behind it, a little tucked under. --u: one percent of the width, limited by the height of the screen */
     #video {
-      --u: min(1vw, 0.79svh);
+      --u: min(1vw, 0.56svh);
       height: auto;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -1789,9 +1761,9 @@
       margin-bottom: 20px;
       font-size: 25px;
     }
+    /* the cover in front says its title itself */
     #video .ket .terbaru {
-      grid-row: 3;
-      margin-top: 24px;
+      display: none;
     }
     #video .ket .deret {
       grid-row: 4;
@@ -2166,26 +2138,28 @@
   }
 
   /* our foundation: one verse, alone in the sky; then how the material is made */
-  #daleel,
   #cara {
     text-align: center;
   }
-  #daleel .ar {
+  #kitab .daleel {
+    margin-top: 6svh;
+  }
+  #kitab .daleel .ar {
     text-align: center;
     max-width: 17em;
     margin: 26px auto 0;
     color: #fff;
-    font-size: clamp(27px, 3vw, 44px);
+    font-size: clamp(25px, min(3vw, 4.8svh), 44px);
     text-wrap: balance;
     text-shadow: 0 0 22px rgb(255 214 138/0.42);
   }
-  #daleel p:not(.ar),
+  #kitab .daleel p:not(.ar),
   #cara .kata {
     max-width: 36em;
     margin: 18px auto 0;
     text-wrap: pretty;
   }
-  #daleel .asal {
+  #kitab .daleel .asal {
     margin-top: 8px;
     color: var(--h);
   }
@@ -2231,26 +2205,187 @@
   }
 
   @media (max-width: 759px) {
+    /* the city large, its four doors beside each other below it */
     .pintu-lima {
-      grid-template-columns: 1fr 1fr;
-      column-gap: 8%;
-    }
-    .pintu-lima li {
-      margin-bottom: 26px;
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: 10px;
+      margin-top: 2svh;
     }
     .pintu-lima .kota {
       grid-column: 1 / -1;
       order: -1;
+      margin-bottom: 3svh;
     }
     .pintu-lima .bingkai {
-      max-height: 27svh;
+      width: 100%;
+      max-width: 13svh;
       margin-inline: auto;
     }
     .pintu-lima .kota .bingkai {
-      max-height: 30svh;
+      max-width: 34svh;
     }
     .pintu-lima b {
-      margin-top: 12px;
+      margin-top: 10px;
+    }
+    .pintu-lima li:not(.kota) b {
+      font-size: 14.5px;
+    }
+    .pintu-lima li:not(.kota) small {
+      display: none;
+    }
+    #ruang .deret {
+      margin-top: 2svh;
+    }
+  }
+  @media (max-width: 759px) and (max-height: 930px) {
+    .bintang {
+      gap: 6px 0;
+      margin-top: 14px;
+    }
+    .bintang button {
+      min-height: 52px;
+    }
+    .bintang span {
+      line-height: 1.55;
+    }
+    .bintang li:is(:nth-child(2), :nth-child(5), :nth-child(7), :nth-child(9)) {
+      padding-top: 8px;
+    }
+  }
+  @media (max-width: 759px) and (max-height: 780px) {
+    .lanjutan > section {
+      padding-block: clamp(44px, 7.8svh, 58px) 44px;
+    }
+    #video {
+      --u: min(1vw, 0.54svh);
+    }
+    #video #h-video {
+      margin-bottom: 10px;
+    }
+    .pintu-lima .kota .bingkai {
+      max-width: 31svh;
+    }
+    .lanjutan .h {
+      font-size: 24px;
+    }
+    .lanjutan .deret {
+      margin-top: 16px;
+    }
+    #belajar .h {
+      font-size: 22px;
+    }
+    .bintang {
+      margin-top: 8px;
+      gap: 2px 0;
+    }
+    #belajar #hitung {
+      margin-top: 4px;
+    }
+    #belajar .deret {
+      margin-top: 10px;
+    }
+    #belajar .taut {
+      display: none;
+    }
+    .lentera nav {
+      height: 446px;
+      margin-top: 4px;
+    }
+    .tali.dua {
+      top: 204px;
+    }
+    .lentera nav a:nth-of-type(n + 4) {
+      top: calc(var(--yh) + 204px);
+    }
+    .lentera nav a img {
+      width: 74px;
+    }
+    .lentera nav a b {
+      margin-top: 2px;
+    }
+    .lentera .deret {
+      margin-top: 0;
+    }
+    #kitab .papan {
+      margin-top: 14px;
+    }
+    #kitab .daleel {
+      margin-top: 26px;
+    }
+    #kitab .daleel .ar {
+      margin-top: 10px;
+      font-size: 24px;
+    }
+    #kitab .daleel p:not(.ar) {
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+  }
+  @media (max-width: 759px) and (max-height: 650px) {
+    #belajar .h {
+      font-size: 20px;
+    }
+    .bintang li:nth-child(n) {
+      --kh: 38px;
+    }
+    .bintang li:nth-child(-n + 2) {
+      --kh: 48px;
+    }
+  }
+  /* a low window on a laptop */
+  @media (min-width: 760px) and (max-height: 740px) {
+    .lanjutan > section {
+      padding-block: 60px 36px;
+    }
+    .lanjutan .deret {
+      margin-top: 20px;
+    }
+    #kitab .daleel {
+      margin-top: 4svh;
+    }
+    #belajar .h {
+      max-width: none;
+      font-size: clamp(25px, 2.4vw, 34px);
+    }
+    .bintang {
+      height: clamp(235px, 100svh - 390px, 480px);
+    }
+    .bintang li:nth-child(n) {
+      --kh: 48px;
+    }
+    .bintang li:nth-child(-n + 2) {
+      --kh: 62px;
+    }
+    #tema ul {
+      margin-top: 2svh;
+    }
+    #tema li:nth-child(1) {
+      padding-top: 5svh;
+    }
+    #tema li:nth-child(2) {
+      padding-top: 15svh;
+    }
+    #tema li:nth-child(4) {
+      padding-top: 11svh;
+    }
+    .bt {
+      height: clamp(150px, min(20vw, 30svh), 290px);
+    }
+    #tema b {
+      margin-top: 16px;
+    }
+  }
+  @media (min-width: 760px) and (max-height: 640px) {
+    .lentera nav {
+      height: 368px;
+    }
+    .lentera nav a img {
+      width: 100px;
+    }
+    .ayun::after {
+      width: 270px;
+      height: 270px;
+      top: calc(var(--k) + 90px);
     }
   }
   @media (prefers-reduced-motion: reduce) {

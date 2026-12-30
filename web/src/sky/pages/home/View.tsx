@@ -390,6 +390,43 @@ export function HomeView({
         </section>
         <Gap after="belajar" />
 
+        <section id="doa" data-bagian="kitab" className="lentera" aria-labelledby="h-doa">
+          <h2 id="h-doa">{t("doa_title")}</h2>
+          <nav aria-labelledby="h-doa">
+            <Strings />
+            {LANTERNS.map(({ topic, picture, light, at, phone }, i) => (
+              <SkyLink
+                key={topic}
+                href={`/doa/${topic}`}
+                style={
+                  {
+                    "--x": at[0],
+                    "--y": `${at[1]}px`,
+                    "--k": `${at[2]}px`,
+                    "--xh": phone[0],
+                    "--yh": `${phone[1]}px`,
+                    "--kh": `${phone[2]}px`,
+                    "--a": light,
+                    "--i": i,
+                  } as CSSProperties
+                }
+              >
+                <span className="ayun">
+                  <i className="kawat" />
+                  <img src={`/langit/lentera-${picture}.webp`} width={258} height={420} alt="" loading="lazy" />
+                </span>
+                <b>{t(`doa_${topic}`)}</b>
+              </SkyLink>
+            ))}
+          </nav>
+          <p className="deret">
+            <SkyLink className="taut" href="/doa">
+              {tOld("kitab_all")}
+            </SkyLink>
+          </p>
+        </section>
+        <Gap after="doa" />
+
         <section id="kitab" data-bagian="kitab" className="tepi" aria-labelledby="h-kitab">
           <form role="search" action={address("/kitab", locale)} method="get">
             <label className="h" htmlFor="q" id="h-kitab">
@@ -410,54 +447,14 @@ export function HomeView({
               <button className="tombol">{t("search")}</button>
             </span>
           </form>
-          <div className="lentera">
-            <h2 id="h-doa">{t("doa_title")}</h2>
-            <nav aria-labelledby="h-doa">
-              <Strings />
-              {LANTERNS.map(({ topic, picture, light, at, phone }, i) => (
-                <SkyLink
-                  key={topic}
-                  href={`/doa/${topic}`}
-                  style={
-                    {
-                      "--x": at[0],
-                      "--y": `${at[1]}px`,
-                      "--k": `${at[2]}px`,
-                      "--xh": phone[0],
-                      "--yh": `${phone[1]}px`,
-                      "--kh": `${phone[2]}px`,
-                      "--a": light,
-                      "--i": i,
-                    } as CSSProperties
-                  }
-                >
-                  <span className="ayun">
-                    <i className="kawat" />
-                    <img src={`/langit/lentera-${picture}.webp`} width={258} height={420} alt="" loading="lazy" />
-                  </span>
-                  <b>{t(`doa_${topic}`)}</b>
-                </SkyLink>
-              ))}
-            </nav>
-            <p className="deret">
-              <SkyLink className="taut" href="/doa">
-                {tOld("kitab_all")}
-              </SkyLink>
-            </p>
+          <div className="daleel">
+            <h2 className="h">{tOld("daleel_moment_eyebrow")}</h2>
+            <ArabicText>{tDaleel("verse_1_arabic")}</ArabicText>
+            <p>{tDaleel("verse_1_translation")}</p>
+            <p className="asal">{tDaleel("verse_1_source")}</p>
           </div>
         </section>
         <Gap after="kitab" />
-
-        <section id="daleel" data-bagian="kitab" className="tepi" aria-labelledby="h-daleel">
-          <h2 className="h" id="h-daleel">
-            {tOld("daleel_moment_eyebrow")}
-          </h2>
-          <ArabicText>{tDaleel("verse_1_arabic")}</ArabicText>
-          <p>{tDaleel("verse_1_translation")}</p>
-          <p className="asal">{tDaleel("verse_1_source")}</p>
-          <p>{tOld("daleel_moment_note")}</p>
-        </section>
-        <Gap after="daleel" />
 
         <section id="cara" data-bagian="bahan" className="tepi" aria-labelledby="h-cara">
           <h2 className="h" id="h-cara">
@@ -580,20 +577,9 @@ function Film({ video, place }: { video: HomeVideo; place: "utama" | "dua" | "ti
   );
 }
 
-/** Open sky after a section, where its clouds pass (CELAH in script.js). */
-const GAPS = {
-  satu: "celah satu",
-  video: "celah",
-  ruang: "celah",
-  tema: "celah tipis",
-  belajar: "celah tipis",
-  kitab: "celah tipis",
-  daleel: "celah tipis",
-  "darat-lagi": "celah darat-lagi",
-} as const;
-
-function Gap({ after }: { after: keyof typeof GAPS }) {
-  return <div className={GAPS[after]} data-celah={after} aria-hidden="true" />;
+/** The seam between two screens, where clouds pass (CELAH in script.js); it takes no room itself. */
+function Gap({ after }: { after: "satu" | "video" | "ruang" | "tema" | "belajar" | "doa" | "kitab" | "darat-lagi" }) {
+  return <div className="celah" data-celah={after} aria-hidden="true" />;
 }
 
 function ArrowButton({ side, label, d, shine }: { side: "kiri" | "kanan"; label: string; d: string; shine: string }) {
