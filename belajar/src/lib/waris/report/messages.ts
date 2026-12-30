@@ -160,10 +160,10 @@ export const REPORT_MESSAGES = {
   "laporan.ahli.beda_agama": "{kerabat} yang berbeda agama",
 
   // ── Kelompok yang tidak ditanyakan ───────────────────────────────────────────────────────────
-  "laporan.kelompok.saudara": "saudara",
-  "laporan.kelompok.saudara_kandung": "saudara kandung",
-  "laporan.kelompok.saudara_seayah": "saudara seayah",
-  "laporan.kelompok.saudara_seibu": "saudara seibu",
+  "laporan.kelompok.saudara": "saudara {pewaris}",
+  "laporan.kelompok.saudara_kandung": "saudara kandung {pewaris}",
+  "laporan.kelompok.saudara_seayah": "saudara seayah {pewaris}",
+  "laporan.kelompok.saudara_seibu": "saudara seibu {pewaris}",
   "laporan.kelompok.keponakan": "anak laki-laki dari saudara laki-laki",
   "laporan.kelompok.paman": "paman",
   "laporan.kelompok.sepupu": "sepupu",
@@ -229,7 +229,7 @@ export const REPORT_MESSAGES = {
   "laporan.dalil.label_muslim": "Terjemahan internal, bukan terjemahan terbitan",
   "laporan.dalil.catatan_penerjemah": "Catatan penerjemah",
   "laporan.dalil.tanpa_terjemah":
-    "Teks ini ditampilkan dalam bahasa Arab aslinya. Kami tidak menerjemahkannya sendiri agar maknanya tidak berubah; penjelasan aturannya ada pada catatan di atasnya.",
+    "Teks ini ditampilkan dalam bahasa Arab aslinya; penjelasan aturannya ada pada catatan di atasnya.",
   "laporan.dalil.atsar_muadh": "Putusan Mu'adh bin Jabal (atsar)",
   "laporan.dalil.bulugh": "Dikutip dalam Bulugh al-Maram; nama para perawi tercantum di akhir teks Arab.",
   "laporan.dalil.diringkas": "Bagian teks yang dilewati ditandai dengan tanda elipsis.",

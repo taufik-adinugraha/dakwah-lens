@@ -236,13 +236,14 @@ const GROUP_KEY: Readonly<Record<NotAskedInput["group"], ReportMsgKey>> = {
 };
 
 /**
- * "Saudara tidak ditanyakan karena ada anak laki-laki." (plan §5.1). A group skipped with no
+ * "Saudara almarhum tidak ditanyakan karena ada anak laki-laki." (plan §5.1). A group skipped with no
  * named relative (nothing is left over for it, e.g. after an 'aul) says "karena tidak mengubah
  * pembagian", as the questionnaire's own skip line does.
  */
 export function notAskedLines(ctx: Ctx, items: readonly NotAskedInput[]): Msg[] {
   return items.map((x) => {
-    const kelompok = msg(GROUP_KEY[x.group], undefined, true);
+    // "saudara almarhum": a son who reads it on paper took a bare "saudara" for himself and his brothers
+    const kelompok = msg(GROUP_KEY[x.group], x.group.startsWith("saudara") ? { pewaris: ctx.pewaris() } : undefined, true);
     if (x.because.length === 0) return msg("laporan.tidak.ditanya_tanpa_sebab", { kelompok });
     return msg("laporan.tidak.ditanya", { kelompok, oleh: list(x.because.map((b) => ctx.label(b))) });
   });

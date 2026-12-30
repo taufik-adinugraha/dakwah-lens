@@ -15,14 +15,14 @@ import { AiChip } from "./AiChip";
 import { Catatan } from "./Catatan";
 import { Cetak } from "./Cetak";
 import { computeReport, exitRefs, rupiahFields } from "./compute";
-import { CardsContext } from "./context";
+import { CardsContext, goTo, TABLE_ID } from "./context";
 import { DalilCardsOnly, DalilSection } from "./Dalil";
 import { Diagram } from "./Diagram";
-import { Kepala } from "./Kepala";
+import { Kepala, Rincian } from "./Kepala";
 import { Langkah, Penutup } from "./Langkah";
 import { Ringkasan } from "./Ringkasan";
 import { ExitNotice, Rujuk } from "./Rujuk";
-import { RupiahPanel } from "./RupiahPanel";
+import { REFUSAL_ID, RupiahPanel } from "./RupiahPanel";
 import { useAnswerSource, useReportDate, type AnswerSource } from "./source";
 import { useReportText } from "./text";
 import { TidakMendapat } from "./TidakMendapat";
@@ -153,6 +153,16 @@ function ReportForAnswers({ src, rules, dalil }: { src: Ada; rules: ReportRules;
     }
   };
 
+  // "Hitung dalam rupiah" stands a page below the numbers it fills in: go there. With no division to show (debts
+  // above the property) the reason stands beside the button. "Hapus nilai" brings the table back.
+  const applyAmounts = (next: Amounts | undefined) => {
+    const refused = !document.getElementById(TABLE_ID);
+    flushSync(() => setAmounts(next));
+    if (document.getElementById(TABLE_ID)) {
+      if (next || refused) goTo(TABLE_ID);
+    } else goTo(REFUSAL_ID, "center");
+  };
+
   const fromLink =
     src.from === "tautan" ? (
       <p className="mt-6 flex items-start gap-2 rounded-xl white-card px-4 py-3 text-base text-ink" data-print="hide">
@@ -181,8 +191,9 @@ function ReportForAnswers({ src, rules, dalil }: { src: Ada; rules: ReportRules;
               notes={notes}
               open={panelOpen}
               onOpenChange={setPanelOpen}
-              onApply={setAmounts}
+              onApply={applyAmounts}
               applied={!!computed.model.ringkasan?.rupiahShown}
+              refusal={amounts && computed.model.rujuk ? computed.model.rujuk.reasons : null}
             />
           }
           onRupiah={openRupiah}
@@ -208,8 +219,9 @@ function ReportForAnswers({ src, rules, dalil }: { src: Ada; rules: ReportRules;
                   notes={notes}
                   open={panelOpen}
                   onOpenChange={setPanelOpen}
-                  onApply={setAmounts}
+                  onApply={applyAmounts}
                   applied={false}
+                  refusal={null}
                 />
               ) : null}
               <DalilCardsOnly cards={exitInfo?.cards ?? []} />
@@ -259,15 +271,19 @@ function ModelView({
   // A computed report prints the compact printout (Cetak.tsx, plan §6 / M2.9) instead of the
   // screen sections; a refusal prints as it is shown.
   const compact = model.kind === "laporan" && !!g;
+  const actions = <ReportActions model={model} answers={answers} amounts={amounts} lookup={lookup} token={token} />;
   const screen = (
     <>
       <Kepala k={model.kepala} />
       {fromLink}
-      <ReportActions printAllowed={model.printAllowed} token={token} />
       {model.kind === "rujuk" || !g ? (
         <>
           {model.rujuk ? <Rujuk v={model.rujuk} /> : null}
+          <div className="mt-8 flex flex-wrap gap-3" data-print="hide">
+            {actions}
+          </div>
           {amounts ? rupiah : null}
+          <Rincian k={model.kepala} />
           <DalilCardsOnly cards={model.dalilCards} />
         </>
       ) : (
@@ -277,8 +293,10 @@ function ModelView({
             diff={model.catatan?.diff?.rows ?? []}
             dasarAnchors={dasarAnchors}
             onRupiah={g.rupiahNote ? null : onRupiah}
+            actions={actions}
           />
           {g.rupiahNote ? null : rupiah}
+          <Rincian k={model.kepala} />
           {model.diagram ? <Diagram d={model.diagram} g={g} /> : null}
           {model.tidakMendapat ? <TidakMendapat v={model.tidakMendapat} g={g} /> : null}
           {model.dalil ? <DalilSection v={model.dalil} allCards={model.dalilCards} /> : null}

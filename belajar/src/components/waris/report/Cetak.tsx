@@ -136,11 +136,11 @@ function Share({ head, cell, row }: { head: ColumnHead; cell: CellView; row: Hei
   return (
     <>
       {value ? <Frac f={value} /> : cell.none.length === 0 ? R(msg("laporan.ringkasan.tidak_mendapat")) : null}
-      {per && row.count > 1 ? <span className="wr-c-line">{R(msg("laporan.ringkasan.masing", { bagian: `${per.figure} (${per.words})` }))}</span> : null}
+      {per && row.count > 1 ? <span className="wr-c-line">{R(msg("laporan.ringkasan.masing", { bagian: `${per.figure} (${per.words}, ${per.percent} %)` }))}</span> : null}
       {cell.persons
         ? cell.persons.map((p, i) => (
             <span key={p.personId} className="wr-c-line">
-              {t("orang_ke", { n: i + 1 })}: {p.share.figure} ({p.share.words}){p.rupiah ? ` · ${p.rupiah.text}` : ""}
+              {t("orang_ke", { n: i + 1 })}: {p.share.figure} ({p.share.words}, {p.share.percent} %){p.rupiah ? ` · ${p.rupiah.text}` : ""}
             </span>
           ))
         : null}
@@ -392,6 +392,10 @@ function Ringkasan({ g, d, diff }: { g: RingkasanView; d: DiagramView | null; di
         </p>
       ) : null}
 
+      <p className="wr-c-s wr-c-gap">
+        {otherCells ? `${R(msg("laporan.catatan.mengapa_dua"))} ` : ""}
+        {R(msg("laporan.rujuk.ke_mana"))}
+      </p>
       <p className="wr-c-xs wr-c-gap">
         {R(g.fractionNote)}
         {g.rupiahNote ? ` ${R(g.rupiahNote)}` : ""}
@@ -654,7 +658,6 @@ function Catatan({ c, g, qNotes }: { c: CatatanView; g: RingkasanView; qNotes: r
       {c.diff ? (
         <>
           <p className="wr-c-h3">{R(c.diff.title)}</p>
-          <p className="wr-c-xs">{R(c.diff.why)}</p>
           <table className="wr-c-table wr-c-s">
             <thead>
               <tr>

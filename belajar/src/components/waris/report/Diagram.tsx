@@ -297,7 +297,13 @@ function buildTree(nodes: readonly TreeNode[]): { root: Item | null; outside: It
   return { root: rootNode ? make(rootNode) : null, outside };
 }
 
-function StatusLine({ col, label }: { col: TreeNodeColumn; label?: string }) {
+/** "mendapat bagian 1/8 (seperdelapan, 12,50 %)"; for several at once "masing-masing mendapat bagian …". */
+function shareLead(R: (m: Msg) => string, count: number): string {
+  const gets = msg("laporan.pohon.mendapat");
+  return R(count > 1 ? msg("laporan.ringkasan.masing", { bagian: gets }) : gets);
+}
+
+function StatusLine({ col, count, label }: { col: TreeNodeColumn; count: number; label?: string }) {
   const { R } = useReportText();
   const prefix = label ? <span className="text-ink-muted">{label}: </span> : null;
   if (col.status === "bagian") {
@@ -306,11 +312,14 @@ function StatusLine({ col, label }: { col: TreeNodeColumn; label?: string }) {
         <CircleCheck className="mt-1 h-4 w-4 shrink-0 text-forest" aria-hidden />
         <span>
           {prefix}
-          {R(msg("laporan.pohon.mendapat"))}
+          {shareLead(R, count)}
           {col.share ? (
             <>
               {" "}
-              <span className="font-semibold">{col.share.figure}</span> <span className="text-ink-muted">({col.share.words})</span>
+              <span className="font-semibold">{col.share.figure}</span>{" "}
+              <span className="text-ink-muted">
+                ({col.share.words}, {col.share.percent} %)
+              </span>
             </>
           ) : null}
         </span>
@@ -359,8 +368,8 @@ function NodeBox({ item, lead, otherLabel }: { item: Item; lead: ColumnId; other
     <div className={`inline-block max-w-full rounded-xl px-3 py-2 ${box}`}>
       <p className="font-semibold text-ink">{R(label)}</p>
       {n.kind === "wafat_lebih_dulu" ? <p className="text-sm text-ink-muted">{R(msg("laporan.pohon.wafat_dulu"))}</p> : null}
-      {leadCol ? <StatusLine col={leadCol} /> : null}
-      {otherCol ? <StatusLine col={otherCol} label={otherLabel} /> : null}
+      {leadCol ? <StatusLine col={leadCol} count={item.count} /> : null}
+      {otherCol ? <StatusLine col={otherCol} count={item.count} label={otherLabel} /> : null}
     </div>
   );
 }
@@ -386,9 +395,9 @@ function flatten(items: readonly Item[], out: Item[] = []): Item[] {
   return out;
 }
 
-function colText(R: (m: Msg) => string, col: TreeNodeColumn | undefined): string {
+function colText(R: (m: Msg) => string, col: TreeNodeColumn | undefined, count: number): string {
   if (!col) return "–";
-  if (col.status === "bagian") return `${R(msg("laporan.pohon.mendapat"))}${col.share ? ` ${col.share.figure} (${col.share.words})` : ""}`;
+  if (col.status === "bagian") return `${shareLead(R, count)}${col.share ? ` ${col.share.figure} (${col.share.words}, ${col.share.percent} %)` : ""}`;
   if (col.status === "terhalang") return col.by ? R(msg("laporan.ringkasan.terhalang_oleh", { oleh: col.by })) : R(msg("laporan.pohon.terhalang"));
   return R(msg("laporan.pohon.bukan"));
 }
@@ -418,8 +427,8 @@ function TreeTable({ items, lead, leadLabel, otherLabel, showOther }: { items: r
                   {R(label)}
                   {n.kind === "wafat_lebih_dulu" ? <span className="block text-sm font-normal text-ink-muted">{R(msg("laporan.pohon.wafat_dulu"))}</span> : null}
                 </th>
-                <td className="py-2 pr-3">{n.kind === "wafat_lebih_dulu" ? "–" : colText(R, n[lead])}</td>
-                {showOther ? <td className="py-2">{n[other] ? colText(R, n[other]) : t("sama_dengan_kolom_utama")}</td> : null}
+                <td className="py-2 pr-3">{n.kind === "wafat_lebih_dulu" ? "–" : colText(R, n[lead], it.count)}</td>
+                {showOther ? <td className="py-2">{n[other] ? colText(R, n[other], it.count) : t("sama_dengan_kolom_utama")}</td> : null}
               </tr>
             );
           })}
@@ -501,13 +510,6 @@ export function Diagram({ d, g }: { d: DiagramView; g: RingkasanView }) {
         }
         table={<TreeTable items={[...treeItems, ...tree.outside]} lead={lead} leadLabel={leadLabel} otherLabel={otherLabel} showOther={showOtherInTree} />}
       />
-      {d.tree.notAsked.length > 0 ? (
-        <ul className="mt-3 space-y-1 text-base text-ink-muted">
-          {d.tree.notAsked.map((m, i) => (
-            <li key={i}>{R(m)}</li>
-          ))}
-        </ul>
-      ) : null}
     </Section>
   );
 }

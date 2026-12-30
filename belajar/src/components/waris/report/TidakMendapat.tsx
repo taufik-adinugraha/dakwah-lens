@@ -96,18 +96,20 @@ export function TidakMendapat({ v, g }: { v: TidakMendapatView; g: RingkasanView
                 </ul>
               ) : null}
               {grp.notAsked.length > 0 ? (
-                <ul className="mt-3 space-y-3">
-                  {grp.notAsked.map((n, i) => (
-                    <li key={i} className="rounded-2xl white-card p-4">
-                      <p className="text-pretty text-ink">{R(n.text)}</p>
-                      {n.rule ? (
-                        <div className="mt-2">
-                          <RuleNote rule={n.rule} />
-                        </div>
-                      ) : null}
-                    </li>
+                <div className="mt-3 rounded-2xl white-card p-4">
+                  <ul className="list-disc space-y-1 pl-5 text-ink">
+                    {grp.notAsked.map((n, i) => (
+                      <li key={i} className="text-pretty">
+                        {R(n.text)}
+                      </li>
+                    ))}
+                  </ul>
+                  {[...new Map(grp.notAsked.flatMap((n) => (n.rule ? [[n.rule.ruleId, n.rule] as const] : []))).values()].map((r) => (
+                    <div key={r.ruleId} className="mt-4">
+                      <RuleNote rule={r} />
+                    </div>
                   ))}
-                </ul>
+                </div>
               ) : null}
               <p className="mt-4 text-pretty rounded-xl border border-hairline bg-paper-deep p-4 text-base text-ink">
                 {R(grp.closing.text)}{" "}

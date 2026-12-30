@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, ChevronDown, ExternalLink } from "lucide-react";
+import { ArrowUp, BookOpen, ChevronDown, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { openTanwin } from "@/lib/openTanwin";
@@ -8,7 +8,7 @@ import { keepPauses } from "@/sky/arabic";
 import { msg, type ArabicView, type DalilCard, type DalilRow, type DalilSectionView, type LegalRefView } from "@/lib/waris/report";
 
 import { FracFigure, RuleNote, Section } from "./bits";
-import { cardAnchor, revealTarget, useCards } from "./context";
+import { backToTable, cardAnchor, revealTarget, TABLE_ID, useCards } from "./context";
 import { useReportText } from "./text";
 
 /**
@@ -108,6 +108,19 @@ function SeeAbove({ id, seeAbove }: { id: string; seeAbove: string }) {
   );
 }
 
+/** "Dasar" in the table jumps far down the page: this is the way back. */
+function BackToTable({ anchor }: { anchor: string }) {
+  const t = useTranslations("Report.ui");
+  return (
+    <p data-print="hide">
+      <a href={`#${TABLE_ID}`} onClick={(e) => backToTable(e, anchor)} className="link-text inline-flex min-h-12 items-center gap-2">
+        <ArrowUp className="h-4 w-4" aria-hidden />
+        {t("kembali_tabel")}
+      </a>
+    </p>
+  );
+}
+
 function Row({ row, seeAbove, figure }: { row: DalilRow; seeAbove: string; figure: boolean }) {
   const { R } = useReportText();
   const cards = useCards();
@@ -126,6 +139,7 @@ function Row({ row, seeAbove, figure }: { row: DalilRow; seeAbove: string; figur
         <ChevronDown className="chev h-5 w-5 shrink-0" aria-hidden />
       </summary>
       <div className="space-y-4 pb-4">
+        {figure ? <BackToTable anchor={row.anchor} /> : null}
         {row.rules.map((r) => (
           <RuleNote key={r.ruleId} rule={r} refs={false} />
         ))}
@@ -149,6 +163,7 @@ function Row({ row, seeAbove, figure }: { row: DalilRow; seeAbove: string; figur
         {[...row.rules, ...row.courtRules].some((r) => r.legal.length > 0) ? (
           <LegalOfRow row={row} />
         ) : null}
+        {figure ? <BackToTable anchor={row.anchor} /> : null}
       </div>
     </details>
   );
