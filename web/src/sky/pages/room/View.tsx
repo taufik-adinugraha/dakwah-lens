@@ -122,7 +122,6 @@ export function RoomView(props: RoomProps) {
             <h1 id="judul" className="gelar">
               {first} <b className="rona">{second}</b>
             </h1>
-            <i className="lensa-besar" aria-hidden="true" />
           </div>
           {lenses.length > 0 && (
             <>

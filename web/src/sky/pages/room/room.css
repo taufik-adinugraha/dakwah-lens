@@ -193,44 +193,6 @@
     max-width: none;
     text-wrap: balance;
   }
-  /* the glass: clear, with a reflection, an edge that bends the light, and a shadow */
-  .lensa-besar {
-    border-radius: 50%;
-    box-shadow:
-      inset 0 0 0 1.5px rgb(255 255 255/0.75),
-      inset 0 0 0 5px rgb(255 255 255/0.14),
-      inset 0 -14px 26px -6px color-mix(in srgb, var(--h) 72%, transparent),
-      inset 0 12px 20px -6px rgb(255 255 255/0.55),
-      0 22px 30px -14px rgb(3 14 46/0.6);
-  }
-  .lensa-besar {
-    --d: 190px;
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: var(--d);
-    height: var(--d);
-    overflow: hidden;
-    pointer-events: none;
-    opacity: 0;
-    z-index: 4;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--l-atas) 90%, #fff) 58%,
-      color-mix(in srgb, var(--l-atas) 66%, var(--h)) 100%
-    );
-    will-change: transform;
-  }
-  .lensa-besar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background:
-      radial-gradient(ellipse 46% 26% at 34% 15%, rgb(255 255 255/0.72), transparent),
-      radial-gradient(circle at 78% 86%, rgb(255 255 255/0.34), transparent 20%),
-      radial-gradient(circle, transparent 62%, rgb(255 255 255/0.2) 70%);
-  }
   .rak-l {
     display: flex;
     justify-content: center;
@@ -948,9 +910,6 @@
       font-size: clamp(28px, 8.2vw, 34px);
       line-height: 1.19;
     }
-    .lensa-besar {
-      --d: 140px;
-    }
     .rak-l {
       gap: 2px;
       padding: 0 6px;
@@ -1073,7 +1032,6 @@
     #diskusi,
     #poster,
     #lain-r,
-    .papan-q .lensa-besar,
     .rak-l,
     .muka-r > p {
       display: none !important;
