@@ -1607,7 +1607,8 @@
     font-weight: inherit;
   }
   .naskah p,
-  .naskah li {
+  .naskah li,
+  .naskah figcaption {
     overflow-wrap: break-word;
   }
   /* only on paper */
