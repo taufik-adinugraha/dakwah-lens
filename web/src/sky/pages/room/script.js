@@ -1,4 +1,4 @@
-/* The room of one question: the glass lens over it, the poster with its QR code, and the row of other rooms. The article
+/* The room of one question: the glass lens beside its objects, the poster with its QR code, and the row of other rooms. The article
    on its sheet is looked after by reading/baca.js, the discussion by Discussion.tsx. `W.data.room` has the question. */
 import { bagian } from "@/sky/engine/bagian";
 
@@ -17,8 +17,7 @@ export function start(W) {
       if (i != null) e.textContent = i;
       return e;
     },
-    hp = () => S.W < 760,
-    halus = (u) => u * u * (3 - 2 * u);
+    hp = () => S.W < 760;
   $$('.muka-r a[href^="#"]').forEach((a) =>
     W.on(a, "click", (e) => {
       const t = $(a.getAttribute("href"));
@@ -48,91 +47,51 @@ export function start(W) {
   });
   W.Ruang.tinta($$("#awal .alat-baca,.tanya-l,.rak-l span"));
 
-  /* ---------- the lens ---------- */
+  /* ---------- the lens: a small ball of glass at the upper right of the chosen object. It never lies on words. ---------- */
   const pp = $(".papan-q"),
     rk = $$(".rak-l button");
   if (pp && rk.length) {
     const lb = $(".lensa-besar", pp),
-      il = $(".isi-l", pp),
-      jd = $("#judul"),
       tl = $(".tanya-l"),
-      kl = $("#ke-lensa"),
-      M = 1.34;
-    let L = { x: 0, y: 0, o: 0, s: 1 },
+      kl = $("#ke-lensa");
+    let L = [0, 0],
       T = null,
-      sapu = null,
-      ditarik = false,
       jalan = 0,
       tk = 0,
       pilihan = -1,
-      gt = 0,
-      d = 190;
+      gt = 0;
     const lukis = () => {
-      lb.style.opacity = L.o.toFixed(3);
-      lb.style.transform = `translate3d(${(L.x - d / 2).toFixed(1)}px,${(L.y - d / 2).toFixed(1)}px,0) scale(${L.s.toFixed(3)})`;
-      il.style.transform = `translate3d(${(d / 2 - L.x * M).toFixed(1)}px,${(d / 2 - L.y * M).toFixed(1)}px,0) scale(${M})`;
-      il.style.opacity = halus(Math.max(0, Math.min(1, (L.s - 0.5) / 0.35))).toFixed(2);
+      const d = lb.offsetWidth;
+      lb.style.opacity = 1;
+      lb.style.transform = `translate3d(${(L[0] - d / 2).toFixed(1)}px,${(L[1] - d / 2).toFixed(1)}px,0) scale(${((hp() ? 34 : 46) / d).toFixed(3)})`;
     };
-    /* where it rests: small, at the upper right of the chosen object, never over words */
     const rumah = () => {
       const a = pp.getBoundingClientRect(),
         e = $(".bd", rk[Math.max(0, pilihan)]),
         b = e.getBoundingClientRect(),
         w = e.offsetWidth;
-      return [b.left + b.width / 2 - a.left + w * 0.5, b.top + b.height / 2 - a.top - w * 0.3, (hp() ? 34 : 46) / d];
-    };
-    const pulang = (langsung) => {
-      const r = rumah();
-      if (langsung || TENANG) {
-        T = null;
-        L = { x: r[0], y: r[1], s: r[2], o: 1 };
-        lukis();
-      } else {
-        T = r;
-        mulai();
-      }
+      return [b.left + b.width / 2 - a.left + w * 0.5, b.top + b.height / 2 - a.top - w * 0.3];
     };
     const maju = (t) => {
       jalan = 0;
-      const dt = Math.min(0.034, (t - tk) / 1000 || 0.016);
+      if (!T) return;
+      const k = 1 - Math.exp(-Math.min(0.034, (t - tk) / 1000 || 0.016) * 11);
       tk = t;
-      if (sapu) {
-        const u = Math.min(1, (t - sapu.t0) / sapu.lama),
-          [hx, hy, hs] = rumah(),
-          w = pp.offsetWidth,
-          h = pp.offsetHeight,
-          q = halus(u),
-          v = 1 - q,
-          n = halus(Math.min(1, Math.sin(Math.PI * u) * 1.5));
-        L.x = v ** 3 * hx + 3 * v * v * q * (w * -0.24) + 3 * v * q * q * (w * 1.24) + q ** 3 * hx;
-        L.y = hy + (h * 0.5 - hy) * n;
-        L.s = hs + (1 - hs) * n;
-        L.o = Math.min(1, u * 9);
-        lukis();
-        if (u >= 1) {
-          sapu = null;
-          pulang(true);
-        }
-      } else if (T) {
-        const k = 1 - Math.exp(-dt * 11);
-        L.x += (T[0] - L.x) * k;
-        L.y += (T[1] - L.y) * k;
-        L.s += (T[2] - L.s) * k;
-        L.o += (1 - L.o) * k;
-        lukis();
-        if (Math.abs(T[0] - L.x) + Math.abs(T[1] - L.y) < 0.15 && Math.abs(T[2] - L.s) < 0.003 && L.o > 0.99) return;
-      }
-      if (sapu || T) bangun();
+      L = L.map((v, i) => v + (T[i] - v) * k);
+      lukis();
+      if (Math.abs(T[0] - L[0]) + Math.abs(T[1] - L[1]) > 0.15) jalan = W.requestAnimationFrame(maju);
     };
-    const bangun = () => {
-        if (!jalan) {
-          jalan = W.requestAnimationFrame(maju);
-        }
-      },
-      mulai = () => {
-        if (!jalan) tk = performance.now();
-        bangun();
-      };
+    const pulang = (langsung) => {
+      T = rumah();
+      if (langsung || TENANG) {
+        L = T;
+        T = null;
+        lukis();
+      } else if (!jalan) {
+        tk = performance.now();
+        jalan = W.requestAnimationFrame(maju);
+      }
+    };
     const pilih = (k, diam) => {
       k = (k + rk.length) % rk.length;
       pilihan = k;
@@ -148,59 +107,13 @@ export function start(W) {
         tl.classList.add("ganti");
         gt = W.setTimeout(isiT, 190);
       }
-      if (!diam && !sapu && !ditarik) pulang();
+      if (!diam) pulang();
     };
-    const ukur = () => {
-      d = lb.offsetWidth;
-      il.style.width = jd.offsetWidth + "px";
-      if (pilihan >= 0 && !sapu && !ditarik) pulang(true);
-    };
-    S.saatUkur(ukur);
+    S.saatUkur(() => pilihan >= 0 && pulang(true));
     rk.forEach((b, i) => W.on(b, "click", () => pilih(i)));
     G.panah($("#awal"), (v) => pilih(pilihan + v));
     pilih(0, true);
-    /* the glass follows the pointer; on a phone it is drawn along with a finger */
-    const ikut = (e) => {
-        const a = pp.getBoundingClientRect();
-        sapu = null;
-        ditarik = true;
-        T = [e.clientX - a.left, e.clientY - a.top - (e.pointerType === "mouse" ? 0 : 46), 1];
-        mulai();
-      },
-      lepas = () => {
-        if (!ditarik) return;
-        ditarik = false;
-        pulang();
-      };
-    let pg = false;
-    if (!TENANG) {
-      W.on(pp, "pointermove", (e) => {
-        if (e.pointerType === "mouse" || pg) ikut(e);
-      });
-      W.on(pp, "pointerdown", (e) => {
-        if (e.pointerType !== "mouse") {
-          pg = true;
-          ikut(e);
-        }
-      });
-      W.on(pp, "pointerleave", lepas);
-      ["pointerup", "pointercancel"].forEach((n) =>
-        W.on(window, n, () => {
-          if (pg) {
-            pg = false;
-            lepas();
-          }
-        }),
-      );
-    }
-    if (!TENANG)
-      W.setTimeout(() => {
-        if (scrollY < 40 && !ditarik) {
-          T = null;
-          sapu = { t0: performance.now(), lama: 2000 };
-          mulai();
-        }
-      }, 260);
+    pulang(true);
   }
 
   /* ---------- the poster, 1080 x 1080 ---------- */

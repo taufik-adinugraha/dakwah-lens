@@ -32,7 +32,8 @@ import { goOnTo, loginAddress, type Mode, modeOf } from "./mode";
 import { Padlock, PASSWORD_MIN } from "./Padlock";
 
 type Words = Parameters<ReturnType<typeof useTranslations<"Auth">>>[0];
-type Fault = { field?: string; key: string };
+/** `field`: said beside that field. `google`: Google sent the reader back, said at the top. */
+type Fault = { field?: string; google?: boolean; key: string };
 
 /** Errors a new verification link gets someone out of. */
 const RESEND_HELPS = ["error_email_unverified", "error_email_taken"];
@@ -42,6 +43,10 @@ const FAULT: Record<string, Words> = {
   name: "error_name_required",
   email: "error_invalid_email",
   password: "error_password_short",
+};
+const EMPTY: Record<string, Words> = {
+  email: "error_email_required",
+  password: "error_password_required",
 };
 
 /** What Google's side of a sign-in sends back in `?error=`: this one says that the address already has an
@@ -88,6 +93,12 @@ export function Doors({ asked, googleEnabled }: { asked: string; googleEnabled: 
     const inGate = [before.current, shown].every((s) => s === "signin" || s === "signup");
     before.current = shown;
     if (!inGate) window.scrollTo(0, 0);
+    else {
+      // The link stands at the lower end of the gate, and the other form begins at its upper end.
+      const head = scene.current?.querySelector(".pintu > .gelar");
+      const top = head?.getBoundingClientRect().top ?? 0;
+      if (top < 0 || top > window.innerHeight / 2) head?.scrollIntoView();
+    }
     const fields = scene.current?.querySelectorAll<HTMLInputElement>("input:not([type=hidden])") ?? [];
     const to = [...fields].find((f) => !f.value) ?? scene.current?.querySelector<HTMLElement>("#judul");
     to?.focus({ preventScroll: true });
@@ -175,7 +186,9 @@ export function Doors({ asked, googleEnabled }: { asked: string; googleEnabled: 
 /** Google's side came back without a sign-in: say why. */
 function googleFault(ask: URLSearchParams): Fault | null {
   const error = ask.get("error");
-  return error ? { key: error === NOT_LINKED ? "error_google_not_linked" : "error_google_failed" } : null;
+  return error
+    ? { google: true, key: error === NOT_LINKED ? "error_google_not_linked" : "error_google_failed" }
+    : null;
 }
 
 type Scene = {
@@ -199,7 +212,7 @@ function GateScene({
   ...scene
 }: Scene & { ask: URLSearchParams; googleEnabled: boolean }) {
   const t = useTranslations("Auth");
-  const { mode, email, callbackUrl, way } = scene;
+  const { mode, email, callbackUrl, way, fault } = scene;
   const signup = mode === "signup";
   const fields = signup ? 3 : 2;
   const [filled, setFilled] = useState(email ? 1 : 0);
@@ -213,7 +226,7 @@ function GateScene({
 
   return (
     <>
-      <section id="awal" className={signup ? "ambang buat-akun" : "ambang"} aria-labelledby="judul">
+      <section id="awal" className={fault?.google ? "ambang ditolak" : "ambang"} aria-labelledby="judul">
         <div className="kiri-m">
           {verified ? (
             <div className="sudah">
@@ -246,6 +259,7 @@ function GateScene({
             ) : (
               ask.get("reason") === "bookmark" && <p className="pengantar">{t("redirect_reason_bookmark")}</p>
             )}
+            {fault?.google && <Trouble {...scene} />}
             {googleEnabled && (
               <>
                 <form action={googleSignInAction}>
@@ -259,20 +273,28 @@ function GateScene({
               </>
             )}
             <Form {...scene} onInput={count}>
-              {(field) => (
+              {(field, wrong) => (
                 <>
                   {signup && (
                     <Line
                       label={t("field_name")}
+                      wrong={wrong("name")}
                       {...field("name")}
                       required
                       maxLength={120}
                       autoComplete="name"
                     />
                   )}
-                  <Line label={t("field_email")} {...field("email")} {...EMAIL} defaultValue={email} />
+                  <Line
+                    label={t("field_email")}
+                    wrong={wrong("email")}
+                    {...field("email")}
+                    {...EMAIL}
+                    defaultValue={email}
+                  />
                   <Line
                     label={t("field_password")}
+                    wrong={wrong("password")}
                     note={signup && t("field_password_hint")}
                     {...field("password")}
                     type="password"
@@ -281,7 +303,7 @@ function GateScene({
                     maxLength={256}
                     autoComplete={signup ? "new-password" : "current-password"}
                   />
-                  <Trouble {...scene} />
+                  {!fault?.google && !fault?.field && <Trouble {...scene} />}
                   <Submit pending={scene.isPending}>{t(signup ? "submit_signup" : "submit_signin")}</Submit>
                 </>
               )}
@@ -448,18 +470,21 @@ function Form({
   children,
 }: Scene & {
   onInput?: (e: FormEvent<HTMLFormElement>) => void;
-  children: (field: (name: string) => InputHTMLAttributes<HTMLInputElement>) => ReactNode;
+  /** `wrong`: what is said beside a field. */
+  children: (
+    field: (name: string) => InputHTMLAttributes<HTMLInputElement>,
+    wrong: (name: string) => string | undefined,
+  ) => ReactNode;
 }) {
+  const t = useTranslations("Auth");
   function wrong(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const field = e.target as HTMLInputElement;
     if (field !== e.currentTarget.querySelector(":invalid")) return;
-    const empty = field.name === "password" && mode === "signin";
-    setFault({
-      field: field.name,
-      key: empty ? "error_password_required" : (FAULT[field.name] ?? "error_generic"),
-    });
-    field.focus();
+    const key = (field.validity.valueMissing && EMPTY[field.name]) || FAULT[field.name] || "error_generic";
+    setFault({ field: field.name, key });
+    field.focus({ preventScroll: true });
+    field.closest("p")?.scrollIntoView({ block: "center" });
   }
   return (
     <form
@@ -476,12 +501,15 @@ function Form({
     >
       <input type="hidden" name="mode" value={mode} />
       <input type="hidden" name="callbackUrl" value={goOnTo(callbackUrl)} />
-      {children((name) => ({
-        id: name,
-        name,
-        "aria-invalid": fault?.field === name || undefined,
-        "aria-describedby": fault?.field === name ? "salah" : undefined,
-      }))}
+      {children(
+        (name) => ({
+          id: name,
+          name,
+          "aria-invalid": fault?.field === name || undefined,
+          "aria-describedby": fault?.field === name ? "salah" : undefined,
+        }),
+        (name) => (fault?.field === name ? t(fault.key as Words) : undefined),
+      )}
     </form>
   );
 }
@@ -489,16 +517,24 @@ function Form({
 function Line({
   label,
   note,
+  wrong,
   ...input
-}: { label: string; note?: string | false } & InputHTMLAttributes<HTMLInputElement>) {
+}: { label: string; note?: string | false; wrong?: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <p className="isian">
-      <label htmlFor={input.id}>
-        {label}
-        {note && <small> {note}</small>}
-      </label>
-      <input {...input} />
-    </p>
+    <>
+      <p className="isian">
+        <label htmlFor={input.id}>
+          {label}
+          {note && <small> {note}</small>}
+        </label>
+        <input {...input} />
+      </p>
+      {wrong && (
+        <p className="salah" id="salah" role="alert">
+          {wrong}
+        </p>
+      )}
+    </>
   );
 }
 

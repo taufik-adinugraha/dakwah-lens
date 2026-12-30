@@ -9,9 +9,12 @@
   main > section {
     text-align: center;
   }
+  /* The ground stands at the lower edge of the first screen (script.js) and the letter reaches down past it: this part is
+     as long as the letter, so the foot always begins below it. */
   #awal {
+    height: auto;
     min-height: 100svh;
-    padding: clamp(88px, 12svh, 122px) var(--m) 150px;
+    padding: clamp(88px, 12svh, 122px) var(--m) 60px;
   }
   #judul {
     font-size: clamp(30px, 3.6vw, 52px);
@@ -248,7 +251,7 @@
   }
   @media (max-width: 759px) {
     #awal {
-      padding-bottom: 120px;
+      padding-bottom: 24px;
     }
     .meja {
       margin-top: 46px;

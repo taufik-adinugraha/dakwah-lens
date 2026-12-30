@@ -7,7 +7,7 @@ export function start(W) {
     pg = $$("polygon", sv),
     gp = $(".pesawat", sv),
     ek = $(".ekor-t", sv);
-  W.Ruang.pasang({ rapat: [2.4, 2.6], awan: 1, bulanRendah: true });
+  W.Ruang.pasang({ rapat: [2.4, 2.6], awan: 1, bulanRendah: true, tinggi: 1 });
   W.Ruang.tinta([$(".sambut")]);
 
   /* the shape of each stage; unit: half the width of the paper. Four planes: left wing, right wing, left fold, right fold */

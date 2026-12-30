@@ -57,6 +57,8 @@ const EDIT_WINDOW = 15 * 60_000;
 const clock = () => Date.now();
 const localId = () => `local-${clock()}`;
 const DAY = 24 * 60 * 60_000;
+/** What an empty field says. */
+const LACKING = { body: "error_body", name: "error_name" } as const;
 const OFFICIAL = /^dakwah[\s.\-_·]*lens/i;
 
 /* ---------- what this browser remembers ---------- */
@@ -152,7 +154,8 @@ export function Discussion({ room, token, muted, moderator, items: first, more: 
   const [notify, setNotify] = useState(false);
   const [trap, setTrap] = useState("");
   const [sending, setSending] = useState(false);
-  const [wrong, setWrong] = useState<string | null>(null);
+  /** The field that is empty or wrong, and what stands beside it. */
+  const [wrong, setWrong] = useState<{ field: string; words: Words } | null>(null);
 
   /** The answer to what was sent: at the form, or at the comment it belongs to. */
   const [notice, setNotice] = useState<(Notice & { at?: string }) | null>(null);
@@ -193,25 +196,33 @@ export function Discussion({ room, token, muted, moderator, items: first, more: 
     setOpen(null);
     focus(`[data-id="${id}"] [data-k="${as === "edit" ? "edit" : "balas"}"]`);
   };
-  /** Too short: says so and goes to the field. */
-  const lacking = (form: HTMLFormElement | null, fields: Record<string, string>): boolean => {
-    const empty = Object.entries(fields).find(([, value]) => value.trim().length < 2)?.[0];
-    if (empty) form?.querySelector<HTMLElement>(`[name="${empty}"]`)?.focus();
-    return Boolean(empty);
+  /** The cursor in that field, and the field with its sentence in the middle of the screen. */
+  const goTo = (form: HTMLFormElement | null, field: string) => {
+    const input = form?.querySelector<HTMLElement>(`[name="${field}"]`);
+    input?.focus({ preventScroll: true });
+    input?.closest(".isian")?.scrollIntoView({ block: "center" });
+  };
+  /** Too short: goes to the field and gives back what to say there. */
+  const lacking = (form: HTMLFormElement | null, fields: Partial<Record<keyof typeof LACKING, string>>) => {
+    const empty = (Object.keys(fields) as (keyof typeof LACKING)[]).find((f) => fields[f]!.trim().length < 2);
+    if (!empty) return null;
+    goTo(form, empty);
+    return { field: empty, words: LACKING[empty] };
   };
 
   async function send(e: FormEvent) {
     e.preventDefault();
     if (sending) return;
-    if (lacking(sheet.current, { body, name })) {
-      setWrong(body.trim().length < 2 ? "body" : "name");
-      return tell(["salah", "error_invalid"]);
+    const empty = lacking(sheet.current, { body, name });
+    if (empty) {
+      setNotice(null);
+      return setWrong(empty);
     }
     const mail = email.trim();
     if (notify && mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) {
-      setWrong("email");
-      sheet.current?.querySelector<HTMLElement>('[name="email"]')?.focus();
-      return tell(["salah", "error_email"]);
+      setNotice(null);
+      setWrong({ field: "email", words: "error_email" });
+      return goTo(sheet.current, "email");
     }
     setWrong(null);
     setNotice(null);
@@ -258,7 +269,8 @@ export function Discussion({ room, token, muted, moderator, items: first, more: 
 
   /** Returns whether the form can close. */
   async function reply(to: Comment, form: HTMLFormElement, said: string): Promise<void> {
-    if (lacking(form, { body: said, name })) return tell(["salah", "error_invalid"], to.id);
+    const empty = lacking(form, { body: said, name });
+    if (empty) return tell(["salah", empty.words], to.id);
     setNotice(null);
     try {
       const got = await ask(api, "POST", {
@@ -291,7 +303,8 @@ export function Discussion({ room, token, muted, moderator, items: first, more: 
   }
 
   async function edit(comment: Comment, form: HTMLFormElement, said: string): Promise<void> {
-    if (lacking(form, { body: said })) return tell(["salah", "error_invalid"], comment.id);
+    const empty = lacking(form, { body: said });
+    if (empty) return tell(["salah", empty.words], comment.id);
     setNotice(null);
     try {
       const got = await ask(`${api}/${encodeURIComponent(comment.id)}`, "PATCH", { body: said.trim() });
@@ -473,7 +486,7 @@ export function Discussion({ room, token, muted, moderator, items: first, more: 
               hint={t("body_placeholder")}
               rows={3}
               value={body}
-              wrong={wrong === "body"}
+              wrong={wrong?.field === "body" ? t(wrong.words) : undefined}
               onChange={(words) => {
                 setBody(words);
                 setWrong(null);
@@ -492,12 +505,14 @@ export function Discussion({ room, token, muted, moderator, items: first, more: 
                 autoComplete="nickname"
                 placeholder={t("name_placeholder")}
                 value={name}
-                aria-invalid={wrong === "name" || undefined}
+                aria-invalid={wrong?.field === "name" || undefined}
+                aria-describedby={wrong?.field === "name" ? "salah-nama" : undefined}
                 onChange={(e) => {
                   setName(e.target.value);
                   setWrong(null);
                 }}
               />
+              {wrong?.field === "name" && <Fault id="salah-nama">{t(wrong.words)}</Fault>}
             </div>
             <label className="kabari">
               <input type="checkbox" id="kabari" checked={notify} onChange={(e) => setNotify(e.target.checked)} />
@@ -515,12 +530,14 @@ export function Discussion({ room, token, muted, moderator, items: first, more: 
                     autoComplete="email"
                     placeholder={t("email_placeholder")}
                     value={email}
-                    aria-invalid={wrong === "email" || undefined}
+                    aria-invalid={wrong?.field === "email" || undefined}
+                    aria-describedby={wrong?.field === "email" ? "salah-email" : undefined}
                     onChange={(e) => {
                       setEmail(e.target.value);
                       setWrong(null);
                     }}
                   />
+                  {wrong?.field === "email" && <Fault id="salah-email">{t(wrong.words)}</Fault>}
                 </div>
                 <p>{t("notify_privacy")}</p>
               </div>
@@ -566,9 +583,24 @@ export function Discussion({ room, token, muted, moderator, items: first, more: 
   );
 }
 
+/** What is lacking stands beside its field. */
+function Fault({ id, children }: { id: string; children: string }) {
+  return (
+    <span className="kurang" id={id} role="alert">
+      {children}
+    </span>
+  );
+}
+
 function Say({ notice, main }: { notice: Notice | null; main?: boolean }) {
+  const line = useRef<HTMLParagraphElement>(null);
+  // Below a button at the lower edge it would lie out of sight.
+  useEffect(() => {
+    if (notice) line.current?.scrollIntoView({ block: "nearest" });
+  }, [notice]);
   return (
     <p
+      ref={line}
       className={`${main ? "kata" : "kata-s"} ${notice?.tone ?? ""}`}
       role={notice?.tone === "salah" ? "alert" : "status"}
     >
@@ -603,7 +635,8 @@ type AreaProps = {
   hint?: string;
   rows: number;
   value: string;
-  wrong?: boolean;
+  /** What is wrong with it, said below it. */
+  wrong?: string;
   start?: boolean;
   onChange: (words: string) => void;
 };
@@ -634,10 +667,12 @@ function Area({ id, className = "isian", label, hint, rows, value, wrong, start,
         maxLength={BODY_MAX}
         placeholder={hint}
         value={value}
-        aria-invalid={wrong || undefined}
+        aria-invalid={wrong ? true : undefined}
+        aria-describedby={wrong ? `salah-${id}` : undefined}
         onChange={(e) => onChange(e.target.value)}
       />
       <i className="terisi" aria-hidden="true" />
+      {wrong && <Fault id={`salah-${id}`}>{wrong}</Fault>}
     </div>
   );
 }

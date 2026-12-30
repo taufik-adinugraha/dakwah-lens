@@ -184,10 +184,8 @@
     position: relative;
     width: min(1080px, 100% - 2 * var(--m));
     margin: clamp(6px, 1.6svh, 16px) auto 0;
-    touch-action: pan-y;
-    cursor: none;
   }
-  .papan-q :is(#judul, .isi-l) {
+  .papan-q #judul {
     margin: 0;
     font-size: clamp(34px, 4.3vw, 64px);
     line-height: 1.17;
@@ -232,14 +230,6 @@
       radial-gradient(ellipse 46% 26% at 34% 15%, rgb(255 255 255/0.72), transparent),
       radial-gradient(circle at 78% 86%, rgb(255 255 255/0.34), transparent 20%),
       radial-gradient(circle, transparent 62%, rgb(255 255 255/0.2) 70%);
-  }
-  .isi-l {
-    position: absolute;
-    left: 0;
-    top: 0;
-    transform-origin: 0 0;
-    text-align: center;
-    text-shadow: none !important;
   }
   .rak-l {
     display: flex;
@@ -409,6 +399,14 @@
   }
   .isian [aria-invalid="true"] {
     border-color: var(--negatif);
+  }
+  .kurang {
+    display: block;
+    margin-top: 8px;
+    font-size: 17px;
+    line-height: 1.4;
+    font-weight: var(--wk);
+    color: var(--negatif);
   }
   .besar-i textarea {
     font-size: clamp(20px, 1.6vw, 23px);
@@ -902,7 +900,7 @@
     .muka-r {
       padding-top: 74px;
     }
-    .papan-q :is(#judul, .isi-l) {
+    .papan-q #judul {
       font-size: clamp(32px, 3.7vw, 50px);
     }
     .bd {
@@ -929,18 +927,24 @@
     .muka-r {
       padding: 74px 0 96px;
     }
+    /* the date under the name of the theme: beside it, a long name sent the dot to the beginning of a line */
     .muka-r .asal {
+      display: grid;
+      grid-template-columns: auto auto;
+      line-height: 1.35;
+      text-align: left;
       font-size: 15.5px;
     }
+    .muka-r .asal span::before {
+      content: none;
+    }
     .muka-r .asal img {
+      grid-row: 1/3;
       width: 42px;
       height: 42px;
       margin-right: 9px;
     }
-    .papan-q {
-      cursor: auto;
-    }
-    .papan-q :is(#judul, .isi-l) {
+    .papan-q #judul {
       font-size: clamp(28px, 8.2vw, 34px);
       line-height: 1.19;
     }
@@ -1032,7 +1036,7 @@
       height: 32px;
       margin-right: 7px;
     }
-    .papan-q :is(#judul, .isi-l) {
+    .papan-q #judul {
       font-size: 26.5px;
     }
     .rak-l {
@@ -1055,9 +1059,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .papan-q {
-      cursor: auto;
-    }
     .kertas-p,
     .tanya-l,
     .tanya-r,

@@ -11,7 +11,9 @@
   }
 }
 :where([data-halaman="login"]) {
+  /* As long as the gate, which reaches down past the ground of the first screen (script.js). */
   #awal.ambang {
+    height: auto;
     min-height: max(100svh, 800px);
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
@@ -292,17 +294,22 @@
     flex-direction: column;
     align-items: flex-start;
   }
+  .pintu > .salah {
+    margin: 10px 0 14px;
+    text-align: center;
+    text-wrap: balance;
+  }
   @media (max-width: 999px) {
     #awal.ambang {
       grid-template-columns: minmax(0, 1fr);
       gap: 40px;
     }
-    /* The ground stands at the lower edge of the first screen and the gate reaches down past it: this is the room it needs. */
-    .ambang + .jeda {
-      height: max(40svh, calc(var(--gerbang, 1210px) - max(100svh, 800px)));
+    /* Google sent the reader back: the gate with the reason stands on the first screen, and not what an account is for */
+    .ditolak .kiri-m {
+      display: none;
     }
-    .ambang.buat-akun + .jeda {
-      --gerbang: 1370px;
+    .ambang + .jeda {
+      height: 6svh;
     }
     .kiri-m {
       padding-bottom: 0;
@@ -320,6 +327,9 @@
     }
   }
   @media (max-width: 759px) {
+    .ambang + .jeda {
+      height: 0;
+    }
     .gerbang {
       width: min(330px, 82vw);
     }

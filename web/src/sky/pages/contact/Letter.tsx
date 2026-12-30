@@ -15,6 +15,10 @@ const FAULT: Record<string, Words> = {
   email: "error_invalid_email",
   message: "error_message_too_short",
 };
+const EMPTY: Record<string, Words> = {
+  email: "error_email_required",
+  message: "error_message_required",
+};
 
 /**
  * The letter: written on the sheet itself. Only when the server has it does it fold into a paper plane
@@ -65,13 +69,15 @@ export function Letter() {
     setState(document.dispatchEvent(flight) ? "arrived" : "flying");
   }
 
-  /** Our own sentence below the letter instead of the browser's bubble; the first wrong field has the cursor. */
+  /** Our own sentence beside the field instead of the browser's bubble; the first wrong field has the cursor. */
   function wrong(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const field = e.target as HTMLInputElement;
     if (field !== sheet.current?.querySelector(":invalid")) return;
-    setFault({ field: field.name, key: FAULT[field.name] ?? "error_generic" });
-    field.focus();
+    const key = (field.validity.valueMissing && EMPTY[field.name]) || FAULT[field.name] || "error_generic";
+    setFault({ field: field.name, key });
+    field.focus({ preventScroll: true });
+    field.closest("p")?.scrollIntoView({ block: "center" });
   }
 
   function again() {
@@ -87,6 +93,8 @@ export function Letter() {
     "aria-invalid": fault?.field === name || undefined,
     "aria-describedby": fault?.field === name ? "salah-surat" : undefined,
   });
+  /** What is wrong with a field, said below it. */
+  const wrongWith = (name: string) => (fault?.field === name ? t(fault.key as Words) : undefined);
   return (
     <>
       <form
@@ -102,9 +110,17 @@ export function Letter() {
         <Stamp />
         {/* Nobody sees this field, programs fill it in. */}
         <input type="text" name="_hp" tabIndex={-1} autoComplete="off" aria-hidden="true" className="jebak" />
-        <Line label={t("field_name")} {...field("name")} required maxLength={120} autoComplete="name" />
+        <Line
+          label={t("field_name")}
+          wrong={wrongWith("name")}
+          {...field("name")}
+          required
+          maxLength={120}
+          autoComplete="name"
+        />
         <Line
           label={t("field_email")}
+          wrong={wrongWith("email")}
           {...field("email")}
           type="email"
           inputMode="email"
@@ -126,8 +142,9 @@ export function Letter() {
             placeholder={t("field_message_placeholder")}
           />
         </p>
-        <p className="salah" id="salah-surat" role="alert">
-          {fault && t(fault.key as Words)}
+        {wrongWith("message") && <Wrong>{wrongWith("message")!}</Wrong>}
+        <p className="salah" id={fault?.field ? undefined : "salah-surat"} role="alert">
+          {fault && !fault.field && t(fault.key as Words)}
         </p>
         <div className="kirim-k">
           <button className="tombol" type="submit" aria-disabled={state === "sending" || undefined}>
@@ -154,18 +171,28 @@ export function Letter() {
 function Line({
   label,
   note,
+  wrong,
   ...input
-}: { label: string; note?: string } & InputHTMLAttributes<HTMLInputElement>) {
+}: { label: string; note?: string; wrong?: string } & InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <p className="isian">
-      <label htmlFor={input.id}>
-        {label}
-        {note && <small> {note}</small>}
-      </label>
-      <input {...input} />
-    </p>
+    <>
+      <p className="isian">
+        <label htmlFor={input.id}>
+          {label}
+          {note && <small> {note}</small>}
+        </label>
+        <input {...input} />
+      </p>
+      {wrong && <Wrong>{wrong}</Wrong>}
+    </>
   );
 }
+
+const Wrong = ({ children }: { children: string }) => (
+  <p className="salah" id="salah-surat" role="alert">
+    {children}
+  </p>
+);
 
 /** The stamp on the letter: how long an answer takes. */
 function Stamp() {
