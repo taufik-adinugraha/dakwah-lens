@@ -701,6 +701,7 @@
     "b_weeks_count": "How many",
     "b_weeks_negative": "The negative ones",
     "b_weeks_tone": "{share} negative, usually {usual}",
+    "b_weeks_note": "Each week is counted when its briefing comes out. News and videos that arrive later are not in it.",
     "b_text_version": "As text",
     "b_next": "Next",
     "b_theme_previous": "Previous theme",

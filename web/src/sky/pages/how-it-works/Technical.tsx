@@ -537,7 +537,7 @@ const KITAB: { category: string; books: [string, string][] }[] = [
     category: "quran_tafsir",
     books: [
       ["Al-Qur'an al-Karim", "quran"],
-      ["Tafsir Ibn Katsir", "tafsir"],
+      ["Tafsir Ibnu Katsir", "tafsir"],
       ["Tafsir Ath-Thabari", "tafsir_tabari"],
     ],
   },

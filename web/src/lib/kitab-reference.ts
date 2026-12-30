@@ -72,6 +72,9 @@ const SURAH_BY_NAME = new Map(
   SURAHS.flatMap((names, i) => names.split("=").map((n) => [fold(n), i + 1] as const)),
 );
 
+/** "An-Nisa'" for 4: the first of the names above. */
+export const surahName = (surah: number): string | undefined => SURAHS[surah - 1]?.split("=")[0];
+
 function surahNumber(name: string): number | null {
   // "albaqarah" in one word: once more without the article.
   return SURAH_BY_NAME.get(fold(name)) ?? SURAH_BY_NAME.get(fold(name.replace(new RegExp(`^(?:${ARTICLE})`, "i"), ""))) ?? null;
