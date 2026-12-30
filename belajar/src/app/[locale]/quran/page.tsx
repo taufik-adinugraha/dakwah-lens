@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowRight, BookOpenCheck, ChevronDown, Clock, Library, Mic } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { SkyGlow } from "@/components/SkyGlow";
+import { PageHead } from "@/components/frame/PageHead";
+import { Star } from "@/components/Star";
 import { IntroCard } from "@/components/lesson/IntroCard";
 import { MixedText } from "@/components/library/MixedText";
 import { MainSiteBridge } from "@/components/MainSiteBridge";
@@ -14,6 +15,7 @@ import { visibleSurahs } from "@/lib/features";
 import { surahNamesFor } from "@/lib/ayat";
 import { ayahHref, curriculumHref, rumusHref, surahHref } from "@/lib/routes";
 import { alternatesFor, shareMetadata } from "@/lib/share";
+import { arabicNumber } from "@/lib/star";
 
 /** This page's path, lib/routes.ts quranHref() (src/lib/share.test.ts holds them equal), for
  *  its canonical address and its share card. */
@@ -45,15 +47,11 @@ export async function generateMetadata({
 /**
  * Landing page of the Qur'anic Arabic track (plan L9, L13): what
  * the track is, the surahs available now, how a lesson works and how the
- * material is built. Design pass (operator, 2026-10-10: fewer links, more
- * colour): the forest glow behind the page; each surah card is ONE
- * whole-card link to its list of ayat; the straight-to-ayah chips (a
- * returning learner's shortcut) fold into one collapsed row under the
- * cards; no breadcrumb (the header's "Belajar" is the way back to the hub).
+ * material is built. All of it stands in the sky (owner 2026-12-29): the introduction with the one golden
+ * button, each open surah with its ayat as stars, as on the front page.
  * Al-Fatihah first (operator, 2026-10-10: "show cards for other surah as
  * 'segera hadir', but not clickable"; plan L14): a surah BELAJAR_SURAHS does
- * not publish (lib/features.ts) keeps its card, the same size, but as a
- * plain element labelled "Segera hadir", and has no ayah chips. The switch
+ * not publish (lib/features.ts) is only named, under "Segera hadir". The switch
  * is read per request, so this page renders at request time.
  * Under the surahs, one short block introduces the basic curriculum and links
  * to its page (operator, 2026-10-13: "we should also explain this curriculum
@@ -69,15 +67,17 @@ export default async function QuranTrackPage({ params }: PageProps<"/[locale]/qu
   const tl = await getTranslations("Lesson");
   const published = new Set(await visibleSurahs());
   const available = SURAHS.filter((s) => published.has(s.slug));
+  const coming = SURAHS.filter((s) => !published.has(s.slug));
+  const wordsOf = (s: (typeof SURAHS)[number]) => s.ayat.reduce((n, a) => n + a.words.length, 0);
 
   // Authored per surah; a surah without an estimate shows only its counts.
   const pace: Record<string, string> = { "al-fatihah": t("fatihah_pace") };
 
   const steps = [t("how_1"), t("how_2"), t("how_3")];
   const principles = [
-    { Icon: Mic, title: t("p1_title"), body: t("p1_body") },
-    { Icon: Library, title: t("p2_title"), body: t("p2_body") },
-    { Icon: BookOpenCheck, title: t("p3_title"), body: t("p3_body") },
+    { title: t("p1_title"), body: t("p1_body") },
+    { title: t("p2_title"), body: t("p2_body") },
+    { title: t("p3_title"), body: t("p3_body") },
   ];
   const ti = await getTranslations("Intro");
   // The curriculum block: the most new steps any lesson teaches and the unit the basic level
@@ -93,216 +93,154 @@ export default async function QuranTrackPage({ params }: PageProps<"/[locale]/qu
   });
 
   return (
-    <div className="relative isolate">
-      <SkyGlow />
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-        <section className="max-w-2xl">
-          {/* Copy naming surahs goes through MixedText: "Al-Qur'an", "Al-Fatihah"
-              are never cut at the hyphen, "·" never starts a line (line breaks,
-              operator 2026-10-10). */}
-          <h1 className="text-balance font-display text-3xl font-medium tracking-[-0.015em] sm:text-5xl">
-            <MixedText text={t("title")} />
-          </h1>
-          <p className="mt-4 max-w-prose text-pretty text-lg text-ink-muted">
-            <MixedText text={t("intro")} />
-          </p>
-        </section>
+    <div className="[--kolom:56rem]">
+      {/* Copy naming surahs goes through MixedText: "Al-Qur'an", "Al-Fatihah"
+          are never cut at the hyphen, "·" never starts a line (line breaks,
+          operator 2026-10-10). */}
+      <PageHead title={<MixedText text={t("title")} />}>
+        <p className="mt-3 max-w-prose text-pretty text-lg">
+          <MixedText text={t("intro")} />
+        </p>
+      </PageHead>
 
-        <section className="mt-10" aria-labelledby="start">
-          <h2 id="start" className="text-lg font-semibold text-ink">
-            {t("start_heading")}
-          </h2>
-          <ul className="mt-3 space-y-4">
-            {/* Lesson zero first (2026-10-13): the lesson with no ayah that opens the course. */}
-            {introOpen(published) && (
-              <li>
-                <IntroCard eyebrow={ti("eyebrow")} title={ti("title")} hint={ti("card_hint")} cta={ti("card_cta")} />
-              </li>
-            )}
-            {SURAHS.map((s) => {
-              const words = s.ayat.reduce((n, a) => n + a.words.length, 0);
-              const meta = [t("surah_meta", { ayat: s.ayat.length, words }), pace[s.slug]]
-                .filter(Boolean)
-                .join(" · ");
-              if (!published.has(s.slug)) {
-                return (
-                  <li key={s.slug}>
-                    {/* Not published yet: no link (nothing to focus or
-                        click), the same card on the paper ground with a
-                        dashed edge, the way a disabled control looks here
-                        (globals.css), and the words "Segera hadir" where an
-                        open card has its status and arrow, so the state is
-                        said, not only coloured. */}
-                    <div
-                      data-coming-soon={s.slug}
-                      className="block rounded-2xl border-[1.5px] border-dashed border-border-ui bg-paper-deep p-5 sm:p-7"
-                    >
-                      <span className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-                        <span className="block">
-                          <span className="block font-display text-2xl font-medium text-ink">{s.name_id}</span>
-                          <span className="mt-1 block text-base text-ink-muted">
-                            <MixedText text={meta} />
-                          </span>
-                        </span>
-                        <span lang="ar" dir="rtl" className="quran text-ar-lg text-ink-muted">
-                          {s.name_ar}
-                        </span>
-                      </span>
-                      <span className="mt-4 flex flex-wrap items-center gap-3">
-                        <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-border-ui bg-white px-3 py-1 text-sm font-semibold text-ink">
-                          <Clock aria-hidden className="h-4 w-4 shrink-0 text-ink-muted" />
-                          {t("coming_soon")}
-                        </span>
-                      </span>
-                    </div>
-                  </li>
-                );
-              }
-              return (
-                <li key={s.slug}>
-                  {/* The whole card is the link; nothing inside it is
-                      interactive (the status is a label, not a control). */}
-                  <Link href={surahHref(s.slug)} className="glow-card block p-5 sm:p-7">
-                    <span className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-                      <span className="block">
-                        <span className="block font-display text-2xl font-medium text-ink">{s.name_id}</span>
-                        <span className="mt-1 block text-base text-ink-muted">
-                          <MixedText text={meta} />
-                        </span>
-                      </span>
-                      <span lang="ar" dir="rtl" className="quran text-ar-lg text-ink">
-                        {s.name_ar}
-                      </span>
-                    </span>
-                    {/* No "Uji coba" chip (operator, 2026-10-11); the arrow is the link's cue. */}
-                    <span className="mt-4 flex justify-end">
-                      <ArrowRight aria-hidden className="h-6 w-6 shrink-0 text-action" />
-                    </span>
-                  </Link>
+      <section className="kolom-h mt-10" aria-labelledby="start">
+        <h2 id="start" className="sr-only">
+          {t("start_heading")}
+        </h2>
+        <ul className="space-y-10">
+          {/* Lesson zero first (2026-10-13): the lesson with no ayah that opens the course. */}
+          {introOpen(published) && (
+            <li>
+              <IntroCard eyebrow={ti("eyebrow")} title={ti("title")} hint={ti("card_hint")} cta={ti("card_cta")} />
+            </li>
+          )}
+          {available.map((s) => (
+            <li key={s.slug} data-surah={s.slug}>
+              <Link href={surahHref(s.slug)} className="group block">
+                <span className="flex flex-wrap items-center justify-between gap-x-6">
+                  <span className="font-display text-3xl text-ink group-hover:underline group-hover:decoration-1 group-hover:underline-offset-8">{s.name_id}</span>
+                  <span lang="ar" dir="rtl" className="quran text-ar-lg text-ink sm:text-ar-xl">
+                    {s.name_ar}
+                  </span>
+                </span>
+                <span className="block text-base text-ink-muted">
+                  <MixedText text={[t("surah_meta", { ayat: s.ayat.length, words: wordsOf(s) }), pace[s.slug]].filter(Boolean).join(" · ")} />
+                </span>
+              </Link>
+              {/* Straight to any ayah: its star, as on the front page. */}
+              <nav aria-label={t("ayat_nav", { name: s.name_id })}>
+                <ul className="untai mt-4 flex flex-wrap gap-1.5 sm:gap-4">
+                  {s.ayat.map((a) => (
+                    <li key={a.loc}>
+                      <Link href={ayahHref(s.slug, a.ayah)} className="block">
+                        <Star>{arabicNumber(a.ayah)}</Star>
+                        <span className="sr-only">{tl("ayah", { n: a.ayah })}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </li>
+          ))}
+        </ul>
+
+        {/* What is not published yet: no link, nothing to focus or click, and the words "Segera hadir". A unit
+            with no lessons of its own has its own attribute (not data-coming-soon, one per hidden SURAH). */}
+        {coming.length + comingUnit.length > 0 && (
+          <div className="mt-12">
+            <h2 className="text-base text-ink-muted">{t("coming_soon")}</h2>
+            <ul className="mt-1 flex flex-wrap items-center gap-x-8 gap-y-1 text-ink-muted">
+              {coming.map((s) => (
+                <li key={s.slug} data-coming-soon={s.slug} className="flex items-center gap-x-3">
+                  <span className="font-display text-xl">{s.name_id}</span>
+                  <span lang="ar" dir="rtl" className="quran text-ar-sm">
+                    {s.name_ar}
+                  </span>
+                  <span className="sr-only">{t("coming_soon")}</span>
                 </li>
-              );
-            })}
-            {comingUnit.map((u) => (
-              <li key={u.id}>
-                {/* Like a surah not published yet: no link, a dashed card, the words "Segera hadir".
-                    Its own attribute (not data-coming-soon, which is one per hidden SURAH). */}
-                <div
-                  data-coming-unit={u.id}
-                  className="block rounded-2xl border-[1.5px] border-dashed border-border-ui bg-paper-deep p-5 sm:p-7"
-                >
-                  <span className="block font-display text-2xl font-medium text-ink">
+              ))}
+              {comingUnit.map((u) => (
+                <li key={u.id} data-coming-unit={u.id}>
+                  <span className="font-display text-xl">
                     <MixedText text={u.label} />
                   </span>
-                  <span className="mt-4 flex flex-wrap items-center gap-3">
-                    <span className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-border-ui bg-white px-3 py-1 text-sm font-semibold text-ink">
-                      <Clock aria-hidden className="h-4 w-4 shrink-0 text-ink-muted" />
-                      {t("coming_soon")}
-                    </span>
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          {/* Straight to any ayah, folded away: one quiet row instead of a
-              chip per ayah on every card. */}
-          <details className="mt-4 rounded-2xl white-card px-5">
-            <summary className="disclosure-row text-ink">
-              <span>{t("jump_heading")}</span>
-              <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0 text-action" />
-            </summary>
-            <div className="space-y-4 pt-1 pb-5">
-              {available.map((s) => (
-                <nav key={s.slug} aria-label={t("ayat_nav", { name: s.name_id })}>
-                  <p className="text-base font-semibold text-ink">{s.name_id}</p>
-                  <ul className="mt-2 flex flex-wrap gap-2">
-                    {s.ayat.map((a) => (
-                      <li key={a.loc}>
-                        <Link href={ayahHref(s.slug, a.ayah)} className="chip-link min-h-12! px-5!">
-                          {tl("ayah", { n: a.ayah })}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
+                  <span className="sr-only">{t("coming_soon")}</span>
+                </li>
               ))}
-            </div>
-          </details>
+            </ul>
+          </div>
+        )}
+      </section>
 
-        </section>
+      {/* The basic curriculum, in one short block with ONE link (plan L30), and beside it the cheat sheet
+          (plan L32): one sentence and ONE link. */}
+      <div className="@container kolom-h mt-16">
+        <div className="grid gap-x-14 gap-y-10 @2xl:grid-cols-2">
+          <section aria-labelledby="curriculum">
+            <h2 id="curriculum" className="font-display text-2xl">
+              {t("curriculum_heading")}
+            </h2>
+            <p className="mt-2 max-w-prose text-pretty text-base">
+              <MixedText text={t("curriculum_body", { max: maxNew, last: lastUnit })} />
+            </p>
+            <Link href={curriculumHref()} data-curriculum-link="" className="taut mt-2">
+              {t("curriculum_link")}
+            </Link>
+          </section>
+          <section aria-labelledby="rumus">
+            <h2 id="rumus" className="font-display text-2xl">
+              {t("rumus_heading")}
+            </h2>
+            <p className="mt-2 max-w-prose text-pretty text-base">
+              <MixedText text={t("rumus_body")} />
+            </p>
+            <Link href={rumusHref()} data-rumus-link="" className="taut mt-2">
+              {t("rumus_link")}
+            </Link>
+          </section>
+        </div>
+      </div>
 
-        {/* The basic curriculum, in one short block with ONE link (plan L30). Not a card of
-            the surah list above, and it never says "Segera hadir": those words belong to the
-            cards of the surahs that are not published (CI counts them). */}
-        <section className="mt-12" aria-labelledby="curriculum">
-          <h2 id="curriculum" className="text-lg font-semibold text-ink">
-            {t("curriculum_heading")}
-          </h2>
-          <p className="mt-3 max-w-prose text-pretty text-base text-ink">
-            <MixedText text={t("curriculum_body", { max: maxNew, last: lastUnit })} />
-          </p>
-          <Link href={curriculumHref()} data-curriculum-link="" className="btn-secondary mt-4">
-            <span>{t("curriculum_link")}</span>
-            <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-action" />
-          </Link>
-          {/* Beside it, the cheat sheet (plan L32): one sentence and ONE link. */}
-          <p className="mt-6 max-w-prose text-pretty text-base text-ink">
-            <MixedText text={t("rumus_body")} />
-          </p>
-          <Link href={rumusHref()} data-rumus-link="" className="btn-secondary mt-4">
-            <span>{t("rumus_link")}</span>
-            <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-action" />
-          </Link>
-        </section>
-
-        {/* "Cara belajarnya" and "Cara kami menyusun materi" fold away (operator 2026-10-14:
-            "make these sections collapsable"): the same quiet row as "Langsung ke ayat tertentu",
-            closed until opened. The heading stays a real h2, inside its summary. */}
-        <section className="mt-12" aria-labelledby="how">
-          <details className="rounded-2xl white-card px-5">
-            <summary className="disclosure-row text-ink">
-              <h2 id="how" className="text-lg font-semibold text-ink">
+      {/* "Cara belajarnya" and "Cara kami menyusun materi" fold away (operator 2026-10-14:
+          "make these sections collapsable"), closed until opened. The heading stays a real h2, inside its
+          summary. */}
+      <div className="kolom-h mt-14">
+        <section aria-labelledby="how">
+          <details className="border-t border-hairline">
+            <summary className="disclosure-row min-h-14!">
+              <h2 id="how" className="text-lg font-normal">
                 {t("how_heading")}
               </h2>
-              <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0 text-action" />
+              <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0" />
             </summary>
-            <ol className="max-w-prose space-y-3 pt-1 pb-5">
-              {steps.map((step, i) => (
-                <li key={step} className="flex gap-3 text-base text-ink">
-                  <span
-                    aria-hidden
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest-tint text-sm font-semibold text-forest"
-                  >
-                    {i + 1}
-                  </span>
-                  <span className="pt-1">
-                    <MixedText text={step} />
-                  </span>
+            <ol className="max-w-prose list-decimal space-y-3 pt-1 pb-6 pl-6 text-base">
+              {steps.map((step) => (
+                <li key={step} className="pl-1">
+                  <MixedText text={step} />
                 </li>
               ))}
             </ol>
           </details>
         </section>
 
-        <section className="mt-12" aria-labelledby="principles">
-          <details className="rounded-2xl white-card px-5">
-            <summary className="disclosure-row text-ink">
-              <h2 id="principles" className="text-lg font-semibold text-ink">
+        <section aria-labelledby="principles">
+          <details className="border-y border-hairline">
+            <summary className="disclosure-row min-h-14!">
+              <h2 id="principles" className="text-lg font-normal">
                 {t("principles_heading")}
               </h2>
-              <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0 text-action" />
+              <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0" />
             </summary>
             {/* Container query, not a media query: columns collapse as the
                 learner's text size grows (senior-ux.md §3.4). */}
-            <div className="@container pt-1 pb-5">
-              <ul className="grid gap-4 @3xl:grid-cols-3">
-                {principles.map(({ Icon, title, body }) => (
-                  <li key={title} className="rounded-2xl border border-hairline bg-paper p-5">
-                    <Icon className="h-6 w-6 text-forest" aria-hidden />
-                    <p className="mt-3 font-display text-xl font-medium">
+            <div className="@container pt-1 pb-6">
+              <ul className="grid gap-x-10 gap-y-6 @3xl:grid-cols-3">
+                {principles.map(({ title, body }) => (
+                  <li key={title} className="max-w-prose">
+                    <p className="font-display text-xl">
                       <MixedText text={title} />
                     </p>
-                    <p className="mt-1.5 text-base text-ink-muted">
+                    <p className="mt-1 text-base">
                       <MixedText text={body} />
                     </p>
                   </li>

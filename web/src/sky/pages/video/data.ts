@@ -1,3 +1,4 @@
+import { parseReference } from "@/lib/kitab-reference";
 import type { VideoCard } from "@/lib/video";
 import places from "@/sky/places.json";
 
@@ -48,4 +49,29 @@ export function journey(video: Pick<VideoCard, "youtubeId" | "place">): Journey 
   const from = told && place(told.from);
   if (from) return { id, name, at: to.at, from, km: told.km, told: told.told };
   return { id, name, at: to.at, from: JAKARTA, km: Math.round(distance(JAKARTA.at, to.at) / 100) * 100 };
+}
+
+/** "HR. Muslim no. 49 & 2584" and "QS. Al-Isra': 44" inside a line of sources. */
+const REFERENCE = /(HR\. (?:al-)?(?:Bukhari|Muslim) no\. )(\d+(?:[-–]\d+)?(?:(?:, | & )\d+(?:[-–]\d+)?)*)|QS\. [^:;,.]+: \d+(?:-\d+)?/g;
+
+/** The line of sources, with each passage our kitab library can open by its number as a link there. */
+export function sourceParts(sources: string): { text: string; kitab?: string }[] {
+  const parts: { text: string; kitab?: string }[] = [];
+  const add = (text: string, kitab?: string) => {
+    if (text) parts.push(kitab && parseReference(kitab) ? { text, kitab } : { text });
+  };
+  let at = 0;
+  for (const m of sources.matchAll(REFERENCE)) {
+    add(sources.slice(at, m.index));
+    at = m.index + m[0].length;
+    if (!m[2]) add(m[0], m[0]);
+    // each number of a list is a link of its own; of 3583-3585 the first is opened
+    else
+      m[2].split(/(, | & )/).forEach((n, i) => {
+        if (i % 2) add(n);
+        else add(i ? n : m[1] + n, m[1] + n.split(/[-–]/)[0]);
+      });
+  }
+  add(sources.slice(at));
+  return parts;
 }

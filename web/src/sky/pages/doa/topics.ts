@@ -1,6 +1,7 @@
-import { duasForTopic, TOPICS, type Dua } from "@/lib/doa";
+import { duasForTopic, TOPICS } from "@/lib/doa";
 
-/** The lantern of a topic: its name in one or two words, the colour of its glass, and that colour as ink on the sky. */
+/** The lantern of a topic: its name in one or two words (the same on the home page, `Home.doa_*`, and at the foot of Pustaka
+    Kitab), the colour of its glass, and that colour as ink on the sky. */
 const LANTERNS: Record<(typeof TOPICS)[number]["slug"], readonly [short: string, glass: string, ink: string]> = {
   ampunan: ["Ampunan", "#a3d9ff", "#a3d9ff"],
   perlindungan: ["Perlindungan", "#3363ff", "#bccbff"],
@@ -13,7 +14,7 @@ const LANTERNS: Record<(typeof TOPICS)[number]["slug"], readonly [short: string,
   "pagi-petang": ["Pagi & petang", "#ff7729", "#ffbe98"],
   fitnah: ["Fitnah", "#42ecff", "#8af3ff"],
   sabar: ["Sabar", "#4dffdb", "#90ffe9"],
-  "sakit-syifa": ["Yang sakit", "#ff66a3", "#ffb9d5"],
+  "sakit-syifa": ["Orang sakit", "#ff66a3", "#ffb9d5"],
   safar: ["Bepergian", "#42b4ff", "#93d4ff"],
   "keluarga-anak": ["Anak & keluarga", "#ff6d57", "#ffbcb2"],
   ilmu: ["Ilmu", "#b8ff4d", "#d3ff90"],
@@ -33,15 +34,11 @@ export type Lantern = {
   count: number;
 };
 
+export const lanternName = (slug: (typeof TOPICS)[number]["slug"]): string => LANTERNS[slug][0];
+
 export function halvesOfTopic(name: string): [string, string] {
   const first = /^(?:Doa|Dzikir)(?: (?:Minta|untuk|Terhindar|Menuntut))? /.exec(name)?.[0] ?? "";
   return [first, name.slice(first.length)];
-}
-
-/** What a du'a is for, in the names of the lanterns it hangs in: "Ampunan, hidayah, rezeki". Only from its own tags. */
-export function needsOf(dua: Pick<Dua, "tags">): string {
-  const names = dua.tags.flatMap((tag) => (tag in LANTERNS ? [LANTERNS[tag as keyof typeof LANTERNS][0]] : []));
-  return names.map((name, i) => (i ? name.charAt(0).toLowerCase() + name.slice(1) : name)).join(", ");
 }
 
 export const lanterns = (): Lantern[] =>

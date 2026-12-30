@@ -1,12 +1,12 @@
 /* The reading pages: size of the letters, save, share, copy, print, the line of progress, the list of contents, and
    reading from the pulpit. Nothing moves beside the text. Its looks: baca.css; its markup: ReadingParts.tsx.
    `W.data.reading` (ReadingData in ReadingParts.tsx) has what is saved, shared and copied, and every text it writes. */
-import { changeSaved, readSaved } from "@/lib/saved-readings";
 import { track } from "@/lib/track";
 
 import { b_bersama } from "../engine/b_bersama";
 import { dibaca } from "../engine/dibaca";
 import { copyText } from "./copy-text";
+import { simpan } from "./simpan";
 import { ukuran } from "./ukuran";
 
 export function baca(W) {
@@ -64,32 +64,7 @@ export function baca(W) {
     track("copy", "text");
   });
   tekan("[data-cetak]", () => window.print());
-  /* what was just let go: for a while the button offers to put it back as it was */
-  let lepas = null,
-    jamL = 0;
-  const rupaS = () => {
-    const ada = Object.hasOwn(readSaved(), data.ref);
-    $$("[data-simpan]").forEach((b) => {
-      b.setAttribute("aria-pressed", ada);
-      b.textContent = ada ? kata.saved : lepas ? kata.putBack : kata.save;
-    });
-  };
-  tekan("[data-simpan]", (b) => {
-    const ada = Object.hasOwn(readSaved(), data.ref) ? readSaved()[data.ref] : null;
-    const ok = changeSaved(data.ref, ada ? null : (lepas ?? { ...data.saved, when: Date.now(), kind: "bacaan" }));
-    clearTimeout(jamL);
-    lepas = ok ? ada : null;
-    if (lepas)
-      jamL = W.setTimeout(() => {
-        lepas = null;
-        rupaS();
-      }, 8000);
-    rupaS();
-    if (!ok) b.textContent = kata.cantSave;
-  });
-  W.on(window, "storage", rupaS);
-  W.on(window, "pageshow", rupaS);
-  rupaS();
+  simpan(W, data);
   /* on paper everything that is folded is open */
   let tutupLagi = [];
   W.on(window, "beforeprint", () => {

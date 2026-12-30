@@ -122,7 +122,6 @@ export function RoomView(props: RoomProps) {
             <h1 id="judul" className="gelar">
               {first} <b className="rona">{second}</b>
             </h1>
-            <i className="lensa-besar" aria-hidden="true" />
           </div>
           {lenses.length > 0 && (
             <>
@@ -254,10 +253,10 @@ export function RoomView(props: RoomProps) {
                     </button>
                   </p>
                   <p className="alat-baca">
-                    <button type="button" className="taut" id="cetak-p">
+                    <button type="button" className="taut cetak-d" id="cetak-p">
                       {t("poster_print")}
                     </button>
-                    <button type="button" className="taut" id="bagi-p">
+                    <button type="button" className="taut bagi-d" id="bagi-p">
                       {t("poster_share")}
                     </button>
                   </p>

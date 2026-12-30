@@ -160,14 +160,14 @@ export function WordCard({
   });
 
   return (
-    <article id={id} className="flex h-full flex-col rounded-2xl white-card p-5">
+    <article id={id} className="piece flex h-full flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm font-semibold text-ink-muted">{t("word_n", { n })}</p>
         {listen ?? null}
       </div>
 
       {/* "Kata ke-N" above, the transliteration under it: room for the marks (ar-clear). */}
-      <p lang="ar" dir="rtl" className="quran ar-clear mt-1 text-ar-lg text-ink">
+      <p lang="ar" dir="rtl" className="quran ar-clear mt-1 text-left text-ar-lg text-ink">
         {word.ar}
       </p>
       <p className="text-sm text-ink-muted">{word.translit}</p>
@@ -187,17 +187,16 @@ export function WordCard({
         )}
       </div>
 
-      <div className="mt-3 rounded-xl bg-paper-deep p-4">
+      <div className="mt-4">
         <p className="text-sm font-semibold text-ink">{whyHeading}</p>
         <p className="mt-1 text-pretty text-base text-ink">
           <Prose tokens={why} plain={word.why} emphasis />
         </p>
       </div>
 
-      <div className="mt-auto pt-3">
-
-        <details className="group/word mt-3">
-          <summary className="disclosure-row rounded-xl border-[1.5px] border-border-ui bg-white px-4 text-ink hover:border-forest">
+      <div className="mt-auto pt-2">
+        <details className="group/word">
+          <summary className="disclosure-row justify-start! text-ink">
             <span className="flex flex-col py-2">
               <span className="group-open/word:hidden">{t("details_toggle")}</span>
               <span className="hidden group-open/word:inline">{t("details_close")}</span>
@@ -297,15 +296,14 @@ export function WordCard({
             {lexeme ? <SharafPanel lexeme={lexeme} labels={labels.sharaf} tokens={sharaf} /> : null}
 
             {word.ikhtilaf.length > 0 && (
-              // Narrower sides while the word grid (a @container) is narrow: inside the card, inside
-              // "Materi lengkap", the 202px left at Sangat besar on a phone is narrower than
+              // No sides of its own: at Sangat besar on a phone the column is already the width of
               // "membolehkannya," (rule 15, 2026-10-11: the column holds the word, nothing cuts it).
-              <details className="rounded-xl white-card">
-                <summary className="disclosure-row px-3 text-ink @2xs:px-4">
+              <details>
+                <summary className="disclosure-row justify-start! text-ink">
                   <span>{t("other_views_toggle", { n: word.ikhtilaf.length })}</span>
                   <ChevronDown aria-hidden="true" className="chev h-5 w-5 shrink-0 text-ink-muted" />
                 </summary>
-                <ul className="space-y-3 px-3 pb-4 text-base text-ink-muted @2xs:px-4">
+                <ul className="space-y-3 pb-4 text-base text-ink-muted">
                   {word.ikhtilaf.map((x, i) => (
                     <li key={x.point}>
                       {/* The colon inside the text, so no line starts with it; each option

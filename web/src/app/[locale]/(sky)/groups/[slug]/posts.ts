@@ -3,14 +3,18 @@ import { and, desc, eq, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { classifyThemeGroup, LAINNYA_GROUP } from "@/lib/dashboard-metrics";
 import { localeAwareFormat } from "@/lib/date-id";
+import { isInsulting } from "@/lib/insulting-title";
 import type { Post } from "@/sky/pages/topic/data";
 import { headline } from "@/sky/pages/radar/data";
 import { TONES } from "@/sky/pages/radar-source/tone-lines";
 
 /* What the page of a theme and its button "Muat lebih banyak" (actions.ts) read, once for both. */
 
-/** The page looks back this far. */
+/** The page looks back this far for the last day with posts. What it shows are the seven days up to that one (topicData). */
 export const LAST_14_DAYS = sql`posted_at >= now() - interval '14 days'`;
+
+/** Jakarta's day of a post, "2026-12-29". */
+export const DAY = sql<string>`to_char(posted_at AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD')`;
 
 /** How many posts come at once. */
 export const PAGE_SIZE = 25;
@@ -44,11 +48,13 @@ export function scopeOf(group: string, topicIds: string[], topic: string | null)
   return branches.length > 1 ? or(...branches)! : branches[0];
 }
 
-/** The newest posts of a scope, one page of them. One more than asked for is read, to know whether there are others. */
+/** The newest posts of a scope since a day in Jakarta, one page of them. One more than asked for is read, to know whether
+ *  there are others. `next` is where the page after it begins: titles that insult are left out, so it isn't the number of
+ *  posts. */
 export async function readPosts(
   scope: SQL,
-  { tone, offset, limit, locale }: { tone: Post["tone"]; offset: number; limit: number; locale: string },
-): Promise<{ posts: Post[]; more: boolean }> {
+  { since, tone, offset, limit, locale }: { since: string; tone: Post["tone"]; offset: number; limit: number; locale: string },
+): Promise<{ posts: Post[]; more: boolean; next: number }> {
   const rows = await db
     .select({
       id: schema.socialPosts.id,
@@ -60,12 +66,21 @@ export async function readPosts(
       sentimentLabel: schema.socialPosts.sentimentLabel,
     })
     .from(schema.socialPosts)
-    .where(and(scope, tone ? eq(schema.socialPosts.sentimentLabel, tone) : undefined, LAST_14_DAYS))
+    .where(
+      and(
+        scope,
+        tone ? eq(schema.socialPosts.sentimentLabel, tone) : undefined,
+        LAST_14_DAYS,
+        sql`posted_at >= ${`${since} 00:00`}::timestamp AT TIME ZONE 'Asia/Jakarta'`,
+        sql`posted_at <= now()`,
+      ),
+    )
     .orderBy(desc(schema.socialPosts.postedAt))
     .limit(limit + 1)
     .offset(offset);
   return {
     more: rows.length > limit,
+    next: offset + limit,
     posts: rows.slice(0, limit).map((row) => ({
       id: row.id,
       title: headline(row.text, 220),
@@ -74,6 +89,6 @@ export async function readPosts(
       platform: row.platform,
       day: row.postedAt && localeAwareFormat(row.postedAt, locale, { day: "numeric", month: "long", timeZone: "Asia/Jakarta" }),
       tone: TONES.find((t) => t === row.sentimentLabel) ?? null,
-    })),
+    })).filter(({ title }) => !isInsulting(title)),
   };
 }

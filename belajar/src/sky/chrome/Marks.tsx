@@ -16,6 +16,7 @@ const SHAPES = {
   left: ["M30 9.5 17 24l13 14.5", "M29.4 8.8 17 22.6"],
   right: ["M18 9.5 31 24 18 38.5", "M18.6 8.8 31 22.6"],
   up: ["M9.5 30 24 17l14.5 13", "M8.8 29.4 22.6 17"],
+  down: ["M9.5 18 24 31l14.5-13", "M8.8 17.4 22.6 29.8"],
 } as const;
 
 /** The metal arrow inside a `<button class="arah">`: dark edge, metal, gleam. */

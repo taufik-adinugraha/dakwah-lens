@@ -5,7 +5,8 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { loadGroupPosts } from "@/app/[locale]/(sky)/groups/[slug]/actions";
 
 import type { ToneName } from "../radar/data";
-import { TONE_LINES } from "../radar-source/tone-lines";
+import { TONES } from "../radar-source/tone-lines";
+import { ToneSign } from "../radar-source/ToneSign";
 import type { Post } from "./data";
 
 /** What script.js tells the list when somebody taps a tone in the graph above it. */
@@ -15,6 +16,7 @@ type Words = {
   none: string;
   noneOf: Record<ToneName, string>;
   toneOf: Record<ToneName, string>;
+  tone: Record<ToneName, string>;
   more: string;
   loading: string;
   end: string;
@@ -25,18 +27,23 @@ type Words = {
 export function Posts({
   slug,
   topic,
+  since,
   locale,
   words,
   ...first
 }: {
   slug: string;
   topic: string | null;
+  /** The first day of the page; the list ends there. */
+  since: string;
   locale: string;
   posts: Post[];
   more: boolean;
+  /** Where the following page begins. */
+  next: number;
   words: Words;
 }) {
-  const [{ posts, more, tone }, setShown] = useState({ ...first, tone: null as ToneName | null });
+  const [{ posts, more, next, tone }, setShown] = useState({ ...first, tone: null as ToneName | null });
   /** What couldn't be fetched: another choice, told above the list, or more of it, told below. */
   const [failed, setFailed] = useState<"choice" | "more" | null>(null);
   const [busy, startTransition] = useTransition();
@@ -44,33 +51,34 @@ export function Posts({
   // Somebody who changes their mind gets the last answer they asked for, not the last to arrive.
   const asked = useRef(0);
 
-  const load = (next: ToneName | null, offset: number) => {
+  const load = (tone: ToneName | null, offset: number) => {
     const mine = ++asked.current;
+    const shown = posts.length;
     setFailed(null);
     startTransition(async () => {
       try {
-        const answer = await loadGroupPosts({ groupSlug: slug, topicId: topic, tone: next, offset, locale });
+        const answer = await loadGroupPosts({ groupSlug: slug, topicId: topic, since, tone, offset, locale });
         if (mine !== asked.current) return;
         // No answer at all is a failure too. Reading its posts while React draws would take the whole page down.
         if (!answer?.posts) throw new Error("no posts");
-        setShown((old) => ({ ...answer, tone: next, posts: offset ? [...old.posts, ...answer.posts] : answer.posts }));
+        setShown((old) => ({ ...answer, tone, posts: offset ? [...old.posts, ...answer.posts] : answer.posts }));
         // The keyboard goes on at the first one that is new.
-        if (offset) requestAnimationFrame(() => sheet.current?.querySelectorAll<HTMLElement>("li > :first-child")[offset]?.focus({ preventScroll: true }));
+        if (offset) requestAnimationFrame(() => sheet.current?.querySelectorAll<HTMLElement>("li > :first-child")[shown]?.focus({ preventScroll: true }));
       } catch {
         if (mine === asked.current) setFailed(offset ? "more" : "choice");
       }
     });
   };
 
-  const { posts: firstPosts, more: firstMore } = first;
+  const { posts: firstPosts, more: firstMore, next: firstNext } = first;
   useEffect(() => {
     const el = sheet.current!;
     const choose = (e: Event) => {
-      const next = (e as CustomEvent<ToneName | null>).detail;
-      if (next) return load(next, 0);
+      const tone = (e as CustomEvent<ToneName | null>).detail;
+      if (tone) return load(tone, 0);
       asked.current++;
       setFailed(null);
-      setShown({ posts: firstPosts, more: firstMore, tone: null });
+      setShown({ posts: firstPosts, more: firstMore, next: firstNext, tone: null });
     };
     el.addEventListener(TONE_EVENT, choose);
     return () => el.removeEventListener(TONE_EVENT, choose);
@@ -87,6 +95,15 @@ export function Posts({
         {failed === "choice" ? words.failed : ""}
       </p>
       <div className={busy ? "koran-l sibuk" : "koran-l"} id="koran" ref={sheet} aria-busy={busy}>
+        {posts.length > 0 && (
+          <p className="kunci-n" aria-hidden="true">
+            {TONES.map((key) => (
+              <span key={key}>
+                <ToneSign tone={key} /> {words.tone[key]}
+              </span>
+            ))}
+          </p>
+        )}
         {days.map(({ day, posts }) => (
           <section key={posts[0].id}>
             {day && <h3>{day}</h3>}
@@ -101,7 +118,7 @@ export function Posts({
       </div>
       <p className="deret hanya-hidup">
         {more && (
-          <button type="button" className="tombol" id="lagi" aria-disabled={busy} onClick={() => busy || load(tone, posts.length)}>
+          <button type="button" className="tombol" id="lagi" aria-disabled={busy} onClick={() => busy || load(tone, next)}>
             {busy ? words.loading : words.more}
           </button>
         )}
@@ -121,11 +138,7 @@ function Item({ post: { title, author, url, platform, tone }, words }: { post: P
     <>
       <span>{title}</span>
       <small>
-        {tone && (
-          <svg className={`n-${tone}`} viewBox="0 0 21 14" aria-hidden="true">
-            <path d={TONE_LINES[tone]} />
-          </svg>
-        )}
+        {tone && <ToneSign tone={tone} />}
         {platform === "youtube" && (
           <svg className="yt" viewBox="0 0 19 13.8" role="img" aria-label="YouTube">
             <path d={YOUTUBE} />

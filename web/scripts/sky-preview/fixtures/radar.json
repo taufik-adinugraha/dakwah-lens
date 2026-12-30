@@ -31,6 +31,8 @@
    "facebook"
   ],
   "total": 20018,
+  "from": "2026-12-22",
+  "to": "2026-12-29",
   "unlabelled": 2893,
   "topics": [
    {
@@ -74,13 +76,6 @@
       "title": "Natal di Kota Kelahiran Yesus Berubah Muram: Ribuan Peziarah 'Menghilang', Hotel Terpaksa Tutup",
       "author": "Tribunnews",
       "url": "https://www.tribunnews.com/internasional/7929172/natal-di-kota-kelahiran-yesus-berubah-muram-ribuan-peziarah-menghilang-hotel-terpaksa-tutup",
-      "tone": "negative",
-      "match": 70
-     },
-     {
-      "title": "TerNyata‼️ apa yg di bilang Alwi Segaf bahwa MUI setan bisa jadi benar #mui #pbnu #pwils #nahdiyin",
-      "author": "waroeng GM",
-      "url": "https://www.youtube.com/watch?v=qwW3y09cZUQ",
       "tone": "negative",
       "match": 70
      }
@@ -1791,13 +1786,6 @@
       "url": "https://khazanah.republika.co.id/berita/tqjv9d320/sedemikian-berhatihatinya-generasi-islam-awal-supaya-terhindar-dari-huruhara-berdarah",
       "tone": "neutral",
       "match": 90
-     },
-     {
-      "title": "MUI Nyatakan Ajaran LDII Sesat dan Menyesatkan, Minta Kejagung-Polri Bertindak",
-      "author": "Tribunnews",
-      "url": "https://www.tribunnews.com/nasional/7930000/mui-nyatakan-ajaran-ldii-sesat-dan-menyesatkan-minta-kejagung-polri-bertindak",
-      "tone": "negative",
-      "match": 85
      }
     ],
     "outlets": [

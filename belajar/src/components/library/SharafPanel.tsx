@@ -53,14 +53,14 @@ export function SharafPanel({
 }) {
   if (!lexeme.tashrif && lexeme.ilal.length === 0) return null;
   return (
-    <details open={defaultOpen} className="mt-3 rounded-xl white-card">
-      <summary className="disclosure-row px-4 text-ink">
+    <details open={defaultOpen} className="mt-3">
+      <summary className="disclosure-row justify-start! text-ink">
         <span>
           <MixedText text={labels.heading} />
         </span>
         <ChevronDown aria-hidden="true" className="chev h-5 w-5 shrink-0 text-ink-muted" />
       </summary>
-      <div className="space-y-5 px-4 pb-4">
+      <div className="space-y-5 pb-4">
         {lexeme.tashrif && (
           <div>
             <p className="text-sm text-ink-muted">

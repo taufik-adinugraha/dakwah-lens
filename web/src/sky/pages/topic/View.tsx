@@ -20,8 +20,8 @@ const Gap = () => <div className="jeda" aria-hidden="true" />;
 
 /** The room of one theme: its object stands on the hill of what is written about it, day after day; below that its topics,
  *  the tone, and the posts themselves. With `chosen` all of it is about that one topic. */
-export function TopicView(props: TopicData & { posts: Post[]; more: boolean }) {
-  const { slug, theme, topics, chosen, days, growing, layers, tone, briefing, posts, more } = props;
+export function TopicView(props: TopicData & { posts: Post[]; more: boolean; next: number }) {
+  const { slug, theme, topics, chosen, days, growing, layers, tone, briefing, posts, more, next } = props;
   const t = useTranslations("Theme");
   const r = useTranslations("Radar");
   const s = useTranslations("RadarSource");
@@ -161,6 +161,11 @@ export function TopicView(props: TopicData & { posts: Post[]; more: boolean }) {
               {t("topics_all")}
             </SkyLink>
           )}
+          {total === 0 && !briefing && !chosen && (
+            <SkyLink className="tombol" href="/radar#h-tema">
+              {t("other_themes")}
+            </SkyLink>
+          )}
         </p>
       </section>
       <Gap />
@@ -201,12 +206,15 @@ export function TopicView(props: TopicData & { posts: Post[]; more: boolean }) {
         <Posts
           slug={slug}
           topic={chosen?.id ?? null}
+          since={days[0] ?? ""}
           locale={locale}
           posts={posts}
           more={more}
+          next={next}
           words={{
             none: t("empty"),
             noneOf: toneOf((tone) => t("posts_none_tone", { tone })),
+            tone: toneOf((tone) => tone),
             toneOf: toneOf((tone) => s("tone_of", { tone })),
             more: t("posts_more"),
             loading: t("posts_loading"),

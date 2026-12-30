@@ -5,14 +5,13 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { lessonExamplesFor, lessonMediaFor, stageSequence } from "@/components/autoplay/build";
-import { BackLink } from "@/components/BackLink";
+import { PageHead } from "@/components/frame/PageHead";
 import { LabelRole } from "@/components/exercises/LabelRole";
 import { SortCase } from "@/components/exercises/SortCase";
 import { TapWord } from "@/components/exercises/TapWord";
 import { WaznFactory } from "@/components/exercises/WaznFactory";
 import { WhyHarakat } from "@/components/exercises/WhyHarakat";
 import { WordKind } from "@/components/exercises/WordKind";
-import { SkyGlow } from "@/components/SkyGlow";
 import { MainSiteBridge } from "@/components/MainSiteBridge";
 import { ShareButton } from "@/components/ShareButton";
 import { LessonStage, WordListenButton } from "@/components/lesson/LessonStage";
@@ -98,12 +97,12 @@ export async function generateMetadata({
  */
 function Deeper({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details className="rounded-2xl white-card">
-      <summary className="disclosure-row px-3 py-2 text-ink @2xs:px-5">
+    <details className="border-b border-hairline">
+      <summary className="disclosure-row min-h-14! py-2 text-lg! text-ink">
         <span>{title}</span>
-        <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0 text-action" />
+        <ChevronDown aria-hidden className="chev h-5 w-5 shrink-0" />
       </summary>
-      <div className="px-3 pt-1 pb-5 @2xs:px-5">{children}</div>
+      <div className="pt-1 pb-6">{children}</div>
     </details>
   );
 }
@@ -116,11 +115,10 @@ function Deeper({ title, children }: { title: string; children: ReactNode }) {
  * pelajaran" (one click, then it runs to the end of the surah by itself;
  * exercises inside the stage, guided by voice and a spotlight; every
  * secondary control behind "⚙ Pengaturan") → everything else folded into
- * ONE collapsed row, "Materi lengkap ayat ini": word by word, the
+ * ONE collapsed row, "Materi lengkap ayat ini", which opens onto the reading sheet: word by word, the
  * standalone practice, "learn more" (structure, concepts, tafsir, facts),
  * content unchanged, and last two links to the main site → the ayah
- * navigation, once, at the bottom → one "Share" under it. The forest
- * glow sits behind the page. Nothing gives positional instructions ("di
+ * navigation, once, at the bottom → one "Share" beside it. Nothing gives positional instructions ("di
  * atas"); every citation (Rujukan) stays reachable inside the row.
  */
 export default async function AyahPage({
@@ -276,29 +274,28 @@ export default async function AyahPage({
   );
 
   return (
-    <div className="relative isolate">
-      <SkyGlow />
-      <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-8">
-        {/* 1. Where am I: one way back, one short title. */}
-        <BackLink href={surahHref(s.slug)} label={s.name_id} hint={t("back_to_surah")} />
-        <h1 className="mt-2 text-balance font-display text-3xl font-medium">
-          <MixedText text={`${s.name_id} · ${t("ayah_of", { n: a.ayah, total: s.ayat.length })}`} />
-        </h1>
+    <>
+      {/* 1. Where am I: one way back, one short title. */}
+      <PageHead
+        up={{ href: surahHref(s.slug), label: s.name_id, hint: t("back_to_surah") }}
+        title={<MixedText text={`${s.name_id} · ${t("ayah_of", { n: a.ayah, total: s.ayat.length })}`} />}
+      >
         {/* One quiet line for someone who lands on the first ayah first (2026-10-13): the harakat
             primer is lesson zero's now, so this lesson starts with two things already learnt. */}
         {ZERO_HOST?.slug === s.slug && a.ayah === s.ayat[0].ayah && (
-          <p data-intro-hint className="mt-1 text-base text-ink-muted">
+          <p data-intro-hint className="mt-1 text-base">
             {ti("ayah1_question")}{" "}
-            <Link href={introHref()} className="link-text font-medium">
+            <Link href={introHref()} className="link-text inline-flex min-h-11 items-center">
               {ti("ayah1_link")}
             </Link>
           </p>
         )}
+      </PageHead>
 
         {/* 2. The stage: ayah, translation and the autoplay lesson — one
             player. Keyed by ayah: the next ayah (reached by the lesson's own
-            hand-off) starts with a fresh runner. */}
-        <div className="mt-5">
+            hand-off) starts with a fresh runner. On a phone the paper goes from edge to edge. */}
+        <div className="mt-5 sm:mx-auto sm:w-[min(64rem,100%-2*var(--m))]">
           <LessonStage
             key={key}
             seq={seq}
@@ -323,7 +320,6 @@ export default async function AyahPage({
         </div>
 
         {/* 3. Everything else, in one collapsed row. */}
-        <div className="mt-10">
           <MaterialsDisclosure title={t("materials")} hint={t("materials_hint")}>
             {/* Word by word */}
             <section aria-labelledby="words">
@@ -337,7 +333,7 @@ export default async function AyahPage({
                   long kept-together word, the word breaks in the flow instead
                   (src/lib/lineFit.ts; CI 2026-10-11: the page scrolled sideways). */}
               <div className="@container mt-4">
-                <div className="grid grid-cols-1 gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3">
+                <div className="grid grid-cols-1 gap-x-10 @2xl:grid-cols-2 @5xl:grid-cols-3">
                   {a.words.map((w, i) => (
                     <WordCard
                       key={w.loc}
@@ -408,7 +404,7 @@ export default async function AyahPage({
                   {t("deeper_heading")}
                 </h2>
                 <p className="mt-1 max-w-prose text-base text-ink-muted">{t("deeper_intro")}</p>
-                <div className="mt-4 space-y-3">
+                <div className="mt-3">
                   {a.structure && (
                     <Deeper title={t("structure_heading")}>
                       <StructureSection
@@ -431,7 +427,7 @@ export default async function AyahPage({
                       title={`${t("concepts_heading")} (${introduced.length})`}
                     >
                       <div className="@container">
-                        <div className="grid grid-cols-1 gap-4 @2xl:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-x-10 @2xl:grid-cols-2">
                           {introduced.map((it) => {
                             // A whole Konsep record: its own card. A step with its own text (a
                             // part of a record, or no record): the same card from that text.
@@ -468,7 +464,7 @@ export default async function AyahPage({
                       {/* Location chips open the ayah in a dialog (operator 2026-10-12). */}
                       <AyahDialogProvider names={surahNamesFor(facts.flatMap((f) => f.locations))}>
                         <div className="@container">
-                          <div className="grid grid-cols-1 gap-4 @2xl:grid-cols-2">
+                          <div className="grid grid-cols-1 gap-x-10 @2xl:grid-cols-2">
                             {facts.map((f) => (
                               <FactCard
                                 key={f.id}
@@ -503,44 +499,38 @@ export default async function AyahPage({
               </div>
             </section>
           </MaterialsDisclosure>
+
+        <div className="kolom-h mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+          {/* 4. Previous / next ayah: once, here. The stage's "Mulai" stays
+              the one primary action on the page. */}
+          {prev || next ? (
+            <nav aria-label={t("nav_bottom")} className="-mx-3 flex flex-wrap items-center gap-x-4">
+              {prev ? (
+                <Link href={ayahHref(s.slug, prev.ayah)} className="btn-nav">
+                  <ChevronLeft aria-hidden className="h-5 w-5" />
+                  {t("ayah", { n: prev.ayah })}
+                </Link>
+              ) : null}
+              {next ? (
+                <Link href={ayahHref(s.slug, next.ayah)} className="btn-nav">
+                  {t("ayah", { n: next.ayah })}
+                  <ChevronRight aria-hidden className="h-5 w-5" />
+                </Link>
+              ) : null}
+            </nav>
+          ) : null}
+
+          {/* 5. One "Share", beside the ayah navigation, outside the stage
+              (operator, 2026-10-10: one focused stage; sharing comes after
+              the lesson). Only for a lesson that may be shared: the one check,
+              lib/share.ts lessonShareable. */}
+          {lessonShareable(s.slug) ? (
+            <ShareButton
+              url={pageUrl(locale, ayahHref(s.slug, a.ayah))}
+              text={tshare("lesson_text", { surah: s.name_id, n: a.ayah })}
+            />
+          ) : null}
         </div>
-
-        {/* 4. Previous / next ayah: once, here. The stage's "Mulai" stays
-            the one primary action on the page. */}
-        {prev || next ? (
-          <nav
-            aria-label={t("nav_bottom")}
-            className="mt-10 flex flex-wrap items-center justify-between gap-4"
-          >
-            {prev ? (
-              <Link href={ayahHref(s.slug, prev.ayah)} className="btn-secondary min-h-14!">
-                <ChevronLeft aria-hidden className="h-5 w-5" />
-                {t("ayah", { n: prev.ayah })}
-              </Link>
-            ) : (
-              <span />
-            )}
-            {next ? (
-              <Link href={ayahHref(s.slug, next.ayah)} className="btn-secondary min-h-14!">
-                {t("ayah", { n: next.ayah })}
-                <ChevronRight aria-hidden className="h-5 w-5" />
-              </Link>
-            ) : null}
-          </nav>
-        ) : null}
-
-        {/* 5. One "Share", under the ayah navigation, outside the stage
-            (operator, 2026-10-10: one focused stage; sharing comes after
-            the lesson). Only for a lesson that may be shared: the one check,
-            lib/share.ts lessonShareable. */}
-        {lessonShareable(s.slug) ? (
-          <ShareButton
-            className="mt-8"
-            url={pageUrl(locale, ayahHref(s.slug, a.ayah))}
-            text={tshare("lesson_text", { surah: s.name_id, n: a.ayah })}
-          />
-        ) : null}
-      </div>
-    </div>
+    </>
   );
 }

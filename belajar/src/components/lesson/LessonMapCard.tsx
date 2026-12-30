@@ -88,7 +88,7 @@ export function LessonMapCard({ map, group }: { map: LessonMapInput; group: Less
       data-map={group}
       aria-label={t(group === "learned" ? "map_learned_label" : "map_label")}
       className={clsx(
-        "@container mx-auto space-y-2 rounded-2xl border-[1.5px] border-forest bg-forest-tint px-4 py-3 sm:space-y-3 sm:px-5 sm:py-4",
+        "@container mx-auto space-y-2 rounded-2xl bg-forest-tint px-4 py-3 sm:space-y-3 sm:px-5 sm:py-4",
         rows >= WIDE_FROM ? "max-w-5xl" : "max-w-3xl",
       )}
     >

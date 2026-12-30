@@ -8,7 +8,7 @@
    {
     "id": "928cd28f-3048-4219-baee-7309b758f4ba",
     "name": "Sosial dan Keluarga",
-    "posts": 80,
+    "posts": 53,
     "keywords": [
      "hari ibu",
      "keluarga",
@@ -22,7 +22,7 @@
   "chosen": {
    "id": "928cd28f-3048-4219-baee-7309b758f4ba",
    "name": "Sosial dan Keluarga",
-   "posts": 80,
+   "posts": 53,
    "keywords": [
     "hari ibu",
     "keluarga",
@@ -33,7 +33,6 @@
    "byWords": true
   },
   "days": [
-   "2026-12-21",
    "2026-12-22",
    "2026-12-23",
    "2026-12-24",
@@ -47,7 +46,6 @@
    {
     "platform": "mainstream",
     "days": [
-     14,
      22,
      11,
      3,
@@ -60,7 +58,6 @@
    {
     "platform": "youtube",
     "days": [
-     4,
      6,
      2,
      0,
@@ -72,9 +69,9 @@
    }
   ],
   "tone": [
-   21,
-   55,
-   4
+   13,
+   34,
+   3
   ],
   "briefing": {
    "href": "/briefings/2026-12-24-sosial-keluarga",
@@ -145,6 +142,7 @@
     "tone": "negative"
    }
   ],
-  "more": false
+  "more": false,
+  "next": 0
  }
 }

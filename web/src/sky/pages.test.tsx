@@ -13,7 +13,7 @@ vi.mock("@/app/auth-actions", () => ({ signOutAction: async () => {} }));
 vi.mock("@/app/[locale]/(sky)/saved/actions", () => ({ savePassage: async () => ({ saved: true }), releaseSaved: async () => ({ saved: false }) }));
 vi.mock("@/app/[locale]/(classic)/admin/system/actions", () => ({ deleteComment: async () => {} }));
 vi.mock("@/app/[locale]/(sky)/login/actions", () => ({ googleSignInAction: async () => {} }));
-vi.mock("@/app/[locale]/(sky)/groups/[slug]/actions", () => ({ loadGroupPosts: async () => ({ posts: [], more: false }) }));
+vi.mock("@/app/[locale]/(sky)/groups/[slug]/actions", () => ({ loadGroupPosts: async () => ({ posts: [], more: false, next: 0 }) }));
 // Reads the texts through Next; here they are all there.
 vi.mock("./messages", () => ({ WithMessages: ({ children }: { children: React.ReactNode }) => children }));
 

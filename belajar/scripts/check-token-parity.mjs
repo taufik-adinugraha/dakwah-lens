@@ -1,7 +1,8 @@
 // What /belajar and the main site must keep in step, because a visitor walks from one to the other
 // (owner 2026-12-29: one site, one sky): the four lights at the same hours under the same names, and the
 // same Arabic font. The colours themselves are each app's own (src/app/light.css here,
-// web/src/sky/styles/ there): a lesson is read on a white card, which the main site's pages do not have.
+// web/src/sky/styles/ there): a lesson is read on a white card, which the main site's pages do not have. The hours
+// are a copy of the main site's own file (scripts/sky-sync.mjs), compared here too: this check runs in every workflow.
 //
 // The two apps share no code, so the values are read out of the two sources.
 import { existsSync } from "node:fs";
@@ -22,7 +23,7 @@ same("--font-arabic", arabic(await read("../../web/src/app/globals.css")), arabi
 
 const LIGHT = "../../web/src/sky/light.ts";
 if (existsSync(at(LIGHT))) {
-  const [web, mine] = [await read(LIGHT), await read("../src/lib/light.ts")];
+  const [web, mine] = [await read(LIGHT), await read("../src/sky/light.ts")];
   const lights = (ts) => squeeze(/LIGHTS = (\[[^\]]*\])/.exec(ts)?.[1]);
   const hours = (ts) => squeeze(/FROM[^=]*= (\[[\s\S]*?\n\]);/.exec(ts)?.[1]);
   same("the four lights", lights(web), lights(mine));

@@ -57,7 +57,7 @@ export function ExampleCard({
       data-example={id}
       data-example-state={state}
       data-clip={example.key}
-      className="mx-auto flex max-w-xl flex-wrap-reverse items-center gap-x-4 gap-y-1 rounded-2xl border-[1.5px] border-forest bg-forest-tint px-4 py-2 sm:flex-col sm:flex-nowrap sm:py-3 sm:text-center"
+      className="mx-auto flex max-w-xl flex-wrap-reverse items-center gap-x-4 gap-y-1 rounded-2xl bg-forest-tint px-4 py-2 sm:flex-col sm:flex-nowrap sm:py-3 sm:text-center"
     >
       <div className="flex-[1_1_min-content] sm:contents">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-semibold text-forest sm:order-1 sm:justify-center">

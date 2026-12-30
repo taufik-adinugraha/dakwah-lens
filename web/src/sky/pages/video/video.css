@@ -172,11 +172,17 @@
     line-height: 1.42;
     text-wrap: pretty;
   }
-  .belakang .jaga {
-    margin-top: auto;
+  .belakang :is(.sumber, .jaga) {
     font-size: 13.5px;
     line-height: 1.4;
     color: #d8ecdf;
+  }
+  .belakang .jaga {
+    margin-top: auto;
+  }
+  .sumber a {
+    color: inherit;
+    text-underline-offset: 0.2em;
   }
   .yt {
     display: flex;
@@ -604,7 +610,7 @@
     .belakang .asal {
       font-size: 14px;
     }
-    .belakang .jaga {
+    .belakang :is(.sumber, .jaga) {
       font-size: 12.5px;
     }
     .belakang .uraian {

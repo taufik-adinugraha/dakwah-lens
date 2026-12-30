@@ -140,7 +140,8 @@ export function ExerciseShell({
   return (
     <section
       aria-labelledby={headingId}
-      className="rounded-2xl white-card p-5 sm:p-6"
+      // White paper in every light; in the lesson it is already on it. --side: QuizActions goes from edge to edge.
+      className={compact ? "[--side:0px]" : "rounded-2xl white-card px-(--side) py-5 [--side:1.25rem] sm:py-6 sm:[--side:1.5rem]"}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className={compact ? "sr-only" : "min-w-0"}>
@@ -497,7 +498,7 @@ export function Feedback({
  * "Tunjukkan jawaban" (after two misses) or "Lanjut"/"Selesai" (once the question is settled), in a
  * bar stuck to the bottom of the screen (operator 2026-11-04: the next step "always appear in the
  * bottom of the screen"), or just above the lesson's bar (--panel-h, set on the stage). Its side
- * gutters are ExerciseShell's p-5 sm:p-6. A sticky element cannot leave its parent: render it directly
+ * gutters are ExerciseShell's (--side). A sticky element cannot leave its parent: render it directly
  * in the block that holds the question. In guided mode "Lanjut" is the lesson bar's own control
  * (nextInBar), so only "Tunjukkan jawaban" comes here.
  */
@@ -524,7 +525,7 @@ export function QuizActions({
   if (resolved === null && !canReveal) return null;
   if (resolved !== null && nextInBar) return null;
   return (
-    <div className="sticky bottom-[var(--panel-h,0px)] z-10 -mx-5 mt-4 flex flex-wrap items-center gap-3 border-t border-hairline bg-white/95 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:-mx-6 sm:px-6">
+    <div className="sticky bottom-[var(--panel-h,0px)] z-10 -mx-(--side) mt-4 flex flex-wrap items-center gap-3 bg-white/95 px-(--side) pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm">
       {resolved !== null ? (
         <button type="button" onClick={onNext} className="btn-primary w-full sm:w-auto">
           {last ? t("finish") : t("next")}

@@ -14,6 +14,7 @@ const from = (given: Partial<Parameters<typeof topicData>[0]> = {}) =>
     slug: "sosial-keluarga",
     theme: "Sosial & Keluarga",
     topics: [],
+    topicRows: [],
     chosen: null,
     rows: [],
     today: "2026-12-29",
@@ -22,21 +23,21 @@ const from = (given: Partial<Parameters<typeof topicData>[0]> = {}) =>
   });
 
 describe("the hill", () => {
-  it("has eight days up to the last with posts, the news below the videos", () => {
+  it("has seven days up to the last with posts, the news below the videos", () => {
     const { days, layers, growing } = from({
       rows: [
-        row("2026-12-20", 3), // Too long ago for the hill.
-        row("2026-12-21", 4),
+        row("2026-12-21", 3), // Too long ago for the hill.
+        row("2026-12-22", 4),
         row("2026-12-28", 5, { platform: "youtube", tone: "positive" }),
         row("2026-12-28", 6, { tone: null }),
         row("2026-12-28", 1),
         row("2027-01-04", 9), // Nobody writes in the future.
       ],
     });
-    expect([days[0], days.length, days.at(-1)]).toEqual(["2026-12-21", 8, "2026-12-28"]);
+    expect([days[0], days.length, days.at(-1)]).toEqual(["2026-12-22", 7, "2026-12-28"]);
     expect(layers).toEqual([
-      { platform: "mainstream", days: [4, 0, 0, 0, 0, 0, 0, 7] },
-      { platform: "youtube", days: [0, 0, 0, 0, 0, 0, 0, 5] },
+      { platform: "mainstream", days: [4, 0, 0, 0, 0, 0, 7] },
+      { platform: "youtube", days: [0, 0, 0, 0, 0, 0, 5] },
     ]);
     expect(growing).toBe(2);
   });
@@ -50,10 +51,11 @@ describe("the hill", () => {
   });
 });
 
-it("the tone counts all 14 days, and only what has been judged", () => {
+it("the tone counts the same days as the hill, and only what has been judged", () => {
   const { tone } = from({
     rows: [
-      row("2026-12-16", 2, { tone: "positive" }),
+      row("2026-12-16", 9, { tone: "positive" }),
+      row("2026-12-22", 2, { tone: "positive" }),
       row("2026-12-28", 3, { tone: "negative" }),
       row("2026-12-28", 40, { tone: null }),
     ],
@@ -67,14 +69,20 @@ it("the topics stand with the most talked about first, and only one of them can 
       id: "a",
       label: "Magnet Sosial & Keluarga",
       keywords: ["ibu", "anak", "ayah", "nikah", "cerai", "mertua"],
-      posts: 3,
     },
-    { id: "b", label: "Hari Ibu", keywords: null, posts: 8 },
+    { id: "b", label: "Hari Ibu", keywords: null },
   ];
-  const { topics: sorted, chosen } = from({ topics, chosen: "a" });
-  expect(sorted.map((topic) => [topic.id, topic.byWords, topic.keywords.length])).toEqual([
-    ["b", false, 0],
-    ["a", true, 5],
+  // Topics are found once a week: each has the seven days up to its own last one, as its page has.
+  const topicRows = [
+    { topic: "a", day: "2026-12-21", posts: 9 },
+    { topic: "a", day: "2026-12-28", posts: 3 },
+    { topic: "b", day: "2026-12-19", posts: 5 },
+    { topic: "b", day: "2026-12-25", posts: 3 },
+  ];
+  const { topics: sorted, chosen } = from({ topics, topicRows, chosen: "a" });
+  expect(sorted.map((topic) => [topic.id, topic.posts, topic.byWords, topic.keywords.length])).toEqual([
+    ["b", 8, false, 0],
+    ["a", 3, true, 5],
   ]);
   expect(chosen?.id).toBe("a");
   expect(from({ topics, chosen: "somebody-else's" }).chosen).toBeNull();

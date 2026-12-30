@@ -14,7 +14,7 @@ import { shared } from "@/lib/share";
 import { topicData, type DayRow } from "@/sky/pages/topic/data";
 import { TopicView } from "@/sky/pages/topic/View";
 
-import { LAST_14_DAYS, PAGE_SIZE, readPosts, scopeOf, topicsOf } from "./posts";
+import { DAY, LAST_14_DAYS, PAGE_SIZE, readPosts, scopeOf, topicsOf } from "./posts";
 
 /* The room of one of the 14 themes, also in the weeks it gets no briefing: how much is written about it day after day,
  * its topics, the tone, and the posts themselves. Five light questions to the database, no model. */
@@ -51,11 +51,10 @@ export default async function ThemePage({ params, searchParams }: PageProps<"/[l
   const chosen = topics.find((topic) => topic.id === asked)?.id ?? null;
   const scope = scopeOf(group, topicIds, chosen);
 
-  const posts = await readPosts(scope, { tone: null, offset: 0, limit: PAGE_SIZE, locale });
   // How many a day, from where and in which tone: the hill and the tone come from the same rows.
   const rows = await db
     .select({
-      day: sql<string>`to_char(posted_at AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD')`,
+      day: DAY,
       platform: schema.socialPosts.platform,
       tone: schema.socialPosts.sentimentLabel,
       posts: sql<number>`count(*)::int`,
@@ -65,42 +64,41 @@ export default async function ThemePage({ params, searchParams }: PageProps<"/[l
     .groupBy(sql`1`, sql`2`, sql`3`);
   const counts = topicIds.length
     ? await db
-        .select({ topic: schema.socialPosts.topicId, posts: sql<number>`count(*)::int` })
+        .select({ topic: schema.socialPosts.topicId, day: DAY, posts: sql<number>`count(*)::int` })
         .from(schema.socialPosts)
-        .where(and(inArray(schema.socialPosts.topicId, topicIds), sql`posted_at >= now() - interval '7 days'`))
-        .groupBy(schema.socialPosts.topicId)
+        .where(and(inArray(schema.socialPosts.topicId, topicIds), LAST_14_DAYS))
+        .groupBy(sql`1`, sql`2`)
     : [];
   // The briefing of this week, or else the theme's last one, however old.
   const { edition, latest } = await getThemeBriefings();
   const last = latest.get(group);
 
-  return (
-    <TopicView
-      {...topicData({
-        slug,
-        theme: group,
-        topics: topics.map((topic) => ({
-          ...topic,
-          posts: Number(counts.find((row) => row.topic === topic.id)?.posts ?? 0),
-        })),
-        chosen,
-        rows: rows.map((row): DayRow => ({ ...row, posts: Number(row.posts) })),
-        today: wibDateString(new Date()),
-        briefing: last
-          ? {
-              href: `/briefings/${briefingSlug(last.generatedAt, group)}`,
-              date: edition.has(group)
-                ? null
-                : localeAwareFormat(last.generatedAt, locale, {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                    timeZone: "Asia/Jakarta",
-                  }),
-            }
-          : null,
-      })}
-      {...posts}
-    />
-  );
+  const data = topicData({
+    slug,
+    theme: group,
+    topics,
+    topicRows: counts.map((row) => ({ ...row, posts: Number(row.posts) })),
+    chosen,
+    rows: rows.map((row): DayRow => ({ ...row, posts: Number(row.posts) })),
+    today: wibDateString(new Date()),
+    briefing: last
+      ? {
+          href: `/briefings/${briefingSlug(last.generatedAt, group)}`,
+          date: edition.has(group)
+            ? null
+            : localeAwareFormat(last.generatedAt, locale, {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                timeZone: "Asia/Jakarta",
+              }),
+        }
+      : null,
+  });
+  // The list is of the same days as the numbers above it.
+  const [since] = data.days;
+  const posts = since
+    ? await readPosts(scope, { since, tone: null, offset: 0, limit: PAGE_SIZE, locale })
+    : { posts: [], more: false, next: 0 };
+  return <TopicView {...data} {...posts} />;
 }

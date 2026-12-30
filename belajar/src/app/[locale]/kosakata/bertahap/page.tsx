@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { connection } from "next/server";
 
-import { SkyGlow } from "@/components/SkyGlow";
+import { PageHead } from "@/components/frame/PageHead";
 import { KosakataTabs } from "@/components/kosakata/KosakataTabs";
 import { PathMap } from "@/components/kosakata/PathMap";
 import { MixedText } from "@/components/library/MixedText";
@@ -41,17 +41,15 @@ export default async function KosakataPathPage({ params }: PageProps<"/[locale]/
   const tk = await getTranslations("Kosakata");
   const path = kosakataPath();
   return (
-    <div className="relative isolate">
-      <SkyGlow />
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
-        {/* The section's name, as on the list: this is where the section opens, and the tab below names this page. */}
-        <h1 className="text-balance font-display text-3xl font-medium tracking-[-0.015em] sm:text-4xl">
-          <MixedText text={tk("title")} />
-        </h1>
+    <div className="[--kolom:44rem]">
+      {/* The section's name, as on the list: this is where the section opens, and the row of links below names this page. */}
+      <PageHead title={<MixedText text={tk("title")} />}>
         <KosakataTabs current="path" />
-        <p className="mt-3 max-w-prose text-pretty text-lg text-ink-muted">
+        <p className="mt-2 max-w-prose text-pretty text-lg">
           <MixedText text={t("intro")} />
         </p>
+      </PageHead>
+      <div className="kolom-h">
         <PathMap
           levels={mapLevels(pathSource())}
           partCount={Object.keys(path.parts).length}

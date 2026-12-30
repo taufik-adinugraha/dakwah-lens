@@ -11,7 +11,7 @@ export function start(W) {
     B = W.Bagian,
     { el, hp } = B;
   W.Ruang.pasang({ rapat: [1.9, 3], awan: 1, bulanRendah: true });
-  W.Ruang.tinta($$(".ajak .gelar, .ajak .kecil-k"));
+  W.Ruang.tinta($$(".ajak .gelar, .ajak .kecil-k, .ke-bawah"));
   B.garis($(".kami .enam"), { hp: 1, skHp: 1.05, sk: 1.35, lkMax: 340 });
   B.buku($(".dalil"));
 

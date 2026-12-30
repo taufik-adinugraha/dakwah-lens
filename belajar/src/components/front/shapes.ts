@@ -1,21 +1,9 @@
 /**
- * The drawings of the front page, computed on the server: the star of an ayah, the jar that fills with
+ * The drawings of the front page, computed on the server: the jar that fills with
  * words, and the tree whose leaves are the grammar concepts. The numbers are the approved design's
  * (2026-12-29); the same input always gives the same drawing, so the server and the browser agree.
  */
 const f1 = (v: number) => v.toFixed(1);
-
-/** The eight-pointed star of an ayah, in a box of 52 x 52. */
-export function star(r = 24): string {
-  const points = Array.from({ length: 16 }, (_, i) => {
-    const q = i % 2 ? r * 0.8 : r;
-    return `${f1(26 + q * Math.sin((i * Math.PI) / 8))} ${f1(26 - q * Math.cos((i * Math.PI) / 8))}`;
-  });
-  return `M${points.join("L")}Z`;
-}
-
-/** Arabic-Indic figures, as the mushaf numbers its ayat. */
-export const arabicNumber = (n: number) => String(n).replace(/\d/g, (d) => String.fromCharCode(0x0660 + Number(d)));
 
 /** A row of numbers that looks random and is always the same for the same seed (mulberry32). */
 function dice(seed: number): (from: number, to: number) => number {

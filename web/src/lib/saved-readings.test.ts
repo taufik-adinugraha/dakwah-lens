@@ -26,6 +26,11 @@ describe("saved readings", () => {
     expect(savedReadings(JSON.stringify(all))).toEqual(all);
   });
 
+  it("keeps a whole briefing too", () => {
+    const all = withReading({}, "briefings/2026-12-24-sosial-keluarga", reading("Keluarga", 6));
+    expect(savedReadings(JSON.stringify(all))).toEqual(all);
+  });
+
   it("leaves out what makes no sense", () => {
     const raw = {
       "javascript:alert(1)": reading("x", 1),

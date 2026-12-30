@@ -5,7 +5,8 @@
   display: contents;
 }
 .kj,
-.denyut .ih {
+.denyut .ih,
+.nama-kaki {
   display: none;
 }
 @media (max-width: 759px), print {
@@ -307,6 +308,28 @@
   }
   .berjalan .penutup .moto {
     margin-top: 0;
+  }
+  .berjalan .nama-kaki {
+    display: block;
+    margin: 14px auto 0;
+    padding: 0 10px;
+    text-wrap: balance;
+  }
+  .nama-kaki a {
+    display: inline-block;
+    padding: 0 6px;
+    font-size: 15px;
+    line-height: 38px;
+    font-weight: var(--wt);
+    color: var(--n1);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .berjalan .logo.bawah {
+    margin-top: 12px;
+  }
+  .berjalan .hak {
+    margin-top: 14px;
   }
 }
 /* on paper: black ink without a background, because browsers don't print backgrounds */

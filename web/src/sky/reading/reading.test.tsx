@@ -13,6 +13,7 @@ import { messages, renderSky, textOf } from "@/sky/test/render";
 
 import { closeTanwin, openTanwin } from "../arabic";
 import { arrange, shortName, type Piece, type Reading, type ReadingKind, type ReadingNames } from "./arrange";
+import { hasLabels, shownLabel, shownNote } from "./labels";
 import { ReadingText } from "./ReadingText";
 
 const words = messages.Reading;
@@ -66,6 +67,9 @@ const letters = (s: string) =>
     .replace(/[\p{Extended_Pictographic}\u200D\uFE0F\u{1F3FB}-\u{1F3FF}]/gu, "")
     .replace(/\s+/g, "");
 
+/** The first words of a paragraph or of an item, up to the end of their label. */
+const LABELLED = /^((?:[-*] +|\d+\. +)?(?:\*\*)?)([a-z]+(?: *\([^()\n]*\))? *(?:[.:]|(?=\*\*)))/gim;
+
 /** What is wrong with the page of this text. */
 function faults({ part, body }: Example): string[] {
   const reading = read(body, kindOf(part));
@@ -73,7 +77,10 @@ function faults({ part, body }: Example): string[] {
   const out: string[] = [];
   const own = html.replace(/<(cite|h2|table|section)([^>]*) data-tambahan=""[^>]*>[\s\S]*?<\/\1>/g, "");
   const got = letters(textOf(own));
-  const want = letters(textOf(renderToStaticMarkup(<Markdown>{body}</Markdown>)));
+  // the one thing that is shown in other words: the English labels of a script and a plan of action
+  const labels = part === "content" || part === "action";
+  const shown = labels ? body.replace(LABELLED, (_, before, label) => before + shownLabel(label)) : body;
+  const want = letters(textOf(renderToStaticMarkup(<Markdown>{shown}</Markdown>)));
   if (got !== want) {
     let i = 0;
     while (got[i] === want[i]) i += 1;
@@ -152,6 +159,36 @@ describe("the reader", () => {
     const { spoken } = read(example("content").body, "content");
     expect(spoken.length).toBeGreaterThan(1);
     for (const line of spoken) expect(line).not.toMatch(/^(HOOK|CTA|CAPTION)/i);
+  });
+
+  // 30 Dec 2026, owner: HOOK / BODY / CTA and Trigger / Budget are shown in Indonesian; the text keeps its own words.
+  it("says the note about AI of a briefing as every page does, and leaves the rest of its words", () => {
+    expect(shownNote("*Briefing ini AI-assisted, bukan fatwa otoritatif. Tanggung jawab tetap pada penyusunnya.*")).toBe(
+      "*Dibantu AI, bukan fatwa. Tanggung jawab tetap pada penyusunnya.*",
+    );
+    const own = "*Konten ini disusun dengan bantuan AI dan berupa laporan, bukan fatwa.*";
+    expect(shownNote(own)).toBe(own);
+  });
+
+  it("shows the English labels of a script and of a plan in Indonesian, with the time in brackets", () => {
+    const shown = (body: string, kind: ReadingKind) => textOf(draw(read(body, kind))).replace(/\s+/g, " ").trim();
+    const script =
+      '**HOOK (5 detik):** "Satu."\n\n**Body (5-60 detik).**\n"Dua. Body: tetap."\n\n**CTA** "Tiga."\n\n**Caption:** Hook tetap.';
+    expect(shown(script, "content")).toBe(
+      'Pembuka (5 detik): "Satu." Isi (5-60 detik). "Dua. Body: tetap." Ajakan "Tiga." Caption: Hook tetap.',
+    );
+    expect(read(script, "content").spoken).toEqual(["Satu.", "Dua. Body: tetap.", "Tiga."]);
+    const later = script.replace("HOOK", "Pembuka").replace("**Body", "**Isi").replace("CTA", "Ajakan");
+    expect(shown(later, "content")).toBe(shown(script, "content"));
+    expect(read(later, "content").spoken).toEqual(read(script, "content").spoken);
+
+    const plan =
+      "**Trigger.** Banjir di Aceh.\n\n- Cara kerja: bertiga.\n- Budget: teh Rp 40.000.\n- **Budget:** kue Rp 10.000.";
+    expect(shown(plan, "action")).toBe(
+      "Latar. Banjir di Aceh. Cara kerja: bertiga. Biaya: teh Rp 40.000. Biaya: kue Rp 10.000.",
+    );
+    expect(shown("**Trigger.** Kisah lama.", "kisah")).toBe("Trigger. Kisah lama.");
+    expect([hasLabels("content", "id"), hasLabels("content", "en")]).toEqual([true, false]);
   });
 
   it("leaves a text it doesn't understand as it is", () => {

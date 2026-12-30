@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 import { arrange, type ReadingKind } from "@/sky/reading/arrange";
+import { hasLabels, shownLabel } from "@/sky/reading/labels";
 import {
   LineIcon,
   ReadingHead,
@@ -88,6 +89,7 @@ export function DeliverableView(props: DeliverableProps) {
   const names = useReadingNames();
   const words = useReadingWords();
   const reading = arrange(body, kindOf(part), names);
+  const kept = hasLabels(kindOf(part), useLocale()) ? shownLabel(opening) : opening;
   const label = (of: string, group: "kind" | "short") => {
     const numbered = /^(artikel|tafsir)-(\d)$/.exec(of);
     if (numbered) return t(`${group}.${numbered[1] === "artikel" ? "article" : "tafsir"}`, { n: numbered[2] });
@@ -111,7 +113,7 @@ export function DeliverableView(props: DeliverableProps) {
     ref: `d/${briefing}/${part}`,
     url,
     title,
-    saved: { name: title, payload: { section: label(part, "kind"), theme: theme.name, text: opening } },
+    saved: { name: title, payload: { section: label(part, "kind"), theme: theme.name, text: kept } },
     words,
   };
 
@@ -213,6 +215,7 @@ export function DeliverableView(props: DeliverableProps) {
             ))}
           </div>
           <i className="garis-baca" aria-hidden="true" />
+          <b id="p-hitung" aria-live="assertive" />
           <p className="kendali">
             <button type="button" className="taut" id="p-lambat">
               {t("slower")}
@@ -226,6 +229,9 @@ export function DeliverableView(props: DeliverableProps) {
             <button type="button" className="taut" id="p-selesai">
               {t("done")}
             </button>
+            <span id="p-laju" aria-live="polite">
+              {t("pace", { count: 2 })}
+            </span>
           </p>
         </dialog>
       )}

@@ -9,7 +9,7 @@ import { Cover, CoverPicture } from "@/sky/Cover";
 import { filmOf } from "@/sky/films";
 import { SkyLink } from "@/sky/SkyLink";
 
-import { journey } from "./data";
+import { journey, sourceParts } from "./data";
 import { VideoScript } from "./VideoScript";
 
 import "./video.css";
@@ -88,6 +88,19 @@ export function VideoView({ video, videos }: { video: MediaVideo; videos: MediaV
               {video.blurb && (
                 <p className="uraian" lang="id">
                   {video.blurb}
+                </p>
+              )}
+              {video.sources && (
+                <p className="sumber" lang="id">
+                  {sourceParts(video.sources).map(({ text, kitab }, i) =>
+                    kitab ? (
+                      <SkyLink key={i} href={`/kitab?q=${encodeURIComponent(kitab)}`} rel="nofollow">
+                        {text}
+                      </SkyLink>
+                    ) : (
+                      text
+                    ),
+                  )}
                 </p>
               )}
               {video.place && !way && (

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { BackLink } from "@/components/BackLink";
-import { SkyGlow } from "@/components/SkyGlow";
+import { PageHead, Sheet } from "@/components/frame/PageHead";
 import { MixedText } from "@/components/library/MixedText";
 import { RumusSheetView } from "@/components/rumus/RumusSheet";
 import { Link } from "@/i18n/navigation";
@@ -62,56 +61,46 @@ export default async function RumusPage({ params }: PageProps<"/[locale]/quran/r
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Rumus");
-  const tq = await getTranslations("Quran");
   const tb = await getTranslations("Breadcrumb");
   const published = new Set(await visibleSurahs());
   const sheet = rumusSheet(RUMUS, CURRICULUM, { published, intro: introOpen(published) });
 
   return (
-    <div className="relative isolate">
-      <SkyGlow />
-      <div data-rumus-sheet="" className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
-        <div data-print-hide="">
-          <BackLink href={quranHref()} label={tb("quran")} />
-        </div>
-        <header className="mt-3">
-          <p className="text-sm font-semibold text-forest">
-            <MixedText text={tq("title")} />
-          </p>
-          <h1 className="mt-1 text-balance font-display text-3xl font-medium tracking-[-0.015em] sm:text-4xl">
-            <MixedText text={t("title")} />
-          </h1>
-          <div className="mt-4 max-w-prose space-y-3 text-pretty text-base text-ink">
-            <p className="text-lg text-ink-muted">
-              <MixedText text={t("intro_what")} />
-            </p>
-            <p>
-              <MixedText text={t("intro_sources")} />
-            </p>
-            <p>
-              <MixedText text={t("intro_label")} />
-            </p>
-            <p>
-              <MixedText text={t("intro_with_lesson")} />
-            </p>
-          </div>
-          <p data-print-hide="" className="mt-4">
-            <Link href={curriculumHref()} data-curriculum-link="" className="link-text inline-flex min-h-12 items-center text-base font-medium">
-              {t("curriculum_link")}
-            </Link>
-          </p>
-        </header>
+    <div data-rumus-sheet="" className="[--kolom:44rem]">
+      <PageHead up={{ href: quranHref(), label: tb("quran") }} title={<MixedText text={t("title")} />}>
+        <p className="mt-3 max-w-prose text-pretty text-lg">
+          <MixedText text={t("intro_what")} />
+        </p>
+      </PageHead>
 
-        <section className="mt-10" aria-labelledby="daftar">
+      <Sheet>
+        <div className="max-w-prose space-y-3 text-pretty text-base text-ink">
+          <p>
+            <MixedText text={t("intro_sources")} />
+          </p>
+          <p>
+            <MixedText text={t("intro_label")} />
+          </p>
+          <p>
+            <MixedText text={t("intro_with_lesson")} />
+          </p>
+        </div>
+        <p data-print-hide="" className="mt-2">
+          <Link href={curriculumHref()} data-curriculum-link="" className="link-text inline-flex min-h-12 items-center text-base">
+            {t("curriculum_link")}
+          </Link>
+        </p>
+
+        <section className="mt-8" aria-labelledby="daftar">
           <h2 id="daftar" className="font-display text-2xl font-medium text-ink">
             {t("list_heading")}
           </h2>
-          <p className="mt-3 max-w-prose text-pretty text-base text-ink">
+          <p className="mt-2 max-w-prose text-pretty text-base text-ink">
             <MixedText text={t("list_help", { shown: sheet.shown, steps: sheet.steps })} />
           </p>
           <RumusSheetView sheet={sheet} />
         </section>
-      </div>
+      </Sheet>
     </div>
   );
 }

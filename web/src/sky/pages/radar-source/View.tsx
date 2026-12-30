@@ -71,9 +71,9 @@ export function RadarSourceView(props: SourceData) {
   const signed = (value: number) => `${value > 0 ? "+" : value < 0 ? "−" : ""}${n(Math.abs(value))}%`;
   const unit = news ? t("word_articles") : platform === "youtube" ? t("word_videos") : r("unit_posts");
 
-  const back = (
+  const back = (look: "tombol" | "taut") => (
     <p className="deret">
-      <SkyLink className="tombol" href="/radar">
+      <SkyLink className={look} href="/radar">
         {t("to_radar")}
       </SkyLink>
     </p>
@@ -123,7 +123,7 @@ export function RadarSourceView(props: SourceData) {
             {t("paused")}
           </p>
         )}
-        {empty && !news && back}
+        {empty && !news && back("tombol")}
         {news && <RegionMap {...props} name={(key) => (key === "national" ? t("region_national") : b(`loc_${key}`))} label={t("choose_region")} tones={tones} n={n} />}
         {(rising.length > 0 || watched.length > 0) && (
           <div className="papan-v">
@@ -322,7 +322,7 @@ export function RadarSourceView(props: SourceData) {
       )}
 
       {props.storyCounts.all > 0 && <Stories {...props} />}
-      {(!empty || news) && back}
+      {(!empty || news) && back("taut")}
       <Gap />
 
       <RadarSourceScript
@@ -340,7 +340,7 @@ export function RadarSourceView(props: SourceData) {
             rising: t("videos_rising"),
             watched: t("videos_watched"),
             videosHint: t("videos_hint"),
-            match: r("match", { percent: "#" }),
+            match: t("match", { percent: "#" }),
             toneOf: Object.fromEntries(TONES.map((key) => [key, t("tone_of", { tone: r(key).toLowerCase() })])),
             none: Object.fromEntries(TONES.map((key) => [key, t("stories_none", { tone: r(key).toLowerCase() })])),
           },

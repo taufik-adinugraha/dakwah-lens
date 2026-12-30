@@ -130,7 +130,7 @@ export function PrivacyView() {
         <svg className="garis-data" aria-hidden="true" />
         <ul className="layanan" aria-label={t("services_label")}>
           <Service id="openai" name="OpenAI" logo="openai" />
-          <Service id="anthropic" name="Anthropic Claude" logo="claude" />
+          <Service id="anthropic" name="Claude (AI)" logo="claude" />
           <Service id="resend" name="Resend" logo="resend" />
           <Service id="google" name="Google" logo="google" />
           <Service id="youtube" name="YouTube" logo="youtube" />

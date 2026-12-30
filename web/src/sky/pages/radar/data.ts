@@ -10,6 +10,7 @@ import {
 } from "@/lib/dashboard-metrics";
 import { PLATFORM_SLUGS } from "@/data/drilldowns";
 import { isPausedPlatform } from "@/lib/ingest-status";
+import { isInsulting } from "@/lib/insulting-title";
 import type { RadarOverview } from "@/lib/radar-data";
 
 /** [positive, neutral, negative], in the order of the ring. */
@@ -37,6 +38,9 @@ export type RadarData = {
   /** Those of which nothing is fetched at the moment. */
   paused: string[];
   total: number;
+  /** The first and the last day of the seven whose arrivals are counted, "2026-12-23". */
+  from: string;
+  to: string;
   unlabelled: number;
   topics: RadarTopic[];
   /** "2026-12-22" …, at most seven; empty when there are too few to show a rise or a fall. */
@@ -48,8 +52,9 @@ export type RadarData = {
 
 const TONES: readonly ToneName[] = ["positive", "neutral", "negative"];
 const DAYS = 7;
+const dayInJakarta = (at: number) => new Date(at + 7 * 3_600_000).toISOString().slice(0, 10);
 
-export function radarData({ week, topics, days: rows, briefed }: RadarOverview): RadarData {
+export function radarData({ week, topics, days: rows, briefed }: RadarOverview, now = new Date()): RadarData {
   const buckets = platformsOf(week);
   const order = buckets.map((p) => p.platform);
   const days = daysOf(rows);
@@ -77,7 +82,7 @@ export function radarData({ week, topics, days: rows, briefed }: RadarOverview):
           match: post.opportunity === null ? null : Math.round(post.opportunity * 100),
         }))
         // The same news of one agency stands on several sites.
-        .filter(({ title }) => title && !seen.has(title) && seen.add(title)),
+        .filter(({ title }) => title && !isInsulting(title) && !seen.has(title) && seen.add(title)),
       outlets: topic.topOutlets,
       counts: order.map((p) => sum((r) => r.platform === p)),
       tone: order.map((p) => TONES.map((s) => sum((r) => r.platform === p && r.sentiment === s)) as Tone),
@@ -100,6 +105,8 @@ export function radarData({ week, topics, days: rows, briefed }: RadarOverview):
     }),
     paused: PLATFORM_SLUGS.filter((p) => isPausedPlatform(p) && !order.includes(p)),
     total: sumOf(buckets.map((p) => p.count)),
+    from: dayInJakarta(now.getTime() - DAYS * 86_400_000),
+    to: dayInJakarta(now.getTime()),
     unlabelled: sentimentOf(week).unlabelled,
     topics: shown,
     days,

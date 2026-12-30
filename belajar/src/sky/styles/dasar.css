@@ -762,10 +762,11 @@ a.panah:hover::after,
   opacity: 0;
   transition: opacity 0.25s;
 }
+/* it ends where a jump puts a title (scroll-padding), so the title stands clear of it */
 .atas::before {
   top: 0;
-  height: 112px;
-  background: linear-gradient(var(--l-atas) 52%, transparent);
+  height: 86px;
+  background: linear-gradient(var(--l-atas) 64%, transparent);
 }
 .atas::after {
   display: none;
@@ -938,7 +939,8 @@ a.panah:hover::after,
     margin: 0;
   }
   .atas::before {
-    height: 130px;
+    height: 112px;
+    background: linear-gradient(var(--l-atas) 52%, transparent);
   }
   .atas::after {
     display: none;

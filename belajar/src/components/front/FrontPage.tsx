@@ -5,13 +5,14 @@ import { shareUrl, whatsappHref, pageUrl } from "@/lib/share";
 import { batchOrder, parseBatchId } from "@/lib/kosakata-path-core";
 import { conceptHref, conceptIndexHref, creditsHref, introHref, kosakataBatchHref, kosakataHref, quranHref } from "@/lib/routes";
 import { mainSiteHref } from "@/lib/mainSite";
+import { arabicNumber, star } from "@/lib/star";
 import { openTanwin } from "@/sky/arabic";
 import { ArabicText } from "@/sky/ArabicText";
 import { SkyPicture } from "@/sky/SkyPicture";
 
 import type { FrontData } from "./data";
 import { Jar, Paints } from "./Jar";
-import { arabicNumber, star, tree } from "./shapes";
+import { tree } from "./shapes";
 import { Whole } from "./Whole";
 
 /** The Belajar video (owner 2026-11-27: "show belajar video"): "Berapa Kata di Dalam Al-Qur'an?" (2:13, vertical).

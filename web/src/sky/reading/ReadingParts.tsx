@@ -37,6 +37,7 @@ export function useReadingWords(): ReadingData["words"] {
     begin: t("begin"),
     pause: t("pause"),
     goOn: t("go_on"),
+    pace: t("pace", { count: "#" }),
     sizes: [t("size_1"), t("size_2"), t("size_3"), t("size_4"), t("size_5")],
   };
 }

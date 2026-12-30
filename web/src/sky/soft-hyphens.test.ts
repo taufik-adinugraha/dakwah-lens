@@ -9,7 +9,7 @@ test("a long name may be cut between syllables, never inside one", () => {
   expect(cut("Lingkungan, Cuaca, dan Bencana")).toBe("Ling-kungan, Cuaca, dan Bencana");
   expect(cut("Hukum dan Kriminalitas")).toBe("Hukum dan Kri-mi-na-li-tas");
   expect(cut("Peringatan 22 Tahun Tsunami")).toBe("Peri-ngatan 22 Tahun Tsunami");
-  expect(cut("Pengamanan")).toBe("Peng-amanan");
+  expect(cut("Pengamanan")).toBe("Penga-manan");
   expect(cut("Showroom")).toBe("Show-room");
   expect(cut("Kesehatan")).toBe("Kese-hatan");
   expect(cut("Jabodetabek")).toBe("Jabo-de-ta-bek");

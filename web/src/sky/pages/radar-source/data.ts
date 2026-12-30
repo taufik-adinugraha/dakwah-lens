@@ -3,6 +3,7 @@ import type { PlatformKey } from "@/data/drilldowns";
 import type { PlatformInsights } from "@/lib/briefing-data";
 import { LAINNYA_GROUP, slugifyGroup, type RegionWeekRow } from "@/lib/dashboard-metrics";
 import { isPausedPlatform } from "@/lib/ingest-status";
+import { isInsulting } from "@/lib/insulting-title";
 import type { PlatformExtras, RadarOverview } from "@/lib/radar-data";
 
 import { headline, radarData, sumOf, topicName, type Tone, type ToneName } from "../radar/data";
@@ -101,16 +102,18 @@ export function sourceQuery(platform: string, query: Record<string, string | str
 
 const http = (url: string | null | undefined) => (url?.startsWith("http") ? url : null);
 
+const decent = ({ title }: { title: string }) => !isInsulting(title);
+
 /** The list by closeness to what dakwah needs, as it travels to the reader. */
 export const storiesOf = (live: PlatformInsights): Story[] =>
-  live.topStories.map((post) => ({
+  live.topStories.map((post): Story => ({
     title: headline(post.text, 170),
     author: post.author?.trim() || null,
     url: http(post.url),
     tone: TONES.find((tone) => tone === post.sentimentLabel) ?? null,
     theme: post.themeGroup && post.themeGroup !== LAINNYA_GROUP ? post.themeGroup : null,
     match: post.dawahOpportunity === null ? null : Math.round(post.dawahOpportunity * 100),
-  }));
+  })).filter(decent);
 
 export const videoId = (url: string | null) =>
   /(?:[?&]v=|youtu\.be\/|\/shorts\/)([\w-]{11})(?:[?&#/]|$)/.exec(url ?? "")?.[1] ?? null;
@@ -178,6 +181,7 @@ export function sourceData(
     reachUnit: extras.themeGroupReach[0]?.unit ?? "posts",
     rising: extras.risingVideos
       .map((v) => ({ ...video({ ...v, views: v.delta }), all: v.viewsNow, share: Math.round(v.deltaPct) }))
+      .filter(decent)
       .sort(byViews),
     watched:
       platform === "youtube"
@@ -187,6 +191,7 @@ export function sourceData(
               likes: p.likes,
               comments: p.comments,
             }))
+            .filter(decent)
             .sort(byViews)
         : [],
     engaged:
@@ -201,7 +206,7 @@ export function sourceData(
             comments: p.comments,
             // The day in Jakarta, seven hours ahead.
             date: p.postedAt ? new Date(+new Date(p.postedAt) + 7 * 3_600_000).toISOString().slice(0, 10) : null,
-          })),
+          })).filter(decent),
     stories: query.allStories ? filtered : filtered.slice(0, FIRST_STORIES),
     storyCounts: { all: stories.length, positive: count("positive"), neutral: count("neutral"), negative: count("negative") },
     toneFilter: query.toneFilter,

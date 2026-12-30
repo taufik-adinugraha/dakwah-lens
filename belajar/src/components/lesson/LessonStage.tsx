@@ -37,6 +37,7 @@ import type { CurriculumLead } from "@/lib/autoplay/curriculum";
 import { glossSlot } from "@/lib/emphasis";
 import { PACES } from "@/lib/lessonSteps";
 import { ayahHref } from "@/lib/routes";
+import { topEdge } from "@/lib/topEdge";
 
 import { MushafLine, type PlayerWord } from "./AyahPlayer";
 import { ExampleCard, type ExampleCardState } from "./ExampleCard";
@@ -57,7 +58,7 @@ export function WordListenButton({ index, label, detail }: { index: number; labe
     <button
       type="button"
       onClick={() => window.dispatchEvent(new CustomEvent<number>(PLAY_WORD_EVENT, { detail: index }))}
-      className="chip-link shrink-0"
+      className="btn-listen"
     >
       <Play aria-hidden className="h-5 w-5" />
       {label}
@@ -459,7 +460,7 @@ export function LessonStage({
       if (!line || !bar) return;
       const card = cardSlotRef.current?.firstElementChild?.getBoundingClientRect();
       const room = {
-        top: Math.max(0, document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) + 8,
+        top: topEdge() + 8,
         bottom: Math.min(bar.getBoundingClientRect().top, card?.top ?? Infinity) - 8,
       };
       const away = line.bottom <= room.top || line.top >= window.innerHeight;
@@ -498,7 +499,7 @@ export function LessonStage({
         // "Tunjukkan jawaban" lies on the panel, over the answers.
         const reveal = boxes('[data-guide$=":reveal"]').map((r) => r.top - 12);
         const room: Line = {
-          top: Math.max(0, document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) + 8,
+          top: topEdge() + 8,
           bottom: Math.min(bar.top, ...reveal) - 8,
         };
         const answers = boxes('[data-guide^="exercise:"]:not([data-guide$=":reveal"])');
@@ -522,7 +523,7 @@ export function LessonStage({
 
   // Right after that click (and only then: when its first line is heard or
   // shown, the playing stage appears), bring the stage up when the
-  // learner could not see the words and the word card above the bottom
+  // learner could not see all of it, the words and the word card above the bottom
   // panel: on a phone the "Mulai" button sits low on the stage, and the
   // panel (caption + controls) would cover the card. Measured where the card's slot sits in the flow,
   // under the words: its sticky offset (below) would always place it above
@@ -534,10 +535,12 @@ export function LessonStage({
     const words = wordsRef.current;
     const slot = cardSlotRef.current;
     const bar = barRef.current;
-    if (!stage || !words || !slot || !bar) return;
-    const slotBottom = words.getBoundingClientRect().bottom + parseFloat(getComputedStyle(slot).marginTop) + slot.offsetHeight;
+    if (!stage || !bar) return;
+    // (lesson zero has no ayah: only its stage has to be in view)
+    const slotBottom = words && slot ? words.getBoundingClientRect().bottom + parseFloat(getComputedStyle(slot).marginTop) + slot.offsetHeight : 0;
     const covered = slotBottom > bar.getBoundingClientRect().top + 1;
-    if (stage.getBoundingClientRect().top >= 0 && !covered) return;
+    const at = stage.getBoundingClientRect();
+    if (at.top >= 0 && at.bottom <= window.innerHeight + 1 && !covered) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     stage.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
   }, [started]);
@@ -588,7 +591,7 @@ export function LessonStage({
 
   // The buttons stay where they are from step to step (visitors' list of 2026-12-30, A3). The panel rests on the
   // bottom of the screen, or on the end of a stage that ends above it, and that end used to come and go with the
-  // length of every line. So while the lesson plays the stage is a screen tall or more (min-h-svh) and never
+  // length of every line. So while the lesson plays the stage is as tall as the screen under the header, or more, and never
   // gets shorter than it has been; where it must grow with its end on the screen, the page goes along and the
   // buttons stay under the finger. After every render, before it is painted: the caption has its height by then.
   useLayoutEffect(() => {
@@ -604,6 +607,19 @@ export function LessonStage({
     area.style.minHeight = `${height - bar.offsetHeight}px`;
     const grew = before ? height - before : 0;
     if (grew > 0 && !isExerciseStep && stage.getBoundingClientRect().bottom - grew < window.innerHeight) window.scrollBy({ top: grew, behavior: "instant" });
+  });
+
+  // A step without a card (the imam's recitation, a word of welcome) has the words in the middle of the paper, near
+  // to what is said, instead of an empty field under them; they glide there and back.
+  const wordsTop = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const line = wordsRef.current;
+    const before = wordsTop.current;
+    const top = live && line ? line.offsetTop : null;
+    wordsTop.current = top;
+    if (!line || top === null || before === null || Math.abs(before - top) < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    line.animate([{ translate: `0 ${before - top}px` }, { translate: "0 0" }], { duration: 260, easing: "ease-out" });
   });
 
   // Notices: in the bottom panel while it shows (where the learner's eyes
@@ -659,7 +675,7 @@ export function LessonStage({
     <div
       data-guide="word-card"
       data-autoplay="word-card"
-      className="mx-auto flex max-w-xl flex-wrap-reverse items-center gap-x-4 gap-y-1 rounded-2xl border-[1.5px] border-forest bg-forest-tint px-4 py-2 sm:flex-col sm:flex-nowrap sm:py-3 sm:text-center low:flex-row low:py-0 low:text-start"
+      className="mx-auto flex max-w-xl flex-wrap-reverse items-center gap-x-4 gap-y-1 rounded-2xl bg-forest-tint px-4 py-2 sm:flex-col sm:flex-nowrap sm:py-3 sm:text-center low:flex-row low:py-0 low:text-start"
     >
       <div className="flex-[1_1_min-content] sm:contents low:block">
         <p className="text-base font-semibold text-forest sm:order-1">{t("word_n", { n: focusWord.index })}</p>
@@ -720,7 +736,7 @@ export function LessonStage({
       // What the page fetches ahead for this lesson (src/lib/media-prefetch.ts), for the CI check
       // that every file of it is asked for before "Mulai" (screenshots.mjs warmupChecks).
       data-media-plan={media?.ayah.join(" ") || undefined}
-      className={clsx("stage-card scroll-mt-2 overflow-x-clip", live && "flex min-h-svh flex-col")}
+      className={clsx("stage-card overflow-x-clip", live && "flex min-h-[calc(100svh-var(--tepi))] flex-col max-sm:rounded-b-none sm:min-h-[min(46rem,100svh-var(--tepi))]")}
     >
       <h2 id={`${uid}-guided`} className="sr-only">
         {t("title")}
@@ -749,7 +765,7 @@ export function LessonStage({
             aria-expanded={settingsOpen}
             aria-controls={settingsId}
             onClick={() => setSettingsOpen((o) => !o)}
-            className="btn-secondary ml-auto px-4! sm:px-5!"
+            className="btn-nav -mr-3 ml-auto"
           >
             <Settings aria-hidden className="h-5 w-5" />
             {t("settings_button")}
@@ -770,7 +786,7 @@ export function LessonStage({
           role="region"
           aria-label={t("settings")}
           hidden={!settingsOpen}
-          className="mt-4 rounded-2xl border border-hairline bg-paper px-4 py-5 sm:px-6"
+          className="mt-2 border-y border-hairline pt-5 pb-7"
         >
           <p className="flex items-center gap-2 text-lg font-semibold text-ink">
             <Settings aria-hidden className="h-5 w-5 shrink-0 text-forest" />
@@ -852,10 +868,10 @@ export function LessonStage({
         </div>
       </div>
 
-      <section ref={areaRef} aria-labelledby={`${uid}-guided`} className="relative isolate grow px-4 pt-3 pb-6 sm:px-7">
+      <section ref={areaRef} aria-labelledby={`${uid}-guided`} className={clsx("relative isolate grow px-4 pt-3 pb-6 sm:px-7", live && !spec && "flex flex-col")}>
         {/* No mushaf line in lesson zero: it has no ayah (zero.ts), so no word to show or click. */}
         {showMushaf && words.length > 0 && (
-          <div ref={wordsRef} className="mt-2">
+          <div ref={wordsRef} className="mt-2 has-[+_:empty]:my-auto">
             <MushafLine
               ayah={ayah}
               words={words}
@@ -868,6 +884,13 @@ export function LessonStage({
               onTap={(i) => actions.playWord(i)}
             />
           </div>
+        )}
+
+        {/* Its place then belongs to the lesson's name while there is no card to show. */}
+        {live && words.length === 0 && (
+          <p aria-hidden className="my-auto hidden px-4 text-center font-display text-3xl text-balance text-ink has-[+_:empty]:block">
+            {title}
+          </p>
         )}
 
         {/* Before "Mulai": the translation. While the lesson plays: the
@@ -894,11 +917,11 @@ export function LessonStage({
             glides to its new place (motion-safe). Clicks pass through its
             empty part to the words. */}
         {!started ? (
-          <div className="mx-auto mt-5 max-w-prose">{translation}</div>
+          <div className="mx-auto mt-5 max-w-prose text-center text-balance">{translation}</div>
         ) : live && !spec ? (
           <div
             ref={cardSlotRef}
-            className="pointer-events-none sticky bottom-[calc(var(--panel-h,0px)+0.5rem)] z-10 mt-4 min-h-36 *:pointer-events-auto motion-safe:transition-[bottom] motion-safe:duration-200 sm:min-h-56 low:mt-2 low:min-h-24"
+            className="pointer-events-none sticky bottom-[calc(var(--panel-h,0px)+0.5rem)] z-10 mt-4 min-h-36 empty:mt-0! empty:min-h-0! *:pointer-events-auto motion-safe:transition-[bottom] motion-safe:duration-200 sm:min-h-56 low:mt-2 low:min-h-24"
           >
             {reminderCards.length ? (
               // A word's own line that cites the earlier word keeps the word card above the reminder
@@ -938,7 +961,7 @@ export function LessonStage({
         ) : null}
 
         {!started ? (
-          <div className="mt-6 flex flex-col items-center border-t border-hairline pt-6 text-center">
+          <div className="mt-7 flex flex-col items-center text-center">
             {/* A remembered place makes "Lanjutkan dari langkah N" the big
                 button: a habitual click on the primary one keeps the place. */}
             <div className="flex w-full flex-wrap justify-center gap-3">
@@ -1075,7 +1098,7 @@ export function LessonStage({
           during an exercise: its prompt stays above it), then the controls.
           Three colours by role (operator, 2026-10-11): play / pause / resume
           the action colour (btn-primary), the replay amber (btn-replay),
-          Sebelumnya and Berikutnya one quiet tile and the same size (btn-nav). Phones: two
+          Sebelumnya and Berikutnya their word and an arrow, and the same size (btn-nav). Phones: two
           rows — the main control and "↺ Ulangi" (3 : 2), then ‹ Sebelumnya ·
           Berikutnya › in equal halves. From sm the row wrappers dissolve
           (display: contents) into one 4-column grid, the order utilities
@@ -1085,7 +1108,8 @@ export function LessonStage({
         <div
           ref={barRef}
           data-autoplay="panel"
-          className="sticky bottom-0 z-20 rounded-b-2xl border-t border-hairline bg-white/95 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] low:pt-2 low:pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_28px_-14px_rgb(2_8_40/0.3)] backdrop-blur-sm sm:px-7"
+          data-lower-edge=""
+          className="sticky bottom-0 z-20 bg-white/95 sm:rounded-b-2xl px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] low:pt-2 low:pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_28px_-14px_rgb(2_8_40/0.3)] backdrop-blur-sm sm:px-7"
         >
           {notices}
           {loadingStatus}

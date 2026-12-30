@@ -408,7 +408,7 @@
     {
      "slug": "ampunan",
      "name": "Doa Minta Ampunan",
-     "short": "Minta ampunan",
+     "short": "Ampunan",
      "lead": "memohon ampunan Allah atas dosa",
      "count": 66
     },
@@ -422,7 +422,7 @@
     {
      "slug": "hidayah",
      "name": "Doa Minta Hidayah",
-     "short": "Minta hidayah",
+     "short": "Hidayah",
      "lead": "memohon petunjuk dan keteguhan di jalan yang lurus",
      "count": 24
     },
@@ -436,14 +436,14 @@
     {
      "slug": "rezeki",
      "name": "Doa Minta Rezeki",
-     "short": "Minta rezeki",
+     "short": "Rezeki",
      "lead": "memohon rezeki yang halal dan berkah",
      "count": 21
     },
     {
      "slug": "wafat-kubur",
      "name": "Doa untuk Orang Meninggal",
-     "short": "Orang meninggal",
+     "short": "Yang wafat",
      "lead": "mendoakan yang telah wafat",
      "count": 20
     },
@@ -457,14 +457,14 @@
     {
      "slug": "fitnah",
      "name": "Doa Terhindar dari Fitnah",
-     "short": "Terhindar fitnah",
+     "short": "Fitnah",
      "lead": "memohon dijauhkan dari fitnah dan ujian",
      "count": 14
     },
     {
      "slug": "sabar",
      "name": "Doa Minta Kesabaran",
-     "short": "Minta kesabaran",
+     "short": "Sabar",
      "lead": "memohon kesabaran dalam menghadapi ujian",
      "count": 13
     },
@@ -478,14 +478,14 @@
     {
      "slug": "pagi-petang",
      "name": "Dzikir Pagi dan Petang",
-     "short": "Dzikir pagi & petang",
+     "short": "Pagi & petang",
      "lead": "dibaca di pagi dan sore hari",
      "count": 11
     },
     {
      "slug": "safar",
      "name": "Doa Safar dan Naik Kendaraan",
-     "short": "Safar & kendaraan",
+     "short": "Bepergian",
      "lead": "dibaca ketika bepergian",
      "count": 9
     },
@@ -499,14 +499,14 @@
     {
      "slug": "ilmu",
      "name": "Doa Menuntut Ilmu",
-     "short": "Menuntut ilmu",
+     "short": "Ilmu",
      "lead": "memohon ilmu yang bermanfaat",
      "count": 6
     },
     {
      "slug": "hutang",
      "name": "Doa Lunas Hutang",
-     "short": "Lunas hutang",
+     "short": "Hutang",
      "lead": "memohon dilunaskan dari beban hutang",
      "count": 4
     }

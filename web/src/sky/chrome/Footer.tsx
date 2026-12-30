@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { ACTIVITY_FROM } from "@/lib/activity";
@@ -32,6 +32,15 @@ export function Footer({ now, signedIn = false }: { now: number; signedIn?: bool
       }),
     });
 
+  const links = FOOT_LINKS.map((link) => {
+    const account = signedIn && link.key === "login";
+    return {
+      link: account ? { ...link, href: "/dashboard" } : link,
+      name: t(account ? "account" : `foot.${link.key}`),
+      note: link.href === "/privacy" ? privacyChanges : (false as const),
+    };
+  });
+
   return (
     <footer className="kaki-lapang" data-zone="footer">
       <div className="tapak">
@@ -39,18 +48,11 @@ export function Footer({ now, signedIn = false }: { now: number; signedIn?: bool
         <nav className="denyut jalan" aria-label={t("other_pages")}>
           <WideLine />
           <img src="/langit/emblem.webp" width={284} height={284} alt="" loading="lazy" />
-          {FOOT_LINKS.map((link) => {
-            const account = signedIn && link.key === "login";
-            return (
-              <RoadLink
-                key={link.href}
-                link={account ? { ...link, href: "/dashboard" } : link}
-                note={link.href === "/privacy" ? privacyChanges : false}
-              >
-                {t(account ? "account" : `foot.${link.key}`)}
-              </RoadLink>
-            );
-          })}
+          {links.map(({ link, name, note }) => (
+            <RoadLink key={link.key} link={link} note={note}>
+              {name}
+            </RoadLink>
+          ))}
         </nav>
         <div className="penutup">
           <p className="moto" data-k={t.markup("tagline", { b: (words) => words })}>
@@ -67,6 +69,14 @@ export function Footer({ now, signedIn = false }: { now: number; signedIn?: bool
                 </SkyLink>
               </>
             )}
+          </p>
+          {/* At the end of the road on a phone, where the drawings have passed by: their eight names, standing still together. */}
+          <p className="nama-kaki">
+            {links.map(({ link, name }) => (
+              <Fragment key={link.key}>
+                <SkyLink href={link.href}>{name}</SkyLink>{" "}
+              </Fragment>
+            ))}
           </p>
           <SocialLogos className="bawah" />
           <LanguageChoice />

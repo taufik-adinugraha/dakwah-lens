@@ -328,7 +328,7 @@ export function start(W) {
         nt.append(b);
       } else nt.textContent = TEMA.length > 1 ? words.pick : "";
     };
-  W.Ruang.tinta([nt]);
+  W.Ruang.tinta([nt, ...$$("b", tb)]);
   /* a row wider than the screen moves once by itself and comes back, so that one sees there is more */
   {
     let sudah = false;

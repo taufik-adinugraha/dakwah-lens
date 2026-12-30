@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
+import { Below } from "@/sky/Below";
 import { Scroll } from "@/sky/Scroll";
 import { SkyLink } from "@/sky/SkyLink";
 import { SkyPicture, ThemePicture } from "@/sky/SkyPicture";
@@ -71,9 +72,10 @@ export function HowItWorksView({ river }: { river: River | null }) {
             <SkyPicture name="rol" width={955} height={149} alt="" loading="eager" />
           </span>
         </div>
+        <Below to="langkah" label={t("steps_label")} />
       </section>
 
-      <section className="langkah8" aria-label={t("steps_label")}>
+      <section className="langkah8" id="langkah" aria-label={t("steps_label")}>
         {/* The line stands beside the list: an <ol> may only hold its steps. */}
         <div className="kelok">
           <svg aria-hidden="true">

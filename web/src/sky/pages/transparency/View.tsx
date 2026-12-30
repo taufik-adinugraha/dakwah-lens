@@ -250,7 +250,7 @@ export function TransparencyView({
           </li>
           <li>
             <Mark logo="claude" />
-            <b>Anthropic Claude</b>
+            <b>Claude (AI)</b>
             <span>{t("tool_claude")}</span>
           </li>
           <li>

@@ -47,51 +47,13 @@ export function start(W) {
   });
   W.Ruang.tinta($$("#awal .alat-baca,.tanya-l,.rak-l span"));
 
-  /* ---------- the lens: a small ball of glass at the upper right of the chosen object. It never lies on words. ---------- */
-  const pp = $(".papan-q"),
-    rk = $$(".rak-l button");
-  if (pp && rk.length) {
-    const lb = $(".lensa-besar", pp),
-      tl = $(".tanya-l"),
+  /* ---------- the four ways to look at the question: the light behind the object and its name mark the chosen one ---------- */
+  const rk = $$(".rak-l button");
+  if (rk.length) {
+    const tl = $(".tanya-l"),
       kl = $("#ke-lensa");
-    let L = [0, 0],
-      T = null,
-      jalan = 0,
-      tk = 0,
-      pilihan = -1,
+    let pilihan = -1,
       gt = 0;
-    const lukis = () => {
-      const d = lb.offsetWidth;
-      lb.style.opacity = 1;
-      lb.style.transform = `translate3d(${(L[0] - d / 2).toFixed(1)}px,${(L[1] - d / 2).toFixed(1)}px,0) scale(${((hp() ? 34 : 46) / d).toFixed(3)})`;
-    };
-    const rumah = () => {
-      const a = pp.getBoundingClientRect(),
-        e = $(".bd", rk[Math.max(0, pilihan)]),
-        b = e.getBoundingClientRect(),
-        w = e.offsetWidth;
-      return [b.left + b.width / 2 - a.left + w * 0.5, b.top + b.height / 2 - a.top - w * 0.3];
-    };
-    const maju = (t) => {
-      jalan = 0;
-      if (!T) return;
-      const k = 1 - Math.exp(-Math.min(0.034, (t - tk) / 1000 || 0.016) * 11);
-      tk = t;
-      L = L.map((v, i) => v + (T[i] - v) * k);
-      lukis();
-      if (Math.abs(T[0] - L[0]) + Math.abs(T[1] - L[1]) > 0.15) jalan = W.requestAnimationFrame(maju);
-    };
-    const pulang = (langsung) => {
-      T = rumah();
-      if (langsung || TENANG) {
-        L = T;
-        T = null;
-        lukis();
-      } else if (!jalan) {
-        tk = performance.now();
-        jalan = W.requestAnimationFrame(maju);
-      }
-    };
     const pilih = (k, diam) => {
       k = (k + rk.length) % rk.length;
       pilihan = k;
@@ -107,13 +69,10 @@ export function start(W) {
         tl.classList.add("ganti");
         gt = W.setTimeout(isiT, 190);
       }
-      if (!diam) pulang();
     };
-    S.saatUkur(() => pilihan >= 0 && pulang(true));
     rk.forEach((b, i) => W.on(b, "click", () => pilih(i)));
     G.panah($("#awal"), (v) => pilih(pilihan + v));
     pilih(0, true);
-    pulang(true);
   }
 
   /* ---------- the poster, 1080 x 1080 ---------- */

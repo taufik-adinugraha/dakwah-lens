@@ -1,0 +1,97 @@
+/* What one does with a text: save, share, download, copy, print. On every page the same sign for each, on a ball of its own
+   colour. Import it in the page that has them (the reading pages do: reading/baca.css).
+   A white or golden button that shares ("tombol bagi-d") has the same sign in front of its word, without the ball. */
+.alat-baca .taut,
+.alat-d .taut {
+  --wa: #cfe4ff;
+  --wb: #6f9fd8;
+  --wc: #0b2a5c;
+}
+.taut[data-simpan] {
+  --wa: #ffe9a6 !important;
+  --wb: #ffab14 !important;
+  --wc: #5a2f00 !important;
+  --ti: var(--s1);
+}
+.taut:is([data-bagi], .bagi-d) {
+  --wa: #a9f5d8 !important;
+  --wb: #10b487 !important;
+  --wc: #003a2b !important;
+  --ti: var(--s2);
+}
+.taut[data-unduh] {
+  --wa: #b9e2ff !important;
+  --wb: #2b8df2 !important;
+  --wc: #05285a !important;
+  --ti: var(--s3);
+}
+.taut:is(.salin-d, [data-salin]) {
+  --wa: #ddd2ff !important;
+  --wb: #8a69f2 !important;
+  --wc: #24105f !important;
+  --ti: var(--s4);
+}
+:is(.alat-baca, .alat-d) .taut {
+  position: relative;
+}
+:is(.alat-baca, .alat-d) .taut::before {
+  width: var(--ck, 30px);
+  height: var(--ck, 30px);
+  border-radius: 50%;
+  -webkit-mask: none;
+  mask: none;
+  background:
+    radial-gradient(62% 40% at 50% 17%, rgb(255 255 255/0.95), rgb(255 255 255/0.1) 92%, transparent),
+    linear-gradient(170deg, var(--wa), var(--wb) 72%) !important;
+  box-shadow:
+    0 2px 9px color-mix(in srgb, var(--wb) 46%, transparent),
+    inset 0 -2px 3px rgb(255 255 255/0.32);
+}
+:is(.alat-baca, .alat-d) .taut::after {
+  content: "" !important;
+  position: absolute;
+  left: calc(var(--ck, 30px) * 0.24);
+  top: 50%;
+  width: calc(var(--ck, 30px) * 0.52);
+  height: calc(var(--ck, 30px) * 0.52);
+  margin: 0;
+  translate: 0 -50%;
+  transform: none !important;
+  background: var(--wc);
+  -webkit-mask: var(--ik) center/contain no-repeat;
+  mask: var(--ik) center/contain no-repeat;
+}
+:is(.taut:is([data-bagi], .bagi-d), .tombol.bagi-d) {
+  --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 20V4m0 0-6 6m6-6 6 6'/%3E%3Cpath d='M8 15H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1'/%3E%3C/svg%3E");
+}
+.taut[data-unduh] {
+  --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 4v16m0 0-6-6m6 6 6-6'/%3E%3Cpath d='M5 21v5a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-5'/%3E%3C/svg%3E");
+}
+.taut:is(.salin-d, [data-salin]) {
+  --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 9V6a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3'/%3E%3Cpath d='M6 12a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z'/%3E%3C/svg%3E");
+}
+.taut[data-simpan] {
+  --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v22l-8-6-8 6Z'/%3E%3C/svg%3E");
+}
+.taut[data-simpan][aria-pressed="true"] {
+  --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='%23000' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v22l-8-6-8 6Z'/%3E%3C/svg%3E");
+}
+.taut:is([data-cetak], .cetak-d) {
+  --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11V4h14v7M9 23H7a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h18a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2'/%3E%3Cpath d='M9 19h14v9H9Z'/%3E%3C/svg%3E");
+}
+:is(.alat-baca, .alat-d) .taut:is(:hover, :focus-visible)::before {
+  transform: none;
+}
+:is(.alat-baca, .alat-d) .taut:hover {
+  text-decoration: underline 1.5px;
+  text-underline-offset: 0.3em;
+}
+.tombol.bagi-d::before {
+  content: "";
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  background: currentColor;
+  -webkit-mask: var(--ik) center/contain no-repeat;
+  mask: var(--ik) center/contain no-repeat;
+}

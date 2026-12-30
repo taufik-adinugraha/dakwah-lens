@@ -88,7 +88,7 @@ export function kaki_jalan(W) {
       P: kaki.offsetHeight - hl,
       y0: 0,
       E: 300,
-      jarak: jepit((h - 520) * 0.36, 30, 92),
+      jarak: jepit((h - 610) * 0.36, 22, 84),
     };
     atas();
     for (let i = 0; i < N; i++) {
@@ -345,7 +345,8 @@ export function kaki_jalan(W) {
     for (const t of T) {
       const d = t.j - zc,
         r = d > 0.5 ? D0 / d : 9,
-        ada = halus(0.25, 0.4, r) * (1 - halus(1.12, 1.42, r)),
+        /* gone before the edge of the screen would cut it */
+        ada = halus(0.25, 0.4, r) * (1 - halus(1.05, 1.24, r)),
         gb = ada * (0.58 + 0.42 * halus(0.28, 0.85, r)),
         ket = +gb.toFixed(3);
       t.ket = ket;
@@ -383,7 +384,7 @@ export function kaki_jalan(W) {
       t.i.style.transform = `scale(${Math.max(r, 0.42).toFixed(4)})`;
       t.i.style.opacity = (0.1 + 0.26 * halus(0.6, 1, r)).toFixed(3) * ada;
       t.n.style.transform = `translate(${nx.toFixed(1)}px,${(5 + 9 * r).toFixed(1)}px) scale(${e.toFixed(4)}) translateX(-50%)`;
-      t.n.style.opacity = (halus(0.325, 0.375, r) * (1 - halus(1.12, 1.42, r))).toFixed(3);
+      t.n.style.opacity = (halus(0.325, 0.375, r) * (1 - halus(1.05, 1.24, r))).toFixed(3);
     }
     const r = D0 / (ZM - zc),
       s = r / RE,

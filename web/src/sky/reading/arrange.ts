@@ -61,6 +61,7 @@ export type Part = {
 };
 
 export type Reading = {
+  kind: ReadingKind;
   /** Two for a khutbah whose second sermon was found: between them the khatib sits down. */
   sermons: { title?: Inline[]; parts: Part[] }[];
   contents: { id: string; name: string }[];
@@ -560,7 +561,7 @@ export function arrange(markdown: string, kind: ReadingKind, names: ReadingNames
   const parts = read.flatMap((s) => s.parts);
   const spoken = kind === "content" ? parts.flatMap((p) => script(p.pieces)) : [];
   const contents = kind === "khutbah" ? khutbahContents(read, names) : contentsOf(parts, kind, idFor, names);
-  return { sermons: read, contents, spoken, minutes: Math.max(1, Math.round(words / WORDS_A_MINUTE)) };
+  return { kind, sermons: read, contents, spoken, minutes: Math.max(1, Math.round(words / WORDS_A_MINUTE)) };
 }
 
 /** A few paragraphs on their own (an answer), with their evidences found, but no chapters. */
@@ -646,7 +647,7 @@ function partsOf(
 }
 
 /** `**Budget:** …`, `**Cara kerja:** …`: a label of the group itself. */
-const labelOnly = (piece: Piece) => /^(?:cara kerja|budget|biaya|anggaran|dampak|trigger)/i.test(leadOf(piece) ?? "");
+const labelOnly = (piece: Piece) => /^(?:cara kerja|budget|biaya|anggaran|dampak|trigger|latar)/i.test(leadOf(piece) ?? "");
 
 /** "**Langkah 1 — Ajari Bunda mainnya (8 menit).** Setting: …": the bold words are the title of a step. */
 function steps(parts: Part[], kind: ReadingKind): void {

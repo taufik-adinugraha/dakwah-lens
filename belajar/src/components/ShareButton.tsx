@@ -1,6 +1,5 @@
 "use client";
 
-import clsx from "clsx";
 import { Check, Copy, MessageCircle, Share2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useId, useRef, useState } from "react";
@@ -66,7 +65,7 @@ export function ShareButton({ url, text, className }: { url: string; text: strin
         aria-expanded={open}
         aria-controls={panelId}
         onClick={onShare}
-        className={clsx("btn-secondary", open && "border-forest! bg-forest-tint!")}
+        className="btn-share"
       >
         <Share2 aria-hidden className="h-5 w-5 shrink-0" />
         {t("button")}
@@ -77,7 +76,7 @@ export function ShareButton({ url, text, className }: { url: string; text: strin
         aria-label={t("panel")}
         hidden={!open}
         data-share-panel=""
-        className="mt-3 max-w-prose rounded-2xl white-card p-4"
+        className="mt-3 max-w-prose"
       >
         <div className="flex flex-wrap gap-3">
           <a
