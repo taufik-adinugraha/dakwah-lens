@@ -49,8 +49,6 @@ export function AboutView({ donationsOpen }: { donationsOpen: boolean }) {
               <span key={line}>{line} </span>
             ))}
         </p>
-        {/* One sentence about the Group, written by the owner: `group_line` in the messages. Empty until then. */}
-        {t("group_line") && <p className="siapa">{t("group_line")}</p>}
         <div className="halaqoh" aria-hidden="true">
           {LAMPS.map((angle, i) => (
             <Lamp key={angle} angle={angle} i={i} />
@@ -70,6 +68,7 @@ export function AboutView({ donationsOpen }: { donationsOpen: boolean }) {
         <h2 className="gelar" id="h-kami">
           {t("who_title")}
         </h2>
+        <p className="siapa">{t("group_line")}</p>
         <div className="enam">
           <svg className="lintas" aria-hidden="true">
             <path className="garis" />
