@@ -63,7 +63,8 @@ export function ruang(W) {
   let kotorT = true;
   function tinta(els) {
     els.forEach((e) => {
-      if (e) TT.push({ e, b: e.matches("h2.gelar") ? 0.2 : 0.19, g: null, p: null });
+      /* dark only on a sky that is really bright: on the blue between, white letters with a shade read better */
+      if (e) TT.push({ e, b: 0.3, g: null, p: null });
     });
     if (!els.length) return;
     S.saatUkur(() => {
