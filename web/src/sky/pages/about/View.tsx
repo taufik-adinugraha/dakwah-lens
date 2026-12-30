@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { useTranslations } from "next-intl";
 
+import { Below } from "@/sky/Below";
 import { Book } from "@/sky/Book";
 import { Scroll } from "@/sky/Scroll";
 import { SkyLink } from "@/sky/SkyLink";
@@ -41,12 +42,27 @@ export function AboutView({ donationsOpen }: { donationsOpen: boolean }) {
         <h1 className="gelar" id="judul">
           {t.rich("title", { b: (words) => <b className="rona">{words}</b> })}
         </h1>
+        <p className="siapa">
+          {t("who_line")
+            .split(/(?<=\.) /)
+            .map((line) => (
+              <span key={line}>{line} </span>
+            ))}
+        </p>
+        {/* One sentence about the Group, written by the owner: `group_line` in the messages. Empty until then. */}
+        {t("group_line") && <p className="siapa">{t("group_line")}</p>}
         <div className="halaqoh" aria-hidden="true">
           {LAMPS.map((angle, i) => (
             <Lamp key={angle} angle={angle} i={i} />
           ))}
           <SkyPicture className="kitab-tengah" name="kitab" width={600} height={600} alt="" />
         </div>
+        <Below to="guru">
+          {TEACHERS.map(({ key, photo }) => (
+            <img {...photo} alt="" key={key} />
+          ))}
+          <span>{t("supervisor_title")}</span>
+        </Below>
       </section>
 
       <Gap />
@@ -83,7 +99,7 @@ export function AboutView({ donationsOpen }: { donationsOpen: boolean }) {
       </section>
 
       <Gap />
-      <section className="para-guru" aria-labelledby="h-guru">
+      <section className="para-guru" id="guru" aria-labelledby="h-guru">
         <h2 className="gelar" id="h-guru">
           {t("supervisor_title")}
         </h2>
