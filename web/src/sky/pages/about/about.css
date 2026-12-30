@@ -114,6 +114,9 @@
     text-shadow: var(--teduh);
     padding: 0 var(--m);
   }
+  .kami .siapa {
+    padding: 0 var(--m);
+  }
   .kami .tombol {
     margin-top: 62px;
   }

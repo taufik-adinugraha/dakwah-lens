@@ -34,6 +34,9 @@ const TEACHERS = [
   },
 ] as const;
 
+/** Each sentence on a line of its own. */
+const Lines = ({ text }: { text: string }) => text.split(/(?<=\.) /).map((line) => <span key={line}>{line} </span>);
+
 export function AboutView({ donationsOpen }: { donationsOpen: boolean }) {
   const t = useTranslations("About");
   return (
@@ -43,11 +46,7 @@ export function AboutView({ donationsOpen }: { donationsOpen: boolean }) {
           {t.rich("title", { b: (words) => <b className="rona">{words}</b> })}
         </h1>
         <p className="siapa">
-          {t("who_line")
-            .split(/(?<=\.) /)
-            .map((line) => (
-              <span key={line}>{line} </span>
-            ))}
+          <Lines text={t("who_line")} />
         </p>
         <div className="halaqoh" aria-hidden="true">
           {LAMPS.map((angle, i) => (
@@ -68,7 +67,9 @@ export function AboutView({ donationsOpen }: { donationsOpen: boolean }) {
         <h2 className="gelar" id="h-kami">
           {t("who_title")}
         </h2>
-        <p className="siapa">{t("group_line")}</p>
+        <p className="siapa">
+          <Lines text={t("group_line")} />
+        </p>
         <div className="enam">
           <svg className="lintas" aria-hidden="true">
             <path className="garis" />
