@@ -459,10 +459,13 @@ export function LessonStage({
       const line = wordsRef.current?.getBoundingClientRect();
       const bar = barRef.current;
       if (!line || !bar) return;
-      const card = cardSlotRef.current?.firstElementChild?.getBoundingClientRect();
+      const slot = cardSlotRef.current;
+      const card = !!slot?.firstElementChild;
+      // Where the card's slot rests on the panel, not where it is now: with the page still down at the answers of the
+      // exercise before, the card stands in the text, above the screen, and comes back with the words.
       const room = {
         top: topEdge() + 8,
-        bottom: Math.min(bar.getBoundingClientRect().top, card?.top ?? Infinity) - 8,
+        bottom: bar.getBoundingClientRect().top - (card ? slot.offsetHeight + 8 : 0) - 8,
       };
       const away = line.bottom <= room.top || line.top >= window.innerHeight;
       if (away && !afterExercise.current) return;
@@ -472,7 +475,7 @@ export function LessonStage({
         return r ? [r] : [];
       });
       const about = boxes.length ? { top: Math.min(...boxes.map((r) => r.top)), bottom: Math.max(...boxes.map((r) => r.bottom)) } : null;
-      const by = clearAyah(line, about, room, !!card);
+      const by = clearAyah(line, about, room, card);
       if (Math.abs(by) < 2) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollBy({ top: by, behavior: reduce ? "auto" : "smooth" });

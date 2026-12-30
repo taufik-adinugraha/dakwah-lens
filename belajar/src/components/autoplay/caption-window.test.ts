@@ -110,6 +110,11 @@ describe("the ayah under the card", () => {
     expect(clearAyah({ top: -250, bottom: 259 }, null, room, true)).toBe(0);
   });
 
+  it("comes back when the page is still down at the answers of the exercise before", () => {
+    expect(clearAyah({ top: -177, bottom: -58 }, null, room, true)).toBe(-185);
+    expect(clearAyah({ top: -600, bottom: -91 }, null, room, true)).toBe(-99);
+  });
+
   it("moves nothing when there is neither a card nor a word", () => {
     expect(clearAyah(long, null, room, false)).toBe(0);
   });

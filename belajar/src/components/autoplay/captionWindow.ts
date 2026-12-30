@@ -48,11 +48,12 @@ export function revealBy(box: Line, room: Line): number {
 
 /** How far to move the page so that the card does not lie over the ayah: the whole ayah stands in `room` when it
  *  fits there; of a longer one the `words` the line is about do. A card about no word (the lesson map's) stands
- *  under a longer ayah, whose beginning goes out at the top; without words and without a card nothing moves. */
+ *  under a longer ayah, whose beginning goes out at the top and whose end is in sight; without words and without a
+ *  card nothing moves. */
 export function clearAyah(ayah: Line, words: Line | null, room: Line, card: boolean): number {
   if (!words && !card) return 0;
   if (ayah.bottom - ayah.top <= room.bottom - room.top) return revealBy(ayah, room);
-  return words ? revealBy(words, room) : Math.max(0, ayah.bottom - room.bottom);
+  return revealBy(words ?? { top: ayah.bottom, bottom: ayah.bottom }, room);
 }
 
 /** How far to move the page for an exercise: the first of `boxes` that fits in `room` (the prompt with the question
