@@ -16,8 +16,13 @@ export function openTanwin(text: string): string {
   return text.replace(/\u064B\u06ED|\u064C\u06ED|\u064D\u06E2/g, (pair) => OPEN[pair]);
 }
 
+/** A pause mark of the mushaf stays with the word before it: it must never open a line. For the screen only, too. */
+export function keepPauses(text: string): string {
+  return text.replace(/[ \n](?=[\u06D6-\u06DC\u06DE\u06E9])/g, "\u00A0");
+}
+
 /** The way back, for a copy taken from what is drawn. Our texts never write the open tanwin as one sign. */
 export function closeTanwin(text: string): string {
-  return text.replace(/[\u08F0-\u08F2]/g, (sign) => CLOSED[sign]);
+  return text.replace(/\u00A0(?=[\u06D6-\u06DC\u06DE\u06E9])/g, " ").replace(/[\u08F0-\u08F2]/g, (sign) => CLOSED[sign]);
 }
 const CLOSED = Object.fromEntries(Object.entries(OPEN).map(([pair, sign]) => [sign, pair]));

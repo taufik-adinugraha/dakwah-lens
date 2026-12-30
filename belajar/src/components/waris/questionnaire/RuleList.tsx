@@ -4,6 +4,7 @@ import { ChevronDown, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { openTanwin } from "@/lib/openTanwin";
+import { keepPauses } from "@/sky/arabic";
 
 import type { DalilView, RulePack, RuleView } from "./rulePack";
 
@@ -88,7 +89,7 @@ function DalilBlock({ d }: { d: DalilView }) {
           dir="rtl"
           className={d.arabic.script === "quran" ? "quran text-ar-sm text-ink sm:text-ar-md" : "arabic-inline text-ar-sm text-ink"}
         >
-          {openTanwin(d.arabic.text)}
+          {keepPauses(openTanwin(d.arabic.text))}
         </blockquote>
       ) : null}
       {d.meaning ? (

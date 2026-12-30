@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { brotliDecompressSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 
-import { openTanwin } from "./arabic";
+import { closeTanwin, keepPauses, openTanwin } from "./arabic";
 import { ArabicText } from "./ArabicText";
 import { renderSky } from "./test/render";
 
@@ -47,6 +47,12 @@ describe("ArabicText", () => {
     expect(renderSky(<ArabicText as="span" className="besar">{"a"}</ArabicText>)).toBe(
       '<span class="ar besar" lang="ar" dir="rtl">a</span>',
     );
+  });
+
+  it("keeps a pause mark on the line of the word before it, and gives a copy its plain space back", () => {
+    const [pause, plain] = ["\u06D6", "a \u06D6 b"];
+    expect(renderSky(<ArabicText as="span">{plain}</ArabicText>)).toContain(`>a\u00A0${pause} b<`);
+    expect(closeTanwin(keepPauses(plain))).toBe(plain);
   });
 });
 

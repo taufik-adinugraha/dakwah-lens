@@ -5,7 +5,7 @@ import { arabicRuns } from "@/lib/inline-arabic";
 import { parseReference } from "@/lib/kitab-reference";
 
 import { address } from "../address";
-import { openTanwin } from "../arabic";
+import { keepPauses, openTanwin } from "../arabic";
 import {
   citation,
   labelEnd,
@@ -24,11 +24,9 @@ import { bookAndChapter } from "../source-name";
  * source under its passage, the table of costs) carries `data-tambahan`, so the tests can tell it apart.
  */
 
-/** A pause mark stays with its word: it must never open a line. Only for what is drawn. */
+/** A pause mark and a full stop stay with their word: they must never open a line. Only for what is drawn. */
 const forScreen = (arabic: string) =>
-  openTanwin(arabic)
-    .replace(/[ \n](?=[\u06D6-\u06DC\u06DE\u06E9])/g, "\u00A0")
-    .replace(/[ \n](?=\u200F?[.،؛:!؟]\u200F?(?:\s|$))/g, "\u00A0");
+  keepPauses(openTanwin(arabic)).replace(/[ \n](?=\u200F?[.،؛:!؟]\u200F?(?:\s|$))/g, "\u00A0");
 
 type Ink = {
   locale: string;

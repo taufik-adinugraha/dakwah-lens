@@ -4,6 +4,7 @@ import { BookOpen, ChevronDown, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { openTanwin } from "@/lib/openTanwin";
+import { keepPauses } from "@/sky/arabic";
 import { msg, type ArabicView, type DalilCard, type DalilRow, type DalilSectionView, type LegalRefView } from "@/lib/waris/report";
 
 import { FracFigure, RuleNote, Section } from "./bits";
@@ -29,7 +30,7 @@ function Arabic({ v, heading }: { v: ArabicView; heading?: boolean }) {
       dir="rtl"
       className={`${quran ? "quran wr-ar-quran" : "arabic-inline wr-ar"} ${heading ? "font-bold" : ""} text-pretty text-right text-ink`}
     >
-      {openTanwin(v.text)}
+      {keepPauses(openTanwin(v.text))}
     </p>
   );
 }

@@ -57,7 +57,7 @@ describe("openTanwin", () => {
   it("is what the inheritance pages draw their Arabic through", () => {
     for (const f of ["report/Dalil.tsx", "report/Cetak.tsx", "questionnaire/RuleList.tsx"]) {
       const src = read(`src/components/waris/${f}`);
-      expect(src.match(/lang="ar"/g)?.length, f).toBe(src.match(/\{openTanwin\(/g)?.length);
+      expect(src.match(/lang="ar"/g)?.length, f).toBe(src.match(/\{(?:keepPauses\()?openTanwin\(/g)?.length);
     }
   });
 
