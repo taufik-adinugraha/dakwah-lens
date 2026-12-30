@@ -229,6 +229,14 @@
     font-weight: var(--wk);
     color: var(--h);
   }
+  /* from the ninth month on their names would touch on a phone: every other one, and always the chosen one */
+  @media (max-width: 430px) {
+    .waktu ul:has(> :nth-child(9)) li:nth-last-child(even):not(.kini) span,
+    .waktu ul:has(> :nth-child(9)) li:has(+ .kini) span,
+    .waktu ul:has(> :nth-child(9)) .kini + li span {
+      visibility: hidden;
+    }
+  }
   .waktu .pegang {
     position: absolute;
     z-index: 1;
