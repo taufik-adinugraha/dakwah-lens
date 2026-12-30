@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
+import { shownNote } from "@/sky/reading/labels";
 import { sourceForEye } from "@/sky/source-name";
 import { messages, renderSky, textOf } from "@/sky/test/render";
 
@@ -38,7 +39,7 @@ describe("one briefing", () => {
       ...themes!.themes.flatMap((theme) => [theme.title, theme.text]),
       ...("points" in points! ? points.points.flatMap((p) => [p.problem, p.action]) : [points!.list]),
       ...daleel!.evidence.flatMap((e) => [sourceForEye(e.source, "id"), e.arabic, e.quote, e.note]),
-      daleel!.rest,
+      shownNote(daleel!.rest!),
     ].join("\n");
     expect(words(all).filter((word) => !text.includes(word))).toEqual([]);
   });
@@ -72,9 +73,11 @@ describe("one briefing", () => {
     expect(numbersData(props)).toMatchObject({ topics: [4, 2, 2, 2, 1], usual: 40.3 });
   });
 
-  it("says that AI helped, in its own words or in ours", () => {
+  it("says once that AI helped and that it is no fatwa, with the rest of its own words or in ours", () => {
     const own = props.chapters.daleel!;
-    expect(textOf(page()).match(/AI-assisted/g)).toHaveLength(1);
+    expect(own.rest).toContain("AI-assisted, bukan fatwa otoritatif. Tanggung jawab keagamaan");
+    expect(textOf(page()).match(/\bAI\b/g)).toHaveLength(1);
+    expect(textOf(page())).toContain("Dibantu AI, bukan fatwa. Tanggung jawab keagamaan");
     const without = page({ chapters: { ...props.chapters, daleel: { ...own, rest: null } } });
     expect(textOf(without)).toContain(messages.Reading.ai);
   });

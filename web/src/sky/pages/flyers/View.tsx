@@ -7,6 +7,7 @@ import { shortName } from "../briefings/names";
 import type { Flyer } from "./data";
 import { FlyersScript } from "./FlyersScript";
 
+import "@/sky/styles/alat.css";
 import "@/sky/styles/grafik.css";
 import "./flyers.css";
 
@@ -143,6 +144,7 @@ export function FlyersView({
             {t("more")}
           </button>
         </p>
+        <p className="kecil">{t("ai_note")}</p>
       </section>
       <div className="jeda" aria-hidden="true" />
 
@@ -161,7 +163,7 @@ export function FlyersView({
               <a className="tombol" id="l-unduh" href={flyers[0].full} download={flyers[0].file}>
                 {t("result_download")}
               </a>
-              <button type="button" className="tombol putih" id="l-bagi">
+              <button type="button" className="tombol putih bagi-d" id="l-bagi">
                 {t("share")}
               </button>
             </p>

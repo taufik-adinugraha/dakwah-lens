@@ -1680,6 +1680,7 @@
     "series_kabar": "News of the week",
     "series_tentang": "About Dakwah-Lens",
     "filter": "Choose a series",
+    "wall_title": "All <b>videos</b>",
     "all_videos": "All videos",
     "count": "{count} Dakwah-Lens videos",
     "found": "{count} videos",
@@ -1739,6 +1740,7 @@
     "filter_month": "Month",
     "filter_all": "All",
     "filter_empty": "No flyers match these filters.",
+    "ai_note": "AI-assisted, not a fatwa.",
     "pager_latest_week": "Latest week"
   },
   "Radar": {

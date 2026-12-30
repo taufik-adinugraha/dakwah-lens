@@ -28,3 +28,8 @@ export function shownLabels(nodes: Inline[]): Inline[] {
   if (first?.type === "text") return [{ ...first, value: shownLabel(first.value) }, ...rest];
   return isElement(first, "strong") ? [{ ...first, children: shownLabels(first.children) }, ...rest] : nodes;
 }
+
+/** The note about AI that a briefing carries under its evidences, in the one sentence every page says it with. What it adds
+    (whose the responsibility is) stays word for word. */
+export const shownNote = (text: string): string =>
+  text.replace(/(?:Catatan: )?(?:Briefing|Konten) ini AI-assisted, bukan fatwa otoritatif\./i, "Dibantu AI, bukan fatwa.");

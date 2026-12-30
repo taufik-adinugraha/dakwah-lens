@@ -7,6 +7,7 @@ import { ArabicText } from "@/sky/ArabicText";
 import { Arrow } from "@/sky/chrome/Marks";
 import { KitabText } from "@/sky/pages/kitab/KitabText";
 import { passagesOf } from "@/sky/reading/arrange";
+import { shownNote } from "@/sky/reading/labels";
 import { Sizes } from "@/sky/reading/ReadingParts";
 import { Line, Passages } from "@/sky/reading/ReadingText";
 import { sourceForEye } from "@/sky/source-name";
@@ -214,7 +215,7 @@ function Whole(props: BriefingProps) {
           />
           {daleel?.rest && (
             <div className="catatan" lang="id">
-              <Text>{daleel.rest}</Text>
+              <Text>{shownNote(daleel.rest)}</Text>
             </div>
           )}
         </Chapter>
@@ -710,7 +711,7 @@ function Materials({
                 <a className="tombol" id="l-unduh" href={flyers[0]?.full ?? poster?.picture}>
                   {t("brief_download")}
                 </a>
-                <button type="button" className="tombol putih" id="l-bagi">
+                <button type="button" className="tombol putih bagi-d" id="l-bagi">
                   {t("brief_share")}
                 </button>
               </p>

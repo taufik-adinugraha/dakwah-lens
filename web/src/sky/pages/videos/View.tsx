@@ -17,8 +17,8 @@ import "./videos.css";
 const AT_ONCE = 12;
 
 /**
- * Semua video: one stands inside a curved wall of covers. The covers carry their own titles, so there is nothing beside
- * them; each link says title, series and what was watched. The script lays them on the wall and moves it; without it they are
+ * Semua video: one stands inside a curved wall of covers. The covers carry their own titles, so there is only the
+ * name of the page above them; each link says title, series and what was watched. The script lays them on the wall and moves it; without it they are
  * a grid with the titles below.
  */
 export function VideosView({ videos }: { videos: MediaVideo[] }) {
@@ -31,13 +31,13 @@ export function VideosView({ videos }: { videos: MediaVideo[] }) {
     <>
       <link rel="preconnect" href="https://i.ytimg.com" />
       <section id="awal" className={some ? undefined : "hampa"} aria-labelledby="judul">
-        <h1 id="judul" className="sr">
-          {some ? t("count", { count: videos.length }) : t("heading")}
+        <h1 id="judul" className={some ? "gelar" : "sr"}>
+          {t.rich("wall_title", { b: (words) => <b className="rona">{words}</b> })}
         </h1>
         {some ? (
           <>
             <div className="dinding" id="dinding">
-              <ul>
+              <ul aria-label={t("count", { count: videos.length })}>
                 {videos.map((v, i) => (
                   <li key={v.youtubeId} data-f={v.youtubeId} data-s={v.series}>
                     <Cover video={v} small={small(v)} sizes="(max-width: 759px) 90px, 190px" first={i < AT_ONCE} />

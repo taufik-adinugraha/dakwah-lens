@@ -13,7 +13,7 @@ import { messages, renderSky, textOf } from "@/sky/test/render";
 
 import { closeTanwin, openTanwin } from "../arabic";
 import { arrange, shortName, type Piece, type Reading, type ReadingKind, type ReadingNames } from "./arrange";
-import { hasLabels, shownLabel } from "./labels";
+import { hasLabels, shownLabel, shownNote } from "./labels";
 import { ReadingText } from "./ReadingText";
 
 const words = messages.Reading;
@@ -162,6 +162,14 @@ describe("the reader", () => {
   });
 
   // 30 Dec 2026, owner: HOOK / BODY / CTA and Trigger / Budget are shown in Indonesian; the text keeps its own words.
+  it("says the note about AI of a briefing as every page does, and leaves the rest of its words", () => {
+    expect(shownNote("*Briefing ini AI-assisted, bukan fatwa otoritatif. Tanggung jawab tetap pada penyusunnya.*")).toBe(
+      "*Dibantu AI, bukan fatwa. Tanggung jawab tetap pada penyusunnya.*",
+    );
+    const own = "*Konten ini disusun dengan bantuan AI dan berupa laporan, bukan fatwa.*";
+    expect(shownNote(own)).toBe(own);
+  });
+
   it("shows the English labels of a script and of a plan in Indonesian, with the time in brackets", () => {
     const shown = (body: string, kind: ReadingKind) => textOf(draw(read(body, kind))).replace(/\s+/g, " ").trim();
     const script =
