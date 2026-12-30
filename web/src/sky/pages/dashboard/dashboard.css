@@ -1091,6 +1091,13 @@
       font-size: 16px;
     }
   }
+  /* the ribbon hangs where the name would stand */
+  @media (max-width: 759px) {
+    &:has(.pita:not(.tiada, [hidden])) .nama.nama {
+      font-size: 0;
+      gap: 0;
+    }
+  }
   /* on a phone the sky behind these two lines is dark blue by day and in the morning too, so they are white in every light */
   @media (max-width: 759px) {
     &[data-cahaya] .salam,
