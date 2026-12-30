@@ -134,6 +134,7 @@ const WORDS = [
   "ayah_done",
   "ayah_open",
   "ayah_first",
+  "ayah_go_on",
   "ayah_next",
   "ayah_again",
   "exercises",

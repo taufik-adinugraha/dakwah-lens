@@ -108,6 +108,7 @@ export function start(W) {
   const nothing = () =>
     !E.words.started &&
     !E.lessons.done &&
+    !E.begun &&
     !E.lands.length &&
     !E.rooms.length &&
     !E.done.length &&
@@ -127,6 +128,7 @@ export function start(W) {
       };
     },
     () => {
+      if (E.begun) return { t: isi(K.ayah_go_on, { n: E.begun }), u: ayahTo(E.begun) };
       const n = AYAHS.findIndex((_, j) => !pieceDone(1, j)) + 1;
       return { t: !n ? K.ayah_again : n === 1 ? K.ayah_first : isi(K.ayah_next, { n }), u: ayahTo(n || 1) };
     },
@@ -1129,8 +1131,8 @@ export function start(W) {
   W.on(window, "pageshow", (e) => e.persisted && again());
 
   for (const e of [pusat, pita, $("#tabel")]) e.hidden = false;
-  /* nothing yet: Al-Fatihah stands in front */
-  if (nothing()) {
+  /* nothing yet, or a verse begun and no word learnt: Al-Fatihah stands in front */
+  if (nothing() || ((E.begun || E.lessons.done) && !E.words.started)) {
     kini = 1;
     it[0].slot = 1;
     it[1].slot = 0;

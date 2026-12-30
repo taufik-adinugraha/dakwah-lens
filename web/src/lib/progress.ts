@@ -14,6 +14,8 @@ import {
 export const PROGRESS_KEYS = {
   words: "belajar:v1:kosakata-bertahap",
   lessons: "belajar:v1:progress",
+  /** And "<surah>/<ayah>": the step at which that lesson was left. */
+  place: "belajar:v1:autoplay:",
   atlas: "atlas:v1:dikunjungi",
   videos: "video:v1:ditonton",
   briefings: "briefing:v1:dibuka",
@@ -49,12 +51,13 @@ export function record(raw: string | null): Record<string, unknown> {
 }
 
 export function wordProgress(raw: string | null): WordProgress {
-  const { passed } = record(raw);
+  const { passed, seen } = record(raw);
   const has = (level: number, batch: number) =>
     typeof passed === "object" && passed !== null && Object.hasOwn(passed, `${level}-${batch}`);
 
   let next: Batch | null = null;
-  let started = false;
+  // A batch read past its first card is a start too (Belajar's goOnKey, lib/kosakata-path-core.ts there).
+  let started = Object.values(typeof seen === "object" && seen !== null ? seen : {}).some((cards) => Array.isArray(cards) && cards.at(-1) > 0);
   let covered = 0;
   const visit = (level: number, batch: number) => {
     const done = has(level, batch);
@@ -81,7 +84,14 @@ export function wordProgress(raw: string | null): WordProgress {
   };
 }
 
-export type LessonProgress = { /** The ayahs whose exercises are all finished. */ ayahs: number[]; done: number; total: number };
+export type LessonProgress = {
+  /** The ayahs whose exercises are all finished. */
+  ayahs: number[];
+  /** Those with some of them finished. */
+  begun: number[];
+  done: number;
+  total: number;
+};
 
 /** A surah's lessons, `exercises` for each ayah in order (FATIHAH_EXERCISES). An ayah counts once every one of its
  *  exercises is finished: the rule of Belajar's own check mark (AyahProgressMark.tsx), whose ids are
@@ -91,6 +101,7 @@ export function lessonProgress(raw: string | null, surah: string, exercises: rea
   const done = exercises.map((keys, i) => keys.filter((k) => Object.hasOwn(kept, `${surah}/${i + 1}/${k}`)).length);
   return {
     ayahs: done.flatMap((n, i) => (n === exercises[i].length ? [i + 1] : [])),
+    begun: done.flatMap((n, i) => (n > 0 && n < exercises[i].length ? [i + 1] : [])),
     done: done.reduce((a, b) => a + b, 0),
     total: exercises.reduce((a, keys) => a + keys.length, 0),
   };

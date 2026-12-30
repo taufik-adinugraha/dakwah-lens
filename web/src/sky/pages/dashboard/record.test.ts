@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { FATIHAH_EXERCISES } from "@/lib/belajar";
 import { PROGRESS_KEYS } from "@/lib/progress";
 import { SAVED_READINGS_KEY } from "@/lib/saved-readings";
 import type { Film } from "@/sky/films";
@@ -90,6 +91,15 @@ describe("what the five rings count", () => {
     expect(p.lands[0].c).toHaveLength(2);
     expect(p.rooms).toHaveLength(1);
     expect(p.next?.id).not.toBe("samarkand");
+  });
+
+  it("offers the ayah that was begun and not finished, also when no exercise of it is done yet", () => {
+    expect(counted({}).begun).toBeUndefined();
+    expect(counted({ [`${PROGRESS_KEYS.place}al-fatihah/1`]: { v: 1, step: "w3" } }).begun).toBe(1);
+    const all = Object.fromEntries(FATIHAH_EXERCISES[0].map((x) => [`al-fatihah/1/${x}`, { score: 1, at: 1 }]));
+    expect(counted({ [PROGRESS_KEYS.lessons]: all, [`${PROGRESS_KEYS.place}al-fatihah/1`]: "x" }).begun).toBeUndefined();
+    const some = { ...all, [`al-fatihah/2/${FATIHAH_EXERCISES[1][0]}`]: { score: 1, at: 1 } };
+    expect(counted({ [PROGRESS_KEYS.lessons]: some }).begun).toBe(2);
   });
 
   it("counts what the account saved together with the readings of this browser", () => {

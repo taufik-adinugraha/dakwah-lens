@@ -85,6 +85,13 @@ export function progress(data) {
   const opened = briefingRecord(kept(PROGRESS_KEYS.briefings)),
     now = new Set(data.week.map((b) => b.slug));
 
+  const lessons = lessonProgress(kept(PROGRESS_KEYS.lessons), "al-fatihah", FATIHAH_EXERCISES);
+  /* the first ayah begun and not finished, as Belajar's own first page has it (known.ts there): an exercise done, or a
+     place its lesson remembers ("belajar:v1:autoplay:<surah>/<ayah>") */
+  const begun = FATIHAH_EXERCISES.map((_, i) => i + 1).find(
+    (n) => !lessons.ayahs.includes(n) && (lessons.begun.includes(n) || kept(`${PROGRESS_KEYS.place}al-fatihah/${n}`)),
+  );
+
   const readings = savedList(readSaved());
   return {
     words,
@@ -92,7 +99,8 @@ export function progress(data) {
     known,
     wordOf,
     wordAt,
-    lessons: lessonProgress(kept(PROGRESS_KEYS.lessons), "al-fatihah", FATIHAH_EXERCISES),
+    lessons,
+    begun,
     lands,
     rooms,
     next: byId.get(next),
