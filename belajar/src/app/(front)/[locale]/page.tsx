@@ -8,7 +8,7 @@ import { scriptData } from "@/components/front/scriptData";
 import type { SurahContent } from "@/content/schema";
 import { comingUnits } from "@/lib/comingUnits";
 import { SURAHS } from "@/lib/content";
-import { kosakataEnglishOn, kosakataPathListed, visibleSurahs, warisVisible } from "@/lib/features";
+import { kosakataEnglishOn, visibleSurahs, warisVisible } from "@/lib/features";
 import { kosakataAyah, kosakataIndex, kosakataPath } from "@/lib/kosakata";
 import { LIBRARY } from "@/lib/library";
 import { quizAyah } from "@/lib/quiz-content";
@@ -68,7 +68,7 @@ export default async function HubPage({ params }: PageProps<"/[locale]">) {
   // (Ayat Kursi), by their short names (operator 2026-10-14).
   const coming = [...SURAHS.filter((s) => !published.has(s.slug)).map((s) => s.name_id), ...comingUnits().map((u) => u.name)];
   // The list in English is hidden for now (lib/features.ts BELAJAR_KOSAKATA_EN).
-  const vocabulary = locale !== "en" || kosakataEnglishOn() ? { path: kosakataPathListed() } : null;
+  const vocabulary = locale !== "en" || kosakataEnglishOn();
   const showWaris = await warisVisible();
   const tw = showWaris ? await getTranslations("Track") : null;
 
@@ -85,7 +85,7 @@ export default async function HubPage({ params }: PageProps<"/[locale]">) {
         // (operator, 2026-10-09), so the chip states what it is, not a review status.
         waris={tw && { href: warisHref.track(), title: tw("hub_title"), chip: tw("chip") }}
       />
-      <FrontScript data={scriptData(data, t, { locale, path: vocabulary?.path ?? false })} />
+      <FrontScript data={scriptData(data, t, { locale, path: vocabulary })} />
     </>
   );
 }

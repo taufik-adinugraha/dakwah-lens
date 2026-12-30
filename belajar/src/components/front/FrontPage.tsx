@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { shareUrl, whatsappHref, pageUrl } from "@/lib/share";
 import { batchOrder, parseBatchId } from "@/lib/kosakata-path-core";
-import { conceptHref, conceptIndexHref, creditsHref, introHref, kosakataBatchHref, kosakataHref, kosakataWordHref, quranHref } from "@/lib/routes";
+import { conceptHref, conceptIndexHref, creditsHref, introHref, kosakataBatchHref, kosakataHref, quranHref } from "@/lib/routes";
 import { mainSiteHref } from "@/lib/mainSite";
 import { openTanwin } from "@/sky/arabic";
 import { ArabicText } from "@/sky/ArabicText";
@@ -30,7 +30,7 @@ export type FrontPageProps = {
   /** Surahs not published yet, and Ayat Kursi: their short names. */
   coming: readonly string[];
   /** The Kosakata section: not on the English page while its list is hidden there (lib/features.ts). */
-  vocabulary: { path: boolean } | null;
+  vocabulary: boolean;
   /** Ilmu Waris, only while its switch is on. */
   waris: { href: string; title: string; chip: string } | null;
 };
@@ -59,10 +59,10 @@ export function FrontPage({ data, coming, vocabulary, waris }: FrontPageProps) {
   const to = (path: string) => `/belajar/${locale}${path}`;
 
   const { ayat, surah } = data;
-  // "Mulai" begins at once: the first cards of the path, or the first word while the path is not listed. Never a map
-  // or a list, where the next step has to be looked for.
+  // "Mulai" begins at once: the first cards of the course, also while its tabs are not listed
+  // (kosakataPathListed). One word of the dictionary is no beginning, and a map or a list has to be searched.
   const begin = parseBatchId(batchOrder(data.batches)[0]);
-  const kosakata = vocabulary && to(vocabulary.path ? kosakataBatchHref(begin.level, begin.batch) : kosakataWordHref(1));
+  const kosakata = vocabulary && to(kosakataBatchHref(begin.level, begin.batch));
   const { leaves, fibres, branches } = tree(data.concepts);
   const count = { nahwu: data.concepts.filter((c) => c.kind !== "sharaf").length, sharaf: data.concepts.filter((c) => c.kind === "sharaf").length };
 

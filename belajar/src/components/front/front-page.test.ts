@@ -48,7 +48,7 @@ const dataOf = (locale: Locale) =>
   });
 
 function render(props: Partial<FrontPageProps> = {}, locale: Locale = "id"): string {
-  const page = createElement(FrontPage, { data: dataOf(locale), coming: ["Al-Ikhlas", "Ayat Kursi"], vocabulary: { path: true }, waris: null, ...props });
+  const page = createElement(FrontPage, { data: dataOf(locale), coming: ["Al-Ikhlas", "Ayat Kursi"], vocabulary: true, waris: null, ...props });
   const frame: ComponentProps<typeof FrontFrame> = { now: Date.parse("2026-12-29T09:00:00Z"), children: page };
   const intl: ComponentProps<typeof NextIntlClientProvider> = { locale, messages: MSG[locale], timeZone: "Asia/Jakarta", children: createElement(FrontFrame, frame) };
   return renderToStaticMarkup(createElement(NextIntlClientProvider, intl));
@@ -112,11 +112,11 @@ describe("the switches (lib/features.ts)", () => {
     expect(words(on)).toContain("Ilmu Waris Dibantu AI");
   });
 
-  it("begins with the first word while the path is not listed, and shows no vocabulary at all while that is hidden", () => {
-    const list = render({ vocabulary: { path: false } });
-    expect(hrefs(list)).toContain("/belajar/id/kosakata/kata/1");
-    expect(hrefs(list).filter((h) => h.includes("bertahap"))).toEqual([]);
-    const none = render({ vocabulary: null }, "en");
+  it("begins with the first cards of the course, never one word of the dictionary, and shows no vocabulary at all while that is hidden", () => {
+    const list = hrefs(render());
+    expect(list.filter((h) => /kosakata\/bertahap\/[0-9]+\/[0-9]+$/.test(h)).length).toBeGreaterThan(0);
+    expect(list.filter((h) => h.includes("kosakata/kata/"))).toEqual([]);
+    const none = render({ vocabulary: false }, "en");
     expect(hrefs(none).filter((h) => h.includes("kosakata"))).toEqual([]);
     expect(none).not.toContain('id="kosakata"');
     // The video stays, though its place was in that part.

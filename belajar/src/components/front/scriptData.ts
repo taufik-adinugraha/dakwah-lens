@@ -10,7 +10,7 @@ export function scriptData(data: FrontData, t: ReturnType<typeof useTranslations
   const hole = "#";
   const last = data.levels.at(-1)!.words;
   return {
-    /** Where the vocabulary path lives, while it is listed. */
+    /** Where the vocabulary course lives. */
     path: path ? `/belajar/${locale}${kosakataPathHref()}` : null,
     ayat: data.ayat.map(({ n, lesson, exercises }) => ({ n, lesson, exercises })),
     words: data.words.map(({ rank, count, batch, voice }) => ({ rank, count, batch, voice })),
