@@ -399,7 +399,7 @@ export function OptionButton({
   /** The option's key in the plan (content/quiz: the word it comes from, or a form label), as
    *  `data-option`: the CI exercise check picks a right and a wrong option by it. */
   optionKey?: string;
-  /** The narrator is naming this one right now: the ring of a marked word of the ayah (AyahPlayer). */
+  /** The narrator is naming this one right now: filled as the word he is saying on the caption (CaptionView). */
   lit?: boolean;
   children: ReactNode;
 }) {
@@ -414,8 +414,7 @@ export function OptionButton({
         arabic ? "min-h-14 text-center" : "min-h-12 text-left",
         state === "right" && "border-good bg-ok-bg",
         state === "wrong" && "border-case-nasb bg-notice-bg",
-        state === "idle" && "tile hover:border-forest",
-        lit && "ring-4 ring-forest ring-offset-2 ring-offset-white",
+        state === "idle" && (lit ? "border-forest bg-forest **:text-paper" : "tile hover:border-forest"),
       )}
     >
       {children}
