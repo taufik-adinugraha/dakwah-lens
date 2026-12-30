@@ -76,13 +76,15 @@
   }
   .toples-b {
     position: relative;
-    height: clamp(490px, 61svh, 590px);
+    /* as high as what it holds, which begins below the lid and the neck */
+    min-height: clamp(490px, 61svh, 590px);
+    padding-top: 58px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
   }
   .toples-b.kosong {
-    height: clamp(330px, 44svh, 420px);
+    min-height: clamp(330px, 44svh, 420px);
   }
   &[data-lapang][data-ruang] .toples-b h2.gelar {
     position: absolute;
@@ -471,12 +473,11 @@
       margin-top: 38px;
     }
     .toples-b {
-      height: auto;
+      min-height: 0;
       padding-top: 92px;
       --tt: 1;
     }
     .toples-b.kosong {
-      height: auto;
       min-height: 330px;
       width: 88%;
       margin: 0 auto;

@@ -179,7 +179,8 @@ function sungai(W, f) {
       N = D - L,
       gp = tegak ? 12 : 30,
       up = tegak ? Math.max(8, a - 6) : 74,
-      tb = tegak ? 0.83 : 0.86,
+      /* the last names (190 px, from 22 px before their point) end inside the window */
+      tb = tegak ? 0.83 : Math.min(0.86, 1 - 170 / w),
       cl = tegak ? c : c + 8,
       jml = Z.ends.length,
       sela = (i) => C * (jml > 1 ? 0.1 + (0.8 * i) / (jml - 1) : 0.5);
@@ -279,7 +280,9 @@ function sungai(W, f) {
     const taruh = (n, t, q) => {
       const b = nb.find((x) => x.dataset.k === n);
       if (!b) return;
-      b.style.left = (tegak ? q : t * P) + "px";
+      /* dark letters: the whole label stands on its ribbon, which begins at the edge; and none reaches the pictures */
+      const half = b.offsetWidth / 2;
+      b.style.left = (tegak ? q : Math.max(Math.min(t * P, P * tb - 30 - half), half + 10)) + "px";
       b.style.top = (tegak ? t * P : q) + "px";
     };
     taruh("news", 0.075, a - gp + M / 2);

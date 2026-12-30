@@ -30,7 +30,8 @@
   .dari-ke {
     position: absolute;
     left: 50%;
-    top: 50svh;
+    /* in the middle, but never on the title: its padding, its two lines, and what the papers rise above this line */
+    top: max(50svh, clamp(80px, 12svh, 120px) + 2.6 * clamp(29px, 3.5vw, 50px) + 172px);
     width: min(1080px, 92vw);
     height: 0;
     translate: -50% 0;

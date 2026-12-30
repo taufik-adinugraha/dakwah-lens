@@ -59,9 +59,10 @@ export function start(W) {
       const ours = k === 1,
         y0 = h * [0.36, 0.5, 0.64][k],
         y = h * [0.24, 0.55, 0.86][k],
-        x = w * (m ? 0.74 : [0.6, 0.66, 0.6][k]),
         size = (m ? 0.86 : 1.28) * (ours ? 1.22 : 1),
         half = W.Ikon.w(q.dataset.g, size),
+        /* the words after the drawing end inside the window */
+        x = m ? w * 0.74 : Math.min(w * [0.6, 0.66, 0.6][k], w - q.offsetWidth - half - 26 - 20),
         d =
           `M-10 ${f(y0)}C${f(xp * 0.7)} ${f(y0)} ${f(xp * 0.86)} ${f(y)} ` +
           `${f(Math.min(x - half - 4, xp * 1.14))} ${f(y)}L${W.Ikon.d(q.dataset.g, x, y, size)}H${w + 20}`;
