@@ -626,6 +626,8 @@ html[data-halaman="belajar"][data-ruang]:not(.siap) body {
     align-items: center;
     gap: 3vw;
     padding: 0 var(--m);
+    /* the roots reach a few pixels past the page's edge */
+    overflow-x: clip;
   }
   .pohon {
     order: 2;

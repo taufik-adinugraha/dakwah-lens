@@ -34,6 +34,7 @@ import {
   isWordVoice,
   narrationIndex,
   narrationRoute,
+  nothingCutOff,
   QURAN_COM_PREFIX,
   wordVoiceEnds,
   wordVoiceFile,
@@ -176,6 +177,8 @@ async function toStep(page, vp, id) {
     if (!(await next.isVisible().catch(() => false))) break;
     await next.click();
     await page.waitForTimeout(250);
+    // An exercise glides clear of the panel as it opens: no click during a glide (see lessonMapChecks).
+    await scrollStopped(page);
   }
   throw new Error(`${vp}: the lesson never reached step "${id}" (passed: ${seen.join(" → ") || "no step"})`);
 }
@@ -4427,11 +4430,15 @@ async function wordKindChecks(page, vp, index, { slug = "al-fatihah", ayah = 2 }
     if (reach.y < 0 || reach.y + reach.height > screenHeight) throw new Error(`${vp}: “Lanjut” stands at ${reach.y}..${reach.y + reach.height}px of a ${screenHeight}px screen`);
     if (vp === "phone") await page.screenshot({ path: `shots/${vp}-warm-up${tag}-settled-viewport.png` });
     // 4. On by itself, question by question, to the word of two parts (answered right each time).
+    // A press in the first moments of a question is taken for the second of a double press and does nothing
+    // (ExerciseShell.tsx, DOUBLE_PRESS_MS): answer after them, as somebody who has read it.
+    const read1s = () => page.waitForTimeout(1_000);
     for (const q of warm.questions.slice(1)) {
       const here = exercise.locator(`[data-kind-word="${q.word}"][data-kind-part="${q.part}"]`);
       if (!(await here.waitFor({ state: "attached", timeout: 60_000 }).then(() => true, () => false))) {
         throw new Error(`${vp}: 60 s after the answer the warm-up had not gone on to question ${q.n} (word ${q.word}, part ${q.part}) by itself`);
       }
+      await read1s();
       if (q.n === part.n) {
         const both = await pieces();
         const want = warm.questions.filter((x) => x.word === q.word).map((x) => [x.part, x.part === q.part, x.ar]);
@@ -4454,6 +4461,7 @@ async function wordKindChecks(page, vp, index, { slug = "al-fatihah", ayah = 2 }
       throw new Error(`${vp}: 3 s after “Lanjut” on question ${part.n} the warm-up had not gone on to question ${after.n}`);
     }
     await forwardSays("Lewati latihan", `on question ${after.n}, just opened`);
+    await read1s();
     // 5. "Lewati latihan": on to the first word.
     await next.click();
     if (!(await until(page, async () => /^w1(?::|$)/.test((await stage.getAttribute("data-step")) ?? ""), 8_000))) {
@@ -4790,6 +4798,10 @@ async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1
     const id = `${slug}:${ayah}:${kind === "learnt" ? "map:again" : step}`;
     const line = lines[id];
     if (!line?.display) fail(`${what}: content/narration/${slug}.json has no line ${id}`);
+    // 0.4 s into a step the lesson glides to keep the ayah clear of the card and the panel (LessonStage.tsx). A
+    // click during that glide finds the button "not stable" and scrolls the page itself, which no learner's does.
+    await page.waitForTimeout(450);
+    await scrollStopped(page);
     await replay.click();
     const caption = page.locator(`[data-autoplay="caption"][data-line="${id}"]`);
     await caption.first().waitFor({ state: "attached", timeout: 10_000 }).catch(() => fail(`${what}: "↺ Ulangi" did not put the line ${id} on the caption`));
@@ -5053,6 +5065,7 @@ const browser = await chromium.launch();
 try {
   for (const [vp, viewport, scale] of VIEWPORTS) {
     const ctx = await browser.newContext({ viewport, deviceScaleFactor: scale, locale: "id-ID" });
+    await ctx.addInitScript(nothingCutOff);
     // "Copy link" (shareShots) writes to the clipboard and the check reads it back.
     if (!WARIS_ONLY) await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(BASE).origin });
     const page = await ctx.newPage();

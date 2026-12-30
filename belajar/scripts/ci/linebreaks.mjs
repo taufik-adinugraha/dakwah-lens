@@ -96,7 +96,7 @@ import { chromium } from "playwright";
 // routed narration audio shared with screenshots.mjs; the workflow copies them next to this script.
 import { loadFixture } from "./linebreaks-fixture.mjs";
 import { INK_KINDS, inkMeasure, KINDS, measure } from "./linebreaks-measure.mjs";
-import { BELAJAR_DIR, isNarration, narrationIndex, narrationRoute } from "./narration-route.mjs";
+import { BELAJAR_DIR, isNarration, narrationIndex, narrationRoute, nothingCutOff } from "./narration-route.mjs";
 
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:3300";
 const SURAHS_ON = process.argv.includes("--surahs");
@@ -987,6 +987,7 @@ async function inkSelfTest(page, values) {
 
 async function runViewport(browser, vp, viewport, index, composed) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: "id-ID" });
+  await ctx.addInitScript(nothingCutOff);
   const page = await ctx.newPage();
   try {
     await staticPages(page, vp);
@@ -1006,6 +1007,7 @@ const browser = await chromium.launch();
 try {
   {
     const ctx = await browser.newContext({ viewport: VIEWPORTS[0][1], deviceScaleFactor: 1, locale: "id-ID" });
+    await ctx.addInitScript(nothingCutOff);
     try {
       await selfTest(await ctx.newPage(), fixture);
       await inkSelfTest(await ctx.newPage(), await inkFixture());
