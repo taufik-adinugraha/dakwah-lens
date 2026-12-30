@@ -13,7 +13,7 @@ const FIRST_LOCATIONS = 8;
 
 function LocationChips({ locs, label }: { locs: string[]; label: (loc: string) => string }) {
   return (
-    <ul className="flex flex-wrap gap-2">
+    <ul className="-mx-3.5 flex flex-wrap">
       {locs.map((l) => (
         <li key={l}>
           <AyahChip loc={l} label={label(l)} />
@@ -59,7 +59,7 @@ export function FactCard({
     // In a @container grid (the surah page, a lesson's "Pelajari lebih dalam" row): narrow padding
     // while the grid is under 16rem (a lesson's row from Besar up on a phone), so the longest
     // words ("mencantumkannya") fit without being cut (CI 2026-10-11, rule 15).
-    <article className="flex h-full flex-col rounded-2xl white-card p-3 @3xs:p-5">
+    <article className="piece flex h-full flex-col">
       <h3 className="font-display text-lg font-medium text-ink">
         <Prose tokens={title} plain={fact.title} links={false} />
       </h3>

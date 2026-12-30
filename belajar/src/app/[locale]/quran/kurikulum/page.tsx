@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { BackLink } from "@/components/BackLink";
+import { PageHead, Sheet } from "@/components/frame/PageHead";
 import { CurriculumOutline, NextLevelList } from "@/components/curriculum/CurriculumOutline";
-import { SkyGlow } from "@/components/SkyGlow";
 import { MixedText } from "@/components/library/MixedText";
 import { Link } from "@/i18n/navigation";
 import { CURRICULUM, introOpen } from "@/lib/curriculum";
@@ -66,7 +65,6 @@ export default async function CurriculumPage({ params }: PageProps<"/[locale]/qu
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("Curriculum");
-  const tq = await getTranslations("Quran");
   const tb = await getTranslations("Breadcrumb");
   const tc = await getTranslations("Concept");
   const published = new Set(await visibleSurahs());
@@ -84,58 +82,51 @@ export default async function CurriculumPage({ params }: PageProps<"/[locale]/qu
   const groups = (["sharaf", "nahwu"] as const).map((kind) => ({ kind, label: tc(kind), items: nextLevel.filter((c) => c.kind === kind) }));
 
   return (
-    <div className="relative isolate">
-      <SkyGlow />
-      <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6 sm:py-10">
-        <BackLink href={quranHref()} label={tb("quran")} />
-        <header className="mt-3">
-          <p className="text-sm font-semibold text-forest">
-            <MixedText text={tq("title")} />
-          </p>
-          <h1 className="mt-1 text-balance font-display text-3xl font-medium tracking-[-0.015em] sm:text-4xl">
-            <MixedText text={t("title")} />
-          </h1>
-          <p className="mt-4 max-w-prose text-pretty text-lg text-ink-muted">
-            <MixedText text={t("intro_scope", { count: readings.length, list })} />
-          </p>
-          <div className="mt-3 max-w-prose space-y-3 text-pretty text-base text-ink">
-            <p>
-              <MixedText text={t("intro_pace", { max: outline.maxNew, lessons: outline.lessons, steps: outline.steps })} />
-            </p>
-            <p>
-              <MixedText text={t("intro_later")} />
-            </p>
-          </div>
-          {/* The header's one link to the cheat sheet (plan L32): a formula for each thing below. */}
-          <p className="mt-3">
-            <Link href={rumusHref()} data-rumus-link="" className="link-text inline-flex min-h-12 items-center text-base font-medium">
-              {t("rumus_link")}
-            </Link>
-          </p>
-        </header>
+    <div className="[--kolom:44rem]">
+      <PageHead up={{ href: quranHref(), label: tb("quran") }} title={<MixedText text={t("title")} />}>
+        <p className="mt-3 max-w-prose text-pretty text-lg">
+          <MixedText text={t("intro_scope", { count: readings.length, list })} />
+        </p>
+      </PageHead>
 
-        <section className="mt-10" aria-labelledby="urutan">
+      <Sheet>
+        <div className="max-w-prose space-y-3 text-pretty text-base text-ink">
+          <p>
+            <MixedText text={t("intro_pace", { max: outline.maxNew, lessons: outline.lessons, steps: outline.steps })} />
+          </p>
+          <p>
+            <MixedText text={t("intro_later")} />
+          </p>
+        </div>
+        {/* The one link to the cheat sheet (plan L32): a formula for each thing below. */}
+        <p className="mt-2">
+          <Link href={rumusHref()} data-rumus-link="" className="link-text inline-flex min-h-12 items-center text-base">
+            {t("rumus_link")}
+          </Link>
+        </p>
+
+        <section className="mt-8" aria-labelledby="urutan">
           <h2 id="urutan" className="font-display text-2xl font-medium text-ink">
             {t("list_heading")}
           </h2>
-          <p className="mt-3 max-w-prose text-pretty text-base text-ink">
+          <p className="mt-2 max-w-prose text-pretty text-base text-ink">
             <MixedText text={t("list_help")} />
           </p>
           <CurriculumOutline outline={outline} />
         </section>
 
         {nextLevel.length > 0 && (
-          <section className="mt-12" aria-labelledby="lanjut">
+          <section className="mt-14" aria-labelledby="lanjut">
             <h2 id="lanjut" className="font-display text-2xl font-medium text-ink">
               {t("next_heading")}
             </h2>
-            <p className="mt-3 max-w-prose text-pretty text-base text-ink">
+            <p className="mt-2 max-w-prose text-pretty text-base text-ink">
               <MixedText text={t("next_body", { n: nextLevel.length })} />
             </p>
             <NextLevelList groups={groups} />
           </section>
         )}
-      </div>
+      </Sheet>
     </div>
   );
 }

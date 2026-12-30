@@ -235,9 +235,14 @@ describe("a shown step: formula, example, limit, basis", () => {
     const print = css.slice(css.indexOf("@media print"));
     expect(print).toContain("[data-rumus-sheet] [data-rumus-step]");
     expect(print).toContain("break-inside: avoid");
-    expect(print).toMatch(/body:has\(\[data-rumus-sheet\]\) > header/);
-    // The footer, with its label, is not hidden.
-    expect(print).not.toMatch(/> footer/);
+    expect(print).toMatch(/body:has\(\[data-rumus-sheet\]\) \[data-print-hide\] \{\s*display: none !important;/);
+    // The site's header, its foot, its sky and "A A" are printed on no page …
+    const frame = read("src/app/frame.css");
+    const off = /@media print \{([^{}]*)\{\s*display: none;/.exec(frame)?.[1].split(",").map((s) => s.trim());
+    expect(off).toEqual(expect.arrayContaining([".atas", "#panggung", ".kaki-lapang", ".dua-a"]));
+    // … the end of the page, with its label, on every one: only its links stay away.
+    expect(`${print}${off}`).not.toMatch(/\.ujung|\.jaga|data-page-end/);
+    expect(read("src/components/frame/PageEnd.tsx")).toMatch(/<p className="jaga">[\s\S]*<p className="pintu" data-print-hide="">/);
     // No script is needed to print: the sheet has no button of its own.
     expect(html).not.toMatch(/window\.print|onclick/i);
   });

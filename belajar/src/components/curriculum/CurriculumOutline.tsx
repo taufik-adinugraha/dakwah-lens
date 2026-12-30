@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, Check, Clock, RotateCcw } from "lucide-react";
+import { ArrowRight, BookOpen, Check, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -43,7 +43,7 @@ import { Scope, titleParts } from "@/lib/terms";
  */
 export function CurriculumOutline({ outline }: { outline: Outline }) {
   return (
-    <ol data-curriculum="units" className="mt-6 space-y-6">
+    <ol data-curriculum="units" className="mt-8 space-y-10">
       {outline.units.map((u, i) => (
         <li key={`${i}:${u.id}`}>
           <Unit unit={u} headingId={`unit-${i + 1}`} />
@@ -60,7 +60,7 @@ function Unit({ unit, headingId }: { unit: OutlineUnit; headingId: string }) {
   // file's own word, in Indonesian; curriculum-page.test.ts holds the two equal).
   const name = unit.surah ? unit.name : t("intro_unit");
   return (
-    <section data-unit={unit.id} aria-labelledby={headingId} className="rounded-2xl white-card p-5 sm:p-7">
+    <section data-unit={unit.id} aria-labelledby={headingId} className="border-t border-hairline pt-7">
       <h3 id={headingId} className="font-display text-2xl font-medium text-ink">
         <MixedText text={name} />
       </h3>
@@ -88,9 +88,8 @@ function Lesson({ lesson, unit }: { lesson: OutlineLesson; unit: string }) {
           <MixedText text={label} />
         </h4>
         {lesson.href === null ? (
-          <span data-lesson-status="" className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-border-ui bg-paper-deep px-3 py-1 text-sm font-semibold text-ink">
-            <Clock aria-hidden className="h-4 w-4 shrink-0 text-ink-muted" />
-            <span className="whitespace-nowrap">{t("unavailable")}</span>
+          <span data-lesson-status="" className="text-sm whitespace-nowrap text-ink-muted">
+            {t("unavailable")}
           </span>
         ) : null}
       </div>
@@ -137,7 +136,7 @@ function Lesson({ lesson, unit }: { lesson: OutlineLesson; unit: string }) {
       </div>
 
       {lesson.href !== null ? (
-        <Link href={lesson.href} data-lesson-link="" className="mt-2 inline-flex min-h-12 items-center gap-1.5 text-base font-semibold text-action">
+        <Link href={lesson.href} data-lesson-link="" className="mt-2 inline-flex min-h-12 items-center gap-1.5 text-base font-semibold text-ink">
           {/* The underline on the text's own parent: MixedText's kept words take it from there. */}
           <span className="link-text">
             <MixedText text={open} />
@@ -188,8 +187,7 @@ function NewStep({ step }: { step: OutlineStep }) {
 /**
  * What the basic level leaves for the next one ("tingkat lanjut": the curriculum's `lanjut`
  * records, grouped by the library's own kind), each a row that links to its Konsep page: the
- * title and its Arabic headword as the Konsep index draws them, and the arrow every whole-row
- * link in the module carries. Nothing inside a row is a link of its own.
+ * title and its Arabic headword as the Konsep index draws them. Nothing inside a row is a link of its own.
  */
 export function NextLevelList({ groups }: { groups: { kind: Concept["kind"]; label: string; items: Concept[] }[] }) {
   return (
@@ -200,7 +198,7 @@ export function NextLevelList({ groups }: { groups: { kind: Concept["kind"]; lab
             <h3 id={`lanjut-${kind}`} className="text-lg font-semibold text-ink">
               <MixedText text={label} />
             </h3>
-            <ul className="mt-3 divide-y divide-hairline rounded-2xl white-card px-5">
+            <ul className="mt-2 divide-y divide-hairline">
               {items.map((c) => {
                 const { tokens, head } = c.marked ? titleParts(c.marked.title, new Scope(), TERMS) : { tokens: [{ kind: "text" as const, text: c.title }], head: [] };
                 return (
@@ -212,7 +210,6 @@ export function NextLevelList({ groups }: { groups: { kind: Concept["kind"]; lab
                         </span>
                         <Headword head={head} className="text-ar-sm" />
                       </span>
-                      <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-action" />
                     </Link>
                   </li>
                 );

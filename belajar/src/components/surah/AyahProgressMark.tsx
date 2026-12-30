@@ -12,10 +12,10 @@ export function AyahProgressMark({ ids }: { ids: readonly string[] }) {
   const t = useTranslations("Surah");
   const { progress } = useProgress();
   const done = exercisesDone(progress, ids);
-  if (done === 0) return <span />;
-  if (done < ids.length) return <span className="text-sm text-ink-muted">{t("exercises_done", { done, total: ids.length })}</span>;
+  if (done === 0) return null;
+  if (done < ids.length) return <span className="mt-1 block text-sm text-ink-muted">{t("exercises_done", { done, total: ids.length })}</span>;
   return (
-    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest">
+    <span className="mt-1 flex items-center gap-1.5 text-sm font-semibold text-forest">
       <CheckCircle2 aria-hidden="true" className="h-5 w-5 shrink-0" />
       {t("ayah_done")}
     </span>

@@ -4,8 +4,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { zeroExamplesFor, zeroMediaFor, zeroSequence } from "@/components/autoplay/build";
-import { BackLink } from "@/components/BackLink";
-import { SkyGlow } from "@/components/SkyGlow";
+import { PageHead, Sheet } from "@/components/frame/PageHead";
 import { LessonStage } from "@/components/lesson/LessonStage";
 import { ConceptCard } from "@/components/library/ConceptCard";
 import { MixedText } from "@/components/library/MixedText";
@@ -60,6 +59,7 @@ export default async function IntroPage({ params }: PageProps<"/[locale]/quran/p
   const t = await getTranslations("Intro");
   const tc = await getTranslations("Concept");
   const tw = await getTranslations("Word");
+  const tb = await getTranslations("Breadcrumb");
   const seq = zeroSequence(host, locale);
   const examples = stageExamples(zeroExamplesFor(host).examples);
   const composeFile = composeFor(host.slug);
@@ -78,66 +78,61 @@ export default async function IntroPage({ params }: PageProps<"/[locale]/quran/p
   const basics = CURRICULUM.steps.flatMap((x) => (x.lesson === LESSON_ZERO && x.basics ? [x.basics] : []));
 
   return (
-    <div className="relative isolate">
-      <SkyGlow />
-      <div className="mx-auto max-w-5xl px-4 py-5 sm:px-6 sm:py-8">
-        <BackLink href={quranHref()} label={t("eyebrow")} hint={t("back_hint")} />
-        <h1 className="mt-2 text-balance font-display text-3xl font-medium">
-          <MixedText text={t("title")} />
-        </h1>
+    <>
+      <PageHead up={{ href: quranHref(), label: tb("quran"), hint: t("back_hint") }} meta={t("eyebrow")} title={<MixedText text={t("title")} />} />
 
-        <div className="mt-5" data-intro-lesson>
-          <LessonStage
-            key={seq.lessonKey}
-            seq={seq}
-            title={t("title")}
-            ayah={seq.ayah}
-            surahName={host.name_id}
-            following={[]}
-            words={[]}
-            source={{ url: recitation.url, segments: recitation.segments }}
-            translation={
-              <p className="text-pretty text-base text-ink">
-                <MixedText text={t("about", { surah: host.name_id })} />
-              </p>
-            }
-            exercise={{ words: [], lexemes: [], quiz: quizAyah(host.slug, seq.ayah) }}
-            compose={compose}
-            examples={examples}
-            media={zeroMediaFor(host, locale, seq)}
-            marks={composeFile?.marks ?? null}
-            lessonMap={null}
-            leads={leads}
-          />
-        </div>
+      <div className="mt-5 sm:mx-auto sm:w-[min(64rem,100%-2*var(--m))]" data-intro-lesson>
+        <LessonStage
+          key={seq.lessonKey}
+          seq={seq}
+          title={t("title")}
+          ayah={seq.ayah}
+          surahName={host.name_id}
+          following={[]}
+          words={[]}
+          source={{ url: recitation.url, segments: recitation.segments }}
+          translation={
+            <p className="text-pretty text-base text-ink">
+              <MixedText text={t("about", { surah: host.name_id })} />
+            </p>
+          }
+          exercise={{ words: [], lexemes: [], quiz: quizAyah(host.slug, seq.ayah) }}
+          compose={compose}
+          examples={examples}
+          media={zeroMediaFor(host, locale, seq)}
+          marks={composeFile?.marks ?? null}
+          lessonMap={null}
+          leads={leads}
+        />
+      </div>
 
-        <nav className="mt-10 flex justify-end border-t border-hairline pt-6" aria-label={t("next", { surah: host.name_id })}>
-          <Link href={ayahHref(host.slug, first.ayah)} data-intro-next className="btn-secondary">
-            {/* One span: inside a flex container every piece of MixedText would be a flex item of
-                its own, and "Al-Fatihah," lost its kept box (CI line breaks, 2026-10-14). */}
-            <span>
-              <MixedText text={t("next", { surah: host.name_id })} />
-            </span>
-            <ChevronRight aria-hidden className="h-5 w-5 shrink-0" />
-          </Link>
-        </nav>
+      <nav className="kolom-h mt-8 flex justify-end" aria-label={t("next", { surah: host.name_id })}>
+        <Link href={ayahHref(host.slug, first.ayah)} data-intro-next className="btn-nav -mr-3">
+          {/* One span: inside a flex container every piece of MixedText would be a flex item of
+              its own, and "Al-Fatihah," lost its kept box (CI line breaks, 2026-10-14). */}
+          <span>
+            <MixedText text={t("next", { surah: host.name_id })} />
+          </span>
+          <ChevronRight aria-hidden className="h-5 w-5 shrink-0" />
+        </Link>
+      </nav>
 
-        <section className="mt-10" aria-labelledby="deeper">
+      <Sheet wide>
+        <section aria-labelledby="deeper">
           <h2 id="deeper" className="font-display text-2xl font-medium">
             {t("deeper")}
           </h2>
           {basics.map((id) => (
-            <p key={id} className="mt-3">
-              <Link href={conceptHref(id)} data-intro-basics={id} className="link-text inline-flex min-h-12 items-center gap-1 text-base font-medium">
+            <p key={id} className="mt-2">
+              <Link href={conceptHref(id)} data-intro-basics={id} className="link-text inline-flex min-h-12 items-center text-base">
                 <span>
                   <MixedText text={t("harakat_page")} />
                 </span>
-                <ChevronRight aria-hidden className="h-5 w-5 shrink-0" />
               </Link>
             </p>
           ))}
           <div className="@container mt-3">
-            <div className="grid grid-cols-1 gap-4 @2xl:grid-cols-2">
+            <div className="grid grid-cols-1 gap-x-10 @2xl:grid-cols-2">
               {records.map((record) => (
                 <ConceptCard
                   key={record.id}
@@ -151,7 +146,7 @@ export default async function IntroPage({ params }: PageProps<"/[locale]/quran/p
             </div>
           </div>
         </section>
-      </div>
-    </div>
+      </Sheet>
+    </>
   );
 }

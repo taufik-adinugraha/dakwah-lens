@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { BackLink } from "@/components/BackLink";
-import { SkyGlow } from "@/components/SkyGlow";
+import { PageHead, Sheet } from "@/components/frame/PageHead";
+import { Star } from "@/components/Star";
 import { IntroCard } from "@/components/lesson/IntroCard";
 import { MixedText } from "@/components/library/MixedText";
 import { AyahDialogProvider } from "@/components/surah/AyahDialog";
@@ -20,6 +19,7 @@ import { TERMS } from "@/lib/library";
 import { quizAyah } from "@/lib/quiz-content";
 import { ayahHref, quranHref, surahHref } from "@/lib/routes";
 import { alternatesFor } from "@/lib/share";
+import { arabicNumber } from "@/lib/star";
 import { lessonLookup } from "@/lib/terms";
 
 export const dynamicParams = false;
@@ -47,10 +47,8 @@ export async function generateMetadata({
 }
 
 /**
- * One surah: its ayat, each one whole-card link to its lesson. Design pass
- * (operator, 2026-10-10): the forest glow of the track and lesson pages
- * behind it, and one small "‹ Al-Qur'an" link instead of the breadcrumb
- * (the header's "Belajar" is the way back to the hub).
+ * One surah: its ayat as stars on a thread in the sky, each row one link to its lesson; below them, on the
+ * reading sheet, what is worth knowing about the surah. One way up, to the list of surahs.
  */
 export default async function SurahPage({ params }: PageProps<"/[locale]/quran/[surah]">) {
   const { locale, surah: slug } = await params;
@@ -63,79 +61,73 @@ export default async function SurahPage({ params }: PageProps<"/[locale]/quran/[
   const words = s.ayat.reduce((n, a) => n + a.words.length, 0);
 
   return (
-    <div className="relative isolate">
-      <SkyGlow />
-      <div className="mx-auto max-w-4xl px-4 py-6 sm:px-6 sm:py-10">
-        <BackLink href={quranHref()} label={tb("quran")} />
-        <header className="mt-3 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-semibold text-forest">{t("eyebrow")}</p>
-            <h1 className="mt-1 font-display text-4xl font-medium">{s.name_id}</h1>
-            <p className="mt-1 text-base text-ink-muted">
-              <MixedText text={t("meta", { ayat: s.ayat.length, words })} />
-            </p>
-          </div>
-          <p lang="ar" dir="rtl" className="quran text-ar-xl text-ink">
-            {s.name_ar}
-          </p>
-        </header>
+    <div className="[--kolom:52rem]">
+      <PageHead
+        up={{ href: quranHref(), label: tb("quran") }}
+        meta={<MixedText text={t("meta", { ayat: s.ayat.length, words })} />}
+        title={
+          <span className="flex flex-wrap items-center justify-between gap-x-6">
+            <span>
+              <span className="sr-only">{t("eyebrow")} </span>
+              {s.name_id}
+            </span>
+            <span lang="ar" dir="rtl" className="quran text-ar-xl">
+              {s.name_ar}
+            </span>
+          </span>
+        }
+      />
 
+      <div className="kolom-h">
         {/* Lesson zero first, on the page of the surah that hosts it (2026-10-13): before ayah 1,
             outside the numbered list of ayat (it is no ayah). */}
         {ZERO_HOST?.slug === s.slug && (
-          <div className="mt-8">
+          <div className="mt-4">
             <IntroCard eyebrow={ti("eyebrow")} title={ti("title")} hint={ti("card_hint")} cta={ti("card_cta")} />
           </div>
         )}
-        <ol className={ZERO_HOST?.slug === s.slug ? "mt-4 space-y-4" : "mt-8 space-y-4"}>
+        {/* The ayat, one star under the other on their thread; each row is ONE link to its lesson. */}
+        <ol className="untai-turun mt-10">
           {s.ayat.map((a) => (
-            <li key={a.loc}>
-              <Link
-                href={ayahHref(s.slug, a.ayah)}
-                className="glow-card block p-5"
-              >
-                <div className="flex items-start gap-3 sm:gap-4">
-                  <span className="mt-2 inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-full bg-paper-deep px-2 text-sm font-semibold text-ink-muted">
-                    <span className="sr-only">{t("ayah_label", { n: a.ayah })}</span>
-                    <span aria-hidden="true">{a.ayah}</span>
-                  </span>
-                  <p lang="ar" dir="rtl" className="quran min-w-0 flex-1 text-ar-md text-ink sm:text-ar-lg">
+            <li key={a.loc} className="pb-10">
+              <Link href={ayahHref(s.slug, a.ayah)} className="group flex items-start gap-4 sm:gap-6">
+                <Star>{arabicNumber(a.ayah)}</Star>
+                <span className="min-w-0 flex-1">
+                  <span className="sr-only">{t("ayah_label", { n: a.ayah })}</span>
+                  <span lang="ar" dir="rtl" className="quran block text-right text-ar-md text-ink sm:text-ar-lg">
                     {a.ar}
-                  </p>
-                </div>
-                <p className="mt-3 text-pretty text-base text-ink sm:pl-13">
-                  <MixedText text={withoutFootnoteMarks(a.translation.text)} />
-                </p>
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 sm:pl-13">
+                  </span>
+                  <span className="mt-2 block text-pretty text-base text-ink group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">
+                    <MixedText text={withoutFootnoteMarks(a.translation.text)} />
+                  </span>
+                  <span className="sr-only">{t("learn_ayah")}</span>
                   {/* A progress key in the learner's storage, not a URL: it
                       stays "{slug}/{ayah}" so saved progress survives the
                       move under /quran. */}
                   <AyahProgressMark
                     ids={availableExercises(quizAyah(s.slug, a.ayah)).map((k) => exerciseProgressId(`${s.slug}/${a.ayah}`, k))}
                   />
-                  <span className="inline-flex items-center gap-1.5 text-base font-semibold text-action">
-                    {t("learn_ayah")}
-                    <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
-                  </span>
-                </div>
+                </span>
               </Link>
             </li>
           ))}
         </ol>
-        <p className="mt-3 text-sm text-ink-muted">
+        <p className="text-sm text-ink-muted">
           <MixedText text={t("translation_source", { source: s.ayat[0].translation.source_label })} />
         </p>
+      </div>
 
-        {s.facts.length > 0 && (
-          <section className="mt-12" aria-labelledby="facts">
+      {s.facts.length > 0 && (
+        <Sheet wide>
+          <section aria-labelledby="facts">
             <h2 id="facts" className="font-display text-2xl font-medium">
               {t("facts_heading")}
             </h2>
-            {/* Each location chip opens the ayah in the one dialog (operator 2026-10-12); the
-                dialog gets the names of the surahs the chips point into, for its reference. */}
+            {/* Each location opens the ayah in the one dialog (operator 2026-10-12); the
+                dialog gets the names of the surahs they point into, for its reference. */}
             <AyahDialogProvider names={surahNamesFor(s.facts.flatMap((f) => f.locations))}>
               <div className="@container mt-4">
-                <ul className="grid grid-cols-1 gap-4 @2xl:grid-cols-2">
+                <ul className="grid grid-cols-1 gap-x-10 @2xl:grid-cols-2">
                   {s.facts.map((f) => (
                     <li key={f.id}>
                       <FactCard
@@ -153,9 +145,8 @@ export default async function SurahPage({ params }: PageProps<"/[locale]/quran/[
               </div>
             </AyahDialogProvider>
           </section>
-        )}
-
-      </div>
+        </Sheet>
+      )}
     </div>
   );
 }
