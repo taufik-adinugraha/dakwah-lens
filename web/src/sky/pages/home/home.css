@@ -191,7 +191,7 @@
     inset: 0;
     background: var(--bumi-diam) center/100% 100% no-repeat;
   }
-  .bumi-hidup .lima .diam {
+  &.bumi-hidup .lima .diam {
     display: none;
   }
   &.tanpa-gl .lima .diam {
@@ -1245,7 +1245,7 @@
     .lentera nav a {
       width: 122px;
       margin-left: -61px;
-      left: var(--xh);
+      left: clamp(66px, var(--xh), 100% - 66px);
       top: var(--yh);
     }
     .lentera nav a:nth-of-type(n + 4) {
@@ -1720,7 +1720,7 @@
     background: none;
   }
   #kitab .papan input::placeholder {
-    color: rgb(226 238 255/0.9);
+    color: rgb(226 238 255/0.76);
   }
   /* landing: the ground is painted on a canvas, the foot stands on it */
   /* without WebGL, and before the scripts run: the same deep sky from CSS */

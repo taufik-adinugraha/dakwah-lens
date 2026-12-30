@@ -8,7 +8,9 @@
   .tombol {
     text-shadow: none !important;
   }
+  /* isolate: the rack keeps its layers to itself, the header stays above them */
   #awal.awal-rak {
+    isolation: isolate;
     height: auto;
     min-height: max(560px, 113svh);
     padding-bottom: 104px;
@@ -504,6 +506,15 @@
     letter-spacing: var(--sj);
     text-wrap: balance;
     text-shadow: var(--teduh);
+  }
+  .kosong-rak p + p {
+    margin-top: 0.7em;
+    font: var(--wt) 18px/1.45 var(--huruf);
+    letter-spacing: 0;
+  }
+  /* the list begins where the rack ends, not after a screen of empty sky */
+  #awal + .celah {
+    height: 8svh;
   }
   /* every title at a glance */
   .semua {

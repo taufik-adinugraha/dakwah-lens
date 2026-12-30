@@ -110,9 +110,18 @@ export function LibraryView({ kind, week, pinned, scripts, others }: LibraryProp
               </div>
             </div>
             {KINDS.map((k) => (
-              <p key={k} className="kosong-rak" data-jenis={k} hidden={k !== kind || scripts[k].length > 0}>
-                {t(`empty_week_${k}`, { now: String(week.now), week: week.name })}
-              </p>
+              <div key={k} className="kosong-rak" data-jenis={k} hidden={k !== kind || scripts[k].length > 0}>
+                <p>{t(`empty_week_${k}`, { now: String(week.now), week: week.name })}</p>
+                {/* a week without texts: when they come, and the last one that has them */}
+                {week.now && <p>{t("comes_out")}</p>}
+                {week.now && older && (
+                  <p>
+                    <SkyLink className="tombol" href={address(k, older.start)}>
+                      {t(`last_${k}`, { week: older.name })}
+                    </SkyLink>
+                  </p>
+                )}
+              </div>
             ))}
             <div className="bawah-rak">
               {KINDS.map((k) => (

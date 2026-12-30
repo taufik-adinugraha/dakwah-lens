@@ -10,7 +10,7 @@ import { SkyLink } from "@/sky/SkyLink";
 import { themeObject, themePicture } from "@/sky/themes";
 import { Title } from "@/sky/Title";
 
-import type { HomeKhutbah, HomeVideo } from "./data";
+import { fridayOf, type HomeKhutbah, type HomeVideo } from "./data";
 import { HomeScript } from "./HomeScript";
 
 import "./home.css";
@@ -72,6 +72,13 @@ export function HomeView({
     { key: "kitab", href: "/kitab", name: tNav("kitab_doa") },
   ] as const;
   const [main, ...others] = khutbah;
+  // "Jumat ini" is another Friday for who reads it on a Wednesday or on a Saturday: it says which one.
+  const friday = main && fridayOf(main);
+  const khutbahFor = friday
+    ? t("khutbah_for", {
+        date: friday.toLocaleDateString(locale === "en" ? "en-GB" : "id-ID", { day: "numeric", month: "long", timeZone: "UTC" }),
+      })
+    : t("khutbah_newest");
   // The ring always has three screens: with one or two videos they come round again.
   const films = videos.length ? [0, 1, 2].map((i) => videos[i % videos.length]) : [];
 
@@ -164,7 +171,7 @@ export function HomeView({
             {main ? (
               <>
                 <p>
-                  {t(thisWeek ? "khutbah_now" : "khutbah_newest")}
+                  {khutbahFor}
                   <b className="judul-dalam" lang="id">
                     {main.title}
                   </b>
@@ -299,7 +306,7 @@ export function HomeView({
         {main && (
           <section id="khutbah" data-bagian="bahan" className="tepi" aria-labelledby="h-khutbah">
             <div className="kiri">
-              <p className="pembuka">{t(thisWeek ? "khutbah_now" : "khutbah_newest")}</p>
+              <p className="pembuka">{khutbahFor}</p>
               <h2 className="h judul-dalam" id="h-khutbah" lang="id">
                 <Title>{main.title}</Title>
               </h2>
@@ -322,10 +329,10 @@ export function HomeView({
             <ul className={others.length < 4 ? "sedikit" : undefined}>
               {others.map((k) => (
                 <li key={k.href}>
-                  <SkyLink href={k.href}>
+                  <SkyLink href={k.briefing}>
                     <ThemeObject slug={k.slug} />
                     <b lang="id">
-                      <Title>{k.title}</Title>
+                      <Title>{k.theme}</Title>
                     </b>
                   </SkyLink>
                 </li>

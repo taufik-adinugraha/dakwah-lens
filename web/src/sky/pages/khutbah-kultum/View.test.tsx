@@ -107,8 +107,11 @@ describe("the library of khutbah and kultum", () => {
 
   it("says what is missing", () => {
     const one = page("khutbah-kultum.one");
-    expect(one).toContain(`data-jenis="khutbah">Belum ada naskah khutbah untuk pekan ini.`);
-    expect(one).toContain(`data-jenis="kultum" hidden="">Belum ada naskah kultum untuk pekan ini.`);
+    expect(one).toContain(`data-jenis="khutbah"><p>Belum ada naskah khutbah untuk pekan ini.</p>`);
+    expect(one).toContain(`data-jenis="kultum" hidden=""><p>Belum ada naskah kultum untuk pekan ini.</p>`);
+    // when they come, and the last week that has them
+    expect(one).toContain(words.comes_out);
+    expect(one).toMatch(/<a href="[^"]*\?week=2026-12-21" class="tombol">Khutbah pekan 21–27/);
     expect(textOf(page("khutbah-kultum.nothing"))).toContain(words.empty_all);
   });
 });

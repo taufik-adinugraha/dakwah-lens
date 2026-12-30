@@ -3,14 +3,18 @@ import { describe, expect, it } from "vitest";
 import type { MediaVideo } from "@/lib/media-videos";
 import { messages, renderSky, textOf } from "@/sky/test/render";
 
-import { homeKhutbah, homeVideo, isThisWeek } from "./data";
+import { fridayOf, homeKhutbah, homeVideo, isThisWeek } from "./data";
 import { HomeView } from "./View";
 
 const video = (n: number, shape: "wide" | "vertical" = "vertical") =>
   homeVideo({ youtubeId: `aaaaaaaaaa${n}`, title: `Video ${n}`, shape } as MediaVideo);
 const khutbah = [
-  { title: "Rumah yang Berat, Dipikul Bersama", href: "/d/2026-12-24-sosial-keluarga/khutbah" },
-  { title: "Pagar di Layar", href: "/d/2026-12-24-teknologi/khutbah" },
+  {
+    title: "Rumah yang Berat, Dipikul Bersama",
+    href: "/d/2026-12-24-sosial-keluarga/khutbah",
+    themeGroup: "Sosial & Keluarga",
+  },
+  { title: "Pagar di Layar", href: "/d/2026-12-24-teknologi-ai/khutbah", themeGroup: "Teknologi & AI" },
 ].map(homeKhutbah);
 
 const page = (props: Partial<Parameters<typeof HomeView>[0]> = {}) =>
@@ -46,13 +50,20 @@ describe("the home page", () => {
     const html = page();
     for (const n of [1, 2, 3]) expect(linksOf(html)).toContain(`/id/media/video/aaaaaaaaaa${n}`);
     expect(linksOf(html)).toContain("/id/d/2026-12-24-sosial-keluarga/khutbah");
-    expect(textOf(html)).toContain(messages.Home.khutbah_now);
+    expect(textOf(html)).toContain("Khutbah Jumat, 25 Desember");
+  });
+
+  it("leads from a theme people talk about to that theme's briefing, not to its khutbah", () => {
+    const html = page();
+    expect(linksOf(html)).toContain("/id/d/2026-12-24-teknologi-ai");
+    expect(linksOf(html)).not.toContain("/id/d/2026-12-24-teknologi-ai/khutbah");
+    expect(textOf(html)).toContain("Teknologi & AI");
   });
 
   it("never calls an old khutbah this week's", () => {
     const text = textOf(page({ thisWeek: false }));
-    expect(text).toContain(messages.Home.khutbah_newest);
-    for (const now of [messages.Home.khutbah_now, messages.Home.busy, messages.Home.kit_other])
+    expect(text).toContain("Khutbah Jumat, 25 Desember");
+    for (const now of [messages.Home.busy, messages.Home.kit_other])
       expect(text).not.toContain(now);
   });
 
@@ -72,6 +83,19 @@ describe("the home page", () => {
   it("asks for nothing until donations are open", () => {
     expect(page()).not.toContain('id="donate"');
     expect(page({ donationsOpen: true })).toContain('id="donate"');
+  });
+});
+
+describe("the Friday of a khutbah", () => {
+  it.each([
+    ["2026-12-24", "2026-12-25"],
+    ["2026-12-25", "2026-12-25"],
+    ["2026-12-27", "2027-01-01"],
+  ])("of the edition of %s is %s", (day, want) => {
+    expect(fridayOf({ href: `/d/${day}-sosial-keluarga/khutbah` })?.toISOString().slice(0, 10)).toBe(want);
+  });
+  it("is not made up for another address", () => {
+    expect(fridayOf({ href: "/khutbah-kultum" })).toBeNull();
   });
 });
 

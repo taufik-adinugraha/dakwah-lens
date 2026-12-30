@@ -39,6 +39,12 @@
     }
    ]
   },
-  "others": []
+  "others": [
+   {
+    "start": "2026-12-21",
+    "name": "21–27 Des",
+    "now": false
+   }
+  ]
  }
 }
