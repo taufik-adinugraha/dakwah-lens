@@ -8,6 +8,7 @@ import { batang } from "@/sky/engine/batang";
 import { dibaca } from "@/sky/engine/dibaca";
 import { grafik } from "@/sky/engine/grafik";
 import { ikon } from "@/sky/engine/ikon";
+import { simpan } from "@/sky/reading/simpan";
 import { ukuran } from "@/sky/reading/ukuran";
 
 import { graphs } from "./graphs";
@@ -104,8 +105,9 @@ export function start(W) {
   }
   flyers(W);
 
-  /* ---------- share, copy, print ---------- */
-  W.on($("#bagi-p"), "click", (e) => W.B.bagi(X.share, e.currentTarget));
+  /* ---------- save, share, copy, print ---------- */
+  simpan(W, X.keep);
+  W.on($("[data-bagi]"), "click", (e) => W.B.bagi(X.share, e.currentTarget));
   W.on($("#cetak-p"), "click", () => window.print());
   W.on($("#salin-l"), "click", (e) => {
     track("copy", "link");

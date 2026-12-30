@@ -2,6 +2,7 @@ import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import type { HubPart } from "@/lib/briefing-hub";
+import { leadParagraph } from "@/lib/khutbah-kultum";
 import { ArabicText } from "@/sky/ArabicText";
 import { Arrow } from "@/sky/chrome/Marks";
 import { KitabText } from "@/sky/pages/kitab/KitabText";
@@ -19,6 +20,7 @@ import type { BriefingProps, Piece, WaitingProps } from "./data";
 import { Numbers, numbersData } from "./Numbers";
 import type { Chapters, Evidence, Point, Theme } from "./text";
 
+import "@/sky/styles/alat.css";
 import "@/sky/styles/buku.css";
 import "@/sky/styles/bagian.css";
 import "@/sky/styles/grafik.css";
@@ -105,9 +107,14 @@ function Whole(props: BriefingProps) {
             <p className="masa">
               <span>{period}</span>
               <span className="menit">{t("brief_reading_time", { minutes })}</span>
-              <button type="button" className="perlu-skrip" id="bagi-p">
-                {t("brief_share")}
-              </button>
+              <span className="alat-baca perlu-skrip">
+                <button type="button" className="taut" data-simpan="" aria-pressed="false">
+                  {r("save")}
+                </button>
+                <button type="button" className="taut" data-bagi="">
+                  {r("share")}
+                </button>
+              </span>
               <Sizes />
               <span className="ukuran sr" role="status" />
             </p>
@@ -272,6 +279,14 @@ function Whole(props: BriefingProps) {
           sizes: [r("size_1"), r("size_2"), r("size_3"), r("size_4"), r("size_5")],
           numbers: numbersData(props),
           share: { title: name, text: t("b_share_text", { name, period }), url },
+          keep: {
+            ref: `briefings/${briefing}`,
+            saved: {
+              name,
+              payload: { section: "Briefing", theme: period, text: leadParagraph(summary ?? "", { max: 260 }) ?? "" },
+            },
+            words: { save: r("save"), saved: r("saved"), putBack: r("put_back"), cantSave: r("cant_save") },
+          },
         }}
       />
     </>
