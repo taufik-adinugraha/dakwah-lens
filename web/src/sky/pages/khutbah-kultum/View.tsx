@@ -168,7 +168,14 @@ export function LibraryView({ kind, week, pinned, scripts, others }: LibraryProp
             <p className="sr" id="kabar" role="status" />
           </>
         ) : (
-          <p className="kosong-rak">{t("empty_all")}</p>
+          <div className="kosong-rak">
+            <p>{t("empty_all")}</p>
+            <p>
+              <SkyLink className="tombol" href="/briefings">
+                {t("to_briefings")}
+              </SkyLink>
+            </p>
+          </div>
         )}
       </section>
       {week && (
