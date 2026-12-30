@@ -119,6 +119,10 @@
     inset 0 -1.4px 0.5px rgba(24, 78, 132, 0.32),
     0 22px 30px -16px rgba(1, 16, 40, 0.7);
 }
+/* while it is open, the header lies over whatever a page has (Progres: its rings and its button) */
+.atas:has(.akun-papan:not([hidden])) {
+  z-index: 40;
+}
 .akun-papan p {
   padding-bottom: 6px;
   font-weight: var(--wk);

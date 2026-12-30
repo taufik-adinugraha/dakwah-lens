@@ -26,9 +26,16 @@ export function Account({ visitor: { email, name, role } }: { visitor: Visitor }
       setOpen(false);
       box.current?.querySelector("button")?.focus();
     };
+    // Whoever scrolls has left it: the page runs on, the board does not come along.
+    const from = window.scrollY;
+    const away = () => {
+      if (Math.abs(window.scrollY - from) > 60) setOpen(false);
+    };
+    window.addEventListener("scroll", away, { passive: true });
     document.addEventListener("pointerdown", outside);
     document.addEventListener("keydown", escape);
     return () => {
+      window.removeEventListener("scroll", away);
       document.removeEventListener("pointerdown", outside);
       document.removeEventListener("keydown", escape);
     };
