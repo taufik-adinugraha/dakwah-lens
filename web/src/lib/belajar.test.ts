@@ -22,9 +22,21 @@ const path = read<{ levels: Array<{ n: number; from?: number; to?: number; batch
 it("says of the Belajar word list what the list says", () => {
   expect(list.rows).toHaveLength(KOSAKATA_WORDS);
   expect(list.total_tokens).toBe(KOSAKATA_TOKENS);
+  const without = ({ ar: _, ...rest }: (typeof KOSAKATA_TOP)[number]) => rest;
   expect(
-    list.rows.slice(0, 10).map((r) => ({ ar: r.ar, id: r.id.split("; ")[0], en: r.en.split("; ")[0], count: r.count, v: r.v })),
-  ).toEqual(KOSAKATA_TOP);
+    list.rows.slice(0, 10).map((r) => ({ id: r.id.split("; ")[0], en: r.en.split("; ")[0], count: r.count, v: r.v })),
+  ).toEqual(KOSAKATA_TOP.map(without));
+});
+
+it("writes each of the ten words as it stands in the Qur'an, at the place its voice is from", () => {
+  const baqarah = read<{ ayat: Array<{ loc: string; ar: string }> }>("ayat-002.json").ayat;
+  KOSAKATA_TOP.forEach((w, i) => {
+    const [surah, ayah, word] = w.v.split(" ")[0].split(":");
+    const verse = baqarah.find((a) => a.loc === `${surah}:${ayah}`);
+    // the Name's last vowel changes with its place, so it stands as in the list
+    const written = verse ? verse.ar.split(" ")[Number(word) - 1] : list.rows[i].ar;
+    expect(w.ar.normalize(), w.v).toBe(written.normalize());
+  });
 });
 
 it("finds the voice of a word where Belajar keeps it", () => {

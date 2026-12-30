@@ -6,14 +6,15 @@
 export const KOSAKATA_WORDS = 4832;
 
 /** The ten words that occur most in the Qur'an, each with its first meaning, how often it occurs, and where its
- *  voice stands: "<surah:ayah:word> <from> <to>", the cut in milliseconds (`v` in the list). */
+ *  voice stands: "<surah:ayah:word> <from> <to>", the cut in milliseconds (`v` in the list). Each is written as it stands
+ *  there; the list has inna in its dictionary form, without the last vowel. */
 export const KOSAKATA_TOP = [
   { ar: "مِن", id: "dari", en: "from", count: 3226, v: "2:4:8 405 1070" },
   { ar: "ٱللَّه", id: "Allah", en: "Allah", count: 2699, v: "1:1:2 373 1357" },
   { ar: "مَا", id: "apa yang", en: "what, that which", count: 2565, v: "2:17:8 372 1294" },
   { ar: "لَا", id: "tidak (penafian)", en: "not (negation)", count: 1738, v: "2:2:3 411 1199" },
   { ar: "فِى", id: "di, dalam", en: "in, within", count: 1701, v: "2:10:1 437 1292" },
-  { ar: "إِنّ", id: "sungguh (penegas)", en: "indeed (emphasis)", count: 1682, v: "2:6:1 259 1487" },
+  { ar: "إِنَّ", id: "sungguh (penegas)", en: "indeed (emphasis)", count: 1682, v: "2:6:1 259 1487" },
   { ar: "قَالَ", id: "berkata", en: "say", count: 1618, v: "2:30:2 29 760" },
   { ar: "ٱلَّذِى", id: "yang", en: "who, which", count: 1464, v: "2:17:3 335 1508" },
   { ar: "عَلَىٰ", id: "di atas", en: "upon", count: 1445, v: "2:5:2 420 1462" },
