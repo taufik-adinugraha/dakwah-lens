@@ -99,6 +99,6 @@ export default async function ThemePage({ params, searchParams }: PageProps<"/[l
   const [since] = data.days;
   const posts = since
     ? await readPosts(scope, { since, tone: null, offset: 0, limit: PAGE_SIZE, locale })
-    : { posts: [], more: false };
+    : { posts: [], more: false, next: 0 };
   return <TopicView {...data} {...posts} />;
 }

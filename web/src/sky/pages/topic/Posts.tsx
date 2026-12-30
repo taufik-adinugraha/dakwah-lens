@@ -39,9 +39,11 @@ export function Posts({
   locale: string;
   posts: Post[];
   more: boolean;
+  /** Where the following page begins. */
+  next: number;
   words: Words;
 }) {
-  const [{ posts, more, tone }, setShown] = useState({ ...first, tone: null as ToneName | null });
+  const [{ posts, more, next, tone }, setShown] = useState({ ...first, tone: null as ToneName | null });
   /** What couldn't be fetched: another choice, told above the list, or more of it, told below. */
   const [failed, setFailed] = useState<"choice" | "more" | null>(null);
   const [busy, startTransition] = useTransition();
@@ -49,33 +51,34 @@ export function Posts({
   // Somebody who changes their mind gets the last answer they asked for, not the last to arrive.
   const asked = useRef(0);
 
-  const load = (next: ToneName | null, offset: number) => {
+  const load = (tone: ToneName | null, offset: number) => {
     const mine = ++asked.current;
+    const shown = posts.length;
     setFailed(null);
     startTransition(async () => {
       try {
-        const answer = await loadGroupPosts({ groupSlug: slug, topicId: topic, since, tone: next, offset, locale });
+        const answer = await loadGroupPosts({ groupSlug: slug, topicId: topic, since, tone, offset, locale });
         if (mine !== asked.current) return;
         // No answer at all is a failure too. Reading its posts while React draws would take the whole page down.
         if (!answer?.posts) throw new Error("no posts");
-        setShown((old) => ({ ...answer, tone: next, posts: offset ? [...old.posts, ...answer.posts] : answer.posts }));
+        setShown((old) => ({ ...answer, tone, posts: offset ? [...old.posts, ...answer.posts] : answer.posts }));
         // The keyboard goes on at the first one that is new.
-        if (offset) requestAnimationFrame(() => sheet.current?.querySelectorAll<HTMLElement>("li > :first-child")[offset]?.focus({ preventScroll: true }));
+        if (offset) requestAnimationFrame(() => sheet.current?.querySelectorAll<HTMLElement>("li > :first-child")[shown]?.focus({ preventScroll: true }));
       } catch {
         if (mine === asked.current) setFailed(offset ? "more" : "choice");
       }
     });
   };
 
-  const { posts: firstPosts, more: firstMore } = first;
+  const { posts: firstPosts, more: firstMore, next: firstNext } = first;
   useEffect(() => {
     const el = sheet.current!;
     const choose = (e: Event) => {
-      const next = (e as CustomEvent<ToneName | null>).detail;
-      if (next) return load(next, 0);
+      const tone = (e as CustomEvent<ToneName | null>).detail;
+      if (tone) return load(tone, 0);
       asked.current++;
       setFailed(null);
-      setShown({ posts: firstPosts, more: firstMore, tone: null });
+      setShown({ posts: firstPosts, more: firstMore, next: firstNext, tone: null });
     };
     el.addEventListener(TONE_EVENT, choose);
     return () => el.removeEventListener(TONE_EVENT, choose);
@@ -115,7 +118,7 @@ export function Posts({
       </div>
       <p className="deret hanya-hidup">
         {more && (
-          <button type="button" className="tombol" id="lagi" aria-disabled={busy} onClick={() => busy || load(tone, posts.length)}>
+          <button type="button" className="tombol" id="lagi" aria-disabled={busy} onClick={() => busy || load(tone, next)}>
             {busy ? words.loading : words.more}
           </button>
         )}

@@ -3,6 +3,7 @@ import { and, desc, eq, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { classifyThemeGroup, LAINNYA_GROUP } from "@/lib/dashboard-metrics";
 import { localeAwareFormat } from "@/lib/date-id";
+import { isInsulting } from "@/lib/insulting-title";
 import type { Post } from "@/sky/pages/topic/data";
 import { headline } from "@/sky/pages/radar/data";
 import { TONES } from "@/sky/pages/radar-source/tone-lines";
@@ -48,11 +49,12 @@ export function scopeOf(group: string, topicIds: string[], topic: string | null)
 }
 
 /** The newest posts of a scope since a day in Jakarta, one page of them. One more than asked for is read, to know whether
- *  there are others. */
+ *  there are others. `next` is where the page after it begins: titles that insult are left out, so it isn't the number of
+ *  posts. */
 export async function readPosts(
   scope: SQL,
   { since, tone, offset, limit, locale }: { since: string; tone: Post["tone"]; offset: number; limit: number; locale: string },
-): Promise<{ posts: Post[]; more: boolean }> {
+): Promise<{ posts: Post[]; more: boolean; next: number }> {
   const rows = await db
     .select({
       id: schema.socialPosts.id,
@@ -78,6 +80,7 @@ export async function readPosts(
     .offset(offset);
   return {
     more: rows.length > limit,
+    next: offset + limit,
     posts: rows.slice(0, limit).map((row) => ({
       id: row.id,
       title: headline(row.text, 220),
@@ -86,6 +89,6 @@ export async function readPosts(
       platform: row.platform,
       day: row.postedAt && localeAwareFormat(row.postedAt, locale, { day: "numeric", month: "long", timeZone: "Asia/Jakarta" }),
       tone: TONES.find((t) => t === row.sentimentLabel) ?? null,
-    })),
+    })).filter(({ title }) => !isInsulting(title)),
   };
 }

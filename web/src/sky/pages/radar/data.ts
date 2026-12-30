@@ -10,6 +10,7 @@ import {
 } from "@/lib/dashboard-metrics";
 import { PLATFORM_SLUGS } from "@/data/drilldowns";
 import { isPausedPlatform } from "@/lib/ingest-status";
+import { isInsulting } from "@/lib/insulting-title";
 import type { RadarOverview } from "@/lib/radar-data";
 
 /** [positive, neutral, negative], in the order of the ring. */
@@ -81,7 +82,7 @@ export function radarData({ week, topics, days: rows, briefed }: RadarOverview, 
           match: post.opportunity === null ? null : Math.round(post.opportunity * 100),
         }))
         // The same news of one agency stands on several sites.
-        .filter(({ title }) => title && !seen.has(title) && seen.add(title)),
+        .filter(({ title }) => title && !isInsulting(title) && !seen.has(title) && seen.add(title)),
       outlets: topic.topOutlets,
       counts: order.map((p) => sum((r) => r.platform === p)),
       tone: order.map((p) => TONES.map((s) => sum((r) => r.platform === p && r.sentiment === s)) as Tone),

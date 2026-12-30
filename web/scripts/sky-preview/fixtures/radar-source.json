@@ -501,14 +501,6 @@
   "engaged": [],
   "stories": [
    {
-    "title": "MUI Nyatakan Ajaran LDII Sesat dan Menyesatkan, Minta Kejagung-Polri Bertindak",
-    "author": "Tribunnews",
-    "url": "https://www.tribunnews.com/nasional/7930000/mui-nyatakan-ajaran-ldii-sesat-dan-menyesatkan-minta-kejagung-polri-bertindak",
-    "tone": "negative",
-    "theme": "Aqidah & Ibadah",
-    "match": 85
-   },
-   {
     "title": "Setujui Proses Autopsi, Ibu Korban Dugaan Perundungan SDN Tajem Segera Datangi Mapolresta Sleman",
     "author": "Tribun Jogja",
     "url": "https://jogja.tribunnews.com/diy/1231428/setujui-proses-autopsi-ibu-korban-dugaan-perundungan-sdn-tajem-segera-datangi-mapolresta-sleman",
@@ -549,26 +541,10 @@
     "match": 85
    },
    {
-    "title": "MUI Nyatakan LDII Sesat",
-    "author": "CNN Indonesia",
-    "url": "https://www.cnnindonesia.com/nasional/20261227131948-20-1443328/mui-nyatakan-ldii-sesat",
-    "tone": "negative",
-    "theme": "Aqidah & Ibadah",
-    "match": 85
-   },
-   {
     "title": "Zakiyuddin Minta Masjid di Medan Lebih Peduli Warga Miskin, Jangan Hanya Megah dan Kumpulkan Infak",
     "author": "Tribun Sumut",
     "url": "https://medan.tribunnews.com/medan-terkini/1825438/zakiyuddin-minta-masjid-di-medan-lebih-peduli-warga-miskin-jangan-hanya-megah-dan-kumpulkan-infak",
     "tone": "neutral",
-    "theme": "Aqidah & Ibadah",
-    "match": 80
-   },
-   {
-    "title": "Sejarah LDII yang Dinyatakan Sesat oleh MUI",
-    "author": "CNN Indonesia",
-    "url": "https://www.cnnindonesia.com/nasional/20261227142036-20-1443334/sejarah-ldii-yang-dinyatakan-sesat-oleh-mui",
-    "tone": "negative",
     "theme": "Aqidah & Ibadah",
     "match": 80
    },
@@ -606,10 +582,10 @@
    }
   ],
   "storyCounts": {
-   "all": 300,
+   "all": 297,
    "positive": 101,
    "neutral": 67,
-   "negative": 132
+   "negative": 129
   },
   "toneFilter": null,
   "allStories": false

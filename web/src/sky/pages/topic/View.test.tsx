@@ -10,7 +10,7 @@ import whole from "../../../../scripts/sky-preview/fixtures/topic.json";
 import { TopicView } from "./View";
 
 vi.mock("@/app/[locale]/(sky)/groups/[slug]/actions", () => ({
-  loadGroupPosts: async () => ({ posts: [], more: false }),
+  loadGroupPosts: async () => ({ posts: [], more: false, next: 0 }),
 }));
 
 type Props = Parameters<typeof TopicView>[0];

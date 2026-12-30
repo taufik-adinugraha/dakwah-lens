@@ -20,8 +20,8 @@ const Gap = () => <div className="jeda" aria-hidden="true" />;
 
 /** The room of one theme: its object stands on the hill of what is written about it, day after day; below that its topics,
  *  the tone, and the posts themselves. With `chosen` all of it is about that one topic. */
-export function TopicView(props: TopicData & { posts: Post[]; more: boolean }) {
-  const { slug, theme, topics, chosen, days, growing, layers, tone, briefing, posts, more } = props;
+export function TopicView(props: TopicData & { posts: Post[]; more: boolean; next: number }) {
+  const { slug, theme, topics, chosen, days, growing, layers, tone, briefing, posts, more, next } = props;
   const t = useTranslations("Theme");
   const r = useTranslations("Radar");
   const s = useTranslations("RadarSource");
@@ -205,6 +205,7 @@ export function TopicView(props: TopicData & { posts: Post[]; more: boolean }) {
           locale={locale}
           posts={posts}
           more={more}
+          next={next}
           words={{
             none: t("empty"),
             noneOf: toneOf((tone) => t("posts_none_tone", { tone })),

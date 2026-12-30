@@ -665,14 +665,6 @@
     "match": 80
    },
    {
-    "title": "Saran Untuk LDII Setelah Mendapat Fatwa Sesat MUI",
-    "author": "Kawan Hijrah LDII",
-    "url": "https://www.youtube.com/watch?v=JO3UJeXRGEs",
-    "tone": "neutral",
-    "theme": "Aqidah & Ibadah",
-    "match": 65
-   },
-   {
     "title": "Ketua MPU Aceh Ajak Masyarakat Jadikan 22 Tahun Tsunami Aceh Momentum Muhasabah",
     "author": "Serambinews",
     "url": "https://www.youtube.com/watch?v=dDdoyfBNt1c",
@@ -705,14 +697,6 @@
     "match": 70
    },
    {
-    "title": "Mengapa MUI Mengeluarkan Fatwa Sesat kepada LDII? Ini Isi Dokumennya | Drone Emprit",
-    "author": "Narasi Drone Emprit",
-    "url": "https://www.youtube.com/watch?v=vmYXlJ6LR1w",
-    "tone": "neutral",
-    "theme": "Aqidah & Ibadah",
-    "match": 65
-   },
-   {
     "title": "Rutin Ziarah usai 22 Tahun Tsunami, Doakan 4 Anaknya yang Hilang dan Jasadnya Tak Pernah Diketahui",
     "author": "kumparan",
     "url": "https://www.youtube.com/watch?v=GDC4KWEr_tA",
@@ -730,9 +714,9 @@
    }
   ],
   "storyCounts": {
-   "all": 300,
+   "all": 298,
    "positive": 75,
-   "neutral": 106,
+   "neutral": 104,
    "negative": 119
   },
   "toneFilter": null,
