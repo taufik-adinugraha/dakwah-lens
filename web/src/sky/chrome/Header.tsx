@@ -24,7 +24,7 @@ export function Header({ visitor }: { visitor: Visitor | null }) {
       </SkyLink>
       <Parts />
       <div className="alat">
-        <SkyLink href="/kitab#cari">{t("search")}</SkyLink>
+        <SkyLink href="/cari">{t("search")}</SkyLink>
         <SkyLink className="progres" href="/dashboard">
           {t.rich("progress", tail)}
         </SkyLink>

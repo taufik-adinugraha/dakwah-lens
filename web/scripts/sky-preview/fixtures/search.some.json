@@ -1,0 +1,179 @@
+{
+  "page": "search",
+  "path": "/cari",
+  "props": {
+    "query": "anak kecanduan gadget",
+    "only": null,
+    "answer": {
+      "state": "some",
+      "groups": [
+        {
+          "group": "bahan",
+          "total": 4,
+          "lines": [
+            {
+              "kind": "home",
+              "object": "teknologi-ai",
+              "href": "/d/2026-12-24-teknologi-ai/home",
+              "title": [
+                [
+                  "Membuat Kesepakatan Layar Bersama ",
+                  false
+                ],
+                [
+                  "Anak",
+                  true
+                ]
+              ],
+              "detail": "Teknologi & AI, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "… ",
+                  false
+                ],
+                [
+                  "jam dinding atau jam meja, dan satu wadah untuk menaruh ",
+                  false
+                ],
+                [
+                  "gadget",
+                  true
+                ],
+                [
+                  " seluruh keluarga. Dalil pegangan: QS. Al-Baqara: 177 menyebut di antara sifat orang yang benar imannya:",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "teknologi-ai",
+              "href": "/d/2026-12-24-teknologi-ai/khutbah",
+              "title": [
+                [
+                  "Pagar di Layar, Pagar di Hati",
+                  false
+                ]
+              ],
+              "detail": "Teknologi & AI, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Meletakkan ",
+                  false
+                ],
+                [
+                  "gadget",
+                  true
+                ],
+                [
+                  " ketika ",
+                  false
+                ],
+                [
+                  "anak",
+                  true
+                ],
+                [
+                  " kita datang membawa cerita adalah perpindahan. Memilih tidak ikut menertawakan aib seseorang yang sedang tersebar adalah perpindahan. Tidak",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "action",
+              "object": "teknologi-ai",
+              "href": "/d/2026-12-24-teknologi-ai/action",
+              "title": [
+                [
+                  "Satu Jam Parkir Layar di RT",
+                  false
+                ]
+              ],
+              "detail": "Teknologi & AI, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Cara kerja: Dua orang tua dan satu guru ngaji menyiapkan wadah untuk menitipkan ",
+                  false
+                ],
+                [
+                  "gadget",
+                  true
+                ],
+                [
+                  ", lalu membuka tiga permainan: congklak, lompat tali, dan bola bekel. ",
+                  false
+                ],
+                [
+                  "Anak",
+                  true
+                ],
+                [
+                  " yang",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "kultum",
+              "object": "inspirasi-kisah-pribadi",
+              "href": "/d/2026-12-24-inspirasi-kisah-pribadi/kultum",
+              "title": [
+                [
+                  "Salah Siang Malam, Ampunan Tetap Terbuka",
+                  false
+                ]
+              ],
+              "detail": "Inspirasi & Kisah Pribadi, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "… ",
+                  false
+                ],
+                [
+                  "buruknya, lalu setiap lebaran ceritanya diulang di depan ",
+                  false
+                ],
+                [
+                  "anak-anaknya",
+                  true
+                ],
+                [
+                  ". Orang itu sudah meminta ampun kepada Allah, dan kita masih menyimpan catatannya. Kalau kita yang",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "meant": null,
+      "missing": null,
+      "kitabFirst": false,
+      "partial": false
+    },
+    "video": {
+      "youtubeId": "IdojE6VOaMk",
+      "shape": "vertical"
+    }
+  }
+}

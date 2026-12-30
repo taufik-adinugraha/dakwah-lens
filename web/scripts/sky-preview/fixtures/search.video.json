@@ -1,0 +1,101 @@
+{
+  "page": "search",
+  "path": "/cari",
+  "props": {
+    "query": "viking",
+    "only": null,
+    "answer": {
+      "state": "found",
+      "groups": [
+        {
+          "group": "video",
+          "total": 1,
+          "lines": [
+            {
+              "kind": "video",
+              "cover": {
+                "youtubeId": "zCy5CPyz9g0",
+                "shape": "vertical"
+              },
+              "href": "/media/video/zCy5CPyz9g0",
+              "title": [
+                [
+                  "Harta ",
+                  false
+                ],
+                [
+                  "Viking",
+                  true
+                ],
+                [
+                  " di Swedia Bertuliskan Nama Allah",
+                  false
+                ]
+              ],
+              "detail": "Tahukah Kamu?",
+              "arabic": null,
+              "why": null
+            }
+          ]
+        },
+        {
+          "group": "atlas",
+          "total": 2,
+          "lines": [
+            {
+              "kind": "story",
+              "href": "/atlas/#gotland-870",
+              "title": [
+                [
+                  "Harta ",
+                  false
+                ],
+                [
+                  "Viking",
+                  true
+                ],
+                [
+                  " di Swedia bertuliskan nama Allah",
+                  false
+                ]
+              ],
+              "detail": "Gotland, 870 M, sekitar 256 H",
+              "arabic": null,
+              "why": null
+            },
+            {
+              "kind": "place",
+              "href": "/atlas/#gotland",
+              "title": [
+                [
+                  "Gotland",
+                  false
+                ]
+              ],
+              "detail": null,
+              "arabic": null,
+              "why": [
+                [
+                  "harta karun ",
+                  false
+                ],
+                [
+                  "Viking",
+                  true
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "meant": null,
+      "missing": null,
+      "kitabFirst": false,
+      "partial": false
+    },
+    "video": {
+      "youtubeId": "IdojE6VOaMk",
+      "shape": "vertical"
+    }
+  }
+}

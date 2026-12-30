@@ -1,0 +1,427 @@
+{
+  "page": "search",
+  "path": "/cari",
+  "props": {
+    "query": "jujur",
+    "only": "bahan",
+    "answer": {
+      "state": "found",
+      "groups": [
+        {
+          "group": "bahan",
+          "total": 77,
+          "lines": [
+            {
+              "kind": "home",
+              "object": "pendidikan-sdm",
+              "href": "/d/2026-12-24-pendidikan-sdm/home",
+              "title": [
+                [
+                  "Berani Cerita, Berani Berpendapat, Tetap ",
+                  false
+                ],
+                [
+                  "Jujur",
+                  true
+                ]
+              ],
+              "detail": "Pendidikan & SDM, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "… ",
+                  false
+                ],
+                [
+                  "tidak nyaman, menyampaikan pendapat dengan santun, dan ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  " ketika dibantu teknologi. Setiap percakapan berlangsung sekitar sepuluh menit. Ketiganya dipakai pada hari",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "ekonomi-bisnis",
+              "href": "/d/2026-12-24-ekonomi-bisnis/khutbah",
+              "title": [
+                [
+                  "Nafkah Menurut Kemampuan, Hati Tetap Lapang",
+                  false
+                ]
+              ],
+              "detail": "Ekonomi & Bisnis, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Kita hanya mengakui dengan ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  ": barangkali di antara saudara kita, bahkan di antara kita yang duduk di sini, ada yang berdiri lebih lama di depan lapak, menghitung",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "patologi-sosial-digital",
+              "href": "/d/2026-12-24-patologi-sosial-digital/khutbah",
+              "title": [
+                [
+                  "Di Antara Janji Allah dan Tipuan",
+                  false
+                ]
+              ],
+              "detail": "Patologi Sosial Digital, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Yang pertama kali dibutuhkan orang yang ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  " adalah rasa aman, supaya kejujurannya tidak menjadi yang terakhir. ",
+                  false
+                ],
+                [
+                  "Kejujuran",
+                  true
+                ],
+                [
+                  " juga berlaku untuk jari kita. Tautan yang",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "pekerja-pertanian-rakyat",
+              "href": "/d/2026-12-24-pekerja-pertanian-rakyat/khutbah",
+              "title": [
+                [
+                  "Tetap Menanam di Tengah Ketidakpastian",
+                  false
+                ]
+              ],
+              "detail": "Pekerja & Pertanian Rakyat, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Orang lebih mudah ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  " ketika keadaannya lapang. ",
+                  false
+                ],
+                [
+                  "Kejujuran",
+                  true
+                ],
+                [
+                  " diuji justru ketika hujan sudah telanjur turun dan barang sudah telanjur basah. Pada saat itulah kita memilih:",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "pemerintahan-kebijakan",
+              "href": "/d/2026-12-24-pemerintahan-kebijakan/khutbah",
+              "title": [
+                [
+                  "Jabatan Itu Titipan, Jangan Sombong",
+                  false
+                ]
+              ],
+              "detail": "Pemerintahan & Kebijakan, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "… ",
+                  false
+                ],
+                [
+                  "diri di depan orang, melainkan mengingat dengan ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  ": ini titipan, dan pemiliknya sedang menunggu. Hadirin rahimakumullah, Ibnu Jama'ah rahimahullah menempatkan",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "genz",
+              "object": "hukum-keadilan",
+              "href": "/m/2026-12-24-hukum-keadilan",
+              "title": [
+                [
+                  "Stempelnya Rapi, Amanahnya di Mana?",
+                  false
+                ]
+              ],
+              "detail": "Hukum & Keadilan, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Namun ketiganya bertemu di satu pertanyaan: seberapa banyak ",
+                  false
+                ],
+                [
+                  "kejujuran",
+                  true
+                ],
+                [
+                  " yang bisa ditampung oleh selembar dokumen? Kampus mengenal pertanyaan yang sama dalam ukuran kecil,",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "konflik-geopolitik",
+              "href": "/d/2026-12-24-konflik-geopolitik/khutbah",
+              "title": [
+                [
+                  "Satu Nyawa Seharga Seluruh Manusia",
+                  false
+                ]
+              ],
+              "detail": "Konflik & Geopolitik, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Dan hadits ini, kalau kita ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  ", tidak selalu menempatkan kita di pihak yang lemah. Di kantor mungkin kita bawahan. Tetapi di rumah, di hadapan anak kita, kitalah yang",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "home",
+              "object": "patologi-sosial-digital",
+              "href": "/d/2026-12-24-patologi-sosial-digital/home",
+              "title": [
+                [
+                  "Belajar Mengenali Janji yang Palsu",
+                  false
+                ]
+              ],
+              "detail": "Patologi Sosial Digital, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Jika anak menjawab \"takut dibilang cupu\": \"Itu alasan yang ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  ". Mau coba bikin satu kalimat menolak yang tetap terdengar santai?\" Latih bergantian, misalnya: \"Nggak",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "genz",
+              "object": "patologi-sosial-digital",
+              "href": "/m/2026-12-24-patologi-sosial-digital",
+              "title": [
+                [
+                  "Siapa Membayar Harga Sebuah Kebohongan",
+                  false
+                ]
+              ],
+              "detail": "Patologi Sosial Digital, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "… ",
+                  false
+                ],
+                [
+                  "tidak cermat bisa menempatkan orang yang keliru dengan ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  " di tempat yang sama dengan orang yang menipu dengan sengaja. Pertanyaan yang muncul: siapa yang menetapkan",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "kajian",
+              "object": "pekerja-pertanian-rakyat",
+              "href": "/d/2026-12-24-pekerja-pertanian-rakyat/kajian",
+              "title": [
+                [
+                  "Dapur, Batik, dan Tetangga yang Menunggu",
+                  false
+                ]
+              ],
+              "detail": "Pekerja & Pertanian Rakyat, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Kalau kita yang membeli, hargai penjual yang ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  ". Jangan dijadikan senjata untuk menawar habis-habisan. Poin 3: Tetangga yang sedang menunggu perlu kita temani Kabar",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "kajian",
+              "object": "ekonomi-bisnis",
+              "href": "/d/2026-12-24-ekonomi-bisnis/kajian",
+              "title": [
+                [
+                  "Menakar Dapur Tanpa Rasa Malu",
+                  false
+                ]
+              ],
+              "detail": "Ekonomi & Bisnis, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Sebelum mulai, coba kita ",
+                  false
+                ],
+                [
+                  "jujur-jujuran",
+                  true
+                ],
+                [
+                  " dulu. Siapa yang pekan ini ke pasar, tanya harga cabai, lalu pura-pura cuma lihat-lihat? Tenang, kita semua pernah begitu. Kadang",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "hukum-keadilan",
+              "href": "/d/2026-12-24-hukum-keadilan/khutbah",
+              "title": [
+                [
+                  "Mengembalikan Amanat kepada yang Berhak",
+                  false
+                ]
+              ],
+              "detail": "Hukum & Keadilan, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Amanat yang paling ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  " adalah amanat yang kita tunaikan ketika tidak seorang pun bisa menagihnya. Hadirin, ada juga orang yang sudah telanjur menyia-nyiakan titipan.",
+                  false
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "meant": null,
+      "missing": null,
+      "kitabFirst": false,
+      "partial": false
+    },
+    "video": {
+      "youtubeId": "IdojE6VOaMk",
+      "shape": "vertical"
+    }
+  }
+}
