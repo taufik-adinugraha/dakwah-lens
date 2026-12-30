@@ -129,8 +129,11 @@ describe("the palette", () => {
     // a tile of clear glass (--fill-tile): 15 % white at its very edge, 6 % in the middle, 10 % at its foot; where
     // words stand in it, from a third of its height on, never more than 10 %
     expect(globals).toContain("--fill-tile: linear-gradient(rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.06) 60%, rgb(255 255 255 / 0.1));");
+    // … and in the morning, whose sky is the lightest, no lighter there than the sky itself
+    expect(globals).toMatch(/\[data-cahaya="pagi"\] \{\s*--fill-tile: linear-gradient\(rgb\(255 255 255 \/ 0\.12\), rgb\(28 34 102 \/ 0\.14\) 34%, rgb\(28 34 102 \/ 0\.04\)\);\s*\}/);
+    const glass = light === "pagi" ? 0 : 0.1;
     const grounds: Record<string, Colour> = {
-      top, foot, tile: lay(WHITE, foot, 0.1), tileTop: lay(WHITE, top, 0.1),
+      top, foot, tile: lay(WHITE, foot, glass), tileTop: lay(WHITE, top, glass),
       paper: p["sky-paper"], deep: p["sky-paper-deep"], panel: p["sky-panel"],
     };
     const texts = { ink: WHITE, muted: p["sky-ink-muted"], soft: p["sky-ink-soft"], good: onSky["color-good"], action: onSky["color-forest"], notice: onSky["color-notice"] };

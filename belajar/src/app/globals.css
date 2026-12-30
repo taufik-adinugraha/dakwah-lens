@@ -134,6 +134,11 @@
   --fill-case: none;
   color-scheme: dark;
 }
+/* The morning's sky is the lightest of the four: glass laid on it is a little darker than the sky, never lighter
+   where words stand in it. */
+[data-cahaya="pagi"] {
+  --fill-tile: linear-gradient(rgb(255 255 255 / 0.12), rgb(28 34 102 / 0.14) 34%, rgb(28 34 102 / 0.04));
+}
 
 /* The same names on a white ground. */
 @utility on-white {
