@@ -71,7 +71,12 @@
   color: #5b3d17;
 }
 /* longer than the book is high: it runs on below the edge of the page, and "Baca utuh" makes the book longer */
-.potong .isi.arab {
+.potong .isi.arab,
+.tinggi .isi.arab {
+  justify-content: flex-start;
+}
+/* a passage higher than the screen: both pages begin at their top, or one of them would look empty */
+.tinggi .isi .arti {
   justify-content: flex-start;
 }
 .potong .isi.arab .ar {

@@ -51,7 +51,7 @@ export function lembaran(W, { awal, buku, lembar }) {
       },
       n = ar.textContent.length;
     awal.style.removeProperty("--perlu");
-    a.classList.remove("potong");
+    a.classList.remove("potong", "tinggi");
     [k, r].forEach((e) => {
       e.classList.remove("muat-a", "muat-t");
       ["--f", "--ma", "--mt"].forEach((v) => e.style.removeProperty(v));
@@ -64,6 +64,7 @@ export function lembaran(W, { awal, buku, lembar }) {
     if (L.semua) {
       potong(!utuh && a.offsetHeight > Math.max(700, S.H * 1.05));
       if (a.classList.contains("potong")) muat(k, r, ar, p);
+      else a.classList.toggle("tinggi", a.offsetHeight > S.H * 0.9);
       return;
     }
     if (hp()) {
@@ -118,6 +119,7 @@ export function lembaran(W, { awal, buku, lembar }) {
       F(27, 19);
       perlu = H0 + Math.ceil(lebih()) + 6;
     }
+    a.classList.toggle("tinggi", perlu > S.H * 0.9);
     awal.style.setProperty("--perlu", perlu + "px");
   }
   /* which of the two pages has all of its text on it: that one doesn't fade */

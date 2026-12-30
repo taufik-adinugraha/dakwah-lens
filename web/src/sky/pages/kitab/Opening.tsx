@@ -71,6 +71,7 @@ export function Opening({
         id={`ruj-${n}`}
         book={book}
         wholeAt={`/kitab?buka=${p.key}${query ? `&q=${encodeURIComponent(query)}` : ""}`}
+        whole={whole}
       >
         {p.key &&
           (signedIn ? (
@@ -102,6 +103,7 @@ export function PassagePages({
   id,
   book,
   wholeAt,
+  whole = false,
   children,
 }: {
   passage: Passage;
@@ -110,6 +112,8 @@ export function PassagePages({
   book: string;
   /** Where a passage of which only the beginning is here is read to its end. */
   wholeAt: string;
+  /** All of it is open: what its translation is stands above the Arabic, with the way down to it. */
+  whole?: boolean;
   children: ReactNode;
 }) {
   const t = useTranslations("KitabBook");
@@ -119,6 +123,9 @@ export function PassagePages({
   return (
     <>
       <div className="hal kanan">
+        {whole && p.translation && p.language === "en" && locale !== "en" && (
+          <p className="ke-arti">{t.rich("english_below", { a: (words) => <a href={`#${id}`}>{words}</a> })}</p>
+        )}
         <div className={p.arabic.length > 420 ? "isi arab panjang" : "isi arab"}>
           <ArabicText>{p.arabic}</ArabicText>
         </div>

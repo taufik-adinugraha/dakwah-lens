@@ -73,9 +73,17 @@ export function start(W) {
   }
   const dari = () => Math.min(H.length, Math.max(1, +(/^#hasil-(\d+)$/.exec(location.hash) || [])[1] || 1)) - 1;
 
+  /* on a phone the opening ends above the bottom bar, its arrows with it, also under a title of two lines */
+  const bar = $(".bagian"),
+    muatkan = () => {
+      const ruang = S.H - (bar ? bar.offsetHeight : 0) - 70 - S.posisi(buku).y;
+      hp() ? awal.style.setProperty("--muat", ruang + "px") : awal.style.removeProperty("--muat");
+    };
+
   buku.classList.add("jalan");
   if (H.length) {
     H.forEach((a, k) => (a.hidden = k !== dari()));
+    muatkan();
     L.ukur(H[dari()]);
     maju.hidden = mundur.hidden = H.length < 2;
     tandai(dari());
@@ -181,7 +189,11 @@ export function start(W) {
       W.atEnd(() => CSS.highlights.delete("kitab-kata"));
     }
     let lebar = S.W;
-    const lagi = () => !L.berbalik() && H.filter((a) => !a.hidden).forEach(L.ukur);
+    const lagi = () => {
+      if (L.berbalik()) return;
+      muatkan();
+      H.filter((a) => !a.hidden).forEach(L.ukur);
+    };
     S.saatUkur(() => {
       if (lebar === S.W) return;
       lebar = S.W;
@@ -222,7 +234,7 @@ export function start(W) {
         s = el("span");
       n.textContent = b.dataset.j || "";
       s.textContent = $("#tentang-" + b.dataset.k)?.textContent || "";
-      ir.replaceChildren(nm(k) + " ", n, s);
+      ir.replaceChildren(nm(k) + " ", n, " ", s);
       ir.classList.add("ada");
     };
     kotak.forEach((k) => {
