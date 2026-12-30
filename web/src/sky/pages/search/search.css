@@ -1,0 +1,265 @@
+/* Cari: one field, and under it what was found, kind by kind. Each kind is one object in the sky and a few lines beside it. */
+:where([data-halaman="search"]) {
+  #awal {
+    height: auto;
+    min-height: 100svh;
+    padding-top: calc(var(--atas) + clamp(34px, 7svh, 84px));
+    padding-bottom: clamp(150px, 26svh, 230px);
+    text-align: center;
+  }
+  h1 {
+    text-shadow: var(--teduh);
+  }
+  /* without scripts, and before they run: results stand in the deep sky, as they do with it */
+  &[data-ruang]:not(.siap):has(.temuan) body {
+    background: linear-gradient(var(--l-atas), #0a1c4c 90svh, #060f30 60%, #12356f calc(100% - 90svh), #0a2350);
+  }
+
+  /* ---------- the field ---------- */
+  form {
+    position: relative;
+    width: min(620px, 100%);
+    margin: clamp(14px, 3svh, 30px) auto 0;
+  }
+  input {
+    display: block;
+    width: 100%;
+    height: 66px;
+    padding: 0 60px 0 8px;
+    font-family: var(--judul);
+    font-size: clamp(24px, 2.3vw, 32px);
+    color: var(--tubuh);
+    caret-color: #ffd257;
+    background: none;
+    border: 0;
+    border-bottom: 2.4px solid var(--h);
+    border-radius: 0;
+    filter: drop-shadow(0 3px 5px color-mix(in srgb, var(--h) 60%, transparent));
+    appearance: none;
+  }
+  form input:focus {
+    border-bottom-width: 3.6px;
+    outline: none;
+  }
+  input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .mengetik::after {
+    display: none;
+  }
+  form button {
+    position: absolute;
+    right: 0;
+    top: 9px;
+    width: 48px;
+    height: 48px;
+    color: var(--h);
+  }
+  form svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+  }
+
+  /* ---------- what was found ---------- */
+  .kabar-cari {
+    max-width: 34em;
+    margin: 26px auto 0;
+    font-size: 17px;
+    text-wrap: balance;
+  }
+  .temuan {
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    gap: 0 48px;
+    max-width: 900px;
+    margin: clamp(48px, 9svh, 84px) auto 0;
+    text-align: left;
+  }
+  .kabar-cari + .temuan {
+    margin-top: 46px;
+  }
+  .benda {
+    justify-self: center;
+  }
+  .benda img {
+    width: 132px;
+    height: auto;
+  }
+  .benda[data-b="bahan"] img {
+    height: 132px;
+    object-fit: contain;
+  }
+  .benda[data-b="doa"] img {
+    width: 84px;
+  }
+  .benda[data-b="video"] img {
+    width: 96px;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .benda[data-b="atlas"] img {
+    width: 126px;
+  }
+  .benda[data-b="halaman"] img {
+    width: 92px;
+  }
+  .temuan h2 {
+    font-size: clamp(22px, 2vw, 27px);
+    line-height: 1.3;
+  }
+  .temuan ul {
+    margin-top: 14px;
+  }
+  .temuan li + li {
+    margin-top: 24px;
+  }
+  .temuan li a {
+    display: block;
+    text-decoration: none;
+  }
+  .temuan li b {
+    display: block;
+    font-family: var(--judul);
+    font-weight: var(--wj);
+    font-size: 21px;
+    line-height: 1.35;
+    text-wrap: pretty;
+  }
+  .temuan li a:is(:hover, :focus-visible) b {
+    text-decoration: underline 1.6px;
+    text-underline-offset: 0.2em;
+  }
+  .temuan li small {
+    display: block;
+    margin-top: 2px;
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--h2);
+  }
+  .temuan li a > span:not(.ar) {
+    display: block;
+    margin-top: 4px;
+    font-size: 16px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .temuan li .ar {
+    float: right;
+    margin-left: 24px;
+    font-size: 30px;
+    line-height: 1.7;
+  }
+  mark {
+    background: none;
+    color: var(--h);
+    font-weight: var(--wk);
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.24em;
+  }
+  .semua-h {
+    margin-top: 22px;
+  }
+  .semua-h a {
+    display: inline-block;
+    padding: 9px 0;
+    font-weight: var(--wk);
+  }
+  .ke-kitab {
+    margin-top: 26px;
+  }
+  .ke-kitab .tombol {
+    max-width: 100%;
+    height: auto;
+    padding-block: 11px;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- the kinds themselves ---------- */
+  .pintu {
+    --tinggi: clamp(100px, 18svh, 140px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 34px clamp(26px, 3.6vw, 56px);
+    max-width: 1080px;
+    margin: clamp(44px, 10svh, 96px) auto 0;
+  }
+  .pintu a {
+    font-size: 17px;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .pintu a:is(:hover, :focus-visible) {
+    text-decoration: underline 1.6px;
+    text-underline-offset: 0.24em;
+  }
+  .pintu span {
+    display: grid;
+    place-items: center;
+    height: var(--tinggi);
+    margin-bottom: 14px;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .pintu a:is(:hover, :focus-visible) span {
+    transform: translateY(-6px);
+  }
+  .pintu :is(img, picture) {
+    width: auto;
+    height: var(--tinggi);
+    max-width: none;
+  }
+  .pintu :is([data-b="kitab"], [data-b="belajar"]) img {
+    height: calc(var(--tinggi) * 0.86);
+  }
+  .pintu [data-b="video"] img {
+    width: calc(var(--tinggi) * 0.5625);
+    object-fit: cover;
+    border-radius: 9px;
+  }
+
+  @media (max-width: 759px) {
+    #awal {
+      padding-top: calc(var(--atas) + 18px);
+    }
+    .kabar-cari {
+      font-size: 16.5px;
+    }
+    /* the object stands beside the name of its kind, the lines have the whole width */
+    .temuan {
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 0 16px;
+      align-items: center;
+      margin-top: 52px;
+    }
+    .temuan > div:last-child {
+      display: contents;
+    }
+    .temuan > div:last-child > :not(h2) {
+      grid-column: 1 / -1;
+    }
+    .benda img,
+    .benda[data-b] img {
+      width: auto;
+      height: 58px;
+      max-width: 72px;
+    }
+    .temuan li b {
+      font-size: 20px;
+    }
+    .pintu {
+      --tinggi: 96px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+      gap: 34px 12px;
+      margin-top: 52px;
+    }
+  }
+}

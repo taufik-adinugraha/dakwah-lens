@@ -2,13 +2,23 @@
  "page": "khutbah-kultum",
  "path": "/khutbah-kultum",
  "props": {
-  "kind": "khutbah",
+  "scroll": "khutbah",
   "week": null,
   "pinned": false,
   "scripts": {
    "khutbah": [],
    "kultum": []
   },
-  "others": []
+  "others": [],
+  "shown": {
+   "asked": {
+    "kind": "khutbah",
+    "week": null,
+    "theme": null,
+    "query": ""
+   },
+   "shelf": null
+  },
+  "themes": []
  }
 }

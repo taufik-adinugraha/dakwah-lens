@@ -19,17 +19,25 @@
  * national editions). One exception: an occasion edition saved more
  * than `BRIEFING_LISTED_DAYS` ahead of its event stays listed until the
  * event day (`headline_stats.gregorian_date`, WIB) — it is not stale yet.
+ *
+ * The library (/khutbah-kultum: every kind of material, with a search of its
+ * own) has a constant for itself, so it alone could keep older texts:
+ * `LIBRARY_LISTED_DAYS`. Until the operator decides otherwise it is the same.
  */
 import { sql } from "drizzle-orm";
 
 export const BRIEFING_LISTED_DAYS = 10;
 
+/** How long the library lists a text; never less than the rest of the site. */
+export const LIBRARY_LISTED_DAYS = BRIEFING_LISTED_DAYS;
+
 /** SQL predicate: this briefings row is still listed. `alias` qualifies
- *  the columns when the query aliases the table (`FROM briefings i`). */
-export function briefingListedSql(alias?: string) {
+ *  the columns when the query aliases the table (`FROM briefings i`).
+ *  `days`: only the library passes its own. */
+export function briefingListedSql(alias?: string, days: number = BRIEFING_LISTED_DAYS) {
   const col = (name: string) => sql.raw(alias ? `${alias}.${name}` : name);
   return sql`(
-    ${col("generated_at")} >= now() - interval '${sql.raw(String(BRIEFING_LISTED_DAYS))} days'
+    ${col("generated_at")} >= now() - interval '${sql.raw(String(days))} days'
     OR (
       ${col("occasion_slug")} IS NOT NULL
       AND CASE

@@ -2614,6 +2614,246 @@
         }
       ]
     },
+    "al-fatihah:1:meaning:1": {
+      "text": "Itu kata pertama, yaitu bismi, yang artinya dengan nama.",
+      "display": "Itu kata pertama, yaitu بِسْمِ (bismi), yang artinya “dengan nama”.",
+      "highlight": [
+        1
+      ],
+      "focus": "1:1:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/c5bdda03b1b8cea7.mp3",
+        "ms": 4362,
+        "sha256": "1d504fb54a97ac5549beb41742dc096a027be686447eb447318e155c3c478cf4"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.384,
+          "e": 0.64
+        },
+        {
+          "t": "pertama,",
+          "s": 0.688,
+          "e": 1.28
+        },
+        {
+          "t": "yaitu",
+          "s": 1.32,
+          "e": 1.68
+        },
+        {
+          "t": "بِسْمِ (bismi),",
+          "s": 1.8,
+          "e": 2.72
+        },
+        {
+          "t": "yang",
+          "s": 2.752,
+          "e": 2.88
+        },
+        {
+          "t": "artinya",
+          "s": 2.94,
+          "e": 3.44
+        },
+        {
+          "t": "dengan",
+          "s": 3.497,
+          "e": 3.84
+        },
+        {
+          "t": "nama.",
+          "s": 3.92,
+          "e": 4.32
+        }
+      ]
+    },
+    "al-fatihah:1:meaning:2": {
+      "text": "Itu kata kedua, yaitu Allohi, yang artinya Alloh.",
+      "display": "Itu kata kedua, yaitu ٱللَّهِ (Allāhi), yang artinya “Allah”.",
+      "highlight": [
+        2
+      ],
+      "focus": "1:1:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/efb47f5ef5a576a2.mp3",
+        "ms": 4676,
+        "sha256": "59e60ce2129298cb8e561016feb46f66412d6735aab7ffd6ef8cb36d72cb24fc"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "kedua,",
+          "s": 0.54,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.16,
+          "e": 1.68
+        },
+        {
+          "t": "ٱللَّهِ (Allāhi),",
+          "s": 1.893,
+          "e": 2.8
+        },
+        {
+          "t": "yang",
+          "s": 2.88,
+          "e": 3.2
+        },
+        {
+          "t": "artinya",
+          "s": 3.26,
+          "e": 3.84
+        },
+        {
+          "t": "Allah.",
+          "s": 4.0,
+          "e": 4.64
+        }
+      ]
+    },
+    "al-fatihah:1:meaning:3": {
+      "text": "Itu kata ketiga, yaitu ar-rahmani, yang artinya Yang Maha Pengasih.",
+      "display": "Itu kata ketiga, yaitu ٱلرَّحْمَٰنِ (ar-raḥmāni), yang artinya “Yang Maha Pengasih”.",
+      "highlight": [
+        3
+      ],
+      "focus": "1:1:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/1736d2d28312c8c2.mp3",
+        "ms": 6348,
+        "sha256": "b55af8660c359ccbeb2fb15d1e17b15a0521f904be7f41884f45eb2a653769f7"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.28
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.4
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.46,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.16,
+          "e": 1.68
+        },
+        {
+          "t": "ٱلرَّحْمَٰنِ (ar-raḥmāni),",
+          "s": 1.92,
+          "e": 3.36
+        },
+        {
+          "t": "yang",
+          "s": 3.472,
+          "e": 3.92
+        },
+        {
+          "t": "artinya",
+          "s": 3.98,
+          "e": 4.48
+        },
+        {
+          "t": "Yang",
+          "s": 4.624,
+          "e": 5.2
+        },
+        {
+          "t": "Maha",
+          "s": 5.24,
+          "e": 5.6
+        },
+        {
+          "t": "Pengasih.",
+          "s": 5.648,
+          "e": 6.32
+        }
+      ]
+    },
+    "al-fatihah:1:meaning:4": {
+      "text": "Itu kata keempat, yaitu ar-rahimi, yang artinya Maha Penyayang.",
+      "display": "Itu kata keempat, yaitu ٱلرَّحِيمِ (ar-raḥīmi), yang artinya “Maha Penyayang”.",
+      "highlight": [
+        4
+      ],
+      "focus": "1:1:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/c1872f23e7d497e4.mp3",
+        "ms": 5564,
+        "sha256": "a3f99cda9bf87a3d6106b06fcbb0d6dfd19bd737236d7478732753d15e6b1660"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.384,
+          "e": 0.64
+        },
+        {
+          "t": "keempat,",
+          "s": 0.72,
+          "e": 1.36
+        },
+        {
+          "t": "yaitu",
+          "s": 1.48,
+          "e": 1.92
+        },
+        {
+          "t": "ٱلرَّحِيمِ (ar-raḥīmi),",
+          "s": 2.053,
+          "e": 3.6
+        },
+        {
+          "t": "yang",
+          "s": 3.648,
+          "e": 3.84
+        },
+        {
+          "t": "artinya",
+          "s": 3.9,
+          "e": 4.32
+        },
+        {
+          "t": "Maha",
+          "s": 4.48,
+          "e": 4.88
+        },
+        {
+          "t": "Penyayang.",
+          "s": 4.94,
+          "e": 5.52
+        }
+      ]
+    },
     "al-fatihah:1:map:new": {
       "text": "Di ayat ini ada dua hal baru: مَجْرُور dan حَرْف جَرّ.",
       "display": "Di ayat ini ada dua hal baru: majrur (مَجْرُور) dan huruf jar (حَرْف جَرّ).",
@@ -3188,6 +3428,134 @@
           "t": "dahulu.",
           "s": 10.78,
           "e": 11.28
+        }
+      ]
+    },
+    "al-fatihah:1:ex:word-kind:kinds": {
+      "text": "Dalam bahasa Arab ada tiga jenis kata: اِسْم, yaitu nama benda, orang, atau sifat, فِعْل, yaitu kata kerja, dan حَرْف, yaitu kata tugas.",
+      "display": "Dalam bahasa Arab ada tiga jenis kata: isim (اِسْم), yaitu nama benda, orang, atau sifat, fi’il (فِعْل), yaitu kata kerja, dan huruf (حَرْف), yaitu kata tugas.",
+      "highlight": [],
+      "focus": null,
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/58f6129803ef804d.mp3",
+        "ms": 11076,
+        "sha256": "23198f84f7dc8c61d873352e8e2c8ea25f195109b13496970eaa8ddbc96b38a5"
+      },
+      "tokens": [
+        {
+          "t": "Dalam",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "bahasa",
+          "s": 0.3,
+          "e": 0.64
+        },
+        {
+          "t": "Arab",
+          "s": 0.704,
+          "e": 0.96
+        },
+        {
+          "t": "ada",
+          "s": 1.02,
+          "e": 1.2
+        },
+        {
+          "t": "tiga",
+          "s": 1.24,
+          "e": 1.44
+        },
+        {
+          "t": "jenis",
+          "s": 1.493,
+          "e": 1.76
+        },
+        {
+          "t": "kata:",
+          "s": 1.824,
+          "e": 2.64
+        },
+        {
+          "t": "isim (اِسْم),",
+          "s": 2.68,
+          "e": 3.12
+        },
+        {
+          "t": "yaitu",
+          "s": 3.28,
+          "e": 3.84
+        },
+        {
+          "t": "nama",
+          "s": 3.872,
+          "e": 4.0
+        },
+        {
+          "t": "benda,",
+          "s": 4.04,
+          "e": 4.72
+        },
+        {
+          "t": "orang,",
+          "s": 4.787,
+          "e": 5.2
+        },
+        {
+          "t": "atau",
+          "s": 5.248,
+          "e": 5.44
+        },
+        {
+          "t": "sifat,",
+          "s": 5.52,
+          "e": 6.56
+        },
+        {
+          "t": "fi’il (فِعْل),",
+          "s": 6.6,
+          "e": 7.04
+        },
+        {
+          "t": "yaitu",
+          "s": 7.16,
+          "e": 7.64
+        },
+        {
+          "t": "kata",
+          "s": 7.664,
+          "e": 7.76
+        },
+        {
+          "t": "kerja,",
+          "s": 7.84,
+          "e": 8.72
+        },
+        {
+          "t": "dan",
+          "s": 8.78,
+          "e": 8.96
+        },
+        {
+          "t": "huruf (حَرْف),",
+          "s": 9.04,
+          "e": 9.679
+        },
+        {
+          "t": "yaitu",
+          "s": 9.68,
+          "e": 10.08
+        },
+        {
+          "t": "kata",
+          "s": 10.16,
+          "e": 10.48
+        },
+        {
+          "t": "tugas.",
+          "s": 10.52,
+          "e": 11.04
         }
       ]
     },
@@ -7901,6 +8269,241 @@
           "t": "kedua.",
           "s": 2.14,
           "e": 2.56
+        }
+      ]
+    },
+    "al-fatihah:2:meaning:1": {
+      "text": "Itu kata pertama, yaitu al-hamdu, yang artinya segala puji.",
+      "display": "Itu kata pertama, yaitu ٱلْحَمْدُ (al-ḥamdu), yang artinya “segala puji”.",
+      "highlight": [
+        1
+      ],
+      "focus": "1:2:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/ad16ebc564024f0d.mp3",
+        "ms": 4989,
+        "sha256": "d992b84f32fb9bb7850118e5c7726b77b015988a6e4a2a80480ec962aa56b957"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "pertama,",
+          "s": 0.528,
+          "e": 1.44
+        },
+        {
+          "t": "yaitu",
+          "s": 1.48,
+          "e": 1.92
+        },
+        {
+          "t": "ٱلْحَمْدُ (al-ḥamdu),",
+          "s": 2.027,
+          "e": 3.2
+        },
+        {
+          "t": "yang",
+          "s": 3.232,
+          "e": 3.36
+        },
+        {
+          "t": "artinya",
+          "s": 3.42,
+          "e": 3.84
+        },
+        {
+          "t": "segala",
+          "s": 3.92,
+          "e": 4.32
+        },
+        {
+          "t": "puji.",
+          "s": 4.427,
+          "e": 4.96
+        }
+      ]
+    },
+    "al-fatihah:2:meaning:2": {
+      "text": "Itu kata kedua, yaitu lillahi, yang artinya bagi Alloh.",
+      "display": "Itu kata kedua, yaitu لِلَّهِ (lillāhi), yang artinya “bagi Allah”.",
+      "highlight": [
+        2
+      ],
+      "focus": "1:2:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/7c1bca5e0cc03647.mp3",
+        "ms": 5251,
+        "sha256": "c18a5dc760d9cb78e4d5a7491e2fd708a05aa3b22d623f1c508508a35a7f14af"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "kedua,",
+          "s": 0.52,
+          "e": 1.12
+        },
+        {
+          "t": "yaitu",
+          "s": 1.16,
+          "e": 1.6
+        },
+        {
+          "t": "لِلَّهِ (lillāhi),",
+          "s": 1.8,
+          "e": 2.8
+        },
+        {
+          "t": "yang",
+          "s": 2.896,
+          "e": 3.28
+        },
+        {
+          "t": "artinya",
+          "s": 3.34,
+          "e": 3.84
+        },
+        {
+          "t": "bagi",
+          "s": 4.0,
+          "e": 4.64
+        },
+        {
+          "t": "Allah.",
+          "s": 4.747,
+          "e": 5.2
+        }
+      ]
+    },
+    "al-fatihah:2:meaning:3": {
+      "text": "Itu kata ketiga, yaitu rabbi, yang artinya Tuhan.",
+      "display": "Itu kata ketiga, yaitu رَبِّ (rabbi), yang artinya “Tuhan”.",
+      "highlight": [
+        3
+      ],
+      "focus": "1:2:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/c0fce070e713011c.mp3",
+        "ms": 3709,
+        "sha256": "2cf43c7db910aef5e318bcd297b0eb7ce2a2cc732c0b8c098f7924921227649d"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.52,
+          "e": 1.12
+        },
+        {
+          "t": "yaitu",
+          "s": 1.2,
+          "e": 1.6
+        },
+        {
+          "t": "رَبِّ (rabbi),",
+          "s": 1.68,
+          "e": 2.16
+        },
+        {
+          "t": "yang",
+          "s": 2.224,
+          "e": 2.48
+        },
+        {
+          "t": "artinya",
+          "s": 2.52,
+          "e": 2.96
+        },
+        {
+          "t": "Tuhan.",
+          "s": 3.067,
+          "e": 3.68
+        }
+      ]
+    },
+    "al-fatihah:2:meaning:4": {
+      "text": "Itu kata keempat, yaitu al-'alamina, yang artinya seluruh alam.",
+      "display": "Itu kata keempat, yaitu ٱلْعَٰلَمِينَ (al-‘ālamīna), yang artinya “seluruh alam”.",
+      "highlight": [
+        4
+      ],
+      "focus": "1:2:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/21b5d2e3c43926c8.mp3",
+        "ms": 5068,
+        "sha256": "694af486253651d1efd53c13dafb692b7bb695af8989fdaa5355ee285b10c00a"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "keempat,",
+          "s": 0.507,
+          "e": 1.12
+        },
+        {
+          "t": "yaitu",
+          "s": 1.16,
+          "e": 1.52
+        },
+        {
+          "t": "ٱلْعَٰلَمِينَ (al-‘ālamīna),",
+          "s": 1.627,
+          "e": 2.88
+        },
+        {
+          "t": "yang",
+          "s": 2.976,
+          "e": 3.36
+        },
+        {
+          "t": "artinya",
+          "s": 3.42,
+          "e": 3.92
+        },
+        {
+          "t": "seluruh",
+          "s": 4.02,
+          "e": 4.48
+        },
+        {
+          "t": "alam.",
+          "s": 4.587,
+          "e": 5.04
         }
       ]
     },
@@ -14122,6 +14725,131 @@
         }
       ]
     },
+    "al-fatihah:3:meaning:1": {
+      "text": "Itu kata pertama, yaitu ar-rahmani, yang artinya Yang Maha Pengasih.",
+      "display": "Itu kata pertama, yaitu ٱلرَّحْمَٰنِ (ar-raḥmāni), yang artinya “Yang Maha Pengasih”.",
+      "highlight": [
+        1
+      ],
+      "focus": "1:3:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/e95140d4f0cf20e4.mp3",
+        "ms": 6113,
+        "sha256": "c2b925f408d9c83b13eaa8da209d2edfd5f6d00bdac8a90ca6212de21d47502a"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "pertama,",
+          "s": 0.528,
+          "e": 1.32
+        },
+        {
+          "t": "yaitu",
+          "s": 1.46,
+          "e": 1.92
+        },
+        {
+          "t": "ٱلرَّحْمَٰنِ (ar-raḥmāni),",
+          "s": 2.0,
+          "e": 2.96
+        },
+        {
+          "t": "yang",
+          "s": 3.088,
+          "e": 3.6
+        },
+        {
+          "t": "artinya",
+          "s": 3.66,
+          "e": 4.16
+        },
+        {
+          "t": "Yang",
+          "s": 4.32,
+          "e": 4.96
+        },
+        {
+          "t": "Maha",
+          "s": 5.04,
+          "e": 5.36
+        },
+        {
+          "t": "Pengasih.",
+          "s": 5.408,
+          "e": 6.08
+        }
+      ]
+    },
+    "al-fatihah:3:meaning:2": {
+      "text": "Itu kata kedua, yaitu ar-rahimi, yang artinya Maha Penyayang.",
+      "display": "Itu kata kedua, yaitu ٱلرَّحِيمِ (ar-raḥīmi), yang artinya “Maha Penyayang”.",
+      "highlight": [
+        2
+      ],
+      "focus": "1:3:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/731309828f0fcfe4.mp3",
+        "ms": 5329,
+        "sha256": "0486309dcda9cf9989095a9f142d3a4e34a6d0e1c576396a5ee72b8603636f1b"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "kedua,",
+          "s": 0.54,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.12,
+          "e": 1.6
+        },
+        {
+          "t": "ٱلرَّحِيمِ (ar-raḥīmi),",
+          "s": 1.787,
+          "e": 2.96
+        },
+        {
+          "t": "yang",
+          "s": 3.056,
+          "e": 3.44
+        },
+        {
+          "t": "artinya",
+          "s": 3.5,
+          "e": 3.92
+        },
+        {
+          "t": "Maha",
+          "s": 4.16,
+          "e": 4.64
+        },
+        {
+          "t": "Penyayang.",
+          "s": 4.68,
+          "e": 5.28
+        }
+      ]
+    },
     "al-fatihah:3:map:new": {
       "text": "Di ayat ini ada dua hal baru: alif lam dan نَعْت.",
       "display": "Di ayat ini ada dua hal baru: alif lam (ال) dan na’t (نَعْت).",
@@ -17604,6 +18332,171 @@
           "t": "keempat.",
           "s": 2.293,
           "e": 2.8
+        }
+      ]
+    },
+    "al-fatihah:4:meaning:1": {
+      "text": "Itu kata pertama, yaitu maliki, yang artinya Pemilik.",
+      "display": "Itu kata pertama, yaitu مَٰلِكِ (māliki), yang artinya “Pemilik”.",
+      "highlight": [
+        1
+      ],
+      "focus": "1:4:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/76a3fab7603e0669.mp3",
+        "ms": 3971,
+        "sha256": "68c0b4e4c21fba0576413f34a53823a2fdc6ff6cc6ee2c27f89e8c74d7f2f352"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.56
+        },
+        {
+          "t": "pertama,",
+          "s": 0.608,
+          "e": 1.36
+        },
+        {
+          "t": "yaitu",
+          "s": 1.4,
+          "e": 1.76
+        },
+        {
+          "t": "مَٰلِكِ (māliki),",
+          "s": 1.84,
+          "e": 2.48
+        },
+        {
+          "t": "yang",
+          "s": 2.544,
+          "e": 2.8
+        },
+        {
+          "t": "artinya",
+          "s": 2.86,
+          "e": 3.2
+        },
+        {
+          "t": "Pemilik.",
+          "s": 3.24,
+          "e": 3.92
+        }
+      ]
+    },
+    "al-fatihah:4:meaning:2": {
+      "text": "Itu kata kedua, yaitu yaumi, yang artinya hari.",
+      "display": "Itu kata kedua, yaitu يَوْمِ (yaumi), yang artinya “hari”.",
+      "highlight": [
+        2
+      ],
+      "focus": "1:4:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/868ed752a227340b.mp3",
+        "ms": 4127,
+        "sha256": "649b45896b9871016b218177f06d204662b32dba5c580e86a1f542c1e38e0456"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "kedua,",
+          "s": 0.54,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.12,
+          "e": 1.52
+        },
+        {
+          "t": "يَوْمِ (yaumi),",
+          "s": 1.707,
+          "e": 2.48
+        },
+        {
+          "t": "yang",
+          "s": 2.544,
+          "e": 2.8
+        },
+        {
+          "t": "artinya",
+          "s": 2.86,
+          "e": 3.36
+        },
+        {
+          "t": "hari.",
+          "s": 3.488,
+          "e": 4.08
+        }
+      ]
+    },
+    "al-fatihah:4:meaning:3": {
+      "text": "Itu kata ketiga, yaitu ad-dini, yang artinya pembalasan.",
+      "display": "Itu kata ketiga, yaitu ٱلدِّينِ (ad-dīni), yang artinya “pembalasan”.",
+      "highlight": [
+        3
+      ],
+      "focus": "1:4:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/ba1891a1ca4fcdf9.mp3",
+        "ms": 4833,
+        "sha256": "24f1dced82fc4581f0526f41afe1f9c515ac5254f65ffb2ced0edc93c4d4b15a"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.52,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.2,
+          "e": 1.68
+        },
+        {
+          "t": "ٱلدِّينِ (ad-dīni),",
+          "s": 1.813,
+          "e": 3.12
+        },
+        {
+          "t": "yang",
+          "s": 3.152,
+          "e": 3.28
+        },
+        {
+          "t": "artinya",
+          "s": 3.34,
+          "e": 3.76
+        },
+        {
+          "t": "pembalasan.",
+          "s": 3.84,
+          "e": 4.8
         }
       ]
     },
@@ -21355,6 +22248,266 @@
           "t": "kelima.",
           "s": 2.2,
           "e": 2.72
+        }
+      ]
+    },
+    "al-fatihah:5:meaning:1": {
+      "text": "Itu kata pertama, yaitu iyyaka, yang artinya hanya kepada Engkau.",
+      "display": "Itu kata pertama, yaitu إِيَّاكَ (iyyāka), yang artinya “hanya kepada Engkau”.",
+      "highlight": [
+        1
+      ],
+      "focus": "1:5:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/c41be48262f92bd2.mp3",
+        "ms": 5486,
+        "sha256": "5a17b4244506cebcca4510f6ab11b2762c570d7cdbe60a31b773e6baeb36cc77"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.16
+        },
+        {
+          "t": "kata",
+          "s": 0.208,
+          "e": 0.4
+        },
+        {
+          "t": "pertama,",
+          "s": 0.464,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.08,
+          "e": 1.44
+        },
+        {
+          "t": "إِيَّاكَ (iyyāka),",
+          "s": 1.6,
+          "e": 2.48
+        },
+        {
+          "t": "yang",
+          "s": 2.72,
+          "e": 3.056
+        },
+        {
+          "t": "artinya",
+          "s": 3.088,
+          "e": 3.76
+        },
+        {
+          "t": "hanya",
+          "s": 3.88,
+          "e": 4.48
+        },
+        {
+          "t": "kepada",
+          "s": 4.549,
+          "e": 4.96
+        },
+        {
+          "t": "Engkau.",
+          "s": 5.0,
+          "e": 5.44
+        }
+      ]
+    },
+    "al-fatihah:5:meaning:2": {
+      "text": "Itu kata kedua, yaitu na'budu, yang artinya kami menyembah.",
+      "display": "Itu kata kedua, yaitu نَعْبُدُ (na‘budu), yang artinya “kami menyembah”.",
+      "highlight": [
+        2
+      ],
+      "focus": "1:5:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/b9844ae5499515a7.mp3",
+        "ms": 4833,
+        "sha256": "2cc801b50ffab952a2fdc2c3ce8486a525fcee54d59822d9f4b225a2bad6d63c"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.4
+        },
+        {
+          "t": "kata",
+          "s": 0.432,
+          "e": 0.56
+        },
+        {
+          "t": "kedua,",
+          "s": 0.62,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.24,
+          "e": 1.6
+        },
+        {
+          "t": "نَعْبُدُ (na‘budu),",
+          "s": 1.76,
+          "e": 2.84
+        },
+        {
+          "t": "yang",
+          "s": 2.896,
+          "e": 3.12
+        },
+        {
+          "t": "artinya",
+          "s": 3.18,
+          "e": 3.6
+        },
+        {
+          "t": "kami",
+          "s": 3.712,
+          "e": 4.16
+        },
+        {
+          "t": "menyembah.",
+          "s": 4.208,
+          "e": 4.8
+        }
+      ]
+    },
+    "al-fatihah:5:meaning:3": {
+      "text": "Itu kata ketiga, yaitu wa iyyaka, yang artinya dan hanya kepada Engkau.",
+      "display": "Itu kata ketiga, yaitu وَإِيَّاكَ (wa iyyāka), yang artinya “dan hanya kepada Engkau”.",
+      "highlight": [
+        3
+      ],
+      "focus": "1:5:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/7f21e1586a23db7d.mp3",
+        "ms": 5956,
+        "sha256": "e1cbbd939c774282e486d1fb2cac7823c1075e91ef2c909c1d500acb522197e2"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.16
+        },
+        {
+          "t": "kata",
+          "s": 0.208,
+          "e": 0.4
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.44,
+          "e": 1.12
+        },
+        {
+          "t": "yaitu",
+          "s": 1.16,
+          "e": 1.52
+        },
+        {
+          "t": "وَإِيَّاكَ (wa iyyāka),",
+          "s": 1.653,
+          "e": 2.64
+        },
+        {
+          "t": "yang",
+          "s": 2.752,
+          "e": 3.2
+        },
+        {
+          "t": "artinya",
+          "s": 3.26,
+          "e": 3.76
+        },
+        {
+          "t": "dan",
+          "s": 3.96,
+          "e": 4.56
+        },
+        {
+          "t": "hanya",
+          "s": 4.64,
+          "e": 5.04
+        },
+        {
+          "t": "kepada",
+          "s": 5.097,
+          "e": 5.44
+        },
+        {
+          "t": "Engkau.",
+          "s": 5.5,
+          "e": 5.92
+        }
+      ]
+    },
+    "al-fatihah:5:meaning:4": {
+      "text": "Itu kata keempat, yaitu nasta'inu, yang artinya kami mohon pertolongan.",
+      "display": "Itu kata keempat, yaitu نَسْتَعِينُ (nasta‘īnu), yang artinya “kami mohon pertolongan”.",
+      "highlight": [
+        4
+      ],
+      "focus": "1:5:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/4d52911aca342c1a.mp3",
+        "ms": 5407,
+        "sha256": "1fe8503a758c00a32019f85411c16f4fe35262c637d0864f5a4643afcf0b5e48"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.28
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.4
+        },
+        {
+          "t": "keempat,",
+          "s": 0.453,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.12,
+          "e": 1.44
+        },
+        {
+          "t": "نَسْتَعِينُ (nasta‘īnu),",
+          "s": 1.52,
+          "e": 2.48
+        },
+        {
+          "t": "yang",
+          "s": 2.56,
+          "e": 2.88
+        },
+        {
+          "t": "artinya",
+          "s": 2.92,
+          "e": 3.36
+        },
+        {
+          "t": "kami",
+          "s": 3.52,
+          "e": 4.16
+        },
+        {
+          "t": "mohon",
+          "s": 4.24,
+          "e": 4.56
+        },
+        {
+          "t": "pertolongan.",
+          "s": 4.624,
+          "e": 5.36
         }
       ]
     },
@@ -26708,6 +27861,161 @@
           "t": "keenam.",
           "s": 2.304,
           "e": 2.8
+        }
+      ]
+    },
+    "al-fatihah:6:meaning:1": {
+      "text": "Itu kata pertama, yaitu ihdina, yang artinya tunjukilah kami.",
+      "display": "Itu kata pertama, yaitu ٱهْدِنَا (ihdinā), yang artinya “tunjukilah kami”.",
+      "highlight": [
+        1
+      ],
+      "focus": "1:6:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/b4d5348345ba7d1b.mp3",
+        "ms": 5329,
+        "sha256": "eb8ec6d5712b0c5d90c1e8c61bc29ac58651429c90579202672c1dfc8b1c4392"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "pertama,",
+          "s": 0.528,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.12,
+          "e": 1.6
+        },
+        {
+          "t": "ٱهْدِنَا (ihdinā),",
+          "s": 1.76,
+          "e": 2.48
+        },
+        {
+          "t": "yang",
+          "s": 2.608,
+          "e": 3.12
+        },
+        {
+          "t": "artinya",
+          "s": 3.2,
+          "e": 3.76
+        },
+        {
+          "t": "tunjukilah",
+          "s": 3.9,
+          "e": 4.8
+        },
+        {
+          "t": "kami.",
+          "s": 4.88,
+          "e": 5.28
+        }
+      ]
+    },
+    "al-fatihah:6:meaning:2": {
+      "text": "Itu kata kedua, yang artinya jalan.",
+      "display": "Itu kata kedua, yaitu ٱلصِّرَٰطَ (aṣ-ṣirāṭa), yang artinya “jalan”.",
+      "highlight": [
+        2
+      ],
+      "focus": "1:6:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/69eedb508c858167.mp3",
+        "ms": 2926,
+        "sha256": "26373ef127d325c933be85039c271f42353231dd3b5a93cbff2d49a8b1475a3a"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "kedua, yaitu ٱلصِّرَٰطَ (aṣ-ṣirāṭa),",
+          "s": 0.54,
+          "e": 0.96
+        },
+        {
+          "t": "yang",
+          "s": 1.056,
+          "e": 1.44
+        },
+        {
+          "t": "artinya",
+          "s": 1.5,
+          "e": 2.0
+        },
+        {
+          "t": "jalan.",
+          "s": 2.2,
+          "e": 2.88
+        }
+      ]
+    },
+    "al-fatihah:6:meaning:3": {
+      "text": "Itu kata ketiga, yang artinya yang lurus.",
+      "display": "Itu kata ketiga, yaitu ٱلْمُسْتَقِيمَ (al-mustaqīma), yang artinya “yang lurus”.",
+      "highlight": [
+        3
+      ],
+      "focus": "1:6:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/d6676fe95ea7890c.mp3",
+        "ms": 3004,
+        "sha256": "84b5530bc3dea0952043247a52e21e8fda3aba36cd3ca67f1ed7b2b88e0ba6da"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "ketiga, yaitu ٱلْمُسْتَقِيمَ (al-mustaqīma),",
+          "s": 0.54,
+          "e": 1.04
+        },
+        {
+          "t": "yang",
+          "s": 1.12,
+          "e": 1.44
+        },
+        {
+          "t": "artinya",
+          "s": 1.52,
+          "e": 2.0
+        },
+        {
+          "t": "yang",
+          "s": 2.064,
+          "e": 2.32
+        },
+        {
+          "t": "lurus.",
+          "s": 2.38,
+          "e": 2.96
         }
       ]
     },
@@ -32237,6 +33545,516 @@
           "t": "ketujuh.",
           "s": 2.3,
           "e": 2.8
+        }
+      ]
+    },
+    "al-fatihah:7:meaning:1": {
+      "text": "Itu kata pertama, yang artinya jalan.",
+      "display": "Itu kata pertama, yaitu صِرَٰطَ (ṣirāṭa), yang artinya “jalan”.",
+      "highlight": [
+        1
+      ],
+      "focus": "1:7:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/7eac70bb204ab991.mp3",
+        "ms": 2926,
+        "sha256": "399cfb295787b8beabfef4a636997845f3ffed48687a78c39d6383b9af169b11"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.56
+        },
+        {
+          "t": "pertama, yaitu صِرَٰطَ (ṣirāṭa),",
+          "s": 0.608,
+          "e": 1.52
+        },
+        {
+          "t": "yang",
+          "s": 1.552,
+          "e": 1.68
+        },
+        {
+          "t": "artinya",
+          "s": 1.74,
+          "e": 2.16
+        },
+        {
+          "t": "jalan.",
+          "s": 2.32,
+          "e": 2.88
+        }
+      ]
+    },
+    "al-fatihah:7:meaning:2": {
+      "text": "Itu kata kedua, yaitu alladzina, yang artinya orang-orang yang.",
+      "display": "Itu kata kedua, yaitu ٱلَّذِينَ (allażīna), yang artinya “orang-orang yang”.",
+      "highlight": [
+        2
+      ],
+      "focus": "1:7:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/73822c73bf9d0816.mp3",
+        "ms": 5721,
+        "sha256": "64434af818555b50940b3744b5c21be6e990fe221c6c1a30aa747df0bb0d163c"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "kedua,",
+          "s": 0.54,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.12,
+          "e": 1.6
+        },
+        {
+          "t": "ٱلَّذِينَ (allażīna),",
+          "s": 1.72,
+          "e": 2.8
+        },
+        {
+          "t": "yang",
+          "s": 2.944,
+          "e": 3.52
+        },
+        {
+          "t": "artinya",
+          "s": 3.58,
+          "e": 4.16
+        },
+        {
+          "t": "orang-orang",
+          "s": 4.293,
+          "e": 5.2
+        },
+        {
+          "t": "yang.",
+          "s": 5.264,
+          "e": 5.68
+        }
+      ]
+    },
+    "al-fatihah:7:meaning:3": {
+      "text": "Itu kata ketiga, yaitu an'amta, yang artinya telah Engkau beri nikmat.",
+      "display": "Itu kata ketiga, yaitu أَنْعَمْتَ (an‘amta), yang artinya “telah Engkau beri nikmat”.",
+      "highlight": [
+        3
+      ],
+      "focus": "1:7:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/6f000455cacff3fd.mp3",
+        "ms": 5564,
+        "sha256": "21696e5d6bf9b9495ca197470a92c0adbc04f20cefb3c8f7e07243b3bb348960"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.54,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.2,
+          "e": 1.68
+        },
+        {
+          "t": "أَنْعَمْتَ (an‘amta),",
+          "s": 1.813,
+          "e": 2.64
+        },
+        {
+          "t": "yang",
+          "s": 2.72,
+          "e": 3.04
+        },
+        {
+          "t": "artinya",
+          "s": 3.12,
+          "e": 3.68
+        },
+        {
+          "t": "telah",
+          "s": 3.8,
+          "e": 4.4
+        },
+        {
+          "t": "Engkau",
+          "s": 4.46,
+          "e": 4.8
+        },
+        {
+          "t": "beri",
+          "s": 4.848,
+          "e": 5.04
+        },
+        {
+          "t": "nikmat.",
+          "s": 5.1,
+          "e": 5.52
+        }
+      ]
+    },
+    "al-fatihah:7:meaning:4": {
+      "text": "Itu kata keempat, yaitu 'alaihim, yang artinya kepada mereka.",
+      "display": "Itu kata keempat, yaitu عَلَيْهِمْ (‘alaihim), yang artinya “kepada mereka”.",
+      "highlight": [
+        4
+      ],
+      "focus": "1:7:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/d6e10a99387dc13e.mp3",
+        "ms": 4911,
+        "sha256": "39797aa4e060346902bb36454500de78ffb308d4be01892d1451951e71038095"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.28
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.4
+        },
+        {
+          "t": "keempat,",
+          "s": 0.453,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.08,
+          "e": 1.52
+        },
+        {
+          "t": "عَلَيْهِمْ (‘alaihim),",
+          "s": 1.64,
+          "e": 2.56
+        },
+        {
+          "t": "yang",
+          "s": 2.64,
+          "e": 2.96
+        },
+        {
+          "t": "artinya",
+          "s": 3.04,
+          "e": 3.52
+        },
+        {
+          "t": "kepada",
+          "s": 3.634,
+          "e": 4.32
+        },
+        {
+          "t": "mereka.",
+          "s": 4.389,
+          "e": 4.88
+        }
+      ]
+    },
+    "al-fatihah:7:meaning:5": {
+      "text": "Itu kata kelima, yang artinya bukan.",
+      "display": "Itu kata kelima, yaitu غَيْرِ (gairi), yang artinya “bukan”.",
+      "highlight": [
+        5
+      ],
+      "focus": "1:7:5",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/d3a5c47ee93ff8ca.mp3",
+        "ms": 2691,
+        "sha256": "0a61e105e8f4ebc050cb1d29b3edaa925d0e3b4d76c2a92adfeac03820b7d6b2"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "kelima, yaitu غَيْرِ (gairi),",
+          "s": 0.54,
+          "e": 1.12
+        },
+        {
+          "t": "yang",
+          "s": 1.168,
+          "e": 1.36
+        },
+        {
+          "t": "artinya",
+          "s": 1.44,
+          "e": 1.92
+        },
+        {
+          "t": "bukan.",
+          "s": 2.027,
+          "e": 2.64
+        }
+      ]
+    },
+    "al-fatihah:7:meaning:6": {
+      "text": "Itu kata keenam, yang artinya yang dimurkai.",
+      "display": "Itu kata keenam, yaitu ٱلْمَغْضُوبِ (al-magḍūbi), yang artinya “yang dimurkai”.",
+      "highlight": [
+        6
+      ],
+      "focus": "1:7:6",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/c34668f56d453a6b.mp3",
+        "ms": 3396,
+        "sha256": "74200addc319aca1a92b3a3e25e103fa4e5a711f2501e16291533ef0a9c700b6"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "keenam, yaitu ٱلْمَغْضُوبِ (al-magḍūbi),",
+          "s": 0.528,
+          "e": 0.96
+        },
+        {
+          "t": "yang",
+          "s": 1.072,
+          "e": 1.52
+        },
+        {
+          "t": "artinya",
+          "s": 1.58,
+          "e": 2.0
+        },
+        {
+          "t": "yang",
+          "s": 2.096,
+          "e": 2.48
+        },
+        {
+          "t": "dimurkai.",
+          "s": 2.56,
+          "e": 3.36
+        }
+      ]
+    },
+    "al-fatihah:7:meaning:7": {
+      "text": "Itu kata ketujuh, yaitu 'alaihim, yang artinya atas mereka.",
+      "display": "Itu kata ketujuh, yaitu عَلَيْهِمْ (‘alaihim), yang artinya “atas mereka”.",
+      "highlight": [
+        7
+      ],
+      "focus": "1:7:7",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/a94672f80580ec7d.mp3",
+        "ms": 4989,
+        "sha256": "2b19880c395cac0c12c5c41168798f77729dfa11549d32dfaa65181ebb479325"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "ketujuh,",
+          "s": 0.52,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.28,
+          "e": 1.92
+        },
+        {
+          "t": "عَلَيْهِمْ (‘alaihim),",
+          "s": 2.08,
+          "e": 3.08
+        },
+        {
+          "t": "yang",
+          "s": 3.12,
+          "e": 3.28
+        },
+        {
+          "t": "artinya",
+          "s": 3.34,
+          "e": 3.84
+        },
+        {
+          "t": "atas",
+          "s": 3.952,
+          "e": 4.4
+        },
+        {
+          "t": "mereka.",
+          "s": 4.469,
+          "e": 4.96
+        }
+      ]
+    },
+    "al-fatihah:7:meaning:8": {
+      "text": "Itu kata kedelapan, yaitu wa la, yang artinya dan bukan pula.",
+      "display": "Itu kata kedelapan, yaitu وَلَا (wa lā), yang artinya “dan bukan pula”.",
+      "highlight": [
+        8
+      ],
+      "focus": "1:7:8",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/1042a2ba512a283b.mp3",
+        "ms": 5721,
+        "sha256": "99e77ca0b0e117bf1dafbb5387d534fc8bd732149a8b7164188726e033546e51"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "kedelapan,",
+          "s": 0.54,
+          "e": 1.48
+        },
+        {
+          "t": "yaitu",
+          "s": 1.62,
+          "e": 2.24
+        },
+        {
+          "t": "وَلَا (wa lā),",
+          "s": 2.4,
+          "e": 3.12
+        },
+        {
+          "t": "yang",
+          "s": 3.232,
+          "e": 3.68
+        },
+        {
+          "t": "artinya",
+          "s": 3.74,
+          "e": 4.16
+        },
+        {
+          "t": "dan",
+          "s": 4.32,
+          "e": 4.8
+        },
+        {
+          "t": "bukan",
+          "s": 4.853,
+          "e": 5.12
+        },
+        {
+          "t": "pula.",
+          "s": 5.2,
+          "e": 5.68
+        }
+      ]
+    },
+    "al-fatihah:7:meaning:9": {
+      "text": "Itu kata kesembilan, yang artinya orang-orang yang sesat.",
+      "display": "Itu kata kesembilan, yaitu ٱلضَّآلِّينَ (aḍ-ḍāllīna), yang artinya “orang-orang yang sesat”.",
+      "highlight": [
+        9
+      ],
+      "focus": "1:7:9",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-fatihah/0d65f54386d3b776.mp3",
+        "ms": 4049,
+        "sha256": "6eeaf1b58ad8f9322ff915e7eee90c83cf012758ce818491846bb632c83b456e"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "kesembilan, yaitu ٱلضَّآلِّينَ (aḍ-ḍāllīna),",
+          "s": 0.52,
+          "e": 1.52
+        },
+        {
+          "t": "yang",
+          "s": 1.568,
+          "e": 1.76
+        },
+        {
+          "t": "artinya",
+          "s": 1.82,
+          "e": 2.32
+        },
+        {
+          "t": "orang-orang",
+          "s": 2.387,
+          "e": 3.12
+        },
+        {
+          "t": "yang",
+          "s": 3.168,
+          "e": 3.36
+        },
+        {
+          "t": "sesat.",
+          "s": 3.44,
+          "e": 4.0
         }
       ]
     },

@@ -58,6 +58,7 @@ const PAGES: readonly (readonly [RegExp, PageLook])[] = [
   [/^\/kitab$/, page("kitab", "kitab", marked)],
   [/^\/doa$/, page("doa", "kitab", { ...marked, above: "/kitab" })],
   [/^\/doa\/.+$/, page("doa-topic", "kitab", { ...marked, reading: "1", above: "/doa" })],
+  [/^\/cari$/, page("search", "atlas")],
   [/^\/saved$/, page("saved", "kitab", { above: "/dashboard" })],
   [/^\/dashboard$/, page("dashboard", "belajar", { sky: "bilah" })],
 ];

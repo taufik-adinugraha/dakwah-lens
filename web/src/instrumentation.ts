@@ -9,7 +9,8 @@
  *    time. Triggering the launch at boot means the browser is already
  *    running by the time the first request arrives.
  * 2. The home page's khutbah titles (lib/landing-khutbah.ts) and the texts
- *    of the /briefings hub (lib/briefing-hub.ts), then
+ *    of the /briefings hub (lib/briefing-hub.ts), the index of the search
+ *    (lib/site-search), then
  * 3. the /radar figures.
  *
  * And one that repeats: the daily deletions the privacy page promises.
@@ -78,6 +79,18 @@ export async function register() {
       .catch((err: unknown) => {
         const msg = err instanceof Error ? err.message : String(err);
         console.warn(`[briefings] warm-up failed (the first visit will load the hub): ${msg}`);
+      })
+      .then(() => {
+        const searchStarted = Date.now();
+        return import("./lib/site-search")
+          .then(({ getSiteSearch }) => getSiteSearch()) // without a database it knows the rest of the site
+          .then(() => {
+            console.info(`[search] index ready in ${Date.now() - searchStarted} ms`);
+          });
+      })
+      .catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.warn(`[search] warm-up failed (the first search will build the index): ${msg}`);
       })
       .then(() => {
         // Imported here, not above: a radar module that fails to load must

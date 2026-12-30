@@ -1,0 +1,75 @@
+{
+  "page": "search",
+  "path": "/cari",
+  "props": {
+    "query": "surah al fatihah",
+    "only": null,
+    "answer": {
+      "state": "found",
+      "groups": [
+        {
+          "group": "belajar",
+          "total": 1,
+          "lines": [
+            {
+              "kind": "surah",
+              "href": "/belajar/id/quran/al-fatihah",
+              "title": [
+                [
+                  "Surah",
+                  true
+                ],
+                [
+                  " Al-",
+                  false
+                ],
+                [
+                  "Fatihah",
+                  true
+                ]
+              ],
+              "detail": null,
+              "arabic": null,
+              "why": null
+            }
+          ]
+        },
+        {
+          "group": "kitab",
+          "total": 1,
+          "lines": [
+            {
+              "kind": "quran",
+              "href": "/kitab?q=Al-Fatihah+1-10",
+              "title": [
+                [
+                  "Surah",
+                  true
+                ],
+                [
+                  " Al-",
+                  false
+                ],
+                [
+                  "Fatihah",
+                  true
+                ]
+              ],
+              "detail": "surah ke-1",
+              "arabic": null,
+              "why": null
+            }
+          ]
+        }
+      ],
+      "meant": null,
+      "missing": null,
+      "kitabFirst": false,
+      "partial": false
+    },
+    "video": {
+      "youtubeId": "IdojE6VOaMk",
+      "shape": "vertical"
+    }
+  }
+}

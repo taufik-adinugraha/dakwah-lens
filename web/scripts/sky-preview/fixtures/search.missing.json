@@ -1,0 +1,336 @@
+{
+  "page": "search",
+  "path": "/cari",
+  "props": {
+    "query": "doa untuk orang tua",
+    "only": null,
+    "answer": {
+      "state": "found",
+      "groups": [
+        {
+          "group": "bahan",
+          "total": 77,
+          "lines": [
+            {
+              "kind": "khutbah",
+              "object": "kesehatan-kehidupan",
+              "href": "/d/2026-12-24-kesehatan-kehidupan/khutbah",
+              "title": [
+                [
+                  "Melawan Penyakit, Memuliakan ",
+                  false
+                ],
+                [
+                  "Orang",
+                  true
+                ],
+                [
+                  " yang Sakit",
+                  false
+                ]
+              ],
+              "detail": "Kesehatan & Kehidupan, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "… ",
+                  false
+                ],
+                [
+                  "pun, entah ketua RT, kepala bagian, pengurus masjid, atau ",
+                  false
+                ],
+                [
+                  "orang tua",
+                  true
+                ],
+                [
+                  " di rumah, di sini ada teladan yang jelas: ",
+                  false
+                ],
+                [
+                  "orang",
+                  true
+                ],
+                [
+                  " yang lemah didatangi, bukan ditunggu sampai ia kuat",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "action",
+              "object": "kesehatan-kehidupan",
+              "href": "/d/2026-12-24-kesehatan-kehidupan/action",
+              "title": [
+                [
+                  "Satu Kampung yang Ramah ",
+                  false
+                ],
+                [
+                  "Orang",
+                  true
+                ],
+                [
+                  " Sakit",
+                  false
+                ]
+              ],
+              "detail": "Kesehatan & Kehidupan, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Cara kerja: satu guru ngaji dan dua ",
+                  false
+                ],
+                [
+                  "orang tua",
+                  true
+                ],
+                [
+                  " membimbing 10-15 anak. Setiap Sabtu sore selama 4 pekan, dua anak bergiliran menjadi petugas piket: menyiapkan ember",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "tafsir",
+              "object": "tafsir-pekan-ini",
+              "href": "/d/2026-12-24-tafsir-pekan-ini/tafsir-1",
+              "title": [
+                [
+                  "Kesusahan Seorang Ibu yang Allah Sebutkan",
+                  false
+                ]
+              ],
+              "detail": "24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Hubungan saya dengan ",
+                  false
+                ],
+                [
+                  "orang tua",
+                  true
+                ],
+                [
+                  " pernah melukai. Bagaimana membaca ayat ini?",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "kajian",
+              "object": "hukum-keadilan",
+              "href": "/d/2026-12-24-hukum-keadilan/kajian",
+              "title": [
+                [
+                  "Bereskan Selagi Masih Bisa Dibicarakan",
+                  false
+                ]
+              ],
+              "detail": "Hukum & Keadilan, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Isinya urusan yang ditunda: rumah ",
+                  false
+                ],
+                [
+                  "orang tua",
+                  true
+                ],
+                [
+                  " yang belum dibicarakan, amarah yang tidak pernah diurai, cerita anak yang belum sempat didengar, dan rasa malu karena pernah",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "group": "belajar",
+          "total": 3,
+          "lines": [
+            {
+              "kind": "word",
+              "href": "/belajar/id/kosakata/kata/637",
+              "title": [
+                [
+                  "orang tua",
+                  true
+                ],
+                [
+                  "; ibu",
+                  false
+                ]
+              ],
+              "detail": "wālid",
+              "arabic": "وَالِد",
+              "why": null
+            },
+            {
+              "kind": "word",
+              "href": "/belajar/id/kosakata/kata/854",
+              "title": [
+                [
+                  "kedua ",
+                  false
+                ],
+                [
+                  "orang tua",
+                  true
+                ]
+              ],
+              "detail": "wālidai",
+              "arabic": "وَٰلِدَي",
+              "why": null
+            },
+            {
+              "kind": "word",
+              "href": "/belajar/id/kosakata/kata/1059",
+              "title": [
+                [
+                  "kedua ",
+                  false
+                ],
+                [
+                  "orang tua",
+                  true
+                ],
+                [
+                  "; kedua leluhur",
+                  false
+                ]
+              ],
+              "detail": "abawān",
+              "arabic": "أَبَوَان",
+              "why": null
+            }
+          ]
+        },
+        {
+          "group": "atlas",
+          "total": 3,
+          "lines": [
+            {
+              "kind": "story",
+              "href": "/atlas/#tunis-1352",
+              "title": [
+                [
+                  "Kerja pertama Ibnu Khaldun: menulis satu kalimat syukur",
+                  false
+                ]
+              ],
+              "detail": "Tunis, 1352 M, sekitar 753 H",
+              "arabic": null,
+              "why": [
+                [
+                  "Saat ia sekitar 16 tahun, wabah merenggut ",
+                  false
+                ],
+                [
+                  "orang tuanya",
+                  true
+                ],
+                [
+                  ". Kira-kira 3 tahun kemudian ia bertugas menulis pujian dan syukur kepada Allah, dengan pena tebal, di surat-surat",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "story",
+              "href": "/atlas/#baitulmaqdis-1549",
+              "title": [
+                [
+                  "Sebuah kota di Jawa memakai nama kota ini",
+                  false
+                ]
+              ],
+              "detail": "Baitul Maqdis (Yerusalem), 1549 M, sekitar 956 H",
+              "arabic": null,
+              "why": [
+                [
+                  "Sebuah batu tulis di masjid ",
+                  false
+                ],
+                [
+                  "tua",
+                  true
+                ],
+                [
+                  " Kudus, Jawa Tengah, bertahun 956 H (1549), menyebut masjidnya al-Aqsha dan kotanya al-Quds. Di lidah ",
+                  false
+                ],
+                [
+                  "orang",
+                  true
+                ],
+                [
+                  " Jawa, al-Quds menjadi Kudus.",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "story",
+              "href": "/atlas/#edirne-1717",
+              "title": [
+                [
+                  "Sebelum ada vaksin, cacar dicegah dengan bibit cacar",
+                  false
+                ]
+              ],
+              "detail": "Edirne, 1717 M, sekitar 1129 H",
+              "arabic": null,
+              "why": [
+                [
+                  "Tahun 1717 Lady Mary, istri duta besar Inggris, menulis dari Edirne: perempuan ",
+                  false
+                ],
+                [
+                  "tua",
+                  true
+                ],
+                [
+                  " membawa bibit cacar dalam kulit kacang, lalu memasukkannya sedikit lewat goresan jarum",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "meant": null,
+      "missing": "doa_topic",
+      "kitabFirst": false,
+      "partial": false
+    },
+    "video": {
+      "youtubeId": "IdojE6VOaMk",
+      "shape": "vertical"
+    }
+  }
+}

@@ -2,7 +2,7 @@
  "page": "khutbah-kultum",
  "path": "/khutbah-kultum",
  "props": {
-  "kind": "kultum",
+  "scroll": "kultum",
   "week": {
    "start": "2026-12-28",
    "name": "28 Des – 3 Jan",
@@ -330,6 +330,42 @@
     "start": "2026-12-14",
     "name": "14–20 Des",
     "now": false
+   }
+  ],
+  "shown": {
+   "asked": {
+    "kind": "kultum",
+    "week": "2026-12-28",
+    "theme": null,
+    "query": ""
+   },
+   "shelf": null
+  },
+  "themes": [
+   {
+    "slug": "contoh-1448",
+    "name": "Contoh Hari Besar 1448 H",
+    "special": true
+   },
+   {
+    "slug": "aqidah-ibadah",
+    "name": "Aqidah & Ibadah",
+    "special": false
+   },
+   {
+    "slug": "kesehatan-kehidupan",
+    "name": "Kesehatan & Kehidupan",
+    "special": false
+   },
+   {
+    "slug": "pendidikan-sdm",
+    "name": "Pendidikan & SDM",
+    "special": false
+   },
+   {
+    "slug": "lingkungan-bencana",
+    "name": "Lingkungan & Bencana",
+    "special": false
    }
   ]
  }

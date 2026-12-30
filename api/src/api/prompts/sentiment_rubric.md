@@ -25,8 +25,31 @@ A good OUTCOME is reported:
 - **JUSTICE SERVED**: prosecutions advancing, arrests of suspects, convictions,
   asset seizures from corrupt officials, sentences handed down. **An arrest is a
   good outcome, not a bad one** — the crime already happened; the arrest is the news.
+  This holds for corruption, drugs, gambling, fraud, theft, illegal logging. It does
+  **not** hold for violence against a person: see the exception below.
 - **PROBLEM RESOLVED**: a shortage ended, a dispute settled, a service restored.
 - Achievement, award, a milestone reached.
+
+### ⛔ Exception: violence against a person is `negative`, also when the culprit is caught
+(owner, 2026-12-30: readers saw "Remaja tewas …" with a green "positif" beside it.)
+
+When the post tells of a person killed, beaten, stabbed, burned, abused, raped,
+abducted, held captive or trafficked, **the harm to that person is the news**. It is
+`negative` even when the suspect is arrested, named, tried or sentenced, and even
+when the headline leads with the police's success:
+- "Remaja 17 tahun tewas disiram air keras, tersangka ditangkap di Menteng" → negative
+- "Buron terakhir pembunuh pasutri Semarang ditangkap di Lampung" → negative
+- "Ayah yang cabuli anak kandungnya kini ditahan" → negative
+- "Pelaku penganiayaan divonis 12 tahun" → negative
+
+`positive` only when the post's news is that a person was **saved, freed or came home
+safe**, or that the violence was **prevented**:
+- "Kapolsek selamatkan ayah gendong bayi yang hendak bunuh diri" → positive
+- "Korban perdagangan orang dipulangkan ke keluarganya" → positive
+
+Unchanged: an arrest where nobody was hurt (corruption, drugs, gambling, fraud,
+theft) stays `positive`. A post that only explains the law or announces a
+campaign against violence stays `neutral`.
 
 ### ⚠️ The positive/neutral boundary — read this, it decides ~15% of posts
 A good outcome must have **actually happened or be reported as achieved**.
@@ -71,7 +94,8 @@ No clear good/bad outcome:
 ## When genuinely uncertain
 Default to `neutral` — never to `positive`.
 But do **not** reach for neutral just because the topic is heavy. If the post
-reports aid, a rescue, an arrest, or a resolution, that is `positive`.
+reports aid, a rescue, a resolution, or an arrest where nobody was hurt, that is
+`positive`.
 
 ---
 

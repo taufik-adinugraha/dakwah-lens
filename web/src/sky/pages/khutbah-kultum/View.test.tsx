@@ -1,14 +1,18 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { BRIEFING_GROUPS, type KhutbahKultumBriefing } from "@/lib/briefing-data";
 import { slugifyGroup } from "@/lib/dashboard-metrics";
+import { MATERIAL_KINDS } from "@/lib/materials";
 import { closeTanwin } from "@/sky/arabic";
 import { messages, renderSky, textOf } from "@/sky/test/render";
 
+import { askedOf, KINDS, libraryPath } from "./asked";
 import { scriptsOf, weekName } from "./scripts";
 import { LibraryView, type LibraryProps } from "./View";
+
+vi.mock("@/sky/messages", () => ({ WithMessages: ({ children }: { children: React.ReactNode }) => children }));
 
 const words = messages.KhutbahKultum;
 const fixture = (name: string): LibraryProps =>
@@ -20,7 +24,7 @@ const flat = (text: string) => closeTanwin(text).replace(/\s+/g, " ");
 
 /** The list of one kind, as html. */
 const list = (html: string, kind: string) =>
-  html.split(`<section class="semua tepi" data-jenis="${kind}"`)[1].split("</section>")[0];
+  html.split(`<section class="semua" data-jenis="${kind}"`)[1].split("</section>")[0];
 
 describe("the library of khutbah and kultum", () => {
   it("has every script of the week in both lists, whole, and leads to its page", () => {
@@ -44,8 +48,8 @@ describe("the library of khutbah and kultum", () => {
       }
     }
     // Only the kind that was asked for is open.
-    expect(html).toMatch(/data-jenis="kultum" aria-labelledby="h-kultum" hidden=""/);
-    expect(html).not.toMatch(/data-jenis="khutbah" aria-labelledby="h-khutbah" hidden=""/);
+    expect(html).toContain('<div hidden=""><section class="semua" data-jenis="kultum"');
+    expect(html).toContain('<div><section class="semua" data-jenis="khutbah"');
   });
 
   it("says 'pekan ini' only about this week", () => {
@@ -112,8 +116,109 @@ describe("the library of khutbah and kultum", () => {
     // when they come, and the last week that has them
     expect(one).toContain(words.comes_out);
     expect(one).toMatch(/<a href="[^"]*\?week=2026-12-21" class="tombol">Khutbah pekan 21–27/);
+    // the other kinds of that week are there all the same
+    expect(one).toContain('href="/id/khutbah-kultum?jenis=kajian#pustaka"');
     expect(textOf(page("khutbah-kultum.nothing"))).toContain(words.empty_all);
     expect(page("khutbah-kultum.nothing")).toMatch(/<a href="\/id\/briefings" class="tombol">|class="tombol" href="\/id\/briefings"/);
+  });
+});
+
+describe("all materials", () => {
+  const chosen = (html: string) =>
+    [...html.matchAll(/<nav class="semua-jenis"[\s\S]*?<\/nav>/g)].flatMap(([nav]) =>
+      [...nav.matchAll(/<a href="([^"]*)" aria-current="true"/g)].map(([, href]) => href.replace(/&amp;/g, "&")),
+    );
+  const headings = (html: string) => [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(([, h]) => flat(textOf(h)).trim());
+
+  it("has a title one sees, and every kind as a link that works without scripts", () => {
+    expect([...KINDS].sort()).toEqual([...MATERIAL_KINDS].sort());
+    const html = page("khutbah-kultum");
+    expect(html).toMatch(/<h1 id="judul" class="gelar">Pustaka <b class="rona">Dakwah<\/b><\/h1>/);
+    const nav = html.match(/<nav class="semua-jenis"[\s\S]*?<\/nav>/)![0];
+    expect(textOf(nav).trim().split(/\s{2,}|(?<=[a-z]) (?=[A-Z])/).length).toBe(10);
+    expect(nav.match(/<svg/g)).toHaveLength(10);
+    expect(chosen(html)).toEqual(["/id/khutbah-kultum#pustaka"]);
+    expect(html).toContain('<form role="search" action="/id/khutbah-kultum#pustaka" method="get"');
+    // From the first screen a way down to them.
+    expect(html).toMatch(/<a href="#pustaka">.*?Lainnya<\/a>/);
+  });
+
+  it("shows another kind of the week in place of the scrolls, each with its theme", () => {
+    const { shown } = fixture("khutbah-kultum.kajian");
+    const html = page("khutbah-kultum.kajian");
+    expect(chosen(html)).toEqual(["/id/khutbah-kultum?jenis=kajian#pustaka"]);
+    expect(headings(html)).toContain("Semua kajian pekan ini");
+    // the scrolls stay in the page for the rack, out of sight
+    expect(html.match(/<div hidden=""><section class="semua" data-jenis="(khutbah|kultum)"/g)).toHaveLength(2);
+    const text = flat(textOf(html));
+    expect(shown.shelf!.mine.total).toBe(14);
+    for (const row of shown.shelf!.mine.rows) {
+      expect(html).toContain(`href="/id${row.href}"`);
+      expect(text).toContain(`${flat(row.title.map(([s]) => s).join(""))} ${row.theme.name}`);
+    }
+    // The form keeps the kind without scripts, and so does the older week.
+    expect(html).toContain('<input type="hidden" name="jenis" value="kajian"/>');
+    expect(html).toContain('href="/id/khutbah-kultum?week=2026-12-14&amp;jenis=kajian#pustaka"');
+  });
+
+  it("shows of Fiqh and Tafsir the question each article answers, and no themes to choose", () => {
+    const { shown } = fixture("khutbah-kultum.fiqh");
+    const html = page("khutbah-kultum.fiqh");
+    expect(html).not.toContain("<select");
+    for (const { question } of shown.shelf!.mine.rows) expect(textOf(html)).toContain(question!);
+  });
+
+  it("shows a theme whole: the chosen kind first, then all others, each with its own drawing", () => {
+    const html = page("khutbah-kultum.theme");
+    expect(headings(html).slice(-2)).toEqual(["Kisah tentang Ekonomi & Bisnis", "Bahan lain tentang Ekonomi & Bisnis"]);
+    expect(html).toContain('<option value="ekonomi-bisnis" selected="">Ekonomi &amp; Bisnis</option>');
+    expect(html).not.toContain('class="pekan-lain"');
+    expect(flat(textOf(html))).toMatch(/Khutbah, 24 Desember/);
+    // Another kind keeps the theme; Fiqh and Tafsir have none.
+    expect(html).toContain('href="/id/khutbah-kultum?jenis=kajian&amp;tema=ekonomi-bisnis#pustaka"');
+    expect(html).toContain('href="/id/khutbah-kultum?jenis=fiqh#pustaka"');
+  });
+
+  it("shows where the words stand, and offers the search of the whole site", () => {
+    const html = page("khutbah-kultum.search");
+    expect(headings(html).slice(-2)).toEqual(["Kajian tentang “utang”", "Bahan lain tentang “utang”"]);
+    expect(html).toMatch(/<p class="kutip">[^<]*<mark>utang<\/mark>/);
+    expect(html).toContain('href="/id/cari?q=utang"');
+    expect(html).toContain('href="/id/khutbah-kultum?jenis=kisah&amp;q=utang#pustaka"');
+    const none = page("khutbah-kultum.none");
+    expect(textOf(none)).toContain("Di edisi terbaru belum ada bahan tentang “viking”.");
+    expect(none).toContain('href="/id/cari?q=viking"');
+  });
+
+  it("says when the list can't be read", () => {
+    const { shown } = fixture("khutbah-kultum.kajian");
+    const html = page("khutbah-kultum.kajian", { shown: { ...shown, shelf: null, trouble: "broken" } });
+    expect(textOf(html)).toContain(messages.Search.broken);
+    expect(headings(html)).not.toContain("Semua kajian pekan ini");
+  });
+});
+
+describe("its addresses", () => {
+  const themes = [{ slug: "ekonomi-bisnis" }];
+  it.each([
+    [{}, { kind: "khutbah", scroll: "khutbah" }],
+    // from before there were more than two kinds; `theme` is the scroll in front, for the script
+    [{ tab: "kultum", theme: "ekonomi-bisnis" }, { kind: "kultum", scroll: "kultum", theme: null }],
+    [{ jenis: "kajian", tab: "kultum" }, { kind: "kajian", scroll: "kultum" }],
+    [{ jenis: "kultum" }, { kind: "kultum", scroll: "kultum" }],
+    [{ jenis: "kisah", tema: "ekonomi-bisnis", q: " utang " }, { kind: "kisah", theme: "ekonomi-bisnis", query: "utang" }],
+    [{ jenis: "fiqh", tema: "ekonomi-bisnis" }, { kind: "fiqh", theme: null }],
+    [{ jenis: "admin", tema: "nothing", q: ["a", "b"] }, { kind: "khutbah", theme: null, query: "a" }],
+  ])("%o", (query, asked) => {
+    expect(askedOf(query, themes)).toMatchObject(asked);
+  });
+
+  it("says only what was chosen, and is understood again", () => {
+    expect(libraryPath({})).toBe("/khutbah-kultum");
+    const asked = { kind: "kajian", week: "2026-12-21", theme: "ekonomi-bisnis", query: "utang & judi" } as const;
+    const path = libraryPath(asked);
+    expect(path).toBe("/khutbah-kultum?week=2026-12-21&jenis=kajian&tema=ekonomi-bisnis&q=utang+%26+judi");
+    expect(askedOf(Object.fromEntries(new URLSearchParams(path.split("?")[1])), themes)).toMatchObject({ kind: "kajian", theme: "ekonomi-bisnis", query: "utang & judi" });
   });
 });
 

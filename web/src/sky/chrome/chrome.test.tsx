@@ -63,7 +63,7 @@ describe("the header", () => {
   it("leads to the five parts, the search and the progress", () => {
     const html = renderSky(<Header visitor={null} />);
     expect(hrefs(nav(html))).toEqual(["/atlas/", "/id/media/video", "/id/briefings", "/belajar/id", "/id/kitab"]);
-    expect(hrefs(html)).toEqual(expect.arrayContaining(["/id", "/id/kitab#cari", "/id/dashboard"]));
+    expect(hrefs(html)).toEqual(expect.arrayContaining(["/id", "/id/cari", "/id/dashboard"]));
     expect(html).not.toContain("/admin");
   });
 

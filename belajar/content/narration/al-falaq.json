@@ -201,6 +201,216 @@
         }
       ]
     },
+    "al-falaq:1:meaning:1": {
+      "text": "Itu kata pertama, yang artinya katakanlah.",
+      "display": "Itu kata pertama, yaitu قُلْ (qul), yang artinya “katakanlah”.",
+      "highlight": [
+        1
+      ],
+      "focus": "113:1:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/721e25af2c734fb1.mp3",
+        "ms": 2926,
+        "sha256": "52913f77d52161b7ca884d30a75355473882ed46ba0567a3e17e7abb0d88f3a5"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.16
+        },
+        {
+          "t": "kata",
+          "s": 0.208,
+          "e": 0.4
+        },
+        {
+          "t": "pertama, yaitu قُلْ (qul),",
+          "s": 0.448,
+          "e": 1.12
+        },
+        {
+          "t": "yang",
+          "s": 1.152,
+          "e": 1.28
+        },
+        {
+          "t": "artinya",
+          "s": 1.36,
+          "e": 1.84
+        },
+        {
+          "t": "katakanlah.",
+          "s": 1.936,
+          "e": 2.88
+        }
+      ]
+    },
+    "al-falaq:1:meaning:2": {
+      "text": "Itu kata kedua, yaitu a'udzu, yang artinya aku berlindung.",
+      "display": "Itu kata kedua, yaitu أَعُوذُ (a‘ūżu), yang artinya “aku berlindung”.",
+      "highlight": [
+        2
+      ],
+      "focus": "113:1:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/62bd8673a4440ab0.mp3",
+        "ms": 5799,
+        "sha256": "be79fed8d6d3485af494b0ef2a1ce126766ea57f93cfc5d15706859abf07d5ef"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.56
+        },
+        {
+          "t": "kedua,",
+          "s": 0.62,
+          "e": 1.36
+        },
+        {
+          "t": "yaitu",
+          "s": 1.48,
+          "e": 2.0
+        },
+        {
+          "t": "أَعُوذُ (a‘ūżu),",
+          "s": 2.2,
+          "e": 3.04
+        },
+        {
+          "t": "yang",
+          "s": 3.152,
+          "e": 3.6
+        },
+        {
+          "t": "artinya",
+          "s": 3.66,
+          "e": 4.24
+        },
+        {
+          "t": "aku",
+          "s": 4.42,
+          "e": 4.96
+        },
+        {
+          "t": "berlindung.",
+          "s": 5.02,
+          "e": 5.76
+        }
+      ]
+    },
+    "al-falaq:1:meaning:3": {
+      "text": "Itu kata ketiga, yaitu birabbi, yang artinya kepada Tuhan.",
+      "display": "Itu kata ketiga, yaitu بِرَبِّ (birabbi), yang artinya “kepada Tuhan”.",
+      "highlight": [
+        3
+      ],
+      "focus": "113:1:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/142ad7a5333623b2.mp3",
+        "ms": 4911,
+        "sha256": "a804cc18997f6641b1a3008550cfcc00c90facb2ece34d3ca70a9bc1ddacfa6a"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.56
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.62,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.4,
+          "e": 2.0
+        },
+        {
+          "t": "بِرَبِّ (birabbi),",
+          "s": 2.1,
+          "e": 3.28
+        },
+        {
+          "t": "yang",
+          "s": 3.312,
+          "e": 3.44
+        },
+        {
+          "t": "artinya",
+          "s": 3.5,
+          "e": 3.92
+        },
+        {
+          "t": "kepada",
+          "s": 3.977,
+          "e": 4.32
+        },
+        {
+          "t": "Tuhan.",
+          "s": 4.4,
+          "e": 4.88
+        }
+      ]
+    },
+    "al-falaq:1:meaning:4": {
+      "text": "Itu kata keempat, yang artinya subuh.",
+      "display": "Itu kata keempat, yaitu ٱلْفَلَقِ (al-falaqi), yang artinya “subuh”.",
+      "highlight": [
+        4
+      ],
+      "focus": "113:1:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/96321959e1bfebc2.mp3",
+        "ms": 2926,
+        "sha256": "b6f4b955aeedf1b9b671318856931387509754ff76d1c42127c263da999d7e15"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "keempat, yaitu ٱلْفَلَقِ (al-falaqi),",
+          "s": 0.533,
+          "e": 1.04
+        },
+        {
+          "t": "yang",
+          "s": 1.136,
+          "e": 1.52
+        },
+        {
+          "t": "artinya",
+          "s": 1.58,
+          "e": 2.08
+        },
+        {
+          "t": "subuh.",
+          "s": 2.22,
+          "e": 2.88
+        }
+      ]
+    },
     "al-falaq:1:map:new": {
       "text": "Di ayat ini tidak ada hal baru.",
       "display": "Di ayat ini tidak ada hal baru.",
@@ -5915,6 +6125,226 @@
         }
       ]
     },
+    "al-falaq:2:meaning:1": {
+      "text": "Itu kata pertama, yaitu min, yang artinya dari.",
+      "display": "Itu kata pertama, yaitu مِن (min), yang artinya “dari”.",
+      "highlight": [
+        1
+      ],
+      "focus": "113:2:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/7d8203b4aeef561f.mp3",
+        "ms": 4911,
+        "sha256": "c8fb8386317b44715274b7b8c0861bfc4f4060300d115a669a5244a86b7cd70d"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.4,
+          "e": 0.72
+        },
+        {
+          "t": "pertama,",
+          "s": 0.784,
+          "e": 1.44
+        },
+        {
+          "t": "yaitu",
+          "s": 1.6,
+          "e": 2.32
+        },
+        {
+          "t": "مِن (min),",
+          "s": 2.48,
+          "e": 3.2
+        },
+        {
+          "t": "yang",
+          "s": 3.248,
+          "e": 3.44
+        },
+        {
+          "t": "artinya",
+          "s": 3.52,
+          "e": 4.08
+        },
+        {
+          "t": "dari.",
+          "s": 4.224,
+          "e": 4.88
+        }
+      ]
+    },
+    "al-falaq:2:meaning:2": {
+      "text": "Itu kata kedua, yaitu syarri, yang artinya kejahatan.",
+      "display": "Itu kata kedua, yaitu شَرِّ (syarri), yang artinya “kejahatan”.",
+      "highlight": [
+        2
+      ],
+      "focus": "113:2:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/8c94a117ae2a37ea.mp3",
+        "ms": 4127,
+        "sha256": "e0efe124f07434c6be370d5f4646700646d61653738474bcb94923643908bf79"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.56
+        },
+        {
+          "t": "kedua,",
+          "s": 0.62,
+          "e": 1.12
+        },
+        {
+          "t": "yaitu",
+          "s": 1.2,
+          "e": 1.6
+        },
+        {
+          "t": "شَرِّ (syarri),",
+          "s": 1.68,
+          "e": 2.24
+        },
+        {
+          "t": "yang",
+          "s": 2.32,
+          "e": 2.64
+        },
+        {
+          "t": "artinya",
+          "s": 2.68,
+          "e": 3.12
+        },
+        {
+          "t": "kejahatan.",
+          "s": 3.2,
+          "e": 4.08
+        }
+      ]
+    },
+    "al-falaq:2:meaning:3": {
+      "text": "Itu kata ketiga, yaitu ma, yang artinya, makhluk, yang.",
+      "display": "Itu kata ketiga, yaitu مَا (mā), yang artinya “(makhluk) yang”.",
+      "highlight": [
+        3
+      ],
+      "focus": "113:2:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/b5517c8d09fd85df.mp3",
+        "ms": 5564,
+        "sha256": "a3607cfc8bfbc7f8446e3b9632bd051f1270ecce94882b8d90cc7af9f71f1b9e"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.52,
+          "e": 0.96
+        },
+        {
+          "t": "yaitu",
+          "s": 1.12,
+          "e": 1.6
+        },
+        {
+          "t": "مَا (mā),",
+          "s": 1.787,
+          "e": 2.32
+        },
+        {
+          "t": "yang",
+          "s": 2.432,
+          "e": 2.88
+        },
+        {
+          "t": "artinya,",
+          "s": 2.94,
+          "e": 3.44
+        },
+        {
+          "t": "makhluk,",
+          "s": 3.6,
+          "e": 4.92
+        },
+        {
+          "t": "yang.",
+          "s": 5.024,
+          "e": 5.52
+        }
+      ]
+    },
+    "al-falaq:2:meaning:4": {
+      "text": "Itu kata keempat, yang artinya Dia ciptakan.",
+      "display": "Itu kata keempat, yaitu خَلَقَ (khalaqa), yang artinya “Dia ciptakan”.",
+      "highlight": [
+        4
+      ],
+      "focus": "113:2:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/c3b1e21a40e6290c.mp3",
+        "ms": 3709,
+        "sha256": "6292f93a1a96be7c326917f20c722e3913a2938ea06013641b05d714fb193106"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "keempat, yaitu خَلَقَ (khalaqa),",
+          "s": 0.533,
+          "e": 1.12
+        },
+        {
+          "t": "yang",
+          "s": 1.232,
+          "e": 1.68
+        },
+        {
+          "t": "artinya",
+          "s": 1.76,
+          "e": 2.32
+        },
+        {
+          "t": "Dia",
+          "s": 2.46,
+          "e": 2.88
+        },
+        {
+          "t": "ciptakan.",
+          "s": 2.92,
+          "e": 3.68
+        }
+      ]
+    },
     "al-falaq:2:map:new": {
       "text": "Di ayat ini tidak ada hal baru.",
       "display": "Di ayat ini tidak ada hal baru.",
@@ -11502,6 +11932,276 @@
           "t": "ketiga.",
           "s": 2.3,
           "e": 2.88
+        }
+      ]
+    },
+    "al-falaq:3:meaning:1": {
+      "text": "Itu kata pertama, yaitu wa min, yang artinya dan dari.",
+      "display": "Itu kata pertama, yaitu وَمِن (wa min), yang artinya “dan dari”.",
+      "highlight": [
+        1
+      ],
+      "focus": "113:3:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/20271a996c4de531.mp3",
+        "ms": 5329,
+        "sha256": "29c7545652969f3d8fde0916aecf0abf530d8e9c3bdfe951c95aa3eebcd3d181"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "pertama,",
+          "s": 0.528,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.24,
+          "e": 1.6
+        },
+        {
+          "t": "وَمِن (wa min),",
+          "s": 1.813,
+          "e": 3.2
+        },
+        {
+          "t": "yang",
+          "s": 3.232,
+          "e": 3.36
+        },
+        {
+          "t": "artinya",
+          "s": 3.42,
+          "e": 3.92
+        },
+        {
+          "t": "dan",
+          "s": 4.1,
+          "e": 4.64
+        },
+        {
+          "t": "dari.",
+          "s": 4.736,
+          "e": 5.28
+        }
+      ]
+    },
+    "al-falaq:3:meaning:2": {
+      "text": "Itu kata kedua, yaitu syarri, yang artinya kejahatan.",
+      "display": "Itu kata kedua, yaitu شَرِّ (syarri), yang artinya “kejahatan”.",
+      "highlight": [
+        2
+      ],
+      "focus": "113:3:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/8c94a117ae2a37ea.mp3",
+        "ms": 4127,
+        "sha256": "e0efe124f07434c6be370d5f4646700646d61653738474bcb94923643908bf79"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.56
+        },
+        {
+          "t": "kedua,",
+          "s": 0.62,
+          "e": 1.12
+        },
+        {
+          "t": "yaitu",
+          "s": 1.2,
+          "e": 1.6
+        },
+        {
+          "t": "شَرِّ (syarri),",
+          "s": 1.68,
+          "e": 2.24
+        },
+        {
+          "t": "yang",
+          "s": 2.32,
+          "e": 2.64
+        },
+        {
+          "t": "artinya",
+          "s": 2.68,
+          "e": 3.12
+        },
+        {
+          "t": "kejahatan.",
+          "s": 3.2,
+          "e": 4.08
+        }
+      ]
+    },
+    "al-falaq:3:meaning:3": {
+      "text": "Itu kata ketiga, yang artinya malam.",
+      "display": "Itu kata ketiga, yaitu غَاسِقٍ (gāsiqin), yang artinya “malam”.",
+      "highlight": [
+        3
+      ],
+      "focus": "113:3:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/78d04aefcff1478e.mp3",
+        "ms": 3161,
+        "sha256": "a72586bcc1083534a808032f135d31d71d79e7f78d9fbf2a8cedb3bf50e78fdd"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "ketiga, yaitu غَاسِقٍ (gāsiqin),",
+          "s": 0.54,
+          "e": 1.12
+        },
+        {
+          "t": "yang",
+          "s": 1.232,
+          "e": 1.68
+        },
+        {
+          "t": "artinya",
+          "s": 1.76,
+          "e": 2.32
+        },
+        {
+          "t": "malam.",
+          "s": 2.44,
+          "e": 3.12
+        }
+      ]
+    },
+    "al-falaq:3:meaning:4": {
+      "text": "Itu kata keempat, yaitu idza, yang artinya apabila.",
+      "display": "Itu kata keempat, yaitu إِذَا (iżā), yang artinya “apabila”.",
+      "highlight": [
+        4
+      ],
+      "focus": "113:3:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/54fa864193a5b291.mp3",
+        "ms": 4049,
+        "sha256": "0c05ca3115a03c50ea61644438d141e116f967126c97c8000f40369d50f26f04"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "keempat,",
+          "s": 0.533,
+          "e": 0.96
+        },
+        {
+          "t": "yaitu",
+          "s": 1.0,
+          "e": 1.44
+        },
+        {
+          "t": "إِذَا (iżā),",
+          "s": 1.6,
+          "e": 2.32
+        },
+        {
+          "t": "yang",
+          "s": 2.352,
+          "e": 2.48
+        },
+        {
+          "t": "artinya",
+          "s": 2.54,
+          "e": 3.04
+        },
+        {
+          "t": "apabila.",
+          "s": 3.173,
+          "e": 4.0
+        }
+      ]
+    },
+    "al-falaq:3:meaning:5": {
+      "text": "Itu kata kelima, yang artinya telah gelap gulita.",
+      "display": "Itu kata kelima, yaitu وَقَبَ (waqaba), yang artinya “telah gelap gulita”.",
+      "highlight": [
+        5
+      ],
+      "focus": "113:3:5",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/c935192673b454c9.mp3",
+        "ms": 3631,
+        "sha256": "26ef0894aa0252bbbf8f0054b1f7697073e86f8c29970e1f7d49ecc8b015b1c8"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.28
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.4
+        },
+        {
+          "t": "kelima, yaitu وَقَبَ (waqaba),",
+          "s": 0.46,
+          "e": 1.16
+        },
+        {
+          "t": "yang",
+          "s": 1.216,
+          "e": 1.44
+        },
+        {
+          "t": "artinya",
+          "s": 1.5,
+          "e": 1.92
+        },
+        {
+          "t": "telah",
+          "s": 2.013,
+          "e": 2.48
+        },
+        {
+          "t": "gelap",
+          "s": 2.56,
+          "e": 2.96
+        },
+        {
+          "t": "gulita.",
+          "s": 3.02,
+          "e": 3.6
         }
       ]
     },
@@ -17740,6 +18440,291 @@
         }
       ]
     },
+    "al-falaq:4:meaning:1": {
+      "text": "Itu kata pertama, yaitu wa min, yang artinya dan dari.",
+      "display": "Itu kata pertama, yaitu وَمِن (wa min), yang artinya “dan dari”.",
+      "highlight": [
+        1
+      ],
+      "focus": "113:4:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/20271a996c4de531.mp3",
+        "ms": 5329,
+        "sha256": "29c7545652969f3d8fde0916aecf0abf530d8e9c3bdfe951c95aa3eebcd3d181"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "pertama,",
+          "s": 0.528,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.24,
+          "e": 1.6
+        },
+        {
+          "t": "وَمِن (wa min),",
+          "s": 1.813,
+          "e": 3.2
+        },
+        {
+          "t": "yang",
+          "s": 3.232,
+          "e": 3.36
+        },
+        {
+          "t": "artinya",
+          "s": 3.42,
+          "e": 3.92
+        },
+        {
+          "t": "dan",
+          "s": 4.1,
+          "e": 4.64
+        },
+        {
+          "t": "dari.",
+          "s": 4.736,
+          "e": 5.28
+        }
+      ]
+    },
+    "al-falaq:4:meaning:2": {
+      "text": "Itu kata kedua, yaitu syarri, yang artinya kejahatan.",
+      "display": "Itu kata kedua, yaitu شَرِّ (syarri), yang artinya “kejahatan”.",
+      "highlight": [
+        2
+      ],
+      "focus": "113:4:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/8c94a117ae2a37ea.mp3",
+        "ms": 4127,
+        "sha256": "e0efe124f07434c6be370d5f4646700646d61653738474bcb94923643908bf79"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.56
+        },
+        {
+          "t": "kedua,",
+          "s": 0.62,
+          "e": 1.12
+        },
+        {
+          "t": "yaitu",
+          "s": 1.2,
+          "e": 1.6
+        },
+        {
+          "t": "شَرِّ (syarri),",
+          "s": 1.68,
+          "e": 2.24
+        },
+        {
+          "t": "yang",
+          "s": 2.32,
+          "e": 2.64
+        },
+        {
+          "t": "artinya",
+          "s": 2.68,
+          "e": 3.12
+        },
+        {
+          "t": "kejahatan.",
+          "s": 3.2,
+          "e": 4.08
+        }
+      ]
+    },
+    "al-falaq:4:meaning:3": {
+      "text": "Itu kata ketiga, yaitu an-naffatsati, yang artinya penyihir, perempuan, yang meniup.",
+      "display": "Itu kata ketiga, yaitu ٱلنَّفَّٰثَٰتِ (an-naffāṡāti), yang artinya “penyihir (perempuan) yang meniup”.",
+      "highlight": [
+        3
+      ],
+      "focus": "113:4:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/711ab7e77c45f8e8.mp3",
+        "ms": 7628,
+        "sha256": "c9d057452a5e75d173abbf9df504526e0eed5c385b6191d69b43af71d19daf5c"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.28
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.4
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.46,
+          "e": 0.96
+        },
+        {
+          "t": "yaitu",
+          "s": 1.0,
+          "e": 1.44
+        },
+        {
+          "t": "ٱلنَّفَّٰثَٰتِ (an-naffāṡāti),",
+          "s": 1.547,
+          "e": 2.88
+        },
+        {
+          "t": "yang",
+          "s": 2.992,
+          "e": 3.44
+        },
+        {
+          "t": "artinya",
+          "s": 3.5,
+          "e": 4.0
+        },
+        {
+          "t": "penyihir,",
+          "s": 4.176,
+          "e": 5.68
+        },
+        {
+          "t": "perempuan,",
+          "s": 5.72,
+          "e": 6.8
+        },
+        {
+          "t": "yang",
+          "s": 6.848,
+          "e": 7.04
+        },
+        {
+          "t": "meniup.",
+          "s": 7.08,
+          "e": 7.6
+        }
+      ]
+    },
+    "al-falaq:4:meaning:4": {
+      "text": "Itu kata keempat, yaitu fi, yang artinya pada.",
+      "display": "Itu kata keempat, yaitu فِى (fī), yang artinya “pada”.",
+      "highlight": [
+        4
+      ],
+      "focus": "113:4:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/f7d18335e4682d50.mp3",
+        "ms": 4049,
+        "sha256": "52f9ad48e9e0ababc2838b386bb9edb443ca8cb520fdde5956b6c94dcfce9e6c"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.384,
+          "e": 0.64
+        },
+        {
+          "t": "keempat,",
+          "s": 0.693,
+          "e": 1.28
+        },
+        {
+          "t": "yaitu",
+          "s": 1.32,
+          "e": 1.68
+        },
+        {
+          "t": "فِى (fī),",
+          "s": 1.813,
+          "e": 2.16
+        },
+        {
+          "t": "yang",
+          "s": 2.256,
+          "e": 2.64
+        },
+        {
+          "t": "artinya",
+          "s": 2.7,
+          "e": 3.2
+        },
+        {
+          "t": "pada.",
+          "s": 3.344,
+          "e": 4.0
+        }
+      ]
+    },
+    "al-falaq:4:meaning:5": {
+      "text": "Itu kata kelima, yang artinya buhul-buhul.",
+      "display": "Itu kata kelima, yaitu ٱلْعُقَدِ (al-‘uqadi), yang artinya “buhul-buhul”.",
+      "highlight": [
+        5
+      ],
+      "focus": "113:4:5",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/9851820267425d7a.mp3",
+        "ms": 3004,
+        "sha256": "403b07d9a44a9f3f6f8db33be1657ff16823dffb910c3178f975a78b799f17f0"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.2
+        },
+        {
+          "t": "kata",
+          "s": 0.224,
+          "e": 0.32
+        },
+        {
+          "t": "kelima, yaitu ٱلْعُقَدِ (al-‘uqadi),",
+          "s": 0.36,
+          "e": 0.88
+        },
+        {
+          "t": "yang",
+          "s": 0.928,
+          "e": 1.12
+        },
+        {
+          "t": "artinya",
+          "s": 1.2,
+          "e": 1.76
+        },
+        {
+          "t": "buhul-buhul.",
+          "s": 1.893,
+          "e": 2.96
+        }
+      ]
+    },
     "al-falaq:4:map:new": {
       "text": "Di ayat ini ada satu hal baru: جَمْع مُؤَنَّث سَالِم.",
       "display": "Di ayat ini ada satu hal baru: jamak mu’annats salim (جَمْع مُؤَنَّث سَالِم).",
@@ -23357,6 +24342,301 @@
           "t": "kelima.",
           "s": 2.2,
           "e": 2.72
+        }
+      ]
+    },
+    "al-falaq:5:meaning:1": {
+      "text": "Itu kata pertama, yaitu wa min, yang artinya dan dari.",
+      "display": "Itu kata pertama, yaitu وَمِن (wa min), yang artinya “dan dari”.",
+      "highlight": [
+        1
+      ],
+      "focus": "113:5:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/20271a996c4de531.mp3",
+        "ms": 5329,
+        "sha256": "29c7545652969f3d8fde0916aecf0abf530d8e9c3bdfe951c95aa3eebcd3d181"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "pertama,",
+          "s": 0.528,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.24,
+          "e": 1.6
+        },
+        {
+          "t": "وَمِن (wa min),",
+          "s": 1.813,
+          "e": 3.2
+        },
+        {
+          "t": "yang",
+          "s": 3.232,
+          "e": 3.36
+        },
+        {
+          "t": "artinya",
+          "s": 3.42,
+          "e": 3.92
+        },
+        {
+          "t": "dan",
+          "s": 4.1,
+          "e": 4.64
+        },
+        {
+          "t": "dari.",
+          "s": 4.736,
+          "e": 5.28
+        }
+      ]
+    },
+    "al-falaq:5:meaning:2": {
+      "text": "Itu kata kedua, yaitu syarri, yang artinya kejahatan.",
+      "display": "Itu kata kedua, yaitu شَرِّ (syarri), yang artinya “kejahatan”.",
+      "highlight": [
+        2
+      ],
+      "focus": "113:5:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/8c94a117ae2a37ea.mp3",
+        "ms": 4127,
+        "sha256": "e0efe124f07434c6be370d5f4646700646d61653738474bcb94923643908bf79"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.56
+        },
+        {
+          "t": "kedua,",
+          "s": 0.62,
+          "e": 1.12
+        },
+        {
+          "t": "yaitu",
+          "s": 1.2,
+          "e": 1.6
+        },
+        {
+          "t": "شَرِّ (syarri),",
+          "s": 1.68,
+          "e": 2.24
+        },
+        {
+          "t": "yang",
+          "s": 2.32,
+          "e": 2.64
+        },
+        {
+          "t": "artinya",
+          "s": 2.68,
+          "e": 3.12
+        },
+        {
+          "t": "kejahatan.",
+          "s": 3.2,
+          "e": 4.08
+        }
+      ]
+    },
+    "al-falaq:5:meaning:3": {
+      "text": "Itu kata ketiga, yaitu hasidin, yang artinya orang yang dengki.",
+      "display": "Itu kata ketiga, yaitu حَاسِدٍ (ḥāsidin), yang artinya “orang yang dengki”.",
+      "highlight": [
+        3
+      ],
+      "focus": "113:5:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/8c23b2c366e9091a.mp3",
+        "ms": 5329,
+        "sha256": "ce390c65aae8a279e5863cbc55377dfc9e8cd35cb5979a28eb1346ea602fcc80"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.52,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.2,
+          "e": 1.68
+        },
+        {
+          "t": "حَاسِدٍ (ḥāsidin),",
+          "s": 1.82,
+          "e": 2.64
+        },
+        {
+          "t": "yang",
+          "s": 2.752,
+          "e": 3.2
+        },
+        {
+          "t": "artinya",
+          "s": 3.26,
+          "e": 3.84
+        },
+        {
+          "t": "orang",
+          "s": 3.947,
+          "e": 4.48
+        },
+        {
+          "t": "yang",
+          "s": 4.528,
+          "e": 4.72
+        },
+        {
+          "t": "dengki.",
+          "s": 4.76,
+          "e": 5.28
+        }
+      ]
+    },
+    "al-falaq:5:meaning:4": {
+      "text": "Itu kata keempat, yaitu idza, yang artinya apabila.",
+      "display": "Itu kata keempat, yaitu إِذَا (iżā), yang artinya “apabila”.",
+      "highlight": [
+        4
+      ],
+      "focus": "113:5:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/54fa864193a5b291.mp3",
+        "ms": 4049,
+        "sha256": "0c05ca3115a03c50ea61644438d141e116f967126c97c8000f40369d50f26f04"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "keempat,",
+          "s": 0.533,
+          "e": 0.96
+        },
+        {
+          "t": "yaitu",
+          "s": 1.0,
+          "e": 1.44
+        },
+        {
+          "t": "إِذَا (iżā),",
+          "s": 1.6,
+          "e": 2.32
+        },
+        {
+          "t": "yang",
+          "s": 2.352,
+          "e": 2.48
+        },
+        {
+          "t": "artinya",
+          "s": 2.54,
+          "e": 3.04
+        },
+        {
+          "t": "apabila.",
+          "s": 3.173,
+          "e": 4.0
+        }
+      ]
+    },
+    "al-falaq:5:meaning:5": {
+      "text": "Itu kata kelima, yaitu hasada, yang artinya dia dengki.",
+      "display": "Itu kata kelima, yaitu حَسَدَ (ḥasada), yang artinya “dia dengki”.",
+      "highlight": [
+        5
+      ],
+      "focus": "113:5:5",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-falaq/4ba12d9a097cd6d1.mp3",
+        "ms": 5251,
+        "sha256": "a0ccf42ce7ff9c7014beeea5fa06a6117833bac606a2735dbb34e9102adf715b"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "kelima,",
+          "s": 0.52,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.08,
+          "e": 1.52
+        },
+        {
+          "t": "حَسَدَ (ḥasada),",
+          "s": 1.62,
+          "e": 2.4
+        },
+        {
+          "t": "yang",
+          "s": 2.544,
+          "e": 3.12
+        },
+        {
+          "t": "artinya",
+          "s": 3.18,
+          "e": 3.68
+        },
+        {
+          "t": "dia",
+          "s": 3.88,
+          "e": 4.48
+        },
+        {
+          "t": "dengki.",
+          "s": 4.6,
+          "e": 5.2
         }
       ]
     },
