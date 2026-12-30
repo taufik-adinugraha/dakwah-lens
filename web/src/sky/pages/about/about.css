@@ -54,6 +54,12 @@
   .ke-bawah img + img {
     margin-left: -26px;
   }
+  /* in the sky, not on the hills: a palm grew through the words */
+  @media (min-width: 900px) {
+    .ke-bawah {
+      top: calc(100svh - 128px);
+    }
+  }
   .halaqoh {
     --rx: min(430px, 38vw);
     --ry: min(118px, 13svh);
