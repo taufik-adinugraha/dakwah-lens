@@ -58,7 +58,7 @@ export function b_bersama(W) {
       } catch (x) {}
       t.remove();
     }
-    kabar(b, ok ? b?.dataset.tersalin || "Tersalin" : b?.dataset.gagal || "Belum tersalin");
+    kabar(b, ok ? b?.dataset.tersalin || "Sudah di-copy" : b?.dataset.gagal || "Belum bisa di-copy");
   };
   B.bagi = async (o, b) => {
     if (navigator.share) {
