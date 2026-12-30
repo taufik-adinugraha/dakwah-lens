@@ -161,6 +161,11 @@ export function TopicView(props: TopicData & { posts: Post[]; more: boolean; nex
               {t("topics_all")}
             </SkyLink>
           )}
+          {total === 0 && !briefing && !chosen && (
+            <SkyLink className="tombol" href="/radar#h-tema">
+              {t("other_themes")}
+            </SkyLink>
+          )}
         </p>
       </section>
       <Gap />

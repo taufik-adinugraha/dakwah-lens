@@ -45,5 +45,8 @@ describe("the page of a theme", () => {
     const text = textOf(page(empty));
     expect(text.split(messages.Theme.empty)).toHaveLength(3);
     expect(page(empty)).not.toContain('id="bukit"');
+    // and the page goes on somewhere: to the other themes (only then, one golden button a screen)
+    expect(page(empty)).toContain('href="/id/radar#h-tema"');
+    expect(page(whole)).not.toContain('href="/id/radar#h-tema"');
   });
 });
