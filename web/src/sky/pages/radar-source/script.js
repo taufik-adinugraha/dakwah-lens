@@ -98,7 +98,23 @@ export function start(W) {
 
   /* ---------- up and down ---------- */
   const nn = $("#n-naik"),
+    tangga = $(".tangga"),
     tl = $$(".tangga button");
+  /* a number that would lie on one of the lines moves just past it, away from its picture */
+  if (tangga)
+    S.saatUkur(() => {
+      const lines = $$(".grs", tangga).map((g) => g.offsetTop),
+        u = lines[1] - lines[0];
+      $$("li", tangga).forEach((li) => {
+        const b = $("b", li),
+          down = li.classList.contains("turun"),
+          half = (li.firstChild.offsetHeight / 2 - 2) * (down ? -1 : 1),
+          near = lines[1] - +li.style.getPropertyValue("--v") * u + half - (down ? 4 : 0),
+          far = near + b.offsetHeight * (down ? -1 : 1),
+          line = lines.find((y) => Math.min(near, far) < y && Math.max(near, far) > y);
+        b.style.setProperty("--geser", line === undefined ? "0px" : (line - near + (down ? -2 : 1)).toFixed(1) + "px");
+      });
+    });
   function sebut(b) {
     if (b.getAttribute("aria-pressed") === "true") return;
     tl.forEach((x) => x.setAttribute("aria-pressed", x === b));

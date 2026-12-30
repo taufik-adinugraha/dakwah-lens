@@ -15,7 +15,7 @@ import "./radar-source.css";
 /** Where each region stands on the map, and its name beside or below it, in hundredths of the map. */
 const PLACES: Record<Region | "national", [x: number, y: number, nameX: number, nameY: number]> = {
   sumatera: [14.29, 38.64, 4, 74],
-  jabodetabek: [25.43, 72.16, 17.5, 97],
+  jabodetabek: [25.43, 72.16, 15.6, 97],
   jawa_barat: [27.6, 76.14, 29.2, 97],
   jawa_tengah_diy: [32.79, 78.12, 43.5, 97],
   jawa_timur: [37.99, 80.4, 57.8, 97],

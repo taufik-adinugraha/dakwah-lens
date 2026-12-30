@@ -3,6 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 
 import { SOCIAL_ICON_PATHS } from "@/lib/social-accounts";
 import { Arrow } from "@/sky/chrome/Marks";
+import { softHyphens } from "@/sky/soft-hyphens";
 import { SkyLink } from "@/sky/SkyLink";
 import { ThemePicture } from "@/sky/SkyPicture";
 
@@ -58,7 +59,7 @@ export function RadarView(props: RadarData) {
             <span className="btg">
               <b>{n(topic.count)}</b>
             </span>
-            <span className="nm">{topic.name}</span>
+            <span className="nm">{softHyphens(topic.name)}</span>
           </a>
         </li>
       ))}
@@ -252,7 +253,8 @@ export function RadarView(props: RadarData) {
                         })}
                       </small>
                       {p.topTopic && <small className="paling">{t("top_topic", { topic: p.topTopic })}</small>}
-                      <SkyLink className="tombol kecil" href={`/radar/${p.key}`}>
+                      {/* the news itself, not the map above it */}
+                      <SkyLink className="tombol kecil" href={`/radar/${p.key}${p.key === "mainstream" || p.key === "youtube" ? "#daftar" : ""}`}>
                         {t(p.key === "mainstream" || p.key === "youtube" ? `open_${p.key}` : "open_other")}
                       </SkyLink>
                     </li>

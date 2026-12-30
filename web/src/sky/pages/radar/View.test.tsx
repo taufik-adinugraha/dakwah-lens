@@ -41,7 +41,7 @@ describe("Radar", () => {
   it("leads on: to every platform, also the paused ones, to all 14 themes and the material", () => {
     const html = page();
     for (const key of ["mainstream", "youtube", "tiktok", "x", "instagram", "facebook"])
-      expect(html).toContain(`href="/id/radar/${key}"`);
+      expect(html).toMatch(new RegExp(`href="/id/radar/${key}(#daftar)?"`));
     for (const { slug } of props.themes) expect(html).toContain(`href="/id/groups/${slug}"`);
     expect(html).toContain('href="/id/briefings"');
   });
