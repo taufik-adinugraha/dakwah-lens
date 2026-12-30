@@ -89,6 +89,30 @@ export function HomeView({
           {t("title")}
         </h1>
         <canvas className="darat" aria-hidden="true" />
+        {/* What moves can be stopped first: before the ring in the keyboard's order, in the corner to the eye. */}
+        <div className="waktu-c">
+          <span aria-hidden="true" />
+          <button type="button" aria-label={t("pause")}>
+            <svg className="jeda" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 1h3.4v14H3zM9.6 1H13v14H9.6z" />
+            </svg>
+            <svg className="lanjutkan" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 .8 14.4 8 3 15.2z" />
+            </svg>
+          </button>
+        </div>
+        <button type="button" className="suara-c" aria-label={t("sound_on")} title={t("sound_on")}>
+          <svg viewBox="0 0 28 28" aria-hidden="true">
+            <path
+              className="c"
+              d="M4.2 10.4h4.3l6-5a.6.6 0 0 1 1 .5v16.2a.6.6 0 0 1-1 .5l-6-5H4.2a1 1 0 0 1-1-1v-5.2a1 1 0 0 1 1-1z"
+            />
+            <path className="k" d="M5 11.9h4.1l4.8-4" />
+            <path className="x" d="m19.4 11.2 5.6 5.6m0-5.6-5.6 5.6" />
+            <path className="g" d="M19 10.6a5 5 0 0 1 0 6.8" />
+            <path className="g dua" d="M22 7.6a9.2 9.2 0 0 1 0 12.8" />
+          </svg>
+        </button>
         <nav className="cincin" aria-label={tSky("parts")} data-zone="doors">
           <span className="takar" aria-hidden="true" />
           <span className="takar s" style={{ width: "var(--s)", height: "var(--s)" }} aria-hidden="true" />
@@ -212,29 +236,6 @@ export function HomeView({
           </article>
         </div>
         <SocialLogos as="nav" label={t("accounts")} />
-        <div className="waktu-c">
-          <span aria-hidden="true" />
-          <button type="button" aria-label={t("pause")}>
-            <svg className="jeda" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3 1h3.4v14H3zM9.6 1H13v14H9.6z" />
-            </svg>
-            <svg className="lanjutkan" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3 .8 14.4 8 3 15.2z" />
-            </svg>
-          </button>
-        </div>
-        <button type="button" className="suara-c" aria-label={t("sound_on")} title={t("sound_on")}>
-          <svg viewBox="0 0 28 28" aria-hidden="true">
-            <path
-              className="c"
-              d="M4.2 10.4h4.3l6-5a.6.6 0 0 1 1 .5v16.2a.6.6 0 0 1-1 .5l-6-5H4.2a1 1 0 0 1-1-1v-5.2a1 1 0 0 1 1-1z"
-            />
-            <path className="k" d="M5 11.9h4.1l4.8-4" />
-            <path className="x" d="m19.4 11.2 5.6 5.6m0-5.6-5.6 5.6" />
-            <path className="g" d="M19 10.6a5 5 0 0 1 0 6.8" />
-            <path className="g dua" d="M22 7.6a9.2 9.2 0 0 1 0 12.8" />
-          </svg>
-        </button>
       </section>
 
       <div className="lanjutan">

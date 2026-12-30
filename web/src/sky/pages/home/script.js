@@ -73,6 +73,23 @@ function home(W) {
     sentuhAn = null,
     uji = null;
   const naik = [0, 0, 0, 0, 0];
+  /* the pause is kept on this device, like the sound: "1" = this visitor wants it still */
+  const DIAM = "beranda-jeda",
+    simpanJeda = (v) => {
+      try {
+        if (v) localStorage.setItem(DIAM, "1");
+        else localStorage.removeItem(DIAM);
+      } catch (e) {
+        /* works without storage too */
+      }
+    },
+    mauDiam = () => {
+      try {
+        return localStorage.getItem(DIAM) === "1";
+      } catch (e) {
+        return false;
+      }
+    };
 
   let sinar = null,
     sinarLalu = performance.now() - 3800,
@@ -380,7 +397,12 @@ function home(W) {
   W.on(garis, "animationend", () => {
     if (auto && !putar) ke(kini + 1, true);
   });
-  W.on(tb, "click", () => (sec.classList.contains("dijeda") ? lanjut() : berhenti(true)));
+  W.on(tb, "click", () => {
+    const diam = !sec.classList.contains("dijeda");
+    simpanJeda(diam);
+    if (diam) berhenti(true);
+    else lanjut();
+  });
   panah.forEach((b, i) =>
     W.on(b, "click", () => {
       if (putar) return;
@@ -1191,7 +1213,7 @@ function home(W) {
     } /* out of sight: still, except when the light changes */
     if (Math.abs(S.y - yL) > 0.4) {
       yL = S.y;
-      sec.style.setProperty("--pudar", (1 - halus(0.1, 0.42, S.y / H)).toFixed(3));
+      sec.style.setProperty("--pudar", (1 - halus(0.06, 0.24, S.y / H)).toFixed(3)); /* gone before the dark sky is behind its dark letters */
       const dk = kakiL.warna(g, S.y + 40),
         c = L.warnaDi(g, 0.5, Math.max(0, ((tn - 40) / H) * rapat)).map((v, i) =>
           Math.round((dk ? v + (dk[0][i] - v) * dk[1] : v) * 255),
@@ -1358,5 +1380,6 @@ function home(W) {
     ).observe(sec);
   }
   if (TENANG) berhenti();
+  else if (mauDiam()) berhenti(true);
   else mulaiGaris();
 }

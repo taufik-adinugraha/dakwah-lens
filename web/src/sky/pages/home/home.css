@@ -488,25 +488,28 @@
     height: 44px;
     display: grid;
     place-items: center;
-    opacity: 0.72;
-    transition: opacity 0.2s;
-  }
-  .waktu-c button:hover,
-  .waktu-c button:focus-visible {
-    opacity: 1;
   }
   .waktu-c svg {
-    width: 11px;
-    height: 11px;
+    width: 17px;
+    height: 17px;
     fill: currentColor;
+  }
+  /* a breath of light (at night: of dark) behind both, so that no palm or hill swallows them */
+  :is(.waktu-c button, .suara-c) {
+    --napas: rgb(255 255 255/0.62);
+    background: radial-gradient(closest-side, var(--napas) 40%, transparent);
+    scroll-margin-bottom: -110px; /* they stand in the lowest edge of the screen on purpose: the keyboard moves no page */
+  }
+  &[data-cahaya="malam"] :is(.waktu-c button, .suara-c) {
+    --napas: rgb(4 14 48/0.6);
   }
   .waktu-c .lanjutkan {
     display: none;
   }
   .dijeda .waktu-c .lanjutkan {
     display: block;
-    width: 16px;
-    height: 16px;
+    width: 19px;
+    height: 19px;
   }
   .dijeda .waktu-c .jeda {
     display: none;
@@ -932,6 +935,19 @@
   .waktu-c,
   .arah {
     opacity: var(--pudar, 1);
+  }
+  /* what the keyboard stands on is never faded */
+  :is(.papar, .waktu-c, #awal .logo):focus-within,
+  :is(.arah, .suara-c):focus-visible {
+    opacity: 1;
+  }
+  /* a white frame with a dark edge: seen on the deep sky above and on the pale one below */
+  #awal :focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+    box-shadow:
+      0 0 0 3px rgb(4 24 78/0.7),
+      0 0 0 8px rgb(4 24 78/0.7);
   }
   .lanjutan {
     --tinta: var(--tubuh);

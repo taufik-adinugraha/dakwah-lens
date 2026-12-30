@@ -165,6 +165,10 @@ main:focus-visible {
 }
 .lompat:focus {
   top: 8px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  color: #fff;
+  background: #06286f;
 }
 
 /* ---------- letters ---------- */
