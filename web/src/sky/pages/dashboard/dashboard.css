@@ -1123,15 +1123,40 @@
       gap: 0;
     }
   }
-  /* on a phone the sky behind these two lines is dark blue by day and in the morning too, so they are white in every light */
+  /* on a phone the sky behind the line below is dark blue by day and in the morning too, so it is white in every light */
   @media (max-width: 759px) {
-    &[data-cahaya] .salam,
-    &[data-cahaya] .disini {
+    &[data-cahaya] :is(.salam, .disini) {
       color: #fff;
       text-shadow:
         0 1px 2px rgb(4 26 74/0.85),
         0 0 7px rgb(4 26 74/0.7),
         0 0 18px rgb(4 26 74/0.6);
+    }
+    /* the names of the small rings stand in the pale lower sky, with the sun beside them */
+    &:is([data-cahaya="siang"], [data-cahaya="sore"]) .ket {
+      --bk: rgb(var(--gelap) / 0.96);
+      color: #fff;
+      text-shadow:
+        0 0 2px var(--bk),
+        0 0 3px var(--bk),
+        0 0 5px var(--bk),
+        0 0 7px var(--bk),
+        0 0 9px var(--bk),
+        0 0 12px var(--bk),
+        0 0 16px var(--bk),
+        0 0 20px var(--bk),
+        0 0 24px rgb(var(--gelap) / 0.6);
+    }
+    &[data-cahaya="pagi"]:not(.tanpa-gl) .ket {
+      color: #010a24;
+      text-shadow:
+        0 0 5px rgb(255 255 255/0.5),
+        0 0 12px rgb(255 255 255/0.45);
+    }
+    /* the greeting lies on the clouds above the bar */
+    &:is([data-cahaya="pagi"], [data-cahaya="siang"], [data-cahaya="sore"]) .salam {
+      color: #010a24;
+      text-shadow: 0 0 9px rgb(255 255 255/0.5);
     }
   }
   /* without WebGL or without scripts: the deep plain sky of the other pages (styles/ruang.css), so all ink is light */

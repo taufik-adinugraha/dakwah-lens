@@ -343,6 +343,11 @@
   .semua h2 {
     font-size: clamp(28px, 3.1vw, 46px);
   }
+  .semua .kecil {
+    --teduh: 0 0 3px rgb(6 26 74/0.8), 0 0 8px rgb(6 26 74/0.7), 0 0 18px rgb(6 26 74/0.6);
+    color: #fff;
+    text-shadow: var(--teduh);
+  }
   .pilih-bulan label {
     position: relative;
     display: inline-block;
