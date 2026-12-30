@@ -41,6 +41,26 @@
     font-size: 17px;
     text-shadow: var(--teduh);
   }
+  /* the letters of the text, as on the reading pages (reading/ukuran.js) */
+  .dua-a {
+    display: inline-flex;
+    align-items: baseline;
+    margin: 0 -8px;
+  }
+  .dua-a button {
+    width: 44px;
+    height: 44px;
+    font: 400 19px/44px var(--judul);
+    color: var(--h2);
+    cursor: pointer;
+    text-shadow: inherit;
+  }
+  .dua-a .besarkan {
+    font-size: 28px;
+  }
+  .dua-a [disabled] {
+    opacity: 0.45;
+  }
   #bagi-p {
     display: inline-flex;
     align-items: center;
@@ -231,7 +251,7 @@
   .teks {
     width: min(34em, 100%);
     margin-inline: auto;
-    font-size: 19px;
+    font-size: calc(19px * var(--besar, 1));
     line-height: 1.74;
     text-align: left;
     text-shadow: var(--teduh);
@@ -981,7 +1001,7 @@
       top: 12px;
     }
     .teks {
-      font-size: 18px;
+      font-size: calc(18px * var(--besar, 1));
       line-height: 1.7;
     }
     .ringkasan {
@@ -1207,7 +1227,7 @@
   }
   .belum p {
     max-width: 34em;
-    font-size: 19px;
+    font-size: calc(19px * var(--besar, 1));
     line-height: 1.6;
     text-wrap: balance;
     text-shadow: var(--teduh);
@@ -1219,7 +1239,7 @@
   .daftar-poin {
     width: var(--lw);
     margin-top: 30px;
-    font-size: 18px;
+    font-size: calc(18px * var(--besar, 1));
     line-height: 1.6;
   }
   .daftar-poin ul {
@@ -1326,7 +1346,7 @@
     max-width: 44em;
     margin: 0 auto;
     padding: 4px 26px 34px;
-    font-size: 18px;
+    font-size: calc(18px * var(--besar, 1));
     line-height: 1.68;
   }
   .rujukan details > div > * + * {

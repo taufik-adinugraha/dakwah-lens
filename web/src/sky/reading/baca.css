@@ -173,6 +173,10 @@
   &[data-baca][data-cahaya="malam"] {
     --kl: #121e4d;
   }
+  /* the head keeps its width at every size of the letters: both A stay under the finger */
+  .kepala-baca {
+    --kolom: min(calc(33.5 * var(--fs)), 900px);
+  }
   .kolom-b {
     position: relative;
     z-index: 1;
@@ -941,12 +945,6 @@
     &.di-lembar.lembar-bawah .bagian {
       visibility: hidden;
     }
-    /* the arrow to the top stands among the tools, not on the text */
-    &.di-lembar.lembar-bawah .arah.ke-atas {
-      right: calc(50% - 28px);
-      bottom: env(safe-area-inset-bottom);
-      z-index: 11;
-    }
     /* end of the page: the sheet is above already, but the lower menu stands over the sea */
     &.di-lembar:not(.lembar-bawah) .atas .bagian a {
       color: #fff;
@@ -1069,6 +1067,17 @@
   &.di-lembar.lembar-bawah:not(.turun) .bantu-b {
     visibility: visible;
     opacity: 1;
+  }
+  /* the arrow to the top: in the middle of the lower bar as long as there is one, else above both A */
+  &[data-baca] .arah.ke-atas {
+    bottom: 78px;
+  }
+  @media (max-width: 1239px) {
+    &.di-lembar.lembar-bawah .arah.ke-atas {
+      right: calc(50% - 28px);
+      bottom: env(safe-area-inset-bottom);
+      z-index: 11;
+    }
   }
   .bantu-b .taut {
     min-height: 48px;

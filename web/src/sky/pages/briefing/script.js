@@ -8,6 +8,7 @@ import { batang } from "@/sky/engine/batang";
 import { dibaca } from "@/sky/engine/dibaca";
 import { grafik } from "@/sky/engine/grafik";
 import { ikon } from "@/sky/engine/ikon";
+import { ukuran } from "@/sky/reading/ukuran";
 
 import { graphs } from "./graphs";
 import { themes } from "./themes";
@@ -35,6 +36,7 @@ export function start(W) {
   }
   W.Ruang.pasang({ ...sky, lukis: (_, dt) => draw && draw(W.Ruang.jam, dt) });
 
+  ukuran(W, $$("main :is(.teks > *, .daftar-poin > li, .rujukan summary)"), X.sizes);
   aside(W);
   if ($("#tema")) themes(W);
 
@@ -72,6 +74,7 @@ export function start(W) {
   if (line) {
     const choose = Bg.garis(line, { lebar: 1000, sk: 0.86, skHp: 0.8 }),
       title = $("#judul-b"),
+      open = $("#buka-b"),
       pieces = $$("li a", line);
     let now = -1,
       finger = false;
@@ -82,6 +85,7 @@ export function start(W) {
       pieces.forEach((a, k) => a.classList.toggle("kini", k === i));
       title.textContent = $("em", pieces[i]).textContent;
       title.href = pieces[i].href;
+      if (open) open.href = pieces[i].href;
     };
     say(0);
     pieces.forEach((a, i) => {

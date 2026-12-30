@@ -7,6 +7,7 @@ import { track } from "@/lib/track";
 import { b_bersama } from "../engine/b_bersama";
 import { dibaca } from "../engine/dibaca";
 import { copyText } from "./copy-text";
+import { ukuran } from "./ukuran";
 
 export function baca(W) {
   if (!W.B) b_bersama(W);
@@ -24,44 +25,11 @@ export function baca(W) {
   if (!lb) return;
   const atas = (e) => e.getBoundingClientRect().top + scrollY;
 
-  /* ---------- size of the letters: the sentence one is reading stays where it is ---------- */
-  const UK = [0.88, 1, 1.16, 1.34, 1.56];
-  let u = jepit(+(B.ambil("khutbah-ukuran") || 1), 0, 4),
-    di = false;
   const butir = $$(".naskah>:not(h2):not(.bab):not(hr),.naskah>.bab>:not(h2):not(hr),#duduk").filter(
       (e) => !e.closest("form"),
     ),
-    kini = () => {
-      const g = innerHeight * 0.16;
-      return (
-        butir.find((e) => {
-          const r = e.getBoundingClientRect();
-          return r.height && r.bottom > g;
-        }) || butir[butir.length - 1]
-      );
-    };
-  const tetap = (f) => {
-    const e = scrollY > 40 && kini(),
-      t = e && e.getBoundingClientRect().top;
-    f();
-    if (e) B.gulir(scrollY + e.getBoundingClientRect().top - t, true);
-  };
-  const pasangU = () => {
-    akar.style.setProperty("--besar", UK[u]);
-    $$(".kecilkan").forEach((b) => {
-      b.disabled = u === 0;
-    });
-    $$(".besarkan").forEach((b) => {
-      b.disabled = u === 4;
-    });
-  };
-  const besar = (k) => {
-    u = jepit(u + k, 0, 4);
-    tetap(pasangU);
-    B.simpan("khutbah-ukuran", u);
-    $(".ukuran").textContent = kata.sizes[u];
-    S.ukur();
-  };
+    { besar, kini } = ukuran(W, butir, kata.sizes);
+  let di = false;
   const tekan = (cari, f) =>
     $$(cari).forEach((b) =>
       W.on(b, "click", (e) => {
@@ -69,10 +37,6 @@ export function baca(W) {
         f(b);
       }),
     );
-  tekan(".kecilkan", () => besar(-1));
-  tekan(".besarkan", () => besar(1));
-  pasangU();
-  W.atEnd(() => akar.style.removeProperty("--besar"));
 
   /* ---------- share, copy, print, save on this device ---------- */
   tekan("[data-bagi]", async (b) => {

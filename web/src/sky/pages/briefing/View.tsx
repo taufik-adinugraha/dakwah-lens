@@ -6,6 +6,7 @@ import { ArabicText } from "@/sky/ArabicText";
 import { Arrow } from "@/sky/chrome/Marks";
 import { KitabText } from "@/sky/pages/kitab/KitabText";
 import { passagesOf } from "@/sky/reading/arrange";
+import { Sizes } from "@/sky/reading/ReadingParts";
 import { Line, Passages } from "@/sky/reading/ReadingText";
 import { sourceForEye } from "@/sky/source-name";
 import { halves } from "@/sky/reading/title";
@@ -107,6 +108,8 @@ function Whole(props: BriefingProps) {
               <button type="button" className="perlu-skrip" id="bagi-p">
                 {t("brief_share")}
               </button>
+              <Sizes />
+              <span className="ukuran sr" role="status" />
             </p>
           </div>
         </header>
@@ -266,6 +269,7 @@ function Whole(props: BriefingProps) {
       <BriefingScript
         data={{
           briefing,
+          sizes: [r("size_1"), r("size_2"), r("size_3"), r("size_4"), r("size_5")],
           numbers: numbersData(props),
           share: { title: name, text: t("b_share_text", { name, period }), url },
         }}
@@ -629,7 +633,7 @@ function Materials({
       )}
       <p className="deret-t">
         {onLine.length > 0 && !older && (
-          <SkyLink className="tombol" href={`/briefings?tema=${theme}`}>
+          <SkyLink className="tombol" id="buka-b" href={onLine[0].href}>
             {t("b_open_materials")}
           </SkyLink>
         )}
