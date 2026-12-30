@@ -486,6 +486,41 @@ function home(W) {
       jumlah = 0,
       arah = 0,
       tuju = 0;
+    /* the way there takes most of a second and starts and ends softly: the browser's own glide crosses two thirds of the screen
+       in a seventh of a second, which makes some people dizzy. A new push in the middle goes on at the same speed */
+    const LAMA = 850;
+    let luncur = null;
+    const selesai = () => {
+      if (!luncur) return;
+      cancelAnimationFrame(luncur.id);
+      luncur = null;
+      html.style.scrollSnapType = "";
+    };
+    const luncurKe = (y1) => {
+      const v0 = luncur ? luncur.v : 0,
+        y0 = scrollY,
+        t0 = performance.now(),
+        g = { id: 0, v: v0, y: y0 };
+      if (luncur) cancelAnimationFrame(luncur.id);
+      luncur = g;
+      html.style.scrollSnapType = "none";
+      const maju = (t) => {
+        /* somebody else moved the page (the keyboard, a link, the scroll bar): leave it there */
+        if (Math.abs(scrollY - g.y) > 3) return selesai();
+        const k = Math.min(1, Math.max(0, (t - t0) / LAMA)),
+          a = k * k * (3 - 2 * k),
+          b = k * (1 - k) * (1 - k) * LAMA;
+        const y = y0 + (y1 - y0) * a + v0 * b;
+        g.v = ((y1 - y0) * 6 * k * (1 - k)) / LAMA + v0 * (1 - k) * (1 - 3 * k);
+        scrollTo({ top: k < 1 ? y : y1, behavior: "instant" });
+        g.y = scrollY;
+        if (k < 1) g.id = W.requestAnimationFrame(maju);
+        else selesai();
+      };
+      g.id = W.requestAnimationFrame(maju);
+    };
+    /* a finger takes hold of the page; a mouse button may be on its way to a link, so the glide goes on */
+    W.on(window, "pointerdown", (e) => e.pointerType === "touch" && selesai());
     /* the foot is longer than the screen on a phone: inside it the page scrolls as always */
     const diKaki = (a) => kaki.offsetHeight > S.H + 1 && scrollY > atas(kaki) - (a > 0 ? 2 : -2);
     const langkah = (a, t) => {
@@ -496,7 +531,8 @@ function home(W) {
       kapan = t;
       if (ke === undefined) return;
       tuju = ke;
-      scrollTo({ top: ke, behavior: TENANG ? "auto" : "smooth" });
+      if (TENANG) scrollTo({ top: ke, behavior: "auto" });
+      else luncurKe(ke);
     };
     W.on(
       window,
