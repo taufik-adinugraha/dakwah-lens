@@ -186,6 +186,11 @@
   opacity: 1;
   visibility: visible;
 }
+/* nor while somebody writes: on a narrow screen it would lie over the words beside the field */
+body:has(:is(input:not([type="radio"], [type="checkbox"]), textarea):focus) .arah.ke-atas {
+  opacity: 0;
+  visibility: hidden;
+}
 @media (min-width: 900px) {
   .arah.ke-atas {
     right: calc(var(--m) - 58px);
