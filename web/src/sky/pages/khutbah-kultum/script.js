@@ -1,7 +1,9 @@
-/* Khutbah and kultum on a round rack that turns. The scroll that comes to the front lies down and shows its title; a tap
-   opens it, with its steps and passages. Everything it shows stands in the lists of the page (View.tsx): both kinds of
-   this week are there, one hidden. Other weeks are links. */
+/* The library. Khutbah and kultum hang on a round rack that turns. The scroll that comes to the front lies down and shows
+   its title; a tap opens it, with its steps and passages. Everything it shows stands in the lists of the page (View.tsx):
+   both kinds of this week are there, one hidden. Other weeks are links. The lists below are React's (Shelves.tsx): it
+   hears from here which of the two was chosen, and says it when it was chosen there. */
 import { bagian } from "@/sky/engine/bagian";
+import { ketik } from "@/sky/engine/ketik";
 
 export function start(W) {
   bagian(W);
@@ -11,6 +13,11 @@ export function start(W) {
     { jepit, halus } = W.Langit,
     D = document;
   R.pasang({ rapat: [2.1, 2.5], bulanRendah: true, tinggi: 1.3 });
+  ketik(W);
+  W.on(D, "isi-pustaka", () => {
+    R.gambar($("#pustaka"));
+    S.ukur();
+  });
   if (!$(".rak")) return;
   const E = (t, k) => {
     const e = D.createElement(t);
@@ -22,7 +29,7 @@ export function start(W) {
     M = Object.fromEntries(
       JENIS.map((k) => [
         k,
-        $$(".daftar-naskah > li", bagi(k)).map((li) => ({
+        (bagi(k) ? $$(".daftar-naskah > li", bagi(k)) : []).map((li) => ({
           t: li.dataset.t,
           w: +li.dataset.w,
           khusus: "khusus" in li.dataset,
@@ -43,7 +50,7 @@ export function start(W) {
     isiR = $(".isi-rinci"),
     kabar = $("#kabar"),
     jauh = $$(".rak-jauh"),
-    jb = $$(".dua-jenis a"),
+    jb = $$(".dua-jenis a[data-j]"),
     P = $$(".rak>svg path");
   const q = new URLSearchParams(location.search);
   let j = $(".dua-jenis [aria-current]").dataset.j,
@@ -208,7 +215,7 @@ export function start(W) {
     if (x) p.searchParams.set("theme", x.t);
     history.replaceState(history.state, "", p);
     /* a week keeps the kind, a kind keeps the week */
-    [...jb, ...$$("[data-pekan]")].forEach((a) => {
+    [...jb, ...jauh].forEach((a) => {
       const u = new URL(a.href);
       if ((a.dataset.j || j) === "kultum") u.searchParams.set("tab", "kultum");
       else u.searchParams.delete("tab");
@@ -261,7 +268,6 @@ export function start(W) {
     JENIS.forEach((k) => {
       $(`.kosong-rak[data-jenis="${k}"]`).hidden = k !== j || !!N;
       $(`.baca-g[data-jenis="${k}"]`).hidden = k !== j || !N;
-      bagi(k).hidden = k !== j || !N;
     });
     $$(".rak .arah").forEach((b) => (b.hidden = N < 2));
     if (U && N) {
@@ -324,33 +330,38 @@ export function start(W) {
   };
 
   /* ---------- the other kind of this week ---------- */
+  function gantiJenis(baru) {
+    if (baru === j) return;
+    const t = I[mod(Math.round(tuju))]?.t;
+    tutup();
+    j = baru;
+    rangkai();
+    const z = Math.max(
+      0,
+      I.findIndex((x) => x.t === t),
+    );
+    if (TENANG) {
+      pos = tuju = z;
+    } else {
+      pos = z - 0.62;
+      tuju = z;
+    }
+    if (n()) {
+      kd = -1;
+      mulai();
+    }
+    tulis();
+  }
   jb.forEach((b) =>
     W.on(b, "click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      if (b.dataset.j === j) return;
-      const t = I[mod(Math.round(tuju))]?.t;
-      tutup();
-      j = b.dataset.j;
-      rangkai();
-      const z = Math.max(
-        0,
-        I.findIndex((x) => x.t === t),
-      );
-      if (TENANG) {
-        pos = tuju = z;
-      } else {
-        pos = z - 0.62;
-        tuju = z;
-      }
+      gantiJenis(b.dataset.j);
       kabar.textContent = `${b.textContent}, ${n()}`;
-      if (n()) {
-        kd = -1;
-        mulai();
-      }
-      tulis();
+      D.dispatchEvent(new CustomEvent("jenis-dari-rak", { detail: j }));
     }),
   );
+  W.on(D, "jenis-ke-rak", (e) => gantiJenis(e.detail));
 
   /* ---------- finger, mouse, wheel, keyboard ---------- */
   let geserBaru = false;
@@ -502,12 +513,14 @@ export function start(W) {
     const H = S.H,
       V = S.W,
       hp = V < 760,
+      pdk = H < 690,
       lebih = Math.max(0, H - (hp ? 740 : 700)),
-      lp = hp ? 74 + lebih * 0.1 : 88 + lebih * 0.1,
+      /* the title, and below it the week */
+      jt = (hp ? 66 : pdk ? 62 : 82) + lebih * 0.06,
+      lp = jt + $("#judul").offsetHeight + (hp ? 4 : pdk ? 0 : 6) + lebih * 0.04,
       ry = hp ? 18 : 25 + Math.min(12, lebih * 0.05),
-      cy = lp + (hp ? 34 : 38) + ry,
-      lk = hp ? Math.min(300, V * 0.77) : Math.min(520, 440 + lebih * 0.35),
-      pdk = H < 690;
+      cy = lp + (hp ? 34 : pdk ? 27 : 38) + ry,
+      lk = hp ? Math.min(300, V * 0.77) : Math.min(520, 440 + lebih * 0.35);
     U = {
       x: V / 2,
       cy,
@@ -516,7 +529,7 @@ export function start(W) {
       lk,
       lb: hp ? V - 34 : Math.min(640, V * 0.6),
       lv: hp ? 128 + Math.min(30, lebih * 0.1) : 176 + Math.min(50, lebih * 0.16),
-      gt: cy + ry + (hp ? 42 : pdk ? 42 : 50),
+      gt: cy + ry + (hp ? 42 : pdk ? 36 : 50),
       bd: hp ? 0.8 : pdk ? 0.84 : 1,
       lg: hp ? V * 0.42 : 260,
       w0: 0,
@@ -527,6 +540,7 @@ export function start(W) {
       U.w0 = Math.min(...ws);
       U.w1 = Math.max(...ws);
     }
+    awal.style.setProperty("--jt", jt.toFixed(0));
     awal.style.setProperty("--lp", lp.toFixed(0));
     rak.style.setProperty("--gt", U.gt.toFixed(0));
     awal.style.setProperty("--jb", hp ? 14 : pdk ? 12 : 20);

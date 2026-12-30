@@ -16,14 +16,15 @@ import {
 } from "@/lib/khutbah-kultum";
 import { formatWeekLabel } from "@/lib/week-filter";
 
-import type { Kind, Script } from "./View";
+import type { Scroll } from "./asked";
+import type { Script } from "./View";
 
 /**
  * What the library shows of a briefing's khutbah or kultum, all of it taken from the text itself: its title, the steps
  * it asks for (or else its first paragraph) and its first passages. Null when the briefing hasn't that section, so
  * nothing here can lead to a page that doesn't exist.
  */
-function toScript(b: KhutbahKultumBriefing, kind: Kind, locale: string): Script | null {
+function toScript(b: KhutbahKultumBriefing, kind: Scroll, locale: string): Script | null {
   const section = extractDeliverableSection(locale === "en" && b.summaryMdEn ? b.summaryMdEn : b.summaryMd, kind);
   if (!section) return null;
 
@@ -52,7 +53,7 @@ function toScript(b: KhutbahKultumBriefing, kind: Kind, locale: string): Script 
 }
 
 /** The scripts of one kind: special editions first, newest first, then the themes in their usual order. */
-export function scriptsOf(briefings: KhutbahKultumBriefing[], kind: Kind, locale: string): Script[] {
+export function scriptsOf(briefings: KhutbahKultumBriefing[], kind: Scroll, locale: string): Script[] {
   const order = (b: KhutbahKultumBriefing) => BRIEFING_GROUPS.indexOf(b.themeGroup);
   return [...briefings]
     .sort((a, b) => order(a) - order(b) || b.generatedAt.getTime() - a.generatedAt.getTime())

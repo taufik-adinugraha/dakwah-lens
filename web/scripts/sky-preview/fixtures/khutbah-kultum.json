@@ -2,7 +2,7 @@
  "page": "khutbah-kultum",
  "path": "/khutbah-kultum",
  "props": {
-  "kind": "khutbah",
+  "scroll": "khutbah",
   "week": {
    "start": "2026-12-21",
    "name": "21–27 Des",
@@ -860,6 +860,87 @@
     "start": "2026-12-14",
     "name": "14–20 Des",
     "now": false
+   }
+  ],
+  "shown": {
+   "asked": {
+    "kind": "khutbah",
+    "week": "2026-12-21",
+    "theme": null,
+    "query": ""
+   },
+   "shelf": null
+  },
+  "themes": [
+   {
+    "slug": "hukum-keadilan",
+    "name": "Hukum & Keadilan",
+    "special": false
+   },
+   {
+    "slug": "sosial-keluarga",
+    "name": "Sosial & Keluarga",
+    "special": false
+   },
+   {
+    "slug": "ekonomi-bisnis",
+    "name": "Ekonomi & Bisnis",
+    "special": false
+   },
+   {
+    "slug": "aqidah-ibadah",
+    "name": "Aqidah & Ibadah",
+    "special": false
+   },
+   {
+    "slug": "kesehatan-kehidupan",
+    "name": "Kesehatan & Kehidupan",
+    "special": false
+   },
+   {
+    "slug": "pendidikan-sdm",
+    "name": "Pendidikan & SDM",
+    "special": false
+   },
+   {
+    "slug": "lingkungan-bencana",
+    "name": "Lingkungan & Bencana",
+    "special": false
+   },
+   {
+    "slug": "pemerintahan-kebijakan",
+    "name": "Pemerintahan & Kebijakan",
+    "special": false
+   },
+   {
+    "slug": "patologi-sosial-digital",
+    "name": "Patologi Sosial Digital",
+    "special": false
+   },
+   {
+    "slug": "teknologi-ai",
+    "name": "Teknologi & AI",
+    "special": false
+   },
+   {
+    "slug": "pekerja-pertanian-rakyat",
+    "name": "Pekerja & Pertanian Rakyat",
+    "special": false
+   },
+   {
+    "slug": "konflik-geopolitik",
+    "name": "Konflik & Geopolitik",
+    "special": false
+   },
+   {
+    "slug": "inspirasi-kisah-pribadi",
+    "name": "Inspirasi & Kisah Pribadi",
+    "special": false
+   },
+   {
+    "slug": "toleransi-lintas-iman",
+    "name": "Toleransi & Lintas-Iman",
+    "special": false
    }
   ]
  }
