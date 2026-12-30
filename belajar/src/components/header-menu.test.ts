@@ -143,8 +143,10 @@ describe("the header's Menu", () => {
     expect(src).toContain("outside: true,");
     expect(src).toContain("ref={menuPanel}");
     expect(src).not.toMatch(/document\.addEventListener/);
-    // Choosing an in-app link closes the Menu (the layout, and so the header, stays mounted).
-    expect(src.match(/onClick=\{leave\}/g)).toHaveLength(3);
+    // Choosing a link closes the Menu (the layout, and so the header, stays mounted; the main site is left with it
+    // closed, so that the browser's Back finds it so), and Back and Forward close it as well.
+    expect(src.match(/onClick=\{leave\}/g)).toHaveLength(4);
+    for (const kind of ["popstate", "pagehide"]) expect(src).toContain(`window.addEventListener("${kind}", shut)`);
   });
 
   it("is driven in CI by the markers the component carries (they cannot be run on a laptop)", () => {

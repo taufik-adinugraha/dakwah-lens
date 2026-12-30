@@ -54,7 +54,18 @@ export function HeaderControls({ locale }: { locale: string }) {
     });
   }, [open]);
 
-  // A menu link navigates inside the app (the layout stays): close first.
+  // The browser's Back and Forward, here or from another site: the page comes back without its Menu.
+  useEffect(() => {
+    const shut = () => setOpenOn(null);
+    window.addEventListener("popstate", shut);
+    window.addEventListener("pagehide", shut);
+    return () => {
+      window.removeEventListener("popstate", shut);
+      window.removeEventListener("pagehide", shut);
+    };
+  }, []);
+
+  // A menu link leads away: close first.
   const leave = () => setOpenOn(null);
   const close = () => {
     leave();
@@ -126,7 +137,7 @@ export function HeaderControls({ locale }: { locale: string }) {
                     prefix /belajar and soft-navigate across apps). */}
                 {/* Highlighted (operator 2026-11-06): the one row that leads
                     people on to the main site, filled where the others are white. */}
-                <a href={`/${locale}`} data-header-menu-main="" className="menu-row-main">
+                <a href={`/${locale}`} onClick={leave} data-header-menu-main="" className="menu-row-main">
                   <ArrowLeft aria-hidden className="h-5 w-5 shrink-0" />
                   {/* "Dakwah-Lens" is never cut at its hyphen (line breaks, 2026-10-10). */}
                   <span>
