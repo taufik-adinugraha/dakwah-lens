@@ -230,7 +230,9 @@
 }
 /* the metal arrows left and right of the book */
 .buku .arah {
-  top: 50%;
+  /* the middle of the book at its usual height: a page that needs more room makes it longer below, and the arrow stays
+     where the finger is */
+  top: var(--tengah, clamp(165px, 25svh, 230px));
   margin-top: -28px;
   z-index: 6;
 }

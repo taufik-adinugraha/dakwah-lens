@@ -165,6 +165,12 @@
     left: 13px;
   }
 }
+/* signed in on a narrow or enlarged laptop: "Progres", so that the parts and the search don't touch */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .berakun .alat i {
+    display: none;
+  }
+}
 @media (max-width: 899px) {
   .berakun .nama.nama {
     font-size: 0;
@@ -197,7 +203,7 @@ body:has(:is(input:not([type="radio"], [type="checkbox"]), textarea):focus) .ara
 }
 @media (min-width: 900px) {
   .arah.ke-atas {
-    right: calc(var(--m) - 58px);
+    right: max(8px, calc(var(--m) - 58px)); /* whole on a narrow or enlarged screen too */
     bottom: 24px;
   }
 }
