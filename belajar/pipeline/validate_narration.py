@@ -268,7 +268,9 @@ EXERCISE_GUIDE_PARTS: dict[str, tuple[str, ...]] = {
 # "shared:ex:${key}:${part}" are added from EXERCISE_GUIDE_PARTS.
 # No "try_again" since 2026-10-11: a wrong pick is not voiced (operator 2026-10-10: "give
 # narration/voice only for the correct answer").
-SHARED_KEYS = ("start", "resume", "correct", "revealed", "reminder", "skip_offer", "surah_done")
+# "words_again" (2026-12-30, "the meaning first"): said between the pass over the words' meanings
+# with its warm-up and the first word in its parts.
+SHARED_KEYS = ("start", "resume", "correct", "revealed", "reminder", "skip_offer", "surah_done", "words_again")
 ACRONYMS = {"AI"}
 HONORIFICS = ("subhanahu wa ta'ala", "shallallahu 'alaihi wa sallam")
 
@@ -390,6 +392,24 @@ def map_closing_parts(entry: dict | None) -> list[str]:
     return ["learned", "map:total"] + [f"map:total:{k}" for k in range(1, len(entry.get("total") or []) + 1)]
 
 
+# "The meaning first" (owner 2026-12-30): every ayah says what each of its words means, one after
+# another, before any grammar — "meaning:<n>", worded like the explanation line of "dengar dan klik"
+# (the same text is the same recording).
+MEANING_PART = re.compile(r"meaning:([1-9]\d*)")
+# What isim, fi'il and huruf are, said once before the warm-up of the first ayah of the surah that
+# hosts lesson zero: a newcomer who starts at that ayah has not heard it yet.
+KINDS_PART = f"ex:{QUIZ.WARMUP}:kinds"
+
+
+def meaning_parts(ayah: dict) -> list[str]:
+    return [f"meaning:{i}" for i in range(1, len(ayah["words"]) + 1)]
+
+
+def says_kinds(lesson: dict, compose: dict | None, ayah: dict) -> bool:
+    """Whether this ayah's warm-up is preceded by KINDS_PART."""
+    return lesson_zero(lesson, compose) is not None and ayah["ayah"] == lesson["ayat"][0]["ayah"]
+
+
 def expected_parts(lesson: dict, library: dict, compose: dict | None = None,
                    quiz: dict | None = None, lessonmap: dict | None = None,
                    curriculum: dict | None = None) -> dict[int, list[str]]:
@@ -407,7 +427,7 @@ def expected_parts(lesson: dict, library: dict, compose: dict | None = None,
     last = lesson["ayat"][-1]["ayah"]
     for a in lesson["ayat"]:
         entry = LESSONMAP.ayah_entry(lessonmap, a["ayah"])
-        parts = ["intro", "recite"] + map_opening_parts(entry)
+        parts = ["intro", "recite"] + meaning_parts(a) + map_opening_parts(entry)
         p = primer_of(compose, a["ayah"])
         if p:
             parts += [f"primer:{k}" for k in range(1, len(p.get("lines") or []) + 1)]
@@ -416,6 +436,8 @@ def expected_parts(lesson: dict, library: dict, compose: dict | None = None,
         plan = QUIZ.ayah_plan(quiz, a["ayah"])
         for ex in plan:
             if ex["key"] in OPENING_EXERCISES:
+                if ex["key"] == QUIZ.WARMUP and says_kinds(lesson, compose, a):
+                    parts.append(KINDS_PART)
                 parts += [f"ex:{ex['key']}:intro"] + [f"ex:{ex['key']}:{q['n']}:why" for q in ex["questions"]]
         for i, w in enumerate(a["words"], 1):
             parts.append(f"w{i}")
@@ -591,7 +613,7 @@ def line_view(ayah: dict | None, part: str, compose: dict | None = None,
         return [], None  # lesson zero: no ayah, so nothing to light and no word card
     if part in ("intro", "recite", "structure", "recap", "ex:tap-word:intro", f"ex:{QUIZ.WARMUP}:intro"):
         return list(WHOLE_AYAH), None
-    m = re.fullmatch(r"w([1-9]\d*)(?::compose:[1-9]\d*)?", part)
+    m = re.fullmatch(r"w([1-9]\d*)(?::compose:[1-9]\d*)?", part) or MEANING_PART.fullmatch(part)
     if m:
         n = int(m.group(1))
         return [n], ayah["words"][n - 1]["loc"] if n <= len(ayah["words"]) else None
@@ -1487,7 +1509,9 @@ LATIN_CONTEXT: dict[str, str] = {
     # adalah huruf, yaitu kata tugas").
     # … and where a lesson map line says which kinds of word an ayah has (lessonmap.KINDS_SENTENCE,
     # 2026-10-18: "Dari tiga jenis kata itu, di ayat ini hanya ada isim dan huruf.").
+    # … and where the line before the first warm-up says what the three are (build_narration.KINDS_LINE).
     "حَرْف": r"(?:(?<=fi'il, dan ){h}|(?<=atau ){h}(?= \(kata tugas\))|(?<=fi'il, atau ){h}|(?<=adalah ){h}(?=, (?:yaitu|karena ia) )"
+             r"|(?<=kata kerja, dan ){h}(?=, yaitu kata tugas)"
              r"|(?<=hanya ada ){h}|(?<=hanya ada isim dan ){h}|(?<=hanya ada fi'il dan ){h})",
     # The letter of a prefixed preposition (bi-, li-), never "alif lam" or a root letter (fa', 'ain, lam).
     "بَاء": r"(?:(?<=[Hh]uruf )|(?<=jar )){h}",
@@ -2029,7 +2053,7 @@ def held(text: str, lex: Lexicon) -> list[str]:
 
 # ------------------------------------------------------------------ checks
 SLUG_ID = re.compile(
-    r"^(?P<slug>[a-z-]+):(?P<ayah>0|[1-9]\d*):(?P<part>intro|recite|map:(?:new|again|later|focus|total(?::[1-9]\d*)?)|primer:[1-9]\d*|w[1-9]\d*(?::compose:[1-9]\d*)?"
+    r"^(?P<slug>[a-z-]+):(?P<ayah>0|[1-9]\d*):(?P<part>intro|recite|meaning:[1-9]\d*|map:(?:new|again|later|focus|total(?::[1-9]\d*)?)|primer:[1-9]\d*|w[1-9]\d*(?::compose:[1-9]\d*)?"
     r"|structure(?::[1-9]\d*)?|concept:[a-z0-9-]+(?::lead|:ex:[1-9]\d*)?|learned"
     r"|ex:(?:" + "|".join(EXERCISE_KEYS) + r"):(?:[a-z][a-z_]+|[1-9]\d*:why)|recap|next|done)(?::(?P<split>[a-z]))?$"
 )
