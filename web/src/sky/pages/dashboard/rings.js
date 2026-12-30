@@ -108,9 +108,33 @@ export function rings({ jepit, campur }) {
       0,
       0.02,
     );
-    /* nothing yet: the first piece breathes */
-    if (q.empty) light(prepare(q.awal), { ...q, lit: q.next }, q.pieces ? 1 / q.pieces : 0.012);
+    /* nothing yet: where it begins breathes. Of a ring in pieces only the edge of the first: full light would say it is done */
+    if (q.empty && q.pieces) edge(prepare(q.awal), q);
+    else if (q.empty) light(prepare(q.awal), q, 0.012);
     else q.awal.width = q.awal.height = 1;
+  }
+
+  /* the edge of the piece that comes next */
+  function edge(g, q) {
+    const t = D * THICK,
+      r = D / 2 - t / 2,
+      wide = t * 0.86,
+      line = jepit(D * 0.0105, 1.5, 3.4),
+      [a, b] = pieces(q, t)[q.next[0] ?? 0],
+      stroke = (w, colour) => {
+        g.strokeStyle = colour;
+        g.lineWidth = w;
+        arc(g, r, a, b);
+        g.stroke();
+      };
+    g.shadowColor = rgb(q.b.w, 0.85);
+    g.shadowBlur = t * 0.5 * (g.canvas.width / (D * 1.3));
+    stroke(wide, rgb(q.b.inti, 1));
+    g.shadowColor = "transparent";
+    g.shadowBlur = 0;
+    g.globalCompositeOperation = "destination-out";
+    stroke(wide - line * 2, "#000");
+    g.globalCompositeOperation = "source-over";
   }
 
   /* the light, as far as f (0 to 1) */
