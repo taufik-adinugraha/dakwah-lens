@@ -31,7 +31,7 @@ export function b_bersama(W) {
     clearTimeout(b._w);
     b._w = W.setTimeout(() => {
       b.textContent = b._asli;
-    }, 2200);
+    }, 5000);
     let l = D.getElementById("b-kabar");
     if (!l) {
       l = D.createElement("p");

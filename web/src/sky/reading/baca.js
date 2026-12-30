@@ -99,16 +99,26 @@ export function baca(W) {
     track("copy", "text");
   });
   tekan("[data-cetak]", () => window.print());
+  /* what was just let go: for a while the button offers to put it back as it was */
+  let lepas = null,
+    jamL = 0;
   const rupaS = () => {
     const ada = Object.hasOwn(readSaved(), data.ref);
     $$("[data-simpan]").forEach((b) => {
       b.setAttribute("aria-pressed", ada);
-      b.textContent = ada ? kata.saved : kata.save;
+      b.textContent = ada ? kata.saved : lepas ? kata.putBack : kata.save;
     });
   };
   tekan("[data-simpan]", (b) => {
-    const ada = Object.hasOwn(readSaved(), data.ref);
-    const ok = changeSaved(data.ref, ada ? null : { ...data.saved, when: Date.now(), kind: "bacaan" });
+    const ada = Object.hasOwn(readSaved(), data.ref) ? readSaved()[data.ref] : null;
+    const ok = changeSaved(data.ref, ada ? null : (lepas ?? { ...data.saved, when: Date.now(), kind: "bacaan" }));
+    clearTimeout(jamL);
+    lepas = ok ? ada : null;
+    if (lepas)
+      jamL = W.setTimeout(() => {
+        lepas = null;
+        rupaS();
+      }, 8000);
     rupaS();
     if (!ok) b.textContent = kata.cantSave;
   });
@@ -143,8 +153,14 @@ export function baca(W) {
   /* ---------- contents ---------- */
   const db = $(".daftar-b"),
     da = db ? $$("a", db) : [],
-    tj = da.map((a) => D.getElementById(a.getAttribute("href").slice(1))),
+    tj = da.map((a) => D.getElementById(a.getAttribute("href").slice(1))), // a closed part opens when one goes there
     bi = $(".bantu-b .buka-isi");
+  da.forEach((a, i) =>
+    W.on(a, "click", () => {
+      const d = tj[i]?.querySelector(":scope > details");
+      if (d) d.open = true;
+    }),
+  );
   let kn = -1;
   const buka = (f) => {
     if (!bi) return;

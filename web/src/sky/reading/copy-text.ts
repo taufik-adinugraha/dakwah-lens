@@ -5,7 +5,7 @@ import { closeTanwin } from "../arabic";
  * is not sent twice: what the page added itself (`data-tambahan`) is left out, and what it changed for the eye (the
  * open tanwin, spaces that hold two words together) is turned back.
  */
-const BLOCK = "p,h1,h2,h3,h4,li,ul,ol,pre,blockquote,figure,figcaption,section,article,div,cite,table,hr";
+const BLOCK = "p,h1,h2,h3,h4,li,ul,ol,pre,blockquote,figure,figcaption,section,article,div,details,summary,cite,table,hr";
 const isBlock = (node: Node): node is Element => node.nodeType === 1 && (node as Element).matches(BLOCK);
 
 function words(nodes: Node[]): string {

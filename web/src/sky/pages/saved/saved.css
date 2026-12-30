@@ -534,6 +534,9 @@
       font-size: 16px;
     }
   }
+  #saklar {
+    max-width: 100%;
+  }
   /* without scripts the kinds are links; the switch takes their place */
   .pilihan {
     display: flex;

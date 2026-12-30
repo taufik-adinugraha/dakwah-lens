@@ -30,6 +30,7 @@ export function useReadingWords(): ReadingData["words"] {
   return {
     save: t("save"),
     saved: t("saved"),
+    putBack: t("put_back"),
     cantSave: t("cant_save"),
     screenOn: t("screen_on"),
     screenOff: t("screen_off"),

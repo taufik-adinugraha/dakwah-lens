@@ -17,6 +17,7 @@ import {
   type Tone,
 } from "./arrange";
 import { blockText, isElement, readBlocks, textOf, type Block, type Inline } from "./markdown";
+import { bookAndChapter } from "../source-name";
 
 /**
  * Draws a text that `arrange` has read. All words come from the text itself; what the page adds (the name of a
@@ -151,15 +152,34 @@ function sheet(piece: Piece): string | false {
     .join(" ");
 }
 
+/** A book with its Arabic chapter: the name of the book is not Arabic, and gets the letters of the page. */
+function drawBook(nodes: Inline[], ink: Ink, key: number, id?: string): ReactNode {
+  const source = bookAndChapter(textOf(nodes), ink.locale);
+  return (
+    source && (
+      <Fragment key={key}>
+        <p id={id}>
+          <strong>{source.book}</strong>
+        </p>
+        <p className="ar" lang="ar" dir="rtl">
+          <strong>{forScreen(source.chapter)}</strong>
+        </p>
+      </Fragment>
+    )
+  );
+}
+
 function drawBlock(block: Block, ink: Ink, key: number): ReactNode {
   switch (block.is) {
     case "words":
       return <p key={key}>{inline(block.nodes, ink)}</p>;
     case "arabic":
       return (
-        <p key={key} className="ar" lang="ar" dir="rtl">
-          {inline(block.nodes, { ...ink, arabic: true, linked: true })}
-        </p>
+        drawBook(block.nodes, ink, key) ?? (
+          <p key={key} className="ar" lang="ar" dir="rtl">
+            {inline(block.nodes, { ...ink, arabic: true, linked: true })}
+          </p>
+        )
       );
     case "title":
       return <h3 key={key}>{inline(block.nodes, ink)}</h3>;
@@ -264,9 +284,11 @@ function drawPiece(piece: Piece, ink: Ink, key: number): ReactNode {
     );
   if (piece.is === "arabic")
     return (
-      <p key={key} id={id} className={classes(sheet(piece), "ar", piece.spoken && "bagian-v")} lang="ar" dir="rtl">
-        {inline(piece.nodes, { ...ink, arabic: true, linked: true })}
-      </p>
+      drawBook(piece.nodes, ink, key, id) ?? (
+        <p key={key} id={id} className={classes(sheet(piece), "ar", piece.spoken && "bagian-v")} lang="ar" dir="rtl">
+          {inline(piece.nodes, { ...ink, arabic: true, linked: true })}
+        </p>
+      )
     );
   if (piece.is === "words") {
     const own = { ...ink, dua: Boolean(piece.dua) };
@@ -342,6 +364,18 @@ function drawPart(part: Part, i: number, all: Part[], names: ReadingNames, ink: 
       {pieces.map((piece, k) => drawPiece(piece, ink, k))}
     </>
   );
+  // The Arabic source of a story, a second time as long as the story: closed, so nobody takes it for more of the text.
+  if (tone === "source" && title)
+    return (
+      <section key={i} id={id} className={classes("bab", TONE[tone])}>
+        <details>
+          <summary>
+            <Heading>{inline(cleanTitle(title.nodes), { ...ink, linked: true })}</Heading>
+          </summary>
+          {pieces.map((piece, k) => drawPiece(piece, ink, k))}
+        </details>
+      </section>
+    );
   // A text without chapters is simply its paragraphs.
   if (!title && !tone && all.length === 1) return <Fragment key={i}>{inside}</Fragment>;
   return (

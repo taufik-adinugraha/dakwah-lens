@@ -61,6 +61,8 @@ const example = (part: string) => examples.find((e) => e.part === part)!;
 /** Without spaces, little pictures and the difference between the two ways to write an open tanwin. */
 const letters = (s: string) =>
   openTanwin(s)
+    // The book of a source is named as on the shelf (source-name.ts).
+    .replace(/Sirah Ibn Hisham — المجلد: الأول \/ /g, "Sirah Ibnu Hisyam, jilid 1")
     .replace(/[\p{Extended_Pictographic}\u200D\uFE0F\u{1F3FB}-\u{1F3FF}]/gu, "")
     .replace(/\s+/g, "");
 
@@ -125,6 +127,14 @@ describe("the reader", () => {
     expect(tones(action)).toContain("costs");
     const costs = action.sermons[0].parts.find((p) => p.costs)!.costs!;
     for (const { amount } of costs) expect(example("action").body.replace(/\./g, "")).toContain(String(amount));
+  });
+
+  it("keeps the Arabic source of a story closed, and names its book as the shelf does", () => {
+    const html = draw(read(example("kisah").body, "kisah"));
+    const source = html.slice(html.indexOf("<details>"), html.indexOf("</details>"));
+    expect(source).toMatch(/^<details><summary><h\d>Sumber Asli<\/h\d><\/summary><p><strong>Sirah Ibnu Hisyam, jilid 1</);
+    expect(source).toMatch(/<p class="ar" lang="ar" dir="rtl"><strong>ذِكْرُ/);
+    expect(html).not.toContain("Ibn Hisham");
   });
 
   it("gives a script for a video only what is spoken", () => {

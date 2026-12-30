@@ -207,15 +207,25 @@
     display: block;
     height: 0;
   }
-  .asal-b .ln + i::before {
-    content: none !important;
+  /* A dot between two of them, never at the beginning of a line: each has the room of a dot before it, and that strip at
+     the left of the whole is cut away. */
+  .asal-b > span {
+    --dot: 1.36em;
+    margin-left: calc(var(--dot) * -1);
+    clip-path: inset(-24px -24px -24px calc(var(--dot) - 3px));
   }
-  .asal-b :is(i, b, .ln) + i::before {
-    content: "";
+  .asal-b > span > :is(b, i) {
     display: inline-block;
+    position: relative;
+    padding-left: var(--dot);
+  }
+  .asal-b i::before {
+    content: "";
+    position: absolute;
+    left: 0.5em;
+    top: calc(0.7em - 2px);
     width: 4px;
     height: 4px;
-    margin: 0 0.6em 0.2em 0.5em;
     border-radius: 50%;
     background: currentColor;
     opacity: 0.7;
@@ -482,7 +492,8 @@
     }
   }
   .naskah {
-    font-size: calc(var(--fs) * var(--besar));
+    /* never larger than lets "Bismillahirrahmanirrahim" stand on one line of a narrow screen */
+    font-size: min(calc(var(--fs) * var(--besar)), 7.2vw);
     line-height: 1.75;
     font-weight: 400;
     letter-spacing: 0;
@@ -795,7 +806,8 @@
   }
   .duduk {
     margin: 3.2em 0 0;
-    font-size: calc(var(--fs) * var(--besar));
+    /* never larger than lets "Bismillahirrahmanirrahim" stand on one line of a narrow screen */
+    font-size: min(calc(var(--fs) * var(--besar)), 7.2vw);
     color: var(--b-redup);
   }
   .duduk p {
@@ -820,6 +832,11 @@
   }
   .doa-b > li + li {
     background: linear-gradient(90deg, transparent, var(--dl) 20% 80%, transparent) 0 0/100% 1.5px no-repeat;
+  }
+  /* what it is for, on one quiet line above it */
+  .doa-b .untuk-d {
+    margin-bottom: 0.5em;
+    font-size: 1.08em;
   }
   .doa-b .ar {
     color: var(--di);
@@ -923,6 +940,12 @@
     }
     &.di-lembar.lembar-bawah .bagian {
       visibility: hidden;
+    }
+    /* the arrow to the top stands among the tools, not on the text */
+    &.di-lembar.lembar-bawah .arah.ke-atas {
+      right: calc(50% - 28px);
+      bottom: env(safe-area-inset-bottom);
+      z-index: 11;
     }
     /* end of the page: the sheet is above already, but the lower menu stands over the sea */
     &.di-lembar:not(.lembar-bawah) .atas .bagian a {
@@ -1370,10 +1393,6 @@
     .asal-b .ln {
       display: none;
     }
-    .asal-b .ln + i::before {
-      content: "" !important;
-      margin-left: 0.76em;
-    }
     &[data-baca] {
       --fs: 19px;
       --kabut: 148px;
@@ -1515,10 +1534,14 @@
       gap: 5px;
     }
   }
-  @media (max-width: 379px) {
+  /* one row that keeps standing: "Simpan" may become the longer "Tersimpan" without pushing the A's to a new line */
+  @media (max-width: 430px) {
     .kepala-baca .alat-baca {
-      column-gap: 9px;
+      column-gap: 4px;
+      justify-content: space-between;
     }
+  }
+  @media (max-width: 379px) {
     .kepala-baca .alat-baca .taut {
       --ck: 24px;
       gap: 4px;
@@ -1823,7 +1846,45 @@
   .tj p + p {
     margin-top: 0.5em;
   }
-  .asli > h2 + p {
+  /* the Arabic source of a story: one line until somebody opens it */
+  .asli:has(> details:not([open])) {
+    padding-block: 0.5em;
+  }
+  .asli summary {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    min-height: 56px;
+    color: var(--xi);
+    cursor: pointer;
+    list-style: none;
+  }
+  .asli summary::-webkit-details-marker {
+    display: none;
+  }
+  .asli summary::after {
+    content: "";
+    width: 11px;
+    height: 11px;
+    margin-top: -5px;
+    border: solid;
+    border-width: 0 2.4px 2.4px 0;
+    rotate: 45deg;
+    transition: rotate 0.2s;
+  }
+  .asli [open] > summary::after {
+    margin-top: 7px;
+    rotate: -135deg;
+  }
+  .asli summary h2 {
+    color: inherit;
+  }
+  .asli summary:focus-visible {
+    outline: 2.5px solid;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .asli summary + * {
     margin-top: 0.6em;
   }
   .asli .ar {
@@ -1935,6 +1996,16 @@
     .biaya-t td:last-child {
       width: 1%;
       padding-left: 0.8em;
+    }
+  }
+  /* a narrow phone: name and amount, without the bar between them */
+  @media (max-width: 379px) {
+    .biaya-t .btg {
+      display: none;
+    }
+    .biaya-t th {
+      width: auto;
+      white-space: normal;
     }
   }
   @media print {
