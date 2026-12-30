@@ -2444,7 +2444,7 @@ async function everyMeaningCheck(page, vp, index) {
  *      "Menyiapkan pelajaran…" (aria-busy) and the playing stage is not there; it appears once the
  *      line plays (not before the hold is over), the button gone;
  *   2. word 1's explanation (step "w1", started with "↺ Ulangi") with its line held back
- *      LINE_HOLD_MS: within 1.5 s the bottom panel's status names the narrator ("Memuat suara
+ *      LINE_HOLD_MS (and not fetched ahead: that fetch fails): within 1.5 s the bottom panel's status names the narrator ("Memuat suara
  *      narator…", data-kind="narration"), the word card and the caption still clear of the panel
  *      (assertKaraokeLayout); it goes once the line plays (not before the hold is over), and the
  *      karaoke caption then follows the narrator with no status.
@@ -2462,7 +2462,9 @@ async function loadingChecks(page, vp, index) {
   if (!line.voiced || !line.url) throw new Error(`${vp}: loading check — ${KARAOKE.line} has no rendered narration in ${line.file}`);
   const served = [];
   const delays = new Map();
-  const handler = narrationRoute(index, served, { delays });
+  // Word 1's explanation comes after the words' meanings and the warm-up: by then the page has its own copy of the
+  // line (the look-ahead), and nothing would load. Its fetch() is made to fail, as on a connection that drops.
+  const handler = narrationRoute(index, served, { delays, failFetch: new Set([line.url]) });
   await page.route(isNarration, handler);
   const stage = page.locator('[data-autoplay="stage"]');
   const panel = page.locator('[data-autoplay="panel"]');
