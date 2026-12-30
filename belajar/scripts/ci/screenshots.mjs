@@ -3378,10 +3378,15 @@ async function aheadChecks(page, vp, index) {
     if (!(await until(pg, async () => (await stage.getAttribute("data-step")) === AHEAD_STEP, 5_000))) {
       throw new Error(`${vp}: two "Berikutnya ›" from the first step did not reach the first word ("${AHEAD_STEP}"; on "${await stage.getAttribute("data-step")}")`);
     }
-    const stream = () => timeline.slice(mark6).find((e) => e.path === word1 && e.type === "media");
-    // The word is heard first (its recording and the pause after it), then its line is asked for.
-    if (!(await until(pg, () => !!stream(), 10_000))) {
-      throw new Error(`${vp}: on the first word, whose line the page could not fetch, the player did not ask the network for ${short(word1)} within 10 s (requests since: ${timeline.slice(mark6).map((e) => `${short(e.path)} ${e.type}`).join(", ") || "none"})`);
+    /** The player's own request for it: it may prepare the line while the word is heard, and ask again when it is due. */
+    const stream = () => timeline.slice(mark6).filter((e) => e.path === word1 && e.type === "media").at(-1);
+    // The word is heard first (its recording and the pause after it), then its line is due.
+    if (!(await until(pg, async () => (await caption(AHEAD_1).count()) > 0, 10_000))) {
+      throw new Error(`${vp}: 10 s on the first word its line ${AHEAD_1} was not due (line on screen: ${await pg.locator('[data-autoplay="caption"]').first().getAttribute("data-line").catch(() => null)})`);
+    }
+    const due = Date.now();
+    if (!(await until(pg, () => !!stream(), 2_000))) {
+      throw new Error(`${vp}: on the first word, whose line the page could not fetch, the player did not ask the network for ${short(word1)} (requests since: ${timeline.slice(mark6).map((e) => `${short(e.path)} ${e.type}`).join(", ") || "none"})`);
     }
     try {
       await status.waitFor({ state: "visible", timeout: 2_000 });
@@ -3406,8 +3411,7 @@ async function aheadChecks(page, vp, index) {
     const line = stream();
     const stalled = line.end - line.start;
     if (stalled < AHEAD_STALL_MS - AHEAD_SLACK_MS) throw new Error(`${vp}: the first word's line was answered after ${stalled} ms, not held back ${AHEAD_STALL_MS} ms: the check cannot show the stall`);
-    const since = timeline.slice(timeline.indexOf(line) + 1).filter((e) => e.type === "fetch");
-    const during = since.filter((e) => e.start < line.end + AHEAD_SETTLE_MS - AHEAD_SLACK_MS);
+    const during = timeline.filter((e) => e.type === "fetch" && e.start >= due && e.start < line.end + AHEAD_SETTLE_MS - AHEAD_SLACK_MS);
     if (during.length) {
       throw new Error(`${vp}: while the first word's line was loading (${rel(line.start)}–${rel(line.end)} ms), the page started fetching ahead: ${during.map((e) => `${short(e.path)} at ${rel(e.start)} ms`).join(", ")}`);
     }
@@ -4352,7 +4356,7 @@ async function wordKindChecks(page, vp, index, { slug = "al-fatihah", ayah = 2 }
   const quiz = await read(`content/quiz/${slug}.json`);
   const warm = quiz.ayat.find((a) => a.ayah === ayah)?.exercises.find((e) => e.key === "word-kind");
   if (!warm) throw new Error(`content/quiz/${slug}.json: ayah ${ayah} has no warm-up (word-kind)`);
-  const words = (await read(`content/${slug}.json`)).ayat.find((a) => a.ayah === ayah).words.map((w) => `w${w.index}:recite`);
+  const words = (await read(`content/${slug}.json`)).ayat.find((a) => a.ayah === ayah).words.map((_, i) => `w${i + 1}:recite`);
   const means = (await read("messages/id.json")).Exercise;
   const [q1] = warm.questions;
   const part = warm.questions.find((q) => q.of > 1);
@@ -4768,7 +4772,9 @@ async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1
     if (!(await until(page, async () => (await caption.first().innerText()).replace(/\s+/g, " ").includes(head), 10_000))) {
       fail(`${what}: the caption “${(await caption.first().innerText()).replace(/\s+/g, " ").slice(0, 80)}” does not say “${head}”`);
     }
-    // Held there while it is measured (a step that ends would take its card with it).
+    // Held there while it is measured (a step that ends would take its card with it) — once the panel has glided
+    // to the line's height (200 ms): its button moves with it, and a click on a moving button scrolls the page.
+    await page.waitForTimeout(400);
     if ((await middle.getAttribute("data-mode").catch(() => null)) === "pause") await middle.click();
     await page.waitForTimeout(500);
     if ((await stage.getAttribute("data-step")) !== step) fail(`${what}: the lesson left the step "${step}" for "${await stage.getAttribute("data-step")}" while it was measured`);
@@ -4821,7 +4827,7 @@ async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1
       await settleScroll(page);
       // 1. After every word's meaning what comes up again, then the warm-up; what is new after the
       //    words in their parts. `passed`: every step of the lesson up to its closing.
-      const words = lesson.ayat.find((a) => a.ayah === ayah).words.map((w) => `w${w.index}`);
+      const words = lesson.ayat.find((a) => a.ayah === ayah).words.map((_, i) => `w${i + 1}`);
       const passed = [];
       const walk = async (id) => {
         const seen = await toStep(page, vp, id);
