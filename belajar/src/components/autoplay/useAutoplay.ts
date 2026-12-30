@@ -278,6 +278,8 @@ export function useAutoplay(seq: AutoplaySequence, source: RecitationSource, tit
   /** When the learner last started a recording of their own, and its
    *  element (to know whether it is still playing). */
   const foreignAtRef = useRef(0);
+  /** When "Berikutnya ›" was last pressed. */
+  const forwardAtRef = useRef(-500);
   const foreignRef = useRef<HTMLAudioElement | null>(null);
 
   const player = useSegmentPlayer(source, {
@@ -911,8 +913,13 @@ export function useAutoplay(seq: AutoplaySequence, source: RecitationSource, tit
     },
     /** "Berikutnya ›", which is "Lewati latihan" on an open exercise and "Lanjut" once its question
      *  is settled. `jump`: on a step with frames it moves by frame, also while "Tunggu saya" holds
-     *  a caption (where Lanjut, above, moves by caption). */
+     *  a caption (where Lanjut, above, moves by caption). The second press of a double press never
+     *  skips the exercise that the first one opened (pak_hasan, 2026-12-30). */
     forward() {
+      const now = performance.now();
+      const double = now - forwardAtRef.current < 500;
+      if (double && view.showSkip && !view.questionNext) return;
+      forwardAtRef.current = now;
       tapped();
       dispatch(view.questionNext ? { type: "exercise_next" } : view.showSkip ? { type: "skip" } : { type: "next", jump: true });
     },

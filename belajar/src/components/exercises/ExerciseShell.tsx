@@ -236,6 +236,9 @@ export function useStepFocus(step: number, preventScroll = false) {
 
 export type Resolution = "right" | "revealed" | null;
 
+/** Two presses closer than this are one double press. */
+const DOUBLE_PRESS_MS = 500;
+
 /**
  * One-answer-per-question flow shared by Dengar dan klik, Kenapa harakat,
  * Tebak peran and Bentuk kata. `answers[i]` is question i's right option.
@@ -262,8 +265,12 @@ export function useChoiceQuiz<T extends string | number>(
   const answer: T | undefined = answers[Math.min(i, total - 1)];
   const question = numbers?.[Math.min(i, total - 1)] ?? Math.min(i, total - 1) + 1;
 
+  // A double press on "Lanjut" must not answer the next question, whose options may stand there.
+  const movedAt = useRef(-DOUBLE_PRESS_MS);
+
   const choose = (opt: T) => {
     if (finished || resolved !== null || tried.includes(opt)) return;
+    if (performance.now() - movedAt.current < DOUBLE_PRESS_MS) return;
     if (opt === answer) {
       setResolved("right");
       if (tried.length === 0) setFirstTry((n) => n + 1);
@@ -282,6 +289,7 @@ export function useChoiceQuiz<T extends string | number>(
 
   const next = () => {
     if (resolved === null) return;
+    movedAt.current = performance.now();
     const n = i + 1;
     setI(n);
     setTried([]);
