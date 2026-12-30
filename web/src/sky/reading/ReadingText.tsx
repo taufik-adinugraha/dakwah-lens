@@ -16,6 +16,7 @@ import {
   type ReadingNames,
   type Tone,
 } from "./arrange";
+import { hasLabels, shownLabels } from "./labels";
 import { blockText, isElement, readBlocks, textOf, type Block, type Inline } from "./markdown";
 import { bookAndChapter } from "../source-name";
 
@@ -36,6 +37,8 @@ type Ink = {
   dua?: boolean;
   /** Inside a link or a source: no link in a link. */
   linked?: boolean;
+  /** The English labels of this text are shown in Indonesian. */
+  labels?: boolean;
 };
 
 const LETTER = /[\u0620-\u064A\u0660-\u06D3]/;
@@ -169,10 +172,12 @@ function drawBook(nodes: Inline[], ink: Ink, key: number, id?: string): ReactNod
   );
 }
 
+const opening = (nodes: Inline[], ink: Ink) => (ink.labels ? shownLabels(nodes) : nodes);
+
 function drawBlock(block: Block, ink: Ink, key: number): ReactNode {
   switch (block.is) {
     case "words":
-      return <p key={key}>{inline(block.nodes, ink)}</p>;
+      return <p key={key}>{inline(opening(block.nodes, ink), ink)}</p>;
     case "arabic":
       return (
         drawBook(block.nodes, ink, key) ?? (
@@ -214,8 +219,8 @@ function drawList(
         {/* One paragraph needs no paragraph of its own in its item. */}
         {first?.is === "words"
           ? labels
-            ? labelled(first.nodes, ink)
-            : inline(first.nodes, ink)
+            ? labelled(opening(first.nodes, ink), ink)
+            : inline(opening(first.nodes, ink), ink)
           : first
             ? drawBlock(first, ink, 0)
             : null}
@@ -292,7 +297,8 @@ function drawPiece(piece: Piece, ink: Ink, key: number): ReactNode {
     );
   if (piece.is === "words") {
     const own = { ...ink, dua: Boolean(piece.dua) };
-    const [first, ...rest] = piece.nodes;
+    const nodes = opening(piece.nodes, ink);
+    const [first, ...rest] = nodes;
     return (
       <p
         key={key}
@@ -305,11 +311,11 @@ function drawPiece(piece: Piece, ink: Ink, key: number): ReactNode {
             {inline(rest, own)}
           </>
         ) : piece.lead === "label" ? (
-          labelled(piece.nodes, own)
+          labelled(nodes, own)
         ) : piece.lead === "lens" ? (
-          throughLens(piece.nodes, own)
+          throughLens(nodes, own)
         ) : (
-          inline(piece.nodes, own)
+          inline(nodes, own)
         )}
       </p>
     );
@@ -400,7 +406,8 @@ export function Line({ children }: { children: string }) {
 }
 
 export function ReadingText({ reading, names, name }: { reading: Reading; names: ReadingNames; name: string }) {
-  const ink: Ink = { locale: useLocale() };
+  const locale = useLocale();
+  const ink: Ink = { locale, labels: hasLabels(reading.kind, locale) };
   const [first, second] = reading.sermons;
   const sermon = ({ title, parts }: Reading["sermons"][number]) => (
     <>

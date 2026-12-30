@@ -102,6 +102,16 @@ describe("hubOf", () => {
     expect(parts["Ekonomi & Bisnis"].map((p) => p.part)).not.toContain("flyer");
   });
 
+  it("opens a script for creators with its first line, under the old label and under the new one", () => {
+    const labels = ["**Hook:** ", "**HOOK (5 detik):** ", "**Hook (0-5 detik).**\n", "**HOOK (5 detik)**\n\n", "**Pembuka (5 detik):** "];
+    for (const label of labels) {
+      const script = `\n### Kreator Konten Digital — "Video"\n\n${label}"Kamu cuma nulis satu komentar?"\n\n**Body:** "Lalu."\n`;
+      const rows = [row("Teknologi & AI", { summaryMd: text("Teknologi & AI", { flyer: false }) + script })];
+      const piece = hubOf(edition(rows), rows).themes[0].parts.find((p) => p.part === "content");
+      expect(piece?.opening, label).toContain("Kamu cuma nulis satu komentar?");
+    }
+  });
+
   it("takes the numbers from the stats of the briefing, and none where they are missing", () => {
     const stats = {
       totals: { posts_7d: 175 },

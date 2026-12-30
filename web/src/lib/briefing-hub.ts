@@ -116,16 +116,17 @@ function section(row: Source, slug: Section) {
 const quoteIn = (body: string, quote: string | undefined) =>
   quote && stripInlineMarkdown(body).includes(quote) ? quote : null;
 
-/** The words after a bold label at the start of a line: `**Hook:** "…"`, `**HOOK (5 detik):** …`. */
+/** The words after a bold label at the start of a line, or on the line below it: `**Hook:** "…"`,
+ *  `**HOOK (5 detik)**`. Newer texts may say "Pembuka". */
 const labelled = (body: string, label: string) => {
-  const said = body.match(new RegExp(`^\\*\\*${label}[^*:\\n]*:?\\*\\*:?[ \\t]*(.+)$`, "mi"))?.[1];
+  const said = body.match(new RegExp(`^\\*\\*(?:${label})\\b[^*:\\n]*:?\\*\\*:?(?:[ \\t]*\\n{1,2}(?!\\*\\*))?[ \\t]*(.+)$`, "mi"))?.[1];
   return said ? stripInlineMarkdown(said) : null;
 };
 
 /** How a piece begins. */
 function openingOf(part: (typeof PART_SECTIONS)[number], body: string): string | null {
   // Three of them have one line made for exactly this.
-  if (part === "content") return labelled(body, "Hook");
+  if (part === "content") return labelled(body, "Hook|Pembuka");
   if (part === "genz") return labelled(body, "Poster Question");
   const plan = part === "action" && body.match(/^\*\*([^*\n]{15,160})\*\*$/m)?.[1];
   if (plan) return stripInlineMarkdown(plan);
