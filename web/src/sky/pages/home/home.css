@@ -1017,6 +1017,16 @@
     scroll-snap-type: y mandatory;
     scroll-padding: 0;
   }
+  /* a part stands still from the upper edge of the screen on: the header comes back into its free edge, and the sky behind
+     the header ends above the title */
+  &.layar-penuh .atas::before {
+    height: 60px;
+  }
+  @media (min-width: 900px) {
+    &.layar-penuh .atas::before {
+      height: 78px;
+    }
+  }
   &.layar-penuh :is(#awal, .lanjutan > section, .celah[data-celah="darat-lagi"], .kaki-lapang) {
     scroll-snap-align: start;
     scroll-snap-stop: always;
