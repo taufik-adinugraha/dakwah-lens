@@ -73,9 +73,9 @@ describe("the room of one question", () => {
   });
 
   it("offers deleting only to an admin, and no writing in a closed room", () => {
-    expect(page("room.comments")).toContain('data-k="hapus"');
     const { discussion } = fixture("room.comments");
-    expect(page("room.comments", { discussion: { ...discussion, moderator: false } })).not.toContain('data-k="hapus"');
+    expect(page("room.comments", { discussion: { ...discussion, moderator: true } })).toContain('data-k="hapus"');
+    expect(page("room.comments")).not.toContain('data-k="hapus"');
     const closed = page("room.muted");
     expect(textOf(closed)).toContain(words.muted_note);
     expect(closed).not.toContain('id="tulis"');

@@ -42,7 +42,7 @@
   "discussion": {
    "token": "contoh",
    "muted": false,
-   "moderator": true,
+   "moderator": false,
    "more": true,
    "items": [
     {
