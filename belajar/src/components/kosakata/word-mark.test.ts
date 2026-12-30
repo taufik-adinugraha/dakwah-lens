@@ -18,9 +18,9 @@ const BELAJAR = fileURLToPath(new URL("../../../", import.meta.url));
 const read = (rel: string) => readFileSync(join(BELAJAR, rel), "utf8");
 
 const css = read("src/app/globals.css");
-// The words are read on a white card (globals.css `white-card`), so its values are the ones that count; the
+// The words are read on a white card (globals.css `white-card`, whose colours are `on-white`), so its values are the ones that count; the
 // same pair on the sky is measured in src/lib/light.test.ts.
-const card = /@utility white-card \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? "";
+const card = /@utility on-white \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? "";
 const token = (name: string) => {
   const hex = new RegExp(`--color-${name}:\\s*(#[0-9a-fA-F]{6});`).exec(card)?.[1];
   if (!hex) throw new Error(`--color-${name} is not a six-digit hex on the white card`);

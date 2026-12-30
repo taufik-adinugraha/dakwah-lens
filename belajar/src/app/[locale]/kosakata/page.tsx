@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { SkyGlow } from "@/components/SkyGlow";
+import { PageHead, Sheet } from "@/components/frame/PageHead";
 import { JsonLd } from "@/components/JsonLd";
 import { KosakataTabs } from "@/components/kosakata/KosakataTabs";
 import { ClipButton, ClipPageStatus, ClipPlayerProvider } from "@/components/library/ClipButton";
@@ -69,7 +69,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
   const nf = new Intl.NumberFormat(locale);
 
   return (
-    <div className="relative isolate">
+    <div className="[--kolom:44rem]">
       {/* A page of the list is a set of terms; a search is not a page to describe (it is noindex). */}
       {found ? null : (
         <JsonLd
@@ -81,48 +81,41 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
           )}
         />
       )}
-      <SkyGlow />
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
-        <h1 className="text-balance font-display text-3xl font-medium tracking-[-0.015em] sm:text-4xl">
-          <MixedText text={t("title")} />
-        </h1>
+      <PageHead title={<MixedText text={t("title")} />}>
         {kosakataPathListed() ? <KosakataTabs current="all" /> : null}
-        <p className="mt-3 max-w-prose text-pretty text-lg text-ink-muted">
+        <p className="mt-2 max-w-prose text-pretty text-lg">
           <MixedText text={t("intro", { total })} />
         </p>
+      </PageHead>
 
+      <div className="kolom-h">
         {/* On a search the results come first: the figures would push them below the fold. */}
         {found ? null : (
           <section className="mt-8" aria-labelledby="reach">
-            <h2 id="reach" className="text-lg font-semibold text-ink">
+            <h2 id="reach" className="text-base text-ink-muted">
               {t("reach_heading")}
             </h2>
-            <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-5">
+            <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-5">
               {MILESTONES.map((n) => (
                 <li key={n}>
-                  <Link
-                    href={`${kosakataHref()}?hal=${pageOfRank(n)}#daftar`}
-                    className="block rounded-2xl white-card p-3 transition-colors hover:border-forest"
-                  >
-                    <span className="block text-sm text-ink-muted">{t("reach_words", { n })}</span>
-                    <span className="mt-0.5 block font-display text-2xl font-medium text-forest tabular-nums">
-                      {t("reach_percent", { pct: nf.format(percent(rows[n - 1].cum)) })}
-                    </span>
+                  <Link href={`${kosakataHref()}?hal=${pageOfRank(n)}#daftar`} className="group block py-1">
+                    <span className="block font-display text-3xl text-good tabular-nums">{t("reach_percent", { pct: nf.format(percent(rows[n - 1].cum)) })}</span>
+                    <span className="block text-sm underline decoration-1 underline-offset-4 group-hover:decoration-2">{t("reach_words", { n })}</span>
                   </Link>
                 </li>
               ))}
             </ul>
-            <p className="mt-2 max-w-prose text-sm text-ink-soft">
+            <p className="mt-3 max-w-prose text-sm text-ink-soft">
               <MixedText text={t("reach_note", { tokens })} />
             </p>
           </section>
         )}
 
         <form role="search" action={`/belajar/${locale}/kosakata`} className="mt-8">
-          <label htmlFor="kosakata-q" className="text-sm font-semibold text-ink">
+          <label htmlFor="kosakata-q" className="text-base">
             {t("search_label")}
           </label>
-          <div className="mt-1 flex gap-2">
+          <div className="mt-2 flex flex-wrap gap-3">
             <input
               id="kosakata-q"
               name="q"
@@ -130,17 +123,18 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
               defaultValue={query}
               maxLength={60}
               placeholder={t("search_placeholder")}
-              className="min-h-12 min-w-0 flex-1 rounded-xl white-card px-4 text-base text-ink"
+              className="min-h-14 min-w-0 flex-[1_1_14rem] rounded-xl white-card px-4 text-base text-ink"
             />
-            <button type="submit" className="chip-link min-h-12! cursor-pointer">
-              <Search aria-hidden className="size-4" />
+            <button type="submit" className="btn-primary">
               {t("search_button")}
             </button>
           </div>
         </form>
+      </div>
 
-        <section id="daftar" className="mt-6 scroll-mt-24" aria-live="polite">
-          <p className="text-sm font-semibold text-ink-muted">
+      <Sheet>
+        <section id="daftar" className="scroll-mt-4" aria-live="polite">
+          <p className="text-base text-ink-muted">
             {found
               ? found.total === 0
                 ? t("search_none", { q: query })
@@ -150,8 +144,8 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
               : t("list_status", { from: (page - 1) * 100 + 1, to: Math.min(page * 100, total), total })}
           </p>
           {found ? (
-            <p className="mt-1 text-sm">
-              <Link href={`${kosakataHref()}?hal=1`} className="font-semibold text-action underline underline-offset-2">
+            <p className="text-base">
+              <Link href={`${kosakataHref()}?hal=1`} className="link-text inline-flex min-h-12 items-center">
                 {t("search_clear")}
               </Link>
             </p>
@@ -159,18 +153,18 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
 
           {shown.length > 0 ? (
             <ClipPlayerProvider>
-              <ol className="mt-3 divide-y divide-hairline rounded-2xl white-card">
+              <ol className="mt-3 divide-y divide-hairline">
                 {shown.map((r) => {
                   const voice = rowVoice(r.v);
                   return (
-                    <li key={r.rank} className="grid grid-cols-[minmax(0,1fr)_auto] items-center pe-3 transition-colors hover:bg-paper-deep">
+                    <li key={r.rank} className="grid grid-cols-[minmax(0,1fr)_auto] items-center">
                       <Link
                         href={kosakataWordHref(r.rank)}
-                        className="grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-2 py-2 ps-3 pe-2 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-3 sm:ps-4"
+                        className="group grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-2 py-2 pe-3 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-3 sm:pe-5"
                       >
                         <span className="text-sm text-ink-soft tabular-nums">{nf.format(r.rank)}</span>
                         <span className="min-w-0">
-                          <span className="block text-base font-semibold text-ink">{r.translit}</span>
+                          <span className="block text-base font-semibold text-ink group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{r.translit}</span>
                           <span className="block text-base text-forest">{locale === "en" ? r.en : r.id}</span>
                           <span className="block text-sm text-ink-soft">{t("row_count", { count: r.count })}</span>
                         </span>
@@ -189,10 +183,10 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
         </section>
 
         {found ? null : (
-          <nav aria-label={t("pager_label")} className="mt-6 flex items-center justify-between gap-3">
+          <nav aria-label={t("pager_label")} className="mt-6 flex flex-wrap items-center justify-between gap-x-3">
             {page > 1 ? (
-              <Link href={`${kosakataHref()}?hal=${page - 1}`} rel="prev" className="chip-link min-h-12!">
-                <ChevronLeft aria-hidden className="size-4" />
+              <Link href={`${kosakataHref()}?hal=${page - 1}`} rel="prev" className="btn-nav -ml-3">
+                <ChevronLeft aria-hidden className="size-5" />
                 {t("prev")}
               </Link>
             ) : (
@@ -200,9 +194,9 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
             )}
             <span className="text-sm text-ink-muted tabular-nums">{t("pager_status", { page, pages })}</span>
             {page < pages ? (
-              <Link href={`${kosakataHref()}?hal=${page + 1}`} rel="next" className="chip-link min-h-12!">
+              <Link href={`${kosakataHref()}?hal=${page + 1}`} rel="next" className="btn-nav -mr-3">
                 {t("next")}
-                <ChevronRight aria-hidden className="size-4" />
+                <ChevronRight aria-hidden className="size-5" />
               </Link>
             ) : (
               <span />
@@ -213,7 +207,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
         <p className="mt-8 max-w-prose text-sm text-ink-soft">
           <MixedText text={t("source_note")} />
         </p>
-      </div>
+      </Sheet>
     </div>
   );
 }
