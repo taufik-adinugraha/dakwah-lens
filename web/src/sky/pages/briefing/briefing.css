@@ -492,6 +492,10 @@
   #topik {
     margin: clamp(66px, 13svh, 120px) auto 26px;
   }
+  .topik6 + p {
+    margin-top: 30px;
+    text-align: center;
+  }
   .topik6 {
     display: grid;
     gap: clamp(12px, 2.2svh, 20px);
@@ -993,7 +997,7 @@
       height: 260px;
     }
     .duo .btg > b {
-      font-size: 17px;
+      font-size: min(17px, 4.4vw);
     }
     .dari-m {
       flex-direction: column;
@@ -1119,8 +1123,12 @@
     #bagi-p {
       gap: 5px;
     }
+    /* every other week a row lower: seven dates don't fit beside each other */
     .pekan7 .nm {
       font-size: 13.5px;
+    }
+    .pekan7 li:nth-last-child(even) .nm {
+      margin-top: calc(26px + 2.7em);
     }
     .biasa .pekan7 .btg > b {
       font-size: 13.5px;
@@ -1428,8 +1436,17 @@
     text-decoration: underline 1.6px;
     text-underline-offset: 0.22em;
   }
-  .artikel-b + .deret-t .tombol {
+  .artikel-b + .deret-t {
     margin-top: 34px;
+  }
+  .deret-t {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .deret-t .tombol {
+    margin: 0;
   }
   /* the flyers of this briefing hang on one rope */
   .flyer-p {

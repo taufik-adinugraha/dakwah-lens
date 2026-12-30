@@ -1,5 +1,6 @@
 /* One briefing: its chapters at the side while one reads, the graphs (graphs.js), the map (themes.js), the points, the book
  * of evidences, the materials, and one flyer large. `W.data`: see View.tsx; nothing on the page of a theme without briefing. */
+import { backCloses } from "@/lib/back-closes";
 import { track } from "@/lib/track";
 import { b_bersama } from "@/sky/engine/b_bersama";
 import { bagian } from "@/sky/engine/bagian";
@@ -185,7 +186,8 @@ function flyers(W) {
     name = $("#l-judul"),
     load = $("#l-unduh"),
     share = $("#l-bagi");
-  let shown = null;
+  let shown = null,
+    step = null; // the phone's Back closes the flyer and not the briefing
   const failed = (yes) => {
     dialog.classList.toggle("gagal", yes);
     load.hidden = share.hidden = yes;
@@ -216,16 +218,27 @@ function flyers(W) {
       load.href = a.href;
       load.download = a.dataset.file;
       dialog.showModal();
+      step = backCloses(window, close);
     });
   });
-  W.on($(".tutup-l", dialog), "click", () => dialog.close());
-  W.on(dialog, "click", (e) => {
-    if (e.target === dialog || e.target.className === "l-isi") dialog.close();
-  });
-  W.on(dialog, "close", () => {
+  const close = () => {
+    step?.stop();
+    step = null;
+    dialog.close();
     shown?.focus({ preventScroll: true });
     shown = null;
+  };
+  W.atEnd(() => step?.stop());
+  W.on($(".tutup-l", dialog), "click", () => step?.close());
+  W.on(dialog, "click", (e) => {
+    if (e.target === dialog || e.target.className === "l-isi") step?.close();
   });
+  W.on(dialog, "cancel", (e) => {
+    e.preventDefault();
+    step?.close();
+  });
+  /* a browser may close it by itself at a second Escape */
+  W.on(dialog, "close", () => step?.close());
   W.on(share, "click", async (e) => {
     const button = e.currentTarget,
       a = shown;

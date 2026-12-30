@@ -79,12 +79,19 @@ export function stage(W, { onTheme }) {
       // On a phone: the same space between their names, and none touches the edge.
       const wide = rest.map((k) => Math.max(62, $("b", objects[k]).offsetWidth)),
         used = wide.reduce((a, b) => a + b, 0),
-        gap = rest.length > 1 ? Math.min(40, (S.W - 26 - used) / (rest.length - 1)) : 0;
+        gap = rest.length > 1 ? Math.min(40, (S.W - 26 - used) / (rest.length - 1)) : 0,
+        tight = rest.length > 1 && gap < 9; // large letters: every second name stands one line lower
       let x = (S.W - used - gap * (rest.length - 1)) / 2;
       wide.forEach((l, n) => {
         G[n][0] = x + l / 2 - S.W / 2;
         x += l + gap;
       });
+      if (tight) {
+        const a = 13 + wide[0] / 2,
+          z = S.W - 13 - wide.at(-1) / 2;
+        wide.forEach((_, n) => (G[n][0] = a + ((z - a) * n) / (wide.length - 1) - S.W / 2));
+      }
+      rest.forEach((k, n) => objects[k].style.setProperty("--tn", tight && n % 2 ? 1 : 0));
     }
     objects.forEach((b, k) => {
       const p = k === now ? [0, 0, 1] : G[rest.indexOf(k)];

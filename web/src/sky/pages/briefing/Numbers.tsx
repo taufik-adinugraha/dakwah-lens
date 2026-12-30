@@ -24,8 +24,6 @@ export type NumbersData = {
   /** The shares of the two largest sources, one after the other: negative, negative, neutral, neutral … */
   sources: number[];
   topics: number[];
-  /** Whether the first topic is a real one, not the pile of everything else. */
-  topicFirst: boolean;
   weeks: { posts: number[]; negative: number[]; usual: (number | null)[]; label: string[] };
 };
 
@@ -33,13 +31,12 @@ export type NumbersData = {
 export function numbersData({ numbers, weeks }: Pick<BriefingProps, "numbers" | "weeks">): NumbersData | null {
   if (!numbers) return null;
   const two = twoSources(numbers);
-  const topics = topicsOf(numbers);
+  const { topics } = topicsOf(numbers);
   return {
     tones: countsOf(numbers.sentiment, numbers.posts),
     usual: numbers.baselineNegative,
     sources: TONES.flatMap((tone) => two.map((p) => p.sentiment[tone])),
     topics: topics.map((topic) => topic.posts),
-    topicFirst: !!topics[0] && !topics[0].rest,
     weeks: {
       posts: weeks.map((week) => week.posts),
       negative: weeks.map((week) => week.negative),
@@ -58,9 +55,9 @@ const twoSources = ({ platforms }: BriefingNumbers) =>
     ? platforms.filter((p): p is Source => !!p.sentiment).slice(0, 2)
     : [];
 
-/** "Lainnya" is what fits no topic, not a topic: it never stands first. */
-const topicsOf = ({ topics }: BriefingNumbers) =>
-  topics
+/** "Lainnya" is what fits no topic, not a topic: it gets no bar beside them, only a line of its own below. */
+const topicsOf = ({ topics }: BriefingNumbers) => {
+  const all = topics
     .map((topic) => ({
       ...topic,
       rest: /^(?:lainnya|other)/i.test(topic.label),
@@ -68,6 +65,8 @@ const topicsOf = ({ topics }: BriefingNumbers) =>
       headline: topic.headlines[0]?.replace(/\s+\|\s+[^|]{2,40}$/, ""),
     }))
     .sort((a, b) => Number(a.rest) - Number(b.rest));
+  return { topics: all.filter((t) => !t.rest), rest: all.find((t) => t.rest) };
+};
 
 /**
  * "Numerik & Tren" from the briefing's own statistics: how many, in which tone, from where, about what, and the weeks before.
@@ -99,7 +98,7 @@ export function Numbers({
   const { prevPosts, deltaPct } = numbers;
   const counts = countsOf(numbers.sentiment, numbers.posts);
   const two = twoSources(numbers);
-  const topics = topicsOf(numbers);
+  const { topics, rest } = topicsOf(numbers);
   const change = deltaPct !== null && `${deltaPct > 0 ? "+" : deltaPct < 0 ? "−" : ""}${share(Math.abs(deltaPct))}`;
 
   return (
@@ -185,7 +184,7 @@ export function Numbers({
               {topics.map((topic) => (
                 <li key={topic.label}>
                   <p>
-                    <b>{topic.rest ? t("b_topic_rest") : topic.label}</b> {topic.headline && <q>{topic.headline}</q>}
+                    <b>{topic.label}</b> {topic.headline && <q>{topic.headline}</q>}
                   </p>
                   <span className="btg">
                     <b>{whole(topic.posts)}</b>
@@ -194,6 +193,7 @@ export function Numbers({
               ))}
             </ol>
           </div>
+          {rest && <p>{t("b_topic_rest", { count: whole(rest.posts) })}</p>}
         </>
       )}
       {posts && (

@@ -280,7 +280,7 @@ export function graphs(W, X) {
     batang($("#g-topik"), {
       rebah: 1,
       nilai: X.topics,
-      warna: (i) => (i || !X.topicFirst ? [warna.b1, warna.b2] : [warna.e1, warna.e2]),
+      warna: (i) => (i ? [warna.b1, warna.b2] : [warna.e1, warna.e2]),
     });
   /* the last weeks: how many, or the negative ones with dots as high as usual */
   if ($("#g-tujuh")) {

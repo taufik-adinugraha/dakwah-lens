@@ -146,14 +146,14 @@
     inset: 0;
     display: grid;
     place-content: center;
-    padding: 12%;
+    padding: 12% 2%;
     border-radius: 3px;
     background: linear-gradient(158deg, #fffdf6, #f3ead2);
     box-shadow:
       0 26px 26px -16px rgb(2 12 44/0.55),
       0 2px 3px rgb(2 12 44/0.3);
     color: #12305f;
-    font: var(--wj) clamp(13px, 9cqi, 34px) / 1.18 var(--judul);
+    font: var(--wj) clamp(11.5px, 9cqi, 34px) / 1.18 var(--judul);
     text-align: center;
     text-wrap: balance;
     overflow-wrap: anywhere;
@@ -603,8 +603,7 @@
       left: 10px;
     }
     .lihat .kanan {
-      left: 72px;
-      right: auto;
+      right: 72px;
     }
     .tutup-l {
       right: 8px;

@@ -60,8 +60,9 @@ describe("one briefing", () => {
     for (const n of ["175", "38,9%", "35,4%", "25,7%", "biasanya 40,3%", "138 berita dari Media massa"])
       expect(text).toContain(n);
     for (const week of props.weeks) expect(text).toContain(String(week.posts));
-    expect(text.indexOf(t.b_topic_rest)).toBeGreaterThan(text.indexOf("Teknologi dan Digital"));
-    expect(numbersData(props)).toMatchObject({ topics: [4, 2, 2, 2, 1, 16], topicFirst: true, usual: 40.3 });
+    // Without a bar: next to the topics it looked like the largest one.
+    expect(text.indexOf(t.b_topic_rest.replace("{count}", "16"))).toBeGreaterThan(text.indexOf("Teknologi dan Digital"));
+    expect(numbersData(props)).toMatchObject({ topics: [4, 2, 2, 2, 1], usual: 40.3 });
   });
 
   it("says that AI helped, in its own words or in ours", () => {

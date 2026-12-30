@@ -748,6 +748,7 @@
       --s: min(196px, 23svh);
     }
     .benda:not([aria-current]) b {
+      padding-top: calc(var(--tn, 0) * 1.3em);
       font-size: 14.5px;
     }
     .jenis a {
@@ -971,6 +972,13 @@
     .pilih-ilmu button {
       font-size: 14.5px;
       padding-inline: 1px;
+    }
+  }
+  /* large letters on a phone: names beside each other need a gap */
+  @media (max-width: 355px) {
+    .jenis a,
+    .pilih-ilmu button {
+      font-size: 13.5px;
     }
   }
 
