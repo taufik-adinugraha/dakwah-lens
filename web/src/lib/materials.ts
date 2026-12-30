@@ -44,16 +44,17 @@ export type MaterialKind = (typeof MATERIAL_KINDS)[number];
 /** Some weeks had no story from the kitab, and a note stands in its place: "*Kisah Pendek tidak tersedia …*". */
 export const onlyNote = (body: string) => /^\*Kisah Pendek tidak tersedia/.test(body);
 
-/** The words after a bold label at the start of a line: `**Hook:** "…"`, `**HOOK (5 detik):** …`, or on the line below. */
+/** The words after a bold label at the start of a line, or on the line below it: `**Hook:** "…"`,
+ *  `**HOOK (5 detik)**`. Newer texts may say "Pembuka". */
 export const labelled = (body: string, label: string) => {
-  const said = body.match(new RegExp(`^\\*\\*${label}[^*:\\n]*:?\\*\\*:?[ \\t]*\\n?[ \\t]*(.+)$`, "mi"))?.[1];
+  const said = body.match(new RegExp(`^\\*\\*(?:${label})\\b[^*:\\n]*:?\\*\\*:?(?:[ \\t]*\\n{1,2}(?!\\*\\*))?[ \\t]*(.+)$`, "mi"))?.[1];
   return said ? stripInlineMarkdown(said) : null;
 };
 
 /** How a piece begins. */
 export function openingOf(part: Part, body: string): string | null {
   // Three of them have one line made for exactly this.
-  if (part === "content") return labelled(body, "Hook");
+  if (part === "content") return labelled(body, "Hook|Pembuka");
   if (part === "genz") return labelled(body, "Poster Question");
   const plan = part === "action" && body.match(/^\*\*([^*\n]{15,160})\*\*$/m)?.[1];
   if (plan) return stripInlineMarkdown(plan);
