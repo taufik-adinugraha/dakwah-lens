@@ -924,7 +924,7 @@ export const TAFSIR_SLUG = "tafsir-pekan-ini";
 export const NATIONAL_GROUP = "Acara Nasional";
 
 /** The 15th track's label: occasions of the Islamic calendar. */
-const ISLAMIC_OCCASION_GROUP = "Acara Kalender Islam";
+export const ISLAMIC_OCCASION_GROUP = "Acara Kalender Islam";
 
 /** A theme briefing's date and address, without its text. */
 export type ThemeBriefing = { themeGroup: string; generatedAt: Date };

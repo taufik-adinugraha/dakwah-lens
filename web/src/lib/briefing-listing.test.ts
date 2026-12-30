@@ -67,6 +67,7 @@ const LISTING_USES: Array<[string, number]> = [
   ["./discussions-data.ts", 1],
   [routeFile("flyers/public/page.tsx"), 3],
   ["../app/sitemap.ts", 1],
+  ["./site-search/source.ts", 1],
 ];
 
 describe("every briefing listing applies the listing window", () => {

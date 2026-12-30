@@ -18,7 +18,7 @@ export type QuranReference = { corpus: "quran"; surah: number; from: number; to:
 export type KitabReference = HadithReference | QuranReference;
 
 /** The longest run of ayat one reference brings. */
-const MAX_AYAT = 10;
+export const MAX_AYAT = 10;
 
 const HADITH: Array<[HadithReference["corpus"], RegExp]> = [
   ["bukhari", /^(?:s[aho]+[hi]+h? )?(?:al )?bukh[ao]r[iy]$/],
@@ -74,6 +74,8 @@ const SURAH_BY_NAME = new Map(
 
 /** "An-Nisa'" for 4: the first of the names above. */
 export const surahName = (surah: number): string | undefined => SURAHS[surah - 1]?.split("=")[0];
+/** All 114 in their order, each with its other names. */
+export const surahNames = (): string[][] => SURAHS.map((names) => names.split("="));
 
 function surahNumber(name: string): number | null {
   // "albaqarah" in one word: once more without the article.

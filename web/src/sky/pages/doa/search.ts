@@ -7,8 +7,8 @@ export const plain = (text: string): string =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed’'`ʼ]/g, "");
 
-/** Everyday words that people, and our own texts, write in more than one way. */
-const SPELLINGS = [
+/** Everyday words that people, and our own texts, write in more than one way. The search of the whole site knows them too. */
+export const SPELLINGS = [
   "utang|hutang",
   "tobat|taubat",
   "rezeki|rejeki|rizki|rizqi",
@@ -16,7 +16,8 @@ const SPELLINGS = [
   "dzikir|zikir",
   "ridha|ridho",
   "surga|syurga",
-].map((s) => ({
+];
+const WAYS = SPELLINGS.map((s) => ({
   one: s.split("|")[0],
   any: new RegExp(
     s
@@ -26,9 +27,9 @@ const SPELLINGS = [
     "g",
   ),
 }));
-const oneSpelling = (text: string): string => SPELLINGS.reduce((t, { one, any }) => t.replace(any, one), text);
+const oneSpelling = (text: string): string => WAYS.reduce((t, { one, any }) => t.replace(any, one), text);
 const pattern = (word: string): string =>
-  SPELLINGS.reduce(
+  WAYS.reduce(
     (w, { one, any }) => w.replace(one, `(?:${any.source})`),
     word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
   );

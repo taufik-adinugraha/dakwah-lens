@@ -20,7 +20,7 @@ afterEach(() => vi.unstubAllEnvs());
 
 describe("readyPagePath", () => {
   it("answers a newcomer on a public page, also through a link with a tracking tag", () => {
-    for (const path of ["/id", "/id/briefings", "/id/d/2026-12-24-sosial-keluarga/khutbah", "/id/media/video/jGSlhTQlZBc", "/id/kitab"]) {
+    for (const path of ["/id", "/id/briefings", "/id/d/2026-12-24-sosial-keluarga/khutbah", "/id/media/video/jGSlhTQlZBc", "/id/kitab", "/id/cari"]) {
       expect(readyPagePath(visit(path)), path).toBe(path);
     }
     expect(readyPagePath(visit("/id/doa/rezeki?utm_source=wa&fbclid=x"))).toBe("/id/doa/rezeki");
@@ -34,7 +34,7 @@ describe("readyPagePath", () => {
   });
 
   it("leaves personal pages, live discussions, searches and unknown addresses alone", () => {
-    for (const path of ["/id/dashboard", "/id/saved", "/id/login", "/id/admin/users", "/id/m/2026-12-24-ekonomi", "/id/m/2026-12-24-ekonomi/confirm", "/id/m/2026-12-24-ekonomi/unsubscribe", "/id/login/reset", "/id/auth/verify", "/id/kitab?q=sabar", "/id/khutbah-kultum?week=2026-12-24", "/id/", "/en", "/", "/id/d/../admin", "/api/x"]) {
+    for (const path of ["/id/dashboard", "/id/saved", "/id/login", "/id/admin/users", "/id/m/2026-12-24-ekonomi", "/id/m/2026-12-24-ekonomi/confirm", "/id/m/2026-12-24-ekonomi/unsubscribe", "/id/login/reset", "/id/auth/verify", "/id/kitab?q=sabar", "/id/cari?q=sabar", "/id/khutbah-kultum?week=2026-12-24", "/id/", "/en", "/", "/id/d/../admin", "/api/x"]) {
       expect(readyPagePath(visit(path)), path).toBeNull();
     }
   });
