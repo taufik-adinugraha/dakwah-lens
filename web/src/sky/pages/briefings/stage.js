@@ -346,6 +346,13 @@ export function stage(W, { onTheme }) {
       else if (b.hasAttribute("href")) remember(b.dataset.u);
     });
   });
+  /* Back from a material: the browser shows the page as it was left, so the one just read is lit now. */
+  W.on(window, "pageshow", (e) => {
+    const read = e.persisted && known(new URLSearchParams(location.search).get("untuk"));
+    if (!read || read === kind) return;
+    kind = read;
+    set("look");
+  });
 
   /* a finger to the side: the next theme */
   let x0 = null,
