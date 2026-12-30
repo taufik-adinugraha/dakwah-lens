@@ -61,8 +61,8 @@ function runtime(model: Model, listPages: number | null): IndexingRuntime {
 
 const html = (locale: string, title: string, description: string, head: string, main: string) =>
   `<!DOCTYPE html><html lang="${locale}"><head><meta charSet="utf-8"/><title>${title}</title>` +
-  `<meta name="description" content="${description}"/>${head}</head><body><header>Belajar</header><main>${main}</main>` +
-  `<footer><p>Dibantu AI, bukan fatwa otoritatif. Penjelasan disusun dari kitab; periksa rujukannya.</p></footer></body></html>`;
+  `<meta name="description" content="${description}"/>${head}</head><body><header>Belajar</header><main>${main}` +
+  `<section class="ujung" data-page-end=""><p>Dibantu AI, bukan fatwa otoritatif. Penjelasan disusun dari kitab; periksa rujukannya.</p></section></main><footer>Dakwah-Lens</footer></body></html>`;
 
 /** What the module answers for one request: the model's reading of the policy, in the shapes the real pages have. */
 function answer(model: Model, url: URL): Reply {
@@ -207,9 +207,9 @@ describe("…and fails, with its own message, for each fault it is there to catc
     await catches({ ...DEFAULT, tweak: (r, reply) => { if (r.path === "/belajar/id") reply.headers.link = '<https://dakwah-lens.id/belajar/en>; rel="alternate"; hreflang="en"'; } }, /a Link header with hreflang/);
   }, 120_000);
 
-  it("a promise of a review, and a footer without the AI-assisted label", async () => {
+  it("a promise of a review, and an end of the page without the AI-assisted label", async () => {
     await catches({ ...DEFAULT, tweak: (r, reply) => { if (r.path === "/belajar/id/quran/al-fatihah/3") reply.body = String(reply.body).replace("isi", "terjemahan menunggu tinjauan ustadz, isi"); } }, /al-fatihah\/3: promises a human review: "tinjauan ustadz"/);
-    await catches({ ...DEFAULT, tweak: (r, reply) => { if (r.path === "/belajar/id/konsep") reply.body = String(reply.body).replace("Dibantu AI, bukan fatwa otoritatif", "Belajar"); } }, /the footer does not carry "Dibantu AI, bukan fatwa otoritatif"/);
+    await catches({ ...DEFAULT, tweak: (r, reply) => { if (r.path === "/belajar/id/konsep") reply.body = String(reply.body).replace("Dibantu AI, bukan fatwa otoritatif", "Belajar"); } }, /the end of the page does not carry "Dibantu AI, bukan fatwa otoritatif"/);
   }, 120_000);
 
   it("a sitemap that lists what must stay out, or leaves out what may be indexed", async () => {

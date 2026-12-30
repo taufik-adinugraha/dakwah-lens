@@ -534,92 +534,13 @@ async function visitCountChecks(page, vp) {
   await page.goto("about:blank");
 }
 
-/**
- * The header's one "Menu" button, open, on the Konsep page (viewport; the hub has the main site's
- * header): the panel holding the text size (owner, 2026-12-29), then Halaman Belajar (the hub, first of the
- * links: operator, 2026-10-17), Konsep tata bahasa, Kembali ke Dakwah-Lens and Sumber & lisensi (no sign-in:
- * operator, 2026-10-12). Checked (src/lib/dismiss.ts; operator, 2026-10-17: the menu closes on a click outside
- * it): the first Tab stop after the button is the chosen text size, the next one Halaman Belajar;
- * Escape closes the panel and puts focus back on the button; a press inside the panel leaves it
- * open; a press outside it, on a plain spot of the page, closes it without navigating; the button
- * still toggles (a second click closes it, not closed by the press and reopened by the click); the
- * home link leads to the hub in each locale. Mouse presses: this context has no touch screen.
- * Fails the job if any of it does not hold.
- */
-async function menuShots(page, vp) {
-  const toggle = page.locator("[data-header-menu-toggle]");
-  const menu = page.locator("[data-header-menu]");
-  const home = page.locator("[data-header-menu-home]");
-  const fail = (what) => {
-    throw new Error(`${vp}: header Menu — ${what}`);
-  };
-  await page.goto(BASE + "/belajar/id/konsep", { waitUntil: "networkidle" });
-  await page.evaluate(() => document.fonts.ready);
-  await toggle.click();
-  await menu.waitFor({ state: "visible", timeout: 10_000 });
-  await page.waitForTimeout(200);
-  await page.screenshot({ path: `shots/${vp}-menu-open.png` });
-  console.log(`shot ${vp}-menu-open`);
-  if ((await home.getAttribute("aria-current")) !== null) fail("Halaman Belajar is marked as the current page on Konsep");
-  await toggle.focus();
-  await page.keyboard.press("Tab");
-  // Three radio buttons are one Tab stop: the chosen one.
-  if (!(await menu.locator("[data-text-size-samples] input:checked").evaluate((i) => i === document.activeElement))) fail("the first Tab stop after the button is not the chosen text size");
-  await page.keyboard.press("Tab");
-  if (!(await home.evaluate((a) => a === document.activeElement))) fail("the Tab stop after the text size is not Halaman Belajar");
-  await page.keyboard.press("Escape");
-  await menu.waitFor({ state: "hidden", timeout: 5_000 });
-  if (!(await toggle.evaluate((b) => b === document.activeElement))) fail("Escape did not put focus back on the button");
-
-  await toggle.click();
-  await menu.waitFor({ state: "visible", timeout: 5_000 });
-  const box = await menu.boundingBox();
-  // Inside: the panel's own padding, no link under it.
-  await page.mouse.click(box.x + 4, box.y + 4);
-  await page.waitForTimeout(200);
-  if (!(await menu.isVisible())) fail("a press inside the panel closed it");
-  // Outside: a spot under the panel in the page's side gutter that is no control.
-  const spot = await page.evaluate((top) => {
-    for (let y = Math.ceil(top) + 16; y < window.innerHeight - 4; y += 16) {
-      const el = document.elementFromPoint(8, y);
-      if (el && !el.closest("a, button, input, label, select, textarea, summary, [role=button], [role=link], header")) return { x: 8, y };
-    }
-    return null;
-  }, box.y + box.height);
-  if (!spot) fail("no plain spot under the panel to press");
-  const before = page.url();
-  await page.mouse.click(spot.x, spot.y);
-  await menu.waitFor({ state: "hidden", timeout: 5_000 }).catch(() => fail("a press outside the panel did not close it"));
-  if (page.url() !== before) fail(`the press outside navigated to ${page.url()}`);
-  await toggle.click();
-  await menu.waitFor({ state: "visible", timeout: 5_000 });
-  await toggle.click();
-  await menu.waitFor({ state: "hidden", timeout: 5_000 }).catch(() => fail("a second click on the button did not close the panel"));
-  console.log(`  menu ok ${vp}: Tab, Escape, press inside, press outside, toggle`);
-
-  // The home link: the hub in the page's locale; chosen, it navigates there and the panel closes.
-  for (const locale of ["id", "en"]) {
-    await page.goto(BASE + `/belajar/${locale}/kredit`, { waitUntil: "networkidle" });
-    const href = await home.getAttribute("href");
-    if (href !== `/belajar/${locale}`) fail(`Halaman Belajar links to ${href} on /belajar/${locale}/kredit`);
-  }
-  await page.goto(BASE + "/belajar/id/konsep", { waitUntil: "networkidle" });
-  await toggle.click();
-  await menu.waitFor({ state: "visible", timeout: 5_000 });
-  await home.click();
-  await page.waitForURL((u) => u.pathname === "/belajar/id", { timeout: 10_000 }).catch(() => fail(`Halaman Belajar led to ${page.url()}`));
-  await menu.waitFor({ state: "hidden", timeout: 5_000 }).catch(() => fail("the panel stayed open after Halaman Belajar"));
-  console.log(`  menu ok ${vp}: Halaman Belajar → /belajar/id`);
-  await page.goto("about:blank");
-}
-
 // ─────────────── Brand, bridges to the main site, sharing (operator, 2026-10-10) ───────────────
 
 const SIZES = [null, "besar", "sangat-besar"];
 const MAIN = "https://dakwah-lens.id";
 const UTM = (campaign) => `utm_source=belajar&utm_medium=referral&utm_campaign=${campaign}`;
 
-/** Sets the learner's text size the way the Menu's "Ukuran huruf" does (the attribute on <html>). */
+/** Sets the learner's text size the way "A A" and the lesson's Pengaturan do (the attribute on <html>). */
 async function setTextSizeAttr(page, size) {
   await page.evaluate((s) => {
     if (s) document.documentElement.dataset.textSize = s;
@@ -629,65 +550,146 @@ async function setTextSizeAttr(page, size) {
 }
 
 /**
- * The header holds ONE brand mark (the Dakwah-Lens emblem and its name, linking to the site's home page)
- * and ONE Menu, nothing else (owner 2026-12-29): measured on the Konsep page and a lesson at every text size. The
- * emblem actually loaded (next/image; its alt is empty, the name stands beside it); the name stays on one
- * line; nothing overlaps or scrolls sideways; both stand on one row, on a phone too. Shots of the header at
- * the normal and the largest size.
+ * What stands around every page (components/frame; owner 2026-12-30: "same top, bottom bar and buttons everywhere"),
+ * measured on the Konsep page, a lesson and the course of Kosakata at every text size: the way back, the emblem
+ * (loaded) with its name on one line and leading to the site's home page, search and progress, all on one row and
+ * none over another; the five parts beside them on a desktop, in a bar on the lower edge of the screen on a phone,
+ * each at least 44px high; no button in the header; nothing scrolls sideways.
+ * Then, with a real mouse and real keys: the skip link comes first and leads to the content; "A A" makes the
+ * letters larger, stops at the largest, keeps the focus and is remembered on the next page (as on the site's reading
+ * pages, src/lib/textSize.ts); the arrow goes back to the page before, and leads one page up for somebody who has
+ * none. And the lower edge belongs to one thing at a time: while a lesson runs or a card is open, its own bar.
  */
-async function headerShots(page, vp) {
-  for (const path of ["/belajar/id/konsep", AYAH_1]) {
+async function frameShots(page, vp) {
+  const fail = (what) => {
+    throw new Error(`${vp}: frame — ${what}`);
+  };
+  const open = async (path) => {
     await page.goto(BASE + path, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
+  };
+  const PATHS = ["/belajar/id/konsep", AYAH_1, "/belajar/id/kosakata/bertahap"];
+  for (const path of PATHS) {
+    await open(path);
     for (const size of SIZES) {
       await setTextSizeAttr(page, size);
-      const m = await page.locator("header").evaluate((header) => {
+      const m = await page.evaluate(() => {
+        const header = document.querySelector("header.atas");
+        const box = (el) => {
+          const r = el?.getBoundingClientRect();
+          return r && r.width > 0 && r.height > 0 ? { top: r.top, bottom: r.bottom, left: r.left, right: r.right, mid: r.top + r.height / 2, height: r.height } : null;
+        };
         const brand = header.querySelector("[data-brand]");
         const img = brand?.querySelector("img");
-        const box = (el) => {
-          const r = el.getBoundingClientRect();
-          return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, mid: r.top + r.height / 2 };
-        };
-        const lines = [...(brand?.querySelectorAll("span") ?? [])].map((s) => {
-          const range = document.createRange();
-          range.selectNodeContents(s);
-          return { text: s.textContent, lines: new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size };
-        });
-        const menu = header.querySelector("[data-header-menu-toggle]");
+        const name = document.createRange();
+        if (brand) name.selectNodeContents(brand.lastChild);
+        const letters = document.querySelector("[data-page-head] [data-letter-size]");
         return {
-          img: img ? { loaded: img.complete && img.naturalWidth > 0, src: img.currentSrc, w: img.getBoundingClientRect().width } : null,
-          lines,
-          brand: brand ? box(brand) : null,
-          href: brand?.getAttribute("href"),
-          buttons: [...header.querySelectorAll("button")].filter((b) => b.checkVisibility()).length,
-          menu: menu ? box(menu) : null,
-          height: header.getBoundingClientRect().height,
+          img: img ? { loaded: img.complete && img.naturalWidth > 0, src: img.currentSrc } : null,
+          name: { text: brand?.textContent.trim(), lines: new Set([...name.getClientRects()].map((r) => Math.round(r.top))).size },
+          home: brand?.getAttribute("href"),
+          // The arrow's drawing: its square for the finger is larger and reaches under the emblem's edge, as on the site.
+          row: { back: box(header.querySelector(".balik svg")), brand: box(brand), search: box(header.querySelector(".alat a")), progress: box(header.querySelector(".alat a:last-child")) },
+          parts: [...header.querySelectorAll(".bagian a")].map((a) => ({ ...box(a), text: a.textContent.trim(), marked: a.hasAttribute("aria-current") })),
+          letters: letters ? [...letters.querySelectorAll("button")].map(box) : [],
+          finger: box(header.querySelector(".balik")),
+          buttons: header.querySelectorAll("button").length,
+          screen: { width: document.documentElement.clientWidth, height: window.innerHeight },
           overflow: document.documentElement.scrollWidth - window.innerWidth,
         };
       });
-      const where = `${vp} ${path} [${size ?? "normal"}]`;
+      const where = `${path} [${size ?? "normal"}]`;
       const problems = [];
-      if (!m.img) problems.push("no emblem in the brand mark");
-      else if (!m.img.loaded) problems.push(`the logo did not load (${m.img.src})`);
-      if (m.lines.length !== 1 || m.lines[0].text !== "Dakwah-Lens" || m.lines[0].lines !== 1) problems.push(`the name is not "Dakwah-Lens" on one line: ${JSON.stringify(m.lines)}`);
-      if (m.href !== "/id") problems.push(`the brand mark leads to ${m.href}, not to the site's home page`);
-      if (m.buttons !== 1) problems.push(`${m.buttons} buttons in the header, expected the Menu alone`);
-      if (!m.brand || !m.menu) problems.push("brand or Menu not rendered");
-      else {
-        const overlap = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-        if (overlap(m.brand, m.menu)) problems.push("the brand mark overlaps the Menu button");
-        if (Math.abs(m.brand.mid - m.menu.mid) > 4) problems.push("the header is not one row");
+      const over = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+      if (!m.img?.loaded) problems.push(`the emblem did not load (${m.img?.src ?? "none"})`);
+      if (m.name.text !== "Dakwah-Lens" || m.name.lines !== 1) problems.push(`the name is not "Dakwah-Lens" on one line: ${JSON.stringify(m.name)}`);
+      if (m.home !== "/id") problems.push(`the brand mark leads to ${m.home}, not to the site's home page`);
+      if (!m.finger || m.finger.height < 44 || m.finger.right - m.finger.left < 44) problems.push(`the arrow back is ${JSON.stringify(m.finger)}: too small for a finger`);
+      if (m.buttons !== 0) problems.push(`${m.buttons} button(s) in the header, which only has links`);
+      if (m.parts.length !== 5 || m.parts.filter((x) => x.marked).length !== 1) problems.push(`the parts of the site: ${JSON.stringify(m.parts)}`);
+      const row = Object.entries({ ...m.row, ...(vp === "phone" ? {} : Object.fromEntries(m.parts.map((x) => [x.text, x]))) });
+      for (const [what, b] of row) if (!b) problems.push(`no ${what} in the header`);
+      if (row.every(([, b]) => b)) {
+        for (const [k, [what, b]] of row.entries()) {
+          if (b.left < 0 || b.right > m.screen.width || b.top < 0) problems.push(`${what} runs off the screen`);
+          if (Math.abs(b.mid - m.row.brand.mid) > 6) problems.push(`${what} is not on the header's row`);
+          for (const [other, c] of row.slice(k + 1)) if (over(b, c)) problems.push(`${what} and ${other} overlap`);
+        }
       }
+      if (vp === "phone") {
+        for (const [k, x] of m.parts.entries()) {
+          if (x.height < 44 || x.left < 0 || x.right > m.screen.width || x.bottom > m.screen.height + 0.5 || x.top < m.screen.height - 110) problems.push(`"${x.text}" stands at ${JSON.stringify(x)}: not in the bar on the lower edge`);
+          if (k > 0 && over(m.parts[k - 1], x)) problems.push(`"${m.parts[k - 1].text}" and "${x.text}" overlap`);
+        }
+      }
+      if (m.letters.length !== 2 || m.letters.some((b) => !b || b.height < 44)) problems.push(`"A A" at the head of the page: ${JSON.stringify(m.letters)}`);
       if (m.overflow > 0) problems.push(`the page scrolls sideways by ${m.overflow}px`);
-      if (problems.length) throw new Error(`${where}: header — ${problems.join("; ")}`);
-      console.log(`  header ok ${where}: ${Math.round(m.height)}px tall, logo ${Math.round(m.img.w)}px`);
-      if (path === "/belajar/id/konsep" && size !== "besar") {
-        await page.locator("header").screenshot({ path: `shots/${vp}-header-${size ?? "normal"}.png` });
-        console.log(`shot ${vp}-header-${size ?? "normal"}`);
+      if (problems.length) fail(`${where}: ${problems.join("; ")}`);
+      if (size !== "besar") {
+        const name = `${vp}-frame-${path.split("/").at(-1)}-${size ?? "normal"}`;
+        await page.screenshot({ path: `shots/${name}.png` });
+        console.log(`shot ${name}`);
       }
     }
     await setTextSizeAttr(page, null);
   }
+  console.log(`  frame ok ${vp}: header, parts and "A A" on ${PATHS.length} pages at every text size`);
+
+  // The keyboard.
+  await open("/belajar/id/konsep");
+  await page.keyboard.press("Tab");
+  if (!(await page.evaluate(() => document.activeElement?.matches("a.lompat")))) fail("the first Tab stop is not the skip link");
+  await page.keyboard.press("Enter");
+  if (!(await until(page, () => page.evaluate(() => document.activeElement?.id === "isi" || location.hash === "#isi"), 5_000))) fail("the skip link did not lead to the content");
+
+  // The size of the letters.
+  const larger = page.locator("[data-letter-size-larger]");
+  const smaller = page.locator("[data-letter-size-smaller]");
+  const sizeNow = () => page.evaluate(() => document.documentElement.dataset.textSize ?? "normal");
+  await larger.focus();
+  for (const want of ["besar", "sangat-besar", "sangat-besar"]) {
+    await page.keyboard.press("Enter");
+    if (!(await until(page, async () => (await sizeNow()) === want, 5_000))) fail(`"A A": the letters are ${await sizeNow()}, expected ${want}`);
+  }
+  if ((await larger.getAttribute("aria-disabled")) !== "true") fail('"A A": at the largest size the button for larger letters does not say it is at its end');
+  if (!(await larger.evaluate((b) => b === document.activeElement))) fail('"A A" lost the focus');
+  await open(AYAH_1);
+  if ((await sizeNow()) !== "sangat-besar") fail("the larger letters are gone on the next page");
+  for (const want of ["besar", "normal"]) {
+    await smaller.click();
+    if (!(await until(page, async () => (await sizeNow()) === want, 5_000))) fail(`"A A": the letters are ${await sizeNow()}, expected ${want}`);
+  }
+
+  // The way back.
+  await open("/belajar/id/konsep");
+  await page.locator("main a[href*='/konsep/']").first().click();
+  await page.waitForURL((u) => /\/konsep\/[^/]+$/.test(u.pathname), { timeout: 10_000 }).catch(() => fail(`a concept did not open (${page.url()})`));
+  await page.locator("header.atas .balik").click();
+  await page.waitForURL((u) => u.pathname === "/belajar/id/konsep", { timeout: 10_000 }).catch(() => fail("the arrow did not go back to the page before"));
+  for (const [path, up] of [[AYAH_1, "/belajar/id/quran/al-fatihah"], ["/belajar/en/konsep", "/belajar/en"]]) {
+    await open(path);
+    const href = await page.locator("header.atas .balik").getAttribute("href");
+    if (href !== up) fail(`the arrow on ${path} leads to ${href}, not one page up`);
+  }
+
+  // The lower edge.
+  const edge = () =>
+    page.evaluate(() => {
+      const seen = (el) => !!el && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+      return { bars: [...document.querySelectorAll("[data-lower-edge]")].length, parts: seen(document.querySelector("header.atas .bagian")), home: seen(document.querySelector("header.atas [data-brand]")) };
+    });
+  await open(AYAH_1);
+  let e = await edge();
+  if (e.bars !== 0 || !e.parts) fail(`before the lesson: ${JSON.stringify(e)}`);
+  await page.locator('[data-autoplay="start"]').click();
+  await settleScroll(page);
+  e = await edge();
+  if (e.bars !== 1 || !e.home || e.parts !== (vp !== "phone")) fail(`while the lesson runs: ${JSON.stringify(e)}`);
+  await open("/belajar/id/kosakata/bertahap/0/1");
+  e = await edge();
+  if (e.bars !== 1 || !e.home || e.parts !== (vp !== "phone")) fail(`while a card is open: ${JSON.stringify(e)}`);
+  await page.evaluate(() => localStorage.clear());
+  console.log(`  frame ok ${vp}: skip link, "A A", the way back, the lower edge`);
   await page.goto("about:blank");
 }
 
@@ -737,29 +739,35 @@ async function frontShots(page, vp) {
 }
 
 /**
- * The footer's "Bagian dari Dakwah-Lens" (en "Part of Dakwah-Lens"): a rendered, visible link to
- * the main site's home in the page's locale, UTM-tagged; the AI label beside it is untouched.
- * Checked on the rendered element, not the HTML: next-intl ships every message in the page's
- * scripts, so the words alone prove nothing.
+ * The end of every page (components/frame/PageEnd.tsx), above the site's own foot: the AI label, and the doors to
+ * Konsep, Sumber & lisensi and the main site's home in the page's locale, UTM-tagged; each a visible link of 48px.
+ * Checked on the rendered element, not the HTML: next-intl ships every message in the page's scripts, so the
+ * words alone prove nothing.
  */
-async function footerCheck(page, vp) {
-  for (const [locale, words] of [["id", "Bagian dari Dakwah-Lens"], ["en", "Part of Dakwah-Lens"]]) {
-    const path = `/belajar/${locale}/konsep`; // the hub's foot is the main site's (frontShots)
-    await page.goto(BASE + path, { waitUntil: "networkidle" });
-    const link = page.locator('footer [data-main-site="footer"]');
-    await link.waitFor({ state: "visible", timeout: 10_000 });
-    const [href, label, height] = [await link.getAttribute("href"), (await link.innerText()).trim(), (await link.boundingBox())?.height ?? 0];
-    const want = `${MAIN}/${locale}?${UTM("footer")}`;
-    if (href !== want || label !== words || height < 47.5) {
-      throw new Error(`${vp} ${path}: footer link "${label}" → ${href} (${Math.round(height)}px); expected "${words}" → ${want}, ≥48px`);
+async function endCheck(page, vp) {
+  for (const locale of ["id", "en"]) {
+    const msgs = JSON.parse(await readFile(path.join(BELAJAR_DIR, "messages", `${locale}.json`), "utf8"));
+    const at = `/belajar/${locale}/konsep`; // the hub has its label and doors in the page itself (frontShots)
+    await page.goto(BASE + at, { waitUntil: "networkidle" });
+    const end = page.locator("[data-page-end]");
+    await end.waitFor({ state: "visible", timeout: 10_000 });
+    const doors = await end.locator("a").evaluateAll((els) => els.map((a) => ({ href: a.getAttribute("href"), text: a.innerText.trim(), height: a.getBoundingClientRect().height, bridge: a.matches('[data-main-site="footer"]') })));
+    const want = [
+      [`/belajar/${locale}/konsep`, msgs.App.nav_concepts, false],
+      [`/belajar/${locale}/kredit`, msgs.Footer.credits, false],
+      [`${MAIN}/${locale}?${UTM("footer")}`, msgs.Front.bridge, true],
+    ];
+    if (JSON.stringify(doors.map((d) => [d.href, d.text, d.bridge])) !== JSON.stringify(want) || doors.some((d) => d.height < 47.5)) {
+      throw new Error(`${vp} ${at}: the doors at the end of the page are ${JSON.stringify(doors)}; expected ${JSON.stringify(want)}, each ≥48px`);
     }
-    if (locale === "id" && !(await page.locator("footer").innerText()).includes("Dibantu AI, bukan fatwa otoritatif")) {
-      throw new Error(`${vp}: the footer's AI label is gone`);
-    }
-    console.log(`  footer ok ${vp} ${locale}: "${label}" → ${href}`);
+    if (!(await end.innerText()).includes(msgs.Footer.disclaimer)) throw new Error(`${vp} ${at}: the AI label is gone from the end of the page`);
+    // The site's foot under it, its eight names on the screen (a phone has them along its road and once more at its end).
+    const foot = await page.locator(`footer.kaki-lapang a[href^="/${locale}/"]`).evaluateAll((els) => [...new Set(els.filter((a) => a.checkVisibility() && a.getBoundingClientRect().width > 0).map((a) => a.getAttribute("href")))]);
+    if (foot.length !== 8 || !foot.includes(`/${locale}/privacy`)) throw new Error(`${vp} ${at}: the site's foot shows ${JSON.stringify(foot)}`);
+    console.log(`  end of the page ok ${vp} ${locale}`);
   }
-  await page.locator("footer").screenshot({ path: `shots/${vp}-footer-en.png` });
-  console.log(`shot ${vp}-footer-en`);
+  await page.locator("[data-page-end]").screenshot({ path: `shots/${vp}-page-end-en.png` });
+  console.log(`shot ${vp}-page-end-en`);
   await page.goto("about:blank");
 }
 
@@ -1209,8 +1217,8 @@ async function curriculumCheck(page, vp, surahsOn) {
  *   3. as production shows it, no byte of a hidden surah's formula is on the page and no link
  *      leads into a hidden surah;
  *   4. at the largest text size nothing scrolls sideways (phone: shot);
- *   5. printed (print media): the header and the page's own controls are gone, the footer (with the
- *      AI label) stays, and every step is kept whole. Desktop saves the page as a PDF too.
+ *   5. printed (print media): the site's header and foot and the page's own controls are gone, the end of
+ *      the page (with the AI label) stays, and every step is kept whole. Desktop saves the page as a PDF too.
  * Fails the job otherwise.
  */
 async function rumusCheck(page, vp, surahsOn) {
@@ -1325,17 +1333,17 @@ async function rumusCheck(page, vp, surahsOn) {
   const printed = await page.evaluate(() => {
     const shown = (el) => !!el && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().height > 0;
     return {
-      header: shown(document.querySelector("body > header")),
-      hidden: [...document.querySelectorAll("[data-rumus-sheet] [data-print-hide]")].filter(shown).length,
+      header: shown(document.querySelector("header.atas")) || shown(document.querySelector(".kaki-lapang")),
+      hidden: [...document.querySelectorAll("[data-print-hide]")].filter(shown).length,
       sheet: shown(document.querySelector("[data-rumus-sheet]")),
-      footer: shown(document.querySelector("body > footer")),
+      label: shown(document.querySelector("[data-page-end] .jaga")),
       keep: [...document.querySelectorAll("[data-rumus-step]")].every((e) => getComputedStyle(e).breakInside === "avoid"),
     };
   });
-  if (printed.header) problems.push("printed: the site header is still drawn");
+  if (printed.header) problems.push("printed: the site's header or foot is still drawn");
   if (printed.hidden > 0) problems.push(`printed: ${printed.hidden} control(s) marked data-print-hide are still drawn`);
   if (!printed.sheet) problems.push("printed: the sheet is not drawn");
-  if (!printed.footer) problems.push("printed: the footer (with the AI label) is not drawn");
+  if (!printed.label) problems.push("printed: the AI label at the end of the page is not drawn");
   if (!printed.keep) problems.push("printed: a step may be cut across pages (break-inside is not avoid)");
   if (vp === "desktop" && !surahsOn) {
     await page.pdf({ path: `shots/${vp}-rumus-cetak.pdf`, format: "A4", printBackground: false });
@@ -1553,6 +1561,9 @@ async function kosakataPathChecks(page, vp) {
         bar: box(document.querySelector("[data-next-bar]")),
         button: box(document.querySelector(sel)),
         card: box(document.querySelector("[data-path-card]")),
+        meaning: box(document.querySelector("[data-path-meaning]")),
+        firstSense: box(document.querySelector("[data-path-meaning] .text-xl.font-semibold")),
+        header: box(document.querySelector("header.atas")),
         verdict: box(document.querySelector("[data-path-feedback]")),
         screen: window.innerHeight,
         width: root.clientWidth,
@@ -1626,7 +1637,7 @@ async function kosakataPathChecks(page, vp) {
     await page.screenshot({ path: `shots/${vp}-kosakata-path-map.png`, fullPage: true });
 
     // The two tabs (operator 2026-11-03: "people easily overlook them"): large, in the first screen, the
-    // path first and filled on its own page, the list outlined, and the list's tab reaching the list.
+    // path first and a piece of white glass on its own page, the list an underlined link, and it reaches the list.
     // The mouse off them first: an earlier step's click may have left it over a tab, which tints it.
     await page.mouse.move(0, 0);
     await page.waitForTimeout(300);
@@ -1635,7 +1646,7 @@ async function kosakataPathChecks(page, vp) {
       els.map((e) => {
         const r = e.getBoundingClientRect();
         const s = getComputedStyle(e);
-        return { href: e.getAttribute("href"), current: e.getAttribute("aria-current"), top: r.top, bottom: r.bottom, height: r.height, width: r.width, bg: s.backgroundColor, border: s.borderTopWidth };
+        return { href: e.getAttribute("href"), current: e.getAttribute("aria-current"), top: r.top, bottom: r.bottom, height: r.height, width: r.width, glass: s.backgroundImage !== "none", line: s.textDecorationLine };
       }),
     );
     if (tabs.length !== 2) fail(`the map has ${tabs.length} tabs`);
@@ -1647,8 +1658,7 @@ async function kosakataPathChecks(page, vp) {
       if (t.bottom > viewportHeight) fail(`a tab ends ${t.bottom}px down, below the first screen`);
     }
     if (tabs[0].top !== tabs[1].top || tabs[0].height !== tabs[1].height) fail("the two tabs are not one even row");
-    // Yellow is the action colour on the sky in every light; the other tab is a pane of glass.
-    if (tabs[0].bg !== "rgb(255, 206, 69)" || tabs[1].bg === tabs[0].bg) fail(`the tabs' fills are ${tabs[0].bg} and ${tabs[1].bg}: on its page a tab is filled, the other outlined`);
+    if (!tabs[0].glass || tabs[0].line !== "none" || tabs[1].glass || tabs[1].line !== "underline") fail(`the tabs are drawn ${JSON.stringify(tabs)}: on its page a tab has a ground, the other is an underlined link`);
     await page.locator('[data-kosakata-tabs] a[href$="?hal=1"]').click();
     await page.waitForSelector("main button[data-clip]", { timeout: 8000 });
     if (!page.url().endsWith("/kosakata?hal=1")) fail(`the list's tab went to ${page.url()}`);
@@ -1719,11 +1729,25 @@ async function kosakataPathChecks(page, vp) {
     // The next step on the cards, on a small phone (on a desktop, its own screen), at every text size: on
     // screen on every card with no scrolling, and at the page's end nothing is left under the bar. On a
     // phone the bar is on the screen's bottom edge and the button does not move from card to card.
+    // Every card one goes on to shows its word and its meaning at once (visitors' list of 2026-12-30, A40):
+    // from the top of the page where the meaning ends above the bar, and only where it doesn't from the card's top.
     const screenSize = page.viewportSize();
     const barShot = (name) => page.screenshot({ path: `shots/${vp}-kosakata-bar-${name}.png`, fullPage: false });
     if (vp === "phone") await page.setViewportSize({ width: 360, height: 640 });
     const batchSize = pathFile.levels[1].batches[0].length;
+    let lastCard = null;
     for (const size of [null, "besar", "sangat-besar"]) {
+      if (size === "besar") {
+        // The page opens at the card one was at (visitors' list of 2026-12-30, A36): here the batch's last.
+        await go(`${MAP}/1/1`);
+        await page.waitForSelector(`[data-path-card="${lastCard}"]`, { timeout: 8000 });
+      }
+      // From the first card again: forget the cards seen, not the tests passed.
+      await page.evaluate(() => {
+        const key = "belajar:v1:kosakata-bertahap";
+        const { seen: _seen, ...rest } = JSON.parse(localStorage.getItem(key) ?? "{}");
+        localStorage.setItem(key, JSON.stringify(rest));
+      });
       await go(`${MAP}/1/1`);
       await page.waitForSelector(`[data-path-card="w${first.rank}"]`, { timeout: 8000 });
       await setTextSizeAttr(page, size);
@@ -1734,9 +1758,16 @@ async function kosakataPathChecks(page, vp) {
         // The bar grows when "Sebelumnya" comes in on the second card, and its scroll padding follows
         // through a ResizeObserver, which the browser runs before its next paint: look after that.
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+        // The golden button lifts a little under the mouse: take the mouse away and let it settle.
+        await page.mouse.move(1, 1);
+        await page.evaluate((sel) => Promise.all((document.querySelector(sel)?.getAnimations() ?? []).map((a) => a.finished.catch(() => {}))), button);
         const m = await measureBar(button);
         expectInReach(m, where);
-        if (m.y !== 0) fail(`${where} opens ${m.y}px down the page`);
+        if (i === 0 && m.y !== 0) fail(`${where} opens ${m.y}px down the page`);
+        if (i > 0 && m.y !== 0 && m.meaning.bottom + m.y <= m.bar.top) fail(`${where} opens ${m.y}px down the page, though its meaning ends above the bar from the top`);
+        if (i > 0 && (m.card.top < m.header.bottom - 0.5 || !m.firstSense || m.firstSense.bottom > m.bar.top + 0.5)) {
+          fail(`${where}: the word from ${m.card.top}px and its meaning to ${m.firstSense?.bottom}px are not between the header (${m.header.bottom}px) and the bar (${m.bar.top}px)`);
+        }
         if (vp === "phone" && Math.abs(m.bar.bottom - m.screen) > 1) fail(`${where}: the bar ends at ${m.bar.bottom}px of a ${m.screen}px screen`);
         if (vp === "phone" && i >= 2 && (Math.abs(m.button.top - place.top) > 1 || Math.abs(m.button.right - place.right) > 1)) {
           fail(`${where}: the button moved from ${JSON.stringify(place)} to ${JSON.stringify(m.button)}`);
@@ -1752,6 +1783,7 @@ async function kosakataPathChecks(page, vp) {
         if (i === 1 && !size) await barShot("page-end");
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
         if (i < batchSize - 1) await page.locator("[data-path-next]").click();
+        else lastCard = await page.locator("[data-path-card]").getAttribute("data-path-card");
       }
     }
     await page.setViewportSize(screenSize);
@@ -5091,9 +5123,8 @@ try {
     await kosakataPathChecks(page, vp);
     await visitCountChecks(page, vp);
     await frontShots(page, vp);
-    await menuShots(page, vp);
-    await headerShots(page, vp);
-    await footerCheck(page, vp);
+    await frameShots(page, vp);
+    await endCheck(page, vp);
     await materialsShot(page, vp);
     await standaloneNextCheck(page, vp);
     await ayahDialogChecks(page, vp);

@@ -529,8 +529,8 @@ async function checkHidden() {
     noLinkInto(path, html, hidden);
     const text = visibleText(mainOf(html));
     const soon = MSG[locale].Quran.coming_soon;
-    // One "Segera hadir" per hidden surah, and one per unit with no lessons (Ayat Kursi).
-    const expectedSoon = hidden.length + COMING_UNITS.length;
+    // One "Segera hadir" per hidden surah, one per unit with no lessons (Ayat Kursi), and the heading they stand under.
+    const expectedSoon = hidden.length + COMING_UNITS.length + 1;
     if (count(text, soon) !== expectedSoon) fail(path, `"${soon}" shown ${count(text, soon)} time(s), expected ${expectedSoon}`);
     for (const slug of hidden) if (!text.includes(SURAH[slug].name_id)) fail(path, `the card of ${slug} does not name it`);
     for (const u of COMING_UNITS) {
@@ -691,10 +691,10 @@ async function checkShown() {
     for (const slug of SLUGS) {
       if (!track.html.includes(`href="/belajar/${locale}/quran/${slug}"`)) fail(`/belajar/${locale}/quran`, `no card link to ${slug}`);
     }
-    // Every surah published: "Segera hadir" is only the units with no lessons (Ayat Kursi).
+    // Every surah published: "Segera hadir" is only the units with no lessons (Ayat Kursi), under their heading.
     const soon = MSG[locale].Quran.coming_soon;
     const shown = count(visibleText(mainOf(track.html)), soon);
-    if (shown !== COMING_UNITS.length) fail(`/belajar/${locale}/quran`, `"${soon}" shown ${shown} time(s), expected ${COMING_UNITS.length} (the units with no lessons)`);
+    if (shown !== COMING_UNITS.length + 1) fail(`/belajar/${locale}/quran`, `"${soon}" shown ${shown} time(s), expected ${COMING_UNITS.length + 1} (the units with no lessons, and the heading)`);
     const { html: hub } = await get(`/belajar/${locale}`);
     hubStars(`/belajar/${locale}`, locale, hub);
     const text = visibleText(hub);

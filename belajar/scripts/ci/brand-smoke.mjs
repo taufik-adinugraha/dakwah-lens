@@ -4,15 +4,15 @@
 // least we should put logo there".
 //
 // What the server renders (the rendered DOM, layout and clicks are scripts/ci/screenshots.mjs):
-//   - the header: the emblem, served by next/image (fetched: 200, an image; its alt is empty, the name
-//     stands beside it), and "Dakwah-Lens", both one link to the site's home page; the head: the main site's favicon and apple-touch icon under /belajar, the same bytes.
-//     The hub, the front page, has the main site's own header and foot (src/sky, app/(front)): its emblem
-//     is a ready-made picture, the five parts of the site stand beside it with Belajar marked, the foot is
-//     the site's eight links, and the AI label is in <main>;
-//   - the footer: "Bagian dari Dakwah-Lens" / "Part of Dakwah-Lens" linking to the main site's home
-//     in the page's locale, UTM-tagged. Matched inside <header> / <footer> only: next-intl puts the
-//     whole message catalogue into every page's scripts, so a plain grep for the words would pass
-//     on any page;
+//   - on every page, the main site's own header and foot (src/sky, components/frame; the front page:
+//     app/(front)): the emblem (fetched: 200, an image; its alt is empty, the name stands beside it) and
+//     "Dakwah-Lens", both one link to the site's home page; the five parts of the site with Belajar marked,
+//     search and progress; the foot's eight links; the head: the main site's favicon and apple-touch icon
+//     under /belajar, the same bytes;
+//   - the end of the page (data-page-end; on the front page it is in <main>): the AI label, the doors to
+//     Konsep and Sumber & lisensi, and the bridge to the main site's home in the page's locale,
+//     UTM-tagged. Matched inside that element only: next-intl puts the whole message catalogue into
+//     every page's scripts, so a plain grep for the words would pass on any page;
 //   - the bridges in the static HTML (hub, track, the two inside "Materi lengkap ayat ini") with the
 //     main-site addresses verified by page title (src/lib/mainSite.ts), written out here again;
 //   - og:* / twitter:* on the hub, the track, the curriculum page (plan L30), the cheat sheet
@@ -83,8 +83,8 @@ function pngSize(buf) {
 }
 
 const LABELS = {
-  id: { part_of: "Bagian dari Dakwah-Lens", ayah: "Ayat", track: "Belajar Bahasa Arab Al-Qur'an" },
-  en: { part_of: "Part of Dakwah-Lens", ayah: "Ayah", track: "Learn Qur'anic Arabic" },
+  id: { bridge: "Khutbah, kultum, dan Pustaka Kitab", ayah: "Ayat", track: "Belajar Bahasa Arab Al-Qur'an" },
+  en: { bridge: "Khutbah, kultum, and the Kitab Library", ayah: "Ayah", track: "Learn Qur'anic Arabic" },
 };
 
 // ── Header, head icons, footer: on every kind of page, both locales ──────────────────────────
@@ -97,7 +97,7 @@ async function chrome(path, locale, { front = false } = {}) {
   if (!logo) fail(path, "no emblem in the header's brand mark");
   else {
     const src = logo.src ?? "";
-    const want = front ? "/belajar/langit/emblem-kecil.webp" : "/belajar/_next/image?url=%2Fbelajar%2Fdakwah-lens-logo-short-removebg.png";
+    const want = "/belajar/langit/emblem-kecil.webp";
     if (!src.startsWith(want)) {
       fail(path, `header logo src is ${src}, expected ${want}`);
     } else {
@@ -112,23 +112,29 @@ async function chrome(path, locale, { front = false } = {}) {
   if (!icon.startsWith("/belajar/favicon.ico")) fail(path, `<link rel="icon"> is ${icon || "missing"}`);
   if (!apple.startsWith("/belajar/apple-icon.png")) fail(path, `<link rel="apple-touch-icon"> is ${apple || "missing"}`);
 
+  // Every page of Belajar has the main site's header and foot (owner 2026-12-30).
   const footer = region(html, "footer");
+  const parts = tags(header, "a").map((a) => a.href);
+  const hub = `/belajar/${locale}`;
+  for (const href of ["/atlas/", `/${locale}/media/video`, `/${locale}/briefings`, hub, `/${locale}/kitab`, `/${locale}/cari`, `/${locale}/dashboard`]) if (!parts.includes(href)) fail(path, `the header does not lead to ${href}`);
+  const marked = tags(header, "a").filter((a) => a["aria-current"]);
+  if (marked.length !== 1 || marked[0].href !== hub || marked[0]["aria-current"] !== (front ? "page" : "true")) fail(path, `Belajar is not the one marked part of the header: ${JSON.stringify(marked)}`);
+  const foot = tags(footer, "a").map((a) => a.href);
+  for (const href of ["about", "privacy", "terms", "contact"].map((p) => `/${locale}/${p}`)) if (!foot.includes(href)) fail(path, `the foot does not lead to ${href}`);
   if (front) {
-    const parts = tags(header, "a").map((a) => a.href);
-    for (const href of ["/atlas/", `/${locale}/media/video`, `/${locale}/briefings`, `/${locale}/kitab`]) if (!parts.includes(href)) fail(path, `the header does not lead to ${href}`);
-    if (tags(header, "a").find((a) => a["aria-current"] === "page")?.href !== path) fail(path, "Belajar is not marked in the header");
-    const foot = tags(footer, "a").map((a) => a.href);
-    for (const href of ["about", "privacy", "terms", "contact"].map((p) => `/${locale}/${p}`)) if (!foot.includes(href)) fail(path, `the foot does not lead to ${href}`);
     if (locale === "id" && !text(region(html, "main")).includes("Dibantu AI, bukan fatwa otoritatif")) fail(path, "the AI label is gone from the front page");
     return html;
   }
+  const end = /<section\b[^>]*\bdata-page-end=""[^>]*>([\s\S]*?)<\/section>/.exec(html)?.[1] ?? "";
+  const doors = tags(end, "a");
+  for (const href of [`${hub}/konsep`, `${hub}/kredit`]) if (!doors.some((a) => a.href === href)) fail(path, `the end of the page does not lead to ${href}`);
   const want = `${SITE}/${locale}?${utm("footer")}`;
-  const a = tags(footer, "a").find((t) => t["data-main-site"] === "footer");
-  if (!a) fail(path, 'no <a data-main-site="footer"> in <footer>');
-  else if (a.href !== want) fail(path, `footer link href ${a.href}, expected ${want}`);
-  const part = new RegExp(`<a\\b[^>]*data-main-site="footer"[^>]*>([\\s\\S]*?)</a>`).exec(footer)?.[1] ?? "";
-  if (text(part) !== LABELS[locale].part_of) fail(path, `footer link text "${text(part)}", expected "${LABELS[locale].part_of}"`);
-  if (locale === "id" && !text(footer).includes("Dibantu AI, bukan fatwa otoritatif")) fail(path, "the footer's AI label is gone");
+  const a = doors.find((t) => t["data-main-site"] === "footer");
+  if (!a) fail(path, 'no <a data-main-site="footer"> at the end of the page');
+  else if (a.href !== want) fail(path, `the bridge at the end of the page leads to ${a.href}, expected ${want}`);
+  const part = new RegExp(`<a\\b[^>]*data-main-site="footer"[^>]*>([\\s\\S]*?)</a>`).exec(end)?.[1] ?? "";
+  if (text(part) !== LABELS[locale].bridge) fail(path, `the bridge at the end of the page says "${text(part)}", expected "${LABELS[locale].bridge}"`);
+  if (locale === "id" && !text(end).includes("Dibantu AI, bukan fatwa otoritatif")) fail(path, "the AI label is gone from the end of the page");
   return html;
 }
 
