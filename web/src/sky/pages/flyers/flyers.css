@@ -227,8 +227,9 @@
   .diambil a::before {
     opacity: 0 !important;
   }
+  /* under the row, at both ends: on a flyer they would lie over its words */
   .jemuran .arah {
-    top: calc(var(--f) * 0.5);
+    bottom: -12px;
   }
   .jemuran .kiri {
     left: max(8px, calc(min(var(--m), 66px) - 34px));
