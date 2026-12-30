@@ -6,7 +6,8 @@ import { setRequestLocale } from "next-intl/server";
 import { FrontFrame } from "@/components/front/FrontFrame";
 import { VisitCount } from "@/components/visits/VisitCount";
 import { routing } from "@/i18n/routing";
-import { moduleMetadata, TEXT_SIZE_SCRIPT } from "@/lib/moduleMetadata";
+import { moduleMetadata } from "@/lib/moduleMetadata";
+import { TEXT_SIZE_SCRIPT } from "@/lib/textSize";
 import { fontClasses } from "@/sky/fonts";
 import { headScript } from "@/sky/light";
 

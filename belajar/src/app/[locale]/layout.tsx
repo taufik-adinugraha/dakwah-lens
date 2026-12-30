@@ -13,7 +13,8 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { LIGHT_SCRIPT } from "@/lib/light";
 import { mainSiteHref } from "@/lib/mainSite";
-import { moduleMetadata, TEXT_SIZE_SCRIPT } from "@/lib/moduleMetadata";
+import { moduleMetadata } from "@/lib/moduleMetadata";
+import { TEXT_SIZE_SCRIPT } from "@/lib/textSize";
 import { creditsHref } from "@/lib/routes";
 
 import { fontVariables } from "../fonts";

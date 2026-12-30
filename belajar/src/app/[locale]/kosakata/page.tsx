@@ -101,7 +101,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
               {MILESTONES.map((n) => (
                 <li key={n}>
                   <Link
-                    href={`${kosakataHref()}?hal=${pageOfRank(n)}`}
+                    href={`${kosakataHref()}?hal=${pageOfRank(n)}#daftar`}
                     className="block rounded-2xl white-card p-3 transition-colors hover:border-forest"
                   >
                     <span className="block text-sm text-ink-muted">{t("reach_words", { n })}</span>
@@ -139,7 +139,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
           </div>
         </form>
 
-        <section className="mt-6" aria-live="polite">
+        <section id="daftar" className="mt-6 scroll-mt-24" aria-live="polite">
           <p className="text-sm font-semibold text-ink-muted">
             {found
               ? found.total === 0

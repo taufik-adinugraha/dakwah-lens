@@ -294,6 +294,16 @@ main {
     filter 0.16s,
     box-shadow 0.16s;
 }
+/* a narrow screen, or large letters: a long button takes a second line instead of leaving the screen */
+@media (max-width: 355px) {
+  .tombol {
+    flex-shrink: 0;
+    max-width: 100%;
+    padding-block: 8px 9px;
+    white-space: normal;
+    text-align: center;
+  }
+}
 @supports (corner-shape: squircle) {
   .tombol {
     border-radius: 20px;
@@ -805,6 +815,11 @@ a.panah:hover::after,
   transform: translateY(70px);
   opacity: 0;
 }
+/* what is out of sight can't be pressed: without this the finger that wants a line at the lower edge opens Video */
+.turun .atas:not(:focus-within) :is(.nama, .alat, .bagian),
+.turun .atas:not(:focus-within) :is(.nama, .alat, .bagian) :is(a, button) {
+  pointer-events: none;
+}
 .atas:focus-within :is(.nama, .alat, .bagian span, .bumi-kecil),
 .atas:focus-within .bagian::before {
   transform: none !important;
@@ -958,7 +973,7 @@ a.panah:hover::after,
     left: calc(var(--m) + 56px);
   }
 }
-/* the search field that types its own examples (engine/ketik.js). The field is seen without text too: a thin hollow of glass above one line of light */
+/* the search field with an example in it (engine/ketik.js). The field is seen without text too: a thin hollow of glass above one line of light */
 .mengetik {
   position: relative;
   cursor: text;
@@ -1012,41 +1027,9 @@ a.panah:hover::after,
 .lup.mengetik::after {
   display: none;
 }
-.ketikan {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.ketikan b {
-  font-weight: inherit;
-  white-space: pre;
-  padding-left: 3px;
-  opacity: 0.86;
-}
-.ketikan i {
-  flex: none;
-  width: 2px;
-  height: 1.3em;
-  margin-left: 7px;
-  border-radius: 2px;
-  background: var(--h, #ffd257);
-}
-input:focus ~ .ketikan i {
-  visibility: hidden;
-}
-.ketikan.tetap i {
-  animation: kedipan 1s steps(1) infinite;
-}
-@keyframes kedipan {
-  50% {
-    opacity: 0;
-  }
-}
-.terisi .ketikan {
-  display: none;
+.mengetik input::placeholder {
+  color: color-mix(in srgb, currentColor 74%, transparent);
+  opacity: 1;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

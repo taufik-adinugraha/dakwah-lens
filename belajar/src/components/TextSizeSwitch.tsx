@@ -5,7 +5,8 @@ import clsx from "clsx";
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { useTextSize, type TextSize } from "@/hooks/useTextSize";
+import { useTextSize } from "@/hooks/useTextSize";
+import type { TextSize } from "@/lib/textSize";
 
 /**
  * "Ukuran huruf" controls (docs/belajar-research/senior-ux.md §3.4), two forms of one choice:

@@ -109,6 +109,9 @@ function BarSpotLabel({ label, align = "center" }: { label: string; align?: "cen
 const BAR_RING = "ring-4 ring-forest ring-offset-4 ring-offset-white";
 /** The pause / continue button's icon: whole or not drawn, never squeezed (the button's comment). */
 const MIDDLE_ICON = "hidden h-5 w-5 shrink-0 @[8.5rem]:block";
+/** ‹ Sebelumnya and Berikutnya › in one row at every text size: their arrows only where both halves have 9.5rem. */
+const MOVE = "text-[0.82rem]! px-1! @[19.5rem]:text-base! max-sm:@[19.5rem]:px-3!";
+const MOVE_ICON = "hidden h-5 w-5 shrink-0 @[19.5rem]:block";
 
 /** The loading mark (operator 2026-10-11, narration rule 19): a turning ring, or with reduced
  *  motion a still dot (senior-ux §3.8). Never the only cue: the words beside it say what loads. */
@@ -1030,7 +1033,7 @@ export function LessonStage({
           <div
             role="group"
             aria-label={t("controls_label")}
-            className="flex flex-col gap-3 sm:grid sm:grid-cols-[1fr_1.15fr_1.3fr_1fr] sm:items-center"
+            className="@container flex flex-col gap-3 sm:grid sm:grid-cols-[1fr_1.15fr_1.3fr_1fr] sm:items-center"
           >
             {/* Phones, row 1: play / pause 3 : replay 2 (the replay a little wider than its word
                 needs, operator 2026-10-11). From sm the row dissolves into the 4-column grid. */}
@@ -1082,10 +1085,11 @@ export function LessonStage({
               </button>
             </div>
             {/* Row 2: ‹ Sebelumnya and Berikutnya › (or "Lewati latihan"), one colour for moving
-                between steps and always the same size (operator 2026-10-11): side by side while
-                each gets 9.5rem (the "‹ Sebelumnya" label at any text size), else stacked, each
-                full width (Sangat besar on a phone: the halves were 112px for a 132px label). */}
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] items-center gap-2 sm:contents">
+                between steps and always the same size (operator 2026-10-11): always side by side,
+                so the panel never grows a third row over the words being taught. While a half has
+                less than 9.5rem (Sangat besar on a phone: 112px for a 132px label) the label stands
+                without its arrow, a little smaller. */}
+            <div className="grid grid-cols-2 items-stretch gap-2 sm:contents">
               <button
                 type="button"
                 data-autoplay="prev"
@@ -1095,9 +1099,9 @@ export function LessonStage({
                   if (view.hasPrev) actions.prev();
                 }}
                 aria-disabled={!view.hasPrev}
-                className="btn-nav w-full sm:order-1 sm:px-5!"
+                className={clsx("btn-nav w-full sm:order-1 sm:px-5!", MOVE)}
               >
-                <ChevronLeft aria-hidden className="h-5 w-5" />
+                <ChevronLeft aria-hidden className={MOVE_ICON} />
                 {t("prev")}
               </button>
               <div className="relative min-w-0 sm:order-4">
@@ -1112,7 +1116,8 @@ export function LessonStage({
                     // ‹ Sebelumnya and this button — "Lewati latihan" too, a
                     // label the voice says in full — in two equal halves of
                     // one row at the normal text size.
-                    "btn-nav w-full sm:px-5!",
+                    "btn-nav h-full w-full sm:h-auto sm:px-5!",
+                    MOVE,
                     view.showSkip && "min-h-14! font-semibold low:min-h-12!",
                     forwardGuide && BAR_RING,
                   )}
@@ -1123,7 +1128,7 @@ export function LessonStage({
                   {view.questionNext ? (
                     <>
                       {t("next_wait")}
-                      <ChevronRight aria-hidden className="h-5 w-5" />
+                      <ChevronRight aria-hidden className={MOVE_ICON} />
                     </>
                   ) : view.showSkip ? (
                     <>
@@ -1133,7 +1138,7 @@ export function LessonStage({
                   ) : (
                     <>
                       {t("next")}
-                      <ChevronRight aria-hidden className="h-5 w-5" />
+                      <ChevronRight aria-hidden className={MOVE_ICON} />
                     </>
                   )}
                 </button>

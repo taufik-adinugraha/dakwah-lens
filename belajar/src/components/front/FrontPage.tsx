@@ -2,7 +2,8 @@ import type { CSSProperties, ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { shareUrl, whatsappHref, pageUrl } from "@/lib/share";
-import { conceptHref, conceptIndexHref, creditsHref, introHref, kosakataHref, kosakataPathHref, quranHref } from "@/lib/routes";
+import { batchOrder, parseBatchId } from "@/lib/kosakata-path-core";
+import { conceptHref, conceptIndexHref, creditsHref, introHref, kosakataBatchHref, kosakataHref, kosakataWordHref, quranHref } from "@/lib/routes";
 import { mainSiteHref } from "@/lib/mainSite";
 import { openTanwin } from "@/sky/arabic";
 import { ArabicText } from "@/sky/ArabicText";
@@ -58,7 +59,10 @@ export function FrontPage({ data, coming, vocabulary, waris }: FrontPageProps) {
   const to = (path: string) => `/belajar/${locale}${path}`;
 
   const { ayat, surah } = data;
-  const kosakata = vocabulary && to(vocabulary.path ? kosakataPathHref() : kosakataHref());
+  // "Mulai" begins at once: the first cards of the path, or the first word while the path is not listed. Never a map
+  // or a list, where the next step has to be looked for.
+  const begin = parseBatchId(batchOrder(data.batches)[0]);
+  const kosakata = vocabulary && to(vocabulary.path ? kosakataBatchHref(begin.level, begin.batch) : kosakataWordHref(1));
   const { leaves, fibres, branches } = tree(data.concepts);
   const count = { nahwu: data.concepts.filter((c) => c.kind !== "sharaf").length, sharaf: data.concepts.filter((c) => c.kind === "sharaf").length };
 
@@ -247,7 +251,7 @@ export function FrontPage({ data, coming, vocabulary, waris }: FrontPageProps) {
           <div className="celah tipis" aria-hidden="true" />
 
           <section className="kursi tepi" id="kursi" aria-labelledby="h-kursi">
-            <h2 className="gelar" id="h-kursi">
+            <h2 className="gelar" id="h-kursi" data-known={t("verse_title_known")}>
               <Whole>{t("verse_title")}</Whole>
             </h2>
             <div className="ayat-kursi" dir="rtl" lang="ar" id="ayat-kursi">

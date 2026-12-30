@@ -1654,13 +1654,13 @@ async function kosakataPathChecks(page, vp) {
     if (!page.url().endsWith("/kosakata?hal=1")) fail(`the list's tab went to ${page.url()}`);
     // The switch is on in this container (BELAJAR_KOSAKATA_BERTAHAP, the workflow's shots job): the list
     // carries the same tabs with its own filled, bare /kosakata opens the path, and the hub's button goes
-    // there.
+    // to its first cards.
     const listTabs = await page.locator("[data-kosakata-tabs] a").evaluateAll((els) => els.map((e) => e.getAttribute("aria-current")));
     if (JSON.stringify(listTabs) !== JSON.stringify([null, "page"])) fail(`the list's tabs are marked ${JSON.stringify(listTabs)}`);
     await go(`${BASE}/belajar/id/kosakata`);
     if (!page.url().endsWith("/kosakata/bertahap")) fail(`bare /kosakata went to ${page.url()}`);
     await go(`${BASE}/belajar/id`);
-    const hubCard = page.locator('main a[href$="/kosakata/bertahap"]');
+    const hubCard = page.locator('main a#kata-b[href$="/kosakata/bertahap/0/1"]');
     if ((await hubCard.count()) !== 1) fail(`the hub has ${await hubCard.count()} links to the path`);
     if (!(await hubCard.innerText()).includes("100 kata")) fail(`the hub's button says ${JSON.stringify(await hubCard.innerText())}`);
     await go(MAP);

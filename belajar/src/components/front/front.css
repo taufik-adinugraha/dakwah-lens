@@ -839,10 +839,11 @@ html[data-halaman="belajar"][data-ruang]:not(.siap) body {
     gap: 2px 34px;
     margin-top: 22px;
   }
+  /* its note stands under it, so it isn't taken for a door of its own */
   .pintu .waris {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 10px;
   }
   .bagi > div {
     display: flex;
@@ -997,8 +998,7 @@ html[data-halaman="belajar"][data-ruang]:not(.siap) body {
       width: 100%;
     }
     #s-kata .saklar label {
-      min-width: 62px;
-      padding-inline: 9px;
+      padding-inline: clamp(5px, 2.3vw, 9px);
     }
     .benda-b[data-k="kata"] .terbit {
       top: 7%;

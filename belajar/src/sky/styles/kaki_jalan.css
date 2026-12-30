@@ -169,12 +169,12 @@
   main:has(.darat-lagi) ~ .berjalan.kaki-lapang {
     margin-top: -26svh;
   }
-  /* on a short screen the door (login) and the letter (contact) are taller than their own part: the foot makes room */
+  /* the gate (login) stands on the ground of the foot, the letter (contact) ends a little above it */
   main:has(.gerbang) ~ .berjalan.kaki-lapang {
-    margin-top: max(-10svh, 590px - 80svh);
+    margin-top: calc(-29svh - 24px);
   }
   main:has(.surat) ~ .berjalan.kaki-lapang {
-    margin-top: max(-10svh, 1100px - 149svh);
+    margin-top: -28svh;
   }
   .berjalan::before {
     display: none;

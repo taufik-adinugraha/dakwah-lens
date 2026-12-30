@@ -28,10 +28,3 @@ export async function moduleMetadata(locale: string): Promise<Metadata> {
     robots: layoutRobots(locale),
   };
 }
-
-/**
- * Before the first paint: the learner's text size ("Ukuran huruf"), so a page never flashes at the wrong
- * size. The key and the values must match src/hooks/useTextSize.ts. It follows another script in the same
- * <script>, so it begins with the semicolon that may be missing there.
- */
-export const TEXT_SIZE_SCRIPT = `;(function(){try{var d=document.documentElement,s=localStorage.getItem("belajar:v1:text-size");if(s==="besar"||s==="sangat-besar")d.dataset.textSize=s}catch(e){}})();`;

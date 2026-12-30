@@ -173,7 +173,7 @@ export function ruang(W) {
     S.saatUkur(() => {
       const p = S.posisi(awal);
       G = {
-        tanah: p.y + Math.min(p.h, op.tinggi ? S.H * op.tinggi : p.h),
+        tanah: p.y + Math.min(p.h, op.tinggi ? Math.max(S.H * op.tinggi, op.paling || 0) : p.h),
         celah: $$(".celah").map(S.posisi),
         hp: S.W < 760,
       };

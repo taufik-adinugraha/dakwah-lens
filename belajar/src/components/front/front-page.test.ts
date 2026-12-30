@@ -18,7 +18,7 @@ import skyId from "../../sky/messages/id.json";
 import { SURAHS } from "@/lib/content";
 import { kosakataAyah, kosakataIndex, kosakataPath } from "@/lib/kosakata";
 import { LIBRARY } from "@/lib/library";
-import { TEXT_SIZE_SCRIPT } from "@/lib/moduleMetadata";
+import { TEXT_SIZE_SCRIPT } from "@/lib/textSize";
 import { quizAyah } from "@/lib/quiz-content";
 import { headScript } from "@/sky/light";
 
@@ -67,7 +67,7 @@ describe("the front page without a script", () => {
       "/belajar/id/quran/pengantar",
       "/belajar/id/konsep",
       ...LIBRARY.concepts.map((c) => `/belajar/id/konsep/${c.id}`),
-      "/belajar/id/kosakata/bertahap",
+      "/belajar/id/kosakata/bertahap/0/1",
       "/belajar/id/kosakata?hal=1",
       "/belajar/id/kredit",
       "https://www.youtube.com/shorts/69AP9M8Kxd0",
@@ -112,9 +112,9 @@ describe("the switches (lib/features.ts)", () => {
     expect(words(on)).toContain("Ilmu Waris Dibantu AI");
   });
 
-  it("opens the list while the path is not listed, and shows no vocabulary at all while that is hidden", () => {
+  it("begins with the first word while the path is not listed, and shows no vocabulary at all while that is hidden", () => {
     const list = render({ vocabulary: { path: false } });
-    expect(hrefs(list)).toContain("/belajar/id/kosakata");
+    expect(hrefs(list)).toContain("/belajar/id/kosakata/kata/1");
     expect(hrefs(list).filter((h) => h.includes("bertahap"))).toEqual([]);
     const none = render({ vocabulary: null }, "en");
     expect(hrefs(none).filter((h) => h.includes("kosakata"))).toEqual([]);
@@ -130,7 +130,7 @@ describe("before the first paint", () => {
     const html = { dataset: {} as Record<string, string>, classList: { add: () => {} } };
     const document = { documentElement: html, createElement: () => ({}), head: { appendChild: () => {} } };
     const run = new Function("document", "location", "localStorage", "setTimeout", headScript() + TEXT_SIZE_SCRIPT);
-    run(document, { search: "?cahaya=malam" }, { getItem: (k: string) => (k === "belajar:v1:text-size" ? "besar" : null) }, () => {});
+    run(document, { search: "?cahaya=malam" }, { getItem: (k: string) => (k === "khutbah-ukuran" ? "2" : null) }, () => {});
     expect(html.dataset).toEqual({ cahaya: "malam", textSize: "besar" });
   });
 });

@@ -448,9 +448,11 @@
   }
 }
 
-/* the header and the row below: on a phone its five names sit in the melting night sky, without a water line */
+/* the header and the row below: on a phone its five names sit in the night sky, without a water line. It melts at its
+   upper edge only: no line of the page can be read behind the names or the small Earth */
 :is([data-ruang], [data-bilah]) .bagian::before {
-  background: linear-gradient(transparent, rgb(5 16 52/0.78) 46%, rgb(5 16 52/0.92));
+  top: -12px;
+  background: linear-gradient(transparent, rgb(5 16 52/0.9) 16px, rgb(5 16 52) 30px);
 }
 :is([data-ruang], [data-bilah]) .bagian a[aria-current] span {
   text-decoration: none;

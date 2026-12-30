@@ -5,11 +5,11 @@ import { grafik } from "@/sky/engine/grafik";
 
 import { ayahStates, ayahToOffer, hear, heardWords, knownWords, passedBatches } from "./known";
 import { nextBatch, batchOrder, parseBatchId } from "@/lib/kosakata-path-core";
+import { SIZE_KEY, stepOf } from "@/lib/textSize";
 import { pieces } from "./pieces";
 
 const CHOSEN_KEY = "belajar:v1:depan-benda";
 const OPENED_KEY = "belajar:v1:depan-konsep";
-const SIZE_KEY = "belajar:v1:text-size";
 const FADE = 190;
 
 export function start(W) {
@@ -284,6 +284,11 @@ export function start(W) {
         b.classList.toggle("kenal", yes);
         if (b.matches("button")) b.setAttribute("aria-expanded", String(yes));
       });
+      // Nothing is said to be known before it is.
+      const title = $("#h-kursi");
+      title.dataset.start ??= title.textContent;
+      const wanted = inVerse.some((b) => b.classList.contains("kenal")) ? title.dataset.known : title.dataset.start;
+      if (title.textContent !== wanted) say(title, wanted);
       if (known.percent > 0) {
         const b = D.createElement("b");
         b.textContent = `${known.percent.toLocaleString(D.documentElement.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
@@ -427,7 +432,7 @@ export function start(W) {
         const { size } = b.dataset;
         if (size === "normal") delete html.dataset.textSize;
         else html.dataset.textSize = size;
-        write(SIZE_KEY, size);
+        write(SIZE_KEY, stepOf(size));
         mark();
         S.ukur();
       }),
