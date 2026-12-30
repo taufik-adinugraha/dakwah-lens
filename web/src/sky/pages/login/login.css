@@ -327,8 +327,9 @@
     }
   }
   @media (max-width: 759px) {
+    /* a strip of the evening between the gate and the mosque of the foot */
     .ambang + .jeda {
-      height: 0;
+      height: 22svh;
     }
     .gerbang {
       width: min(330px, 82vw);
