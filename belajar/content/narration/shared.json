@@ -537,6 +537,79 @@
         }
       ]
     },
+    "shared:words_again": {
+      "text": "Sekarang kita kembali ke kata pertama, dan melihat bagaimana setiap kata disusun.",
+      "display": "Sekarang kita kembali ke kata pertama, dan melihat bagaimana setiap kata disusun.",
+      "highlight": [],
+      "focus": null,
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/shared/f9aba56c7b9e00fa.mp3",
+        "ms": 5407,
+        "sha256": "a7fcefac12a55a2c8bf2c0e1348cb560bbc4708df329a2d46489eff51c509af5"
+      },
+      "tokens": [
+        {
+          "t": "Sekarang",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kita",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "kembali",
+          "s": 0.56,
+          "e": 0.96
+        },
+        {
+          "t": "ke",
+          "s": 1.013,
+          "e": 1.12
+        },
+        {
+          "t": "kata",
+          "s": 1.168,
+          "e": 1.36
+        },
+        {
+          "t": "pertama,",
+          "s": 1.424,
+          "e": 2.48
+        },
+        {
+          "t": "dan",
+          "s": 2.52,
+          "e": 2.64
+        },
+        {
+          "t": "melihat",
+          "s": 2.7,
+          "e": 3.2
+        },
+        {
+          "t": "bagaimana",
+          "s": 3.26,
+          "e": 3.76
+        },
+        {
+          "t": "setiap",
+          "s": 3.82,
+          "e": 4.24
+        },
+        {
+          "t": "kata",
+          "s": 4.32,
+          "e": 4.64
+        },
+        {
+          "t": "disusun.",
+          "s": 4.72,
+          "e": 5.36
+        }
+      ]
+    },
     "shared:ex:word-kind:options": {
       "text": "Pilih jenisnya: اِسْم, فِعْل, atau حَرْف.",
       "display": "Pilih jenisnya: isim (اِسْم), fi’il (فِعْل), atau huruf (حَرْف).",
