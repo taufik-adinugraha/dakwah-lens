@@ -17,8 +17,8 @@ export type PageLook = {
   sky: "ruang" | "bilah" | "none";
   /** Reading pages: `<html data-baca>`. */
   reading?: "1" | "bawah";
-  /** The page has a way back of its own at the top, so the header shows none. */
-  ownBack?: boolean;
+  /** Where the arrow back leads when there is nothing to go back to (a shared link in a new tab); home without it. */
+  above?: string;
 };
 
 const page = (name: string, part: Part, more: Partial<PageLook> = {}): PageLook => ({
@@ -38,13 +38,13 @@ const PAGES: readonly (readonly [RegExp, PageLook])[] = [
   [/^\/contact$/, page("contact", "atlas")],
   [/^\/privacy$/, page("privacy", "atlas")],
   [/^\/terms$/, page("terms", "atlas")],
-  [/^\/login$/, page("login", "atlas", { ownBack: true })],
-  [/^\/login\/reset$/, page("reset", "atlas", { ownBack: true })],
+  [/^\/login$/, page("login", "atlas")],
+  [/^\/login\/reset$/, page("reset", "atlas", { above: "/login" })],
   [/^\/auth\/verify$/, page("verify", "atlas")],
   [/^\/briefings$/, page("briefings", "bahan", marked)],
   [/^\/(briefings|d)\/[^/]+$/, page("briefing", "bahan", marked)],
-  [/^\/(briefings|d)\/[^/]+\/.+$/, page("deliverable", "bahan", { ...marked, reading: "1" })],
-  [/^\/m\/[^/]+$/, page("room", "bahan", { ...marked, reading: "bawah" })],
+  [/^\/(briefings|d)\/[^/]+\/.+$/, page("deliverable", "bahan", { ...marked, reading: "1", above: "/briefings" })],
+  [/^\/m\/[^/]+$/, page("room", "bahan", { ...marked, reading: "bawah", above: "/briefings" })],
   [/^\/m\/[^/]+\/.+$/, page("room-mail", "bahan", marked)],
   [/^\/discussions$/, page("discussions", "bahan", marked)],
   [/^\/khutbah-kultum$/, page("khutbah-kultum", "bahan", marked)],
@@ -54,7 +54,7 @@ const PAGES: readonly (readonly [RegExp, PageLook])[] = [
   [/^\/flyers\/public$/, page("flyers", "bahan", marked)],
   [/^\/media$/, page("media", "bahan", marked)],
   [/^\/media\/video$/, page("videos", "video", marked)],
-  [/^\/media\/video\/.+$/, page("video", "video", { ...marked, ownBack: true })],
+  [/^\/media\/video\/.+$/, page("video", "video", { ...marked, above: "/media/video" })],
   [/^\/kitab$/, page("kitab", "kitab", marked)],
   [/^\/doa$/, page("doa", "kitab", marked)],
   [/^\/doa\/.+$/, page("doa-topic", "kitab", { ...marked, reading: "1" })],

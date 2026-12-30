@@ -51,6 +51,13 @@
     gap: 7px;
   }
 }
+/* large letters on a phone: with the arrow there is room for the emblem only */
+@media (max-width: 355px) {
+  .atas .balik + .nama.nama {
+    font-size: 0;
+    gap: 0;
+  }
+}
 /* on a computer it stands in the margin, so the emblem keeps its place */
 @media (min-width: 900px) {
   .balik {

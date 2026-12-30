@@ -423,6 +423,18 @@
     rotate: 2.2deg;
   }
 }
+/* a short or narrow phone: the button stays above the five names */
+@media (max-width: 759px) and (max-height: 760px) {
+  .lentera-s {
+    width: clamp(96px, 16svh, 126px);
+    margin-bottom: 16px;
+    padding-top: clamp(84px, 13svh, 110px);
+
+    i {
+      height: calc(clamp(84px, 13svh, 110px) + 5px);
+    }
+  }
+}
 .kode {
   color: var(--h);
   font-weight: var(--wk);

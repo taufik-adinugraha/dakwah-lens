@@ -476,10 +476,16 @@
   .g-nilai {
     font-size: 18px;
   }
+  /* narrow, or with large letters: the words of a choice stand below each other, never outside the screen */
+  .saklar {
+    min-inline-size: 0;
+    align-items: end;
+  }
   .saklar label {
-    padding-inline: 12px;
-    min-width: 0;
+    padding-inline: clamp(6px, 2.9vw, 12px);
+    min-width: min-content;
     font-size: 16px;
+    text-align: center;
   }
   .g-ket b {
     font-size: 28px;

@@ -11,18 +11,18 @@ import { pageLook } from "../pages";
  * the header, so it never lies on the page. (The round button it replaces covered the text on a phone.)
  *
  * It does what the browser's own back button does. Opened from a shared link in a new tab there is
- * nothing to go back to: then a reading page leads to Bahan Dakwah and every other page home. That is
+ * nothing to go back to: then it leads to the page above this one (`above` in ../pages.ts), or home. That is
  * also the plain address of the link.
  */
 export function Back() {
   const t = useTranslations("App");
   const locale = useLocale();
   const look = pageLook(usePathname());
-  if (look.name === "home" || look.ownBack) return null;
+  if (look.name === "home") return null;
   return (
     <a
       className="balik"
-      href={address(look.part === "bahan" && look.reading ? "/briefings" : "/", locale)}
+      href={address(look.above ?? "/", locale)}
       aria-label={t("back")}
       title={t("back")}
       onClick={(e) => {
