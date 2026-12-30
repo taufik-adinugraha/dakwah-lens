@@ -10,7 +10,7 @@ import { MixedText } from "@/components/library/MixedText";
 import { AyahChip, AyahDialogProvider } from "@/components/surah/AyahDialog";
 import { Link } from "@/i18n/navigation";
 import { parseAyahLoc } from "@/lib/ayah";
-import { englishOff, kosakataWordsIndexed } from "@/lib/features";
+import { kosakataWordsIndexed } from "@/lib/features";
 import { kosakataIndex, kosakataWord } from "@/lib/kosakata";
 import { pageOfRank, parseRank, placeOf, wordClip } from "@/lib/kosakata-core";
 import { kosakataHref, kosakataWordHref, lexemeHref } from "@/lib/routes";
@@ -130,10 +130,10 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
           <ul className="mt-3 space-y-3">
             {word.senses.map((s) => (
               <li key={`${s.id}-${s.en}`} className="rounded-2xl white-card p-4">
-                {/* A meaning is always green (plan L22); the other language under it, unless the site is
-                    Indonesian only for now. */}
+                {/* A meaning is always green (plan L22). The Indonesian page has it in Indonesian only; the English one
+                    has the Indonesian under it. */}
                 <p className="text-lg font-semibold text-forest">{locale === "en" ? s.en : s.id}</p>
-                {englishOff() ? null : <p className="text-sm text-ink-muted">{locale === "en" ? s.id : s.en}</p>}
+                {locale === "en" ? <p className="text-sm text-ink-muted">{s.id}</p> : null}
                 <div className="mt-3 flex flex-wrap gap-2">
                   {s.ayat.map((loc) => (
                     <AyahChip key={loc} loc={loc} label={t("chip", { loc })} />
