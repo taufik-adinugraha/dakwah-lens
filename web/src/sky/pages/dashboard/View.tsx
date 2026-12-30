@@ -57,6 +57,8 @@ export function ProgressView({ name, videos, week, saved, refused }: ProgressPro
             <i />
             <b />
           </span>
+          {/* a number alone on a ribbon says nothing */}
+          <small>{t("ribbon")}</small>
         </button>
         <div className="sisi" id="kanan" inert />
         <div className="sisi" id="kiri" inert />

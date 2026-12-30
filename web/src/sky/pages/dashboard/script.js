@@ -883,7 +883,8 @@ export function start(W) {
       row = [at($(".atas .nama")), ...$$(".atas .bagian a").map(at), at($(".atas .alat"))].filter(Boolean),
       gaps = row.slice(1).map((p, i) => [row[i].x + row[i].w, p.x]),
       gap = gaps.reduce((m, q) => (q[1] - q[0] > m[1] - m[0] + 8 ? q : m), gaps.pop() || [cx, cx]),
-      k = b ? 1 : (hp ? 34 : 46) / T,
+      /* never as wide as its gap */
+      k = b ? 1 : (hp ? 34 : Math.max(28, Math.min(46, gap[1] - gap[0] - 20))) / T,
       x = b ? cx : (gap[0] + gap[1]) / 2,
       y = b
         ? cy + Db * 0.43 - P

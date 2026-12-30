@@ -882,6 +882,31 @@
     color: #fff0c4;
     text-shadow: 0 calc(var(--T) * 0.012) calc(var(--T) * 0.02) rgb(60 0 10/0.8);
   }
+  .pita small {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    translate: -50% 0;
+    font-size: calc(15px / var(--k, 1));
+    line-height: 1.5;
+    white-space: nowrap;
+    color: var(--tubuh);
+    text-shadow: var(--byg);
+    transition: opacity 0.3s;
+  }
+  .pita[aria-expanded="true"] small {
+    opacity: 0;
+  }
+  @media (max-width: 759px) {
+    /* the ring begins right below the ribbon here: the word stands beside it */
+    .pita small {
+      top: auto;
+      bottom: 0;
+      left: auto;
+      right: calc(100% + 7px / var(--k, 1));
+      translate: none;
+    }
+  }
   .pita:hover > span,
   .pita:focus-visible > span {
     animation-play-state: paused;
