@@ -1,6 +1,7 @@
 /* One video: the cover alone in the sky, with four pictures on one line. Pressed, the lights go out and it becomes the
  * screen; at the end the next one stands in its place. The player tells where it is (lib/player-messages.ts) and that is
  * kept in this browser only. Below, the Earth turns to the place of the story and a light travels there. */
+import { backCloses } from "@/lib/back-closes";
 import { halfWatched, nextVideos } from "@/lib/next-video";
 import {
   CAPTIONS_OFF,
@@ -68,7 +69,8 @@ export function start(W) {
     first = $("#awal"),
     li = $$(".alat-film li");
   let playing = false,
-    turned = false;
+    turned = false,
+    step = null; // the phone's Back closes the screen and not the page
   back.inert = true;
 
   /* ---------- places: the cover, the button, and the line with its four pictures ---------- */
@@ -127,6 +129,7 @@ export function start(W) {
     quiet = () => {}; // stops listening to the player, and saves
   function play(from) {
     if (turned) turn(false);
+    step ??= backCloses(window, shut);
     playing = true;
     if (scrollY > 2) scrollTo(0, 0);
     html.classList.add("putar-video");
@@ -215,6 +218,8 @@ export function start(W) {
     end.focus({ preventScroll: true });
   }
   function shut() {
+    step?.stop();
+    step = null;
     playing = false;
     clearTimeout(later);
     quiet();
@@ -229,13 +234,14 @@ export function start(W) {
   }
   const from = () => resumeAt(record()[id]);
   W.on(front, "click", () => play(from()));
-  W.on(main, "click", () => (playing ? shut() : play(from())));
+  W.on(main, "click", () => (playing ? step?.close() : play(from())));
   W.on($("#ulang"), "click", () => play(0));
-  W.on($(".gelap"), "click", () => playing && matchMedia("(hover: hover)").matches && shut());
+  W.on($(".gelap"), "click", () => playing && matchMedia("(hover: hover)").matches && step?.close());
+  W.atEnd(() => step?.stop());
   W.on(window, "keydown", (e) => {
     if (e.key !== "Escape") return;
     if (playing) {
-      shut();
+      step?.close();
       main.focus();
     } else if (turned) {
       turn(false);
@@ -348,6 +354,12 @@ export function start(W) {
   W.on(seenB, "click", () => {
     changeVideoRecord((r) => (r[id]?.done ? unmarked(r, id) : marked(r, id, Date.now())));
     known();
+  });
+  /* the next video takes the place of the one that is over, so Back leads to this page and not to its closed screen */
+  W.on($(".akhir-film", end), "click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    location.replace(e.currentTarget.href);
   });
   /* the chosen cover travels to its page */
   W.on(list, "click", (e) => {

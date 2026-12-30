@@ -215,7 +215,7 @@
     filter: brightness(0) invert(1);
   }
   .garis-cari input::placeholder {
-    color: rgb(255 255 255/0.94);
+    color: rgb(255 255 255/0.76);
   }
   .kosong {
     font-size: 18px;

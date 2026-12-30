@@ -176,7 +176,7 @@ export function TransparencyView({
             <>
               <h3 id="h-bulan">{t("monthly_heading")}</h3>
               <p>{t("monthly_subtitle")}</p>
-              {/* On a narrow phone the table is wider than the paper: it scrolls by itself, with the keyboard too. */}
+              {/* When the table is wider than the paper, it scrolls by itself, with the keyboard too. */}
               <div className="geser-t" role="region" aria-labelledby="h-bulan" tabIndex={0}>
                 <table>
                   <thead>

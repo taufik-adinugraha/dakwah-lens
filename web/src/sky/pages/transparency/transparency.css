@@ -390,8 +390,9 @@
     #judul {
       font-size: 26px;
     }
+    /* the line of months below it ends above the bottom bar */
     .aliran {
-      height: max(396px, 54svh);
+      height: clamp(340px, 45svh, 480px);
       margin-top: 14px;
     }
     .ujung {
@@ -440,11 +441,39 @@
     .empat {
       gap: 10px;
     }
+    @media (max-width: 355px) {
+      .empat {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+    /* the table: each month on its own line, below it in, out and what is left (the difference doesn't fit) */
+    .tulisan table,
+    .tulisan :is(thead, tbody, tfoot) {
+      display: block;
+    }
     .tulisan table {
       font-size: 14.5px;
     }
+    .tulisan tr {
+      display: grid;
+      grid-template-columns: 0.9fr 1.12fr 1fr;
+      padding: 7px 0;
+      border-bottom: 1px solid rgb(110 64 10/0.22);
+    }
+    .tulisan tfoot tr {
+      border: 0;
+    }
     .tulisan :is(th, td) {
-      padding-left: 9px;
+      padding: 1px 0;
+      border: 0;
+    }
+    .tulisan th:first-child {
+      grid-column: 1/-1;
+    }
+    .tulisan :is(thead, tbody) tr > :nth-child(4),
+    .tulisan tfoot td:last-child {
+      display: none;
     }
     .gulung {
       width: calc(100% - 28px);

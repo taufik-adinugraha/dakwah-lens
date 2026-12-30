@@ -1,7 +1,7 @@
 import { type MediaVideo } from "@/lib/media-videos";
 import { SERIES, type Series } from "@/lib/video";
 
-/** Words the search field writes as its own examples. Only those that find a video are shown. */
+/** Words the search field can show as its example (the first one). Only those that find a video are shown. */
 const EXAMPLES = ["Hajar Aswad", "Zamzam", "Madinah", "banjir", "Imam Bukhari", "ginjal", "hijrah"];
 
 /** The order of the pictures on the line: what is new first, what the site is about last. */

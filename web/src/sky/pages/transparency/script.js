@@ -38,7 +38,8 @@ function aliran(W, { months, words }) {
   const rb = (n) => (n < 0 ? "−" : "") + String(Math.abs(Math.round(n))).replace(/\B(?=(\d{3})+$)/g, "."),
     rp = (n) => "Rp\u00a0" + rb(n),
     isi = (kata, v) => kata.replace(/\{(\w+)\}/g, (_, k) => v[k]);
-  /* n: name, bl: name without the year, p: short name, m: in, k: out, d: the sentence of its donations, a: how far it has grown */
+  /* n: name, bl: name without the year, p: short name, m: in, k: out, d: the sentence of its donations, a: how far it has grown.
+     It opens standing still at the last month, with the sums as they are; the months only pass when somebody asks for it. */
   const M = months.map((b) => ({
       n: b.name,
       bl: b.month,
@@ -46,7 +47,7 @@ function aliran(W, { months, words }) {
       m: b.in,
       k: b.out,
       d: b.donations,
-      a: 0,
+      a: 1,
     })),
     N = M.length;
   const al = $("#aliran"),
@@ -61,7 +62,7 @@ function aliran(W, { months, words }) {
     ur = $("#uraian"),
     rg = $("#bulan"),
     wk = $("#waktu");
-  let kini = TENANG ? N - 1 : -1,
+  let kini = N - 1,
     G = null,
     sorot = null,
     /* the clock that lets the months pass */
@@ -326,5 +327,5 @@ function aliran(W, { months, words }) {
   S.saatUkur(() => {
     al._y = 0;
   });
-  TENANG ? ke(N - 1) : (tulis(), W.setTimeout(putar, 500));
+  ke(N - 1);
 }

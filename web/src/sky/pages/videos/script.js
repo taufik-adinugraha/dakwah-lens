@@ -98,8 +98,16 @@ export function start(W) {
   function lay() {
     if (!G) return;
     const typed = q.value.trim(),
-      fit = order.filter((o) => (!series || o.film.series === series) && (!typed || finds(text[o.id], typed))),
-      s = fit.length,
+      fits = () => order.filter((o) => (!series || o.film.series === series) && (!typed || finds(text[o.id], typed)));
+    let fit = fits();
+    /* "nothing about this" has to be true of all videos: when only another series has it, the choice of series is let go */
+    if (!fit.length && series && typed) {
+      const chosen = series;
+      series = "";
+      fit = fits();
+      if (!fit.length) series = chosen;
+    }
+    const s = fit.length,
       row = s <= (G.hp ? 3 : 6);
     for (const o of L) {
       const n = fit.indexOf(o);
