@@ -1,6 +1,6 @@
 /**
  * The size of the letters is one choice for the whole website: the "A" buttons of the reading pages (web/,
- * src/sky/reading/baca.js) keep it under this key as a step from 0 to 4, with 1 as the normal size. The module has
+ * src/sky/reading/ukuran.js) keep it under this key as a step from 0 to 4, with 1 as the normal size. The module has
  * three sizes, so its own steps are the nearest ones; a choice made here changes the reading pages too.
  */
 export type TextSize = "normal" | "besar" | "sangat-besar";

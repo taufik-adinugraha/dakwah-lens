@@ -16,7 +16,7 @@ function painted(notes: Record<string, string>) {
 
 describe("one letter size for the reading pages and the module", () => {
   it("uses the key of the reading pages", () => {
-    expect(readFileSync("../web/src/sky/reading/baca.js", "utf8")).toContain(`"${SIZE_KEY}"`);
+    expect(readFileSync("../web/src/sky/reading/ukuran.js", "utf8")).toContain(`"${SIZE_KEY}"`);
   });
 
   it("finds its own size in the five steps of the reading pages, and writes one of them", () => {
