@@ -4,7 +4,7 @@ import http from "node:http";
 import path from "node:path";
 
 const WEB = path.resolve(import.meta.dirname, "../..");
-const ROOTS = [path.join(WEB, ".sky-preview"), path.join(WEB, "public")];
+const ROOTS = [path.resolve(process.env.SKY_PREVIEW ?? path.join(WEB, ".sky-preview")), path.join(WEB, "public")];
 const TYPES = {
   html: "text/html; charset=utf-8",
   css: "text/css",

@@ -6,6 +6,7 @@
  *   node scripts/sky-preview/build.mjs                 all fixtures
  *   node scripts/sky-preview/build.mjs about video     only these
  *   node scripts/sky-preview/build.mjs about --serve   and keep them at http://127.0.0.1:4321/about
+ *   SKY_PREVIEW=<folder> node …                        a copy of your own beside that one (photo.mjs, scroll.mjs too)
  *
  * What it shares with the site: the View, the frame, <html>, the texts, the css through the same Tailwind
  * step and the browsers Next builds for. What it doesn't: Next's own routing and server actions (stubs/),
@@ -24,7 +25,7 @@ import { serve } from "./serve.mjs";
 
 const HERE = import.meta.dirname;
 const WEB = path.resolve(HERE, "../..");
-const OUT = path.join(WEB, ".sky-preview");
+const OUT = path.resolve(process.env.SKY_PREVIEW ?? path.join(WEB, ".sky-preview"));
 const at = (...p) => path.join(WEB, ...p);
 
 const names = process.argv.slice(2).filter((a) => !a.startsWith("--"));
