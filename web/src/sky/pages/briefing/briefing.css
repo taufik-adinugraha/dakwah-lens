@@ -543,6 +543,12 @@
   #g-tujuh {
     margin-top: 26px;
   }
+  #g-tujuh + .catatan {
+    margin: 22px auto 0;
+    max-width: 34em;
+    text-align: center;
+    text-wrap: balance;
+  }
   .pekan7 {
     display: grid;
     grid-template-columns: repeat(var(--n), minmax(0, 1fr));
@@ -1227,13 +1233,13 @@
   .daftar-poin li {
     margin: 0;
   }
-  .daftar-poin li > strong:first-child {
+  .berjudul li > strong:first-child {
     display: block;
     margin-bottom: 4px;
     font: var(--wj) 23px/1.3 var(--judul);
     color: var(--h);
   }
-  .daftar-poin li > strong:first-child a {
+  .berjudul li > strong:first-child a {
     text-decoration: none;
   }
   /* themes without a town on the map: only their titles and texts */

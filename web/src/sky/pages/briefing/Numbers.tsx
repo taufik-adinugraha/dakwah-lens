@@ -239,6 +239,7 @@ export function Numbers({
               {t("b_usual_word")}
             </p>
           </div>
+          <p className="catatan">{t("b_weeks_note")}</p>
         </>
       )}
       {children}

@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 vi.mock("@/db", () => ({ db: {}, schema: {} }));
 
-const { briefingProps, periodOf, referencesOf, weeksOf } = await import("./data");
+const { briefingProps, periodOf, referencesOf, weeksOf, withVerses } = await import("./data");
 
 const at = (date: string) => new Date(`${date}T09:00:00+07:00`);
 const stats = (posts: number, negative = 30) => ({
@@ -70,6 +70,15 @@ const propsOf = (more: object = {}, locale = "id") =>
   });
 
 describe("what the page of a briefing gets", () => {
+  it("sets the kept Arabic beside a verse quoted whole, never beside a part of one", () => {
+    const ref = { corpus: "quran", citation: "QS. Contoh: 1", arabic: "نص", translation_id: "Kalimat satu, kalimat dua.", translation_en: "" };
+    const evidence = (quote: string, source = "QS. Contoh: 1") => [{ source, arabic: "", quote, note: "" }];
+    const arabic = (e: ReturnType<typeof evidence>) => withVerses(e, [ref as never])[0].arabic;
+    expect(arabic(evidence("Kalimat satu, kalimat dua"))).toBe("نص");
+    expect(arabic(evidence("Kalimat satu"))).toBe("");
+    expect(arabic(evidence("Kalimat satu, kalimat dua.", "QS. Contoh: 2"))).toBe("");
+  });
+
   it("names each piece with its page: the students' article has a room, the others their text", () => {
     const { pieces, poster, period, url } = propsOf();
     expect(pieces).toEqual([

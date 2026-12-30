@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
+import { sourceForEye } from "@/sky/source-name";
 import { messages, renderSky, textOf } from "@/sky/test/render";
 
 import type { BriefingProps, WaitingProps } from "./data";
@@ -21,6 +22,12 @@ const t = messages.Briefing;
 const words = (text: string) => text.replace(/[*_>]/g, "").match(/[\p{L}\d]{2,}/gu) ?? [];
 
 describe("one briefing", () => {
+  it("draws a bold word as a title only where every point opens with one", () => {
+    const list = (words: string) => page({ chapters: { ...props.chapters, points: { list: words } } });
+    expect(list("- **Satu.** Kalimat.\n- **Dua.** Kalimat.")).toContain("daftar-poin berjudul");
+    expect(list("- **Satu.** Kalimat.\n- Kalimat yang **menyebut** satu kata.")).not.toContain("berjudul");
+  });
+
   it("shows every word of its chapters before a script runs", () => {
     const { summary, numbers, themes, points, daleel } = props.chapters;
     const html = page();
@@ -30,7 +37,7 @@ describe("one briefing", () => {
       numbers,
       ...themes!.themes.flatMap((theme) => [theme.title, theme.text]),
       ...("points" in points! ? points.points.flatMap((p) => [p.problem, p.action]) : [points!.list]),
-      ...daleel!.evidence.flatMap((e) => [e.source, e.arabic, e.quote, e.note]),
+      ...daleel!.evidence.flatMap((e) => [sourceForEye(e.source, "id"), e.arabic, e.quote, e.note]),
       daleel!.rest,
     ].join("\n");
     expect(words(all).filter((word) => !text.includes(word))).toEqual([]);

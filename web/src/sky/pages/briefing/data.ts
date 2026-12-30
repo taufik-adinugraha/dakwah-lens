@@ -19,7 +19,7 @@ import { shortName } from "@/sky/pages/briefings/names";
 import { flyersOf, type Flyer } from "@/sky/pages/flyers/data";
 import { WORK_NOTE } from "@/sky/pages/kitab/data";
 
-import { chaptersOf, type Chapters } from "./text";
+import { chaptersOf, type Chapters, type Evidence } from "./text";
 
 type Part = keyof typeof DELIVERABLE_HEADING_PATTERNS;
 const PARTS = Object.keys(DELIVERABLE_HEADING_PATTERNS) as Part[];
@@ -145,6 +145,20 @@ export function referencesOf(
   return [...found.values()];
 }
 
+/** The Arabic of a verse that the briefing quotes whole, in its translation only: from the passage kept with the briefing.
+ *  A part of a verse, or of a hadith, stays as it is: its Arabic would say more than the words beside it. */
+export function withVerses(evidence: Evidence[], refs: readonly DaleelRef[]): Evidence[] {
+  const words = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const verses = new Map(
+    refs.filter((ref) => /^QS\b/.test(ref.citation)).map((ref) => [sameSource(ref.citation), ref]),
+  );
+  return evidence.map((e) => {
+    const verse = verses.get(sameSource(e.source));
+    const whole = verse && [verse.translation_id, verse.translation_en].some((t) => t && words(t) === words(e.quote));
+    return whole && !e.arabic ? { ...e, arabic: (verse.arabic ?? "").trim() } : e;
+  });
+}
+
 /** "17–24 Desember 2026", "28 Desember 2026 – 4 Januari 2027" */
 export function periodOf(start: Date, end: Date, locale: string, options: Intl.DateTimeFormatOptions): string {
   const [from, to] = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "id-ID", {
@@ -231,6 +245,7 @@ export function briefingProps({
   });
   const headings = new Set(found.map((piece) => piece.heading));
   const chapters = chaptersOf(text, (heading) => headings.has(heading));
+  if (chapters.daleel) chapters.daleel.evidence = withVerses(chapters.daleel.evidence, row.daleelRefs ?? []);
   const notes = new Map((chapters.daleel?.evidence ?? []).map((e) => [sameSource(e.source), e.note]));
   const occasion = (row.headlineStats as { gregorian_date?: unknown } | null)?.gregorian_date;
   const holiday =

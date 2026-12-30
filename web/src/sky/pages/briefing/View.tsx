@@ -7,6 +7,7 @@ import { Arrow } from "@/sky/chrome/Marks";
 import { KitabText } from "@/sky/pages/kitab/KitabText";
 import { passagesOf } from "@/sky/reading/arrange";
 import { Line, Passages } from "@/sky/reading/ReadingText";
+import { sourceForEye } from "@/sky/source-name";
 import { halves } from "@/sky/reading/title";
 import { SkyLink } from "@/sky/SkyLink";
 import { SkyPicture, ThemePicture } from "@/sky/SkyPicture";
@@ -36,11 +37,13 @@ const KINDS: Partial<Record<Piece["part"], [drawing: string, name: Exclude<HubPa
   action: ["aksi", "action"],
 };
 
-/** After "Bidayatul Hidayah — " stands the Arabic title of a chapter: too long for a link. And "Tafsir Ibn Kathir on
- *  4:1", as the passages are named in the kitab data, is "Tafsir Ibn Kathir 4:1" here. */
+/** After "Bidayatul Hidayah — " stands the Arabic title of a chapter: too long for a link. */
 const arabicTitle = (source: string) => /\s+[—–]\s+(.*\p{Script=Arabic}.*)$/u.exec(source);
-const shortSource = (source: string) =>
-  (source.slice(0, arabicTitle(source)?.index) || source).replace(/^(Tafsir .+) on (?=\d)/, "$1 ");
+const shortSource = (source: string, locale: string) =>
+  sourceForEye(source.slice(0, arabicTitle(source)?.index) || source, locale);
+
+/** A list whose every point opens with its title in bold; in any other the bold words are part of a sentence. */
+const titled = (list: string) => (list.match(/^[-*] .*/gm) ?? []).every((point) => /^. \*\*/.test(point));
 
 const Text = ({ children }: { children: string }) => <Passages pieces={passagesOf(children, "article")} />;
 
@@ -185,7 +188,7 @@ function Whole(props: BriefingProps) {
           {"points" in points ? (
             <Points points={points.points} evidence={quoted.map((e) => e.source)} />
           ) : (
-            <div className="teks daftar-poin" lang="id">
+            <div className={titled(points.list) ? "teks daftar-poin berjudul" : "teks daftar-poin"} lang="id">
               <Text>{points.list}</Text>
             </div>
           )}
@@ -381,6 +384,7 @@ function Themes({ lead, themes }: NonNullable<Chapters["themes"]>) {
 
 /** The points as drawings on one line; under it the one that was chosen: what is the matter, and what one can do. */
 function Points({ points, evidence }: { points: Point[]; evidence: string[] }) {
+  const locale = useLocale();
   return (
     <div lang="id">
       <div className="enam">
@@ -420,7 +424,7 @@ function Points({ points, evidence }: { points: Point[]; evidence: string[] }) {
                       data-d={page < 0 ? undefined : page}
                     >
                       <SkyPicture name="kitab" width={600} height={600} alt="" />
-                      {shortSource(source)}
+                      {shortSource(source, locale)}
                     </SkyLink>
                   );
                 })}
@@ -436,6 +440,7 @@ function Points({ points, evidence }: { points: Point[]; evidence: string[] }) {
 /** The evidences in a book whose pages turn: the words on the left, what they are there for on the right. */
 function EvidenceBook({ items }: { items: Evidence[] }) {
   const t = useTranslations("Sky");
+  const locale = useLocale();
   return (
     <>
       <div className="buku" data-berikut={t("daleel_next")} data-sebelum={t("daleel_previous")}>
@@ -459,7 +464,7 @@ function EvidenceBook({ items }: { items: Evidence[] }) {
         {items.map(({ source, arabic, quote, note }) => (
           <li key={source}>
             <h3>
-              <Line>{source}</Line>
+              <Line>{sourceForEye(source, locale)}</Line>
             </h3>
             {arabic && <ArabicText>{arabic}</ArabicText>}
             <blockquote>
@@ -510,7 +515,7 @@ function References({
           <li key={ref.source}>
             <details name="rujukan">
               <summary>
-                <span lang="id">{shortSource(ref.source)}</span>
+                <span lang="id">{shortSource(ref.source, locale)}</span>
                 {ref.about && <small lang={ref.language}>{ref.about}</small>}
               </summary>
               <div>
