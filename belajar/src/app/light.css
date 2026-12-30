@@ -1,21 +1,13 @@
-/* THE FOUR LIGHTS (owner 2026-12-29): the sky behind every page, its panels, and the buttons follow the
-   clock of the visitor's own device: pagi from 5, siang from 10, sore from 16, malam from 18.30
-   (src/lib/light.ts sets <html data-cahaya="…"> before the first paint). The lesson's card stays white in
-   every light. This file is the one place of the palette; what each colour is FOR is said in globals.css
-   (@theme for the sky, `white-card` for the card), which maps the module's names onto these.
-
-   Contrast, the smallest of the four lights: text on the sky and its panels 4.54:1 (where the light at its foot
-   is strongest), on a card 5.53:1, white on a card's buttons 5.14:1; the edges of controls and the case
-   symbols 3.01:1 on the sky, 3.42:1 on a card. src/lib/light.test.ts keeps them at 4.5 and 3.
+/* THE FOUR LIGHTS (owner 2026-12-29): pagi from 5, siang from 10, sore from 16, malam from 18.30, by the clock of
+   the visitor's own device (src/sky/light.ts sets <html data-cahaya="…"> before the first paint). The sky itself and
+   the sheet are in frame.css; here are the colours of what lies on them. The lesson's card stays white in every
+   light. What each colour is FOR is said in globals.css (@theme for the sky, `on-white` for a white ground), which
+   maps the module's names onto these. src/lib/light.test.ts keeps every text at 4.5:1 and every line at 3:1.
 
    Without the attribute (scripts off) it is day. */
 
 /* Registered as colours, so that they fade when the light changes while the page is open (below). A browser
    that does not know @property changes them at once. */
-@property --sky-1 { syntax: "<color>"; inherits: true; initial-value: #072c6b; }
-@property --sky-2 { syntax: "<color>"; inherits: true; initial-value: #0f4c9c; }
-@property --sky-3 { syntax: "<color>"; inherits: true; initial-value: #134b80; }
-@property --sky-glow { syntax: "<color>"; inherits: true; initial-value: #7cc9ee; }
 @property --sky-paper { syntax: "<color>"; inherits: true; initial-value: #083272; }
 @property --sky-paper-deep { syntax: "<color>"; inherits: true; initial-value: #0c3c82; }
 @property --sky-panel { syntax: "<color>"; inherits: true; initial-value: #0f458f; }
@@ -42,11 +34,6 @@
 
 :root,
 [data-cahaya="siang"] {
-  /* the sky from top to bottom, and the light at its foot */
-  --sky-1: #072c6b;
-  --sky-2: #0f4c9c;
-  --sky-3: #134b80;
-  --sky-glow: #7cc9ee;
   /* on the sky: grounds, quieter text, edges */
   --sky-paper: #083272;
   --sky-paper-deep: #0c3c82;
@@ -74,10 +61,6 @@
   --card-button-3: #0a769c;
 }
 [data-cahaya="pagi"] {
-  --sky-1: #2a1f70;
-  --sky-2: #47338f;
-  --sky-3: #603568;
-  --sky-glow: #ffb0aa;
   --sky-paper: #2c2472;
   --sky-paper-deep: #352b80;
   --sky-panel: #3b318b;
@@ -85,8 +68,8 @@
   --sky-ok: #2a4a7c;
   --sky-notice: #4f3558;
   --sky-mark: #621f4f;
-  --sky-ink-muted: #e6e0ff;
-  --sky-ink-soft: #d3cbf6;
+  --sky-ink-muted: #ebe8fd;
+  --sky-ink-soft: #e6e1fb;
   --sky-border-ui: #aea3e8;
   --sky-hairline: #5a50a8;
   --sky-edge: #6c62bb;
@@ -103,10 +86,6 @@
   --card-button-3: #ab3f92;
 }
 [data-cahaya="sore"] {
-  --sky-1: #2b1858;
-  --sky-2: #64295f;
-  --sky-3: #763340;
-  --sky-glow: #ffb26e;
   --sky-paper: #3a1d5e;
   --sky-paper-deep: #46246a;
   --sky-panel: #512b74;
@@ -132,10 +111,6 @@
   --card-button-3: #bf413c;
 }
 [data-cahaya="malam"] {
-  --sky-1: #040a24;
-  --sky-2: #101d58;
-  --sky-3: #282971;
-  --sky-glow: #9696ff;
   --sky-paper: #081438;
   --sky-paper-deep: #0e1d4b;
   --sky-panel: #132559;
@@ -166,10 +141,6 @@
     transition-duration: 2.5s;
     transition-timing-function: ease-in-out;
     transition-property:
-      --sky-1,
-      --sky-2,
-      --sky-3,
-      --sky-glow,
       --sky-paper,
       --sky-paper-deep,
       --sky-panel,

@@ -5,10 +5,12 @@ import { runInNewContext } from "node:vm";
 
 import { describe, expect, it } from "vitest";
 
-import { applyLight, BAR_COLOUR, LIGHT_SCRIPT, type Light, lightAt, lightNow, LIGHTS } from "./light";
+import { BAR_COLOUR, headScript, type Light, lightAt, lightNow, LIGHTS } from "@/sky/light";
 
 // THE FOUR LIGHTS (owner 2026-12-29): which one it is at an hour, that the head's script says the same before
-// the first paint, and that every text of the palette (app/light.css, app/globals.css) can be read in each.
+// the first paint, and that every text of the palette (app/light.css, app/globals.css, app/frame.css) can be read
+// in each, on the sky, on the sheet and on a white card. The hours and the script are the main site's own
+// (src/sky/light.ts is a copy); while the page is open its engine asks again every half minute.
 
 const APP = fileURLToPath(new URL("../app/", import.meta.url));
 const read = (name: string) => readFileSync(join(APP, name), "utf8");
@@ -17,14 +19,15 @@ const read = (name: string) => readFileSync(join(APP, name), "utf8");
 function head(hour: number, search = "") {
   const dataset: Record<string, string> = {};
   let bar = "";
-  runInNewContext(LIGHT_SCRIPT, {
+  runInNewContext(headScript(), {
     location: { search },
+    setTimeout: () => 0,
     Date: class {
       getHours = () => Math.floor(hour);
       getMinutes = () => Math.round((hour % 1) * 60);
     },
     document: {
-      documentElement: { dataset },
+      documentElement: { dataset, classList: { add: () => {} } },
       createElement: () => ({}),
       head: { appendChild: (m: { name: string; content: string }) => (bar = `${m.name} ${m.content}`) },
     },
@@ -70,14 +73,10 @@ describe("the light of the hour", () => {
     }
   });
 
-  it("changes the page only when the light does, the browser's bar with it", () => {
-    let writes = 0;
-    const dataset = new Proxy({} as Record<string, string>, { set: (o, k, v) => ((o[k as string] = v), writes++, true) });
-    const bar = { content: "", setAttribute: (_: string, v: string) => void (bar.content = v) };
-    const page = { documentElement: { dataset }, querySelector: () => bar } as unknown as Document;
-    applyLight("sore", page);
-    applyLight("sore", page);
-    expect([dataset.cahaya, writes, bar.content]).toEqual(["sore", 1, BAR_COLOUR.sore]);
+  it("is set by the layout's one script, before anything is drawn, with day as the light without scripts", () => {
+    const layout = read("[locale]/layout.tsx");
+    expect(layout).toMatch(/<head>\s*<script dangerouslySetInnerHTML=\{\{ __html: headScript\(\) \+ TEXT_SIZE_SCRIPT \}\} \/>\s*<\/head>/);
+    expect(layout).toMatch(/data-cahaya="siang"\s+suppressHydrationWarning/);
   });
 });
 
@@ -97,16 +96,23 @@ const variables = (block: string) => Object.fromEntries([...block.matchAll(/--([
 
 const lightCss = read("light.css");
 const globals = read("globals.css");
+const frameCss = read("frame.css");
 const palette = (light: Light) => variables(new RegExp(`\\[data-cahaya="${light}"\\] \\{([^}]*)\\}`).exec(lightCss)?.[1] ?? "");
-/** The fixed colours of the sky's roles, and those of the card. */
+/** The sky behind the page, from top to bottom, and the sheet with its inks (frame.css; day is the default). */
+const sheet = (light: Light) => {
+  const block = (sel: string) => variables([...frameCss.matchAll(new RegExp(`(?:^|\\n)${sel} \\{([^}]*)\\}`, "g"))].map((m) => m[1]).join("\n"));
+  return { ...block(":root"), ...(light === "siang" ? {} : block(`\\[data-cahaya="${light}"\\]`)) };
+};
+/** The fixed colours of the sky's roles, and those of a white ground. */
 const onSky = variables(/@theme static \{([\s\S]*?)\n\}/.exec(globals)?.[1] ?? "");
-const onCard = variables(/@utility white-card \{([\s\S]*?)\n\}/.exec(globals)?.[1] ?? "");
+const onCard = variables(/@utility on-white \{([\s\S]*?)\n\}/.exec(globals)?.[1] ?? "");
 const WHITE = hex("#ffffff");
+const CASES = ["raf", "nasb", "jarr", "mabni"];
 
 describe("the palette", () => {
   it("gives every light the same variables, each registered (so it fades) and in the fade's list", () => {
     const names = Object.keys(palette("siang")).sort();
-    expect(names.length).toBeGreaterThan(25);
+    expect(names.length).toBeGreaterThan(22);
     const registered = [...lightCss.matchAll(/@property --([\w-]+) \{ syntax: "<color>"; inherits: true; initial-value: (#[0-9a-f]{6}); \}/g)];
     expect(registered.map((m) => m[1]).sort()).toEqual(names);
     const fades = /transition-property:([^;]+);/.exec(lightCss)?.[1] ?? "";
@@ -116,24 +122,21 @@ describe("the palette", () => {
     for (const [, name, value] of registered) expect(hex(value), name).toEqual(palette("siang")[name]);
   });
 
-  it.each(LIGHTS)("%s: the browser's bar is the top of the sky", (light) => {
-    expect(hex(BAR_COLOUR[light])).toEqual(palette(light)["sky-1"]);
-  });
-
   it.each(LIGHTS)("%s: every text on the sky and its panels has 4.5:1, lines and symbols 3:1", (light) => {
     const p = palette(light);
-    // the sky at its three heights and where the light at its foot is strongest (its centre lies 4% under the window,
-    // where 87.9% of its share is left); the panels, plain and with their gloss
-    const share = (Number(/at 78% 104%, color-mix\(in srgb, var\(--sky-glow\) (\d+)%/.exec(globals)?.[1]) / 100) * 0.879;
-    const glass = (c: Colour) => lay(p["sky-glow"], lay(WHITE, c, 0.02), 0.09);
+    const s = sheet(light);
+    const [top, foot] = [s["dalam-1"], s["dalam-2"]];
+    // a tile of clear glass (--fill-tile): 15 % white at its very edge, 6 % in the middle, 10 % at its foot; where
+    // words stand in it, from a third of its height on, never more than 10 %
+    expect(globals).toContain("--fill-tile: linear-gradient(rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.06) 60%, rgb(255 255 255 / 0.1));");
     const grounds: Record<string, Colour> = {
-      top: p["sky-1"], middle: p["sky-2"], foot: p["sky-3"], glow: lay(p["sky-glow"], p["sky-3"], share),
-      paper: p["sky-paper"], deep: p["sky-paper-deep"], panel: p["sky-panel"], tileLeft: lay(WHITE, p["sky-panel"], 0.1), tileRight: glass(p["sky-panel"]),
+      top, foot, tile: lay(WHITE, foot, 0.1), tileTop: lay(WHITE, top, 0.1),
+      paper: p["sky-paper"], deep: p["sky-paper-deep"], panel: p["sky-panel"],
     };
     const texts = { ink: WHITE, muted: p["sky-ink-muted"], soft: p["sky-ink-soft"], good: onSky["color-good"], action: onSky["color-forest"], notice: onSky["color-notice"] };
     for (const [g, ground] of Object.entries(grounds)) {
       for (const [t, text] of Object.entries(texts)) expect(contrast(text, ground), `${t} on ${g}`).toBeGreaterThanOrEqual(4.5);
-      for (const name of ["raf", "nasb", "jarr", "mabni"]) expect(contrast(onSky[`color-case-${name}`], ground), `${name} on ${g}`).toBeGreaterThanOrEqual(3);
+      for (const name of CASES) expect(contrast(onSky[`color-case-${name}`], ground), `${name} on ${g}`).toBeGreaterThanOrEqual(3);
       expect(contrast(p["sky-border-ui"], ground), `a control's edge on ${g}`).toBeGreaterThanOrEqual(3);
     }
     // on the coloured grounds
@@ -141,24 +144,55 @@ describe("the palette", () => {
     expect(contrast(onSky["color-good"], p["sky-ok"])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(onSky["color-notice"], p["sky-notice"])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(onSky["color-mark"], p["sky-mark"])).toBeGreaterThanOrEqual(4.5);
-    // the yellow button's three stops under its dark text
+    // what is filled with the action colour: its three stops under its dark text
     for (const stop of ["#ffe07a", "#ffcb38", "#f9b000"]) {
       expect(globals).toContain(stop);
       expect(contrast(p["sky-paper"], hex(stop)), stop).toBeGreaterThanOrEqual(4.5);
     }
   });
 
-  it.each(LIGHTS)("%s: every text on the card and its tiles has 4.5:1, lines and symbols 3:1, white on its buttons 4.5:1", (light) => {
+  it.each(LIGHTS)("%s: every text on the sheet and its tiles has 4.5:1, symbols 3:1", (light) => {
+    const p = palette(light);
+    const s = sheet(light);
+    const night = light === "malam";
+    // by day the names mean what they mean on white, with the sheet's own inks; at night they stay the sky's
+    expect(globals).toMatch(/html:not\(\[data-cahaya="malam"\]\) \.lembar \{\s*@apply on-white;\s*--color-ink: var\(--b-tinta\);\s*--color-ink-muted: var\(--b-redup\);\s*--color-ink-soft: var\(--b-redup\);/);
+    const roles = night ? onSky : onCard;
+    const texts = {
+      title: s["b-h"], good: roles["color-good"], notice: roles["color-notice"],
+      ink: night ? WHITE : s["b-tinta"], muted: night ? p["sky-ink-muted"] : s["b-redup"], soft: night ? p["sky-ink-soft"] : s["b-redup"],
+      action: night ? onSky["color-forest"] : p["card-action"],
+    };
+    const grounds: Record<string, Colour> = night
+      ? { sheet: s.lembar, tile: lay(WHITE, s.lembar, 0.1) }
+      : { sheet: s.lembar, tile1: p["card-tile-1"], tile2: p["card-tile-2"], chosen: p["card-chosen"], card: p.card };
+    for (const [g, ground] of Object.entries(grounds)) {
+      for (const [t, text] of Object.entries(texts)) expect(contrast(text, ground), `${t} on ${g}`).toBeGreaterThanOrEqual(4.5);
+      for (const name of CASES) expect(contrast(roles[`color-case-${name}`], ground), `${name} on ${g}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it.each(LIGHTS)("%s: every text on the card and its tiles has 4.5:1, lines and symbols 3:1, white on what is filled 4.5:1", (light) => {
     const p = palette(light);
     const grounds: Record<string, Colour> = { card: p.card, tile1: p["card-tile-1"], tile2: p["card-tile-2"], chosen: p["card-chosen"], paper: onCard["color-paper"], deep: onCard["color-paper-deep"] };
     const texts = { ink: onCard["color-ink"], muted: onCard["color-ink-muted"], soft: onCard["color-ink-soft"], good: onCard["color-good"], notice: onCard["color-notice"], action: p["card-action"] };
     for (const [g, ground] of Object.entries(grounds)) {
       for (const [t, text] of Object.entries(texts)) expect(contrast(text, ground), `${t} on ${g}`).toBeGreaterThanOrEqual(4.5);
-      for (const name of ["raf", "nasb", "jarr", "mabni"]) expect(contrast(onCard[`color-case-${name}`], ground), `${name} on ${g}`).toBeGreaterThanOrEqual(3);
+      for (const name of CASES) expect(contrast(onCard[`color-case-${name}`], ground), `${name} on ${g}`).toBeGreaterThanOrEqual(3);
       expect(contrast(onCard["color-border-ui"], ground), `a control's edge on ${g}`).toBeGreaterThanOrEqual(3);
     }
     for (const stop of ["card-button-1", "card-button-2", "card-button-3", "card-action", "card-action-hover"]) expect(contrast(WHITE, p[stop]), stop).toBeGreaterThanOrEqual(4.5);
     expect(contrast(onCard["color-notice"], onCard["color-notice-bg"])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(onCard["color-good"], onCard["color-ok-bg"])).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("the two buttons of the site (gold, white glass) can be read, at every stop of their colours", () => {
+    for (const name of ["gold", "glass"]) {
+      const css = new RegExp(`@utility ${name} \\{([\\s\\S]*?)\\n\\}`).exec(globals)?.[1] ?? "";
+      const stops = [.../linear-gradient\((#[^)]*)\)/.exec(css)![1].matchAll(/#[0-9a-f]{6}/g)].map((m) => m[0]);
+      const ink = hex(/color: (#[0-9a-f]{6});/.exec(css)![1]);
+      expect(stops.length).toBeGreaterThan(3);
+      for (const stop of stops) expect(contrast(ink, hex(stop)), `${name} ${stop}`).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });

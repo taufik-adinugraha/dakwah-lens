@@ -3,11 +3,7 @@
     "name": "Learn",
     "title_template": "%s · Learn · Dakwah-Lens",
     "description": "Short lessons on the faith, drawn from named kitabs. Available now: Qur'anic Arabic, word by word, with every ayah recited by a real imam.",
-    "back_to_main": "Back to Dakwah-Lens",
-    "nav_home": "Learn home page",
-    "nav_concepts": "Grammar concepts",
-    "menu": "Menu",
-    "skip_to_content": "Skip to main content"
+    "nav_concepts": "Grammar concepts"
   },
   "Hub": {
     "heading": "Learn",
@@ -55,7 +51,6 @@
     "title": "Qur'anic Arabic",
     "intro": "Listen to the imam, then learn each word's meaning, its root, and why it ends in fathah, dammah or kasrah. Explained simply, sourced from named kitabs.",
     "start_heading": "Start here",
-    "jump_heading": "Go straight to an ayah",
     "surah_meta": "{ayat} ayat · {words} words",
     "coming_soon": "Coming soon",
     "coming_unit": "{name} ({surah}: {ayah})",
@@ -111,8 +106,7 @@
   },
   "Footer": {
     "disclaimer": "AI-assisted, not an authoritative fatwa. Explanations are drawn from named kitabs; check the references.",
-    "credits": "Sources & licences",
-    "part_of": "Part of Dakwah-Lens"
+    "credits": "Sources & licences"
   },
   "MainSite": {
     "surah_end_lead": "Want to reflect more deeply?",
@@ -504,7 +498,8 @@
     "size_besar": "Large",
     "size_sangat_besar": "Extra large",
     "selected": "Selected",
-    "close": "Close"
+    "smaller": "Smaller text",
+    "larger": "Larger text"
   },
   "Kosakata": {
     "title": "Qur'an vocabulary",

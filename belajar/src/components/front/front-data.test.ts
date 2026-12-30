@@ -14,7 +14,9 @@ import { kosakataAyah, kosakataIndex, kosakataPath } from "@/lib/kosakata";
 import { frontData, titleParts } from "./data";
 import { ayahStates, ayahToOffer, hear, heardWords, knownWords, passedBatches, type Store } from "./known";
 import { pieces } from "./pieces";
-import { jar, star, tree } from "./shapes";
+import { star } from "@/lib/star";
+
+import { jar, tree } from "./shapes";
 
 const surah = getSurah("al-fatihah")!;
 const quiz = quizFor("al-fatihah");

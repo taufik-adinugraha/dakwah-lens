@@ -3,11 +3,7 @@
     "name": "Belajar",
     "title_template": "%s · Belajar · Dakwah-Lens",
     "description": "Pelajaran agama yang singkat dan bersumber dari kitab. Saat ini: bahasa Arab Al-Qur'an, kata demi kata, dengan ayat yang dibacakan imam sungguhan.",
-    "back_to_main": "Kembali ke Dakwah-Lens",
-    "nav_home": "Halaman Belajar",
-    "nav_concepts": "Konsep tata bahasa",
-    "menu": "Menu",
-    "skip_to_content": "Langsung ke isi halaman"
+    "nav_concepts": "Konsep tata bahasa"
   },
   "Hub": {
     "heading": "Belajar",
@@ -55,7 +51,6 @@
     "title": "Bahasa Arab Al-Qur'an",
     "intro": "Dengarkan bacaan imam, lalu pahami arti setiap kata, akar katanya, dan alasan sebuah kata dibaca fathah, dhammah, atau kasrah. Dijelaskan sederhana, bersumber dari kitab yang jelas.",
     "start_heading": "Mulai dari sini",
-    "jump_heading": "Langsung ke ayat tertentu",
     "surah_meta": "{ayat} ayat · {words} kata",
     "coming_soon": "Segera hadir",
     "coming_unit": "{name} ({surah}: {ayah})",
@@ -111,8 +106,7 @@
   },
   "Footer": {
     "disclaimer": "Dibantu AI, bukan fatwa otoritatif. Penjelasan disusun dari kitab yang disebut namanya; periksa rujukannya.",
-    "credits": "Sumber & lisensi",
-    "part_of": "Bagian dari Dakwah-Lens"
+    "credits": "Sumber & lisensi"
   },
   "MainSite": {
     "surah_end_lead": "Ingin tadabbur lebih dalam?",
@@ -504,7 +498,8 @@
     "size_besar": "Besar",
     "size_sangat_besar": "Sangat besar",
     "selected": "Dipilih",
-    "close": "Tutup"
+    "smaller": "Huruf lebih kecil",
+    "larger": "Huruf lebih besar"
   },
   "Kosakata": {
     "title": "Kosakata Al-Qur'an",

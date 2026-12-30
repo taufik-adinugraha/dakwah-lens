@@ -1,39 +1,28 @@
-import type { Metadata } from "next";
-import Image from "next/image";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, setRequestLocale } from "next-intl/server";
 
-import { FooterDisclaimer } from "@/components/FooterDisclaimer";
-import { HeaderControls } from "@/components/HeaderControls";
+import { SiteFrame } from "@/components/frame/SiteFrame";
 import { LineFit } from "@/components/LineFit";
-import { SkyClock } from "@/components/SkyClock";
 import { VisitCount } from "@/components/visits/VisitCount";
-import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { LIGHT_SCRIPT } from "@/lib/light";
-import { mainSiteHref } from "@/lib/mainSite";
 import { moduleMetadata } from "@/lib/moduleMetadata";
 import { TEXT_SIZE_SCRIPT } from "@/lib/textSize";
-import { creditsHref } from "@/lib/routes";
+import { headScript } from "@/sky/light";
 
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
-/* The root layout of every page but the front page, which has the moving sky and a layout of its own
- * (app/(front)/[locale]/layout.tsx). */
-
-/**
- * Before the first paint: the light of the sky (src/lib/light.ts), and the learner's text size
- * ("Ukuran huruf"), so statically rendered pages never flash in the wrong light or at the wrong size.
- */
-const PRE_PAINT = `${LIGHT_SCRIPT}${TEXT_SIZE_SCRIPT}`;
+/* The root layout of every page but the front page, whose sky moves and which has a layout of its own
+ * (app/(front)/[locale]/layout.tsx). Both have the header, the bottom bar and the foot of the whole site. */
 
 /**
  * Kept out of the module-wide client provider. Ilmu Waris (messages/waris/*.json, merged in
  * i18n/request.ts) is about 60 KB that no other page reads: the calculator and the report pages wrap their
  * client trees in their own provider with exactly what those trees read; "Track" is read on the server
- * only. "Front" and "Sky" are the front page's.
+ * only. "Front" is the front page's, and the words of the site's header and foot ("Sky") are drawn on the
+ * server.
  */
 const NOT_FOR_LESSONS: ReadonlySet<string> = new Set(["Q", "Exit", "Report", "Track", "Front", "Sky"]);
 
@@ -47,6 +36,9 @@ export async function generateMetadata({
   return moduleMetadata((await params).locale);
 }
 
+// The sky goes on behind a phone's notch and home bar.
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
+
 export default async function LocaleLayout({
   children,
   params,
@@ -54,98 +46,34 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations("App");
-  const tf = await getTranslations("Footer");
-  const tw = await getTranslations("Track");
   const all = await getMessages();
   const clientMessages = Object.fromEntries(Object.entries(all).filter(([ns]) => !NOT_FOR_LESSONS.has(ns)));
 
-  // suppressHydrationWarning: the pre-paint script sets data-cahaya and
-  // data-text-size on <html> before React hydrates.
+  // The light starts as the day's, which is also what a reader without scripts keeps. Before the first paint
+  // the head's script puts the light of the hour (sky/light.ts) and the learner's text size there, so
+  // statically rendered pages never flash in the wrong light or at the wrong size.
   return (
     <html
       lang={locale}
       className={fontVariables}
+      data-lapang=""
+      data-ruang=""
+      data-halaman="belajar"
+      data-bagian="belajar"
+      data-cahaya="siang"
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: PRE_PAINT }} />
+        <script dangerouslySetInnerHTML={{ __html: headScript() + TEXT_SIZE_SCRIPT }} />
       </head>
-      <body className="min-h-dvh font-body text-ink">
+      <body>
         <NextIntlClientProvider messages={clientMessages}>
-          <a
-            href="#isi"
-            className="sr-only rounded-full bg-forest px-5 py-3 text-base font-semibold text-paper focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50"
-          >
-            {t("skip_to_content")}
-          </a>
-          {/* One quiet row (operator, 2026-10-10: "too many links and buttons on screen"): the brand and
-              ONE "Menu" holding the rest, the text size with it (owner 2026-12-29; HeaderControls).
-              Sticky only on wide screens: at large text sizes the row can wrap on a phone, and a sticky
-              header would then cover a large part of the reading area. Positioned at every width because
-              the Menu's panel hangs under it.
-              The brand is the emblem and "Dakwah-Lens", the same on every page of the site, and leads to
-              the site's home page (owner 2026-12-29: before, only here a second line said "Belajar"). A
-              plain <a>: another app. The way back to the hub is "Halaman Belajar" in the Menu. The name
-              is written beside the emblem, so the emblem's alt is empty and a screen reader says it once. */}
-          <header className="sky-bar relative z-30 border-b border-hairline bg-paper/95 backdrop-blur-md lg:sticky lg:top-0">
-            <div className="mx-auto flex min-h-16 max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-2 sm:px-6">
-              <a href={`/${locale}`} data-brand="" className="inline-flex min-h-12 shrink-0 items-center gap-2.5 text-ink">
-                {/* 36px at the normal size, growing with the text size (rem); next/image serves it crisp
-                    at 2x. The basePath is part of src (next.config.ts). */}
-                <Image
-                  src="/belajar/dakwah-lens-logo-short-removebg.png"
-                  alt=""
-                  width={36}
-                  height={36}
-                  loading="eager"
-                  className="h-9 w-9 shrink-0 object-contain"
-                />
-                <span className="whitespace-nowrap text-[1.0625rem]/tight font-semibold">Dakwah-Lens</span>
-              </a>
-              <HeaderControls locale={locale} />
-            </div>
-          </header>
-
-          <main id="isi">{children}</main>
+          <SiteFrame now={new Date().getTime()}>{children}</SiteFrame>
           {/* Kept-together text wider than its line breaks in the paragraph's flow
               (line breaks, operator 2026-10-10; src/lib/lineFit.ts). */}
           <LineFit />
-          {/* The light follows the clock while the page stays open (src/lib/light.ts). */}
-          <SkyClock />
           {/* The anonymous count of this page view (operator 2026-11-04; plan L40). */}
           <VisitCount />
-
-          <footer className="mt-16 border-t border-hairline">
-            <div className="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
-              {/* Mandatory label (AGENTS.md): always visible, never collapsed. The waris track
-                  has no human review, so it gets its own label (FooterDisclaimer). */}
-              <p className="max-w-prose text-pretty text-base text-ink-muted">
-                <FooterDisclaimer module={tf("disclaimer")} waris={tw("footer_disclaimer")} />
-              </p>
-              {/* Two links (operator, 2026-10-10: "too many links" — and then:
-                  the module should bring people to dakwah-lens.id): "Bagian dari
-                  Dakwah-Lens", to the main site's home in this locale (a plain
-                  <a>: cross-app; UTM-tagged, lib/mainSite.ts), and Sumber &
-                  lisensi, where licence credits are looked for, reachable
-                  without opening a menu. The header's Menu keeps "Kembali ke
-                  Dakwah-Lens" as well. Under the label until wide screens, so
-                  the label never squeezes into a narrow column at large text
-                  sizes. 48px targets. */}
-              <div className="flex flex-wrap items-center gap-x-6 lg:shrink-0">
-                <a
-                  href={mainSiteHref(locale, "home", "footer")}
-                  data-main-site="footer"
-                  className="link-text inline-flex min-h-12 items-center whitespace-nowrap text-base"
-                >
-                  {tf("part_of")}
-                </a>
-                <Link href={creditsHref()} className="link-text inline-flex min-h-12 items-center text-base">
-                  {tf("credits")}
-                </Link>
-              </div>
-            </div>
-          </footer>
         </NextIntlClientProvider>
       </body>
     </html>

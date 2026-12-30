@@ -137,9 +137,11 @@ describe("share cards (lib/og)", () => {
   it("wears the module's day colours (satori reads no stylesheet)", () => {
     const light = read("src/app/light.css").toString("utf8");
     const day = light.slice(light.indexOf('[data-cahaya="siang"]'), light.indexOf('[data-cahaya="pagi"]'));
+    const frame = read("src/app/frame.css").toString("utf8");
+    const behind = /:root \{([^}]*--dalam-1[^}]*)\}/.exec(frame)?.[1];
     const globals = read("src/app/globals.css").toString("utf8");
-    const sky = globals.slice(globals.indexOf("@theme static {"), globals.indexOf("@utility white-card"));
-    for (const [name, value] of Object.entries(CARD_COLOURS)) expect((name.startsWith("--sky") ? day : sky), name).toContain(`${name}: ${value};`);
+    const sky = globals.slice(globals.indexOf("@theme static {"), globals.indexOf("@utility on-white"));
+    for (const [name, value] of Object.entries(CARD_COLOURS)) expect(name.startsWith("--dalam") ? behind : name.startsWith("--sky") ? day : sky, name).toContain(`${name}: ${value};`);
   });
 
   it("carries the lesson's own transliteration and translation, with the surah and ayah", () => {

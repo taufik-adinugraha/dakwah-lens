@@ -12,7 +12,7 @@ import type { CardText } from "./text";
  * and every lesson: the Dakwah-Lens logo and wordmark, the card's words (lib/og/text.ts — Latin
  * only: satori cannot shape Arabic) and the module's address. A card is one picture for everyone,
  * so it is always day: the day's sky, white words, the green of a meaning and the yellow of the
- * main button (light.css and globals.css; satori reads no stylesheet, so the values are written
+ * main button (frame.css, light.css and globals.css; satori reads no stylesheet, so the values are written
  * here and og.test.ts holds them equal).
  *
  * Fonts are files in the repo, assets/og/ (the module's own faces, src/app/fonts: Marcellus and
@@ -26,9 +26,8 @@ import type { CardText } from "./text";
  * copies assets/ next to public/, in case a card is ever drawn at request time).
  */
 export const CARD_COLOURS = {
-  "--sky-1": "#072c6b",
-  "--sky-2": "#0f4c9c",
-  "--sky-3": "#134b80",
+  "--dalam-1": "#09367f",
+  "--dalam-2": "#0c459f",
   "--sky-ink-muted": "#deebff",
   "--sky-ink-soft": "#c4dcfb",
   "--color-ink": "#ffffff",
@@ -69,8 +68,8 @@ export async function cardResponse(card: CardText): Promise<ImageResponse> {
           display: "flex",
           flexDirection: "column",
           padding: "52px 72px 40px",
-          backgroundColor: C["--sky-2"],
-          backgroundImage: `linear-gradient(172deg, ${C["--sky-1"]}, ${C["--sky-2"]} 54%, ${C["--sky-3"]})`,
+          backgroundColor: C["--dalam-2"],
+          backgroundImage: `linear-gradient(172deg, ${C["--dalam-1"]}, ${C["--dalam-2"]})`,
           borderBottom: `14px solid ${C["--color-forest"]}`,
           color: C["--color-ink"],
           fontFamily: "Nunito Sans",

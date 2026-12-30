@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -136,12 +136,28 @@ describe("before the first paint", () => {
 });
 
 describe("the lessons stay light", () => {
-  it("nothing of the sky or the front page is imported by a lesson, and its texts are not sent there", () => {
-    const layout = read("src/app/[locale]/layout.tsx");
-    expect(layout).not.toMatch(/@\/sky|components\/front/);
+  it("the sky behind them comes after the lesson, nothing of the front page is in it, and the texts of both stay on the server", () => {
+    const code = (f: string) => read(f).replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+    const layout = code("src/app/[locale]/layout.tsx");
+    expect(layout).not.toMatch(/components\/front/);
     expect(layout).toMatch(/NOT_FOR_LESSONS[^\n]*"Front", "Sky"/);
+    // What the browser gets of the frame: the engine only by a dynamic import, asked for after the page is there.
+    const dir = "src/components/frame";
+    const frame = readdirSync(join(BELAJAR, dir)).filter((f) => /\.tsx?$/.test(f) && !f.includes(".test."));
+    expect(frame.length).toBeGreaterThan(6);
+    for (const f of [...frame.map((n) => `${dir}/${n}`), "src/app/[locale]/layout.tsx"]) {
+      expect(code(f), f).not.toMatch(/from "(@\/sky\/engine|@\/components\/front|\.\/frame")/);
+      expect(code(f), f).not.toMatch(/from "@\/sky\/(?!chrome\/(BackToTop|Footer|Marks)"|SkyLink"|light"|lib\/step-back")/);
+    }
+    expect(code(`${dir}/FrameScript.tsx`)).toMatch(/useEffect\(\(\) => \{[\s\S]*void import\("\.\/frame"\)/);
+    expect(readdirSync(join(BELAJAR, dir)).filter((f) => f.endsWith(".js"))).toEqual(["frame.js"]);
+    // The drawings of the front page (its graphs, its jar) are not in the styles of a lesson.
+    const globals = read("src/app/globals.css");
+    expect(globals).not.toMatch(/@import "[^"]*(front\.css|grafik\.css)/);
     // A link to the front page may not fetch its styles and fonts beforehand.
-    for (const f of ["src/components/HeaderControls.tsx", "src/app/[locale]/not-found.tsx"]) expect(read(f), f).toMatch(/href=\{hubHref\(\)\}\s+prefetch=\{false\}/);
+    expect(read("src/app/[locale]/not-found.tsx")).toMatch(/href=\{hubHref\(\)\}\s+prefetch=\{false\}/);
+    expect(read("src/components/frame/BackArrow.tsx")).toContain("prefetch={up === hubHref() ? false : undefined}");
+    expect(read("src/components/frame/SiteHeader.tsx")).toContain('import { SkyLink } from "@/sky/SkyLink";'); // a plain <a>
     const front = read("src/app/(front)/[locale]/layout.tsx");
     expect(front).not.toMatch(/globals\.css|\.\.\/fonts/);
   });
