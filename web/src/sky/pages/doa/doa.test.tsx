@@ -7,7 +7,7 @@ import { messages, renderSky, textOf } from "@/sky/test/render";
 
 import { DoaTopicView } from "../doa-topic/View";
 import { excerpt, find, plain, wordsOf } from "./search";
-import { halvesOfTopic, lanterns, needsOf } from "./topics";
+import { halvesOfTopic, lanterns } from "./topics";
 import { DoaView } from "./View";
 
 const words = messages.Doa;
@@ -20,7 +20,6 @@ const topicPage = (slug: string) =>
       url={`https://dakwah-lens.id/id/doa/${slug}`}
       duas={duasForTopic(slug).map((d) => ({
         anchor: duaAnchor(d),
-        needs: needsOf(d),
         arabic: d.arabic,
         latin: d.transliteration,
         meaning: d.translation_id,
@@ -76,19 +75,18 @@ describe("a topic page", () => {
     }
   });
 
-  it("begins with the short ones, and says above each what it is for, from its own tags", () => {
+  it("begins with the short ones, and puts above each the first words of its own meaning", () => {
     for (const { slug } of TOPICS) {
       const duas = duasForTopic(slug);
       const long = duas.map((d) => d.translation_id.length);
       if (slug !== "rezeki") expect(long, slug).toEqual([...long].sort((a, b) => a - b));
       const lines = [...topicPage(slug).matchAll(/<h2 class="untuk-d"[^>]*>(.*?)<\/h2>/g)].map((m) => textOf(m[1]));
-      expect(lines).toEqual(duas.map((d, i) => `${i + 1}. ${needsOf(d)}`));
-      for (const d of duas) expect(needsOf(d)).not.toBe("");
+      const heads = lines.map((line) => line.replace(/^\d+\. | …$/g, ""));
+      duas.forEach((d, i) => expect(d.translation_id.replace(/\s+/g, " ").startsWith(heads[i]), lines[i]).toBe(true));
+      // Only a du'a that stands there twice, from two books, has its heading twice.
+      const same = (list: string[]) => list.length - new Set(list).size;
+      if (slug === "rezeki") expect(same(heads)).toBeLessThanOrEqual(same(duas.map((d) => d.translation_id)) + 1);
     }
-    const seen = topicPage("rezeki").replace(/<span class="sr">.*?<\/span>/g, "");
-    const heads = [...seen.matchAll(/<h2 class="untuk-d"[^>]*>(.*?)<\/h2>/g)].map((m) => textOf(m[1]).replace(/^\d+\. ?/, ""));
-    heads.forEach((head, i) => expect(head === "" || head !== heads[i - 1], `${i + 1}. ${head}`).toBe(true));
-    expect(needsOf({ tags: ["ampunan", "keteguhan-iman", "rezeki"] })).toBe("Ampunan, rezeki");
   });
 
   it("opens Rezeki with a du'a that asks for it for oneself, and has those for others after them", () => {

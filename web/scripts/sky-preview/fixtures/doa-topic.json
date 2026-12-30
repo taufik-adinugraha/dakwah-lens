@@ -1,421 +1,400 @@
 {
- "page": "doa-topic",
- "path": "/doa/rezeki",
- "props": {
-  "topic": {
-   "slug": "rezeki",
-   "name": "Doa Minta Rezeki",
-   "parts": [
-    "Doa Minta ",
-    "Rezeki"
-   ],
-   "lead": "memohon rezeki yang halal dan berkah",
-   "short": "Rezeki",
-   "glass": "#47ff97",
-   "ink": "#8dffbe",
-   "count": 21
-  },
-  "topics": [
-   {
-    "slug": "ampunan",
-    "name": "Doa Minta Ampunan",
-    "parts": [
-     "Doa Minta ",
-     "Ampunan"
+  "page": "doa-topic",
+  "path": "/doa/rezeki",
+  "props": {
+    "topic": {
+      "slug": "rezeki",
+      "name": "Doa Minta Rezeki",
+      "parts": [
+        "Doa Minta ",
+        "Rezeki"
+      ],
+      "lead": "memohon rezeki yang halal dan berkah",
+      "short": "Rezeki",
+      "glass": "#47ff97",
+      "ink": "#8dffbe",
+      "count": 21
+    },
+    "topics": [
+      {
+        "slug": "ampunan",
+        "name": "Doa Minta Ampunan",
+        "parts": [
+          "Doa Minta ",
+          "Ampunan"
+        ],
+        "lead": "memohon ampunan Allah atas dosa",
+        "short": "Ampunan",
+        "glass": "#a3d9ff",
+        "ink": "#a3d9ff",
+        "count": 66
+      },
+      {
+        "slug": "perlindungan",
+        "name": "Doa Perlindungan",
+        "parts": [
+          "Doa ",
+          "Perlindungan"
+        ],
+        "lead": "memohon perlindungan Allah dari keburukan",
+        "short": "Perlindungan",
+        "glass": "#3363ff",
+        "ink": "#bccbff",
+        "count": 69
+      },
+      {
+        "slug": "tobat",
+        "name": "Doa Taubat",
+        "parts": [
+          "Doa ",
+          "Taubat"
+        ],
+        "lead": "kembali kepada Allah setelah berbuat dosa",
+        "short": "Taubat",
+        "glass": "#ab61ff",
+        "ink": "#ddc0ff",
+        "count": 52
+      },
+      {
+        "slug": "wafat-kubur",
+        "name": "Doa untuk Orang Meninggal",
+        "parts": [
+          "Doa untuk ",
+          "Orang Meninggal"
+        ],
+        "lead": "mendoakan yang telah wafat",
+        "short": "Yang wafat",
+        "glass": "#d1f3ff",
+        "ink": "#d1f3ff",
+        "count": 20
+      },
+      {
+        "slug": "waktu-sulit",
+        "name": "Doa Saat Susah",
+        "parts": [
+          "Doa ",
+          "Saat Susah"
+        ],
+        "lead": "memohon jalan keluar saat hidup terasa berat",
+        "short": "Saat susah",
+        "glass": "#6857ff",
+        "ink": "#ccc6ff",
+        "count": 18
+      },
+      {
+        "slug": "syukur",
+        "name": "Doa Syukur",
+        "parts": [
+          "Doa ",
+          "Syukur"
+        ],
+        "lead": "mensyukuri nikmat yang Allah berikan",
+        "short": "Syukur",
+        "glass": "#ffcc24",
+        "ink": "#ffdf77",
+        "count": 21
+      },
+      {
+        "slug": "rezeki",
+        "name": "Doa Minta Rezeki",
+        "parts": [
+          "Doa Minta ",
+          "Rezeki"
+        ],
+        "lead": "memohon rezeki yang halal dan berkah",
+        "short": "Rezeki",
+        "glass": "#47ff97",
+        "ink": "#8dffbe",
+        "count": 21
+      },
+      {
+        "slug": "hidayah",
+        "name": "Doa Minta Hidayah",
+        "parts": [
+          "Doa Minta ",
+          "Hidayah"
+        ],
+        "lead": "memohon petunjuk dan keteguhan di jalan yang lurus",
+        "short": "Hidayah",
+        "glass": "#faff73",
+        "ink": "#fcffa8",
+        "count": 24
+      },
+      {
+        "slug": "pagi-petang",
+        "name": "Dzikir Pagi dan Petang",
+        "parts": [
+          "Dzikir ",
+          "Pagi dan Petang"
+        ],
+        "lead": "dibaca di pagi dan sore hari",
+        "short": "Pagi & petang",
+        "glass": "#ff7729",
+        "ink": "#ffbe98",
+        "count": 11
+      },
+      {
+        "slug": "fitnah",
+        "name": "Doa Terhindar dari Fitnah",
+        "parts": [
+          "Doa Terhindar ",
+          "dari Fitnah"
+        ],
+        "lead": "memohon dijauhkan dari fitnah dan ujian",
+        "short": "Fitnah",
+        "glass": "#42ecff",
+        "ink": "#8af3ff",
+        "count": 14
+      },
+      {
+        "slug": "sabar",
+        "name": "Doa Minta Kesabaran",
+        "parts": [
+          "Doa Minta ",
+          "Kesabaran"
+        ],
+        "lead": "memohon kesabaran dalam menghadapi ujian",
+        "short": "Sabar",
+        "glass": "#4dffdb",
+        "ink": "#90ffe9",
+        "count": 13
+      },
+      {
+        "slug": "sakit-syifa",
+        "name": "Doa untuk Orang Sakit",
+        "parts": [
+          "Doa untuk ",
+          "Orang Sakit"
+        ],
+        "lead": "memohon kesembuhan bagi yang sakit",
+        "short": "Yang sakit",
+        "glass": "#ff66a3",
+        "ink": "#ffb9d5",
+        "count": 13
+      },
+      {
+        "slug": "safar",
+        "name": "Doa Safar dan Naik Kendaraan",
+        "parts": [
+          "Doa ",
+          "Safar dan Naik Kendaraan"
+        ],
+        "lead": "dibaca ketika bepergian",
+        "short": "Bepergian",
+        "glass": "#42b4ff",
+        "ink": "#93d4ff",
+        "count": 9
+      },
+      {
+        "slug": "keluarga-anak",
+        "name": "Doa untuk Anak dan Keluarga",
+        "parts": [
+          "Doa untuk ",
+          "Anak dan Keluarga"
+        ],
+        "lead": "mendoakan keluarga dan keturunan",
+        "short": "Anak & keluarga",
+        "glass": "#ff6d57",
+        "ink": "#ffbcb2",
+        "count": 6
+      },
+      {
+        "slug": "ilmu",
+        "name": "Doa Menuntut Ilmu",
+        "parts": [
+          "Doa Menuntut ",
+          "Ilmu"
+        ],
+        "lead": "memohon ilmu yang bermanfaat",
+        "short": "Ilmu",
+        "glass": "#b8ff4d",
+        "ink": "#d3ff90",
+        "count": 6
+      },
+      {
+        "slug": "hutang",
+        "name": "Doa Lunas Hutang",
+        "parts": [
+          "Doa ",
+          "Lunas Hutang"
+        ],
+        "lead": "memohon dilunaskan dari beban hutang",
+        "short": "Hutang",
+        "glass": "#ff70ff",
+        "ink": "#ffb2ff",
+        "count": 4
+      }
     ],
-    "lead": "memohon ampunan Allah atas dosa",
-    "short": "Ampunan",
-    "glass": "#a3d9ff",
-    "ink": "#a3d9ff",
-    "count": 66
-   },
-   {
-    "slug": "perlindungan",
-    "name": "Doa Perlindungan",
-    "parts": [
-     "Doa ",
-     "Perlindungan"
-    ],
-    "lead": "memohon perlindungan Allah dari keburukan",
-    "short": "Perlindungan",
-    "glass": "#3363ff",
-    "ink": "#bccbff",
-    "count": 69
-   },
-   {
-    "slug": "tobat",
-    "name": "Doa Taubat",
-    "parts": [
-     "Doa ",
-     "Taubat"
-    ],
-    "lead": "kembali kepada Allah setelah berbuat dosa",
-    "short": "Taubat",
-    "glass": "#ab61ff",
-    "ink": "#ddc0ff",
-    "count": 52
-   },
-   {
-    "slug": "wafat-kubur",
-    "name": "Doa untuk Orang Meninggal",
-    "parts": [
-     "Doa untuk ",
-     "Orang Meninggal"
-    ],
-    "lead": "mendoakan yang telah wafat",
-    "short": "Yang wafat",
-    "glass": "#d1f3ff",
-    "ink": "#d1f3ff",
-    "count": 20
-   },
-   {
-    "slug": "waktu-sulit",
-    "name": "Doa Saat Susah",
-    "parts": [
-     "Doa ",
-     "Saat Susah"
-    ],
-    "lead": "memohon jalan keluar saat hidup terasa berat",
-    "short": "Saat susah",
-    "glass": "#6857ff",
-    "ink": "#ccc6ff",
-    "count": 18
-   },
-   {
-    "slug": "syukur",
-    "name": "Doa Syukur",
-    "parts": [
-     "Doa ",
-     "Syukur"
-    ],
-    "lead": "mensyukuri nikmat yang Allah berikan",
-    "short": "Syukur",
-    "glass": "#ffcc24",
-    "ink": "#ffdf77",
-    "count": 21
-   },
-   {
-    "slug": "rezeki",
-    "name": "Doa Minta Rezeki",
-    "parts": [
-     "Doa Minta ",
-     "Rezeki"
-    ],
-    "lead": "memohon rezeki yang halal dan berkah",
-    "short": "Rezeki",
-    "glass": "#47ff97",
-    "ink": "#8dffbe",
-    "count": 21
-   },
-   {
-    "slug": "hidayah",
-    "name": "Doa Minta Hidayah",
-    "parts": [
-     "Doa Minta ",
-     "Hidayah"
-    ],
-    "lead": "memohon petunjuk dan keteguhan di jalan yang lurus",
-    "short": "Hidayah",
-    "glass": "#faff73",
-    "ink": "#fcffa8",
-    "count": 24
-   },
-   {
-    "slug": "pagi-petang",
-    "name": "Dzikir Pagi dan Petang",
-    "parts": [
-     "Dzikir ",
-     "Pagi dan Petang"
-    ],
-    "lead": "dibaca di pagi dan sore hari",
-    "short": "Pagi & petang",
-    "glass": "#ff7729",
-    "ink": "#ffbe98",
-    "count": 11
-   },
-   {
-    "slug": "fitnah",
-    "name": "Doa Terhindar dari Fitnah",
-    "parts": [
-     "Doa Terhindar ",
-     "dari Fitnah"
-    ],
-    "lead": "memohon dijauhkan dari fitnah dan ujian",
-    "short": "Fitnah",
-    "glass": "#42ecff",
-    "ink": "#8af3ff",
-    "count": 14
-   },
-   {
-    "slug": "sabar",
-    "name": "Doa Minta Kesabaran",
-    "parts": [
-     "Doa Minta ",
-     "Kesabaran"
-    ],
-    "lead": "memohon kesabaran dalam menghadapi ujian",
-    "short": "Sabar",
-    "glass": "#4dffdb",
-    "ink": "#90ffe9",
-    "count": 13
-   },
-   {
-    "slug": "sakit-syifa",
-    "name": "Doa untuk Orang Sakit",
-    "parts": [
-     "Doa untuk ",
-     "Orang Sakit"
-    ],
-    "lead": "memohon kesembuhan bagi yang sakit",
-    "short": "Yang sakit",
-    "glass": "#ff66a3",
-    "ink": "#ffb9d5",
-    "count": 13
-   },
-   {
-    "slug": "safar",
-    "name": "Doa Safar dan Naik Kendaraan",
-    "parts": [
-     "Doa ",
-     "Safar dan Naik Kendaraan"
-    ],
-    "lead": "dibaca ketika bepergian",
-    "short": "Bepergian",
-    "glass": "#42b4ff",
-    "ink": "#93d4ff",
-    "count": 9
-   },
-   {
-    "slug": "keluarga-anak",
-    "name": "Doa untuk Anak dan Keluarga",
-    "parts": [
-     "Doa untuk ",
-     "Anak dan Keluarga"
-    ],
-    "lead": "mendoakan keluarga dan keturunan",
-    "short": "Anak & keluarga",
-    "glass": "#ff6d57",
-    "ink": "#ffbcb2",
-    "count": 6
-   },
-   {
-    "slug": "ilmu",
-    "name": "Doa Menuntut Ilmu",
-    "parts": [
-     "Doa Menuntut ",
-     "Ilmu"
-    ],
-    "lead": "memohon ilmu yang bermanfaat",
-    "short": "Ilmu",
-    "glass": "#b8ff4d",
-    "ink": "#d3ff90",
-    "count": 6
-   },
-   {
-    "slug": "hutang",
-    "name": "Doa Lunas Hutang",
-    "parts": [
-     "Doa ",
-     "Lunas Hutang"
-    ],
-    "lead": "memohon dilunaskan dari beban hutang",
-    "short": "Hutang",
-    "glass": "#ff70ff",
-    "ink": "#ffb2ff",
-    "count": 4
-   }
-  ],
-  "url": "https://dakwah-lens.id/id/doa/rezeki",
-  "duas": [
-   {
-    "anchor": "riyadhus-shalihin-1867",
-    "needs": "Rezeki, anak & keluarga",
-    "arabic": "اللَّهُمَّ بَارِكْ لَهُمْ فِي اللَّحْمِ وَالْمَاءِ",
-    "latin": "Allahumma baarik lahum fil-lahmi wal-maa'",
-    "meaning": "Ya Allah, berkahilah untuk mereka daging dan air ini.",
-    "source": "Riyadhus Shalihin 1867",
-    "citation": "Riyad as-Salihin 1867"
-   },
-   {
-    "anchor": "muslim-660a",
-    "needs": "Rezeki, anak & keluarga",
-    "arabic": "اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ وَبَارِكْ لَهُ فِيهِ",
-    "latin": "Allahumma aktsir maalahu wa waladahu wa baarik lahu fiih",
-    "meaning": "Ya Allah, perbanyaklah hartanya dan anaknya, dan berkahilah ia padanya.",
-    "source": "Sahih Muslim 660a",
-    "citation": "Sahih Muslim 660a"
-   },
-   {
-    "anchor": "muslim-2697c",
-    "needs": "Ampunan, yang sakit, rezeki",
-    "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَعَافِنِي وَارْزُقْنِي",
-    "latin": "Allahummaghfir lii warhamnii wa'aafinii warzuqnii",
-    "meaning": "Ya Allah, ampunilah aku, sayangilah aku, berilah aku afiat, dan berilah aku rezeki.",
-    "source": "Sahih Muslim 2697c",
-    "citation": "Sahih Muslim 2697c"
-   },
-   {
-    "anchor": "muslim-2696-2",
-    "needs": "Ampunan, hidayah, rezeki",
-    "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي",
-    "latin": "Allahummaghfir lii warhamnii wahdinii warzuqnii.",
-    "meaning": "Ya Allah, ampunilah aku, sayangilah aku, berilah aku petunjuk, dan berilah aku rezeki.",
-    "source": "Sahih Muslim 2696",
-    "citation": "Sahih Muslim 2696"
-   },
-   {
-    "anchor": "riyadhus-shalihin-1414-2",
-    "needs": "Ampunan, hidayah, rezeki",
-    "arabic": "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَارْزُقْنِي",
-    "latin": "Allahummaghfir lii, warhamnii, wahdinii, warzuqnii",
-    "meaning": "Ya Allah, ampunilah aku, rahmatilah aku, berilah aku petunjuk, dan berilah aku rezeki.",
-    "source": "Riyadhus Shalihin 1414",
-    "citation": "Riyad as-Salihin 1414"
-   },
-   {
-    "anchor": "muslim-1010",
-    "needs": "Rezeki",
-    "arabic": "اللَّهُمَّ أَعْطِ مُنْفِقًا خَلَفًا",
-    "latin": "Allahumma a'thi munfiqan khalafan",
-    "meaning": "Ya Allah, berikanlah kepada orang yang berinfak, ganti (atas apa yang telah ia infakkan).",
-    "source": "Sahih Muslim 1010",
-    "citation": "Sahih Muslim 1010"
-   },
-   {
-    "anchor": "bulughul-maram-347-2",
-    "needs": "Rezeki, yang sakit, hidayah",
-    "arabic": "اللَّهُمَّ ارْحَمْنِي وَارْزُقْنِي ، وَعَافِنِي ، وَاهْدِنِي",
-    "latin": "Allahummarhamnii, warzuqnii, wa 'aafinii, wahdinii",
-    "meaning": "Ya Allah, rahmatilah aku, berilah aku rezeki, berilah aku kesehatan, dan berilah aku petunjuk.",
-    "source": "Bulughul Maram 347",
-    "citation": "Bulugh al-Maram 347"
-   },
-   {
-    "anchor": "muslim-2055a",
-    "needs": "Rezeki",
-    "arabic": "اللَّهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي وَأَسْقِ مَنْ أَسْقَانِي",
-    "latin": "Allahumma ath'im man ath'amanii wa asqi man asqaanii",
-    "meaning": "Ya Allah, berilah makan orang yang memberiku makan, dan berilah minum orang yang memberiku minum.",
-    "source": "Sahih Muslim 2055a",
-    "citation": "Sahih Muslim 2055a"
-   },
-   {
-    "anchor": "riyadhus-shalihin-1468",
-    "needs": "Hidayah, rezeki",
-    "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى، وَالتُّقَى، وَالْعَفَافَ، وَالْغِنَى",
-    "latin": "Allahumma innii as'alukal-hudaa, wat-tuqaa, wal-'afaafa, wal-ghinaa",
-    "meaning": "Ya Allah, sesungguhnya aku memohon kepada-Mu petunjuk, ketakwaan, kesucian diri, dan kecukupan jiwa.",
-    "source": "Riyadhus Shalihin 1468",
-    "citation": "Riyad as-Salihin 1468"
-   },
-   {
-    "anchor": "bukhari-6380",
-    "needs": "Rezeki, anak & keluarga",
-    "arabic": "اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ، وَبَارِكْ لَهُ فِيمَا أَعْطَيْتَهُ",
-    "latin": "Allahumma aktsir maalahu wa waladahu, wa baarik lahu fiimaa a'thaitahu",
-    "meaning": "Ya Allah, perbanyaklah hartanya dan anaknya, serta berkahilah apa yang telah Engkau berikan kepadanya.",
-    "source": "Sahih al-Bukhari 6380",
-    "citation": "Sahih al-Bukhari 6380"
-   },
-   {
-    "anchor": "muslim-2697b",
-    "needs": "Ampunan, hidayah, yang sakit, rezeki",
-    "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي",
-    "latin": "Allahummaghfir lii warhamnii wahdinii wa'aafinii warzuqnii",
-    "meaning": "Ya Allah, ampunilah aku, sayangilah aku, berilah aku petunjuk, berilah aku afiat, dan berilah aku rezeki.",
-    "source": "Sahih Muslim 2697b",
-    "citation": "Sahih Muslim 2697b"
-   },
-   {
-    "anchor": "muslim-2721a",
-    "needs": "Hidayah, rezeki",
-    "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
-    "latin": "Allahumma innii as'alukal-hudaa wat-tuqaa wal-'afaafa wal-ghinaa",
-    "meaning": "Ya Allah, sungguh aku memohon kepada-Mu petunjuk, ketakwaan, sikap menjaga kehormatan, dan kekayaan jiwa.",
-    "source": "Sahih Muslim 2721a",
-    "citation": "Sahih Muslim 2721a"
-   },
-   {
-    "anchor": "muslim-1374b",
-    "needs": "Rezeki",
-    "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِي صَاعِنَا وَمُدِّنَا وَاجْعَلْ مَعَ الْبَرَكَةِ بَرَكَتَيْنِ",
-    "latin": "Allahumma baarik lanaa fii shaa'inaa wa muddinaa, waj'al ma'al-barakati barakatain",
-    "meaning": "Ya Allah, berkahilah kami pada sha' dan mudd kami, dan jadikanlah bersama satu keberkahan, dua keberkahan.",
-    "source": "Sahih Muslim 1374b",
-    "citation": "Sahih Muslim 1374b"
-   },
-   {
-    "anchor": "riyadhus-shalihin-1469",
-    "needs": "Ampunan, hidayah, yang sakit, rezeki",
-    "arabic": "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي، وَارْزُقْنِي",
-    "latin": "Allahummaghfir lii, warhamnii, wahdinii, wa 'aafinii, warzuqnii",
-    "meaning": "Ya Allah, ampunilah aku, rahmatilah aku, berilah aku petunjuk, berilah aku keselamatan, dan berilah aku rezeki.",
-    "source": "Riyadhus Shalihin 1469",
-    "citation": "Riyad as-Salihin 1469"
-   },
-   {
-    "anchor": "riyadhus-shalihin-1481",
-    "needs": "Perlindungan, fitnah, rezeki",
-    "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ فِتْنَةِ النَّارِ، وَعَذَابِ النَّارِ، وَمِنْ شَرِّ الْغِنَى وَالْفَقْرِ",
-    "latin": "Allahumma innii a'uudzu bika min fitnatin-naari, wa 'adzaabin-naari, wa min syarril-ghinaa wal-faqri",
-    "meaning": "Ya Allah, aku berlindung kepada-Mu dari fitnah neraka, azab neraka, dan dari keburukan kekayaan dan kemiskinan.",
-    "source": "Riyadhus Shalihin 1481",
-    "citation": "Riyad as-Salihin 1481"
-   },
-   {
-    "anchor": "muslim-2042a",
-    "needs": "Rezeki",
-    "arabic": "اللَّهُمَّ بَارِكْ لَهُمْ فِي مَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
-    "latin": "Allahumma baarik lahum fii maa razaqtahum, waghfir lahum warhamhum",
-    "meaning": "Ya Allah, berkahilah mereka pada apa yang Engkau rezekikan kepada mereka, ampunilah mereka, dan rahmatilah mereka.",
-    "source": "Sahih Muslim 2042a",
-    "citation": "Sahih Muslim 2042a"
-   },
-   {
-    "anchor": "muslim-1373b",
-    "needs": "Rezeki",
-    "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِي مَدِينَتِنَا وَفِي ثِمَارِنَا وَفِي مُدِّنَا وَفِي صَاعِنَا بَرَكَةً مَعَ بَرَكَةٍ",
-    "latin": "Allahumma baarik lanaa fii madiinatinaa, wa fii tsimaarinaa, wa fii muddinaa, wa fii shaa'inaa, barakatan ma'a barakah",
-    "meaning": "Ya Allah, berkahilah kami di Madinah kami, di buah-buahan kami, di mudd kami, dan di sha' kami, keberkahan demi keberkahan.",
-    "source": "Sahih Muslim 1373b",
-    "citation": "Sahih Muslim 1373b"
-   },
-   {
-    "anchor": "riyadhus-shalihin-1486",
-    "needs": "Rezeki, hutang",
-    "arabic": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
-    "latin": "Allahummakfinii bihalaalika 'an haraamika, wa aghninii bifadhlika 'amman siwaak",
-    "meaning": "Ya Allah, cukupkanlah aku dengan yang halal sehingga aku terhindar dari yang haram, dan cukupkanlah aku dengan karunia-Mu sehingga aku tidak butuh kepada selain-Mu.",
-    "source": "Riyadhus Shalihin 1486",
-    "citation": "Riyad as-Salihin 1486"
-   },
-   {
-    "anchor": "riyadhus-shalihin-1416",
-    "needs": "Rezeki",
-    "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ‏.‏ اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
-    "latin": "Laa ilaaha illallah, wahdahu laa syariika lah, lahul-mulku wa lahul-hamdu, wa huwa 'alaa kulli syai'in qadiir. Allahumma laa maani'a limaa a'thaita, wa laa mu'thiya limaa mana'ta, wa laa yanfa'u dzal-jaddi minkal-jadd",
-    "meaning": "Tidak ada tuhan yang berhak disembah selain Allah, Yang Maha Esa, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan bagi-Nya segala puji, dan Dia Maha Kuasa atas segala sesuatu. Ya Allah, tidak ada yang dapat mencegah apa yang Engkau berikan, dan tidak ada yang dapat memberi apa yang Engkau cegah, dan tidak berguna kekayaan seseorang di hadapan-Mu.",
-    "source": "Riyadhus Shalihin 1416",
-    "citation": "Riyad as-Salihin 1416"
-   },
-   {
-    "anchor": "riyadhus-shalihin-1782",
-    "needs": "Rezeki",
-    "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
-    "latin": "Laa ilaaha illallaahu wahdahu laa syariika lahu, lahul-mulku wa lahul-hamdu wa huwa 'alaa kulli syai'in qadiir, Allahumma laa maani'a limaa a'thaita, wa laa mu'thiya limaa mana'ta, wa laa yanfa'u dzal-jaddi minkal-jadd",
-    "meaning": "Tidak ada tuhan yang berhak disembah selain Allah, Yang Maha Esa, tidak ada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya segala puji, dan Dia Mahakuasa atas segala sesuatu. Ya Allah, tidak ada yang dapat mencegah apa yang Engkau berikan, dan tidak ada yang dapat memberi apa yang Engkau cegah, dan kedudukan seseorang tidak bermanfaat baginya di hadapan-Mu.",
-    "source": "Riyadhus Shalihin 1782",
-    "citation": "Riyad as-Salihin 1782"
-   },
-   {
-    "anchor": "muslim-2713a",
-    "needs": "Hutang, rezeki, perlindungan",
-    "arabic": "اللَّهُمَّ رَبَّ السَّمَوَاتِ وَرَبَّ الأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ رَبَّنَا وَرَبَّ كُلِّ شَىْءٍ فَالِقَ الْحَبِّ وَالنَّوَى وَمُنْزِلَ التَّوْرَاةِ وَالإِنْجِيلِ وَالْفُرْقَانِ أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَىْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ اللَّهُمَّ أَنْتَ الأَوَّلُ فَلَيْسَ قَبْلَكَ شَىْءٌ وَأَنْتَ الآخِرُ فَلَيْسَ بَعْدَكَ شَىْءٌ وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَىْءٌ وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَىْءٌ اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ",
-    "latin": "Allahumma rabbas-samaawaati wa rabbal-ardhi wa rabbal-'arsyil-'azhiim, rabbanaa wa rabba kulli syai'in, faaliqal-habbi wan-nawaa, wa munzilat-tawraati wal-injiili wal-furqaan, a'uudzu bika min syarri kulli syai'in, anta aakhidzun binaashiyatih. Allahumma antal-awwalu falaisa qablaka syai'un, wa antal-aakhiru falaisa ba'daka syai'un, wa antazh-zhaahiru falaisa fawqaka syai'un, wa antal-baathinu falaisa duunaka syai'un, iqdhi 'annaad-daina wa aghninaa minal-faqr",
-    "meaning": "Ya Allah, Rabb langit dan Rabb bumi, Rabb Arsy yang agung, Rabb kami dan Rabb segala sesuatu, yang membelah biji dan inti buah, yang menurunkan Taurat, Injil, dan Furqan; aku berlindung kepada-Mu dari keburukan segala sesuatu yang ubun-ubunnya ada di tangan-Mu. Ya Allah, Engkaulah Al-Awwal, tidak ada sesuatu pun sebelum-Mu; Engkaulah Al-Akhir, tidak ada sesuatu pun setelah-Mu; Engkaulah Azh-Zhahir, tidak ada sesuatu pun di atas-Mu; Engkaulah Al-Bathin, tidak ada sesuatu pun lebih dekat selain-Mu. Lunasilah utang kami dan cukupkanlah kami dari kefakiran.",
-    "source": "Sahih Muslim 2713a",
-    "citation": "Sahih Muslim 2713a"
-   }
-  ]
- }
+    "url": "https://dakwah-lens.id/id/doa/rezeki",
+    "duas": [
+      {
+        "anchor": "muslim-2697c",
+        "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَعَافِنِي وَارْزُقْنِي",
+        "latin": "Allahummaghfir lii warhamnii wa'aafinii warzuqnii",
+        "meaning": "Ya Allah, ampunilah aku, sayangilah aku, berilah aku afiat, dan berilah aku rezeki.",
+        "source": "Sahih Muslim 2697c",
+        "citation": "Sahih Muslim 2697c"
+      },
+      {
+        "anchor": "muslim-2696-2",
+        "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي",
+        "latin": "Allahummaghfir lii warhamnii wahdinii warzuqnii.",
+        "meaning": "Ya Allah, ampunilah aku, sayangilah aku, berilah aku petunjuk, dan berilah aku rezeki.",
+        "source": "Sahih Muslim 2696",
+        "citation": "Sahih Muslim 2696"
+      },
+      {
+        "anchor": "riyadhus-shalihin-1414-2",
+        "arabic": "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَارْزُقْنِي",
+        "latin": "Allahummaghfir lii, warhamnii, wahdinii, warzuqnii",
+        "meaning": "Ya Allah, ampunilah aku, rahmatilah aku, berilah aku petunjuk, dan berilah aku rezeki.",
+        "source": "Riyadhus Shalihin 1414",
+        "citation": "Riyad as-Salihin 1414"
+      },
+      {
+        "anchor": "bulughul-maram-347-2",
+        "arabic": "اللَّهُمَّ ارْحَمْنِي وَارْزُقْنِي ، وَعَافِنِي ، وَاهْدِنِي",
+        "latin": "Allahummarhamnii, warzuqnii, wa 'aafinii, wahdinii",
+        "meaning": "Ya Allah, rahmatilah aku, berilah aku rezeki, berilah aku kesehatan, dan berilah aku petunjuk.",
+        "source": "Bulughul Maram 347",
+        "citation": "Bulugh al-Maram 347"
+      },
+      {
+        "anchor": "muslim-2697b",
+        "arabic": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي",
+        "latin": "Allahummaghfir lii warhamnii wahdinii wa'aafinii warzuqnii",
+        "meaning": "Ya Allah, ampunilah aku, sayangilah aku, berilah aku petunjuk, berilah aku afiat, dan berilah aku rezeki.",
+        "source": "Sahih Muslim 2697b",
+        "citation": "Sahih Muslim 2697b"
+      },
+      {
+        "anchor": "riyadhus-shalihin-1469",
+        "arabic": "اللَّهُمَّ اغْفِرْ لِي، وَارْحَمْنِي، وَاهْدِنِي، وَعَافِنِي، وَارْزُقْنِي",
+        "latin": "Allahummaghfir lii, warhamnii, wahdinii, wa 'aafinii, warzuqnii",
+        "meaning": "Ya Allah, ampunilah aku, rahmatilah aku, berilah aku petunjuk, berilah aku keselamatan, dan berilah aku rezeki.",
+        "source": "Riyadhus Shalihin 1469",
+        "citation": "Riyad as-Salihin 1469"
+      },
+      {
+        "anchor": "riyadhus-shalihin-1486",
+        "arabic": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+        "latin": "Allahummakfinii bihalaalika 'an haraamika, wa aghninii bifadhlika 'amman siwaak",
+        "meaning": "Ya Allah, cukupkanlah aku dengan yang halal sehingga aku terhindar dari yang haram, dan cukupkanlah aku dengan karunia-Mu sehingga aku tidak butuh kepada selain-Mu.",
+        "source": "Riyadhus Shalihin 1486",
+        "citation": "Riyad as-Salihin 1486"
+      },
+      {
+        "anchor": "riyadhus-shalihin-1867",
+        "arabic": "اللَّهُمَّ بَارِكْ لَهُمْ فِي اللَّحْمِ وَالْمَاءِ",
+        "latin": "Allahumma baarik lahum fil-lahmi wal-maa'",
+        "meaning": "Ya Allah, berkahilah untuk mereka daging dan air ini.",
+        "source": "Riyadhus Shalihin 1867",
+        "citation": "Riyad as-Salihin 1867"
+      },
+      {
+        "anchor": "muslim-660a",
+        "arabic": "اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ وَبَارِكْ لَهُ فِيهِ",
+        "latin": "Allahumma aktsir maalahu wa waladahu wa baarik lahu fiih",
+        "meaning": "Ya Allah, perbanyaklah hartanya dan anaknya, dan berkahilah ia padanya.",
+        "source": "Sahih Muslim 660a",
+        "citation": "Sahih Muslim 660a"
+      },
+      {
+        "anchor": "muslim-1010",
+        "arabic": "اللَّهُمَّ أَعْطِ مُنْفِقًا خَلَفًا",
+        "latin": "Allahumma a'thi munfiqan khalafan",
+        "meaning": "Ya Allah, berikanlah kepada orang yang berinfak, ganti (atas apa yang telah ia infakkan).",
+        "source": "Sahih Muslim 1010",
+        "citation": "Sahih Muslim 1010"
+      },
+      {
+        "anchor": "muslim-2055a",
+        "arabic": "اللَّهُمَّ أَطْعِمْ مَنْ أَطْعَمَنِي وَأَسْقِ مَنْ أَسْقَانِي",
+        "latin": "Allahumma ath'im man ath'amanii wa asqi man asqaanii",
+        "meaning": "Ya Allah, berilah makan orang yang memberiku makan, dan berilah minum orang yang memberiku minum.",
+        "source": "Sahih Muslim 2055a",
+        "citation": "Sahih Muslim 2055a"
+      },
+      {
+        "anchor": "riyadhus-shalihin-1468",
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى، وَالتُّقَى، وَالْعَفَافَ، وَالْغِنَى",
+        "latin": "Allahumma innii as'alukal-hudaa, wat-tuqaa, wal-'afaafa, wal-ghinaa",
+        "meaning": "Ya Allah, sesungguhnya aku memohon kepada-Mu petunjuk, ketakwaan, kesucian diri, dan kecukupan jiwa.",
+        "source": "Riyadhus Shalihin 1468",
+        "citation": "Riyad as-Salihin 1468"
+      },
+      {
+        "anchor": "bukhari-6380",
+        "arabic": "اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ، وَبَارِكْ لَهُ فِيمَا أَعْطَيْتَهُ",
+        "latin": "Allahumma aktsir maalahu wa waladahu, wa baarik lahu fiimaa a'thaitahu",
+        "meaning": "Ya Allah, perbanyaklah hartanya dan anaknya, serta berkahilah apa yang telah Engkau berikan kepadanya.",
+        "source": "Sahih al-Bukhari 6380",
+        "citation": "Sahih al-Bukhari 6380"
+      },
+      {
+        "anchor": "muslim-2721a",
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى",
+        "latin": "Allahumma innii as'alukal-hudaa wat-tuqaa wal-'afaafa wal-ghinaa",
+        "meaning": "Ya Allah, sungguh aku memohon kepada-Mu petunjuk, ketakwaan, sikap menjaga kehormatan, dan kekayaan jiwa.",
+        "source": "Sahih Muslim 2721a",
+        "citation": "Sahih Muslim 2721a"
+      },
+      {
+        "anchor": "muslim-1374b",
+        "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِي صَاعِنَا وَمُدِّنَا وَاجْعَلْ مَعَ الْبَرَكَةِ بَرَكَتَيْنِ",
+        "latin": "Allahumma baarik lanaa fii shaa'inaa wa muddinaa, waj'al ma'al-barakati barakatain",
+        "meaning": "Ya Allah, berkahilah kami pada sha' dan mudd kami, dan jadikanlah bersama satu keberkahan, dua keberkahan.",
+        "source": "Sahih Muslim 1374b",
+        "citation": "Sahih Muslim 1374b"
+      },
+      {
+        "anchor": "riyadhus-shalihin-1481",
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ فِتْنَةِ النَّارِ، وَعَذَابِ النَّارِ، وَمِنْ شَرِّ الْغِنَى وَالْفَقْرِ",
+        "latin": "Allahumma innii a'uudzu bika min fitnatin-naari, wa 'adzaabin-naari, wa min syarril-ghinaa wal-faqri",
+        "meaning": "Ya Allah, aku berlindung kepada-Mu dari fitnah neraka, azab neraka, dan dari keburukan kekayaan dan kemiskinan.",
+        "source": "Riyadhus Shalihin 1481",
+        "citation": "Riyad as-Salihin 1481"
+      },
+      {
+        "anchor": "muslim-2042a",
+        "arabic": "اللَّهُمَّ بَارِكْ لَهُمْ فِي مَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ",
+        "latin": "Allahumma baarik lahum fii maa razaqtahum, waghfir lahum warhamhum",
+        "meaning": "Ya Allah, berkahilah mereka pada apa yang Engkau rezekikan kepada mereka, ampunilah mereka, dan rahmatilah mereka.",
+        "source": "Sahih Muslim 2042a",
+        "citation": "Sahih Muslim 2042a"
+      },
+      {
+        "anchor": "muslim-1373b",
+        "arabic": "اللَّهُمَّ بَارِكْ لَنَا فِي مَدِينَتِنَا وَفِي ثِمَارِنَا وَفِي مُدِّنَا وَفِي صَاعِنَا بَرَكَةً مَعَ بَرَكَةٍ",
+        "latin": "Allahumma baarik lanaa fii madiinatinaa, wa fii tsimaarinaa, wa fii muddinaa, wa fii shaa'inaa, barakatan ma'a barakah",
+        "meaning": "Ya Allah, berkahilah kami di Madinah kami, di buah-buahan kami, di mudd kami, dan di sha' kami, keberkahan demi keberkahan.",
+        "source": "Sahih Muslim 1373b",
+        "citation": "Sahih Muslim 1373b"
+      },
+      {
+        "anchor": "riyadhus-shalihin-1416",
+        "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ‏.‏ اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+        "latin": "Laa ilaaha illallah, wahdahu laa syariika lah, lahul-mulku wa lahul-hamdu, wa huwa 'alaa kulli syai'in qadiir. Allahumma laa maani'a limaa a'thaita, wa laa mu'thiya limaa mana'ta, wa laa yanfa'u dzal-jaddi minkal-jadd",
+        "meaning": "Tidak ada tuhan yang berhak disembah selain Allah, Yang Maha Esa, tidak ada sekutu bagi-Nya. Milik-Nya kerajaan dan bagi-Nya segala puji, dan Dia Maha Kuasa atas segala sesuatu. Ya Allah, tidak ada yang dapat mencegah apa yang Engkau berikan, dan tidak ada yang dapat memberi apa yang Engkau cegah, dan tidak berguna kekayaan seseorang di hadapan-Mu.",
+        "source": "Riyadhus Shalihin 1416",
+        "citation": "Riyad as-Salihin 1416"
+      },
+      {
+        "anchor": "riyadhus-shalihin-1782",
+        "arabic": "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+        "latin": "Laa ilaaha illallaahu wahdahu laa syariika lahu, lahul-mulku wa lahul-hamdu wa huwa 'alaa kulli syai'in qadiir, Allahumma laa maani'a limaa a'thaita, wa laa mu'thiya limaa mana'ta, wa laa yanfa'u dzal-jaddi minkal-jadd",
+        "meaning": "Tidak ada tuhan yang berhak disembah selain Allah, Yang Maha Esa, tidak ada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya segala puji, dan Dia Mahakuasa atas segala sesuatu. Ya Allah, tidak ada yang dapat mencegah apa yang Engkau berikan, dan tidak ada yang dapat memberi apa yang Engkau cegah, dan kedudukan seseorang tidak bermanfaat baginya di hadapan-Mu.",
+        "source": "Riyadhus Shalihin 1782",
+        "citation": "Riyad as-Salihin 1782"
+      },
+      {
+        "anchor": "muslim-2713a",
+        "arabic": "اللَّهُمَّ رَبَّ السَّمَوَاتِ وَرَبَّ الأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ رَبَّنَا وَرَبَّ كُلِّ شَىْءٍ فَالِقَ الْحَبِّ وَالنَّوَى وَمُنْزِلَ التَّوْرَاةِ وَالإِنْجِيلِ وَالْفُرْقَانِ أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَىْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ اللَّهُمَّ أَنْتَ الأَوَّلُ فَلَيْسَ قَبْلَكَ شَىْءٌ وَأَنْتَ الآخِرُ فَلَيْسَ بَعْدَكَ شَىْءٌ وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَىْءٌ وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَىْءٌ اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ",
+        "latin": "Allahumma rabbas-samaawaati wa rabbal-ardhi wa rabbal-'arsyil-'azhiim, rabbanaa wa rabba kulli syai'in, faaliqal-habbi wan-nawaa, wa munzilat-tawraati wal-injiili wal-furqaan, a'uudzu bika min syarri kulli syai'in, anta aakhidzun binaashiyatih. Allahumma antal-awwalu falaisa qablaka syai'un, wa antal-aakhiru falaisa ba'daka syai'un, wa antazh-zhaahiru falaisa fawqaka syai'un, wa antal-baathinu falaisa duunaka syai'un, iqdhi 'annaad-daina wa aghninaa minal-faqr",
+        "meaning": "Ya Allah, Rabb langit dan Rabb bumi, Rabb Arsy yang agung, Rabb kami dan Rabb segala sesuatu, yang membelah biji dan inti buah, yang menurunkan Taurat, Injil, dan Furqan; aku berlindung kepada-Mu dari keburukan segala sesuatu yang ubun-ubunnya ada di tangan-Mu. Ya Allah, Engkaulah Al-Awwal, tidak ada sesuatu pun sebelum-Mu; Engkaulah Al-Akhir, tidak ada sesuatu pun setelah-Mu; Engkaulah Azh-Zhahir, tidak ada sesuatu pun di atas-Mu; Engkaulah Al-Bathin, tidak ada sesuatu pun lebih dekat selain-Mu. Lunasilah utang kami dan cukupkanlah kami dari kefakiran.",
+        "source": "Sahih Muslim 2713a",
+        "citation": "Sahih Muslim 2713a"
+      }
+    ]
+  }
 }
