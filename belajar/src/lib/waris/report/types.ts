@@ -47,12 +47,12 @@ export interface TableView {
   asal: string;
   aul?: { dari: string; menjadi: string };
   radd?: { dari: string; menjadi: string };
-  /** Shown only in Catatan metode (the "6 → 2" ikhtisar M1 flagged reads oddly as a table base). */
   tashih?: { dari: string; menjadi: string };
+  /** Shown only in Catatan metode (the "6 → 2" ikhtisar M1 flagged reads oddly as a table base). */
   ikhtisar?: { dari: string; menjadi: string };
   /** The table the Ringkasan's units are counted in: the 'aul or radd total, else the asal masalah. */
   dasar: string;
-  /** One-line caption: "Asal masalah 24, naik menjadi 27 karena 'aul". */
+  /** One-line caption: "Asal masalah 24, naik menjadi 27 karena 'aul", "Asal masalah 8, menjadi 24 setelah tashih". */
   caption: Msg;
 }
 

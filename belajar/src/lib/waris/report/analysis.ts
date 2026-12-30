@@ -9,8 +9,8 @@
  *  - any reported killing or KHI 173 bar routes to the E-BUNUH class (plan D4 change 1): no
  *    numbers in either column, no print, no text summary, no link (plan §9.4).
  *  - display decision for the integer table: the classical asal masalah (with its 'aul / radd
- *    total) is the table base; tashih and ikhtisar ("6 → 2", flagged in M1) appear only in
- *    Catatan metode.
+ *    total) is the table base, and its line names the number after tashih; ikhtisar ("6 → 2",
+ *    flagged in M1) appears only in Catatan metode.
  */
 import { eq, frac, mul, sum, ZERO, type Frac } from "../frac";
 import { fraction, percent, rupiah } from "../format";
@@ -237,11 +237,18 @@ function tableOf(h: Hasil, ilustrasi: boolean): TableView | null {
   const ikhtisar = facts("ikhtisar");
   const asal = h.base.toString();
   const dasar = radd?.menjadi ?? aul?.menjadi ?? asal;
+  // With tashih the line names its number too: shares such as 7/24 can't be counted in eighths.
   const caption = aul
-    ? msg("laporan.ringkasan.asal_masalah_aul", { asal, menjadi: aul.menjadi })
+    ? tashih
+      ? msg("laporan.ringkasan.asal_masalah_aul_tashih", { asal, menjadi: aul.menjadi, tashih: tashih.menjadi })
+      : msg("laporan.ringkasan.asal_masalah_aul", { asal, menjadi: aul.menjadi })
     : radd && radd.menjadi !== asal
-      ? msg("laporan.ringkasan.asal_masalah_radd", { asal, menjadi: radd.menjadi })
-      : msg("laporan.ringkasan.asal_masalah", { asal });
+      ? tashih
+        ? msg("laporan.ringkasan.asal_masalah_radd_tashih", { asal, menjadi: radd.menjadi, tashih: tashih.menjadi })
+        : msg("laporan.ringkasan.asal_masalah_radd", { asal, menjadi: radd.menjadi })
+      : tashih
+        ? msg("laporan.ringkasan.asal_masalah_tashih", { asal, tashih: tashih.menjadi })
+        : msg("laporan.ringkasan.asal_masalah", { asal });
   return {
     t: "tabel",
     asal,

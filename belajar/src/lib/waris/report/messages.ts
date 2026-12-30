@@ -77,6 +77,9 @@ export const REPORT_MESSAGES = {
   "laporan.ringkasan.asal_masalah": "Asal masalah {asal}",
   "laporan.ringkasan.asal_masalah_aul": "Asal masalah {asal}, naik menjadi {menjadi} karena 'aul",
   "laporan.ringkasan.asal_masalah_radd": "Asal masalah {asal}; setelah radd dihitung dari {menjadi}",
+  "laporan.ringkasan.asal_masalah_tashih": "Asal masalah {asal}, menjadi {tashih} setelah tashih",
+  "laporan.ringkasan.asal_masalah_aul_tashih": "Asal masalah {asal}, naik menjadi {menjadi} karena 'aul, lalu {tashih} setelah tashih",
+  "laporan.ringkasan.asal_masalah_radd_tashih": "Asal masalah {asal}; setelah radd dihitung dari {menjadi}, lalu {tashih} setelah tashih",
   "laporan.ringkasan.bergantung":
     "Pembagian ini bergantung pada jawaban «Tidak tahu» tentang {hal}. Kemungkinan-kemungkinannya ditampilkan berdampingan.",
   "laporan.ringkasan.bergantung_iddah":
