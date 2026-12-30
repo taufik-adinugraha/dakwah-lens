@@ -72,6 +72,10 @@ html[data-halaman="belajar"][data-ruang]:not(.siap) body {
   main :is(.kecil, .tombol, .taut) {
     font-size: calc(16px * var(--hb));
   }
+  /* the light round the book is wider than a phone */
+  #awal {
+    overflow-x: clip;
+  }
   .tiga-benda {
     --s: min(330px, 38svh);
     --cy: calc(84px + var(--s) * 0.5 + 7.5svh);
