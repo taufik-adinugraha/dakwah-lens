@@ -395,6 +395,12 @@
     margin-left: -1.2px;
     background: linear-gradient(#ffe9b400, #ffe3a0 30%);
   }
+  /* a wide screen has the names of the five parts up there: the cord begins below them */
+  @media (min-width: 760px) {
+    i {
+      background: linear-gradient(#ffe9b400 62px, #ffe3a0 104px);
+    }
+  }
   img {
     display: block;
     width: 100%;
