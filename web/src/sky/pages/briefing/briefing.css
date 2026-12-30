@@ -492,7 +492,7 @@
   #topik {
     margin: clamp(66px, 13svh, 120px) auto 26px;
   }
-  .topik6 + p {
+  #g-topik + p:not(:has(a)) {
     margin-top: 30px;
     text-align: center;
   }
