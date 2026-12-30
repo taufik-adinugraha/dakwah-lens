@@ -63,6 +63,10 @@ describe("radarData", () => {
     expect(data.outside).toBe(30);
   });
 
+  it("says from which day to which its seven days go, in Jakarta", () => {
+    expect(radarData(WEEK, new Date("2026-12-29T18:00:00Z"))).toMatchObject({ from: "2026-12-23", to: "2026-12-30" });
+  });
+
   it("gives a topic its days, sources and tone per platform", () => {
     const [a] = radarData(WEEK).topics;
     expect(a).toMatchObject({

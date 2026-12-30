@@ -340,7 +340,7 @@ export function RadarSourceView(props: SourceData) {
             rising: t("videos_rising"),
             watched: t("videos_watched"),
             videosHint: t("videos_hint"),
-            match: r("match", { percent: "#" }),
+            match: t("match", { percent: "#" }),
             toneOf: Object.fromEntries(TONES.map((key) => [key, t("tone_of", { tone: r(key).toLowerCase() })])),
             none: Object.fromEntries(TONES.map((key) => [key, t("stories_none", { tone: r(key).toLowerCase() })])),
           },

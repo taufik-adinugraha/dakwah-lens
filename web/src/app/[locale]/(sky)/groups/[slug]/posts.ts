@@ -9,8 +9,11 @@ import { TONES } from "@/sky/pages/radar-source/tone-lines";
 
 /* What the page of a theme and its button "Muat lebih banyak" (actions.ts) read, once for both. */
 
-/** The page looks back this far. */
+/** The page looks back this far for the last day with posts. What it shows are the seven days up to that one (topicData). */
 export const LAST_14_DAYS = sql`posted_at >= now() - interval '14 days'`;
+
+/** Jakarta's day of a post, "2026-12-29". */
+export const DAY = sql<string>`to_char(posted_at AT TIME ZONE 'Asia/Jakarta', 'YYYY-MM-DD')`;
 
 /** How many posts come at once. */
 export const PAGE_SIZE = 25;
@@ -44,10 +47,11 @@ export function scopeOf(group: string, topicIds: string[], topic: string | null)
   return branches.length > 1 ? or(...branches)! : branches[0];
 }
 
-/** The newest posts of a scope, one page of them. One more than asked for is read, to know whether there are others. */
+/** The newest posts of a scope since a day in Jakarta, one page of them. One more than asked for is read, to know whether
+ *  there are others. */
 export async function readPosts(
   scope: SQL,
-  { tone, offset, limit, locale }: { tone: Post["tone"]; offset: number; limit: number; locale: string },
+  { since, tone, offset, limit, locale }: { since: string; tone: Post["tone"]; offset: number; limit: number; locale: string },
 ): Promise<{ posts: Post[]; more: boolean }> {
   const rows = await db
     .select({
@@ -60,7 +64,15 @@ export async function readPosts(
       sentimentLabel: schema.socialPosts.sentimentLabel,
     })
     .from(schema.socialPosts)
-    .where(and(scope, tone ? eq(schema.socialPosts.sentimentLabel, tone) : undefined, LAST_14_DAYS))
+    .where(
+      and(
+        scope,
+        tone ? eq(schema.socialPosts.sentimentLabel, tone) : undefined,
+        LAST_14_DAYS,
+        sql`posted_at >= ${`${since} 00:00`}::timestamp AT TIME ZONE 'Asia/Jakarta'`,
+        sql`posted_at <= now()`,
+      ),
+    )
     .orderBy(desc(schema.socialPosts.postedAt))
     .limit(limit + 1)
     .offset(offset);

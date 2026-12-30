@@ -201,12 +201,14 @@ export function TopicView(props: TopicData & { posts: Post[]; more: boolean }) {
         <Posts
           slug={slug}
           topic={chosen?.id ?? null}
+          since={days[0] ?? ""}
           locale={locale}
           posts={posts}
           more={more}
           words={{
             none: t("empty"),
             noneOf: toneOf((tone) => t("posts_none_tone", { tone })),
+            tone: toneOf((tone) => tone),
             toneOf: toneOf((tone) => s("tone_of", { tone })),
             more: t("posts_more"),
             loading: t("posts_loading"),

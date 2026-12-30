@@ -5,7 +5,8 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { loadGroupPosts } from "@/app/[locale]/(sky)/groups/[slug]/actions";
 
 import type { ToneName } from "../radar/data";
-import { TONE_LINES } from "../radar-source/tone-lines";
+import { TONES } from "../radar-source/tone-lines";
+import { ToneSign } from "../radar-source/ToneSign";
 import type { Post } from "./data";
 
 /** What script.js tells the list when somebody taps a tone in the graph above it. */
@@ -15,6 +16,7 @@ type Words = {
   none: string;
   noneOf: Record<ToneName, string>;
   toneOf: Record<ToneName, string>;
+  tone: Record<ToneName, string>;
   more: string;
   loading: string;
   end: string;
@@ -25,12 +27,15 @@ type Words = {
 export function Posts({
   slug,
   topic,
+  since,
   locale,
   words,
   ...first
 }: {
   slug: string;
   topic: string | null;
+  /** The first day of the page; the list ends there. */
+  since: string;
   locale: string;
   posts: Post[];
   more: boolean;
@@ -49,7 +54,7 @@ export function Posts({
     setFailed(null);
     startTransition(async () => {
       try {
-        const answer = await loadGroupPosts({ groupSlug: slug, topicId: topic, tone: next, offset, locale });
+        const answer = await loadGroupPosts({ groupSlug: slug, topicId: topic, since, tone: next, offset, locale });
         if (mine !== asked.current) return;
         // No answer at all is a failure too. Reading its posts while React draws would take the whole page down.
         if (!answer?.posts) throw new Error("no posts");
@@ -87,6 +92,15 @@ export function Posts({
         {failed === "choice" ? words.failed : ""}
       </p>
       <div className={busy ? "koran-l sibuk" : "koran-l"} id="koran" ref={sheet} aria-busy={busy}>
+        {posts.length > 0 && (
+          <p className="kunci-n" aria-hidden="true">
+            {TONES.map((key) => (
+              <span key={key}>
+                <ToneSign tone={key} /> {words.tone[key]}
+              </span>
+            ))}
+          </p>
+        )}
         {days.map(({ day, posts }) => (
           <section key={posts[0].id}>
             {day && <h3>{day}</h3>}
@@ -121,11 +135,7 @@ function Item({ post: { title, author, url, platform, tone }, words }: { post: P
     <>
       <span>{title}</span>
       <small>
-        {tone && (
-          <svg className={`n-${tone}`} viewBox="0 0 21 14" aria-hidden="true">
-            <path d={TONE_LINES[tone]} />
-          </svg>
-        )}
+        {tone && <ToneSign tone={tone} />}
         {platform === "youtube" && (
           <svg className="yt" viewBox="0 0 19 13.8" role="img" aria-label="YouTube">
             <path d={YOUTUBE} />

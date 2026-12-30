@@ -26,7 +26,7 @@ const sum = (numbers: readonly number[]) => numbers.reduce((a, b) => a + b, 0);
 const share = (part: number, most: number) => ({ "--p": (part / Math.max(1, most)).toFixed(4) }) as CSSProperties;
 
 export function RadarView(props: RadarData) {
-  const { platforms, paused, total, unlabelled, topics, days, themes, outside } = props;
+  const { platforms, paused, total, from, to, unlabelled, topics, days, themes, outside } = props;
   const t = useTranslations("Radar");
   const locale = useLocale();
   const n = (value: number) => value.toLocaleString(locale);
@@ -40,6 +40,12 @@ export function RadarView(props: RadarData) {
       ...(style === "short" ? { weekday: "short", day: "numeric", month: "short" } : { day: "numeric", month: "long" }),
       timeZone: "UTC",
     });
+
+  /** "23–30 Desember", never broken over two lines */
+  const week = new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", timeZone: "UTC" })
+    .formatRange(new Date(from), new Date(to))
+    .replace(/\s/g, "\u00a0")
+    .replace("–", "\u2060–\u2060");
 
   const tones = [t("positive"), t("neutral"), t("negative")];
   const tone = [0, 1, 2].map((i) => sum(platforms.map((p) => p.tone[i])));
@@ -74,7 +80,7 @@ export function RadarView(props: RadarData) {
         </h1>
         <p className="dari" id="dari">
           {total > 0
-            ? t.rich("total", { count: n(total), unit, b: (words) => <b>{words}</b> })
+            ? t.rich("total", { count: n(total), unit, days: week, b: (words) => <b>{words}</b> })
             : t("empty")}
         </p>
         {total > 0 && topics.length === 0 && <p className="dari">{t("no_topics")}</p>}
@@ -287,6 +293,7 @@ export function RadarView(props: RadarData) {
         <h2 className="gelar tepi" id="h-tema">
           {t("themes_title")}
         </h2>
+        <p className="luar tepi">{t("themes_about")}</p>
         <div id="s-tema" />
         <div className="baris-t" id="b-tema">
           <canvas aria-hidden="true" />

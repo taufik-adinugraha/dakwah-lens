@@ -3,7 +3,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { SkyLink } from "@/sky/SkyLink";
 
 import type { SourceData, Story } from "./data";
-import { TONE_LINES, TONES } from "./tone-lines";
+import { TONES } from "./tone-lines";
+import { ToneSign } from "./ToneSign";
 
 /** The four closest stand larger, as on the front page of a newspaper. */
 const LEAD = 4;
@@ -42,6 +43,8 @@ export function Stories(props: SourceData) {
             data-n={tone ?? ""}
             aria-current={tone === toneFilter ? "true" : undefined}
           >
+            {/* the key to the signs in the list below */}
+            {tone && <ToneSign tone={tone} />}
             {tone ? r(tone) : t("tone_all")} <small>{n(tone ? storyCounts[tone] : storyCounts.all)}</small>
           </SkyLink>
         ))}
@@ -83,13 +86,9 @@ function Item({ story }: { story: Story }) {
     <>
       <span>{story.title}</span>
       <small>
-        {story.tone && (
-          <svg className={`n-${story.tone}`} viewBox="0 0 21 14" aria-hidden="true">
-            <path d={TONE_LINES[story.tone]} />
-          </svg>
-        )}
+        {story.tone && <ToneSign tone={story.tone} />}
         <span>
-          {[story.author, story.theme, story.match !== null && r("match", { percent: story.match })].filter(Boolean).join(" · ")}
+          {[story.author, story.theme, story.match !== null && t("match", { percent: story.match })].filter(Boolean).join(" · ")}
         </span>
         {story.tone && <span className="sr">, {t("tone_of", { tone: r(story.tone).toLowerCase() })}</span>}
       </small>
