@@ -67,7 +67,9 @@ export function DoaTopicView({ topic, duas, topics, url }: DoaTopicProps) {
           {duas.map((d, i) => (
             <li key={d.anchor} className="doa-d" id={d.anchor}>
               <h2 className="untuk-d" data-tambahan="">
-                {i + 1}. {d.needs}
+                {/* the same words twice in a row say nothing about the second du'a: only its number, then */}
+                {i + 1}.{" "}
+                {d.needs === duas[i - 1]?.needs ? <span className="sr">{d.needs}</span> : d.needs}
               </h2>
               <ArabicText>{d.arabic}</ArabicText>
               {d.latin && <p className="latin">{d.latin}</p>}

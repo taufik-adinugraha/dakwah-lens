@@ -147,10 +147,15 @@ export function getTopic(slug: string): Topic | undefined {
 /** The du'a that stand on a topic page. A few have only tags without a page. */
 export const PUBLISHED: Dua[] = DUAS.filter((d) => TOPICS.some((t) => d.tags?.includes(t.slug)));
 
-/** Du'a carrying this tag, the short ones first: they are what people look for, and a long one hid all others. */
+/** Whoever opens "Doa Minta Rezeki" asks for himself: these words of a meaning come before a du'a for others. */
+const FOR_ONESELF: Partial<Record<string, RegExp>> = { rezeki: /berilah aku rezeki|cukupkanlah aku/i };
+
+/** Du'a carrying this tag, those that ask it for oneself first (FOR_ONESELF), and of each the short ones first: they
+ *  are what people look for, and a long one hid all others. */
 export function duasForTopic(slug: string): Dua[] {
+  const others = (d: Dua) => Number(!FOR_ONESELF[slug]?.test(d.translation_id));
   return DUAS.filter((d) => d.tags?.includes(slug)).sort(
-    (a, b) => (a.translation_id?.length ?? 0) - (b.translation_id?.length ?? 0),
+    (a, b) => others(a) - others(b) || (a.translation_id?.length ?? 0) - (b.translation_id?.length ?? 0),
   );
 }
 

@@ -80,12 +80,23 @@ describe("a topic page", () => {
     for (const { slug } of TOPICS) {
       const duas = duasForTopic(slug);
       const long = duas.map((d) => d.translation_id.length);
-      expect(long, slug).toEqual([...long].sort((a, b) => a - b));
+      if (slug !== "rezeki") expect(long, slug).toEqual([...long].sort((a, b) => a - b));
       const lines = [...topicPage(slug).matchAll(/<h2 class="untuk-d"[^>]*>(.*?)<\/h2>/g)].map((m) => textOf(m[1]));
       expect(lines).toEqual(duas.map((d, i) => `${i + 1}. ${needsOf(d)}`));
       for (const d of duas) expect(needsOf(d)).not.toBe("");
     }
+    const seen = topicPage("rezeki").replace(/<span class="sr">.*?<\/span>/g, "");
+    const heads = [...seen.matchAll(/<h2 class="untuk-d"[^>]*>(.*?)<\/h2>/g)].map((m) => textOf(m[1]).replace(/^\d+\. ?/, ""));
+    heads.forEach((head, i) => expect(head === "" || head !== heads[i - 1], `${i + 1}. ${head}`).toBe(true));
     expect(needsOf({ tags: ["ampunan", "keteguhan-iman", "rezeki"] })).toBe("Ampunan, rezeki");
+  });
+
+  it("opens Rezeki with a du'a that asks for it for oneself, and has those for others after them", () => {
+    const meanings = duasForTopic("rezeki").map((d) => d.translation_id);
+    const own = meanings.filter((m) => /berilah aku rezeki|cukupkanlah aku/i.test(m));
+    expect(own.length).toBeGreaterThan(5);
+    expect(meanings.slice(0, own.length)).toEqual(own);
+    expect(meanings.at(-1)).not.toMatch(/berilah aku rezeki/);
   });
 
   it("leads to every other topic", () => {
