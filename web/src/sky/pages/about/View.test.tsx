@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { closeTanwin } from "@/sky/arabic";
 import { messages, renderSky, textOf } from "@/sky/test/render";
 
 import { AboutView } from "./View";
@@ -8,7 +9,7 @@ const page = (donationsOpen: boolean) => renderSky(<AboutView donationsOpen={don
 
 describe("Tentang Kami", () => {
   it("says everything it has to say without a script", () => {
-    const text = textOf(page(false));
+    const text = closeTanwin(textOf(page(false)));
     // `page_title` and `hero_title`: the tab, and the picture under a shared link.
     const elsewhere = ["page_title", "hero_title", "cta_donate"];
     const missing = Object.entries(messages.About)
