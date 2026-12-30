@@ -124,7 +124,7 @@ describe("the stage", () => {
     expect(stage).toContain("useCaptionWindow(captionRef, ap.caption, state.activity, live);");
     // An exercise's prompt: two lines at one height, so that nothing it says moves the answers under it.
     expect(stage).toContain("h-[4em] min-h-[4em] [--caption-lines:2]");
-    expect(read("src/app/globals.css")).toContain("@custom-variant low (@media (orientation: landscape) and (max-height: 30rem));");
+    expect(read("src/app/globals.css")).toContain("@custom-variant low (@media (orientation: landscape) and (max-height: 36rem));");
   });
 
   it("finds every word of the ayah by its place, playable or not", () => {

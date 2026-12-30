@@ -1,8 +1,9 @@
 @import "tailwindcss";
 @import "./light.css";
 
-/* A phone on its side (844×390): room for two lines of caption, one row of controls and the words. */
-@custom-variant low (@media (orientation: landscape) and (max-height: 30rem));
+/* A phone on its side (844×390), and a laptop enlarged to 150 % (910×512): room for two lines of caption, one row of
+   controls and the words. */
+@custom-variant low (@media (orientation: landscape) and (max-height: 36rem));
 
 /* THE LOOK (owner 2026-12-29, "all approved"): one sky in four lights behind every page, the lesson on a
    white card in every light, one action colour, glossy buttons. The palette itself is light.css; here
