@@ -25,7 +25,7 @@ const plain = (words: string) => words.replace(/<[^>]+>/g, "");
 /** The pages of the site: the address, the name, what the page says about itself, and other words people use for it. */
 const PAGES: [string, string, string, string][] = [
   ["/briefings", Briefing.page_title, Briefing.page_description, "briefing materi ceramah topik tema"],
-  ["/khutbah-kultum", KhutbahKultum.heading, KhutbahKultum.meta_description, "naskah ceramah jumatan khatib arsip"],
+  ["/khutbah-kultum", KhutbahKultum.heading, KhutbahKultum.meta_description, "perpustakaan khutbah jumat kultum kajian kisah naskah ceramah jumatan khatib arsip"],
   ["/flyers/public", Flyers.page_title_public, Flyers.meta_description_public, "poster gambar status story ig instagram wa"],
   ["/media", plain(Media.title), Media.meta_description, "poster gambar"],
   ["/media/video", MediaVideo.meta_title, MediaVideo.meta_description, "youtube tiktok reels shorts film nonton"],

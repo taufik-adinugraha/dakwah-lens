@@ -18,7 +18,7 @@ import { isPausedPlatform } from "@/lib/ingest-status";
 import { extractMahasiswaContent } from "@/lib/flyer/content";
 import { occasionWeeks, weekRangeUtc, wibWeekOf } from "@/lib/week-filter";
 import { newestEdition } from "@/lib/briefing-edition";
-import { briefingListedSql, isBriefingListed } from "@/lib/briefing-listing";
+import { briefingListedSql, isBriefingListed, LIBRARY_LISTED_DAYS } from "@/lib/briefing-listing";
 
 /**
  * Strip word-count annotations the LLM echoes back from the prompt's
@@ -1051,7 +1051,7 @@ export async function getKhutbahKultumWeeks(): Promise<string[]> {
         to_char(date_trunc('week', generated_at AT TIME ZONE 'Asia/Jakarta'), 'YYYY-MM-DD') AS wk
       FROM briefings
       WHERE theme_group IN (${sqlList(BRIEFING_GROUPS)})
-        AND ${briefingListedSql()}
+        AND ${briefingListedSql(undefined, LIBRARY_LISTED_DAYS)}
       ORDER BY wk DESC
       LIMIT 260
     `) as unknown as Promise<Array<{ wk: string }>>,
@@ -1060,7 +1060,7 @@ export async function getKhutbahKultumWeeks(): Promise<string[]> {
       FROM briefings
       WHERE theme_group IN (${sqlList(KHUTBAH_KULTUM_OCCASION_GROUPS)})
         AND occasion_slug IS NOT NULL
-        AND ${briefingListedSql()}
+        AND ${briefingListedSql(undefined, LIBRARY_LISTED_DAYS)}
     `) as unknown as Promise<
       Array<{ generated_at: Date | string; event_date: string | null }>
     >,
@@ -1119,7 +1119,7 @@ export async function getKhutbahKultumBriefings(
       WHERE theme_group IN (${sqlList(BRIEFING_GROUPS)})
         AND generated_at >= ${startUtc.toISOString()}
         AND generated_at <  ${endUtc.toISOString()}
-        AND ${briefingListedSql()}
+        AND ${briefingListedSql(undefined, LIBRARY_LISTED_DAYS)}
       ORDER BY theme_group, generated_at DESC
     `) as unknown as Promise<KhutbahKultumRow[]>,
     db.execute(sql`
@@ -1129,7 +1129,7 @@ export async function getKhutbahKultumBriefings(
       FROM briefings
       WHERE theme_group IN (${sqlList(KHUTBAH_KULTUM_OCCASION_GROUPS)})
         AND occasion_slug IS NOT NULL
-        AND ${briefingListedSql()}
+        AND ${briefingListedSql(undefined, LIBRARY_LISTED_DAYS)}
       ORDER BY theme_group, occasion_slug, generated_at DESC
     `) as unknown as Promise<KhutbahKultumRow[]>,
   ]);

@@ -61,7 +61,7 @@ export function entriesOf(b: Briefing): SiteEntry[] {
       names,
       text: wordsOf(p.body),
       boost: 1.15,
-      thing: { group: "bahan", kind: p.kind, href: p.href, detail, ...(track && { quote: questionsOf(p.body) }) },
+      thing: { group: "bahan", kind: p.kind, href: p.href, detail, ...(track && { quote: questionsOf(p.body), question: p.opening ?? undefined }) },
     };
   });
   // Of the whole briefing only what the pieces don't say: its summary and the pattern of the week.

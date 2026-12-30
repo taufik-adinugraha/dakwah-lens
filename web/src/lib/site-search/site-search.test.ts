@@ -13,7 +13,7 @@ import { videoEntry } from "./static";
 // What visitors typed on the played visits of December 2026 stands below as they typed it.
 
 const database = (briefings = EDITION, hash = "1"): Source => ({
-  listed: async () => briefings.map((b) => ({ ...b, hash })),
+  listed: async () => briefings.map((b) => ({ ...b, hash, listed: true })),
   texts: async (ids) => new Map(briefings.filter(({ id }) => ids.includes(id)).map((b) => [b.id, b.summaryMd])),
   videos: async () => CURATED.map(videoEntry),
 });

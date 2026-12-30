@@ -5,6 +5,7 @@
  * here: that search needs a paid call for each question, so the page only offers it (`/kitab?q=`).
  */
 import { parseReference } from "@/lib/kitab-reference";
+import { Library } from "@/lib/library";
 import { cached } from "@/lib/stale-while-revalidate";
 
 import { beginning, Index, marked, type Pieces, type Read, readEntry, reason, type Result, Words } from "./engine";
@@ -70,6 +71,8 @@ export class SiteSearch {
     entries: readonly Read<Thing>[],
     words: Words,
     private readonly partial = false,
+    /** The library of all materials, from the same texts; none when they could not be read. */
+    readonly library: Library | null = null,
   ) {
     this.index = new Index(entries, words);
   }
@@ -139,7 +142,13 @@ function memory(): Memory {
   return (slots[SLOT] = { words, site: staticEntries().map((e) => readEntry(e, words)), briefings: new Map() });
 }
 
-export type Listed = Omit<Briefing, "summaryMd"> & { id: string; hash: string };
+export type Listed = Omit<Briefing, "summaryMd"> & {
+  id: string;
+  hash: string;
+  eventDate?: string | null;
+  /** The whole site lists it; without that only the library does. */
+  listed: boolean;
+};
 export type Source = {
   listed(): Promise<Listed[]>;
   texts(ids: string[]): Promise<Map<string, string>>;
@@ -165,19 +174,28 @@ export async function buildSearch(source: Source, kept: Memory = memory()): Prom
   for (const id of kept.briefings.keys()) if (!ids.has(id)) kept.briefings.delete(id);
   // Of two found equally well the newer comes first.
   const newest = [...listed].sort((a, b) => b.generatedAt.getTime() - a.generatedAt.getTime());
-  const entries = newest.flatMap(({ id }) => kept.briefings.get(id)?.entries ?? []);
+  const read = newest.map((edition) => ({ edition, entries: kept.briefings.get(edition.id)?.entries ?? [] }));
+  const entries = read.flatMap(({ edition, entries }) => (edition.listed ? entries : []));
   const videos = (await source.videos()).map((e) => readEntry(e, kept.words));
-  return new SiteSearch([...entries, ...videos, ...kept.site], kept.words);
+  return new SiteSearch([...entries, ...videos, ...kept.site], kept.words, false, new Library(read, kept.words));
 }
 
 const TTL_MS = 10 * 60_000;
 
-export async function getSiteSearch(): Promise<SiteSearch> {
+/** `now`: something new must be in it; whoever asks waits for it, but the database is asked once a minute at most. */
+export async function getSiteSearch({ now = false } = {}): Promise<SiteSearch> {
+  const age = now ? { ttlMs: 60_000, maxStaleMs: 60_000 } : { ttlMs: TTL_MS };
   try {
-    return await cached("site-search", async () => buildSearch(await import("./source").then((m) => m.database)), { ttlMs: TTL_MS });
+    return await cached("site-search", async () => buildSearch(await import("./source").then((m) => m.database)), age);
   } catch (err) {
     console.warn(`[search] without the briefings: ${err instanceof Error ? err.message : String(err)}`);
     const { site, words } = memory();
     return new SiteSearch(site, words, true);
   }
+}
+
+/** The library, with the texts of `week` in it: on the morning a new week comes out nobody waits ten minutes for it. */
+export async function getLibrary(week: string | null): Promise<Library | null> {
+  const { library } = await getSiteSearch();
+  return !library || !week || library.has(week) ? library : (await getSiteSearch({ now: true })).library;
 }

@@ -36,6 +36,8 @@ export type Thing = {
   arabic?: string;
   /** The text to quote from when the words were found in it, if that isn't `text`. */
   quote?: string;
+  /** Of an article about fiqh or tafsir: the first question it answers. */
+  question?: string;
   /** Its own name is a text: the meaning of a du'a. The title is then the part of it with the words. */
   named?: false;
 };

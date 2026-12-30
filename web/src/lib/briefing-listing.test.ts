@@ -8,6 +8,7 @@ import {
   BRIEFING_LISTED_DAYS,
   briefingListedSql,
   isBriefingListed,
+  LIBRARY_LISTED_DAYS,
 } from "./briefing-listing";
 import { routeFile } from "@/test/route-file";
 
@@ -67,14 +68,32 @@ const LISTING_USES: Array<[string, number]> = [
   ["./discussions-data.ts", 1],
   [routeFile("flyers/public/page.tsx"), 3],
   ["../app/sitemap.ts", 1],
+  // Two in one query: what the library lists, and which of it the rest of the site does.
+  ["./site-search/source.ts", 2],
+];
+// The library alone may one day keep texts for longer (LIBRARY_LISTED_DAYS): its weeks, their khutbah and kultum, and
+// the texts its lists and its search are made of. Everything else keeps the ten days.
+const LIBRARY_USES: Array<[string, number]> = [
+  ["./briefing-data.ts", 4],
   ["./site-search/source.ts", 1],
 ];
 
 describe("every briefing listing applies the listing window", () => {
   it.each(LISTING_USES)("%s", (rel, n) => {
     const src = readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
-    expect(src).toMatch(/import \{ briefingListedSql(, isBriefingListed)? \} from "@\/lib\/briefing-listing";/);
+    expect(src).toMatch(/import \{ briefingListedSql(, isBriefingListed)?(, LIBRARY_LISTED_DAYS)? \} from "@\/lib\/briefing-listing";/);
     expect(src.match(/briefingListedSql\(/g)?.length ?? 0).toBe(n);
+    // Another number of days than the site's is given by the library alone, by its name.
+    const library = LIBRARY_USES.find(([file]) => file === rel)?.[1] ?? 0;
+    expect(src.match(/briefingListedSql\(undefined, LIBRARY_LISTED_DAYS\)/g)?.length ?? 0).toBe(library);
+    expect(src.match(/briefingListedSql\([^)]*,/g)?.length ?? 0).toBe(library);
+  });
+
+  it("the library lists as long as the rest of the site until the operator decides otherwise, and never shorter", () => {
+    expect(LIBRARY_LISTED_DAYS).toBe(BRIEFING_LISTED_DAYS);
+    const { sql, params } = new PgDialect().sqlToQuery(briefingListedSql(undefined, 90));
+    expect(params).toEqual([]);
+    expect(sql).toContain("generated_at >= now() - interval '90 days'");
   });
 
   // The hub and the theme rooms have no query of their own:

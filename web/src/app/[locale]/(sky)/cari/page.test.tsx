@@ -45,7 +45,7 @@ let visitor = 0;
 beforeEach(async () => {
   state.ip = `10.0.0.${++visitor}`;
   state.search ??= await buildSearch({
-    listed: async () => EDITION.map((b) => ({ ...b, hash: "1" })),
+    listed: async () => EDITION.map((b) => ({ ...b, hash: "1", listed: true })),
     texts: async () => new Map(EDITION.map((b) => [b.id, b.summaryMd])),
     videos: async () => CURATED.map(videoEntry),
   });
