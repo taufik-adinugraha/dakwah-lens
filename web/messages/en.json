@@ -1902,6 +1902,7 @@
     "pause": "Pause",
     "go_on": "Continue",
     "faster": "Faster",
+    "pace": "{count} words a second",
     "slower": "Slower",
     "ai": "AI-assisted, not an authoritative fatwa. Religious responsibility stays with whoever presents it.",
     "ai_sermon": "Prepared with the help of AI, not an authoritative fatwa. Check the evidences and the content before you deliver it.",

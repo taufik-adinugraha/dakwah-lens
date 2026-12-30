@@ -213,6 +213,7 @@ export function DeliverableView(props: DeliverableProps) {
             ))}
           </div>
           <i className="garis-baca" aria-hidden="true" />
+          <b id="p-hitung" aria-live="assertive" />
           <p className="kendali">
             <button type="button" className="taut" id="p-lambat">
               {t("slower")}
@@ -226,6 +227,9 @@ export function DeliverableView(props: DeliverableProps) {
             <button type="button" className="taut" id="p-selesai">
               {t("done")}
             </button>
+            <span id="p-laju" aria-live="polite">
+              {t("pace", { count: 2 })}
+            </span>
           </p>
         </dialog>
       )}

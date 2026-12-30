@@ -1977,6 +1977,32 @@
     pointer-events: none;
     background: linear-gradient(90deg, var(--h) 7px, transparent 7px calc(100% - 7px), var(--h) calc(100% - 7px));
   }
+  /* 3, 2, 1 */
+  #p-hitung {
+    position: absolute;
+    inset: 0 0 auto;
+    display: grid;
+    place-items: center;
+    height: 44vh;
+    font: var(--wj) 30vh/1 var(--judul);
+    color: var(--h);
+    pointer-events: none;
+  }
+  .gerbong {
+    transition: opacity 0.2s;
+  }
+  .gerbong:has(~ #p-hitung:not(:empty)) {
+    opacity: 0.4;
+  }
+  #p-laju {
+    order: -1;
+    width: 100%;
+    font-size: 16px;
+    text-align: center;
+  }
+  .kendali [aria-disabled="true"] {
+    opacity: 0.45;
+  }
   .kendali {
     position: absolute;
     left: 0;

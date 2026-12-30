@@ -1,7 +1,10 @@
 import { backCloses } from "@/lib/back-closes";
 
-/* The script of a video that runs over the screen while one records: start and pause, faster and slower, or pushed by
-   hand. Space on the button starts, the arrows change the speed, Escape and the phone's Back end it. */
+/* Words a second. Two is an easy pace for a video. */
+const PACES = [1, 1.5, 2, 2.5, 3, 3.5, 4];
+
+/* The script of a video that runs over the screen while one records: a count of three and it runs, pause, faster and
+   slower, or pushed by hand. Space on the button starts, the arrows change the speed, Escape and the phone's Back end it. */
 export function prompter(W) {
   const S = W.Situs,
     B = W.B,
@@ -13,12 +16,22 @@ export function prompter(W) {
   const kata = W.data.reading.words,
     gb = $(".gerbong"),
     pj = $("#p-jalan"),
+    hitung = $("#p-hitung"),
+    banyak = gb.textContent.trim().split(/\s+/).length + gb.children.length - 1,
+    /* pixels of text to one word */
+    perKata = () => {
+      const a = gb.firstElementChild,
+        z = gb.lastElementChild;
+      return (z.offsetTop + z.offsetHeight - a.offsetTop) / banyak;
+    },
     lantai = () => gb.offsetHeight - innerHeight * 0.9,
     geser = () => {
       gb.style.transform = `translateY(${(-y).toFixed(1)}px)`;
     };
   let y = 0,
-    laju = 46,
+    laju = PACES.indexOf(2),
+    piksel = 0,
+    tunggu = 0,
     jalan = false,
     t0 = 0,
     id = 0,
@@ -27,7 +40,7 @@ export function prompter(W) {
   const gerak = (t) => {
       const dt = Math.min(0.05, Math.max(0, t - t0) / 1000);
       t0 = t;
-      y += laju * dt;
+      y += piksel * dt;
       if (y >= lantai()) {
         y = lantai();
         henti();
@@ -38,14 +51,28 @@ export function prompter(W) {
     henti = () => {
       jalan = false;
       cancelAnimationFrame(id);
+      clearTimeout(tunggu);
+      hitung.textContent = "";
       pj.textContent = y > 0 && y < lantai() - 2 ? kata.goOn : kata.begin;
+    },
+    lari = () => {
+      hitung.textContent = "";
+      piksel = PACES[laju] * perKata();
+      t0 = performance.now();
+      id = W.requestAnimationFrame(gerak);
+    },
+    /* time to look at the camera, also after a pause */
+    sebut = (n) => {
+      if (!n) return lari();
+      hitung.textContent = n;
+      tunggu = W.setTimeout(() => sebut(n - 1), 1000);
     },
     mulai = () => {
       if (y >= lantai() - 2) y = 0;
+      geser();
       jalan = true;
       pj.textContent = kata.pause;
-      t0 = performance.now();
-      id = W.requestAnimationFrame(gerak);
+      sebut(3);
     };
   const tutup = () => {
       if (!langkah) return;
@@ -57,8 +84,12 @@ export function prompter(W) {
       B.nyala(false);
       if (asal) asal.focus();
     },
-    cepat = (f) => {
-      laju = jepit(laju * f, 14, 190);
+    cepat = (d) => {
+      laju = jepit(laju + d, 0, PACES.length - 1);
+      piksel = PACES[laju] * perKata();
+      $("#p-laju").textContent = kata.pace.replace("#", PACES[laju].toLocaleString(D.documentElement.lang));
+      $("#p-lambat").setAttribute("aria-disabled", laju === 0);
+      $("#p-cepat").setAttribute("aria-disabled", laju === PACES.length - 1);
     };
   W.atEnd(tutup);
   pr.style.touchAction = "none";
@@ -81,8 +112,8 @@ export function prompter(W) {
   });
   /* a browser may close it by itself at a second Escape */
   W.on(pr, "close", () => langkah?.close());
-  W.on($("#p-cepat"), "click", () => cepat(1.25));
-  W.on($("#p-lambat"), "click", () => cepat(0.8));
+  W.on($("#p-cepat"), "click", () => cepat(1));
+  W.on($("#p-lambat"), "click", () => cepat(-1));
   let dy = null;
   W.on(pr, "pointerdown", (e) => {
     if (!e.target.closest(".kendali")) dy = [e.clientY, y];
@@ -110,6 +141,6 @@ export function prompter(W) {
   W.on(pr, "keydown", (e) => {
     if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
     e.preventDefault();
-    cepat(e.key === "ArrowUp" ? 0.8 : 1.25);
+    cepat(e.key === "ArrowUp" ? -1 : 1);
   });
 }

@@ -1902,6 +1902,7 @@
     "pause": "Jeda",
     "go_on": "Lanjut",
     "faster": "Lebih cepat",
+    "pace": "{count} kata per detik",
     "slower": "Lebih lambat",
     "ai": "Dibantu AI, bukan fatwa otoritatif. Tanggung jawab keagamaan tetap pada yang menyampaikannya.",
     "ai_sermon": "Disusun dengan bantuan AI, bukan fatwa otoritatif. Periksa kembali dalil dan isinya sebelum disampaikan.",
