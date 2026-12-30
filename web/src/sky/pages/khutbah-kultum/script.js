@@ -537,8 +537,10 @@ export function start(W) {
     if (kd < 0 && n()) isi(mod(Math.round(pos)));
     ukurG();
     rak.style.setProperty("--pt-arah", (U.gt + (hp ? 96 : 100)).toFixed(0));
+    /* on a narrow laptop nearer to the scroll, so that they don't lie on the week beside it */
+    const luar = Math.max(64, Math.min(92, V * 0.385 - lk / 2 - 73));
     $$(".rak .arah").forEach((b, z) => {
-      b.style.left = (hp ? (z ? V - 50 : -2) : V / 2 + (z ? 1 : -1) * (lk / 2 + 92) - 28).toFixed(0) + "px";
+      b.style.left = (hp ? (z ? V - 50 : -2) : V / 2 + (z ? 1 : -1) * (lk / 2 + luar) - 28).toFixed(0) + "px";
     });
     const by = S.posisi($(".dua-jenis")),
       jl = hp ? Math.min(150, V * 0.38) : Math.min(260, V * 0.17),
