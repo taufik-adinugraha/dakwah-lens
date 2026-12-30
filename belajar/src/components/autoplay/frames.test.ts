@@ -331,7 +331,7 @@ describe("‹ Sebelumnya / Berikutnya › move frame by frame on a step with fra
     // frames: the deepest target, Al-Fatihah 7's "learned", by pressing from the start.
     const shots = read("scripts/ci/screenshots.mjs");
     const toStep = /async function toStep\(page, vp, id\) \{[\s\S]*?\n\}/.exec(shots)?.[0] ?? "";
-    expect(toStep).toMatch(/if \(at === id\) return;/);
+    expect(toStep).toMatch(/if \(at === id\) return seen;/);
     const cap = Number(/for \(let i = 0; i < (\d+); i\+\+\)/.exec(toStep)?.[1]);
     const seq = stageSequence(FATIHAH, FATIHAH.ayat[6], "id");
     let s = reduceAutoplay(seq, reduceAutoplay(seq, createAutoplayState(seq), { type: "start", reason: "fresh" }), { type: "pause" });

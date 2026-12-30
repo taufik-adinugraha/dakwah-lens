@@ -39,14 +39,16 @@ import en from "../../../messages/en.json";
 import id from "../../../messages/id.json";
 
 import { stageSequence } from "./build";
+import { kindSaid, stageCaption } from "./caption";
 import { narrationFor, SHARED_NARRATION } from "./manifests";
 import { AUTOPLAY_TEXT_SETS } from "./texts";
 
 // THE WARM-UP: "isim, fi'il, atau huruf?" (operator 2026-10-13: "i think it's better in every ayat
 // we identify first each words fall into which category: ismu, fi'il or harf. it's kind of
 // exercise, kind of warming up"; he approved: the learner guesses first, and the answer gives the
-// visible sign). An exercise that OPENS every ayah lesson of a surah with a lesson map: after the
-// map's steps, before the first word. It asks each PART of each word in order (a word of two
+// visible sign). The first exercise of every ayah lesson of a surah with a lesson map: once every
+// word's meaning has been heard (owner 2026-12-30: the meaning first), before the first word is taken
+// apart. It asks each PART of each word in order (a word of two
 // parts, "dengan" + "nama", is two questions), with three buttons, and explains every answer
 // with one sentence.
 //
@@ -67,7 +69,7 @@ const WARMUP = "word-kind";
 type Questions = QuizExerciseOf<"word-kind">["questions"];
 const questionsOf = (slug: string, ayah: number): Questions => planOf(quizAyah(slug, ayah), WARMUP)?.questions ?? [];
 
-describe("the warm-up is an exercise of its own, the first on the page and the one that opens the lesson", () => {
+describe("the warm-up is an exercise of its own, the first on the page and the one that comes before the explanations", () => {
   it("one key, first in page order, in the engine, the exercises and the pipeline alike", () => {
     expect(EXERCISE_KEYS[0]).toBe(WARMUP);
     expect([...UI_KEYS]).toEqual([...EXERCISE_KEYS]);
@@ -85,7 +87,7 @@ describe("the warm-up is an exercise of its own, the first on the page and the o
       for (const k of ["intro", "options", "reveal", "next"] as const) expect(t[k], `${locale} ${k}`).toBeTruthy();
     }
     const keys = (m: typeof id) => Object.keys(m.Exercise).filter((k) => k.startsWith("kind_"));
-    expect(keys(id)).toEqual(["kind_title", "kind_instruction", "kind_question_word", "kind_question_part", "kind_word", "kind_piece"]);
+    expect(keys(id)).toEqual(["kind_title", "kind_instruction", "kind_question_word", "kind_question_part", "kind_word", "kind_piece", "kind_means_isim", "kind_means_fiil", "kind_means_huruf"]);
     expect(keys(en as typeof id)).toEqual(keys(id));
     // Every control is "klik", never "ketuk" (operator 2026-10-10).
     expect(JSON.stringify([id.Exercise, AUTOPLAY_TEXT_SETS.id.exercise[WARMUP]])).not.toMatch(/ketuk/i);
@@ -105,17 +107,16 @@ describe("the warm-up is an exercise of its own, the first on the page and the o
   });
 });
 
-describe("its step in the lesson: after what the ayah brings, before the first word", () => {
-  it("Al-Fatihah, both locales: intro, the imam's ayah, the map, the WARM-UP, the first word; every other exercise after the structure", () => {
+describe("its step in the lesson: after what every word means and what comes up again, before the words in their parts", () => {
+  it("Al-Fatihah, both locales: intro, the imam's ayah, the words' meanings, what comes up again, the WARM-UP, back to the first word; every other exercise after the structure", () => {
     for (const a of FATIHAH.ayat) {
       for (const locale of ["id", "en"] as const) {
         const seq = stageSequence(FATIHAH, a, locale);
         const ids = seq.steps.map((s) => s.id);
         const where = `al-fatihah ${a.ayah} (${locale})`;
         const at = ids.indexOf("ex:word-kind");
-        expect(at, where).toBeGreaterThan(1);
-        expect(seq.steps.slice(2, at).every((s) => s.kind === "map"), where).toBe(true);
-        expect(ids[at + 1], where).toBe("w1:recite");
+        expect(seq.steps.slice(2, at).map((s) => s.id), where).toEqual([...a.words.map((_, i) => `w${i + 1}:recite`), ...(a.ayah === 1 ? [] : ["map:learnt"])]);
+        expect(ids.slice(at + 1, at + 3), where).toEqual(["words_again", "w1"]);
         expect(seq.steps.filter((s) => s.kind === "exercise")[0].id, where).toBe("ex:word-kind");
         const lastTold = Math.max(...seq.steps.flatMap((s, i) => (s.kind === "structure" || s.kind === "concept" ? [i] : [])));
         for (const [i, s] of seq.steps.entries()) if (s.kind === "exercise" && s.id !== "ex:word-kind") expect(i, `${where} ${s.id}`).toBeGreaterThan(lastTold);
@@ -123,7 +124,10 @@ describe("its step in the lesson: after what the ayah brings, before the first w
         // explanation of each question (where the narration has the line: Indonesian).
         const spec = seq.steps[at].exercise!;
         expect([spec.key, spec.progressId, [...spec.parts]], where).toEqual([WARMUP, `al-fatihah/${a.ayah}/kind`, ["options", "reveal", "next"]]);
-        expect(seq.steps[at].cues[spec.lead[0]].line, where).toBe(`al-fatihah:${a.ayah}:ex:word-kind:intro`);
+        // The first of all says before it what isim, fi'il and huruf are (2026-12-30; a line of the
+        // narration, so not on the English page).
+        const kinds = a.ayah === 1 && locale === "id" ? ["kinds"] : [];
+        expect(spec.lead.map((c) => seq.steps[at].cues[c].line), where).toEqual([...kinds, "intro"].map((x) => `al-fatihah:${a.ayah}:ex:word-kind:${x}`));
         const qs = questionsOf("al-fatihah", a.ayah);
         if (locale === "id") {
           expect(Object.keys(spec.explain).map(Number), where).toEqual(qs.map((q) => q.n));
@@ -158,24 +162,34 @@ describe("its step in the lesson: after what the ayah brings, before the first w
     map: lessonMapInput("al-fatihah", a.ayah),
   });
 
-  it("the engine's own check holds it there: moved behind the words, or before the map, it is refused", () => {
+  it("the engine's own check holds it there: moved behind the first word, or before the meanings, it is refused", () => {
     for (const a of FATIHAH.ayat) {
       const seq = buildAutoplaySequence(input(a));
       expect(sequenceProblems(seq, ctx(a)), a.loc).toEqual([]);
       const at = seq.steps.findIndex((s) => s.id === "ex:word-kind");
       const warm = seq.steps[at];
       const without = seq.steps.filter((_, i) => i !== at);
-      // … after the first word's steps,
-      const late = { ...seq, steps: [...without.slice(0, at + 2), warm, ...without.slice(at + 2)] };
-      expect(sequenceProblems(late, ctx(a)).join("\n"), a.loc).toContain("the warm-up (ex:word-kind) is not the step right before the first word");
-      // … before the lesson map,
+      const stands = "between the meanings of the words and the words in their parts stand ";
+      // … after the line that goes back to the first word, and after that word,
+      for (const n of [1, 2]) {
+        const late = { ...seq, steps: [...without.slice(0, at + n), warm, ...without.slice(at + n)] };
+        expect(sequenceProblems(late, ctx(a)).join("\n"), a.loc).toContain(stands);
+      }
+      // … before the words' meanings (where it stood until 2026-12-30),
       const early = { ...seq, steps: [...without.slice(0, 2), warm, ...without.slice(2)] };
-      expect(sequenceProblems(early, ctx(a)).join("\n"), a.loc).toContain("the warm-up (ex:word-kind) is not the step right before the first word");
+      expect(sequenceProblems(early, ctx(a)).join("\n"), a.loc).toContain("the words with their meanings are not the steps right after the imam's ayah");
       // … or with the other exercises, at the end of the explanations.
       const firstLate = without.findIndex((s) => s.kind === "exercise");
       const end = firstLate === -1 ? without.findIndex((s) => s.id === "learned") : firstLate;
       const last = { ...seq, steps: [...without.slice(0, end), warm, ...without.slice(end)] };
-      expect(sequenceProblems(last, ctx(a)).join("\n"), a.loc).toContain("is not the step right before the first word");
+      expect(sequenceProblems(last, ctx(a)).join("\n"), a.loc).toContain(stands);
+      // … or without the line that says what the three kinds are, in the lesson that has it.
+      if (a.ayah === 1) {
+        const mute = structuredClone(seq);
+        const spec = mute.steps[at].exercise!;
+        spec.lead = [];
+        expect(sequenceProblems(mute, ctx(a)).join("\n"), a.loc).toContain("ex:word-kind");
+      }
       // And a lesson that should have it and has not: the exercises differ from the page's.
       expect(sequenceProblems({ ...seq, steps: without }, ctx(a)).join("\n"), a.loc).toContain("exercise steps");
     }
@@ -185,12 +199,12 @@ describe("its step in the lesson: after what the ayah brings, before the first w
     const a = FATIHAH.ayat[1];
     const seq = buildAutoplaySequence(input(a));
     const tap = seq.steps.findIndex((s) => s.id === "ex:tap-word");
-    const firstWord = seq.steps.findIndex((s) => s.id === "w1:recite");
+    const firstWord = seq.steps.findIndex((s) => s.id === "words_again");
     const steps = seq.steps.filter((_, i) => i !== tap);
     steps.splice(firstWord, 0, seq.steps[tap]);
     const problems = sequenceProblems({ ...seq, steps }, ctx(a)).join("\n");
     expect(problems).toContain("exercise comes before the words are explained");
-    expect(problems).toContain("is not the step right before the first word");
+    expect(problems).toContain("between the meanings of the words and the words in their parts stand ");
   });
 
   const end = (s: AutoplayState): AutoplayEvent => {
@@ -206,7 +220,7 @@ describe("its step in the lesson: after what the ayah brings, before the first w
     return { s, at };
   };
 
-  it("the lesson WAITS there: no timer moves it on; “Lewati latihan” and the last answer do, to the first word", () => {
+  it("the lesson WAITS there: no timer moves it on; “Lewati latihan” and the last answer do, back to the first word", () => {
     for (const a of FATIHAH.ayat) {
       const seq = stageSequence(FATIHAH, a, "id");
       const start = waiting(seq);
@@ -217,16 +231,16 @@ describe("its step in the lesson: after what the ayah brings, before the first w
       // Idle: reminders, never the next step.
       for (let i = 0; i < 600; i++) s = reduceAutoplay(seq, s, s.activity ? end(s) : { type: "idle_tick", ms: 1000 });
       expect(s.idx, a.loc).toBe(at);
-      // "Lewati latihan": on to the first word, recited by the imam.
+      // "Lewati latihan": on to the words in their parts.
       const skipped = reduceAutoplay(seq, s, { type: "skip" });
-      expect(seq.steps[skipped.idx].id, a.loc).toBe("w1:recite");
+      expect(seq.steps[skipped.idx].id, a.loc).toBe("words_again");
       // Every question answered, the exercise reports done: the same.
       s = waiting(seq).s;
       const qs = questionsOf("al-fatihah", a.ayah);
       s = reduceAutoplay(seq, s, { type: "answered", key: WARMUP, correct: true, question: qs.at(-1)!.n });
       s = reduceAutoplay(seq, s, { type: "exercise_done", key: WARMUP });
       for (let i = 0; i < 40 && s.idx === at; i++) s = reduceAutoplay(seq, s, end(s));
-      expect(seq.steps[s.idx].id, a.loc).toBe("w1:recite");
+      expect(seq.steps[s.idx].id, a.loc).toBe("words_again");
     }
   });
 
@@ -359,14 +373,14 @@ describe("the quiz file against the content", () => {
 
 describe("the exercise as drawn", () => {
   const MSG = { id, en } as const;
-  const draw = (locale: keyof typeof MSG, ayah: number) => {
+  const draw = (locale: keyof typeof MSG, ayah: number, naming: string | null = null) => {
     const a = FATIHAH.ayat[ayah - 1];
     const quiz = quizAyah("al-fatihah", ayah);
     const intl: ComponentProps<typeof NextIntlClientProvider> = {
       locale,
       messages: MSG[locale],
       timeZone: "Asia/Jakarta",
-      children: createElement(WordKind, { id: `al-fatihah/${ayah}/kind`, words: a.words, questions: questionsOf("al-fatihah", ayah), kinds: quiz.kinds }),
+      children: createElement(WordKind, { id: `al-fatihah/${ayah}/kind`, words: a.words, questions: questionsOf("al-fatihah", ayah), kinds: quiz.kinds, naming }),
     };
     return renderToStaticMarkup(createElement(NextIntlClientProvider, intl));
   };
@@ -393,17 +407,50 @@ describe("the exercise as drawn", () => {
     // The word's place, transliteration and meaning, as the other exercises show a word.
     expect(text(html)).toContain(`Kata ke-1 · ${FATIHAH.ayat[0].words[0].translit} · ${FATIHAH.ayat[0].words[0].gloss}`);
     expect(html).toMatch(/<ul dir="rtl"/);
-    // Three buttons, in the order the lessons name the kinds, each with its Arabic term.
-    const options = [...html.matchAll(/<button type="button" data-option="([a-z]+)"[^>]*>([\s\S]*?)<\/button>/g)].map((m) => [m[1], text(m[2].replace(/<[^>]+>/g, ""))]);
+    // Three buttons, in the order the lessons name the kinds, each with its Arabic term and, small
+    // under it, what that kind is: the words of the narrator's line that explains the three.
+    const options = [...html.matchAll(/<button type="button" data-option="([a-z]+)"[^>]*>([\s\S]*?)<\/button>/g)].map((m) => [m[1], ...m[2].split(/(?=<span data-kind-means)/).map((x) => text(x.replace(/<[^>]+>/g, "")))]);
     expect(options).toEqual([
-      ["isim", "Isim (اِسْم)"],
-      ["fiil", "Fi'il (فِعْل)"],
-      ["huruf", "Huruf (حَرْف)"],
+      ["isim", "Isim (اِسْم)", "nama benda, orang, atau sifat"],
+      ["fiil", "Fi'il (فِعْل)", "kata kerja"],
+      ["huruf", "Huruf (حَرْف)", "kata tugas"],
     ]);
+    const said = LINES["al-fatihah:1:ex:word-kind:kinds"].display!;
+    for (const k of ["kind_means_isim", "kind_means_fiil", "kind_means_huruf"] as const) expect(said, k).toContain(`), yaitu ${id.Exercise[k]}`);
     expect(text(html)).toContain("Soal 1 dari 5");
     // Nothing is answered yet: no explanation on screen, and nothing that gives the answer away.
     expect(html).not.toContain(first.why);
-    expect(text(html)).not.toContain("kata tugas");
+    expect(text(html.slice(0, html.indexOf("<button")))).not.toContain("kata tugas");
+    expect(html).not.toContain("data-lit");
+  });
+
+  it("while the narrator says what the three kinds are, the one he is at is lit — and none once the question waits", () => {
+    const seq = stageSequence(FATIHAH, FATIHAH.ayat[0], "id");
+    const at = seq.steps.findIndex((s) => s.id === "ex:word-kind");
+    const { kinds } = quizAyah("al-fatihah", 1);
+    const [cue, intro] = seq.steps[at].exercise!.lead.map((c) => seq.steps[at].cues[c]);
+    const words = cue.audio[0].words!;
+    const s = reduceAutoplay(seq, createAutoplayState(seq, { pace: "biasa" }), { type: "start", pace: "biasa", from: at, reason: "continue" });
+    if (s.activity?.kind !== "narrate") throw new Error("not narrating");
+    expect(s.activity.line).toBe(cue.line);
+    const { token, file } = s.activity;
+    const lit = (now: number) => kindSaid(cue.line, stageCaption(seq, s, null, { token, line: cue.line, file, now, said: now + 1 }), kinds);
+    // "Dalam bahasa Arab ada tiga jenis kata: isim, yaitu nama benda, orang, atau sifat, fi'il, …"
+    const from = (term: string) => words.findIndex(([t]) => t.startsWith(term));
+    const [isim, fiil, huruf] = ["isim (", "fi’il (", "huruf ("].map(from);
+    expect(isim).toBeGreaterThan(0);
+    expect(words.map((_, i) => lit(i))).toEqual(words.map((_, i) => (i < isim ? null : i < fiil ? "isim" : i < huruf ? "fiil" : "huruf")));
+    // Before a word, and after the last: none. Nor for any other line that names a kind.
+    expect(lit(-1)).toBeNull();
+    const spoken = stageCaption(seq, s, null, { token, line: cue.line, file, now: huruf, said: huruf + 1 });
+    expect(kindSaid(intro.line, spoken, kinds)).toBe("huruf");
+    expect(kindSaid("al-fatihah:1:ex:word-kind:1:why", spoken, kinds)).toBeNull();
+    expect(kindSaid(null, spoken, kinds)).toBeNull();
+    // The stage asks only while a line is being said.
+    expect(read("src/components/lesson/LessonStage.tsx")).toContain('naming={state.activity?.kind === "narrate" ? kindSaid(');
+    // Drawn: that answer's frame, no other's.
+    const html = draw("id", 1, "fiil");
+    expect([...html.matchAll(/data-option="([a-z]+)"( data-lit="")?/g)].map((m) => [m[1], !!m[2]])).toEqual([["isim", false], ["fiil", true], ["huruf", false]]);
   });
 
   it("a word of one part: the word itself in the frame, and the question says “Kata ini”", () => {

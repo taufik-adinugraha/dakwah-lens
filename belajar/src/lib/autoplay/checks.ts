@@ -9,14 +9,17 @@
  *     exercises, the last ayah ends "done"; the concept steps are the steps
  *     the CURRICULUM teaches in that ayah's lesson (content/curriculum.json,
  *     plan L26; the file itself held to the lessons); in a surah with a lesson
- *     map (content/map, plan L23, L26) the map's opening steps — one per group
- *     of its card, each with its lines (MAP_LINES) — right after the imam's
- *     ayah and the "learned" step right before the recap, and none anywhere
- *     else;
- *     the harakat primer right after the imam's ayah (after the map steps,
- *     where there are any), and each word's recite → explain → compose (when it
- *     has a composition: one cue per line, frames in order); each word
- *     recited by ONE step, its opening one — and the ayah's last word once
+ *     map (content/map, plan L23, L26) the map's steps — one per group of its
+ *     card, each with its lines (MAP_LINES): "map:learnt" right before the
+ *     warm-up, "map:new" right before the concept steps, "learned" right before
+ *     the recap — and none anywhere else; nothing of what is taught later is
+ *     said (owner 2026-12-30);
+ *     the harakat primer right after the imam's ayah; then THE MEANING FIRST
+ *     (owner 2026-12-30): every word heard, each followed by its one line that
+ *     says what it means, lit on that word; the warm-up; "kembali ke kata
+ *     pertama"; and each word's explain → compose (when it has a composition:
+ *     one cue per line, frames in order); each word
+ *     recited by ONE step, the one of its meaning — and the ayah's last word once
  *     more, by the composition that ends on the stop frame (operator
  *     2026-10-13, plan L24); the composition files themselves replayed
  *     (src/lib/composition.ts: every Arabic form from its source);
@@ -68,9 +71,9 @@ import { SURAH_SLUGS } from "../routes";
 import { lessonExamples, MAX_EXAMPLES_PER_RULE, MAX_EXAMPLES_ZERO, type ComposeLike, type ExampleGap, type LessonExample } from "./examples";
 import { availableExercises, questionNumbers, type QuizAyahLike } from "./exercises";
 import { LINE_ID_RE, manifestParts, parseLineId, promptLineId, ZERO_AYAH } from "./ids";
-import { curriculumProblems, taughtIn, type CurriculumFile } from "./curriculum";
+import { curriculumProblems, lessonAyah, lessonRanks, taughtIn, type CurriculumFile } from "./curriculum";
 import { hostsZero, zeroAyah } from "./zero";
-import { lessonMapInputOf, lessonMapProblems, MAP_GROUPS, MAP_LINES, mapClosingLines, mapOpening, type LessonMapFile, type LessonMapInput } from "./lessonMap";
+import { lessonMapInputOf, lessonMapProblems, MAP_GROUPS, MAP_LINES, mapClosingLines, mapSteps, type LessonMapFile, type LessonMapInput } from "./lessonMap";
 import {
   createAutoplayState,
   reduceAutoplay,
@@ -275,33 +278,61 @@ export function sequenceProblems(
   }
   if (steps[0].kind !== "intro") out.push("does not open with the intro");
   const zero = ctx.zero === true;
-  /** How many steps open the lesson before its map / primer: the intro, and the imam's ayah. */
+  /** How many steps open the lesson before its primer and its words: the intro, and the imam's ayah. */
   const head = zero ? 1 : 2;
   if (zero) {
-    const off = steps.filter((s) => s.recite?.target === "ayah" || s.kind === "recite_ayah" || s.kind === "recap" || s.kind === "recite_word" || s.kind === "exercise");
+    const off = steps.filter((s) => s.recite?.target === "ayah" || s.kind === "recite_ayah" || s.kind === "recap" || s.kind === "recite_word" || s.kind === "words_again" || s.kind === "exercise");
     if (off.length) out.push(`lesson zero has no ayah: it cannot have the step(s) ${off.map((s) => s.id).join(", ")}`);
     if (seq.ayah !== 0) out.push("lesson zero's lines are the lines of “ayah 0”");
     if (!steps.some((s) => s.kind === "primer")) out.push("lesson zero does not play the harakat primer");
   } else if (steps[1]?.kind !== "recite_ayah") out.push("the imam does not recite the ayah second");
 
-  // Every word: recite_word then explain (then compose, for a word with a
-  // composition), in order; the primer, when there is one, right after the
-  // imam's ayah.
+  const idsOf = (xs: readonly AutoplayStep[]) => xs.map((s) => s.id);
+  const same = (xs: readonly AutoplayStep[], want: readonly string[]) => JSON.stringify(idsOf(xs)) === JSON.stringify(want);
+  const own = `${seq.slug}:${seq.ayah}:`;
+  // The harakat primer, when there is one, right after the imam's ayah.
+  const primers = steps.filter((s) => s.kind === "primer");
+  if (primers.length !== (ctx.compose?.primer?.lines.length ? 1 : 0) || (primers.length && steps[head] !== primers[0])) {
+    out.push(zero ? "the harakat primer is not the step right after lesson zero's opening line" : "the harakat primer is not the step right after the imam's ayah");
+  }
+  // THE MEANING FIRST (owner 2026-12-30): right after that, every word is heard, one after another,
+  // each followed by its one line, what it means — lit on that word, its card on screen.
+  const count = ctx.ayah.words.length;
+  const meaningsAt = head + primers.length;
+  const meanings = steps.filter((s) => s.kind === "recite_word");
+  if (!same(meanings, ctx.ayah.words.map((_, i) => `w${i + 1}:recite`)) || !same(steps.slice(meaningsAt, meaningsAt + count), idsOf(meanings))) {
+    out.push("the words with their meanings are not the steps right after the imam's ayah (and the primer), one per word in order");
+  }
+  for (const s of meanings) {
+    const c = s.cues[0];
+    if (s.cues.length !== 1 || c.line !== `${own}meaning:${s.word}` || JSON.stringify(c.highlight) !== JSON.stringify([s.word]) || c.focus !== s.word) {
+      out.push(`${s.id}: a word is followed by its one line (${own}meaning:${s.word}), which says what it means and lights that word`);
+    }
+  }
+  // Then each word is taken apart: explain (then compose, for a word with a composition), in order,
+  // after the one line that leads back to the first word.
   const composed = (i: number) => !!ctx.compose?.words[ctx.ayah.words[i]?.loc ?? ""]?.lines.length;
-  const wordSteps = steps.filter((s) => s.kind === "recite_word" || s.kind === "explain" || s.kind === "compose");
-  const expected = ctx.ayah.words.flatMap((_, i) => [`w${i + 1}:recite`, `w${i + 1}`, ...(composed(i) ? [`w${i + 1}:compose`] : [])]);
-  if (JSON.stringify(wordSteps.map((s) => s.id)) !== JSON.stringify(expected)) out.push("word steps are not recite + explain (+ compose) per word in order");
-  // The lesson map (plan L23, L26): with one, what the ayah brings is said right after the imam's
-  // ayah — one step per group of its card, in the card's order — and what it taught right before
-  // the recap; without one, none of these steps exists.
+  const apart = steps.filter((s) => s.kind === "explain" || s.kind === "compose");
+  const back = steps.filter((s) => s.kind === "words_again");
+  const backAt = steps.findIndex((s) => s.kind === "words_again");
+  if (back.length !== (count ? 1 : 0) || back.some((s) => s.word !== 1 || JSON.stringify(s.lines) !== JSON.stringify(["shared:words_again"]))) {
+    out.push("the words are not taken apart after the one line that goes back to the first word (shared:words_again)");
+  }
+  if (!same(apart, ctx.ayah.words.flatMap((_, i) => [`w${i + 1}`, ...(composed(i) ? [`w${i + 1}:compose`] : [])])) || (count && !same(steps.slice(backAt + 1, backAt + 1 + apart.length), idsOf(apart)))) {
+    out.push("word steps are not explain (+ compose) per word in order, right after the line that goes back to the first word");
+  }
+  // The lesson map (plan L23, L26): with one, what comes up again is said right after the meanings
+  // (not in the first lesson of all with an ayah), what is new right after the words, and what the
+  // ayah taught right before the recap; without one, none of these steps exists.
   const mapped = !!ctx.map;
   const maps = steps.filter((s) => s.kind === "map");
   const learned = steps.filter((s) => s.kind === "learned");
-  const opening = ctx.map ? mapOpening(ctx.map).map((g) => `map:${g}`) : [];
+  const groups = ctx.map ? mapSteps(ctx.map) : [];
   if (!mapped && maps.length) out.push("a map step in a lesson without a lesson map");
-  else if (JSON.stringify(steps.slice(head, head + opening.length).map((s) => s.id)) !== JSON.stringify(opening) || maps.length !== opening.length) {
-    out.push(`the lesson map's steps (${opening.join(", ")}) are not the steps right after the imam's ayah, one per group`);
-  }
+  else if (!same(maps, groups.map((g) => `map:${g}`))) out.push(`the lesson map's steps are ${JSON.stringify(idsOf(maps))}, not one for each of ${groups.join(", ")}`);
+  if (mapped && steps[backAt + 1 + apart.length]?.id !== "map:new") out.push("what is new in the ayah (map:new) is not said right after its words, before it is taught");
+  // Nothing is said of what a later lesson teaches (owner 2026-12-30: "no coming later list").
+  for (const s of steps) for (const c of s.cues) if (/:map:(?:later|focus)$/.test(c.line)) out.push(`${s.id}: ${c.line} lists what is taught later, which no lesson says`);
   if (learned.length !== (mapped ? 1 : 0) || (mapped && steps[steps.length - 3] !== learned[0])) {
     out.push(mapped ? "what the ayah taught is not said in the step right before the recap" : "a learned step in a lesson without a lesson map");
   }
@@ -317,20 +348,16 @@ export function sequenceProblems(
       out.push(`${s.id}: a lesson map step recites nothing and marks no word (its card is what the stage shows)`);
     }
   }
-  const primers = steps.filter((s) => s.kind === "primer");
-  if (primers.length !== (ctx.compose?.primer?.lines.length ? 1 : 0) || (primers.length && steps[head + opening.length] !== primers[0])) {
-    out.push(zero ? "the harakat primer is not the step right after lesson zero's opening line" : "the harakat primer is not the step right after the imam's ayah (and the lesson map, where there is one)");
-  }
   for (const s of steps) {
     if (s.kind === "recite_word" && (s.recite?.target !== "word" || s.recite.word !== s.word)) out.push(`${s.id}: recites the wrong thing`);
     if ((s.kind === "recite_ayah" || s.kind === "recap") && s.recite?.target !== "ayah") out.push(`${s.id}: the imam does not recite the ayah`);
-    // A word is recited once, by its opening step (plan L24; until 2026-10-13 every composition
+    // A word is recited once, by the step of its meaning (plan L24; until 2026-10-13 every composition
     // step ended with the imam too) — except the ayah's last word, once more at the end of the
     // composition that ends on the stop frame (composition.ts STOP_NOTE): that step, and no other.
     if (s.kind !== "recite_word") {
       const stop = s.kind === "compose" && s.word === ctx.ayah.words.length && ctx.compose?.words[s.loc ?? ""]?.stop === true;
       if (s.recite?.target === "word" && !stop) {
-        out.push(`${s.id}: a ${s.kind} step ends with the imam reciting word ${s.recite.word} (a word is recited once, when its step opens; only the ayah's last word again, after the line that says he stops on it)`);
+        out.push(`${s.id}: a ${s.kind} step ends with the imam reciting word ${s.recite.word} (a word is recited once, with its meaning; only the ayah's last word again, after the line that says he stops on it)`);
       } else if (stop && (s.recite?.target !== "word" || s.recite.word !== s.word)) {
         out.push(`${s.id}: the ayah's last word, whose last line says the imam stops on it, is not recited after that line`);
       }
@@ -351,15 +378,13 @@ export function sequenceProblems(
 
   const order = steps.map((s) => s.kind);
   const lastWord = Math.max(order.lastIndexOf("explain"), order.lastIndexOf("compose"));
-  // The warm-up OPENS the lesson (operator 2026-10-13; types.ts OPENING_EXERCISES): it is the
-  // step right before the first word, after what the ayah brings (the map, the primer). Every
-  // other exercise follows the explanations, as before.
+  // The warm-up (operator 2026-10-13; types.ts OPENING_EXERCISES) stands between what the words mean
+  // and the words in their parts, after what comes up again (the lesson map): it asks "tebak dulu",
+  // and the word lines give its answers away. Every other exercise follows the explanations.
   const opens = (s: AutoplayStep) => s.kind === "exercise" && !!s.exercise && OPENING_EXERCISES.includes(s.exercise.key);
-  const openers = steps.filter(opens);
-  const firstWordAt = order.indexOf("recite_word");
-  const openAt = head + opening.length + primers.length;
-  if (openers.length && (firstWordAt === -1 || steps.slice(openAt, firstWordAt).length !== openers.length || steps.slice(openAt, firstWordAt).some((s) => !opens(s)))) {
-    out.push(`the warm-up (${openers.map((s) => s.id).join(", ")}) is not the step right before the first word, after the lesson map and the primer`);
+  const between = [...(groups.includes("learnt") ? ["map:learnt"] : []), ...idsOf(steps.filter(opens))];
+  if (count && !same(steps.slice(meaningsAt + count, backAt), between)) {
+    out.push(`between the meanings of the words and the words in their parts stand ${JSON.stringify(idsOf(steps.slice(meaningsAt + count, backAt)))}, not ${JSON.stringify(between)}`);
   }
   const firstAfter = (k: string) => (k === "exercise" ? steps.findIndex((s) => s.kind === "exercise" && !opens(s)) : order.indexOf(k as (typeof order)[number]));
   for (const k of ["structure", "concept", "exercise", "learned", "recap"]) {
@@ -419,7 +444,6 @@ export function sequenceProblems(
   }
 
   // Captions, lines, guides.
-  const own = `${seq.slug}:${seq.ayah}:`;
   const lineSeen = new Set<string>();
   // Arabic script on screen only from a manifest's display (checked against
   // the pronunciation dictionary with the manifest); the engine's own
@@ -431,7 +455,7 @@ export function sequenceProblems(
       out.push(`${s.id}: Arabic script in the caption`);
     }
     if (JSON.stringify(s.lines) !== JSON.stringify(s.cues.map((c) => c.line))) out.push(`${s.id}: lines differ from cues`);
-    if (s.kind !== "recite_word" && s.kind !== "example" && s.cues.length === 0) out.push(`${s.id}: no narration line`);
+    if (s.kind !== "example" && s.cues.length === 0) out.push(`${s.id}: no narration line`);
     // An example step is its beats; in lesson zero each beat may come with the narrator's line about it
     // ("<id>:<k>", said before its beat k; operator 2026-10-15), one line per beat.
     const explained = zero && s.cues.length > 0 && s.cues.length === (s.examples?.length ?? 0) &&
@@ -471,7 +495,9 @@ export function sequenceProblems(
         continue;
       }
       const lead = e.lead.map((i) => s.cues[i]?.line);
-      const expectLead = [`${own}ex:${e.key}:intro`];
+      // The first warm-up of all says before it what the three kinds of word are, where it is narrated.
+      const kinds = `${own}ex:word-kind:kinds`;
+      const expectLead = [...(e.key === "word-kind" && ctx.map?.first && lead.includes(kinds) ? [kinds] : []), `${own}ex:${e.key}:intro`];
       if (JSON.stringify(lead) !== JSON.stringify(expectLead)) out.push(`${s.id}: opens with ${JSON.stringify(lead)}, expected ${JSON.stringify(expectLead)}`);
       if (JSON.stringify(e.parts) !== JSON.stringify(PARTS_OF[e.key])) out.push(`${s.id}: parts differ from PARTS_OF`);
       for (const part of e.parts) {
@@ -570,7 +596,7 @@ export function wordVoiceProblems(
  *   concept's example in this ayah; every `base` frame of a composition has its beat, or is
  *   listed with a reason (`derived.gaps`); no composition step but that of the ayah's last
  *   word ends with the imam reciting its word again, and no word's own line is followed by a
- *   beat (plan L24: recited once, when its step opens);
+ *   beat (plan L24: recited once, with its meaning);
  * - each beat is one the content gives (examples.ts), in the right step, after the right line;
  *   exactly one recording, the narrator's: this ayah's word, as the sequence's recording of it
  *   (wordVoices), or the clip of the form it shows (a whole file of content/wordvoice.json);
@@ -688,7 +714,7 @@ export function exampleProblems(seq: AutoplaySequence, ctx: ExampleContext): str
   seq.steps.forEach((s) => {
     const beats = s.examples ?? [];
     if (s.kind === "compose") {
-      if (s.recite && s.word !== n) out.push(`${s.id}: ends with the imam reciting its word again (a word is recited once, when its step opens; only the ayah's last word again)`);
+      if (s.recite && s.word !== n) out.push(`${s.id}: ends with the imam reciting its word again (a word is recited once, with its meaning; only the ayah's last word again)`);
       const base = (ctx.compose?.words[s.loc ?? ""]?.frames ?? []).flatMap((f, k) => (f.stage === "base" ? [k + 1] : []));
       const voiced = beats.filter((b) => b.of === "base").map((b) => b.frame);
       const unvoiced = gapsOf(s.id).length;
@@ -1210,6 +1236,15 @@ export function runAutoplayChecks(input: CheckInput): CheckReport {
       const voice = (ar: string) => voiceFrom(input.voices ?? { words: {} }, ar);
       const derived = lessonExamples({ ayah, introduced, compose: composeFile, voice, wordAt, zero });
       const map = lessonMapInputOf(mapFiles.get(surah.slug), ayah.ayah);
+      // The first lesson of all with an ayah, by the curriculum's own order: what is learnt so far is not
+      // said there, and what the three kinds of word are is.
+      const ranks = curriculumOk ? lessonRanks(curriculum) : new Map<string, number>();
+      const first = [...ranks].every(([id, r]) => !lessonAyah(id) || r >= (ranks.get(ayah.loc) ?? 0));
+      if (map && map.first !== first) errors.push(`${where}: the lesson map says ${map.first ? "no" : "an"} ayah's lesson came before this one, the curriculum the opposite`);
+      const kinds = `${surah.slug}:${ayah.ayah}:ex:word-kind:kinds`;
+      if (map && manifest && !!manifestParts(manifest, kinds) !== first) {
+        errors.push(`${where}: ${kinds} ${first ? "is missing: the first warm-up says what the three kinds of word are" : "is there: a later warm-up does not say again what the three kinds of word are"}`);
+      }
       // A lesson map names the new steps: they are this ayah's concept steps, in that order.
       if (map && JSON.stringify(map.new.map((c) => c.id)) !== JSON.stringify(introduced.map((c) => c.step))) {
         errors.push(`${where}: the lesson map's new steps differ from the steps the curriculum teaches here`);
@@ -1293,7 +1328,11 @@ export function runAutoplayChecks(input: CheckInput): CheckReport {
       }
     }
     if (manifest) {
-      const orphans = Object.keys(manifest.lines).filter((id) => !referenced.has(parseLineId(id)?.base ?? id));
+      // Recorded and kept, said by no lesson (owner 2026-12-30): what is taught later, and in the
+      // first lesson with an ayah what is learnt so far.
+      const firsts = new Set(surah.ayat.filter((a) => lessonMapInputOf(mapFiles.get(surah.slug), a.ayah)?.first).map((a) => `${surah.slug}:${a.ayah}:map:again`));
+      const parked = (id: string) => /:map:(?:later|focus)$/.test(id) || firsts.has(id);
+      const orphans = Object.keys(manifest.lines).filter((id) => !referenced.has(parseLineId(id)?.base ?? id) && !parked(id));
       if (orphans.length) notes.push(`content/narration/${surah.slug}.json: ${orphans.length} line(s) no sequence plays, e.g. ${orphans.slice(0, 5).join(", ")}`);
     }
   }

@@ -10,22 +10,8 @@
  * (plan L11), and nothing claims more than is true however the learner got
  * here.
  */
-import { mapLaterWhere, mapListId, mapPronounId, type MapKindsSaid, type MapLaterName } from "./lessonMap";
+import { mapListId, type MapKindsSaid } from "./lessonMap";
 import type { AutoplayTexts } from "./types";
-
-/** The sentence about the steps here and taught later, as the narration words it
- *  (build_narration.py map_later): every one named; one ayah of this surah for all ("…, tetapi
- *  baru akan diajarkan lebih lengkap di ayat 3."), several ("…: alif lam di ayat 3, na’t di ayat 3,
- *  dan idhafah di ayat 4."), or one taught elsewhere ("…, tetapi baru akan diajarkan lebih lengkap
- *  nanti."; operator 2026-10-17, until then "baru kita bahas …"). */
-function laterId(later: readonly MapLaterName[]): string {
-  const lead = `Ada ${later.length} hal lagi di ayat ini`;
-  const names = mapListId(later.map((x) => x.name));
-  const where = mapLaterWhere(later);
-  if (where === null) return `${lead}, yaitu ${names}, tetapi baru akan diajarkan lebih lengkap nanti.`;
-  if (where !== "each") return `${lead}, yaitu ${names}, tetapi baru akan diajarkan lebih lengkap di ayat ${where}.`;
-  return `${lead}, tetapi baru akan diajarkan lebih lengkap nanti: ${mapListId(later.map((x) => `${x.name} di ayat ${x.ayah}`))}.`;
-}
 
 /** After a list of the steps met here, when the ayah has fewer than all three kinds of word
  *  (pipeline/lessonmap.py KINDS_SENTENCE; operator 2026-10-18). */
@@ -34,8 +20,8 @@ const kindsId = (k: MapKindsSaid | null | undefined) => (k && Array.isArray(k.ki
 export const ID_TEXTS: AutoplayTexts = {
   intro: ({ surah, ayah, total }) => `${surah}, ayat ${ayah} dari ${total}. Dengarkan, dan perhatikan layar.`,
   recite: "Dengarkan imam membacakan ayat ini. Kata yang sedang dibaca ditandai.",
-  // A word heard on its own is the narrator's recording of it, never the imam's (operator 2026-10-14).
-  wordIntro: ({ n, translit }) => `Kata ke-${n}: ${translit}. Dengarkan kata ini.`,
+  // As the narration says it, right after the word is heard (meaning:<n>).
+  wordMeans: ({ n, translit, gloss }) => `Itu kata ke-${n}, yaitu ${translit}, yang artinya “${gloss}”.`,
   meaning: ({ n, gloss }) => `Kata ke-${n} artinya “${gloss}”.`,
   structure: (summary) => `Susunan kalimat ayat ini: ${summary}`,
   // As the narration opens it (pipeline/validate_narration.py STRUCTURE_LEAD).
@@ -87,32 +73,13 @@ export const ID_TEXTS: AutoplayTexts = {
   // One caption per line of the lesson map (lessonMap.ts MAP_LINES), in the narration's own
   // templates (pipeline/build_narration.py map_new … map_total; README "Peta pelajaran"), with
   // digits for the counts: operator 2026-10-15, every counted step is named, in teaching order
-  // ("always re-mention what they are"), and what is put aside is followed by the reassurance.
-  // A next-level topic is counted, never named (the card names it).
+  // ("always re-mention what they are").
   lessonMap: {
     new: ({ new: fresh }) => (fresh.length ? `Di ayat ini ada ${fresh.length} hal baru: ${mapListId(fresh)}.` : "Di ayat ini tidak ada hal baru."),
     // The learnt-so-far count is said only in the closing recap (map:total): operator 2026-10-17,
     // "better to remove this line in every ayat beginning" — the learnt step says what comes up again.
     again: ({ again, kinds }) =>
       again.length ? `Dari yang sudah kita pelajari, yang kita temui lagi di ayat ini adalah ${mapListId(again)}.${kindsId(kinds)}` : "Tidak ada yang kita temui lagi di ayat ini.",
-    later: ({ later, lanjut }) =>
-      [
-        later.length ? laterId(later) : "",
-        lanjut ? `${later.length ? "Ada juga" : "Di ayat ini ada"} ${lanjut} hal tingkat lanjut, yang tidak kita bahas di tingkat dasar.` : "",
-      ]
-        .filter(Boolean)
-        .join(" "),
-    focus: ({ later, lanjut, new: fresh, again, kinds }) =>
-      [
-        later
-          ? `Sekarang Anda tidak perlu menghafal ${mapPronounId(later)}${lanjut ? ", dan tidak perlu memikirkan hal tingkat lanjut tadi" : ""}.`
-          : `Sekarang Anda tidak perlu memikirkan ${mapPronounId(lanjut)}.`,
-        fresh.length
-          ? `Mari kita fokus pada pelajaran ${mapListId(fresh)} terlebih dahulu.`
-          : again.length
-            ? `Mari kita fokus mengulang ${mapListId(again)} terlebih dahulu.${kindsId(kinds)}`
-            : "Mari kita fokus pada ayat ini terlebih dahulu.",
-      ].join(" "),
   },
   learned: ({ new: fresh, again, kinds }) =>
     fresh.length

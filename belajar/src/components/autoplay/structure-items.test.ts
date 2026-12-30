@@ -71,7 +71,7 @@ describe("the structure of an ayah, told item by item", () => {
       const last = kinds.lastIndexOf("structure");
       expect(kinds.slice(first, last + 1).every((k) => k === "structure"), `ayah ${a.ayah}`).toBe(true);
       expect(Math.max(kinds.lastIndexOf("concept"), kinds.lastIndexOf("example")), `ayah ${a.ayah}`).toBeLessThan(first);
-      // (the warm-up opens the lesson, before its words: types.ts OPENING_EXERCISES)
+      // (the warm-up comes before the words are taken apart: types.ts OPENING_EXERCISES)
       const exercise = steps.findIndex((s) => s.kind === "exercise" && !OPENING_EXERCISES.includes(s.exercise!.key));
       if (exercise !== -1) expect(last, `ayah ${a.ayah}`).toBeLessThan(exercise);
     }

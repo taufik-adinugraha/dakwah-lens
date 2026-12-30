@@ -199,7 +199,7 @@ export function continueToAyah(router: ReturnType<typeof useRouter>, slug: strin
  *   does not sound within EXAMPLE_LOAD_LIMIT_MS, is reported as recite_error
  *   and the machine moves on; "Memuat suara narator…" shows meanwhile. The
  *   next word's or example's recording along the lesson's path (this step's,
- *   else the next step's: a word's step opens with its word) is fetched ahead
+ *   else the next step's: a word's meaning opens with its word) is fetched ahead
  *   on the example player (warm.ts exampleToWarm: only while the lesson runs,
  *   never with Save-Data); the narration look-ahead lists lines only.
  * - Remembers the step per ayah; hands off to the next ayah; Media Session

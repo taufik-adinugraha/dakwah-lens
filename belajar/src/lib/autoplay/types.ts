@@ -26,23 +26,26 @@
  *
  * Narration lines are keyed by the step-id contract shared by every part of
  * the autoplay build (and by pipeline/build_narration.py + validate_narration.py):
- *   "${slug}:${ayah}:${part}"   part ∈ intro | recite | map:new |
- *                                      map:again | map:later | map:focus |
+ *   "${slug}:${ayah}:${part}"   part ∈ intro | recite | meaning:${n} |
+ *                                      map:new | map:again | map:later | map:focus |
  *                                      primer:${k} | w${n} |
  *                                      w${n}:compose:${k} | structure | structure:${k} |
  *                                      concept:${id} |
- *                                      ex:${exerciseKey}:intro |
+ *                                      ex:${exerciseKey}:intro | ex:word-kind:kinds |
  *                                      ex:${exerciseKey}:${n}:why |
  *                                      learned | map:total | recap | next | done
- *   (map:* / learned: the lesson map's lines, only in a surah that has one —
- *    what this ayah brings, said right after the imam's recitation, one step
- *    per group of its card and one sentence per line (what is new; what of what was
- *    learnt so far comes up again; what is taught later and
- *    how many next-level topics, then the reassurance that none of it needs
- *    learning now), and what it taught, then the running total, said right
- *    before the recap; every counted step named since 2026-10-15; operator
- *    2026-10-13, plan L23 and L26, content/map/${slug}.json, lessonMap.ts
- *    MAP_LINES;
+ *   (meaning:${n}: "Itu kata kedua, yaitu …, yang artinya …", said right after
+ *    word n is heard, for every word before any grammar (owner 2026-12-30);
+ *    ex:word-kind:kinds: what isim, fi'il and huruf are, before the first
+ *    warm-up of all;
+ *    map:* / learned: the lesson map's lines, only in a surah that has one —
+ *    which of the things learnt so far come up again (map:again, before the
+ *    warm-up), what is new (map:new, right before the "Konsep baru" lines), and
+ *    what the ayah taught, then the running total, said right before the recap;
+ *    every counted step named since 2026-10-15; operator 2026-10-13, plan L23
+ *    and L26, content/map/${slug}.json, lessonMap.ts MAP_LINES. map:later and
+ *    map:focus, the list of what is taught later, are recorded and no lesson
+ *    says or shows them any more (owner 2026-12-30);
  *    concept:${id}: a "Konsep baru" line of a step the curriculum teaches in
  *    this ayah's lesson — a Konsep record's id (a whole record) or the id of a
  *    step with its own text; content/curriculum.json, curriculum.ts;
@@ -83,21 +86,21 @@
  * so `npx tsx scripts/autoplay-check.ts` can run it without node_modules.
  */
 import type { Pace } from "../lessonSteps";
-import type { MapKindsSaid, MapLaterName } from "./lessonMap";
+import type { MapKindsSaid } from "./lessonMap";
 
 export type { Pace };
 
 // ───────────────────────────── Exercises ─────────────────────────────
 
-/** The exercises, in the order the lesson page renders them: the warm-up that opens a lesson,
+/** The exercises, in the order the lesson page renders them: a lesson's first, the warm-up,
  *  then the five that follow its explanations. Mirrors EXERCISE_KEYS in
  *  components/exercises/guide.ts (parity-tested) and pipeline/quiz.py. */
 export const EXERCISE_KEYS = ["word-kind", "tap-word", "why-harakat", "sort-case", "label-role", "wazn-factory"] as const;
 export type ExerciseKey = (typeof EXERCISE_KEYS)[number];
 
 /**
- * The exercises a lesson asks BEFORE its words, right after what the ayah brings (the lesson
- * map's steps): the warm-up "isim, fi'il, or huruf?" (operator 2026-10-13: "i think it's better
+ * The exercises a lesson asks before its words are taken apart, right after what each of them
+ * means: the warm-up "isim, fi'il, or huruf?" (operator 2026-10-13: "i think it's better
  * in every ayat we identify first each words fall into which category: ismu, fi'il or harf. it's
  * kind of exercise, kind of warming up"). Every other exercise follows the structure. Mirrors
  * pipeline/quiz.py OPENING_EXERCISES.
@@ -336,14 +339,18 @@ export type ExampleBeat = {
 export type StepKind =
   | "intro"
   | "recite_ayah"
-  /** The lesson map's opening (plan L23, L26): what this ayah brings, ONE step per group of its
-   *  card, in step with the narrator — "map:new" (what is new), "map:learnt" (what of what was learnt
-   *  so far comes up again here: line map:again; the learnt-so-far line went 2026-10-17), "map:later" (what
-   *  is taught later, and the next-level topics, then the reassurance: map:later, map:focus). */
+  /** The lesson map (plan L23, L26), ONE step per group of its card, in step with the narrator —
+   *  "map:learnt" (what of what was learnt so far comes up again here: line map:again), before the
+   *  warm-up, and "map:new" (what is new), after the words, before the "Konsep baru" lines. */
   | "map"
   /** The harakat primer (fathah a, kasrah i, dhammah u, …) opening an ayah. */
   | "primer"
+  /** A word is heard, then its line says which word it is and what it means ("meaning:${n}"): one
+   *  step per word, all of them before any grammar (owner 2026-12-30, "new things after the words"). */
   | "recite_word"
+  /** "Sekarang kita kembali ke kata pertama …" (shared:words_again): from what the words mean to
+   *  each word in its parts. */
+  | "words_again"
   | "explain"
   /** A word explained by its parts, over its animation; its last line is said
    *  over the last frame, the joined word. No recitation of its own (the word
@@ -368,7 +375,8 @@ export type ExerciseSpec = {
   progressId: string;
   /** The parts this exercise can point at (PARTS_OF[key]). */
   parts: readonly GuidePart[];
-  /** Cues spoken when the step starts: "${slug}:${ayah}:ex:${key}:intro". */
+  /** Cues spoken when the step starts: "${slug}:${ayah}:ex:${key}:intro" — on the first warm-up of
+   *  all after "…:ex:word-kind:kinds", what the three kinds of word are. */
   lead: number[];
   /** Cue index of each part's prompt ("${slug}:${ayah}:ex:${key}:${part}"
    *  when the ayah's manifest has it, else "shared:ex:${key}:${part}"). */
@@ -388,26 +396,27 @@ export type AutoplayStep = {
    *  so a content change cannot resume at the wrong step). */
   id: string;
   kind: StepKind;
-  /** Narration lines, played in order (empty for recite_word). */
+  /** Narration lines, played in order (recite_word: the one that says what the word means, after
+   *  the word is heard). */
   cues: Cue[];
   /** = cues.map((c) => c.line). */
   lines: string[];
-  /** What the stage shows when no cue is playing (recite_word), and the
-   *  step's caption in lists; never empty (Arabic script only from a
-   *  manifest display, see Cue.caption). */
+  /** What the stage shows when no cue is playing (while the word of a recite_word
+   *  step is heard: the line that follows it), and the step's caption in lists;
+   *  never empty (Arabic script only from a manifest display, see Cue.caption). */
   caption: string;
   /** Default spotlight of the step. */
   guides: Guide[];
-  /** 1-based word index the step is about (recite_word, explain, compose). */
+  /** 1-based word index the step is about (recite_word, words_again, explain, compose). */
   word?: number;
   /** primer / compose: how many animation frames the step has. */
   frames?: number;
   /** That word's loc ("1:2:3"). */
   loc?: string;
-  /** What is recited after the cues (never during them): the whole ayah by the imam
+  /** What is recited, never during a cue: the whole ayah by the imam after the cue
    *  (recite_ayah, recap), or the step's word, as the narrator's recording of it (wordVoices) —
-   *  recite_word, the one time a word is heard, and the composition of the ayah's last word,
-   *  which is heard once more (plan L24). */
+   *  recite_word, the one time a word is heard, BEFORE its cue, and the composition of the ayah's
+   *  last word, which is heard once more after the cues (plan L24). */
   recite?: ReciteTarget;
   exercise?: ExerciseSpec;
   /** The step's example beats, each after the cue it names (operator 2026-10-12, plan L20). */
@@ -456,8 +465,9 @@ export type AutoplayTexts = {
   intro: (a: { surah: string; ayah: number; total: number }) => string;
   /** Before the imam recites the whole ayah. */
   recite: string;
-  /** While a word is heard by itself (the narrator's recording of it). */
-  wordIntro: (a: { n: number; translit: string; gloss: string }) => string;
+  /** After a word is heard by itself: which word it was and what it means (the narration's
+   *  "Itu kata kedua, yaitu …, yang artinya …"). */
+  wordMeans: (a: { n: number; translit: string; gloss: string }) => string;
   /** Opens a word's explanation; the content's "why" sentence follows. */
   meaning: (a: { n: number; translit: string; gloss: string }) => string;
   structure: (summary: string) => string;
@@ -470,24 +480,19 @@ export type AutoplayTexts = {
   conceptBrief: (title: string) => string;
   /** Per exercise: its introduction and the prompt for each control. */
   exercise: Record<ExerciseKey, { intro: string } & Partial<Record<GuidePart, string>>>;
-  /** The lesson map's opening without a narration display text (plan L23, L26), one caption per
-   *  LINE (lessonMap.ts MAP_LINES), in the narration's own templates (pipeline/build_narration.py
-   *  map_new … map_total): operator 2026-10-15, a sentence that counts steps names EVERY one, in
-   *  teaching order — the names as the captions say them (lessonMap.ts mapSaidName: Latin, no
-   *  Arabic script). `new`: the steps new here; `again`: the steps learnt so far that come up again
-   *  here, said on their own since 2026-10-17 (the learnt-so-far count only in `total`) (none: [] — "none comes up again"); `later`: the steps
-   *  here and taught later, with this surah's ayah that teaches each (mapLaterWhere), and how many
-   *  next-level topics there are (counted, never named); `focus`: the reassurance after it — how
-   *  many were put aside of each kind, and the ayah's new steps (or, with none, what it repeats)
-   *  to focus on. `kinds` (operator 2026-10-18: "in that ayat (example ayat-3) we only have isim"):
-   *  with a list of the steps MET HERE, when the ayah has fewer than all three kinds of word — the
-   *  step's bare name ("tiga jenis kata", how `again` already names it) and the kinds it has; the
-   *  line then ends "Dari tiga jenis kata itu, di ayat ini hanya ada isim." (lessonMap.ts mapKindsSaid). */
+  /** The lesson map's lines without a narration display text (plan L23, L26; lessonMap.ts
+   *  MAP_LINES), in the narration's own templates (pipeline/build_narration.py map_new …
+   *  map_total): operator 2026-10-15, a sentence that counts steps names EVERY one, in teaching
+   *  order — the names as the captions say them (lessonMap.ts mapSaidName: Latin, no Arabic
+   *  script). `new`: the steps new here; `again`: the steps learnt so far that come up again here
+   *  (none: [] — "none comes up again"); the learnt-so-far count only in `total`. `kinds` (operator
+   *  2026-10-18: "in that ayat (example ayat-3) we only have isim"): with a list of the steps MET
+   *  HERE, when the ayah has fewer than all three kinds of word — the step's bare name ("tiga jenis
+   *  kata", how `again` already names it) and the kinds it has; the line then ends "Dari tiga jenis
+   *  kata itu, di ayat ini hanya ada isim." (lessonMap.ts mapKindsSaid). */
   lessonMap: {
     new: (a: { new: readonly string[] }) => string;
     again: (a: { again: readonly string[]; kinds?: MapKindsSaid | null }) => string;
-    later: (a: { later: readonly MapLaterName[]; lanjut: number }) => string;
-    focus: (a: { later: number; lanjut: number; new: readonly string[]; again: readonly string[]; kinds?: MapKindsSaid | null }) => string;
   };
   /** … and its closing: the new steps the ayah taught, by name — or, with nothing new, the learnt
    *  steps it repeated ([] — nothing), the kinds of word as the ayah has them (`kinds`, above). */

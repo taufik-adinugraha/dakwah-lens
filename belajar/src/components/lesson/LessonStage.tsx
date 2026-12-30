@@ -18,7 +18,7 @@ import {
 import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
-import { captionCue } from "@/components/autoplay/caption";
+import { captionCue, kindSaid } from "@/components/autoplay/caption";
 import { CaptionView } from "@/components/autoplay/CaptionView";
 import { clearAyah, clearExercise, type Line, useCaptionWindow, wordsInSight } from "@/components/autoplay/captionWindow";
 import { EXERCISE_TITLE_KEY, GuidedExercise, type StageExerciseData } from "@/components/autoplay/GuidedExercise";
@@ -211,8 +211,8 @@ function LoadingMark({ className }: { className?: string }) {
  * and it is HEARD, the mushaf line lighting it; in a word's composition, when
  * the bentuk dasar is ringed, that base form is heard (its tile filled
  * meanwhile) — "ismu (read by voice + show visual) … becomes ismi (read by
- * voice + visual)": the joined word is the lesson's own, heard when its step
- * opens and not again at the end, except an ayah's last word, after the line
+ * voice + visual)": the joined word is the lesson's own, heard with its
+ * meaning and not again at the end, except an ayah's last word, after the line
  * that says the recitation stops on it (operator 2026-10-13, plan L24). EVERY
  * WORD HEARD ON ITS OWN — these, a word's opening step, Dengar dan klik's
  * word, a word the learner clicks — is the narrator Kang Nandar's recording of
@@ -230,11 +230,12 @@ function LoadingMark({ className }: { className?: string }) {
  * what we've learnt before"; plan L23 — and, with the basic curriculum, "but
  * separate new vs already knows concept, this is what new, this is what we've
  * learnt so far"; plan L26; src/lib/autoplay/lessonMap.ts): in a surah that has
- * one, the steps after the imam's recitation say what the ayah brings, ONE
- * GROUP AT A TIME — "map:new" (what is new), "map:learnt" (everything learnt so
- * far, what comes up again here marked) and "map:later" (what is taught later,
- * and the next-level topics) — and the step before the recap ("learned") what
- * it taught, with the running total. While one of them is on, its card sits in
+ * one, ONE GROUP AT A TIME, each where it is of use (owner 2026-12-30: the
+ * meaning first, new things after the words, nothing about later lessons) —
+ * "map:learnt" (everything learnt so far, what comes up again here marked)
+ * after the words' meanings, before the warm-up; "map:new" (what is new) after
+ * the words in their parts, before it is taught — and the step before the
+ * recap ("learned") what it taught, with the running total. While one of them is on, its card sits in
  * the word card's slot (LessonMapCard) and shows that step's group alone: new
  * and already-learnt are never on screen together. The narrator names a few of
  * a long group, the card lists every one. No word of the mushaf line is marked
@@ -279,7 +280,7 @@ export function LessonStage({
   examples?: Readonly<Record<string, StageExample>>;
   /** The marks an example can name with its sound (content/compose `marks`), if the surah has them. */
   marks?: ComposeFile["marks"] | null;
-  /** This ayah's lesson map (content/map: what is new, learnt so far, taught later, next-level), if the surah has one. */
+  /** This ayah's lesson map (content/map: what is learnt so far, what is new), if the surah has one. */
   lessonMap?: LessonMapInput | null;
   /** Lesson zero's slides, by step id ("concept:<id>:lead"): the cards each shows (content/curriculum.json). */
   leads?: Readonly<Record<string, CurriculumLead>>;
@@ -356,7 +357,7 @@ export function LessonStage({
   const beatState: ExampleCardState | null = beat ? (beat.failed ? "failed" : beat.reciting ? "reciting" : "shown") : null;
   const beatDrawing = beat ? examples[beat.beat.id] : undefined;
   // The lesson map's card (plan L23, L26), in the word card's slot: the one group of the step that
-  // is on — "map:new" / "map:learnt" / "map:later", or the closing.
+  // is on — "map:learnt" / "map:new", or the closing.
   const mapGroup: LessonMapCardGroup | null =
     live && lessonMap ? (step.kind === "learned" ? "learned" : step.kind === "map" ? (MAP_GROUPS.find((g) => step.id === `map:${g}`) ?? null) : null) : null;
   // One item of the sentence structure (operator 2026-10-13): the words it is about, in the word
@@ -1061,6 +1062,7 @@ export function LessonStage({
                   data={exercise}
                   // Dengar dan klik plays each word's recording by the narrator (operator 2026-10-14).
                   tapWords={words.map((w) => ({ ...w, voice: seq.wordVoices[w.index - 1] ?? null }))}
+                  naming={state.activity?.kind === "narrate" ? kindSaid(lineOnScreen, ap.caption, exercise.quiz.kinds) : null}
                   guided={guided}
                 />
               </div>

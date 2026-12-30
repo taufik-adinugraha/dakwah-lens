@@ -3,31 +3,35 @@
  * written per ayah), in the order a learner meets it:
  *
  *   intro → recite_ayah (imam, whole ayah; mushaf words follow the imam)
- *   → map:new → map:learnt → map:later (only in a surah with a lesson map,
- *     content/map/${slug}.json: what this ayah brings, ONE step per group of
- *     its card, each with its lines (lessonMap.ts MAP_LINES, one sentence per
- *     line) — what is new; what of what was learnt so far comes up again here
- *     (once something was learnt; the learnt-so-far count only in the closing); what is here and taught later,
- *     and how many next-level topics, then the reassurance that none of it
- *     needs learning now (when there is any) — every counted step named
- *     (operator 2026-10-15); operator 2026-10-13, plan L23 and L26)
  *   → primer (the harakat primer, when content/compose opens this ayah with
  *     it: each mark on a dotted circle, its sound, an example from the ayah)
+ *   → THE MEANING FIRST (owner 2026-12-30): for every word recite_word
+ *     (w${n}:recite) — the word is heard, the narrator's recording of it
+ *     (wordVoices, operator 2026-10-14), then its line says which word it is
+ *     and what it means ("meaning:${n}"), and no grammar. The one time a word is
+ *     heard, but for the ayah's last word (operator 2026-10-13, plan L24)
+ *   → map:learnt (only in a surah with a lesson map, content/map/${slug}.json,
+ *     and not in the first lesson with an ayah, where the visitor has learnt
+ *     nothing yet): what of what was learnt so far comes up again here — every
+ *     counted step named (operator 2026-10-15; lessonMap.ts MAP_LINES)
  *   → the warm-up (ex:word-kind, when the ayah's quiz has it — every ayah of
  *     a surah with a lesson map: "isim, fi'il, atau huruf?" for each part of
  *     each word; operator 2026-10-13, types.ts OPENING_EXERCISES). It WAITS
- *     for the learner like every exercise
- *   → for every word: recite_word (that word, the narrator's recording of it
- *     — wordVoices, operator 2026-10-14; the one time it is heard, but for
- *     the ayah's last word: operator 2026-10-13, plan L24) +
- *     explain (w${n}: the gloss and the word's why — or, when the word has a
- *     composition, the gloss and its lead) + compose (w${n}:compose, only for a
- *     word with a composition: one line per sentence of its frames, the
+ *     for the learner like every exercise. The first of all opens with what the
+ *     three kinds are ("ex:word-kind:kinds", where the manifest has it)
+ *   → words_again (shared:words_again): back to the first word, to see how each
+ *     is put together
+ *   → for every word: explain (w${n}: the gloss and the word's why — or, when the
+ *     word has a composition, the gloss and its lead) + compose (w${n}:compose, only
+ *     for a word with a composition: one line per sentence of its frames, the
  *     animation in the word card's slot, the last line over the joined word;
  *     operator 2026-10-10, narration rule 14) — then straight to the next
  *     word. The ayah's LAST word alone is heard once more, at the end of its
  *     composition: its last line says the recitation stops on it and what is
  *     not heard there (composition.ts STOP_NOTE), and no next word follows
+ *   → map:new (with a lesson map: what is new in this ayah, every step named),
+ *     right before the lines that teach it. No list of what is taught later
+ *     (owner 2026-12-30)
  *   → concept (each step the CURRICULUM teaches in this ayah's lesson that
  *     has a text — a whole Konsep record or a step's own — at most three;
  *     operator-approved 2026-10-13, plan L26, curriculum.ts), each followed by
@@ -63,7 +67,7 @@ import type { ComposeInput } from "../composition";
 import { latinSentences, splitCaption, stripArabic } from "../lessonSteps";
 import type { ExampleInput } from "./examples";
 import { canonicalExercises, exerciseProgressId } from "./exercises";
-import { MAP_LINES, mapClosingLines, mapHereSaid, mapKindsSaid, mapLaterNames, mapOpening, mapSaidName, type LessonMapInput, type MapGroup } from "./lessonMap";
+import { MAP_LINES, mapClosingLines, mapHereSaid, mapKindsSaid, mapSaidName, mapSteps, type LessonMapInput, type MapGroup } from "./lessonMap";
 import { explainLineId, lineId, manifestParts, parseLineId, promptLineId, sharedLineId, type LinePart } from "./ids";
 import { lineDisplay, lineMarks, lineSegments, lineText, unmarkNamed, wordRefs } from "./narration";
 import {
@@ -152,10 +156,11 @@ export function buildAutoplaySequence(input: SequenceInput): AutoplaySequence {
   const words = ayah.words.length;
   const every = ayah.words.map((_, i) => i + 1);
   const placeOf = new Map(ayah.words.map((w, i) => [w.loc, i + 1]));
-  /** The word a "w${n}" (or "w${n}:compose:${k}") line explains, else null. */
+  /** The word a "meaning:${n}", "w${n}" or "w${n}:compose:${k}" line is about, else null. */
   const explained = (part: string): number | null => {
-    const m = /^w([1-9][0-9]*)(?::compose:[1-9][0-9]*)?$/.exec(part);
-    return m && Number(m[1]) <= words ? Number(m[1]) : null;
+    const m = /^(?:meaning:([1-9][0-9]*)|w([1-9][0-9]*)(?::compose:[1-9][0-9]*)?)$/.exec(part);
+    const wn = m ? Number(m[1] ?? m[2]) : 0;
+    return wn >= 1 && wn <= words ? wn : null;
   };
   const composition = (wn: number) => input.compose?.words[ayah.words[wn - 1]?.loc ?? ""] ?? null;
   /** The animation frame a primer / compose line plays over (the content's
@@ -168,7 +173,7 @@ export function buildAutoplaySequence(input: SequenceInput): AutoplaySequence {
   };
   /** What a line highlights when its manifest does not say (operator,
    *  2026-10-10): the whole ayah for the intro, the recitation, the
-   *  structure and the recap; the word a w${n} line explains; for a taught
+   *  structure and the recap; the word a meaning:${n} or w${n} line is about; for a taught
    *  step, the words it occurs on (the curriculum's `words`: every majrur
    *  word for the step majrur) — or, for a record given without them, the
    *  words tagged with it (Word.concepts) and the words of the ayah's
@@ -293,29 +298,6 @@ export function buildAutoplaySequence(input: SequenceInput): AutoplaySequence {
     );
   }
 
-  // What this ayah brings, before its words (plan L23, L26): ONE step per group of the card, in
-  // step with the narrator (each waits for "Lanjut" in the "Tunggu saya" pace, and "↺ Ulangi"
-  // plays that one group again), each with its lines (MAP_LINES: one sentence per line since
-  // 2026-10-15). The engine's own captions (a page without narration) say what the narration
-  // says, every counted step named (operator 2026-10-15: "always re-mention what they are").
-  const map = input.map ?? null;
-  const said = (items: readonly { name: string }[]) => items.map((it) => mapSaidName(it.name));
-  if (map) {
-    // The steps met again here as a caption names them: the three kinds of word as this ayah has
-    // them (operator 2026-10-18: "in that ayat (example ayat-3) we only have isim").
-    const again = mapHereSaid(map);
-    const kinds = mapKindsSaid(map);
-    const captions: Record<(typeof MAP_LINES)[MapGroup][number], string> = {
-      "map:new": texts.lessonMap.new({ new: said(map.new) }),
-      "map:again": texts.lessonMap.again({ again, kinds }),
-      "map:later": texts.lessonMap.later({ later: mapLaterNames(map), lanjut: map.lanjut.length }),
-      "map:focus": texts.lessonMap.focus({ later: map.later.length, lanjut: map.lanjut.length, new: said(map.new), again, kinds }),
-    };
-    for (const g of mapOpening(map)) {
-      steps.push(step({ id: `map:${g}`, kind: "map", cues: MAP_LINES[g].map((part) => cue(p(part), captions[part])), guides: [] }));
-    }
-  }
-
   const primer = input.compose?.primer;
   if (primer && primer.lines.length) {
     steps.push(
@@ -329,13 +311,51 @@ export function buildAutoplaySequence(input: SequenceInput): AutoplaySequence {
     );
   }
 
+  /** What each word means, one word after another, before any grammar (owner 2026-12-30): the word
+   *  is heard, then its line. */
+  const wordArgs = (w: (typeof ayah.words)[number], wn: number) => ({ n: wn, translit: w.translit, gloss: stripArabic(w.gloss) });
+  const card: Guide = { target: "word-card", label: texts.guide.wordCard };
+  const wordGuide = (wn: number): Guide => ({ target: `mushaf-word:${wn}`, label: texts.guide.mushafWord(wn) });
+  ayah.words.forEach((w, i) => {
+    const wn = i + 1;
+    steps.push(
+      step({
+        id: `w${wn}:recite`,
+        kind: "recite_word",
+        cues: [cue(p(`meaning:${wn}`), texts.wordMeans(wordArgs(w, wn)), [card])],
+        guides: [card, wordGuide(wn)],
+        word: wn,
+        loc: w.loc,
+        recite: { target: "word", word: wn },
+      }),
+    );
+  });
+
+  // The lesson map (plan L23, L26): ONE step per group of its card, in step with the narrator
+  // (each waits for "Lanjut" in the "Tunggu saya" pace, and "↺ Ulangi" plays that one group
+  // again). The engine's own captions (a page without narration) say what the narration says,
+  // every counted step named (operator 2026-10-15: "always re-mention what they are").
+  const map = input.map ?? null;
+  const said = (items: readonly { name: string }[]) => items.map((it) => mapSaidName(it.name));
+  const mapStep = (g: MapGroup) => {
+    if (!map || !mapSteps(map).includes(g)) return;
+    // The steps met again here as a caption names them: the three kinds of word as this ayah has
+    // them (operator 2026-10-18: "in that ayat (example ayat-3) we only have isim").
+    const caption = g === "new" ? texts.lessonMap.new({ new: said(map.new) }) : texts.lessonMap.again({ again: mapHereSaid(map), kinds: mapKindsSaid(map) });
+    steps.push(step({ id: `map:${g}`, kind: "map", cues: MAP_LINES[g].map((part) => cue(p(part), caption)), guides: [] }));
+  };
+  mapStep("learnt");
+
   /** One exercise's step: its introduction, the prompt of each control, and the explanation of
    *  each question's correct answer. */
   const exerciseStep = (key: ExerciseKey): AutoplayStep => {
     const t = texts.exercise[key];
     const parts = PARTS_OF[key];
-    const cues: Cue[] = [cue(p(`ex:${key}:intro`), t.intro)];
-    const lead = [0];
+    // What isim, fi'il and huruf are, before the first warm-up of all: from the manifest only, which
+    // has the line in that one lesson.
+    const kinds = key === "word-kind" ? p("ex:word-kind:kinds") : null;
+    const cues: Cue[] = [...(kinds && input.narration && manifestParts(input.narration, kinds) ? [cue(kinds, "")] : []), cue(p(`ex:${key}:intro`), t.intro)];
+    const lead = cues.map((_, i) => i);
     const promptCue: Partial<Record<GuidePart, number>> = {};
     const guides: Partial<Record<GuidePart, Guide>> = {};
     for (const part of parts) {
@@ -367,37 +387,37 @@ export function buildAutoplaySequence(input: SequenceInput): AutoplaySequence {
   };
   const asked = canonicalExercises(input.exercises);
   // The warm-up (operator 2026-10-13: "in every ayat we identify first each words fall into which
-  // category: ismu, fi'il or harf. it's kind of exercise, kind of warming up"): asked before the
-  // first word, after what the ayah brings. It WAITS for the learner like every exercise.
+  // category: ismu, fi'il or harf. it's kind of exercise, kind of warming up"): asked once every
+  // word's meaning is known, before the first is taken apart. It WAITS for the learner like every
+  // exercise.
   for (const key of asked) if (OPENING_EXERCISES.includes(key)) steps.push(exerciseStep(key));
+
+  if (words) {
+    steps.push(
+      step({
+        id: "words_again",
+        kind: "words_again",
+        cues: [cue(sharedLineId("words_again"), texts.shared.words_again)],
+        guides: [card, wordGuide(1)],
+        word: 1,
+        loc: ayah.words[0].loc,
+      }),
+    );
+  }
 
   ayah.words.forEach((w, i) => {
     const wn = i + 1;
-    const wordGuide: Guide = { target: `mushaf-word:${wn}`, label: texts.guide.mushafWord(wn) };
-    const a = { n: wn, translit: w.translit, gloss: stripArabic(w.gloss) };
-    steps.push(
-      step({
-        id: `w${wn}:recite`,
-        kind: "recite_word",
-        cues: [],
-        caption: clean(stripArabic(texts.wordIntro(a))),
-        guides: [wordGuide],
-        word: wn,
-        loc: w.loc,
-        recite: { target: "word", word: wn },
-      }),
-    );
+    const a = wordArgs(w, wn);
     const comp = composition(wn);
     // A word with a composition: its line is the gloss and the lead; the
     // frames say the why part by part.
     const why = comp ? (comp.lead ?? "") : latinSentences(w.why);
-    const card: Guide = { target: "word-card", label: texts.guide.wordCard };
     steps.push(
       step({
         id: `w${wn}`,
         kind: "explain",
         cues: [cue(p(`w${wn}`), `${texts.meaning(a)} ${why}`.trim(), [card])],
-        guides: [card, wordGuide],
+        guides: [card, wordGuide(wn)],
         word: wn,
         loc: w.loc,
       }),
@@ -411,7 +431,7 @@ export function buildAutoplaySequence(input: SequenceInput): AutoplaySequence {
           id: `w${wn}:compose`,
           kind: "compose",
           cues,
-          guides: [card, wordGuide],
+          guides: [card, wordGuide(wn)],
           word: wn,
           loc: w.loc,
           // The ayah's last word, after the line that says the recitation stops on it: heard once
@@ -428,6 +448,9 @@ export function buildAutoplaySequence(input: SequenceInput): AutoplaySequence {
       );
     }
   });
+
+  // What is new here, right before it is taught.
+  mapStep("new");
 
   for (const c of input.introduced) {
     const summary = latinSentences(c.summary);

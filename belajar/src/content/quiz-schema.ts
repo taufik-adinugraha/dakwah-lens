@@ -56,7 +56,7 @@ export const WordKind = z.enum(["isim", "fiil", "huruf"]);
 export type WordKind = z.infer<typeof WordKind>;
 
 /**
- * A question of the WARM-UP that opens an ayah's lesson (operator 2026-10-13: "in every ayat we
+ * A question of the WARM-UP, the first exercise of an ayah's lesson (operator 2026-10-13: "in every ayat we
  * identify first each words fall into which category: ismu, fi'il or harf. it's kind of exercise,
  * kind of warming up"; pipeline/quiz.py "the warm-up"). Derived, never authored. `ask` says what
  * kind of question it is — "kind" today: which of the three kinds is this part of a word? A later

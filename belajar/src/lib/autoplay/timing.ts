@@ -9,11 +9,10 @@
  * no loading: every recitation of one word was held for the reading time of
  * the caption under it, a rule from before the narration had a voice — a
  * one-second word, then five to ten seconds of silence. Now:
- *  - a word's opening step ("w${n}:recite") in a narrated lesson lasts as long
- *    as the imam's word and the pause after him: its caption only names the
- *    word the card shows, and the narrator speaks next. Where the word's line
- *    has no voice (a caption-only lesson, or its audio failed this visit) the
- *    caption is all the learner has, and keeps its reading time (readMs);
+ *  - a word ("w${n}:recite") is followed by its line after the pause after it, in
+ *    every lesson: that line, which says what the word means, is the caption from
+ *    the start, and has its voice or its reading time (readMs) once the word is
+ *    heard;
  *  - the ayah's last word, recited once more after the last line of its
  *    composition, lasts as long as the imam's word and the pause after him in
  *    every lesson: that line stays the caption, so nothing new is to be read;

@@ -87,11 +87,11 @@ export function stageSequence(s: SurahContent, a: Ayah, locale: string, narratio
     compose: composeInput(s.slug, a),
     examples: lessonExamplesFor(s, a).examples,
     // The lesson map (operator 2026-10-13, plan L23 and L26): in a surah that has one (content/map),
-    // what the ayah brings is said after the imam's recitation, one step per group of its card, and
-    // what it taught before the recap; on every locale — the card lists the steps, the caption
+    // what comes up again is said before the warm-up, what is new after the words, and what the ayah
+    // taught before the recap, one step per group of its card; on every locale — the card lists the steps, the caption
     // follows the narration when there is one.
     map: lessonMapInput(s.slug, a.ayah),
-    // Every word heard on its own (its opening step, an example, Dengar dan klik, a word the
+    // Every word heard on its own (with its meaning, an example, Dengar dan klik, a word the
     // learner clicks) is the narrator's recording of it, never the imam's cut (operator 2026-10-14).
     voice: wordVoice,
   });

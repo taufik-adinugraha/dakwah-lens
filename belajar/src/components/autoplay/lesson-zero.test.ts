@@ -24,7 +24,7 @@ import {
   type AutoplaySequence,
   type AutoplayState,
 } from "@/lib/autoplay";
-import { exampleProblems, sequenceProblems } from "@/lib/autoplay/checks";
+import { driveToEnd, exampleProblems, sequenceProblems } from "@/lib/autoplay/checks";
 import { composeFor, composeInput } from "@/lib/compose-content";
 import { SURAHS, WORD_AR } from "@/lib/content";
 import { CURRICULUM, taughtAt, taughtInZero, ZERO_HOST } from "@/lib/curriculum";
@@ -372,7 +372,11 @@ describe("where it is linked", () => {
     const ayah = read("src/app/[locale]/quran/[surah]/[ayah]/page.tsx");
     expect(ayah).toContain("data-intro-hint");
     expect(ayah).toContain("ZERO_HOST?.slug === s.slug && a.ayah === s.ayat[0].ayah");
-    expect([id.Intro.ayah1_question, id.Intro.ayah1_link]).toEqual(["Belum mengenal harakat?", "Mulai dari Pengantar."]);
+    // In words a first-time visitor knows ("harakat" is what the lesson teaches), and how long it takes.
+    expect([id.Intro.ayah1_question, id.Intro.ayah1_link]).toEqual(["Belum kenal tanda bunyi huruf Arab?", "Mulai dari Pengantar, 5 menit."]);
+    expect(id.Front.primer).toBe(id.Intro.ayah1_question);
+    expect(en.Front.primer).toBe(en.Intro.ayah1_question);
+    expect(driveToEnd(seq, "biasa", "prompt").ms / 60_000).toBeCloseTo(5, 0);
     // The ayah page no longer hands the primer to its stage by the primer's own ayah.
     expect(ayah).toContain("primerAyah(composeFile.primer) === a.ayah");
     expect(ayahHref("al-fatihah", 1)).toBe("/quran/al-fatihah/1");

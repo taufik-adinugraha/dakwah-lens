@@ -49,6 +49,7 @@ export function GuidedExercise({
   progressId,
   data,
   tapWords,
+  naming = null,
   guided,
 }: {
   exercise: ExerciseKey;
@@ -57,6 +58,8 @@ export function GuidedExercise({
   /** The mushaf words of the ayah (Dengar dan klik), each with the narrator's recording of it
    *  (what is played: never the imam's recitation cut at the word, operator 2026-10-14). */
   tapWords: { index: number; ar: string; translit: string; gloss: string; voice: Clip | null }[];
+  /** The kind of word the warm-up's opening lines name right now (caption.ts kindSaid). */
+  naming?: string | null;
   guided: ExerciseGuide;
 }) {
   const { quiz } = data;
@@ -65,7 +68,7 @@ export function GuidedExercise({
   switch (exercise) {
     case "word-kind": {
       const p = planOf(quiz, "word-kind");
-      return p && wrap(<WordKind id={progressId} words={data.words} questions={p.questions} kinds={quiz.kinds} guided={guided} compact />);
+      return p && wrap(<WordKind id={progressId} words={data.words} questions={p.questions} kinds={quiz.kinds} naming={naming} guided={guided} compact />);
     }
     case "tap-word": {
       const p = planOf(quiz, "tap-word");

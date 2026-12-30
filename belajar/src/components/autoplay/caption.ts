@@ -25,8 +25,8 @@
  * meanings; and what a quotation comes after ("Terjemahannya:") may stand in
  * the part before, so a part is never read alone.
  *
- * A LESSON-MAP line (operator 2026-10-13, plan L23: what an ayah brings, what
- * it taught) is a list read beside its card, and on a phone the card needs
+ * A LESSON-MAP line (operator 2026-10-13, plan L23: what is new in an ayah,
+ * what it taught) is a list read beside its card, and on a phone the card needs
  * the room: its karaoke caption shows ONE ≤180-character part at a time —
  * the part with the word being said, its words lit as on any karaoke caption
  * (karaokeParts) — as a text caption does, instead of the whole line (ayah
@@ -34,7 +34,8 @@
  *
  * The mushaf line and the word card (stageMarks): the words the line on
  * screen highlights (the whole ayah for the intro, the recitation lead,
- * the structure and the recap; the word explained; a concept's words), and
+ * the structure and the recap; the word whose meaning is told, and the word
+ * explained; a concept's words), and
  * the word whose large card sits above the caption. While the imam recites,
  * only his current word is lit (the player's activeWord), plus the word of
  * a word step.
@@ -226,7 +227,7 @@ export function karaokeParts(parts: readonly string[], words: readonly KaraokeWo
   return w === words.length ? out : null;
 }
 
-/** Is `line` a lesson-map line ("…:map:new", "…:map:again", "…:map:later", "…:learned"), whose
+/** Is `line` a lesson-map line ("…:map:new", "…:map:again", "…:map:total", "…:learned"), whose
  *  karaoke caption goes part by part? */
 const byParts = (line: string) => {
   const id = parseLineId(line);
@@ -311,8 +312,8 @@ export function stageMarks(seq: AutoplaySequence, state: AutoplayState): { marke
   if (!state.started || state.phase === "idle" || state.phase === "finished") return none;
   const step = seq.steps[state.idx];
   if (!step || step.kind === "exercise") return none;
-  // A word step is about its word, the imam reciting it or not.
-  if (step.kind === "recite_word" && step.word) return { marked: [step.word], focus: step.word };
+  // A word step is about its word, heard now or not; "kembali ke kata pertama" is about the first.
+  if ((step.kind === "recite_word" || step.kind === "words_again") && step.word) return { marked: [step.word], focus: step.word };
   // An example beat: its word when it is this ayah's (lit as the imam recites it), else the word
   // the step explains. A concept's example has a card of its own (LessonStage), a bentuk dasar
   // its composition.
@@ -337,6 +338,26 @@ export function stageMarks(seq: AutoplaySequence, state: AutoplayState): { marke
     return { marked: [], focus: step.kind === "explain" || step.kind === "compose" ? (step.cues[0]?.focus ?? null) : null };
   }
   return { marked: cue.highlight, focus: cue.focus };
+}
+
+/**
+ * The kind of word the warm-up's first lines are naming right now (a key of `kinds`, the answers as
+ * the buttons show them: "isim (اِسْم)"), or null: from the moment the narrator says a kind until he
+ * says the next, so what he says of it ("yaitu nama benda, orang, atau sifat") is about the answer
+ * that is lit. Only while one of those lines is being said — a kind left lit while the question
+ * waits would look like its answer — and only with the line's words (karaoke): without a recording
+ * the caption alone says it.
+ */
+export function kindSaid(line: string | null, caption: StageCaption, kinds: Readonly<Record<string, string>>): string | null {
+  if (!line || !/:ex:word-kind:(?:kinds|intro)$/.test(line) || caption.kind !== "karaoke") return null;
+  // The narration's display writes fi’il, the quiz fi'il.
+  const plain = (s: string) => s.replace(/[’‘]/gu, "'");
+  for (let i = caption.now; i >= 0; i--) {
+    const said = plain(caption.words[i][0]);
+    const kind = Object.keys(kinds).find((k) => said.startsWith(plain(kinds[k])));
+    if (kind) return kind;
+  }
+  return null;
 }
 
 /** The animation on screen: which step's frames, which frame (1-based), and

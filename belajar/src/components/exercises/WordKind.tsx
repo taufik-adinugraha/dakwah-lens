@@ -33,11 +33,17 @@ type Props = {
   /** The three answers as the buttons show them, "isim (اِسْم)" (content/quiz `kinds`), in the
    *  order the lessons name them. */
   kinds: Record<string, string>;
+  /** The kind the narrator is naming right now, before the first question (its answer is lit). */
+  naming?: string | null;
   /** Guided mode (see ExerciseShell.tsx). */
   guided?: ExerciseGuide;
   /** Hide the heading and instruction (the stage shows its own). */
   compact?: boolean;
 };
+
+/** What each kind is, in a few plain words under its answer (the words of the narrator's line that
+ *  explains the three, content/narration "ex:word-kind:kinds"). */
+const KIND_MEANS = { isim: "kind_means_isim", fiil: "kind_means_fiil", huruf: "kind_means_huruf" } as const;
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -45,7 +51,7 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
  * THE WARM-UP — "isim, fi'il, atau huruf?" (operator 2026-10-13: "i think it's better in every
  * ayat we identify first each words fall into which category: ismu, fi'il or harf. it's kind of
  * exercise, kind of warming up"; he approved: the learner guesses first, and the answer gives the
- * visible sign). It opens an ayah's lesson, before its first word, and asks each PART of each
+ * visible sign). It is an ayah's first exercise, once every word has its meaning, and asks each PART of each
  * word in order: a word of two parts ("dengan" + "nama") is two questions.
  *
  * What a question shows: the word cut into its parts, in the ayah's own reading order (right to
@@ -68,7 +74,7 @@ export function WordKind(props: Props) {
   return <WordKindRound key={round} {...props} restarted={round > 0} onRestart={restart} />;
 }
 
-function WordKindRound({ id, words, questions, kinds, guided, compact, restarted, onRestart }: Props & { restarted: boolean; onRestart: () => void }) {
+function WordKindRound({ id, words, questions, kinds, guided, compact, naming = null, restarted, onRestart }: Props & { restarted: boolean; onRestart: () => void }) {
   const t = useTranslations("Exercise");
   const items = useMemo(
     () =>
@@ -165,10 +171,15 @@ function WordKindRound({ id, words, questions, kinds, guided, compact, restarted
             <ul data-guide={mark("options")} className="grid grid-cols-1 gap-3 @md:grid-cols-3">
               {options.map((opt) => (
                 <li key={opt}>
-                  <OptionButton state={optionState(opt, q.answer, q.tried, q.resolved)} onClick={() => q.choose(opt)} optionKey={opt}>
+                  <OptionButton state={optionState(opt, q.answer, q.tried, q.resolved)} onClick={() => q.choose(opt)} optionKey={opt} lit={opt === naming}>
                     <span>
                       <MixedText text={cap(kinds[opt])} />
                     </span>
+                    {opt in KIND_MEANS && (
+                      <span data-kind-means className="text-center text-sm text-balance text-ink-muted">
+                        <MixedText text={t(KIND_MEANS[opt as keyof typeof KIND_MEANS])} />
+                      </span>
+                    )}
                   </OptionButton>
                 </li>
               ))}

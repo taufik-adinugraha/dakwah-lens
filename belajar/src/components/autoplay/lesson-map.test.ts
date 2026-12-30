@@ -21,22 +21,21 @@ import {
   MAP_ARABIC_GLOSS,
   MAP_GROUPS,
   MAP_HERE_FULL,
-  MAP_LATER_FULL,
   MAP_LINES,
   mapClosingLines,
   mapHere,
   mapHereSaid,
   mapKindsSaid,
-  mapLaterWhere,
   mapLatinName,
   mapListId,
-  mapOpening,
-  mapPronounId,
   mapSaidName,
+  mapSteps,
   mapTotal,
   parseLineId,
   reduceAutoplay,
   type AutoplayEvent,
+  type AutoplaySequence,
+  type AutoplayState,
   type LessonMapFile,
   type LessonMapInput,
   type MapKind,
@@ -70,7 +69,8 @@ import { AUTOPLAY_TEXT_SETS } from "./texts";
 // carries those lists for a surah that is switched on, each step with its name. Here: the file
 // held to the curriculum, the names (the ones the "Konsep baru: …" captions use), the steps of the
 // autoplay sequence — ONE PER GROUP, in step with the narrator, each with its lines (since
-// 2026-10-15 every counted step is named: one sentence per line) —, the per-surah switch, and the
+// 2026-10-15 every counted step is named: one sentence per line), each where it is of use (owner
+// 2026-12-30: "new things after the words, no coming later list") —, the per-surah switch, and the
 // card, one group at a time. That a browser DRAWS the cards is checked in CI
 // (scripts/ci/screenshots.mjs lessonMapChecks).
 
@@ -83,7 +83,16 @@ vi.mock("@/i18n/navigation", () => ({
 const BELAJAR = fileURLToPath(new URL("../../../", import.meta.url));
 const FATIHAH = SURAHS.find((s) => s.slug === "al-fatihah")!;
 const FILE = lessonMapFor("al-fatihah")!;
-const OPENING = MAP_GROUPS.map((g) => `map:${g}`);
+/** The lesson walked to a step with "Berikutnya" (an exercise on the way is left with "Lewati
+ *  latihan", as a learner would). Bounded: a step that is gone fails here, it does not spin. */
+const walkTo = (seq: AutoplaySequence, from: AutoplayState, step: string): AutoplayState => {
+  let s = from;
+  for (let k = 0; k < 4 * seq.steps.length && seq.steps[s.idx].id !== step; k++) {
+    s = reduceAutoplay(seq, s, seq.steps[s.idx].kind === "exercise" ? { type: "skip" } : { type: "next" });
+  }
+  expect(seq.steps[s.idx].id).toBe(step);
+  return s;
+};
 
 /** Al-Fatihah, measured on 2026-10-13 (the same table as pipeline/test_validate_map.py and
  *  curriculum.test.ts): ayah → [new, the learnt steps that occur here, later, lanjut]. */
@@ -196,27 +205,24 @@ describe("the lesson map file (content/map) and the per-surah switch", () => {
     }
   });
 
-  it("an ayah's map as the lesson takes it: names, what comes up again, where a postponed step is taught", () => {
+  it("an ayah's map as the lesson takes it: names, what comes up again, whether it is the first lesson with an ayah — nothing of what comes later", () => {
     const m = lessonMapInput("al-fatihah", 6)!;
     expect(m.new.map((x) => x.name)).toEqual(["Jumlah fi’liyyah (جُمْلَة فِعْلِيَّة)", "Maf’ul bih (مَفْعُول بِه)", "Manshub (مَنْصُوب)"]);
     expect(mapHere(m).map((x) => x.id)).toEqual(TABLE[6][1]);
     expect(mapTotal(m)).toBe(16);
-    // Fi'il amr is taught in An-Nas 1: another surah.
-    expect(m.later).toEqual([{ id: "fiil-amr", name: FILE.steps["fiil-amr"].name, surah: 114, ayah: 1 }]);
-    expect(lessonMapInput("al-fatihah", 1)!.later.map((x) => [x.id, x.surah, x.ayah])).toEqual([
-      ["alif-lam", 1, 3],
-      ["naat", 1, 3],
-      ["idhafah", 1, 4],
-    ]);
-    expect(m.lanjut.map((x) => x.name)).toEqual(["Isim fa’il (اِسْم فَاعِل)", "Bab istif‘āl (اِسْتِفْعَال)", "I’lal (إِعْلَال)"]);
-    // Which opening groups an ayah has: what is new always; learnt once something was; later when
-    // a step is postponed or a next-level topic is there.
-    const made = (o: Partial<LessonMapInput>): LessonMapInput => ({ surah: 1, new: [], learnt: [], later: [], lanjut: [], ...o });
-    expect(mapOpening(made({}))).toEqual(["new"]);
-    expect(mapOpening(made({ learnt: [{ id: "a", name: "A", here: false }] }))).toEqual(["new", "learnt"]);
-    expect(mapOpening(made({ lanjut: [{ id: "x", name: "X" }] }))).toEqual(["new", "later"]);
-    expect(mapOpening(m)).toEqual(["new", "learnt", "later"]);
-    for (const a of FATIHAH.ayat) expect(mapOpening(lessonMapInput("al-fatihah", a.ayah)!), a.loc).toEqual(["new", "learnt", "later"]);
+    // What a later lesson teaches and the next level are the file's, and no lesson's (owner 2026-12-30).
+    expect(FILE.ayat[5]).toMatchObject({ later: ["fiil-amr"], lanjut: ["isim-fail", "bab-istifal", "ilal"] });
+    for (const s of SURAHS) for (const a of s.ayat) expect(Object.keys(lessonMapInput(s.slug, a.ayah)!), a.loc).not.toEqual(expect.arrayContaining([expect.stringMatching(/later|lanjut/)]));
+    // The first lesson with an ayah: everything learnt before it is lesson zero's.
+    expect(SURAHS.flatMap((s) => s.ayat.filter((a) => lessonMapInput(s.slug, a.ayah)!.first).map((a) => a.loc))).toEqual(["1:1"]);
+    // Which steps an ayah's map has: what comes up again, once an earlier ayah taught something;
+    // what is new, always.
+    const made = (o: Partial<LessonMapInput>): LessonMapInput => ({ new: [], learnt: [], first: false, ...o });
+    const learnt = [{ id: "a", name: "A", here: false }];
+    expect(mapSteps(made({}))).toEqual(["new"]);
+    expect(mapSteps(made({ learnt }))).toEqual(["learnt", "new"]);
+    expect(mapSteps(made({ learnt, first: true }))).toEqual(["new"]);
+    for (const s of SURAHS) for (const a of s.ayat) expect(mapSteps(lessonMapInput(s.slug, a.ayah)!), a.loc).toEqual(a.loc === "1:1" ? ["new"] : ["learnt", "new"]);
     expect(mapLatinName("Mu’rab (مُعْرَب) dan mabni (مَبْنِيّ)")).toBe("Mu’rab dan mabni");
     expect(mapLatinName("Tiga jenis kata")).toBe("Tiga jenis kata");
   });
@@ -277,22 +283,30 @@ describe("a step's name is the one its Konsep baru caption uses", () => {
 });
 
 describe("the lesson map in the autoplay sequence", () => {
-  it("Al-Fatihah: one step per group right after the imam's recitation, learned right before the recap — each with its lines, no word marked", () => {
+  it("Al-Fatihah: what comes up again between the meanings and the warm-up (not in ayah 1), what is new right after the words, learned right before the recap — each with its lines, no word marked", () => {
     for (const a of FATIHAH.ayat) {
       for (const locale of ["id", "en"] as const) {
         const seq = stageSequence(FATIHAH, a, locale);
         const ids = seq.steps.map((s) => s.id);
         const where = `al-fatihah ${a.ayah} (${locale})`;
-        expect(ids.slice(0, 5), where).toEqual(["intro", "recite", ...OPENING]);
-        // After the map: the warm-up that opens the lesson (operator 2026-10-13: "in every ayat
-        // we identify first each words fall into which category"), then the first word (in ayah 1
-        // the harakat primer stood there until 2026-10-13: it is lesson zero's now).
-        expect(ids.slice(5, 7), where).toEqual(["ex:word-kind", "w1:recite"]);
+        const words = a.words.length;
+        const map = lessonMapInput("al-fatihah", a.ayah)!;
+        const groups = a.ayah === 1 ? (["new"] as const) : MAP_GROUPS;
+        // The meaning first (owner 2026-12-30): every word with what it means, then what comes up
+        // again and the warm-up that asks for it, then the words in their parts.
+        expect(ids.slice(0, 2 + words), where).toEqual(["intro", "recite", ...a.words.map((_, i) => `w${i + 1}:recite`)]);
+        const opening = [...(a.ayah === 1 ? [] : ["map:learnt"]), "ex:word-kind", "words_again", "w1"];
+        expect(ids.slice(2 + words, 2 + words + opening.length), where).toEqual(opening);
+        // What is new right after the last word, right before the first of it is taught.
+        const lastWord = Math.max(...seq.steps.flatMap((s, i) => (s.kind === "explain" || s.kind === "compose" ? [i] : [])));
+        expect([ids[lastWord + 1], seq.steps[lastWord + 2].kind], where).toEqual(["map:new", "concept"]);
+        expect(ids[lastWord + 2], where).toMatch(new RegExp(`^concept:${taughtAt(a)[0].id}`));
         expect(ids, where).not.toContain("primer");
         expect(ids.slice(-3), where).toEqual(["learned", "recap", a.ayah === 7 ? "done" : "next"]);
         expect(ids.indexOf("learned"), where).toBeGreaterThan(Math.max(...seq.steps.flatMap((s, i) => (s.kind === "exercise" || s.kind === "structure" ? [i] : []))));
-        const map = lessonMapInput("al-fatihah", a.ayah)!;
-        for (const group of [...MAP_GROUPS, "learned"] as const) {
+        // Nothing says what a later lesson teaches.
+        expect(seq.steps.flatMap((s) => s.lines).filter((l) => /:map:(?:later|focus)$/.test(l)), where).toEqual([]);
+        for (const group of [...groups, "learned"] as const) {
           const sid = group === "learned" ? "learned" : `map:${group}`;
           const step = seq.steps.find((s) => s.id === sid)!;
           expect(step.kind, where).toBe(group === "learned" ? "learned" : "map");
@@ -322,35 +336,50 @@ describe("the lesson map in the autoplay sequence", () => {
           const said = (part: string) => seq.steps.flatMap((s) => s.cues).find((c) => c.line === `al-fatihah:${a.ayah}:${part}`)!.caption;
           const named = (items: readonly { name: string }[]) => items.map((it) => mapSaidName(it.name));
           expect(said("map:new"), where).toContain(String(map.new.length));
-          expect(said("map:later"), where).toContain(String(map.lanjut.length));
           expect(said("map:total"), where).toContain(String(mapTotal(map)));
-          for (const [part, items] of [["map:new", map.new], ["map:later", map.later], ["map:focus", map.new], ["learned", map.new], ["map:total", [...map.learnt, ...map.new]]] as const) {
+          for (const [part, items] of [["map:new", map.new], ["learned", map.new], ["map:total", [...map.learnt, ...map.new]]] as const) {
             for (const n of named(items)) expect(said(part), `${where} ${part}`).toContain(n);
           }
           // What comes up again: the three kinds of word as this ayah has them (2026-10-18).
-          for (const n of mapHereSaid(map)) expect(said("map:again"), where).toContain(n);
-          const k = mapKindsSaid(map);
-          expect(!!k, where).toBe(KINDS[a.ayah].length < 3);
-          if (k) expect(said("map:again"), where).toContain(`Of ${k.step}, this ayah has only ${k.kinds.join(" and ")}.`);
-          for (const it of map.lanjut) expect(said("map:later") + said("map:focus"), where).not.toContain(mapLatinName(it.name));
+          if (a.ayah > 1) {
+            for (const n of mapHereSaid(map)) expect(said("map:again"), where).toContain(n);
+            const k = mapKindsSaid(map);
+            expect(!!k, where).toBe(KINDS[a.ayah].length < 3);
+            if (k) expect(said("map:again"), where).toContain(`Of ${k.step}, this ayah has only ${k.kinds.join(" and ")}.`);
+          }
         }
         const ctx = { ayah: a, last: a.ayah === 7, exercises: availableExercises(quizAyah("al-fatihah", a.ayah)), introduced: taughtAt(a), compose: composeInput("al-fatihah", a) };
         expect(sequenceProblems(seq, { ...ctx, map }), where).toEqual([]);
         // The engine's own check refuses a lesson whose steps and map disagree.
         expect(sequenceProblems(seq, ctx).join("\n"), where).toContain("a map step in a lesson without a lesson map");
-        // … and a group played in another order, or left out.
-        const swapped = structuredClone(seq);
-        [swapped.steps[2], swapped.steps[3]] = [swapped.steps[3], swapped.steps[2]];
-        expect(sequenceProblems(swapped, { ...ctx, map }).join("\n"), where).toContain("are not the steps right after the imam's ayah, one per group");
+        // … and a group played in another place, or left out.
+        const at = (s: AutoplaySequence, sid: string) => s.steps.findIndex((x) => x.id === sid);
+        const early = structuredClone(seq);
+        early.steps.splice(2, 0, ...early.steps.splice(at(early, "map:new"), 1));
+        const problems = sequenceProblems(early, { ...ctx, map }).join("\n");
+        expect(problems, where).toContain("the words with their meanings are not the steps right after the imam's ayah");
+        expect(problems, where).toContain("what is new in the ayah (map:new) is not said right after its words");
         const dropped = structuredClone(seq);
-        dropped.steps.splice(3, 1);
-        expect(sequenceProblems(dropped, { ...ctx, map }).join("\n"), where).toContain("are not the steps right after the imam's ayah, one per group");
-        // … and a step that lost one of its lines (the reassurance), or says them in another order.
+        dropped.steps.splice(at(dropped, "map:new"), 1);
+        expect(sequenceProblems(dropped, { ...ctx, map }).join("\n"), where).toContain("the lesson map's steps are ");
+        if (a.ayah > 1) {
+          const late = structuredClone(seq);
+          late.steps.splice(at(late, "words_again"), 0, ...late.steps.splice(at(late, "map:learnt"), 1));
+          expect(sequenceProblems(late, { ...ctx, map }).join("\n"), where).toContain("between the meanings of the words and the words in their parts stand ");
+        }
+        // … a step that says what comes later, …
+        const ahead = structuredClone(seq);
+        const news = ahead.steps[at(ahead, "map:new")];
+        news.cues.push({ ...news.cues[0], line: `al-fatihah:${a.ayah}:map:later` });
+        news.lines.push(`al-fatihah:${a.ayah}:map:later`);
+        const says = sequenceProblems(ahead, { ...ctx, map }).join("\n");
+        expect(says, where).toContain(`map:new: al-fatihah:${a.ayah}:map:later lists what is taught later, which no lesson says`);
+        // … and a step that lost one of its lines (the running total), or says them in another order.
         const lost = structuredClone(seq);
-        const later = lost.steps.find((s) => s.id === "map:later")!;
-        later.cues.pop();
-        later.lines.pop();
-        expect(sequenceProblems(lost, { ...ctx, map }).join("\n"), where).toContain(`map:later: a lesson map step is its lines (al-fatihah:${a.ayah}:map:later, al-fatihah:${a.ayah}:map:focus), in order`);
+        const closing = lost.steps[at(lost, "learned")];
+        closing.cues.pop();
+        closing.lines.pop();
+        expect(sequenceProblems(lost, { ...ctx, map }).join("\n"), where).toContain(`learned: a lesson map step is its lines (al-fatihah:${a.ayah}:learned, al-fatihah:${a.ayah}:map:total), in order`);
         const turned = structuredClone(seq);
         turned.steps.find((s) => s.id === "learned")!.cues.reverse();
         expect(sequenceProblems(turned, { ...ctx, map }).join("\n"), where).toContain("learned: a lesson map step is its lines");
@@ -372,8 +401,7 @@ describe("the lesson map in the autoplay sequence", () => {
     const digits = (display: string) =>
       display
         .replace(MAP_ARABIC_GLOSS, "")
-        .replace(new RegExp(`\\b(${NUM}) hal\\b`, "g"), (_m, n: string) => `${value(n)} hal`)
-        .replace(/di ayat (pertama|ke([a-z]+(?: belas)?))\b/g, (_m, w: string, n?: string) => `di ayat ${w === "pertama" ? 1 : value(n!)}`);
+        .replace(new RegExp(`\\b(${NUM}) hal\\b`, "g"), (_m, n: string) => `${value(n)} hal`);
     const lines = narrationFor("al-fatihah")!.lines;
     let checked = 0;
     for (const a of FATIHAH.ayat) {
@@ -394,11 +422,11 @@ describe("the lesson map in the autoplay sequence", () => {
         checked++;
       }
     }
-    expect(checked).toBe(42); // six lines an ayah since 2026-10-17 (the learnt-so-far line removed)
+    // What is new, what comes up again (not in ayah 1), and the closing's two (2026-12-30).
+    expect(checked).toBe(27);
   });
 
   it("the engine's captions name every step, in every locale's set", () => {
-    const later = (ayat: (number | null)[]) => ayat.map((ayah, i) => ({ name: ["alif lam", "na’t", "idhafah", "badal"][i], ayah }));
     for (const [locale, texts] of Object.entries(AUTOPLAY_TEXT_SETS)) {
       const said = [
         texts.lessonMap.new({ new: ["majrur", "huruf jar"] }),
@@ -407,11 +435,6 @@ describe("the lesson map in the autoplay sequence", () => {
         texts.total({ total: ["harakat", "tiga jenis kata"], fresh: false }),
         texts.lessonMap.again({ again: ["tiga jenis kata"] }),
         texts.lessonMap.again({ again: [] }),
-        texts.lessonMap.later({ later: later([3, 3, 4]), lanjut: 1 }),
-        texts.lessonMap.later({ later: [], lanjut: 2 }),
-        texts.lessonMap.later({ later: later([3, 3, 4, null]), lanjut: 0 }),
-        texts.lessonMap.focus({ later: 3, lanjut: 1, new: ["majrur", "huruf jar"], again: [] }),
-        texts.lessonMap.focus({ later: 0, lanjut: 2, new: [], again: ["tiga jenis kata"] }),
         texts.learned({ new: ["majrur", "huruf jar"], again: [] }),
         texts.learned({ new: [], again: ["dhamir", "mu’rab dan mabni"] }),
         texts.learned({ new: [], again: [] }),
@@ -426,30 +449,19 @@ describe("the lesson map in the autoplay sequence", () => {
       expect(said[1], locale).not.toMatch(/\d/);
       expect(said[2], locale).toMatch(/2[\s\S]*harakat[\s\S]*tiga jenis kata/);
       expect(said[3], locale).toContain("tiga jenis kata");
-      expect(said[5], locale).toMatch(/3[\s\S]*alif lam[\s\S]*na’t[\s\S]*idhafah[\s\S]*1/);
-      expect(said[6], locale).toContain("2");
-      expect(said[7], locale).toMatch(/4[\s\S]*badal/);
-      expect(said[8], locale).toMatch(/majrur[\s\S]*huruf jar/);
-      expect(said[9], locale).toContain("tiga jenis kata");
-      expect(said[11], locale).toMatch(/2[\s\S]*dhamir[\s\S]*mu’rab dan mabni/);
-      expect(said[12], locale).not.toMatch(/\d/);
-      expect(said[13], locale).toMatch(/4[\s\S]*harakat, tiga jenis kata, majrur, and huruf jar|4[\s\S]*harakat, tiga jenis kata, majrur, dan huruf jar/);
+      expect(said[5], locale).toMatch(/majrur[\s\S]*huruf jar/);
+      expect(said[6], locale).toMatch(/2[\s\S]*dhamir[\s\S]*mu’rab dan mabni/);
+      expect(said[7], locale).not.toMatch(/\d/);
+      expect(said[8], locale).toMatch(/4[\s\S]*harakat, tiga jenis kata, majrur, and huruf jar|4[\s\S]*harakat, tiga jenis kata, majrur, dan huruf jar/);
     }
     // The Indonesian set is the narration's wording (build_narration.py; the operator's examples).
     const t = AUTOPLAY_TEXT_SETS.id;
     // The opening's learnt-so-far line was removed (operator 2026-10-17: "better to remove this line in
     // every ayat beginning"): no such template, and what comes up again stands on its own.
-    expect("learnt" in t.lessonMap).toBe(false);
+    // Nor one for what comes later (owner 2026-12-30: "no coming later list").
+    expect(Object.keys(t.lessonMap).sort()).toEqual(["again", "new"]);
     expect(t.lessonMap.again({ again: ["tiga jenis kata"] })).toBe("Dari yang sudah kita pelajari, yang kita temui lagi di ayat ini adalah tiga jenis kata.");
     expect(t.lessonMap.again({ again: [] })).toBe("Tidak ada yang kita temui lagi di ayat ini.");
-    expect(t.lessonMap.later({ later: later([3, 3, 4]), lanjut: 1 })).toBe(
-      "Ada 3 hal lagi di ayat ini, tetapi baru akan diajarkan lebih lengkap nanti: alif lam di ayat 3, na’t di ayat 3, dan idhafah di ayat 4. Ada juga 1 hal tingkat lanjut, yang tidak kita bahas di tingkat dasar.",
-    );
-    expect(t.lessonMap.later({ later: later([3, 3]), lanjut: 0 })).toBe("Ada 2 hal lagi di ayat ini, yaitu alif lam dan na’t, tetapi baru akan diajarkan lebih lengkap di ayat 3.");
-    expect(t.lessonMap.focus({ later: 3, lanjut: 1, new: ["majrur", "huruf jar"], again: [] })).toBe(
-      "Sekarang Anda tidak perlu menghafal ketiganya, dan tidak perlu memikirkan hal tingkat lanjut tadi. Mari kita fokus pada pelajaran majrur dan huruf jar terlebih dahulu.",
-    );
-    expect(t.lessonMap.focus({ later: 0, lanjut: 1, new: [], again: [] })).toBe("Sekarang Anda tidak perlu memikirkan yang satu ini. Mari kita fokus pada ayat ini terlebih dahulu.");
     expect(t.total({ total: ["harakat", "tiga jenis kata", "majrur", "huruf jar"], fresh: true })).toBe(
       "Dengan itu, sudah 4 hal yang kita pelajari, yaitu harakat, tiga jenis kata, majrur, dan huruf jar.",
     );
@@ -458,19 +470,17 @@ describe("the lesson map in the autoplay sequence", () => {
     expect(mapListId(["dhamir", "fi’il mudhari’", "mu’rab dan mabni"])).toBe("dhamir, fi’il mudhari’, serta mu’rab dan mabni");
     expect(mapListId(["na’t", "mu’rab dan mabni"])).toBe("na’t, serta mu’rab dan mabni");
     expect(mapListId(["na’t", "badal"])).toBe("na’t dan badal");
-    expect([1, 2, 3, 4, 9].map(mapPronounId)).toEqual(["yang satu ini", "keduanya", "ketiganya", "semuanya", "semuanya"]);
     expect(mapSaidName("‘Athaf (عَطْف)")).toBe("‘athaf");
     expect(mapSaidName("Mu’rab (مُعْرَب) dan mabni (مَبْنِيّ)")).toBe("mu’rab dan mabni");
-    expect([mapLaterWhere(later([3, 3])), mapLaterWhere(later([3, 4])), mapLaterWhere(later([3, null]))]).toEqual([3, "each", null]);
   });
 
   it("a lesson without a map has none of the steps; with one, only those steps are added", () => {
     for (const s of SURAHS) {
       for (const a of s.ayat) {
         const seq = stageSequence(s, a, "id");
-        const mapSteps = seq.steps.filter((x) => x.kind === "map" || x.kind === "learned").map((x) => x.id);
+        const steps = seq.steps.filter((x) => x.kind === "map" || x.kind === "learned").map((x) => x.id);
         const map = lessonMapInput(s.slug, a.ayah);
-        expect(mapSteps, `${s.slug} ${a.ayah}`).toEqual(map ? [...mapOpening(map).map((g) => `map:${g}`), "learned"] : []);
+        expect(steps, `${s.slug} ${a.ayah}`).toEqual(map ? [...mapSteps(map).map((g) => `map:${g}`), "learned"] : []);
       }
     }
     // The same lesson with and without its map: the other steps are untouched, in the same order.
@@ -491,41 +501,33 @@ describe("the lesson map in the autoplay sequence", () => {
     expect(JSON.stringify(withMap.steps.filter((s) => s.kind !== "map" && s.kind !== "learned"))).toBe(JSON.stringify(without.steps));
     // An empty map (the very first lesson with nothing in it) still says what is new, and what it
     // taught: the switch is the map. A group with nothing to say has no step.
-    const empty: LessonMapInput = { surah: 1, new: [], learnt: [], later: [], lanjut: [] };
+    const empty: LessonMapInput = { new: [], learnt: [], first: true };
     expect(buildAutoplaySequence({ ...base, map: empty }).steps.filter((s) => s.kind === "map" || s.kind === "learned").map((s) => s.id)).toEqual(["map:new", "learned"]);
-    const noLater: LessonMapInput = { ...lessonMapInput("al-fatihah", a.ayah)!, later: [], lanjut: [] };
-    expect(buildAutoplaySequence({ ...base, map: noLater }).steps.filter((s) => s.kind === "map").map((s) => s.id)).toEqual(["map:new", "map:learnt"]);
+    // Two starts are the first lesson's: what is learnt so far has no step there.
+    const first: LessonMapInput = { ...lessonMapInput("al-fatihah", a.ayah)!, first: true };
+    expect(buildAutoplaySequence({ ...base, map: first }).steps.filter((s) => s.kind === "map").map((s) => s.id)).toEqual(["map:new"]);
   });
 
-  it("the lesson plays its map lines one after another and moves on to the next step by itself", () => {
+  it("the lesson plays each map step's lines and moves on to the next step by itself", () => {
     const seq = stageSequence(FATIHAH, FATIHAH.ayat[1], "id");
-    const send = (s: ReturnType<typeof createAutoplayState>, e: AutoplayEvent) => reduceAutoplay(seq, s, e);
-    let s = send(createAutoplayState(seq), { type: "start", reason: "fresh" });
-    while (seq.steps[s.idx].id !== "map:new") s = send(s, { type: "next" });
+    const start = (pace: "biasa" | "tunggu") => reduceAutoplay(seq, createAutoplayState(seq, { pace }), { type: "start", pace, reason: "fresh" });
+    const over = (a: NonNullable<AutoplayState["activity"]>): AutoplayEvent => (a.kind === "narrate" ? { type: "narration_end", token: a.token } : { type: "timer", token: a.token });
     // Rendered: narrated; not rendered yet: the caption is read at reading pace. Either way one
-    // activity per line, each step ends by itself, and after the last the lesson goes on: to the
-    // warm-up that opens it (operator 2026-10-13), which stands before the first word.
-    const seen: string[] = [];
-    for (let guard = 0; guard < 60 && seq.steps[s.idx].kind === "map"; guard++) {
-      const a = s.activity;
-      expect(a).not.toBeNull();
-      if (!a) break;
-      if (seen.at(-1) !== seq.steps[s.idx].id) seen.push(seq.steps[s.idx].id);
-      s = send(s, a.kind === "narrate" ? { type: "narration_end", token: a.token } : { type: "timer", token: a.token });
+    // activity per line, the step ends by itself, and the lesson goes on: from what comes up again to
+    // the warm-up that asks for it, from what is new to the first of it.
+    for (const [sid, then] of [["map:learnt", "ex:word-kind"], ["map:new", "concept:jumlah-ismiyyah"]]) {
+      let s = walkTo(seq, start("biasa"), sid);
+      for (let guard = 0; guard < 20 && seq.steps[s.idx].id === sid; guard++) {
+        expect(s.activity).not.toBeNull();
+        s = reduceAutoplay(seq, s, over(s.activity!));
+      }
+      expect(seq.steps[s.idx].id).toBe(then);
+      expect(s.phase).not.toBe("paused");
+      // "Tunggu saya": the card waits for Lanjut, so the learner reads it at their own pace.
+      let w = walkTo(seq, start("tunggu"), sid);
+      for (let guard = 0; guard < 20 && w.phase !== "ready" && w.activity; guard++) w = reduceAutoplay(seq, w, over(w.activity));
+      expect([seq.steps[w.idx].id, w.phase]).toEqual([sid, "ready"]);
     }
-    expect(seen).toEqual(OPENING);
-    expect(seq.steps[s.idx].id).toBe("ex:word-kind");
-    expect(seq.steps[s.idx + 1].id).toBe("w1:recite");
-    expect(s.phase).not.toBe("paused");
-    // "Tunggu saya": each group waits for Lanjut, so the learner reads one card at a time.
-    let w = reduceAutoplay(seq, createAutoplayState(seq, { pace: "tunggu" }), { type: "start", pace: "tunggu", reason: "fresh" });
-    while (seq.steps[w.idx].id !== "map:new") w = reduceAutoplay(seq, w, { type: "next" });
-    for (let guard = 0; guard < 20 && w.phase !== "ready"; guard++) {
-      const a = w.activity;
-      if (!a) break;
-      w = reduceAutoplay(seq, w, a.kind === "narrate" ? { type: "narration_end", token: a.token } : { type: "timer", token: a.token });
-    }
-    expect([seq.steps[w.idx].id, w.phase]).toEqual(["map:new", "ready"]);
   });
 
   it("a switched-on surah's manifest has the map lines of every ayah, and no other surah's has any", () => {
@@ -534,13 +536,16 @@ describe("the lesson map in the autoplay sequence", () => {
       const want = s.ayat.flatMap((a) => {
         const map = lessonMapInput(s.slug, a.ayah);
         if (!map) return [];
-        const opening = mapOpening(map).flatMap((g) => MAP_LINES[g]);
-        return [...opening, ...mapClosingLines(map)].map((p) => `${s.slug}:${a.ayah}:${p}`);
+        // The file has a line for every group of the map; what comes later among them, which no
+        // lesson says since 2026-12-30.
+        const entry = lessonMapFor(s.slug)!.ayat.find((x) => x.ayah === a.ayah)!;
+        const later = entry.later.length || entry.lanjut.length ? ["map:later", "map:focus"] : [];
+        return [...MAP_LINES.new, ...(map.learnt.length ? MAP_LINES.learnt : []), ...later, ...mapClosingLines(map)].map((p) => `${s.slug}:${a.ayah}:${p}`);
       });
       expect(lines, s.slug).toEqual(want);
     }
     // Al-Fatihah: the six lines of every ayah, its running total in one line each time.
-    const parts = [...MAP_LINES.new, ...MAP_LINES.learnt, ...MAP_LINES.later, ...MAP_LINES.learned];
+    const parts = [...MAP_LINES.new, ...MAP_LINES.learnt, "map:later", "map:focus", ...MAP_LINES.learned];
     expect(FATIHAH.ayat.every((a) => (lessonMapInput("al-fatihah", a.ayah)!.total ?? []).length === 0)).toBe(true);
     expect(Object.keys(narrationFor("al-fatihah")!.lines).filter((l) => /:(?:map:[a-z]+|learned)$/.test(l))).toEqual(
       FATIHAH.ayat.flatMap((a) => parts.map((p) => `al-fatihah:${a.ayah}:${p}`)),
@@ -558,10 +563,9 @@ describe("the lesson map in the autoplay sequence", () => {
 });
 
 describe("a lesson-map line's karaoke caption goes part by part (the card needs the room)", () => {
-  // Ayah 1's line about what comes later: three postponed steps, each with its ayah, then the
-  // count of the next-level topics — longer than one caption part.
+  // Ayah 1's running total: the four steps learnt so far, by name — longer than one caption part.
   const a = FATIHAH.ayat[0];
-  const LINE = "al-fatihah:1:map:later";
+  const LINE = "al-fatihah:1:map:total";
   const real = narrationFor("al-fatihah")!;
   const display = real.lines[LINE].display!;
   /** The line as it is after its render: one file, one token per spoken word — a dictionary term
@@ -596,19 +600,21 @@ describe("a lesson-map line's karaoke caption goes part by part (the card needs 
     narration: rendered,
     map: lessonMapInput("al-fatihah", a.ayah),
   });
-  const step = seq.steps.find((s) => s.id === "map:later")!;
-  const [cue] = step.cues;
+  const step = seq.steps.find((s) => s.id === "learned")!;
+  const cue = step.cues.find((c) => c.line === LINE)!;
   const words = cue.audio[0].words!;
   /** The lesson on that step, its line playing. */
   const playing = () => {
-    let s = reduceAutoplay(seq, createAutoplayState(seq), { type: "start", reason: "fresh" });
-    while (seq.steps[s.idx].id !== "map:later") s = reduceAutoplay(seq, s, { type: "next" });
+    let s = walkTo(seq, reduceAutoplay(seq, createAutoplayState(seq), { type: "start", reason: "fresh" }), step.id);
+    // Its line before this one ("Baru saja kita pelajari …"), and the pause after that.
+    for (let k = 0; k < 6 && !(s.activity?.kind === "narrate" && s.activity.line === LINE); k++) {
+      s = reduceAutoplay(seq, s, s.activity?.kind === "narrate" ? { type: "narration_end", token: s.activity.token } : { type: "timer", token: s.activity!.token });
+    }
     expect(s.activity).toMatchObject({ kind: "narrate", line: LINE });
     return s;
   };
 
-  it("the line's words fall into its caption parts: two sentences, two parts, every word once", () => {
-    // What is taught later, then the count of the next-level topics: one part each.
+  it("the line's words fall into its caption parts: two parts, every word once", () => {
     expect(cue.parts).toHaveLength(2);
     expect(cue.parts.every((p) => p.length <= 180)).toBe(true);
     expect(words.some(([t]) => t.split(" ").length > 1)).toBe(true); // a term of several words is one karaoke word
@@ -656,13 +662,7 @@ describe("a lesson-map line's karaoke caption goes part by part (the card needs 
     const other = seq.steps.find((x) => x.kind === "concept" && x.cues[0].parts.length > 1 && x.cues[0].audio.length === 1 && x.cues[0].audio[0].words);
     expect(other).toBeDefined();
     const line = other!.cues[0];
-    let s = reduceAutoplay(seq, createAutoplayState(seq), { type: "start", reason: "fresh" });
-    // A bounded walk (a step that is gone must fail, not spin); an exercise on the way — the
-    // warm-up opens the lesson — is left with "Lewati latihan", as a learner would.
-    for (let k = 0; k < 4 * seq.steps.length && seq.steps[s.idx].id !== other!.id; k++) {
-      s = reduceAutoplay(seq, s, seq.steps[s.idx].kind === "exercise" ? { type: "skip" } : { type: "next" });
-    }
-    expect(seq.steps[s.idx].id).toBe(other!.id);
+    const s = walkTo(seq, reduceAutoplay(seq, createAutoplayState(seq), { type: "start", reason: "fresh" }), other!.id);
     const act = s.activity!;
     if (act.kind !== "narrate") throw new Error("not narrating");
     expect(act.line).toBe(line.line);
@@ -773,43 +773,26 @@ describe("the lesson map's card: one group at a time", () => {
     expect(FATIHAH.ayat.filter((a) => mapHere(lessonMapInput("al-fatihah", a.ayah)!).length > MAP_HERE_FULL).map((a) => a.ayah)).toEqual([2, 4, 6, 7]);
     expect(MAP_HERE_FULL).toBe(3);
     // No learnt step comes up again: said plainly.
-    const none: LessonMapInput = { surah: 1, new: [], learnt: [{ id: "naat", name: "Na’t (نَعْت)", here: false }], later: [], lanjut: [] };
+    const none: LessonMapInput = { new: [], learnt: [{ id: "naat", name: "Na’t (نَعْت)", here: false }], first: false };
     expect(card("id", none, "learnt")).toContain(id.Guided.map_here_none);
   });
 
-  it("“Nanti” (each with its ayah) and “Tingkat lanjut” (counted, with the line that says they are not taught here; named from sm up)", () => {
-    for (const a of FATIHAH.ayat) {
-      const map = lessonMapInput("al-fatihah", a.ayah)!;
-      const html = card("id", map, "later");
-      expect(html).toContain('data-map="later"');
-      const [, , later, lanjut] = TABLE[a.ayah];
-      const got = groups(html);
-      // A group with nothing in it is not drawn.
-      expect(got.map((g) => g.group), `ayah ${a.ayah}`).toEqual([...(later.length ? ["later"] : []), "lanjut"]);
-      const by = Object.fromEntries(got.map((g) => [g.group, g]));
-      if (later.length) {
-        expect([by.later.heading, by.later.count]).toEqual([id.Guided.map_later, null]);
-        expect(by.later.items.map((i) => i.id)).toEqual(later);
-        for (const it of by.later.items) {
-          const at = /^(\d+):(\d+)$/.exec(FILE.steps[it.id].lesson)!;
-          const where = at[1] === "1" ? `di ayat ${at[2]}` : `di QS ${at[1]}:${at[2]}`;
-          // Up to two: one per row, the name with its Arabic and where it is taught. More: one
-          // flowing line, each name (Latin) with its ayah.
-          if (later.length <= MAP_LATER_FULL) expect([it.where, it.text], it.id).toEqual([where, `${FILE.steps[it.id].name} ${where}`]);
-          else expect(it.text.replace(/,$/, ""), it.id).toBe(`${mapLatinName(FILE.steps[it.id].name)} ${where}`);
+  it("no card names what a later lesson teaches or the next level (owner 2026-12-30: “no coming later list”)", () => {
+    for (const s of SURAHS) {
+      const file = lessonMapFor(s.slug)!;
+      for (const entry of file.ayat) {
+        const map = lessonMapInput(s.slug, entry.ayah)!;
+        for (const g of [...MAP_GROUPS, "learned"] as const) {
+          const got = groups(card("id", map, g));
+          expect(got.map((x) => x.group), `${s.slug} ${entry.ayah}`).toEqual([g]);
+          const shown = got.flatMap((x) => x.items.map((i) => i.id));
+          for (const sid of [...entry.later, ...entry.lanjut]) expect(shown, `${s.slug} ${entry.ayah} ${g}`).not.toContain(sid);
+          for (const it of got.flatMap((x) => x.items)) expect(it.where, it.id).toBeNull();
         }
       }
-      // The next level: its count beside the heading (what the narrator says of it, too), the line
-      // that says it is not taught here, and the names — muted, and not drawn on a phone.
-      expect([by.lanjut.heading, by.lanjut.count, by.lanjut.note]).toEqual([id.Guided.map_lanjut, `(${fill(id.Guided.map_count, { n: lanjut.length })})`, id.Guided.map_lanjut_note]);
-      expect(by.lanjut.items.map((i) => [i.id, i.text])).toEqual(lanjut.map((cid) => [cid, FILE.lanjut[cid].name]));
-      expect(html).toMatch(/<ul data-map-names="true" class="[^"]*max-sm:hidden[^"]*">/);
-      expect(html).toMatch(/<div data-map-group="lanjut"[^>]*>[\s\S]*?<h3 class="[^"]*text-ink-muted/);
     }
-    // Fi'il amr, seen in ayah 6 and taught in An-Nas; ayah 1's three postponed steps in one line.
-    expect(groups(card("id", lessonMapInput("al-fatihah", 6)!, "later"))[0].items[0].where).toBe("di QS 114:1");
-    expect(groups(card("id", lessonMapInput("al-fatihah", 1)!, "later"))[0].items.map((i) => i.text)).toEqual(["Alif lam di ayat 3,", "Na’t di ayat 3,", "Idhafah di ayat 4"]);
-    expect(MAP_LATER_FULL).toBe(2);
+    // Nor do the message files have the words for it.
+    for (const m of [id, en]) for (const k of Object.keys(m.Guided)) expect(k).not.toMatch(/^map_(?:later|lanjut)/);
   });
 
   it("the closing: the new steps, each with a tick, and the running total", () => {
@@ -860,12 +843,11 @@ describe("the lesson map's card: one group at a time", () => {
     expect(ci).toContain("await lessonMapChecks(page, vp, narration)");
     // What the card may list in full, and how a flowing line names a step: the app's own.
     expect(ci).toContain(`const MAP_HERE_FULL = ${MAP_HERE_FULL};`);
-    expect(ci).toContain(`const MAP_LATER_FULL = ${MAP_LATER_FULL};`);
     expect(ci).toContain(`const MAP_ARABIC_GLOSS = ${String(MAP_ARABIC_GLOSS)};`);
     // It reaches each card by its step's name ("map:new" …, "learned"), as LessonStage names it
     // (data-step = the step's id), and reads what a card must show from the built files.
-    for (const g of MAP_GROUPS) expect(stageSequence(FATIHAH, FATIHAH.ayat[0], "id").steps.map((x) => x.id)).toContain(`map:${g}`);
-    expect(ci).toContain("`map:${g}`");
+    for (const g of MAP_GROUPS) expect(stageSequence(FATIHAH, FATIHAH.ayat[1], "id").steps.map((x) => x.id)).toContain(`map:${g}`);
+    expect(ci).toContain("`map:${kind}`");
     // Al-Fatihah's file by default; every ayah of Al-Ikhlas's (2026-10-19), of Al-Falaq's and of An-Nas's (2026-10-20) in the `--surahs` pass.
     expect(ci).toContain('async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1, 2] } = {}) {');
     expect(ci).toContain("read(`content/map/${slug}.json`)");
@@ -876,8 +858,9 @@ describe("the lesson map's card: one group at a time", () => {
     expect(lessonMapFor("al-falaq")?.ayat.map((a) => a.ayah)).toEqual([1, 2, 3, 4, 5]);
     expect(lessonMapFor("an-nas")?.ayat.map((a) => a.ayah)).toEqual([1, 2, 3, 4, 5, 6]);
     expect(ci).toContain('read("messages/id.json")');
-    // The step two ahead of a lesson's first (the look-ahead check) is the map's first group.
-    expect(ci).toContain(`const MAP_1 = "al-fatihah:1:map:${MAP_GROUPS[0]}";`);
+    // The line two steps ahead of a lesson's first (the look-ahead check): what the first word means.
+    expect(stageSequence(FATIHAH, FATIHAH.ayat[0], "id").steps[2].lines).toEqual(["al-fatihah:1:meaning:1"]);
+    expect(ci).toContain('const AHEAD_1 = "al-fatihah:1:meaning:1";');
     // No expectation typed: no step or record id of the curriculum stands in the check.
     const body = ci.slice(ci.indexOf("async function lessonMapChecks("), ci.indexOf("async function assertNotFoundShown("));
     for (const f of [FILE, lessonMapFor("al-ikhlas")!, lessonMapFor("al-falaq")!, lessonMapFor("an-nas")!])
@@ -896,8 +879,8 @@ describe("the lesson map's card: one group at a time", () => {
       expect(names(map.new.map((x) => x.id)).length > 0, g).toBe(g === "new" || g === "learned");
       expect(names(learnt).length > 0, g).toBe(g === "learnt");
     }
-    const english = [card("en", map, "new"), card("en", map, "learnt"), card("en", map, "later"), card("en", map, "learned")].join("\n");
-    for (const label of [en.Guided.map_new, en.Guided.map_learnt, en.Guided.map_later, en.Guided.map_lanjut, en.Guided.map_lanjut_note, en.Guided.map_learned, "in ayah 3", "in QS 114:2"]) {
+    const english = [card("en", map, "new"), card("en", map, "learnt"), card("en", map, "learned")].join("\n");
+    for (const label of [en.Guided.map_new, en.Guided.map_learnt, en.Guided.map_learned]) {
       expect(english).toContain(label);
     }
     const nothing: LessonMapInput = { ...map, new: [] };

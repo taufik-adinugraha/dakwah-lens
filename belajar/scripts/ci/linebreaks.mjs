@@ -468,16 +468,15 @@ async function answerExercise(page, vp, label, key) {
  *  each size. A bentuk dasar's example comes inside its composition step, after its base frame's
  *  lines: on the narrated lesson the first one is waited for and its caption measured (and shot)
  *  too.
- *  BRIEF steps are measured PAUSED (operator 2026-10-13, plan L24): a word's opening step
- *  ("w3:recite": the imam says the word) now lasts as long as his word, about a second and a
- *  half, and a concept's example about three (they were 7.7 s and 5.8 s) — less than three sizes
- *  take to measure, and the lesson would move on under the measurement. "Jeda" keeps the step as
+ *  BRIEF steps are measured PAUSED (operator 2026-10-13, plan L24): a word with its meaning
+ *  ("w3:recite": the word, then one short line; plan L43) lasts a few seconds, and a
+ *  concept's example about three — less than three sizes take to measure, and the lesson would move on under the measurement. "Jeda" keeps the step as
  *  it is (its caption, the word card or the example card); "Lanjutkan" before the walk moves on,
  *  so the steps after it run as before (an exercise needs the lesson running). */
 /** How long the walk waits, inside a composition step, for its bentuk dasar's example to come. */
 const BASE_EXAMPLE_WAIT_MS = 45_000;
 const MIDDLE = '[data-autoplay="middle"]';
-/** A word's opening step, by the stage's data-step ("w1:recite"). */
+/** A word with its meaning, by the stage's data-step ("w1:recite"). */
 const WORD_RECITE_STEP = /^w\d+:recite$/;
 /** The middle control's mode ("pause" while the lesson runs, "resume" while it is paused). */
 const middleMode = (page) => page.locator(MIDDLE).first().getAttribute("data-mode").catch(() => null);
@@ -536,7 +535,7 @@ async function lessonPages(page, vp, index, composed) {
         const at = await stepOf(page);
         if (!at) break;
         let shot = null;
-        // A word's opening step and a concept's example step are brief: paused while measured.
+        // A word with its meaning and a concept's example step are brief: paused while measured.
         const stepId = await page.locator(STAGE).first().getAttribute("data-step").catch(() => null);
         // A concept's example step: its card is on screen at once, and only for a few seconds.
         const onExample = (await page.locator(`${STAGE} [data-autoplay="example"]`).count()) > 0;

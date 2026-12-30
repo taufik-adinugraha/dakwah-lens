@@ -118,7 +118,7 @@ export type Primer = z.infer<typeof Primer>;
  * (`loc`), the clip key the lesson plays (`key`: that word, or — a word that starts with hamzat
  * washal mid-ayah — the run with the word before it, with `washal` saying what is heard) and the
  * clip itself, [start, end) of that ayah's streamed recording. Unvoiced: why — "own" (the base
- * form is the lesson word itself, which the imam recites when its step opens; until 2026-10-13,
+ * form is the lesson word itself, heard with its meaning before; until 2026-10-13,
  * plan L24, again at the end of its step, as an ayah's last word still is), "unattested" (no
  * word of the Qur'an has those bytes), "unheard" (none of its places is heard as shown).
  */

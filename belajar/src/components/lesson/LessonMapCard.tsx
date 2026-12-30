@@ -1,15 +1,15 @@
 "use client";
 
 import clsx from "clsx";
-import { BookOpen, Check, Clock, GraduationCap, RotateCcw } from "lucide-react";
+import { BookOpen, Check, RotateCcw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import { MixedText } from "@/components/library/MixedText";
-import { MAP_HERE_FULL, MAP_LATER_FULL, mapHere, mapKindsPartial, mapLatinName, mapListId, mapLowFirst, mapTotal, type LessonMapInput, type LessonMapItem, type MapGroup } from "@/lib/autoplay";
+import { MAP_HERE_FULL, mapHere, mapKindsPartial, mapLatinName, mapListId, mapLowFirst, mapTotal, type LessonMapInput, type LessonMapItem, type MapGroup } from "@/lib/autoplay";
 
-/** Which card of the lesson map: one group of the opening — what is new, what has been learnt so
- *  far, what comes later (with the next-level topics) — or the closing ("learned"). */
+/** Which card of the lesson map: what has been learnt so far, what is new in this ayah, or the
+ *  closing ("learned"). */
 export type LessonMapCardGroup = MapGroup | "learned";
 
 /** From this many names in one list of rows the card takes the stage's full width (three columns
@@ -25,21 +25,19 @@ const WIDE_FROM = 5;
  * this is what new, this is what we've learnt so far").
  *
  * ONE GROUP AT A TIME, in step with the narrator (each group is a step of the lesson, with its
- * own line): new and already-learnt are never on screen together.
- *   "new"      "Baru di ayat ini": the steps this ayah's lesson teaches, in the order of its
- *              "Konsep baru" lines (at most three), each with its Arabic.
+ * own line): new and already-learnt are never on screen together. Since 2026-12-30 each stands
+ * where it is of use: what comes up again right after the words' meanings, before the warm-up that
+ * asks for it; what is new after the words, right before it is taught.
  *   "learnt"   "Sudah kita pelajari (16 hal)": the WHOLE list so far, with its count. First the
  *              ones that come up again in this ayah, under "Kita temui lagi di ayat ini (n)" —
  *              up to MAP_HERE_FULL of them one per row, with their Arabic and a repeat mark (never
  *              colour alone), more as one flowing line of their names; then the others, muted,
  *              under "Tidak ada di ayat ini (n)": on a phone that line with its count is all of
  *              them, from sm up their names follow it.
- *   "later"    "Nanti": the steps this ayah shows and a later lesson teaches, each with its ayah
- *              (up to MAP_LATER_FULL of them one per row, more as one flowing line) — and "Tingkat
- *              lanjut (n hal)": the next-level topics on this ayah, with the line that says they
- *              are not taught at this level; their names, muted, from sm up (the narrator gives
- *              their count only).
+ *   "new"      "Baru di ayat ini": the steps this ayah's lesson teaches, in the order of its
+ *              "Konsep baru" lines (at most three), each with its Arabic.
  *   "learned"  the closing: the new steps again, each with a tick, and the running total.
+ * What a later lesson teaches is on none of them (owner 2026-12-30: "no coming later list").
  * A group with nothing in it is not drawn.
  *
  * THE ROOM IS SMALL ON A PHONE, measured in CI at 390×844 (base branch, 2026-10-13): the card's
@@ -66,10 +64,6 @@ const WIDE_FROM = 5;
  */
 export function LessonMapCard({ map, group }: { map: LessonMapInput; group: LessonMapCardGroup }) {
   const t = useTranslations("Guided");
-  /** Where a postponed step is taught: "di ayat 4", with its surah when that is another one
-   *  ("di QS 114:1"), nothing for a lesson that is no whole ayah. */
-  const where = (it: LessonMapInput["later"][number]) =>
-    it.surah === null || it.ayah === null ? undefined : it.surah === map.surah ? t("map_later_ayah", { n: it.ayah }) : t("map_later_surah", { surah: it.surah, ayah: it.ayah });
   // The steps met again here, the three kinds of word as this ayah has them (operator 2026-10-18:
   // "in that ayat (example ayat-3) we only have isim, no harf or fi'il"): "Tiga jenis kata: di ayat
   // ini hanya isim (اِسْم)" on a row, "Tiga jenis kata (di ayat ini hanya isim)" in a flowing line.
@@ -80,7 +74,7 @@ export function LessonMapCard({ map, group }: { map: LessonMapInput; group: Less
   const hereFlow = (it: LessonMapItem) => (partial && it.id === map.kinds!.step ? kindsFlow : mapLatinName(it.name));
   const here = mapHere(map);
   const rest = map.learnt.filter((x) => !x.here);
-  const rows = group === "learnt" ? (here.length > MAP_HERE_FULL ? 0 : here.length) : group === "later" ? (map.later.length > MAP_LATER_FULL ? 0 : map.later.length) : map.new.length;
+  const rows = group === "learnt" ? (here.length > MAP_HERE_FULL ? 0 : here.length) : map.new.length;
   const none = <li className="text-lg text-ink">{t("map_none")}</li>;
   return (
     <section
@@ -128,38 +122,6 @@ export function LessonMapCard({ map, group }: { map: LessonMapInput; group: Less
             </>
           ) : null}
         </Group>
-      ) : group === "later" ? (
-        <>
-          {map.later.length ? (
-            <Group group="later" icon={<Clock aria-hidden className="h-5 w-5 shrink-0" />} title={t("map_later")}>
-              {map.later.length <= MAP_LATER_FULL ? (
-                <List>
-                  {map.later.map((it) => (
-                    <Item key={it.id} item={it} where={where(it)} />
-                  ))}
-                </List>
-              ) : (
-                <Flow items={map.later.map((it) => ({ id: it.id, text: [mapLatinName(it.name), where(it)].filter(Boolean).join(" ") }))} className="text-lg text-ink" />
-              )}
-            </Group>
-          ) : null}
-          {map.lanjut.length ? (
-            <Group group="lanjut" icon={<GraduationCap aria-hidden className="h-5 w-5 shrink-0" />} title={t("map_lanjut")} count={t("map_count", { n: map.lanjut.length })} muted>
-              {/* Their names from sm up; on a phone the count beside the heading (what the narrator
-                  says of them, too) and the line below. */}
-              <ul data-map-names className="mt-1 space-y-0.5 max-sm:hidden">
-                {map.lanjut.map((it) => (
-                  <li key={it.id} data-map-item={it.id} className="text-base text-ink-muted">
-                    <MixedText text={it.name} />
-                  </li>
-                ))}
-              </ul>
-              <p data-map-note className="mt-0.5 text-base text-ink-muted">
-                {t("map_lanjut_note")}
-              </p>
-            </Group>
-          ) : null}
-        </>
       ) : (
         <Group group="learned" icon={<Check aria-hidden className="h-5 w-5 shrink-0" strokeWidth={3} />} title={t("map_learned")}>
           <List>
@@ -178,14 +140,13 @@ export function LessonMapCard({ map, group }: { map: LessonMapInput; group: Less
   );
 }
 
-/** One group: its heading (an icon and the words, forest; muted for the next level) and what it
- *  lists. `count` stands in brackets beside the heading: one piece that does not wrap, on a row
+/** One group: its heading (an icon and the words, forest) and what it lists. `count` stands in brackets beside the heading: one piece that does not wrap, on a row
  *  that does not wrap either — no line can start with a separator, because there is none. */
-function Group({ group, icon, title, count, muted = false, children }: { group: string; icon: ReactNode; title: string; count?: string; muted?: boolean; children: ReactNode }) {
+function Group({ group, icon, title, count, children }: { group: string; icon: ReactNode; title: string; count?: string; children: ReactNode }) {
   return (
     <div data-map-group={group} className="min-w-0">
       <div className="flex items-baseline gap-x-2">
-        <h3 className={clsx("flex items-center gap-2 text-base font-semibold", muted ? "text-ink-muted" : "text-forest")}>
+        <h3 className="flex items-center gap-2 text-base font-semibold text-forest">
           {icon}
           <span>{title}</span>
         </h3>
@@ -206,8 +167,8 @@ function List({ children }: { children: ReactNode }) {
 }
 
 /** One step: a mark (a dot, the repeat mark of a step that comes up again, or the closing card's
- *  tick), its name as the captions show it, and where it is taught when that is another ayah. */
-function Item({ item, where, mark, here }: { item: LessonMapItem; where?: string; mark?: ReactNode; here?: boolean }) {
+ *  tick) and its name as the captions show it. */
+function Item({ item, mark, here }: { item: LessonMapItem; mark?: ReactNode; here?: boolean }) {
   return (
     // On the text's first baseline (a row with Arabic is taller than a Latin one): the mark sits
     // beside the name's first line however the name wraps.
@@ -216,14 +177,6 @@ function Item({ item, where, mark, here }: { item: LessonMapItem; where?: string
       {/* One flex child around the text: MixedText's pieces are inline boxes of this span. */}
       <span className="min-w-0 flex-1">
         <MixedText text={item.name} />
-        {where ? (
-          <>
-            {" "}
-            <span data-map-where className="text-base whitespace-nowrap text-ink-muted">
-              {where}
-            </span>
-          </>
-        ) : null}
       </span>
     </li>
   );

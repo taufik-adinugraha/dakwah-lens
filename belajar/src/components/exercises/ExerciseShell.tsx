@@ -390,6 +390,7 @@ export function OptionButton({
   onClick,
   arabic = false,
   optionKey,
+  lit = false,
   children,
 }: {
   state: OptionState;
@@ -398,6 +399,8 @@ export function OptionButton({
   /** The option's key in the plan (content/quiz: the word it comes from, or a form label), as
    *  `data-option`: the CI exercise check picks a right and a wrong option by it. */
   optionKey?: string;
+  /** The narrator is naming this one right now: the ring of a marked word of the ayah (AyahPlayer). */
+  lit?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -405,12 +408,14 @@ export function OptionButton({
       type="button"
       onClick={onClick}
       data-option={optionKey}
+      data-lit={lit ? "" : undefined}
       className={clsx(
         "flex w-full flex-col items-center justify-center gap-1 rounded-xl border-2 px-4 py-2 text-base text-ink transition-colors",
         arabic ? "min-h-14 text-center" : "min-h-12 text-left",
         state === "right" && "border-good bg-ok-bg",
         state === "wrong" && "border-case-nasb bg-notice-bg",
         state === "idle" && "tile hover:border-forest",
+        lit && "ring-4 ring-forest ring-offset-2 ring-offset-white",
       )}
     >
       {children}

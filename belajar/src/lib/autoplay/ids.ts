@@ -17,11 +17,12 @@ import {
 export type LinePart =
   | "intro"
   | "recite"
-  /** What word n means, one after another before any grammar ("the meaning first", owner
-   *  2026-12-30). Recorded; no step of a lesson says it yet. */
+  /** What word n means, one word after another before any grammar ("the meaning first", owner
+   *  2026-12-30): said right after the word is heard (step "w${n}:recite"). */
   | `meaning:${number}`
-  /** The lesson map's lines (lessonMap.ts MAP_LINES): the opening's per group, and the closing's
-   *  running total, "map:total", after "learned". */
+  /** The lesson map's lines (lessonMap.ts MAP_LINES): one per group, and the closing's running
+   *  total, "map:total", after "learned". "map:later" and "map:focus" (what is taught later) are
+   *  recorded, and no lesson says them any more (owner 2026-12-30). */
   | `map:${"new" | "again" | "later" | "focus" | "total"}`
   /** A group of the running total said unit by unit (lessonMap.ts mapClosingLines). */
   | `map:total:${number}`
@@ -36,6 +37,8 @@ export type LinePart =
   | `concept:${string}:lead`
   | `concept:${string}:ex:${number}`
   | `ex:${ExerciseKey}:intro`
+  /** What isim, fi'il and huruf are, said before the introduction of the first warm-up of all. */
+  | "ex:word-kind:kinds"
   | `ex:${ExerciseKey}:${GuidePart}`
   | `ex:${ExerciseKey}:${number}:why`
   | "learned"
