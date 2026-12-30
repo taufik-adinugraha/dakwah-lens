@@ -256,6 +256,7 @@
   .tema-b {
     display: flex;
     justify-content: safe center;
+    flex-wrap: wrap;
     max-width: 100%;
     padding: 0 var(--m);
     overflow-x: auto;
@@ -270,16 +271,37 @@
   .tema-b button {
     position: relative;
     display: block;
-    width: clamp(56px, 6.4vw, 94px);
-    padding: 3px 3px 9px;
+    width: clamp(88px, 6.4vw, 100px);
+    padding: 3px 0 13px;
+    text-align: center;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
+  .tema-b b {
+    display: block;
+    font-size: 14.5px;
+    font-weight: var(--wt);
+    line-height: 1.2;
+    text-shadow: var(--teduh);
+  }
+  .tema-b [aria-pressed="true"] b {
+    font-weight: var(--wk);
+  }
+  /* small letters before the evening sun: a denser shade */
+  .tema-b b.tinta-tengah {
+    text-shadow:
+      0 0 2px rgb(4 20 68/0.9),
+      0 0 5px rgb(4 20 68/0.95),
+      0 0 9px rgb(4 20 68/0.95),
+      0 0 15px rgb(4 20 68/0.9),
+      0 0 22px rgb(4 20 68/0.7) !important;
+  }
   .tema-b img {
-    width: 100%;
+    width: clamp(56px, 6vw, 84px);
     height: auto;
     aspect-ratio: 1;
     object-fit: contain;
+    margin: 0 auto;
     transition:
       scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
       opacity 0.3s;
@@ -545,14 +567,18 @@
       display: none;
     }
     .tema-b {
+      flex-wrap: nowrap;
       justify-content: flex-start;
       padding: 0 14px;
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 18px calc(100% - 34px), transparent);
       mask-image: linear-gradient(90deg, transparent, #000 18px calc(100% - 34px), transparent);
     }
     .tema-b button {
-      width: 88px;
-      padding: 4px 5px 10px;
+      width: 94px;
+      padding: 4px 0 13px;
+    }
+    .tema-b img {
+      width: 76px;
     }
     .nama-t {
       font-size: 17px;
@@ -625,8 +651,8 @@
       --f: 33.5svh;
       padding-top: 68px;
     }
-    .tema-b button {
-      width: clamp(56px, 5.8vw, 84px);
+    .tema-b img {
+      width: clamp(56px, 5.4vw, 76px);
     }
   }
   @media (prefers-reduced-motion: reduce) {

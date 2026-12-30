@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { SkyLink } from "@/sky/SkyLink";
 import { ThemePicture } from "@/sky/SkyPicture";
 
+import { shortName } from "../briefings/names";
 import type { Flyer } from "./data";
 import { FlyersScript } from "./FlyersScript";
 
@@ -124,6 +125,7 @@ export function FlyersView({
             <li key={topic}>
               <button type="button" data-t={topic} aria-pressed="false" aria-label={topic}>
                 <ThemePicture slug={theme} alt="" width={80} height={80} />
+                <b>{shortName(topic)}</b>
               </button>
             </li>
           ))}
