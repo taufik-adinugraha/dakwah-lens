@@ -5,6 +5,7 @@ import { track } from "@/lib/track";
 import { b_bersama } from "@/sky/engine/b_bersama";
 import { bagian } from "@/sky/engine/bagian";
 import { batang } from "@/sky/engine/batang";
+import { dibaca } from "@/sky/engine/dibaca";
 import { grafik } from "@/sky/engine/grafik";
 import { ikon } from "@/sky/engine/ikon";
 
@@ -160,10 +161,7 @@ function aside(W) {
     now = -1;
   });
   S.atur(() => {
-    let k = 0;
-    Y.forEach((y, i) => {
-      if (y - S.y < S.H * 0.4) k = i;
-    });
+    const k = dibaca(Y, S.y, S.H);
     root.classList.toggle("kiri-ada", S.y > from - 40 && S.y + S.H * 0.66 < to);
     if (k === now) return;
     now = k;

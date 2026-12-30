@@ -5,6 +5,7 @@ import { changeSaved, readSaved } from "@/lib/saved-readings";
 import { track } from "@/lib/track";
 
 import { b_bersama } from "../engine/b_bersama";
+import { dibaca } from "../engine/dibaca";
 import { copyText } from "./copy-text";
 
 export function baca(W) {
@@ -222,10 +223,7 @@ export function baca(W) {
       mj = m;
       mb.style.setProperty("--mj", m);
     }
-    let k = 0;
-    P.forEach((p, i) => {
-      if (p - y < Math.max(150, H * 0.2)) k = i;
-    });
+    let k = dibaca(P, y, H);
     if (da.length && y + H >= S.tinggi - 4) k = da.length - 1;
     if (k !== kn) {
       kn = k;
