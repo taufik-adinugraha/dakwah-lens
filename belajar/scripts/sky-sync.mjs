@@ -21,6 +21,7 @@ const SKY = [
   "SkyPicture.tsx",
   "SkyLink.tsx",
   "ArabicText.tsx",
+  "pages/lost/Kite.tsx",
   "address.ts",
   "arabic.ts",
   "fonts.ts",
@@ -28,7 +29,7 @@ const SKY = [
   "themes.ts",
 ];
 /** What the copied files take from web/src/lib. */
-const LIB = ["activity.ts", "date-id.ts", "donations.ts", "social-accounts.ts"];
+const LIB = ["activity.ts", "date-id.ts", "donations.ts", "social-accounts.ts", "step-back.ts"];
 /** The lesson pages have most of these fonts already (src/app/fonts), so the front page shares them. */
 const FONTS = ["langit-arab.woff2", "marcellus-latin-ext.woff2", "marcellus-latin.woff2", "nunito-sans-digits.woff2", "nunito-sans-latin.woff2"];
 const PICTURES = [
