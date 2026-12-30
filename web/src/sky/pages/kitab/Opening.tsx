@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { address } from "@/sky/address";
 import { ArabicText } from "@/sky/ArabicText";
 import { SkyLink } from "@/sky/SkyLink";
+import { sourceForEye } from "@/sky/source-name";
 
 import type { Passage } from "./data";
 import { KitabText } from "./KitabText";
@@ -14,8 +15,9 @@ import { Sign } from "./Sign";
 const letters = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
 
 /** The citation, with the name of the kitab before it where it does not say it itself ("Shaum — I'tikaf"). */
-export function citedAs(passage: Pick<Passage, "citation" | "corpus">, book: string): string {
-  const { citation, corpus } = passage;
+export function citedAs(passage: Pick<Passage, "citation" | "corpus">, book: string, locale = "id"): string {
+  const { corpus } = passage;
+  const citation = sourceForEye(passage.citation, locale);
   if (corpus === "quran") return citation;
   const start = letters(citation).slice(0, 5);
   const own = letters(book).startsWith(start) || SPELLED[corpus]?.some((n) => letters(citation).startsWith(n));
@@ -124,7 +126,7 @@ export function PassagePages({
       <div className="hal kiri">
         <div className="isi artinya">
           <h2 className="ruj" id={id} tabIndex={-1}>
-            {p.verse ? t("commentary_on", { verse: p.verse }) : citedAs(p, book)}
+            {p.verse ? t("commentary_on", { verse: p.verse }) : citedAs(p, book, locale)}
             {p.chapter && (
               <>
                 {" "}

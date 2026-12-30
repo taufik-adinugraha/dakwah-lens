@@ -65,10 +65,10 @@ export function KitabView({ query, here, shelf, answer, doa, signedIn }: KitabPr
             <div className="punggungnya" />
           </div>
           {!answer && <Pen />}
-          <button type="button" className="arah kiri" id="maju" aria-label={t("next")} hidden>
+          <button type="button" className="arah kiri" id="mundur" aria-label={t("previous")} hidden>
             <Arrow to="left" />
           </button>
-          <button type="button" className="arah kanan" id="mundur" aria-label={t("previous")} hidden>
+          <button type="button" className="arah kanan" id="maju" aria-label={t("next")} hidden>
             <Arrow to="right" />
           </button>
         </div>

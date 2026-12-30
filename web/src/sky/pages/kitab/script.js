@@ -56,7 +56,7 @@ export function start(W) {
       if (langsung || lama < 0) {
         H.forEach((a, k) => (a.hidden = k !== i));
         L.ukur(H[i]);
-      } else L.balik(H[lama], H[i], i > lama ? 1 : -1);
+      } else L.balik(H[lama], H[i], i > lama === hp() ? 1 : -1);
     }
     tandai(i);
     /* an arrow that is gone gives the cursor to the other one */
@@ -83,7 +83,7 @@ export function start(W) {
     mundur.onclick = () => tampil(di() - 1);
     W.on(window, "keydown", (e) => {
       if (L.semua || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-      const a = e.key === "ArrowLeft" ? 1 : e.key === "ArrowRight" ? -1 : 0;
+      const a = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
       if (!a || di() + a < 0 || di() + a >= H.length) return;
       e.preventDefault();
       tampil(di() + a);
@@ -98,7 +98,7 @@ export function start(W) {
         dy = e.clientY - sx[1];
       sx = null;
       if (Math.abs(dx) < 46 || Math.abs(dy) > Math.abs(dx)) return;
-      const a = dx > 0 ? 1 : -1;
+      const a = dx < 0 ? 1 : -1;
       if (di() + a >= 0 && di() + a < H.length) tampil(di() + a);
     });
     W.on(buku, "pointercancel", () => (sx = null));
@@ -290,9 +290,9 @@ export function start(W) {
       garis = tulis ? " bergaris" : "";
     muka.replaceChildren();
     pg.replaceChildren();
-    lembar.className = "lembar dari-kiri";
-    muka.className = (hp() ? "muka satu" : "muka sisi-kiri") + garis;
-    pg.className = "punggungnya sisi-kanan" + garis;
+    lembar.className = "lembar dari-kanan";
+    muka.className = (hp() ? "muka satu" : "muka sisi-kanan") + garis;
+    pg.className = "punggungnya sisi-kiri" + garis;
     lembar.hidden = false;
     const w = hp()
       ? [
@@ -300,7 +300,7 @@ export function start(W) {
           { opacity: 1, offset: 0.7 },
           { transform: "rotateY(96deg)", opacity: 0 },
         ]
-      : [{ transform: "rotateY(0)" }, { transform: "rotateY(180deg)" }];
+      : [{ transform: "rotateY(0)" }, { transform: "rotateY(-180deg)" }];
     lari = lembar.animate(w, { duration: 620, easing: "cubic-bezier(.5,.1,.4,1)", iterations: Infinity });
   }
   W.on(papan, "submit", () => {

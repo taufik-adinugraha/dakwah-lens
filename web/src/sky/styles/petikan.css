@@ -222,6 +222,7 @@
 }
 @media (max-width: 759px) {
   .kakihal {
+    flex-wrap: wrap;
     margin: 0 -6px;
   }
   .kakihal button,

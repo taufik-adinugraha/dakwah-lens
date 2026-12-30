@@ -147,10 +147,10 @@ export function getTopic(slug: string): Topic | undefined {
 /** The du'a that stand on a topic page. A few have only tags without a page. */
 export const PUBLISHED: Dua[] = DUAS.filter((d) => TOPICS.some((t) => d.tags?.includes(t.slug)));
 
-/** Du'a carrying this tag, longest translation first so the page opens strong. */
+/** Du'a carrying this tag, the short ones first: they are what people look for, and a long one hid all others. */
 export function duasForTopic(slug: string): Dua[] {
   return DUAS.filter((d) => d.tags?.includes(slug)).sort(
-    (a, b) => (b.translation_id?.length ?? 0) - (a.translation_id?.length ?? 0),
+    (a, b) => (a.translation_id?.length ?? 0) - (b.translation_id?.length ?? 0),
   );
 }
 

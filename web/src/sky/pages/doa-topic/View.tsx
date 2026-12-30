@@ -19,6 +19,8 @@ export type DoaTopicProps = {
   topic: Lantern;
   duas: {
     anchor: string;
+    /** What it is for (topics.ts). */
+    needs: string;
     arabic: string;
     latin?: string;
     meaning: string;
@@ -62,8 +64,11 @@ export function DoaTopicView({ topic, duas, topics, url }: DoaTopicProps) {
       />
       <Sheet contents={[]} end={<SheetEnd>{t("note")}</SheetEnd>}>
         <ol className="naskah doa-b" id="naskah">
-          {duas.map((d) => (
+          {duas.map((d, i) => (
             <li key={d.anchor} className="doa-d" id={d.anchor}>
+              <h2 className="untuk-d" data-tambahan="">
+                {i + 1}. {d.needs}
+              </h2>
               <ArabicText>{d.arabic}</ArabicText>
               {d.latin && <p className="latin">{d.latin}</p>}
               <p className="arti">“{d.meaning}”</p>

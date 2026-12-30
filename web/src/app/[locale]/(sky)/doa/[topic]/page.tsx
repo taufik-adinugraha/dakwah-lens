@@ -8,7 +8,7 @@ import { localeAlternates, SITE_URL } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/seo-schema";
 import { shared } from "@/lib/share";
 import { DoaTopicView } from "@/sky/pages/doa-topic/View";
-import { lanterns } from "@/sky/pages/doa/topics";
+import { lanterns, needsOf } from "@/sky/pages/doa/topics";
 
 /**
  * One topic of the du'a library, what people search for: "doa minta rezeki". The library is a file of the build, so all
@@ -100,6 +100,7 @@ export default async function DoaTopicPage({ params }: Props) {
         url={url}
         duas={duas.map((d) => ({
           anchor: duaAnchor(d),
+          needs: needsOf(d),
           arabic: d.arabic,
           latin: d.transliteration,
           meaning: d.translation_id,

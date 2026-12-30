@@ -7,7 +7,7 @@ import { messages, renderSky, textOf } from "@/sky/test/render";
 
 import { DoaTopicView } from "../doa-topic/View";
 import { excerpt, find, plain, wordsOf } from "./search";
-import { halvesOfTopic, lanterns } from "./topics";
+import { halvesOfTopic, lanterns, needsOf } from "./topics";
 import { DoaView } from "./View";
 
 const words = messages.Doa;
@@ -20,6 +20,7 @@ const topicPage = (slug: string) =>
       url={`https://dakwah-lens.id/id/doa/${slug}`}
       duas={duasForTopic(slug).map((d) => ({
         anchor: duaAnchor(d),
+        needs: needsOf(d),
         arabic: d.arabic,
         latin: d.transliteration,
         meaning: d.translation_id,
@@ -73,6 +74,18 @@ describe("a topic page", () => {
       expect(html).toContain(`id="${duaAnchor(d)}"`);
       expect(html).toContain(`href="/id/kitab?q=${encodeURIComponent(d.citation)}"`);
     }
+  });
+
+  it("begins with the short ones, and says above each what it is for, from its own tags", () => {
+    for (const { slug } of TOPICS) {
+      const duas = duasForTopic(slug);
+      const long = duas.map((d) => d.translation_id.length);
+      expect(long, slug).toEqual([...long].sort((a, b) => a - b));
+      const lines = [...topicPage(slug).matchAll(/<h2 class="untuk-d"[^>]*>(.*?)<\/h2>/g)].map((m) => textOf(m[1]));
+      expect(lines).toEqual(duas.map((d, i) => `${i + 1}. ${needsOf(d)}`));
+      for (const d of duas) expect(needsOf(d)).not.toBe("");
+    }
+    expect(needsOf({ tags: ["ampunan", "keteguhan-iman", "rezeki"] })).toBe("Ampunan, rezeki");
   });
 
   it("leads to every other topic", () => {

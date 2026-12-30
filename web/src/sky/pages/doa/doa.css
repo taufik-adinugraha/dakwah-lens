@@ -445,6 +445,17 @@
       margin-left: 50%;
       translate: calc(-50% + var(--gs, 0px)) 0;
     }
+    .lentera b.dua {
+      width: calc(var(--ls) * 1px);
+      white-space: normal;
+      text-wrap: balance;
+      line-height: 1.15;
+    }
+    @media (max-width: 355px) {
+      .lentera b {
+        font-size: 13px;
+      }
+    }
     .papar-doa .gelar {
       font-size: clamp(23px, 6.4vw, 27px);
     }

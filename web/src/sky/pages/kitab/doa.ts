@@ -1,4 +1,4 @@
-import { DUAS, duasForTopic, TOPICS } from "@/lib/doa";
+import { duasForTopic, PUBLISHED, TOPICS } from "@/lib/doa";
 
 import type { KitabProps } from "./data";
 
@@ -18,10 +18,10 @@ function shortName(slug: string, query: string): string {
   return [first, ...rest.map((w) => w.toLowerCase())].join(" ");
 }
 
-/** The topics of the du'a library, the fullest first. */
+/** The topics of the du'a library, the fullest first. Counted is what can be opened there, as on /doa itself. */
 export function lanterns(): KitabProps["doa"] {
   return {
-    total: DUAS.length,
+    total: PUBLISHED.length,
     topics: TOPICS.map(({ slug, query, lead }) => ({
       slug,
       name: query,

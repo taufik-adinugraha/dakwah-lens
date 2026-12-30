@@ -85,15 +85,6 @@
     color: #122f7a;
     caret-color: #e08a00;
   }
-  .papan .ketikan {
-    font-family: var(--judul);
-    font-size: clamp(23px, 2.35vw, 33px);
-    color: #122f7a;
-  }
-  .papan .ketikan i {
-    background: #f0a400;
-    box-shadow: 0 0 8px #ffc233;
-  }
   /* the field on the paper: a whiter strip above a line of ink */
   .papan.mengetik {
     --gk: 255 255 255;
@@ -667,8 +658,7 @@
     }
   }
   @media (min-width: 760px) and (max-width: 1023px) {
-    .tulis .papan input,
-    .tulis .papan .ketikan {
+    .tulis .papan input {
       font-size: 19px;
     }
     .misal button {
@@ -704,8 +694,7 @@
       width: 100%;
       padding: calc(6px + var(--lb)) 18px 0 48px;
     }
-    .papan input,
-    .papan .ketikan {
+    .papan input {
       font-size: clamp(20px, 5.7vw, 25px);
     }
     .papan .tombol {
@@ -732,6 +721,18 @@
     }
     .misal button:nth-child(4) {
       margin-left: 0;
+    }
+    /* a narrow note: every example whole, and the last one above the pen */
+    @media (max-width: 355px) {
+      #awal.tulis {
+        --lb: 38px;
+      }
+      .misal {
+        inset: 0 8px 0 36px;
+      }
+      .misal button {
+        font-size: 17px;
+      }
     }
     .pena {
       width: 52%;
@@ -768,7 +769,7 @@
     }
     .punggung {
       height: calc(158px + var(--u) * 22px);
-      width: calc(max(44px, (100vw - 2 * var(--m) - 20px)/7.6) * (0.92 + var(--u) * 0.16));
+      width: calc(max(min(44px, 12.2vw), (100vw - 2 * var(--m) - 20px)/7.6) * (0.92 + var(--u) * 0.16));
     }
     .r1 .punggung {
       width: calc((100vw - 2 * var(--m) - 12px) / 5.6);
@@ -783,7 +784,13 @@
       margin-top: 112px;
       gap: 56px;
     }
-    /* the arrows stand below the book here */
+    /* the arrows stand below the book here, away from the small Earth above "Kitab" */
+    .baca .buku .arah.kiri {
+      left: 24%;
+    }
+    .baca .buku .arah.kanan {
+      right: 24%;
+    }
     .baca .catatan {
       margin-top: 92px;
     }

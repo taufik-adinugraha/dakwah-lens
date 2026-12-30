@@ -3,7 +3,9 @@
  *
  *   const buku = lembaran(W, { awal, buku, lembar });
  *   buku.ukur(article)                 letters and height for this opening; all of them at once: `buku.semua = true` first
- *   buku.balik(before, after, 1 | -1)  1: towards the next page of an Arabic book (the leaf goes from left to right);
+ *   buku.balik(before, after, 1 | -1)  1: the leaf goes from left to right, -1: from right to left; on a phone, with one page
+ *                                      only, 1 lifts the old page off and -1 lays the new one on. The next page is always
+ *                                      to the right, as in every book of this website.
  *                                      a fourth argument measures the new opening instead of `ukur`
  *   buku.teks(article)                 Arabic, meaning and citation as plain text
  */

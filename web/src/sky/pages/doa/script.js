@@ -92,6 +92,25 @@ export function start(W) {
       g = [];
     let tl;
     if (hp) {
+      /* Names beside each other that would touch (large letters): the wider one takes two lines, and the next row gives way. */
+      const b = li.map((e) => $("b", e)),
+        half = (k) => b[k].offsetWidth / 2,
+        mid = (k) => {
+          const x = (V * ((k % 4) + 0.5)) / 4;
+          return Math.min(V - 10 - half(k), Math.max(10 + half(k), x));
+        },
+        room = [0, 0, 0, 0];
+      b.forEach((e, k) => {
+        e.classList.remove("dua");
+        li[k].style.setProperty("--ls", (V / 4 - 2).toFixed(0));
+      });
+      for (let k = 1; k < b.length; k++) {
+        if (k % 4 === 0 || mid(k) - half(k) - mid(k - 1) - half(k - 1) > 4) continue;
+        const wide = [k, k - 1].filter((z) => b[z].textContent.includes(" ")).sort((p, q) => half(q) - half(p))[0];
+        if (wide === undefined) continue;
+        b[wide].classList.add("dua");
+        room[(k / 4) | 0] = 15;
+      }
       const y0 = 76,
         bw = Math.min(tegak ? 176 : 118, Math.max(82, (H - 76 - 236) / 4)),
         lh = bw - (tegak ? 32 : 26),
@@ -99,15 +118,15 @@ export function start(W) {
       li.forEach((e, k) => {
         const x = (V * ((k % 4) + 0.5)) / 4,
           r = (k / 4) | 0,
-          y = y0 + r * bw + (k % 2 ? 7 : 0);
-        g.push(`M${x} ${r ? y - bw + lb * 1.628 + 22 : -300}V${y + 1}`);
+          lower = r ? room[r - 1] : 0,
+          y = y0 + r * bw + room.slice(0, r).reduce((p, q) => p + q, 0) + (k % 2 ? 7 : 0);
+        g.push(`M${x} ${r ? y - bw - lower + lb * 1.628 + 22 + (b[k - 4].classList.contains("dua") ? 16 : 0) : -300}V${y + 1}`);
         e.style.setProperty("--x", x.toFixed(1));
         e.style.setProperty("--y", y.toFixed(1));
-        e.style.setProperty("--ls", (V / 4 - 2).toFixed(0));
         e.style.setProperty("--lb", lb.toFixed(1));
         e.style.setProperty("--sb", 1.16);
       });
-      tl = y0 + bw * 4 + 14;
+      tl = y0 + bw * 4 + room.reduce((p, q) => p + q, 0) + 14;
     } else {
       const m = Math.max(24, (V - 1420) / 2),
         lbr = V - 2 * m,
