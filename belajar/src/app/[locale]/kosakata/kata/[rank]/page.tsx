@@ -105,7 +105,7 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
                 {t("heard")}{" "}
                 <bdi lang="ar" dir="rtl" className="arabic-inline text-ar-sm text-ink">
                   {word.voice.form}
-                </bdi>
+                </bdi>{" "}
                 <br />
                 {t("heard_place", { surah: names[place.surah], ayah: place.ayah, word: place.word })}
               </p>

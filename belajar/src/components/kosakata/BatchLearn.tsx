@@ -35,7 +35,7 @@ function Heard({ card, noteId }: { card: Card; noteId: string }) {
         {t("heard")}{" "}
         <bdi lang="ar" dir="rtl" className="arabic-inline text-ar-sm text-ink">
           {v.form}
-        </bdi>
+        </bdi>{" "}
         <br />
         {t("heard_place", { surah: v.surah, ayah: v.ayah, word: v.word })}
       </p>
