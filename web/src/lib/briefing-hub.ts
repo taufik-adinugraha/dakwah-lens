@@ -5,7 +5,6 @@ import { sql } from "drizzle-orm";
 import { db } from "@/db";
 import {
   BRIEFING_GROUPS,
-  DELIVERABLE_HEADING_PATTERNS,
   FIQH_GROUP,
   TAFSIR_GROUP,
   briefingSlug,
@@ -17,34 +16,21 @@ import {
   type ThemeBriefing,
 } from "@/lib/briefing-data";
 import { briefingNumbers, type Sentiment } from "@/lib/briefing-numbers";
+import { arabicShare, openingSentences, sectionTitle, stripInlineMarkdown } from "@/lib/khutbah-kultum";
 import {
-  arabicShare,
-  firstSermon,
-  leadParagraph,
-  openingSentences,
-  sectionTitle,
-  stripInlineMarkdown,
-  WEEK_HOOK,
-} from "@/lib/khutbah-kultum";
+  FIQH_ARTICLES,
+  labelled,
+  onlyNote,
+  openingOf,
+  PART_SECTIONS,
+  type Part,
+  questionOf,
+  type Section,
+  TAFSIR_ARTICLES,
+} from "@/lib/materials";
 import { cached } from "@/lib/stale-while-revalidate";
 
-type Section = keyof typeof DELIVERABLE_HEADING_PATTERNS;
-
-/** Every part of a theme briefing (owner 2026-12-26: none is left out), the ones to say aloud first. */
-const PART_SECTIONS = [
-  "khutbah",
-  "kultum",
-  "kajian",
-  "kisah",
-  "content",
-  "home",
-  "genz",
-  "action",
-] as const satisfies readonly Section[];
-export type HubPart = (typeof PART_SECTIONS)[number] | "flyer";
-
-const FIQH_ARTICLES = ["artikel-1", "artikel-2", "artikel-3", "artikel-4"] as const satisfies readonly Section[];
-const TAFSIR_ARTICLES = ["tafsir-1", "tafsir-2", "tafsir-3", "tafsir-4"] as const satisfies readonly Section[];
+export type HubPart = Part | "flyer";
 
 /** One piece of a theme: what it is called and how it begins, both word for word. */
 export type HubPiece = { part: HubPart; href: string; title: string | null; opening: string | null };
@@ -109,36 +95,12 @@ type Source = HubRow & { slug: string };
 
 function section(row: Source, slug: Section) {
   const found = extractDeliverableSection(row.summaryMd, slug);
-  return found && { title: sectionTitle(found.heading), body: found.body, href: `/d/${row.slug}/${slug}` };
+  return found && !onlyNote(found.body) ? { title: sectionTitle(found.heading), body: found.body, href: `/d/${row.slug}/${slug}` } : null;
 }
 
 /** The quote chosen for the week, if the section really says it word for word. */
 const quoteIn = (body: string, quote: string | undefined) =>
   quote && stripInlineMarkdown(body).includes(quote) ? quote : null;
-
-/** The words after a bold label at the start of a line: `**Hook:** "…"`, `**HOOK (5 detik):** …`. */
-const labelled = (body: string, label: string) => {
-  const said = body.match(new RegExp(`^\\*\\*${label}[^*:\\n]*:?\\*\\*:?[ \\t]*(.+)$`, "mi"))?.[1];
-  return said ? stripInlineMarkdown(said) : null;
-};
-
-/** How a piece begins. */
-function openingOf(part: (typeof PART_SECTIONS)[number], body: string): string | null {
-  // Three of them have one line made for exactly this.
-  if (part === "content") return labelled(body, "Hook");
-  if (part === "genz") return labelled(body, "Poster Question");
-  const plan = part === "action" && body.match(/^\*\*([^*\n]{15,160})\*\*$/m)?.[1];
-  if (plan) return stripInlineMarkdown(plan);
-  // A story begins with its first line, and names its source a little later.
-  if (part === "kisah") {
-    const first = openingSentences(stripInlineMarkdown(body.trim().split("\n")[0]), 170);
-    if (first && arabicShare(first) < 0.05) return first;
-  }
-  // Everything else: its first paragraph, without the label in front of it ("**Tujuan sesi.**").
-  const text = (part === "khutbah" ? firstSermon(body) : body).replace(/^\*\*[^*\n]{2,40}[.:]\*\*[ \t]+/gm, "");
-  const lead = leadParagraph(text, part === "khutbah" ? { max: 900, prefer: WEEK_HOOK } : { max: 900 });
-  return lead && openingSentences(lead, 240);
-}
 
 /** The first flyer: its headline, and how its text begins. */
 function flyerOf(row: Source): HubPiece | null {
@@ -186,25 +148,6 @@ export function threadsOf(md: string): string | null {
       : rest.flatMap((s) => s.match(/^\s*(?:pertama|kedua|ketiga),\s*(.+)$/i)?.[1] ?? []);
   const line = said.map((s) => capital(s.trim())).join(" ");
   return line.length >= 20 && line.length <= 190 ? line : null;
-}
-
-/** A question of the readers starts "**T:**", its answer "**J:**". */
-const QUESTION = /^\*\*T:\*\*\s*(.+)$/m;
-const ANSWER = /^\*\*J:\*\*\s*(.+)$/m;
-/** An answer that begins with who says it. Only such a sentence stands on the hub: it reports a kitab or a
- *  mufassir. Any other first sentence would be our own word about fiqh, without what follows it. */
-const SAYS_WHO =
-  /^(?:(?:Menurut|Dalam)\s+)?(?:QS\.|Sahih\s|Riyad\s|Bulugh\s|Fathul?\s|Adab\s|Nashaihul\s|Bidayatul\s|Ibnu?\s|Ath-Thabari)/;
-
-function questionOf(body: string): Pick<HubArticle, "question" | "teaser"> {
-  const question = body.match(QUESTION)?.[1];
-  if (!question) return { question: null, teaser: null };
-  const answer = stripInlineMarkdown(body.slice(body.indexOf(question)).match(ANSWER)?.[1] ?? "");
-  const first = openingSentences(answer, 1);
-  return {
-    question: stripInlineMarkdown(question),
-    teaser: SAYS_WHO.test(first) && first.length <= 210 ? first : null,
-  };
 }
 
 /** The verse a tafsir article is about, if it is short enough to stand on the hub whole. It is never cut. */
