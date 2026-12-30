@@ -1,5 +1,6 @@
 /* Radar: this week's numbers as graphs of lit glass. engine/batang.js paints them behind the links and their words; here
  * stand their places, how they move, and the one topic that comes near. `W.data`: see the end of View.tsx. */
+import { backCloses } from "@/lib/back-closes";
 import { batang } from "@/sky/engine/batang";
 import { grafik as graphs } from "@/sky/engine/grafik";
 
@@ -489,7 +490,8 @@ export function start(W) {
     satu = $$(".satu-t"),
     elHari = $("#g-hari");
   if (!dekat) return;
-  let pilih = -1,
+  let step = null, // the phone's Back closes the topic and not the page
+    pilih = -1,
     asal = null,
     hrD = null,
     ndD = null;
@@ -507,7 +509,10 @@ export function start(W) {
     }
   }
   function buka(i, catat) {
-    if (pilih < 0) asal = bb[i];
+    if (pilih < 0) {
+      asal = bb[i];
+      step = backCloses(window, tutup);
+    }
     pilih = (i + T.length) % T.length;
     dekat.classList.add("baru", "buka");
     awal.classList.add("satu");
@@ -531,6 +536,8 @@ export function start(W) {
   }
   function tutup() {
     if (pilih < 0) return;
+    step?.stop();
+    step = null;
     const i = pilih;
     pilih = -1;
     dekat.classList.remove("buka");
@@ -553,12 +560,13 @@ export function start(W) {
       buka(i);
     }),
   );
-  W.on($("#kembali"), "click", tutup);
+  W.atEnd(() => step?.stop());
+  W.on($("#kembali"), "click", () => step?.close());
   W.on($("#p-kiri"), "click", () => buka(pilih - 1));
   W.on($("#p-kanan"), "click", () => buka(pilih + 1));
   W.on(window, "keydown", (e) => {
     if (pilih < 0 || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (e.key === "Escape") tutup();
+    if (e.key === "Escape") step?.close();
     else if (S.y < S.H * 0.5 && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
       e.preventDefault();
       buka(pilih + (e.key === "ArrowRight" ? 1 : -1));
