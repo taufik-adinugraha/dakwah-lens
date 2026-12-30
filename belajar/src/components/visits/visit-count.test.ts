@@ -217,7 +217,7 @@ describe("optOutRequest: leaving a browser out of the counts", () => {
 
 describe("the tag of the homepage's Belajar section", () => {
   const web = join(__dirname, "..", "..", "..", "..", "web", "src", "sky", "pages", "home", "View.tsx");
-  // Checked where the repo is complete (CI checks out all of it), like the logo test in header-menu.test.ts.
+  // Checked where the repo is complete (CI checks out all of it), like the logo test in components/frame/frame.test.ts.
   it.skipIf(!existsSync(web))("is the one Belajar looks for, on both buttons", () => {
     const source = readFileSync(web, "utf8");
     const tag = /const TAG = "([^"]+)";/.exec(source)?.[1];

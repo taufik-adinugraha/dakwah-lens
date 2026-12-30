@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { LetterSize } from "@/components/frame/LetterSize";
 import { AiChip } from "@/components/waris/report/AiChip";
 import { HitungApp } from "@/components/waris/questionnaire/HitungApp";
 import { buildRulePack } from "@/components/waris/questionnaire/rulePack";
@@ -60,12 +61,14 @@ export default async function HitungPage({ params }: PageProps<"/[locale]/waris/
   );
 
   return (
-    <div className="waris mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
-      <Breadcrumb
-        label={tb("label")}
-        className="print:hidden"
-        items={[{ label: tb("hub"), href: hubHref() }, { label: t("crumb_waris"), href: warisHref.track() }, { label: t("crumb_hitung") }]}
-      />
+    <div className="waris kolom-h pt-[calc(var(--atas)+8px)]">
+      <div className="flex items-start justify-between gap-4 print:hidden">
+        <Breadcrumb
+          label={tb("label")}
+          items={[{ label: tb("hub"), href: hubHref() }, { label: t("crumb_waris"), href: warisHref.track() }, { label: t("crumb_hitung") }]}
+        />
+        <LetterSize />
+      </div>
 
       <header className="mt-4 max-w-2xl">
         <h1 className="text-balance font-display text-3xl font-medium tracking-[-0.015em] text-ink sm:text-4xl">{t("judul")}</h1>

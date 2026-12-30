@@ -25,13 +25,13 @@ describe("colours", () => {
     // The share cards are pictures drawn on the server, in the day's light (lib/og, checked in og.test.ts).
     // The front page has the main site's sky and colours (src/sky), and paints glass, light and leaves.
     const own = files
-      .filter((f) => !/\/(lib\/og|sky|components\/front)\//.test(f))
+      .filter((f) => !/\/(lib\/og|sky|components\/front)\//.test(f)) // (the frame's paint is in app/frame.css)
       .flatMap((f) => [...code(f).matchAll(/#[0-9a-f]{6}\b|\brgba?\(\s*\d+[^)]*\)|\b(?:bg|text|border)-(?:gray|slate|zinc|stone|green|emerald|red|amber|yellow|blue)-\d+/gi)].map((m) => `${relative(SRC, f)}: ${m[0]}`));
     // A shadow is a darkness, not a colour of the palette.
     expect(own.filter((o) => !/rgb\(2[ _]8[ _](?:34|40)/.test(o))).toEqual([]);
   });
 
-  it("a panel a learner reads in is `white-card`, never a white ground alone (it would be glass on the sky)", () => {
+  it("what a learner reads on is `white-card` or the sheet, never a white ground alone (it would be glass on the sky)", () => {
     for (const f of files) expect(code(f), relative(SRC, f)).not.toMatch(/border border-hairline bg-white(?!\/)/);
   });
 
@@ -49,8 +49,14 @@ describe("on paper", () => {
     const css = readFileSync(join(SRC, "app/globals.css"), "utf8");
     const print = css.slice(css.lastIndexOf("@media print {"));
     expect(print).toMatch(/:root \{\s*@apply white-card;/);
-    expect(print).toMatch(/\.sky-bar,\s*\.sky-sheet \{\s*background-image: none;/);
+    // the sheet takes the colours of paper too, at night as well, and nothing keeps a ground of the sky's
+    expect(print).toMatch(/html \.lembar \{\s*@apply on-white;\s*background: none;/);
     expect(print).toMatch(/box-shadow: none !important;/);
+    const frame = readFileSync(join(SRC, "app/frame.css"), "utf8");
+    const paper = frame.slice(frame.lastIndexOf("@media print {"));
+    expect(paper).toMatch(/\.atas,[^{]*#panggung,[^{]*\{\s*display: none;/);
+    expect(paper).toMatch(/\.lembar::before,\s*\.lembar::after \{\s*display: none;/);
+    expect(paper).toMatch(/html::before \{\s*display: none;/);
   });
 });
 

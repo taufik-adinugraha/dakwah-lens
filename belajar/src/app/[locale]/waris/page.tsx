@@ -3,6 +3,7 @@ import { ArrowRight, Calculator, ChevronDown, ShieldCheck } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { LetterSize } from "@/components/frame/LetterSize";
 import { AiChip } from "@/components/waris/report/AiChip";
 import { Link } from "@/i18n/navigation";
 import { hubHref, warisHref } from "@/lib/routes";
@@ -34,8 +35,11 @@ export default async function WarisTrackPage({ params }: PageProps<"/[locale]/wa
   const tb = await getTranslations("Breadcrumb");
 
   return (
-    <div className="waris mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
-      <Breadcrumb label={tb("label")} items={[{ label: tb("hub"), href: hubHref() }, { label: t("breadcrumb") }]} />
+    <div className="waris kolom-h pt-[calc(var(--atas)+8px)]">
+      <div className="flex items-start justify-between gap-4">
+        <Breadcrumb label={tb("label")} items={[{ label: tb("hub"), href: hubHref() }, { label: t("breadcrumb") }]} />
+        <LetterSize />
+      </div>
 
       <section className="mt-4 max-w-2xl">
         <AiChip label={t("chip")} />
