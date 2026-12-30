@@ -841,7 +841,8 @@
     color: var(--h);
     text-shadow: var(--teduh);
   }
-  .ke-dalil {
+  /* the passage under a deed, with its little kitab; in a text it is a link like any other */
+  .ke-dalil:not(.teks *) {
     display: inline-flex;
     align-items: center;
     gap: 4px;
