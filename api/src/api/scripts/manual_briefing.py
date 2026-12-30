@@ -2624,6 +2624,7 @@ SETIAP ARTIKEL (900-1.300 kata prosa + blok Tanya-Jawab; total per artikel maks 
 ATURAN KERAS:
 - Setiap referensi Islam HARUS berasal dari DALEEL POOL (retrieved, bukan digenerate). Jangan sekali-kali menulis dalil dari ingatan.
 - Jangan menghukumi tanpa atribusi: kalimat seperti "hukumnya haram" hanya boleh muncul sebagai laporan posisi yang di-atribusi ("Dalam Fathul Qarib disebutkan…", "MUI dalam pemberitaan pekan ini menyatakan…").
+- "## Ringkasan Eksekutif" dibuka dengan pokoknya dalam satu kalimat biasa (maksimal 25 kata, tanpa angka).
 - Bagian "## Ringkasan Eksekutif" dan "## Poin Kunci": naratif; angka statistik internal (jumlah posting dll.) TIDAK boleh masuk ke badan artikel.
 - Tanpa emphasis ALL-CAPS; gunakan **bold**/*italic*.
 - Fokus pada pola/praktik, bukan menyerang individu; tanpa framing sektarian atau merendahkan madzhab mana pun.
@@ -3073,6 +3074,7 @@ ATURAN KERAS (guardrails — tak bisa ditawar):
 - BUKAN FIQH: jangan menetapkan hukum halal/haram/wajib/makruh dari ayat sebagai keputusanmu sendiri. Ini renungan makna, bukan tarjih hukum; rujukkan pertanyaan hukum ke ulama atau kanal Fiqh. (Bila ayat/tafsir sendiri menyebut sifat halal/haram — mis. riba — laporkan sebagai makna ayat yang di-atribusi ke mufassir [Ibn Katsir/Ath-Thabari], bukan sebagai fatwamu.)
 - AQIDAH SELAMAT (salaf): hindari takwil ayat mutasyabihat & perselisihan aqidah sektarian; ambil makna yang disepakati mayoritas mufassir.
 - TANPA RIWAYAT LEMAH/ISRAILIYYAT: jangan bawa kisah israiliyyat da'if. ⚠️ Ath-Thabari kerap memuat banyak riwayat berantai (isnad) TANPA penilaian, termasuk israiliyyat — JANGAN kutip riwayat israiliyyat darinya; ambil hanya makna tafsir yang jelas & disepakati; bila ragu, jadikan Ibn Katsir (yang menyaring israiliyyat) sebagai penimbang.
+- "## Ringkasan Eksekutif" dibuka dengan pokoknya dalam satu kalimat biasa (maksimal 25 kata, tanpa angka).
 - Bagian "## Ringkasan Eksekutif" dan "## Poin Kunci": naratif; TANPA angka statistik internal (jumlah posting, persentase).
 - Tanpa emphasis ALL-CAPS; gunakan **bold**/*italic*. Fokus pola bukan individu; tanpa framing sektarian.
 - "## Dalil & Sumber": daftar SEMUA rujukan yang dikutip artikel, satu baris per entri dengan pola persis: `- **<sitasi persis dari pool>** — <catatan 1 kalimat>` (minimal 8 entri: 4 ayat "QS. …" + 4 sitasi tafsir "Tafsir Ibn Kathir on <s>:<a>" dan/atau "Tafsir al-Tabari on <s>:<a>").
