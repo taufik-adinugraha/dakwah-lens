@@ -174,7 +174,8 @@ export function start(W) {
       pd(e, X(k) + geser * (hp ? 9 : 13), d - tinggi(k) - 15 - Math.abs(geser) * 3);
       e.style.opacity = siap ? 1 : 0;
     });
-    /* the name of a layer: inside it where it is thickest, or beside the top when it doesn't fit */
+    /* the name of a layer: inside it where it is thickest, or beside the top when it doesn't fit, above the numbers it
+       passes there. One layer alone needs none: the switch says which it is. */
     let luar = 0;
     LP.forEach((l, i) => {
       const e = nama[i],
@@ -184,11 +185,13 @@ export function start(W) {
       e.classList.toggle("luar", !muat);
       if (muat) pd(e, X(p), i ? y + 2 : d - Math.min(tebal * 0.42, tebal / 2));
       else {
-        const kiri = p > N - 3;
-        e.style.translate = `calc(${(X(p) + (kiri ? -1 : 1) * ((w / N) * (hp ? 0.62 : 0.5) + 8)).toFixed(1)}px - ${kiri ? 100 : 0}%) calc(${(d - tinggi(p) + 2 - luar * 20).toFixed(1)}px - 50%)`;
-        if (ada(i)) luar++;
+        const kiri = p > N - 3,
+          lewat = [1, 2].map((j) => tinggi(p + (kiri ? -j : j)) || 0),
+          atap = Math.min(d - tinggi(p) + 2, d - Math.max(...lewat) - 37);
+        e.style.translate = `calc(${(X(p) + (kiri ? -1 : 1) * ((w / N) * (hp ? 0.62 : 0.5) + 8)).toFixed(1)}px - ${kiri ? 100 : 0}%) calc(${(atap - luar * 20).toFixed(1)}px - 50%)`;
+        luar++;
       }
-      e.style.opacity = ada(i) && siap && hari < 0 && LP.length > 1 ? 1 : 0;
+      e.style.opacity = pil < 0 && siap && hari < 0 && LP.length > 1 ? 1 : 0;
     });
     LP.forEach((l, i) => {
       const v = hari < 0 ? 0 : l.days[hari],

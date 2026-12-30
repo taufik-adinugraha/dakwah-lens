@@ -286,6 +286,7 @@ export function start(W) {
     nada = k;
     tampil = 13;
     if (!(await gambar())) {
+      kr.before(gagal); // told where it was asked: under the choice, not below the whole list
       nada = dulu;
       return;
     }
@@ -309,7 +310,9 @@ export function start(W) {
       e.preventDefault();
       tampil += 24;
       gambar(true).then((ok) => {
-        if (!ok) tampil -= 24;
+        if (ok) return;
+        lagi.parentNode.after(gagal);
+        tampil -= 24;
       });
     });
 }

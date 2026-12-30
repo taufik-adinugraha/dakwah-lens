@@ -246,6 +246,9 @@
   #gagal:empty {
     display: none;
   }
+  #gagal:has(+ .koran-l) {
+    margin-bottom: 18px;
+  }
   @media (max-width: 1040px) {
     .koran-l ul {
       columns: 2;
@@ -918,6 +921,21 @@
     li.turun .btg-n::after {
       border-radius: 5px 0 0 5px;
       background: var(--h2);
+    }
+  }
+  @media (max-width: 355px) {
+    .peta-w li span {
+      font-size: 13px;
+    }
+  }
+  /* large letters: the number goes under its word, so four choices still stand side by side */
+  @media (max-width: 419px) {
+    .pilihan a {
+      grid-auto-flow: row;
+      gap: 0;
+      justify-items: center;
+      min-width: min-content;
+      padding: 8px clamp(6px, 6vw - 13px, 14px) 16px;
     }
   }
   @media (max-width: 759px) and (max-height: 699px) {

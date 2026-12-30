@@ -37,7 +37,8 @@ export function Posts({
   words: Words;
 }) {
   const [{ posts, more, tone }, setShown] = useState({ ...first, tone: null as ToneName | null });
-  const [failed, setFailed] = useState(false);
+  /** What couldn't be fetched: another choice, told above the list, or more of it, told below. */
+  const [failed, setFailed] = useState<"choice" | "more" | null>(null);
   const [busy, startTransition] = useTransition();
   const sheet = useRef<HTMLDivElement>(null);
   // Somebody who changes their mind gets the last answer they asked for, not the last to arrive.
@@ -45,16 +46,18 @@ export function Posts({
 
   const load = (next: ToneName | null, offset: number) => {
     const mine = ++asked.current;
-    setFailed(false);
+    setFailed(null);
     startTransition(async () => {
       try {
         const answer = await loadGroupPosts({ groupSlug: slug, topicId: topic, tone: next, offset, locale });
         if (mine !== asked.current) return;
+        // No answer at all is a failure too. Reading its posts while React draws would take the whole page down.
+        if (!answer?.posts) throw new Error("no posts");
         setShown((old) => ({ ...answer, tone: next, posts: offset ? [...old.posts, ...answer.posts] : answer.posts }));
         // The keyboard goes on at the first one that is new.
         if (offset) requestAnimationFrame(() => sheet.current?.querySelectorAll<HTMLElement>("li > :first-child")[offset]?.focus({ preventScroll: true }));
       } catch {
-        if (mine === asked.current) setFailed(true);
+        if (mine === asked.current) setFailed(offset ? "more" : "choice");
       }
     });
   };
@@ -66,7 +69,7 @@ export function Posts({
       const next = (e as CustomEvent<ToneName | null>).detail;
       if (next) return load(next, 0);
       asked.current++;
-      setFailed(false);
+      setFailed(null);
       setShown({ posts: firstPosts, more: firstMore, tone: null });
     };
     el.addEventListener(TONE_EVENT, choose);
@@ -80,6 +83,9 @@ export function Posts({
   }
   return (
     <>
+      <p className="ket atas-l" role="status">
+        {failed === "choice" ? words.failed : ""}
+      </p>
       <div className={busy ? "koran-l sibuk" : "koran-l"} id="koran" ref={sheet} aria-busy={busy}>
         {days.map(({ day, posts }) => (
           <section key={posts[0].id}>
@@ -101,7 +107,7 @@ export function Posts({
         )}
       </p>
       <p className="ket" id="k-lagi" role="status">
-        {failed ? words.failed : !more && posts.length > 0 && !busy ? words.end : ""}
+        {failed === "more" ? words.failed : !more && posts.length > 0 && !busy ? words.end : ""}
       </p>
     </>
   );

@@ -299,6 +299,12 @@
     filter: drop-shadow(0 22px 24px rgb(3 14 46/0.34));
     min-height: 240px;
   }
+  .atas-l:empty {
+    display: none;
+  }
+  .atas-l {
+    margin-bottom: 18px;
+  }
   .koran-l::before {
     content: "";
     position: absolute;
