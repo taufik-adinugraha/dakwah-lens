@@ -16,7 +16,7 @@ export type { ExerciseGuide, ExerciseKey, GuideInfo, GuidePart, GuideTarget } fr
 /*
  * Shared pieces of the five exercises (plan §4.7; senior-ux.md §3.7):
  * - state is NEVER shown by colour alone: an option's state is a 2px border
- *   (≥3:1) plus an icon plus words ("Jawaban benar" / "Pilihan Anda");
+ *   (≥3:1) plus an icon plus words ("Jawaban benar" / "Belum tepat");
  * - a wrong pick does not give the answer away ("Belum tepat — coba pilih
  *   yang lain."); after two misses "Tunjukkan jawaban" marks the right option
  *   and shows the rule;
@@ -344,7 +344,7 @@ export function OptionMark({
   inverse = false,
 }: {
   state: "right" | "wrong";
-  /** Overrides the default "Jawaban benar" / "Pilihan Anda". */
+  /** Overrides the default "Jawaban benar" / "Belum tepat". */
   label?: string;
   /** White text, for a mark on the green fill. */
   inverse?: boolean;
@@ -363,7 +363,7 @@ export function OptionMark({
       ) : (
         <RotateCcw className="h-5 w-5 shrink-0" strokeWidth={2.5} aria-hidden />
       )}
-      {label ?? (state === "right" ? t("option_right") : t("option_yours"))}
+      {label ?? (state === "right" ? t("option_right") : t("option_wrong"))}
     </span>
   );
 }

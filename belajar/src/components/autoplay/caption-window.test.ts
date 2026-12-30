@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { clearAyah, linesOf, revealBy, windowAt, wordsInSight } from "./captionWindow";
+import { clearAyah, clearExercise, linesOf, revealBy, windowAt, wordsInSight } from "./captionWindow";
 
 const read = (rel: string) => readFileSync(fileURLToPath(new URL(`../../../${rel}`, import.meta.url)), "utf8");
 
@@ -77,6 +77,22 @@ describe("the word a line is about, clear of the card and the panel", () => {
   });
 });
 
+describe("an exercise above the panel", () => {
+  const room = { top: 8, bottom: 508 };
+  const boxes = (top: number, bottom: number) => [top - 100, top, bottom - 180].map((t) => ({ top: t, bottom }));
+
+  it("shows the prompt, the question and its answers where they fit", () => {
+    expect(clearExercise(boxes(200, 560), room)).toBe(52);
+    expect(clearExercise(boxes(200, 500), room)).toBe(0);
+  });
+
+  it("lets the prompt go first, then the question: the answers are always in sight", () => {
+    expect(clearExercise(boxes(200, 680), room)).toBe(172);
+    expect(clearExercise(boxes(200, 800), room)).toBe(292);
+    expect(clearExercise([], room)).toBe(0);
+  });
+});
+
 describe("the ayah under the card", () => {
   const room = { top: 8, bottom: 300 };
   const two = { top: 191, bottom: 441 };
@@ -105,7 +121,9 @@ describe("the stage", () => {
   it("keeps the caption to four lines, two on a phone on its side, and hands it to the window", () => {
     expect(stage).toContain("[--caption-lines:4]");
     expect(stage).toContain("low:[--caption-lines:2]");
-    expect(stage).toContain("useCaptionWindow(captionRef, ap.caption, state.activity, live && !spec);");
+    expect(stage).toContain("useCaptionWindow(captionRef, ap.caption, state.activity, live);");
+    // An exercise's prompt: two lines at one height, so that nothing it says moves the answers under it.
+    expect(stage).toContain("h-[4em] min-h-[4em] [--caption-lines:2]");
     expect(read("src/app/globals.css")).toContain("@custom-variant low (@media (orientation: landscape) and (max-height: 30rem));");
   });
 

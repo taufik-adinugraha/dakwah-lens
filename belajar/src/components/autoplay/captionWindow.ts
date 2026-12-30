@@ -55,17 +55,26 @@ export function clearAyah(ayah: Line, words: Line | null, room: Line, card: bool
   return words ? revealBy(words, room) : Math.max(0, ayah.bottom - room.bottom);
 }
 
+/** How far to move the page for an exercise: the first of `boxes` that fits in `room` (the prompt with the question
+ *  and its answers, the question with its answers, the answers) stands in it whole; when none fits, the last from its top. */
+export function clearExercise(boxes: readonly Line[], room: Line): number {
+  const box = boxes.find((b) => b.bottom - b.top <= room.bottom - room.top) ?? boxes.at(-1);
+  return box ? revealBy(box, room) : 0;
+}
+
 const heightOf = (lines: readonly Line[], { from, to }: { from: number; to: number }) => (to > from ? lines[to - 1].bottom - lines[from].top : 0);
 
 /**
  * Keeps the line being said in the caption's window. `ref`: the caption, whose one child holds the text. A karaoke
  * caption follows the word being said; a text nobody says (a recording that failed, the English captions) goes by at its
- * reading time. A learner may scroll it by hand; the next line brings it back. `on`: false where the whole
- * text stays (an exercise's prompt).
+ * reading time. A learner may scroll it by hand; the next line brings it back. `on`: false while no lesson
+ * plays.
  */
 export function useCaptionWindow(ref: RefObject<HTMLElement | null>, caption: StageCaption, activity: Activity | null, on: boolean) {
   const lines = useRef<Line[]>([]);
   const max = useRef(4);
+  /** The caption's least height: the window is never lower (a taller box would show a slice of the line before). */
+  const least = useRef(0);
   const shown = useRef(-1);
   const text = captionText(caption);
   const at = caption.kind === "karaoke" ? (caption.now >= 0 ? caption.now : Math.max(0, caption.said - 1)) : null;
@@ -81,7 +90,7 @@ export function useCaptionWindow(ref: RefObject<HTMLElement | null>, caption: St
         return;
       }
       // One height for the whole text, its tallest window's: the panel's edge stays still from line to line.
-      const height = Math.max(...all.map((_, i) => heightOf(all, windowAt(all.length, i, max.current))));
+      const height = Math.max(least.current, ...all.map((_, i) => heightOf(all, windowAt(all.length, i, max.current))));
       const here = windowAt(all.length, now, max.current);
       el.style.height = `${height}px`;
       el.style.paddingBottom = `${height - heightOf(all, windowAt(all.length, all.length - 1, max.current))}px`;
@@ -117,7 +126,9 @@ export function useCaptionWindow(ref: RefObject<HTMLElement | null>, caption: St
       range.selectNodeContents(body);
       const pieces = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0).map((r) => ({ top: r.top - box.top, bottom: r.bottom - box.top }));
       lines.current = linesOf(pieces, box.height);
-      max.current = Number(getComputedStyle(el).getPropertyValue("--caption-lines")) || 4;
+      const style = getComputedStyle(el);
+      max.current = Number(style.getPropertyValue("--caption-lines")) || 4;
+      least.current = parseFloat(style.minHeight) || 0;
       show(latest.current(), true);
     };
     measure();
