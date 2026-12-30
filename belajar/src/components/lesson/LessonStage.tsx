@@ -568,7 +568,7 @@ export function LessonStage({
   // "Benar." (the exercise's status box says that). In the bottom panel it
   // keeps three lines' height, so the panel's edge does not jump per line, and
   // a longer line goes by in a window of whole lines (useCaptionWindow). Above an
-  // exercise the window is two lines and its height never changes: the answers
+  // exercise the window is two lines (with Arabic in both, 2.4em each) and its height never changes: the answers
   // stand under it, and the explanation after an answer must not push them away.
   const caption = (
     <p
@@ -579,7 +579,7 @@ export function LessonStage({
       className={clsx(
         "mx-auto max-w-prose overflow-y-auto px-0.5 text-pretty text-xl text-ink [scrollbar-width:none] motion-safe:scroll-smooth",
         spec
-          ? "mt-2 h-[4em] min-h-[4em] [--caption-lines:2]"
+          ? "mt-2 h-[4.9em] min-h-[4.9em] [--caption-lines:2]"
           : "min-h-[4.2em] [--caption-lines:4] low:min-h-[3em] low:[--caption-lines:2]",
       )}
     >
