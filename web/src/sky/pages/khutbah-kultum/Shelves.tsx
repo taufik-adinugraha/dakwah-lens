@@ -56,6 +56,9 @@ export function Shelves({ week, pinned, weeks, themes, scrolls, ...first }: Prop
   const turn = useRef(0);
   const wait = useRef(0);
   const now = useRef(asked);
+  const line = useRef<HTMLElement>(null);
+  // Chosen here and ready to be read: not on the first look, nor on the way back, which has its place.
+  const bring = useRef(false);
 
   const inAddress = (a: Partial<Asked>) => libraryPath({ ...a, week: pinned ? week.start : null });
 
@@ -64,6 +67,7 @@ export function Shelves({ week, pinned, weeks, themes, scrolls, ...first }: Prop
     const next = { ...now.current, ...change };
     if (!hasThemes(next.kind)) next.theme = null;
     now.current = next;
+    bring.current = false;
     setAsked(next);
     const url = new URL(location.href);
     for (const [name, value] of Object.entries(askedQuery({ ...next, week: pinned ? week.start : null })))
@@ -74,7 +78,10 @@ export function Shelves({ week, pinned, weeks, themes, scrolls, ...first }: Prop
 
     const mine = ++turn.current;
     const got = isPlain(next) && isScroll(next.kind) ? { asked: next, shelf: null } : await ask(next, unfinished);
-    if (mine === turn.current) setShown(got);
+    if (mine !== turn.current) return;
+    // Who still writes keeps the field, and who chose at the rack has it in front of them.
+    bring.current = !unfinished && !fromRack;
+    setShown(got);
   }
 
   useEffect(() => {
@@ -91,6 +98,8 @@ export function Shelves({ week, pinned, weeks, themes, scrolls, ...first }: Prop
   // The page's script puts the pictures into the light of the hour, before one sees them.
   useIsomorphicLayoutEffect(() => {
     document.dispatchEvent(new Event("isi-pustaka"));
+    if (bring.current) showStart(line.current!);
+    bring.current = false;
   }, [shown]);
 
   function typed() {
@@ -147,7 +156,7 @@ export function Shelves({ week, pinned, weeks, themes, scrolls, ...first }: Prop
           </label>
         )}
       </form>
-      <nav className="semua-jenis" aria-label={t("kinds_label")}>
+      <nav ref={line} className="semua-jenis" aria-label={t("kinds_label")}>
         {KINDS.map((kind) => (
           <SkyLink
             key={kind}
@@ -186,6 +195,20 @@ export function Shelves({ week, pinned, weeks, themes, scrolls, ...first }: Prop
       )}
     </>
   );
+}
+
+/**
+ * On a phone the line of the kinds fills the screen, and a choice changed only what stands below it. Unless the first
+ * title can already be seen, the page moves up until the chosen kind is at its upper edge, with the list under it.
+ */
+function showStart(line: HTMLElement) {
+  const first = [...line.parentElement!.querySelectorAll(".daftar-naskah > li, .kabar-cari")].find((e) => e.getClientRects().length);
+  const by = line.querySelector("[aria-current]")!.getBoundingClientRect().top - 12;
+  // A phone has the bar with the parts of the site at the foot of the screen.
+  const foot = innerHeight - (innerWidth < 760 ? 72 : 0);
+  if (!first || by <= 0 || first.getBoundingClientRect().bottom <= foot) return;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  scrollTo({ top: scrollY + by, behavior: still ? "auto" : "smooth" });
 }
 
 async function ask(asked: Asked, unfinished: boolean): Promise<Shown> {
