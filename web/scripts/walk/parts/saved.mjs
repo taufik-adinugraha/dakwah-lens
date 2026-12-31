@@ -73,7 +73,15 @@ export async function saved({ person, step, phone }, { seeded, slug }) {
     await press(page, "article.terbuka:not([hidden]) [data-lepas]");
     await count(page, 3);
     await find(page, "#gantung .pt.lepas", { text: "Kembalikan" });
-    await pause(900);
+    await pause(1_300);
+    const air = await page.$eval("#gantung .pt.lepas", (ribbon) => {
+      const word = document.createRange();
+      word.selectNodeContents(ribbon.querySelector(".nm"));
+      const { left, right } = word.getBoundingClientRect();
+      const [a, b] = [...ribbon.querySelectorAll("svg g path")].map((thread) => thread.getBoundingClientRect());
+      return [left - a.right, b.left - right, left, innerWidth - right].map(Math.round);
+    });
+    must(Math.min(...air) >= 3, `the word touches the edge of its ribbon or of the screen: ${air.join(", ")}`);
   });
   await step(guest, "2", "And put it back", async () => {
     await press(page, "#gantung .pt.lepas");

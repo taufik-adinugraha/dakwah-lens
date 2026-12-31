@@ -78,6 +78,16 @@ export async function search({ person, step, phone }, { slug }) {
 
   /* ---------- 8: the library ---------- */
   const rows = () => page.$$eval(".pustaka .daftar-naskah li", (all) => all.filter((e) => e.checkVisibility()).length);
+  /** After a choice one sees what changed: the kind that was chosen, and the first of the list. */
+  const inSight = async (what) => {
+    await pause(1_100);
+    const [chosen, first, screen] = await page.evaluate(() => [
+      document.querySelector(".semua-jenis [aria-current]").getBoundingClientRect().top,
+      [...document.querySelectorAll(".pustaka .daftar-naskah > li, .pustaka .kabar-cari")].find((e) => e.checkVisibility()).getBoundingClientRect().bottom,
+      innerHeight,
+    ]);
+    must(chosen >= 0 && first <= screen, `after ${what} the chosen kind is at ${Math.round(chosen)} and the first of the list ends at ${Math.round(first)} of ${screen}`);
+  };
   await step(seeker, "8", "The library of khutbah and kultum", async ({ note }) => {
     await seeker.go("/id/khutbah-kultum");
     await pause(1_200);
@@ -98,7 +108,7 @@ export async function search({ person, step, phone }, { slug }) {
   await step(seeker, "8", "Another kind: kajian", async ({ note }) => {
     await press(page, '.semua-jenis a[href*="jenis=kajian"]');
     await until(page, () => new URL(location.href).searchParams.get("jenis") === "kajian", "it isn't in the address");
-    await pause(900);
+    await inSight("another kind");
     note(`${await rows()} rows`);
     must((await rows()) > 0, "the list is empty");
   });
@@ -106,7 +116,7 @@ export async function search({ person, step, phone }, { slug }) {
     await find(page, "select[name=tema]");
     await page.select("select[name=tema]", "sosial-keluarga");
     await until(page, () => new URL(location.href).searchParams.get("tema") === "sosial-keluarga", "it isn't in the address");
-    await pause(900);
+    await inSight("a theme");
     note(`${await rows()} rows`);
     must((await rows()) > 0, "the list is empty");
   });
@@ -115,6 +125,8 @@ export async function search({ person, step, phone }, { slug }) {
     await page.select("select[name=tema]", "");
     await type(page, '.pustaka input[name="q"]', "nafkah");
     await until(page, () => document.querySelector(".pustaka mark"), "nothing is found");
+    await page.keyboard.press("Enter");
+    await inSight("a search");
     note(`${await rows()} rows`);
   });
   await step(seeker, "8", "A word that the library doesn't have", async ({ note }) => {
@@ -126,10 +138,17 @@ export async function search({ person, step, phone }, { slug }) {
     await type(page, '.pustaka input[name="q"]', "nafkah");
     await find(page, ".pustaka mark");
     await pause(500);
-    await follow(page, ".pustaka .daftar-naskah li a");
+    const link = await find(page, ".pustaka .daftar-naskah li:nth-child(4) a");
+    await link.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+    await pause(500);
+    const place = await page.evaluate(() => scrollY);
+    await follow(page, link);
     must(/\/d\//.test(page.url()), "no text");
     await page.goBack({ waitUntil: "load" });
     await find(page, ".pustaka mark");
+    await pause(900);
+    const now = await page.evaluate(() => scrollY);
+    must(Math.abs(now - place) < 120, `the page stood at ${Math.round(place)}, and after going back at ${Math.round(now)}`);
   });
   await step(seeker, "8", "The week before", async ({ note }) => {
     await seeker.go("/id/khutbah-kultum");
@@ -149,9 +168,47 @@ export async function search({ person, step, phone }, { slug }) {
     await step(seeker, "8", `News: ${to}`, async ({ note }) => {
       const answer = await seeker.go(to);
       must(answer.status() === 200, `answers ${answer.status()}`);
-      await pause(900);
+      await pause(to.includes("/groups/") ? 2_200 : 900);
       note((await words(page, "main")).slice(0, 120));
     });
+  await step(seeker, "8", "Every theme: the names on its hill can be read", async ({ note }) => {
+    await seeker.go("/id/radar");
+    const themes = [...new Set(await page.$$eval('a[href*="/groups/"]', (all) => all.map((a) => a.pathname)))];
+    must(themes.length > 5, `only ${themes.length} themes`);
+    const wrong = [];
+    for (const theme of themes) {
+      await seeker.go(theme);
+      if (!(await isThere(page, "#bukit svg", { timeout: 800 }))) {
+        note(`${theme}: no hill`);
+        continue;
+      }
+      await page.waitForFunction(() => document.querySelectorAll("#bukit .nama-l").length < 2 || document.querySelector('#bukit .nama-l[style*="opacity: 1"]'), { timeout: 5_000 }).catch(() => {});
+      await pause(300);
+      const seen = await page.evaluate(() => {
+        const layers = [...document.querySelectorAll("#bukit .lp path:not(.lp-licin)")];
+        const box = (e) => e.getBoundingClientRect();
+        return [...document.querySelectorAll("#bukit .nama-l")]
+          .filter((e) => getComputedStyle(e).opacity > 0.9)
+          .map((e, i) => {
+            const r = box(e);
+            const inside = layers.map((path) => {
+              const toPath = path.getScreenCTM().inverse();
+              return [0, 0.25, 0.5, 0.75, 1].flatMap((kx) => [0, 1].map((ky) => path.isPointInFill(new DOMPoint(r.left + r.width * kx, r.top + r.height * ky).matrixTransform(toPath))));
+            });
+            const out = e.classList.contains("luar");
+            const covered = [...document.querySelectorAll("#bukit .atas-n")].some((n) => {
+              const q = box(n);
+              return q.left < r.right && q.right > r.left && q.top + 3 < r.bottom && q.bottom - 3 > r.top;
+            });
+            const good = out ? !inside.flat().some(Boolean) && !covered : inside[i].every(Boolean);
+            return { name: e.textContent, out, good: good && r.left >= 0 && r.right <= innerWidth };
+          });
+      });
+      note(`${theme.split("/").pop()}: ${seen.map((n) => `${n.name} ${n.out ? "beside" : "inside"}`).join(", ") || "one source, no names"}`);
+      for (const n of seen) if (!n.good) wrong.push(`${theme}: ${n.name}`);
+    }
+    must(!wrong.length, `half in its layer, or over something: ${wrong.join(", ")}`);
+  });
 
   /* ---------- 8: menu, bar, foot, and every link ---------- */
   for (const [name, part] of [["video", "/media/video"], ["bahan", "/briefings"], ["kitab", "/kitab"]])
