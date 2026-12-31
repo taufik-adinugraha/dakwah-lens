@@ -144,7 +144,7 @@ async function headlines() {
       INSERT INTO social_posts (platform, external_id, author, url, text, language, posted_at, created_at, sentiment_label,
         sentiment_score, dawah_opportunity, theme_group, topic_id, region, engagement_views, engagement_likes, engagement_score)
       VALUES (${platform}, ${`seed-${n}`}, ${p.author ?? p.channel ?? "Antara"}, ${p.url}, ${p.title}, 'id', ${ago(hours)}, ${ago(hours)},
-        ${p.tone ?? "neutral"}, 0.9, ${0.4 + (n % 5) / 10}, ${theme}, ${topic}, ${region}, ${views},
+        ${p.tone ?? "neutral"}, 0.9, ${0.4 + (n % 5) / 10}, ${theme}, ${topic}, ${region}, ${views && Math.round(views)},
         ${views && Math.round(views / 50)}, ${views && Math.log10(views + 1)})`;
   };
   for (const [i, t] of radar.topics.entries()) {

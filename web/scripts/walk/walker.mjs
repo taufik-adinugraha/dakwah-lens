@@ -56,15 +56,25 @@ export async function openWalk({ screen, part, out }) {
     let faults = [];
     /** Answers the next step expects, like 404: they are no fault there. */
     let expected = [];
-    const pages = [];
+    /** What the browser asked in a window of its own ("Sure?"); the answer is always yes. */
+    const said = [];
 
     async function tab() {
       const page = await context.newPage();
-      pages.push(page);
       await page.setUserAgent({ userAgent: AGENTS[screen] });
       await page.setExtraHTTPHeaders({ "x-forwarded-for": address, "accept-language": "id-ID,id;q=0.9" });
       await page.emulateTimezone("Asia/Jakarta");
       await page.setViewport(SCREENS[screen]);
+      page.on("dialog", (d) => {
+        said.push(d.message());
+        void d.accept();
+      });
+      // A headless Chrome has no printer, and only a phone has a share menu: both write down that they were asked.
+      await page.evaluateOnNewDocument((phone) => {
+        window.asked = [];
+        window.print = () => window.asked.push("print");
+        if (phone) navigator.share = async (what) => void window.asked.push(`share ${what.url ?? ""} ${what.files?.length ?? 0} files`);
+      }, screen === "phone");
       const cdp = await page.createCDPSession();
       await cdp.send("Browser.setDownloadBehavior", {
         behavior: "allow",
@@ -100,7 +110,7 @@ export async function openWalk({ screen, part, out }) {
       name,
       page,
       tab,
-      context,
+      said,
       expect: (...statuses) => (expected = statuses),
       takeFaults() {
         const got = [...new Set(faults)];

@@ -10,9 +10,14 @@ import fs from "node:fs";
 import { parseArgs } from "node:util";
 
 import { account } from "./parts/account.mjs";
+import { admin } from "./parts/admin.mjs";
+import { search } from "./parts/find.mjs";
+import { pages } from "./parts/pages.mjs";
+import { room } from "./parts/room.mjs";
+import { saved } from "./parts/saved.mjs";
 import { dayOf, openWalk, SCREENS } from "./walker.mjs";
 
-const PARTS = { account };
+const PARTS = { account, saved, room, pages, search, admin };
 const { values: ask } = parseArgs({
   options: {
     part: { type: "string" },

@@ -98,7 +98,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [account]
+        part: [account, saved, room, pages, search, admin]
         screen: [phone, laptop]
     services:
       postgres:
@@ -155,6 +155,10 @@ jobs:
           set -a; . /tmp/walk.env; set +a
           cd /tmp/site && nohup node server.js > "$SERVER_LOG" 2>&1 &
           timeout 60 sh -c 'until curl -fsS -o /dev/null http://localhost:3000/id; do sleep 1; done'
+      # The letters of the pictures that the server draws, as in web/Dockerfile.
+      - name: Fonts
+        if: matrix.part == 'pages'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends fonts-noto-core fonts-noto-color-emoji > /dev/null
       - name: Walk
         working-directory: web
         run: node scripts/walk/walk.mjs --part ${{ matrix.part }} --screen ${{ matrix.screen }} --out /tmp/walk
