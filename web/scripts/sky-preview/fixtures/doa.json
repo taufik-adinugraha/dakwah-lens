@@ -14,7 +14,7 @@
     "short": "Ampunan",
     "glass": "#a3d9ff",
     "ink": "#a3d9ff",
-    "count": 66
+    "count": 54
    },
    {
     "slug": "perlindungan",
@@ -27,7 +27,7 @@
     "short": "Perlindungan",
     "glass": "#3363ff",
     "ink": "#bccbff",
-    "count": 69
+    "count": 65
    },
    {
     "slug": "tobat",
@@ -40,7 +40,7 @@
     "short": "Taubat",
     "glass": "#ab61ff",
     "ink": "#ddc0ff",
-    "count": 52
+    "count": 43
    },
    {
     "slug": "wafat-kubur",
@@ -53,7 +53,7 @@
     "short": "Yang wafat",
     "glass": "#d1f3ff",
     "ink": "#d1f3ff",
-    "count": 20
+    "count": 18
    },
    {
     "slug": "waktu-sulit",
@@ -79,7 +79,7 @@
     "short": "Syukur",
     "glass": "#ffcc24",
     "ink": "#ffdf77",
-    "count": 21
+    "count": 19
    },
    {
     "slug": "rezeki",
@@ -92,7 +92,7 @@
     "short": "Rezeki",
     "glass": "#47ff97",
     "ink": "#8dffbe",
-    "count": 21
+    "count": 17
    },
    {
     "slug": "hidayah",
@@ -105,7 +105,7 @@
     "short": "Hidayah",
     "glass": "#faff73",
     "ink": "#fcffa8",
-    "count": 24
+    "count": 20
    },
    {
     "slug": "pagi-petang",
@@ -131,7 +131,7 @@
     "short": "Fitnah",
     "glass": "#42ecff",
     "ink": "#8af3ff",
-    "count": 14
+    "count": 13
    },
    {
     "slug": "sabar",
@@ -144,7 +144,7 @@
     "short": "Sabar",
     "glass": "#4dffdb",
     "ink": "#90ffe9",
-    "count": 13
+    "count": 11
    },
    {
     "slug": "sakit-syifa",
@@ -157,7 +157,7 @@
     "short": "Orang sakit",
     "glass": "#ff66a3",
     "ink": "#ffb9d5",
-    "count": 13
+    "count": 12
    },
    {
     "slug": "safar",
@@ -212,6 +212,6 @@
     "count": 4
    }
   ],
-  "total": 224
+  "total": 199
  }
 }

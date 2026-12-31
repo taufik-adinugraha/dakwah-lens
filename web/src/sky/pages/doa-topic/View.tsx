@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 
 import { ArabicText } from "@/sky/ArabicText";
 import type { Lantern } from "@/sky/pages/doa/topics";
@@ -19,13 +19,13 @@ import { openings } from "./openings";
 export type DoaTopicProps = {
   topic: Lantern;
   duas: {
-    anchor: string;
+    /** Its place on the page; after it those it had when each of its books stood there by itself. */
+    anchors: string[];
     arabic: string;
     latin?: string;
     meaning: string;
-    source: string;
-    /** As the kitab page looks it up. */
-    citation: string;
+    /** Every place it stands in; `citation` as the kitab page looks it up. */
+    sources: { name: string; citation: string }[];
   }[];
   /** All topics, in their order. */
   topics: Lantern[];
@@ -39,6 +39,7 @@ const Lamp = ({ slug, className }: { slug: string; className?: string }) => (
 export function DoaTopicView({ topic, duas, topics, url }: DoaTopicProps) {
   const t = useTranslations("Doa");
   const r = useTranslations("Reading");
+  const format = useFormatter();
   const next = topics[(topics.findIndex(({ slug }) => slug === topic.slug) + 1) % topics.length];
   const others = topics.filter(({ slug }) => slug !== topic.slug && slug !== next.slug);
   const heads = openings(duas.map((d) => d.meaning));
@@ -65,7 +66,11 @@ export function DoaTopicView({ topic, duas, topics, url }: DoaTopicProps) {
       <Sheet contents={[]} end={<SheetEnd>{t("note")}</SheetEnd>}>
         <ol className="naskah doa-b" id="naskah">
           {duas.map((d, i) => (
-            <li key={d.anchor} className="doa-d" id={d.anchor}>
+            <li key={d.anchors[0]} className="doa-d" id={d.anchors[0]}>
+              {/* an old link to the same prayer from another book comes out here */}
+              {d.anchors.slice(1).map((id) => (
+                <span key={id} id={id} />
+              ))}
               <h2 className="untuk-d" data-tambahan="">
                 {i + 1}. {heads[i]}
               </h2>
@@ -74,9 +79,13 @@ export function DoaTopicView({ topic, duas, topics, url }: DoaTopicProps) {
               <p className="arti">“{d.meaning}”</p>
               <div className="alat-d">
                 <p className="sumber">
-                  <SkyLink className="ke-dalil" href={`/kitab?q=${encodeURIComponent(d.citation)}`} rel="nofollow">
-                    {d.source}
-                  </SkyLink>
+                  {format.list(
+                    d.sources.map(({ name, citation }) => (
+                      <SkyLink key={name} className="ke-dalil" href={`/kitab?q=${encodeURIComponent(citation)}`} rel="nofollow">
+                        {name}
+                      </SkyLink>
+                    )),
+                  )}
                 </p>
                 <div className="tombol-d perlu-skrip" data-tambahan="">
                   <button

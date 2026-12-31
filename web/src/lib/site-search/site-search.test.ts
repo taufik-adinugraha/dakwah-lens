@@ -3,6 +3,7 @@ import path from "node:path";
 
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
+import { duaAnchor, PUBLISHED, sourceLine } from "@/lib/doa";
 import { CURATED } from "@/lib/media-videos";
 import { EDITION } from "@/test/published";
 
@@ -142,6 +143,22 @@ describe("religious texts", () => {
     expect(du.detail).toMatch(/\d/);
     const library = JSON.stringify(readFileSync(path.join(import.meta.dirname, "../../data/dua-library.json"), "utf8"));
     for (const part of titleOf(du)!.split("…")) expect(library).toContain(part.trim());
+  });
+});
+
+describe("a prayer that two books have", () => {
+  it("is one answer with both sources, by the words of either, and is quoted as it stands on its page", () => {
+    const d = PUBLISHED.find(({ entries: [a, b] }) => b && a.translation_id !== b.translation_id && a.corpus !== b.corpus)!;
+    const answers = d.entries.map(({ translation_id }) => {
+      const { groups } = search.answer(translation_id, { only: "doa", each: 1000 });
+      return groups[0].lines.filter(({ href }) => d.entries.some((e) => href.endsWith(`#${duaAnchor(e)}`)));
+    });
+    for (const found of answers) {
+      expect(found).toHaveLength(1);
+      expect(found[0].href.endsWith(`#${duaAnchor(d.entries[0])}`)).toBe(true);
+      expect(found[0].detail).toBe(sourceLine(d));
+      for (const part of titleOf(found[0])!.split("…")) expect(d.translation_id).toContain(part.trim());
+    }
   });
 });
 

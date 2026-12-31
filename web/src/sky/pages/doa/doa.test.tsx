@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-import { DUAS, duaAnchor, duasForTopic, PUBLISHED, sourceName, TOPICS } from "@/lib/doa";
+import { anchorsOf, DUAS, duaAnchor, duasForTopic, PUBLISHED, sourceLine, sourceName, TOPICS } from "@/lib/doa";
 import { parseReference } from "@/lib/kitab-reference";
 import { messages, renderSky, textOf } from "@/sky/test/render";
 
@@ -19,12 +19,11 @@ const topicPage = (slug: string) =>
       topics={topics}
       url={`https://dakwah-lens.id/id/doa/${slug}`}
       duas={duasForTopic(slug).map((d) => ({
-        anchor: duaAnchor(d),
+        anchors: anchorsOf(d),
         arabic: d.arabic,
         latin: d.transliteration,
         meaning: d.translation_id,
-        source: sourceName(d),
-        citation: d.citation,
+        sources: d.entries.map((e) => ({ name: sourceName(e), citation: e.citation })),
       }))}
     />,
   );
@@ -63,16 +62,32 @@ describe("the du'a library", () => {
 describe("a topic page", () => {
   it.each(TOPICS.map((t) => t.slug))("%s has all its du'a, letter by letter", (slug) => {
     const html = topicPage(slug);
-    const text = textOf(html);
+    // `textOf` puts a space where a link ends, also before the comma after it.
+    const flat = (s: string) => s.replace(/\s+/g, " ").replace(/ ,/g, ",").trim();
+    const text = flat(textOf(html));
     const duas = duasForTopic(slug);
     expect(html.match(/class="doa-d"/g)).toHaveLength(duas.length);
     for (const d of duas) {
-      const flat = (s: string) => s.replace(/\s+/g, " ").trim();
-      for (const said of [d.arabic, d.transliteration ?? "", `“${d.translation_id}”`, sourceName(d)])
+      for (const said of [d.arabic, d.transliteration ?? "", `“${d.translation_id}”`, sourceLine(d)])
         expect(text).toContain(flat(said));
-      expect(html).toContain(`id="${duaAnchor(d)}"`);
-      expect(html).toContain(`href="/id/kitab?q=${encodeURIComponent(d.citation)}"`);
+      expect(html).toContain(`class="doa-d" id="${duaAnchor(d.entries[0])}"`);
+      for (const e of d.entries) {
+        expect(html.split(`id="${duaAnchor(e)}"`), duaAnchor(e)).toHaveLength(2);
+        expect(html).toContain(`href="/id/kitab?q=${encodeURIComponent(e.citation)}"`);
+      }
     }
+  });
+
+  it("has a prayer from two books once, with a link to each, and the place an old link leads to inside it", () => {
+    const d = duasForTopic("rezeki").find((one) => sourceLine(one) === "Sahih Muslim 2696 dan Riyadhus Shalihin 1414")!;
+    const [place, old] = anchorsOf(d);
+    const all = topicPage("rezeki").split('<li class="doa-d" ').slice(1);
+    const [one, ...more] = all.filter((li) => li.includes("Riyad%20as-Salihin%201414") && li.includes("Sahih%20Muslim%202696"));
+    expect(more).toEqual([]);
+    expect(one.startsWith(`id="${place}"><span id="${old}"></span>`)).toBe(true);
+    const source = one.match(/<p class="sumber">([\s\S]*?)<\/p>/)![1];
+    expect(textOf(source).trim()).toBe(sourceLine(d));
+    expect(source.match(/<a [^>]*href="\/id\/kitab\?q=/g)).toHaveLength(2);
   });
 
   it("begins with the short ones, and puts above each the first words of its own meaning", () => {
@@ -83,7 +98,7 @@ describe("a topic page", () => {
       const lines = [...topicPage(slug).matchAll(/<h2 class="untuk-d"[^>]*>(.*?)<\/h2>/g)].map((m) => textOf(m[1]));
       const heads = lines.map((line) => line.replace(/^\d+\. | …$/g, ""));
       duas.forEach((d, i) => expect(d.translation_id.replace(/\s+/g, " ").startsWith(heads[i]), lines[i]).toBe(true));
-      // Only a du'a that stands there twice, from two books, has its heading twice.
+      // Only du'a whose whole meaning is the same, though not their Arabic, have one heading.
       const same = (list: string[]) => list.length - new Set(list).size;
       if (slug === "rezeki") expect(same(heads)).toBeLessThanOrEqual(same(duas.map((d) => d.translation_id)) + 1);
     }
@@ -92,7 +107,7 @@ describe("a topic page", () => {
   it("opens Rezeki with a du'a that asks for it for oneself, and has those for others after them", () => {
     const meanings = duasForTopic("rezeki").map((d) => d.translation_id);
     const own = meanings.filter((m) => /berilah aku rezeki|cukupkanlah aku/i.test(m));
-    expect(own.length).toBeGreaterThan(5);
+    expect(own.length).toBeGreaterThan(4);
     expect(meanings.slice(0, own.length)).toEqual(own);
     expect(meanings.at(-1)).not.toMatch(/berilah aku rezeki/);
   });
@@ -113,7 +128,7 @@ describe("the search", () => {
   it("doesn't mind capitals, apostrophes and Arabic vowel signs", () => {
     expect(find(wordsOf("HUTANG"))).toEqual(find(wordsOf("hutang")));
     const d = PUBLISHED[0];
-    expect(find(wordsOf(plain(d.arabic))).map((f) => f.anchor)).toContain(duaAnchor(d));
+    expect(find(wordsOf(plain(d.arabic))).map((f) => f.anchor)).toContain(duaAnchor(d.entries[0]));
     expect(find([])).toEqual([]);
     expect(wordsOf("a")).toEqual([]);
   });
@@ -135,6 +150,14 @@ describe("the search", () => {
     expect(
       excerpt(marked.translation_id, wordsOf("hutang")).some(([x, hit]) => hit && x.toLowerCase() === "utang"),
     ).toBe(true);
+  });
+
+  it("finds a prayer from two books once, by the words of either, with both sources", () => {
+    const d = PUBLISHED.find(({ entries: [a, b] }) => b && a.translation_id !== b.translation_id)!;
+    for (const e of d.entries) {
+      const found = find(wordsOf(e.translation_id)).filter(({ text }) => text === d.translation_id);
+      expect(found.map(({ source, anchor }) => [source, anchor])).toEqual([[sourceLine(d), duaAnchor(d.entries[0])]]);
+    }
   });
 
   it("shows the words where they stand, and leaves the text as it is", () => {

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
 import { JsonLd } from "@/components/JsonLd";
-import { duaAnchor, duasForTopic, getTopic, hrCitation, joinId, sourceName, sourcesOf, TOPICS, type Topic } from "@/lib/doa";
+import { anchorsOf, duasForTopic, getTopic, hrCitation, joinId, sourceName, sourcesOf, TOPICS, type Topic } from "@/lib/doa";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/seo-schema";
 import { shared } from "@/lib/share";
@@ -82,8 +82,8 @@ export default async function DoaTopicPage({ params }: Props) {
               itemListElement: duas.map((d, i) => ({
                 "@type": "ListItem",
                 position: i + 1,
-                name: `${t.query} (${hrCitation(d)})`,
-                url: `${url}#${duaAnchor(d)}`,
+                name: `${t.query} (${joinId(d.entries.map(hrCitation))})`,
+                url: `${url}#${anchorsOf(d)[0]}`,
               })),
             },
           },
@@ -99,12 +99,11 @@ export default async function DoaTopicPage({ params }: Props) {
         topics={topics}
         url={url}
         duas={duas.map((d) => ({
-          anchor: duaAnchor(d),
+          anchors: anchorsOf(d),
           arabic: d.arabic,
           latin: d.transliteration,
           meaning: d.translation_id,
-          source: sourceName(d),
-          citation: d.citation,
+          sources: d.entries.map((e) => ({ name: sourceName(e), citation: e.citation })),
         }))}
       />
     </>

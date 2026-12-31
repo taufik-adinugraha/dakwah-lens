@@ -179,56 +179,49 @@
    "bulugh": false
   },
   "doa": {
-   "total": 224,
+   "total": 199,
    "topics": [
     {
      "slug": "perlindungan",
      "name": "Doa Perlindungan",
      "short": "Perlindungan",
      "lead": "memohon perlindungan Allah dari keburukan",
-     "count": 69
+     "count": 65
     },
     {
      "slug": "ampunan",
      "name": "Doa Minta Ampunan",
      "short": "Ampunan",
      "lead": "memohon ampunan Allah atas dosa",
-     "count": 66
+     "count": 54
     },
     {
      "slug": "tobat",
      "name": "Doa Taubat",
      "short": "Taubat",
      "lead": "kembali kepada Allah setelah berbuat dosa",
-     "count": 52
+     "count": 43
     },
     {
      "slug": "hidayah",
      "name": "Doa Minta Hidayah",
      "short": "Hidayah",
      "lead": "memohon petunjuk dan keteguhan di jalan yang lurus",
-     "count": 24
+     "count": 20
     },
     {
      "slug": "syukur",
      "name": "Doa Syukur",
      "short": "Syukur",
      "lead": "mensyukuri nikmat yang Allah berikan",
-     "count": 21
-    },
-    {
-     "slug": "rezeki",
-     "name": "Doa Minta Rezeki",
-     "short": "Rezeki",
-     "lead": "memohon rezeki yang halal dan berkah",
-     "count": 21
+     "count": 19
     },
     {
      "slug": "wafat-kubur",
      "name": "Doa untuk Orang Meninggal",
      "short": "Yang wafat",
      "lead": "mendoakan yang telah wafat",
-     "count": 20
+     "count": 18
     },
     {
      "slug": "waktu-sulit",
@@ -238,17 +231,17 @@
      "count": 18
     },
     {
+     "slug": "rezeki",
+     "name": "Doa Minta Rezeki",
+     "short": "Rezeki",
+     "lead": "memohon rezeki yang halal dan berkah",
+     "count": 17
+    },
+    {
      "slug": "fitnah",
      "name": "Doa Terhindar dari Fitnah",
      "short": "Fitnah",
      "lead": "memohon dijauhkan dari fitnah dan ujian",
-     "count": 14
-    },
-    {
-     "slug": "sabar",
-     "name": "Doa Minta Kesabaran",
-     "short": "Sabar",
-     "lead": "memohon kesabaran dalam menghadapi ujian",
      "count": 13
     },
     {
@@ -256,13 +249,20 @@
      "name": "Doa untuk Orang Sakit",
      "short": "Orang sakit",
      "lead": "memohon kesembuhan bagi yang sakit",
-     "count": 13
+     "count": 12
     },
     {
      "slug": "pagi-petang",
      "name": "Dzikir Pagi dan Petang",
      "short": "Pagi & petang",
      "lead": "dibaca di pagi dan sore hari",
+     "count": 11
+    },
+    {
+     "slug": "sabar",
+     "name": "Doa Minta Kesabaran",
+     "short": "Sabar",
+     "lead": "memohon kesabaran dalam menghadapi ujian",
      "count": 11
     },
     {

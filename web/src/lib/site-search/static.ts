@@ -10,7 +10,7 @@ import { ATLAS_URL } from "@/lib/atlas";
 import { BRIEFING_GROUPS } from "@/lib/briefing-data";
 import { slugifyGroup } from "@/lib/dashboard-metrics";
 import { formatIdDate } from "@/lib/date-id";
-import { duaAnchor, PUBLISHED, sourceName, TOPICS } from "@/lib/doa";
+import { type Dua, duaAnchor, PUBLISHED, sourceLine, TOPICS } from "@/lib/doa";
 import { type KitabReference, MAX_AYAT, surahName, surahNames } from "@/lib/kitab-reference";
 import type { MediaVideo as Video } from "@/lib/media-videos";
 import { videoPath } from "@/lib/video";
@@ -122,12 +122,15 @@ function ofTheDoa(): SiteEntry[] {
     }),
     ...PUBLISHED.map((d): SiteEntry => {
       const topic = TOPICS.find((t) => d.tags.includes(t.slug))!;
+      const href = `/doa/${topic.slug}#${duaAnchor(d.entries[0])}`;
+      // A prayer from two books is found by the words of both, and quoted as it stands on its page.
+      const all = (of: (e: Dua) => string | undefined) => [...new Set(d.entries.map(of))].join(" ");
       return {
         title: "",
-        names: [d.transliteration, d.arabic, ...themes(d.tags)].join(" "),
-        text: d.translation_id,
+        names: [all((e) => e.transliteration), d.arabic, ...themes(d.tags)].join(" "),
+        text: all((e) => e.translation_id),
         foreign: true,
-        thing: { group: "doa", kind: "doa", object: topic.slug, href: `/doa/${topic.slug}#${duaAnchor(d)}`, detail: sourceName(d), named: false },
+        thing: { group: "doa", kind: "doa", object: topic.slug, href, detail: sourceLine(d), quote: d.translation_id, named: false },
       };
     }),
   ];

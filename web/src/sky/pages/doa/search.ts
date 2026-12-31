@@ -1,4 +1,4 @@
-import { duaAnchor, PUBLISHED, sourceName, TOPICS } from "@/lib/doa";
+import { duaAnchor, PUBLISHED, sourceLine, TOPICS } from "@/lib/doa";
 
 /** Words without capitals, accents, apostrophes and Arabic vowel signs: what somebody types and what stands there meet. */
 export const plain = (text: string): string =>
@@ -39,7 +39,8 @@ export type Found = { text: string; topic: string; name: string; source: string;
 const TOPIC_WORDS = TOPICS.map((t) => ({ topic: t, words: oneSpelling(plain(`${t.query} ${t.lead}`)) }));
 const LIBRARY = PUBLISHED.map((d) => ({
   d,
-  own: oneSpelling(plain([d.translation_id, d.transliteration, d.arabic].join(" "))),
+  // A prayer from two books is found by the words of both, and shown as it stands on its page.
+  own: oneSpelling(plain(d.entries.flatMap((e) => [e.translation_id, e.transliteration, e.arabic]).join(" "))),
   topics: TOPIC_WORDS.filter((t) => d.tags.includes(t.topic.slug)),
 }));
 
@@ -64,8 +65,8 @@ export function find(words: string[]): Found[] {
       text: d.translation_id,
       topic: (topic ?? first).topic.slug,
       name: (topic ?? first).topic.query,
-      source: sourceName(d),
-      anchor: duaAnchor(d),
+      source: sourceLine(d),
+      anchor: duaAnchor(d.entries[0]),
     }));
 }
 
