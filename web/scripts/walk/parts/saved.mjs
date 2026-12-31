@@ -60,7 +60,7 @@ export async function saved({ person, step, phone }, { seeded, slug }) {
     const all = await ribbons(page);
     await press(page, (await page.$$("#gantung .pt"))[all.findIndex((name) => /video/i.test(name))]);
     await pause(1_300);
-    await until(page, () => [...document.querySelectorAll('article.terbuka:not([hidden]) img[data-benda="video"]')].some((i) => i.naturalWidth > 0), "the video's page has no cover");
+    await until(page, () => [...document.querySelectorAll('article.terbuka:not([hidden]) img.sampul-video')].some((i) => i.naturalWidth > 0), "the video's page has no cover");
     must(/\/media\/video\//.test(await page.$eval("article.terbuka:not([hidden]) .arti a.tombol", (a) => a.href)), "it leads somewhere else");
   });
   await step(guest, "2", "Another ribbon opens another page", async () => {

@@ -115,7 +115,14 @@ export async function pages({ person, step, downloads, phone }, { slug }) {
   await step(reader, "6", "The contents open and lead to a part", async ({ note }) => {
     await page.evaluate(() => scrollTo(0, document.querySelector(".naskah").getBoundingClientRect().top + scrollY + 500));
     await pause(700);
-    if (await isThere(page, ".bantu-b .buka-isi")) await press(page, ".bantu-b .buka-isi");
+    if (phone) {
+      // The bar with "Isi" comes when one scrolls back a little.
+      for (let i = 0; i < 4; i++) {
+        await page.evaluate(() => scrollBy(0, -40));
+        await pause(120);
+      }
+      await press(page, ".bantu-b .buka-isi", { after: 700 });
+    }
     const links = await page.$$("#daftar-b a");
     note(`${links.length} parts`);
     await press(page, links.at(-1));

@@ -32,6 +32,14 @@ export async function admin({ person, step }, { seeded, slug, own }) {
     await pause(1_600);
     await page.waitForFunction(() => document.readyState === "complete");
   };
+  /** It stands in the list; says so when that takes loading the page again. */
+  const listed = async (words) => {
+    const there = () => page.waitForFunction((w) => [...document.querySelectorAll("td, li, tr, p, span, div")].some((e) => e.children.length < 3 && !e.closest("[role=status], [role=alert]") && e.textContent.includes(w)), { timeout: 8_000 }, words);
+    if (await there().catch(() => null)) return;
+    await page.reload({ waitUntil: "load" });
+    must(await there().catch(() => null), "it isn't in the list, also after loading the page again");
+    throw new Error("the list only shows it after loading the page again");
+  };
   await step(owner, "9", "Signs in on the way to /admin", async () => {
     await owner.go("/admin/system");
     await signIn(page, seeded.owner);
@@ -100,14 +108,14 @@ export async function admin({ person, step }, { seeded, slug, own }) {
         e.dispatchEvent(new Event("input", { bubbles: true }));
       }, day);
     await send(page, '#manual-cost-form button[type="submit"]', note);
-    await until(page, () => [...document.querySelectorAll("td, li")].some((e) => e.textContent.includes("Contoh Hosting")), "it isn't in the list");
+    await listed("Contoh Hosting");
   }, OLD);
   await step(owner, "9", "Donations: write one down, and it stands on /transparency", async ({ note }) => {
     await owner.go("/id/admin/system/donations");
     await type(page, 'input[name="amount_idr"]', "250000");
     await type(page, 'input[name="donor"]', "Hamba Allah Contoh");
     await send(page, 'form:has(input[name="received_at"]) button[type="submit"]', note);
-    await until(page, () => /Hamba Allah Contoh/.test(document.body.innerText), "it isn't in the list");
+    await listed("Hamba Allah Contoh");
     const got = await page.evaluate(() => fetch("/id/transparency").then((r) => r.text()));
     note(`on /transparency: ${/Hamba Allah Contoh/.test(got) ? "yes" : "not (yet)"}`);
   }, OLD);
@@ -150,7 +158,7 @@ export async function admin({ person, step }, { seeded, slug, own }) {
     await type(page, 'form:has(input[name="url"]) input[name="name"]', "Contoh Kabar");
     await type(page, 'input[name="url"]', "https://example.com/rss");
     await send(page, 'form:has(input[name="url"]) button[type="submit"]', note);
-    await until(page, () => /Contoh Kabar/.test(document.querySelector("main, body").innerText), "it isn't in the list");
+    await listed("Contoh Kabar");
     await send(page, 'button[aria-label="Disable Contoh Kabar"]', note);
     await find(page, 'button[aria-label="Enable Contoh Kabar"]');
   }, OLD);
@@ -160,7 +168,7 @@ export async function admin({ person, step }, { seeded, slug, own }) {
     await type(page, 'form:has(input[name="channel_id"]) input[name="name"]', "Contoh Channel");
     await page.select('form:has(input[name="channel_id"]) select[name="category"]', "education");
     await send(page, 'form:has(input[name="channel_id"]) button[type="submit"]', note);
-    await until(page, () => /Contoh Channel/.test(document.body.innerText), "it isn't in the list");
+    await listed("Contoh Channel");
   }, OLD);
   await step(owner, "9", "The rate of the dollar", async ({ note }) => {
     await owner.go("/id/admin/system");
@@ -180,6 +188,16 @@ export async function admin({ person, step }, { seeded, slug, own }) {
     must(await isThere(page, "header.atas"), "the new header isn't there");
     await page.goBack({ waitUntil: "load" });
     await find(page, "#users-search");
+  }, OLD);
+  await step(owner, "9", "Signs out from an old page", async ({ note }) => {
+    await owner.go("/id/admin/users");
+    await press(page, "header button[aria-haspopup], header button[aria-expanded]:last-of-type", { text: /Pemilik|PC/ });
+    await press(page, "header form button, [role=menu] form button, form button", { text: /keluar|sign out/i });
+    await until(page, () => !location.pathname.includes("/admin") && document.readyState === "complete", "still in /admin");
+    await pause(1_500);
+    note(`then on ${new URL(page.url()).pathname}`);
+    must(await isThere(page, "header.atas"), "not on a page of the site");
+    must(!(await isThere(page, ".akun")), "still signed in");
   }, OLD);
   await owner.close();
 

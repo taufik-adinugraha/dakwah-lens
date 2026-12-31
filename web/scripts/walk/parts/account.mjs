@@ -94,7 +94,7 @@ export async function account({ person, step }, { fresh, seeded, slug }) {
   });
   const arrived = async () => {
     await until(page, (to) => location.pathname === to && document.readyState === "complete", `didn't come to ${from}`, from);
-    must(/Warga/.test(await words(page, ".akun-nama, .akun")), "the name isn't in the header");
+    must(/Warga/.test(await page.$eval(".akun", (e) => e.textContent)), "the name isn't in the header");
   };
   await step(guest, "1", "Signs in for the first time, and comes to the page the account was made for", async () => {
     await guest.go(opened);
@@ -188,7 +188,7 @@ async function forgotten({ person, step }, { fresh }) {
     note(`came to ${new URL(page.url()).pathname}${new URL(page.url()).search}`);
     must(!page.url().includes("/admin"), "a reader is in /admin");
     await guest.go("/id/admin/users");
-    note(`/admin/users: ${new URL(page.url()).pathname}`);
+    note(`/admin/users: ${new URL(page.url()).pathname}, "${(await words(page, "main")).slice(0, 90)}"`);
     must(!(await isThere(page, "#users-search")), "a reader sees the users");
   });
   await guest.close();

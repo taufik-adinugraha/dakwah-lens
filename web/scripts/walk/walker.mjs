@@ -29,7 +29,7 @@ const ENGLISH =
   /\b(the|and|your|you|please|with|this|sign (?:in|up|out)|log ?in|loading|submit|search|settings|not found|something went wrong|click|read more|close|cancel|undefined|NaN|null|MISSING_MESSAGE)\b|\[object|\b[A-Z][A-Za-z]+\.[a-z]+_[a-z_]+\b/g;
 
 /** What isn't said by the site in its own words: a passage marked as English, a written script, what only a robot sees. */
-const NOT_OURS = "[aria-hidden=true], [lang=en], .naskah, script, style, noscript, textarea";
+const NOT_OURS = "[aria-hidden=true], [lang=en], .naskah, .prompter, script, style, noscript, textarea";
 
 export async function openWalk({ screen, part, out }) {
   fs.mkdirSync(out, { recursive: true });
@@ -223,6 +223,8 @@ function looksWrong(english, notOurs, width) {
     const r = range.getBoundingClientRect();
     if (r.bottom < 0 || r.top > innerHeight || r.width < 3 || r.right <= 3 || r.left >= width - 3) continue;
     if (r.left >= -3 && r.right <= width + 3) continue;
+    // Kept for those who listen to the page, not to be seen.
+    if (by.getBoundingClientRect().width < 4 || getComputedStyle(by).clipPath !== "none") continue;
     let moved = false;
     for (let p = by; p && p !== document.body; p = p.parentElement) moved ||= /auto|scroll/.test(getComputedStyle(p).overflowX);
     if (!moved) cut.add(words.slice(0, 60));
@@ -343,11 +345,24 @@ export async function send(page, button, note, options = {}) {
   const awake = (e) => Object.keys(e.closest("form") ?? e).some((k) => k.startsWith("__reactProps$"));
   for (const go of [1, 2]) {
     const element = await find(page, button, options);
-    const ready = await element.evaluate(awake);
-    const answer = page.waitForResponse((r) => r.request().method() === "POST" && r.url().startsWith(BASE), { timeout: 5_000 }).catch(() => null);
+    const [ready, since] = await element.evaluate((e, ask) => [new Function(`return ${ask}`)()(e), Math.round(performance.now())], awake.toString());
+    await page.evaluate(() => {
+      window.did = [];
+      for (const kind of ["mousedown", "click", "submit", "invalid"])
+        document.addEventListener(kind, (e) => window.did.push(`${kind} on ${e.target.tagName}${e.target.name ? `[${e.target.name}]` : ""}`), { capture: true, once: true });
+    });
+    const answer = page
+      .waitForResponse((r) => r.request().method() === "POST" && Boolean(r.request().headers()["next-action"] || r.request().isNavigationRequest()), { timeout: 5_000 })
+      .catch(() => null);
     await press(page, element);
-    if (await answer) return void (go > 1 && note?.("the second press worked"));
-    note?.(`press ${go} on ${button} did nothing (the page was ${ready ? "" : "not "}awake)`);
+    const got = await answer;
+    if (got) {
+      const whole = await Promise.race([got.buffer().then((b) => `${b.length} bytes`, () => "no body"), pause(8_000).then(() => "")]);
+      if (!whole) note?.(`the server's answer (${got.status()}) didn't come to its end within 8 s`);
+      return void (go > 1 && note?.("the second press worked"));
+    }
+    const did = await page.evaluate(() => window.did?.join(", ")).catch(() => "another page");
+    note?.(`press ${go}, ${since} ms after the page began, did nothing; the form was ${ready ? "" : "not yet "}awake; ${did || "no event"}`);
   }
   throw new Error(`the form isn't sent: ${button}`);
 }
