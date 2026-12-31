@@ -130,17 +130,25 @@ const THEMES = [
   [/lingkungan|longsor|tsunami/i, "Lingkungan & Bencana"],
   [/ekonomi/i, "Ekonomi & Bisnis"],
   [/pemerintahan|partai/i, "Pemerintahan & Kebijakan"],
-  [/kesehatan/i, "Kesehatan"],
+  [/kesehatan/i, "Kesehatan & Kehidupan"],
   [/sosial/i, "Sosial & Keluarga"],
-  [/teknologi/i, "Teknologi"],
-  [/pendidikan/i, "Pendidikan"],
+  [/teknologi/i, "Teknologi & AI"],
+  [/pendidikan/i, "Pendidikan & SDM"],
+];
+const QUIET = [
+  "Kesehatan & Kehidupan",
+  "Pendidikan & SDM",
+  "Patologi Sosial Digital",
+  "Teknologi & AI",
+  "Pekerja & Pertanian Rakyat",
+  "Konflik & Geopolitik",
+  "Toleransi & Lintas-Iman",
 ];
 async function headlines() {
   const radar = fixture("radar");
   let n = 0;
   const youtube = [...fixture("radar-source.youtube").stories, ...fixture("radar-source.youtube").watched];
-  const post = async (p, { platform, theme, topic = null, region = null, views = null }) => {
-    const hours = (n * 7.3) % (6 * 24);
+  const post = async (p, { platform, theme, topic = null, region = null, views = null, hours = (n * 7.3) % (6 * 24) }) => {
     n++;
     await sql`
       INSERT INTO social_posts (platform, external_id, author, url, text, language, posted_at, created_at, sentiment_label,
@@ -159,6 +167,14 @@ async function headlines() {
   }
   for (const p of fixture("topic").posts) await post({ ...p, title: p.title }, { platform: "mainstream", theme: "Sosial & Keluarga" });
   for (const p of youtube) await post(p, { platform: "youtube", theme: p.theme ?? "Lainnya", views: p.views ?? 12_000 });
+  // The other themes have a quiet week: a few articles and videos, each on other days.
+  for (const [i, theme] of QUIET.entries())
+    for (const [platform, days] of [["mainstream", [i % 5, i % 5, (i * 3) % 6]], ["youtube", i % 2 ? [(i * 2) % 6] : [(i + 1) % 6, (i + 1) % 6, (i + 1) % 6]]])
+      for (const [k, day] of days.entries())
+        await post(
+          { title: `Contoh kabar ${k + 1} tentang ${theme}`, url: `https://example.com/${platform}/${i}-${k}`, author: "Contoh" },
+          { platform, theme, hours: day * 24 + 2 + k },
+        );
 }
 
 /* ---------- passages for /kitab: looked up by their number, so their vectors mean nothing ---------- */

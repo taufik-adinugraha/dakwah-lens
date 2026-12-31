@@ -178,10 +178,11 @@ export async function search({ person, step, phone }, { slug }) {
     const wrong = [];
     for (const theme of themes) {
       await seeker.go(theme);
-      if (!(await isThere(page, "#bukit svg", { timeout: 800 }))) {
-        note(`${theme}: no hill`);
+      if (!(await page.$("#bukit"))) {
+        note(`${theme}: no posts`);
         continue;
       }
+      await find(page, "#bukit svg", { timeout: 20_000 });
       await page.waitForFunction(() => document.querySelectorAll("#bukit .nama-l").length < 2 || document.querySelector('#bukit .nama-l[style*="opacity: 1"]'), { timeout: 5_000 }).catch(() => {});
       await pause(300);
       const seen = await page.evaluate(() => {
