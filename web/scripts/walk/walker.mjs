@@ -208,6 +208,12 @@ function looksWrong(english, notOurs, width) {
   if (Math.abs(scrollX) > 1) faults.push(`stands ${Math.round(scrollX)} px to the side`);
   if (innerWidth > width + 1) faults.push(`is ${innerWidth} px wide on a screen of ${width}`);
 
+  // The menu in the middle and the tools beside it: a longer name must not push one over the other.
+  const shown = (css) => [...document.querySelectorAll(css)].filter((n) => n.checkVisibility()).map((n) => n.getBoundingClientRect());
+  const menu = Math.max(...shown(".atas .bagian a").map((r) => r.right));
+  const tools = Math.min(...shown(".atas .alat > *").map((r) => r.left));
+  if (menu > tools) faults.push(`the menu lies ${Math.round(menu - tools)} px over the tools beside it`);
+
   const found = [];
   const cut = new Set();
   const lines = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -284,7 +290,7 @@ export async function press(page, target, options = {}) {
     const frame = () => new Promise((done) => requestAnimationFrame(done));
     const stands = async () => {
       let last = box(), still = 0;
-      for (let i = 0; i < 180 && still < 4; i++) {
+      for (const end = performance.now() + 2_500; performance.now() < end && still < 4; ) {
         await frame();
         const b = box();
         still = Math.abs(b.top - last.top) + Math.abs(b.left - last.left) < 0.5 ? still + 1 : 0;
@@ -365,6 +371,14 @@ export async function send(page, button, note, options = {}) {
     note?.(`press ${go}, ${since} ms after the page began, did nothing; the form was ${ready ? "" : "not yet "}awake; ${did || "no event"}`);
   }
   throw new Error(`the form isn't sent: ${button}`);
+}
+
+/** The same for a form of /admin: with the answer the page loads itself again (src/components/SentForm.tsx says why). */
+export async function save(page, button, note, options) {
+  const before = await page.evaluate(() => performance.timeOrigin);
+  await send(page, button, note, options);
+  await until(page, (was) => performance.timeOrigin !== was && document.readyState === "complete", "sent, but the page didn't load itself again", before);
+  await ready(page);
 }
 
 export const words = (page, selector) =>

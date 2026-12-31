@@ -1,5 +1,5 @@
 /** 9: the pages of the owner. They keep their old look and their English; what counts is that they open and answer. */
-import { find, follow, isThere, must, pause, press, send, type, until, words } from "../walker.mjs";
+import { find, follow, isThere, must, pause, press, save, type, until, words } from "../walker.mjs";
 import { signIn } from "./account.mjs";
 
 const OLD = { english: false };
@@ -28,17 +28,11 @@ export async function admin({ person, step }, { seeded, slug, own }) {
 
   const owner = await person("the owner");
   const { page } = owner;
-  const sent = async () => {
-    await pause(1_600);
-    await page.waitForFunction(() => document.readyState === "complete");
-  };
-  /** It stands in the list; says so when that takes loading the page again. */
-  const listed = async (words) => {
-    const there = () => page.waitForFunction((w) => [...document.querySelectorAll("td, li, tr, p, span, div")].some((e) => e.children.length < 3 && !e.closest("[role=status], [role=alert]") && e.textContent.includes(w)), { timeout: 8_000 }, words);
-    if (await there().catch(() => null)) return;
-    await page.reload({ waitUntil: "load" });
-    must(await there().catch(() => null), "it isn't in the list, also after loading the page again");
-    throw new Error("the list only shows it after loading the page again");
+  /** It stands in the list, and the form is empty again: nobody sends it twice. */
+  const listed = async (words, field) => {
+    await page.waitForFunction((w) => [...document.querySelectorAll("td, li, tr, p, span, div")].some((e) => e.children.length < 3 && !e.closest("[role=status], [role=alert]") && e.textContent.includes(w)), { timeout: 8_000 }, words)
+      .catch(() => { throw new Error("it isn't in the list"); });
+    must((await page.$eval(field, (e) => e.value)) === "", "it is in the list, but the form is still filled");
   };
   await step(owner, "9", "Signs in on the way to /admin", async () => {
     await owner.go("/admin/system");
@@ -86,16 +80,13 @@ export async function admin({ person, step }, { seeded, slug, own }) {
   const nothing = () => page.$$eval('form:has(input[name="user_id"]) button', (all) => all.map((b) => b.innerText.trim()));
   await step(owner, "9", "Users: make an admin, and a user again", async ({ note }) => {
     note((await nothing()).join(", "));
-    await send(page, 'form:has(input[name="user_id"]) button', note, { text: /admin/i });
-    await sent();
+    await save(page, 'form:has(input[name="user_id"]) button', note, { text: /admin/i });
     note(`then: ${(await nothing()).join(", ")}`);
   }, OLD);
   await step(owner, "9", "Users: block, then let in again", async ({ note }) => {
-    await send(page, 'form:has(input[name="user_id"]) button', note, { text: /blok|block/i });
-    await sent();
+    await save(page, 'form:has(input[name="user_id"]) button', note, { text: /blok|block/i });
     note(`then: ${(await nothing()).join(", ")}`);
-    await send(page, 'form:has(input[name="user_id"]) button', note, { text: /reinstate|pulih|aktif/i });
-    await sent();
+    await save(page, 'form:has(input[name="user_id"]) button', note, { text: /reinstate|pulih|aktif/i });
     note(`then: ${(await nothing()).join(", ")}`);
   }, OLD);
   await step(owner, "9", "Costs: write one down", async ({ note }) => {
@@ -107,48 +98,43 @@ export async function admin({ person, step }, { seeded, slug, own }) {
         Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(e, v);
         e.dispatchEvent(new Event("input", { bubbles: true }));
       }, day);
-    await send(page, '#manual-cost-form button[type="submit"]', note);
-    await listed("Contoh Hosting");
+    await save(page, '#manual-cost-form button[type="submit"]', note);
+    await listed("Contoh Hosting", '#manual-cost-form input[name="vendor"]');
   }, OLD);
   await step(owner, "9", "Donations: write one down, and it stands on /transparency", async ({ note }) => {
     await owner.go("/id/admin/system/donations");
     await type(page, 'input[name="amount_idr"]', "250000");
     await type(page, 'input[name="donor"]', "Hamba Allah Contoh");
-    await send(page, 'form:has(input[name="received_at"]) button[type="submit"]', note);
-    await listed("Hamba Allah Contoh");
+    await save(page, 'form:has(input[name="received_at"]) button[type="submit"]', note);
+    await listed("Hamba Allah Contoh", 'input[name="donor"]');
     const got = await page.evaluate(() => fetch("/id/transparency").then((r) => r.text()));
     note(`on /transparency: ${/Hamba Allah Contoh/.test(got) ? "yes" : "not (yet)"}`);
   }, OLD);
   await step(owner, "9", "Inbox: the letter, read and put away", async ({ note }) => {
     await owner.go("/id/admin/system/inbox");
     must((await words(page, "body")).includes("ini surat percobaan"), "the letter isn't there");
-    await send(page, 'form:has(input[name="status"][value="read"]) button', note);
-    await sent();
+    await save(page, 'form:has(input[name="status"][value="read"]) button', note);
     await owner.go("/id/admin/system/inbox?show=read");
-    await send(page, 'form:has(input[name="status"][value="archived"]) button', note);
-    await sent();
+    await save(page, 'form:has(input[name="status"][value="archived"]) button', note);
     await owner.go("/id/admin/system/inbox?show=archived");
     must((await words(page, "body")).includes("ini surat percobaan"), "it isn't among those put away");
   }, OLD);
   await step(owner, "9", "Moderation: the insult is there; let it through, then block it", async ({ note }) => {
     await owner.go("/id/admin/system/discussion");
     must((await words(page, "body")).includes("goblok"), "the comment isn't there");
-    await send(page, 'form:has(input[name="status"][value="approved"]) button', note);
-    await sent();
+    await save(page, 'form:has(input[name="status"][value="approved"]) button', note);
     note(`asked: "${owner.said.at(-1)}"`);
     const inRoom = await page.evaluate((to) => fetch(to).then((r) => r.text()), `/id/m/${slug}`);
     must(/goblok/.test(inRoom), "let through, but not in the room");
     await owner.go("/id/admin/system/discussion?show=approved");
-    await send(page, 'form:has(input[name="status"][value="blocked"]) button', note);
-    await sent();
+    await save(page, 'form:has(input[name="status"][value="blocked"]) button', note);
     const after = await page.evaluate((to) => fetch(to).then((r) => r.text()), `/id/m/${slug}`);
     must(!/goblok/.test(after), "blocked, but still in the room");
   }, OLD);
   await step(owner, "9", "Search words: add one", async ({ note }) => {
     await owner.go("/id/admin/system/queries");
     await type(page, 'form:has(input[name="platforms"]) input[name="query"]', "contoh kata");
-    await send(page, 'form:has(input[name="platforms"]) button[type="submit"]', note);
-    await sent();
+    await save(page, 'form:has(input[name="platforms"]) button[type="submit"]', note);
     await type(page, 'form:not(:has(input[name="platforms"])) input[name="q"]', "contoh kata");
     await press(page, 'form:has(input[name="q"]) button[type="submit"]');
     await until(page, () => [...document.querySelectorAll("td")].some((e) => e.textContent.includes("contoh kata")), "it isn't in the list");
@@ -157,9 +143,9 @@ export async function admin({ person, step }, { seeded, slug, own }) {
     await owner.go("/id/admin/system/rss");
     await type(page, 'form:has(input[name="url"]) input[name="name"]', "Contoh Kabar");
     await type(page, 'input[name="url"]', "https://example.com/rss");
-    await send(page, 'form:has(input[name="url"]) button[type="submit"]', note);
-    await listed("Contoh Kabar");
-    await send(page, 'button[aria-label="Disable Contoh Kabar"]', note);
+    await save(page, 'form:has(input[name="url"]) button[type="submit"]', note);
+    await listed("Contoh Kabar", 'form:has(input[name="url"]) input[name="name"]');
+    await save(page, 'button[aria-label="Disable Contoh Kabar"]', note);
     await find(page, 'button[aria-label="Enable Contoh Kabar"]');
   }, OLD);
   await step(owner, "9", "YouTube channels: add one", async ({ note }) => {
@@ -167,14 +153,13 @@ export async function admin({ person, step }, { seeded, slug, own }) {
     await type(page, 'input[name="channel_id"]', "UCaaaaaaaaaaaaaaaaaaaaaa");
     await type(page, 'form:has(input[name="channel_id"]) input[name="name"]', "Contoh Channel");
     await page.select('form:has(input[name="channel_id"]) select[name="category"]', "education");
-    await send(page, 'form:has(input[name="channel_id"]) button[type="submit"]', note);
-    await listed("Contoh Channel");
+    await save(page, 'form:has(input[name="channel_id"]) button[type="submit"]', note);
+    await listed("Contoh Channel", 'input[name="channel_id"]');
   }, OLD);
   await step(owner, "9", "The rate of the dollar", async ({ note }) => {
     await owner.go("/id/admin/system");
     await type(page, 'input[name="usd_to_idr"]', "16500");
-    await send(page, 'form:has(input[name="usd_to_idr"]) button', note);
-    await sent();
+    await save(page, 'form:has(input[name="usd_to_idr"]) button', note);
     await owner.go("/id/admin/system");
     must((await page.$eval('input[name="usd_to_idr"]', (e) => e.value)) === "16500", "it wasn't kept");
   }, OLD);

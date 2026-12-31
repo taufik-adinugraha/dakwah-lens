@@ -1,6 +1,6 @@
 /** 3: the discussion room, from the first comment to the last mail. 4: the letter to the owner. */
 import { linkIn, mailTo } from "../server-log.mjs";
-import { downloaded, find, follow, isThere, must, pause, press, send, type, until, words } from "../walker.mjs";
+import { downloaded, find, follow, isThere, must, pause, press, save, type, until, words } from "../walker.mjs";
 import { signIn } from "./account.mjs";
 
 const VOICE = "Menurut saya anaknya harus tetap sekolah, dan tetangga bisa ikut mengantar.";
@@ -140,8 +140,7 @@ export async function room({ person, step, downloads, phone }, { seeded, slug, o
     await until(admin.page, () => location.pathname.endsWith("/admin/rooms"), "didn't come to the rooms");
     const mark = `form:has(input[name=slug][value="${slug}"]):has(textarea)`;
     await type(admin.page, `${mark} textarea`, "Terima kasih. Kami senang membaca pengalaman Anda.");
-    await press(admin.page, `${mark} button[type=submit]`);
-    await pause(1_500);
+    await save(admin.page, `${mark} button[type=submit]`);
   }, { english: false });
   let stop;
   await step(first, "3", "The mail that the admin answered, with a link to stop", async ({ note }) => {
@@ -173,7 +172,7 @@ export async function room({ person, step, downloads, phone }, { seeded, slug, o
   });
   await step(admin, "3", "The admin closes the room", async ({ note }) => {
     await admin.go("/id/admin/rooms");
-    await send(admin.page, `form:has(input[name=slug][value="${slug}"]):has(input[name=target][value=mute]) button`, note);
+    await save(admin.page, `form:has(input[name=slug][value="${slug}"]):has(input[name=target][value=mute]) button`, note);
     note(`asked: "${admin.said.at(-1)?.slice(0, 80)}"`);
     await find(admin.page, `form:has(input[name=slug][value="${slug}"]):has(input[value=unmute])`);
   }, { english: false });
@@ -185,7 +184,7 @@ export async function room({ person, step, downloads, phone }, { seeded, slug, o
   });
   await step(admin, "3", "And opens it again", async ({ note }) => {
     await admin.go("/id/admin/rooms");
-    await send(admin.page, `form:has(input[name=slug][value="${slug}"]):has(input[name=target][value=unmute]) button`, note);
+    await save(admin.page, `form:has(input[name=slug][value="${slug}"]):has(input[name=target][value=unmute]) button`, note);
     await find(admin.page, `form:has(input[name=slug][value="${slug}"]):has(input[value=mute])`);
   }, { english: false });
   await admin.close();
