@@ -10,7 +10,8 @@ function browser(pathname: string, scrollY: number) {
   const kept = new Map<string, string>();
   const window = {
     scrollY,
-    location: { pathname, reload: vi.fn() },
+    performance: { timeOrigin: 1 },
+    location: { pathname, reload: vi.fn(() => void window.performance.timeOrigin++) },
     history: { scrollRestoration: "auto", replaceState: (_: unknown, __: string, to: string) => void (window.location.pathname = to) },
     sessionStorage: {
       getItem: (k: string) => kept.get(k) ?? null,
@@ -54,6 +55,17 @@ describe("a form of /admin that is sent", () => {
     backToPlace();
     expect(window.scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 1240, behavior: "instant" });
     expect(window.history.scrollRestoration).toBe("auto");
+  });
+
+  it("keeps the place while a new form comes up on the page that is about to go", () => {
+    const window = browser("/id/admin/users", 577);
+    window.location.reload = vi.fn(); // asked for, but the old page is still there
+    loadAgain();
+    backToPlace();
+    expect(window.scrollTo).not.toHaveBeenCalled();
+    window.performance.timeOrigin++;
+    backToPlace();
+    expect(window.scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 577, behavior: "instant" });
   });
 
   it("does so once more when the rest of the page has come", () => {

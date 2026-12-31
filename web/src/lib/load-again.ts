@@ -7,7 +7,8 @@ const PLACE = "load-again";
  */
 export function loadAgain(path?: string) {
   if (path) window.history.replaceState(null, "", path);
-  window.sessionStorage.setItem(PLACE, JSON.stringify([window.location.pathname, Math.round(window.scrollY), Date.now()]));
+  const place = [window.performance.timeOrigin, window.location.pathname, Math.round(window.scrollY), Date.now()];
+  window.sessionStorage.setItem(PLACE, JSON.stringify(place));
   window.history.scrollRestoration = "manual";
   window.location.reload();
 }
@@ -20,8 +21,10 @@ export function loadAgain(path?: string) {
 export function backToPlace() {
   const kept = window.sessionStorage.getItem(PLACE);
   if (!kept) return;
+  const [page, path, top, when] = JSON.parse(kept) as [number, string, number, number];
+  // Still the old page, on which Next has just put the new list with its forms: the place is for the next one.
+  if (page === window.performance.timeOrigin) return;
   window.sessionStorage.removeItem(PLACE);
-  const [path, top, when] = JSON.parse(kept) as [string, number, number];
   const there = path === window.location.pathname && Date.now() - when < 30_000;
   const go = () => there && window.scrollTo({ top, behavior: "instant" });
   const last = () => {
