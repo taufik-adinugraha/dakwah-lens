@@ -217,4 +217,10 @@ const [counts] = await sql`
   SELECT (SELECT count(*) FROM briefings) AS briefings, (SELECT count(*) FROM social_posts) AS posts,
     (SELECT count(*) FROM topics) AS topics, (SELECT count(*) FROM users) AS users`;
 console.log("seeded", counts);
+/* The migrations enter 17 pictures for flyers under names that were changed or deleted by hand on 28 May 2026, in the repo and
+ * in the site's database (commits d1fa14f5 and 3af27490). Those entries go here too; every other one must have its file. */
+const RENAMED = /^\/flyer-assets\/photos\/(uploads\/(children-learning|writing-hands)-|mosque-night\.jpg$|open-book\.jpg$)/;
+for (const { id, src } of await sql`select id, src from flyer_assets`)
+  if (RENAMED.test(src) && !fs.existsSync(path.join(HERE, "../../public", src))) await sql`delete from flyer_assets where id = ${id}`;
+
 await sql.end();
