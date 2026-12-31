@@ -27,7 +27,7 @@
         "short": "Ampunan",
         "glass": "#a3d9ff",
         "ink": "#a3d9ff",
-        "count": 54
+        "count": 51
       },
       {
         "slug": "perlindungan",
@@ -53,7 +53,7 @@
         "short": "Taubat",
         "glass": "#ab61ff",
         "ink": "#ddc0ff",
-        "count": 43
+        "count": 40
       },
       {
         "slug": "wafat-kubur",
@@ -79,7 +79,7 @@
         "short": "Saat susah",
         "glass": "#6857ff",
         "ink": "#ccc6ff",
-        "count": 18
+        "count": 17
       },
       {
         "slug": "syukur",
@@ -157,7 +157,7 @@
         "short": "Sabar",
         "glass": "#4dffdb",
         "ink": "#90ffe9",
-        "count": 11
+        "count": 9
       },
       {
         "slug": "sakit-syifa",
@@ -1024,20 +1024,6 @@
       },
       {
         "anchors": [
-          "bulughul-maram-1755"
-        ],
-        "arabic": "اَللَّهُمَّ أَنْتَ رَبِّي, لَا إِلَهَ إِلَّا أَنْتَ, خَلَقْتَنِي, وَأَنَا عَبْدُكَ, وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اِسْتَطَعْتُ, أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ, أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ, وَأَبُوءُ لَكَ بِذَنْبِي, فَاغْفِرْ لِي; فَإِنَّهُ لَا يَغْفِرُ اَلذُّنُوبَ إِلَّا أَنْتَ",
-        "latin": "Allahumma anta rabbii, laa ilaaha illaa anta, khalaqtanii, wa ana 'abduka, wa ana 'alaa 'ahdika wa wa'dika mastatha'tu, a'uudzu bika min syarri maa shana'tu, abuu'u laka bini'matika 'alayya, wa abuu'u laka bidzanbii, faghfir lii, fa-innahu laa yaghfirudz-dzunuuba illaa anta",
-        "meaning": "Ya Allah, Engkau Tuhanku, tiada tuhan selain Engkau. Engkau menciptakanku dan aku adalah hamba-Mu. Aku berpegang pada janji dan ikrarku kepada-Mu semampuku. Aku berlindung kepada-Mu dari keburukan yang telah kuperbuat. Aku mengakui nikmat-Mu atasku, dan aku mengakui dosaku, maka ampunilah aku; sesungguhnya tiada yang mengampuni dosa-dosa kecuali Engkau.",
-        "sources": [
-          {
-            "name": "Bulughul Maram 1755",
-            "citation": "Bulugh al-Maram 1755"
-          }
-        ]
-      },
-      {
-        "anchors": [
           "riyadhus-shalihin-983"
         ],
         "arabic": "يَا أَرْضُ، رَبِّي وَرَبُّكِ اللَّهُ، أَعُوذُ بِاللَّهِ مِنْ شَرِّكِ وَشَرِّ مَا فِيكِ، وَشَرِّ مَا خُلِقَ فِيكِ، وَشَرِّ مَا يَدِبُّ عَلَيْكِ أَعُوذُ بِاللَّهِ مِنْ شَرِّ أَسَدٍ وَأَسْوَدَ، وَمِنَ الْحَيَّةِ وَالْعَقْرَبِ، وَمِنْ سَاكِنِ الْبَلَدِ، وَمِنْ وَالِدٍ وَمَا وَلَدَ",
@@ -1047,6 +1033,25 @@
           {
             "name": "Riyadhus Shalihin 983",
             "citation": "Riyad as-Salihin 983"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "bukhari-6306",
+          "bulughul-maram-1755"
+        ],
+        "arabic": "اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
+        "latin": "Allahumma anta rabbii, laa ilaaha illaa anta, khalaqtanii wa ana 'abduka, wa ana 'alaa 'ahdika wa wa'dika maastatha'tu, a'uudzu bika min syarri maa shana'tu, abuu'u laka bini'matika 'alayya wa abuu'u laka bidzanbii, faghfir lii, fa innahu laa yaghfirudz dzunuuba illaa anta",
+        "meaning": "Ya Allah, Engkau adalah Rabbku, tidak ada sesembahan yang berhak disembah selain Engkau. Engkau menciptakanku dan aku adalah hamba-Mu. Aku berada di atas ikatan janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan apa yang telah aku perbuat. Aku mengakui nikmat-Mu atasku, dan aku mengakui dosaku. Maka ampunilah aku, sesungguhnya tidak ada yang mengampuni dosa-dosa kecuali Engkau.",
+        "sources": [
+          {
+            "name": "Sahih al-Bukhari 6306",
+            "citation": "Sahih al-Bukhari 6306"
+          },
+          {
+            "name": "Bulughul Maram 1755",
+            "citation": "Bulugh al-Maram 1755"
           }
         ]
       },

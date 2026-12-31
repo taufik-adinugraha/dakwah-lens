@@ -71,25 +71,47 @@ export function duaAnchor(d: Dua): string {
   return ANCHORS.get(d) ?? "";
 }
 
-/** A letter of a text, with the vowel signs that stand on it in one fixed order. */
-type Letter = { letter: string; signs: string };
+/** A letter of a text, with the vowel signs that stand on it in one fixed order; `last`: a word ends with it. */
+type Letter = { letter: string; signs: string; last: boolean };
+
+const KASRA = "\u0650";
+const SHORT_ALIF = "\u0649"; // ى
+const YA = "\u064a"; // ي
 
 /** The letters of an Arabic text. Spaces, punctuation, the stroke that only makes a word longer and the marks that say
  *  which way a line runs are no part of them; whether shadda or the vowel was typed first makes no difference. */
 function lettersOf(arabic: string): Letter[] {
-  const letters: { letter: string; signs: Set<string> }[] = [];
+  const letters: { letter: string; signs: Set<string>; last: boolean }[] = [];
   for (const c of arabic.normalize("NFC")) {
-    if (/[\p{L}\p{N}]/u.test(c) && c !== "\u0640") letters.push({ letter: c, signs: new Set() });
-    else if (/\p{M}/u.test(c)) letters.at(-1)?.signs.add(c);
+    const before = letters.at(-1);
+    if (/[\p{L}\p{N}]/u.test(c)) {
+      if (c === "\u0640") continue;
+      letters.push({ letter: c, signs: new Set(), last: false });
+    } else if (/\p{M}/u.test(c)) before?.signs.add(c);
+    else if (before && !/\p{Cf}/u.test(c)) before.last = true;
   }
-  return letters.map(({ letter, signs }) => ({ letter, signs: [...signs].sort().join("") }));
+  const end = letters.at(-1);
+  if (end) end.last = true;
+  return letters.map(({ letter, signs, last }) => ({ letter, signs: [...signs].sort().join(""), last }));
+}
+
+/** Some books type a yā' without its dots, and then it looks like the alif of إلى. It is the same letter only where nothing
+ *  else can be meant: both have the same signs on it; or, at the end of a word, none and both a kasra before it. So إلى
+ *  ("to") is never taken for إليّ ("to me"). */
+function sameYa(a: readonly Letter[], b: readonly Letter[], i: number): boolean {
+  const both = [a[i], b[i]];
+  if (!both.every(({ letter }) => letter === YA || letter === SHORT_ALIF) || a[i].signs !== b[i].signs) return false;
+  if (a[i].signs) return true;
+  return both.every(({ last }) => last) && [a[i - 1], b[i - 1]].every((before) => before?.signs.includes(KASRA));
 }
 
 /** Letter by letter the same, and nowhere two signs that contradict each other. A sign that one of them simply doesn't
  *  have is no contradiction: the books don't all write every one. */
 const agree = (a: readonly Letter[], b: readonly Letter[]): boolean =>
   a.length === b.length &&
-  a.every(({ letter, signs }, i) => letter === b[i].letter && (!signs || !b[i].signs || signs === b[i].signs));
+  a.every(({ letter, signs }, i) =>
+    letter === b[i].letter ? !signs || !b[i].signs || signs === b[i].signs : sameYa(a, b, i),
+  );
 
 /** Whether two Arabic texts are the same prayer. One other letter or one other vowel, and they aren't. */
 export const samePrayer = (a: string, b: string): boolean => agree(lettersOf(a), lettersOf(b));
@@ -111,7 +133,7 @@ export function once(library: readonly Dua[]): ShownDua[] {
   const prayers: Read[][] = [];
   for (const dua of library) {
     const letters = lettersOf(dua.arabic);
-    const key = letters.map(({ letter }) => letter).join("");
+    const key = letters.map(({ letter }) => (letter === SHORT_ALIF ? YA : letter)).join("");
     const groups = alike.get(key) ?? [];
     alike.set(key, groups);
     const mine = groups.find((group) => group.every((other) => agree(other.letters, letters)));

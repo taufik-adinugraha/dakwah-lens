@@ -27,7 +27,7 @@
         "short": "Ampunan",
         "glass": "#a3d9ff",
         "ink": "#a3d9ff",
-        "count": 54
+        "count": 51
       },
       {
         "slug": "perlindungan",
@@ -53,7 +53,7 @@
         "short": "Taubat",
         "glass": "#ab61ff",
         "ink": "#ddc0ff",
-        "count": 43
+        "count": 40
       },
       {
         "slug": "wafat-kubur",
@@ -79,7 +79,7 @@
         "short": "Saat susah",
         "glass": "#6857ff",
         "ink": "#ccc6ff",
-        "count": 18
+        "count": 17
       },
       {
         "slug": "syukur",
@@ -157,7 +157,7 @@
         "short": "Sabar",
         "glass": "#4dffdb",
         "ink": "#90ffe9",
-        "count": 11
+        "count": 9
       },
       {
         "slug": "sakit-syifa",

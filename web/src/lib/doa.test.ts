@@ -119,6 +119,39 @@ describe("the same prayer from two books", () => {
     expect(samePrayer(text, text.slice(0, last) + text[text.search(/\p{L}/u)])).toBe(false);
   });
 
+  it("is the same when a yā' is typed without its dots, and nothing else can be meant", () => {
+    // Real pairs: "to me" with a kasra before it, "over me" with its shadda, "my world" with its vowel,
+    // and inside a word, "thing", with the same sukun in both.
+    for (const [one, other] of [
+      ["Sahih al-Bukhari 3477", "Riyad as-Salihin 36"],
+      ["Sahih al-Bukhari 6306", "Bulugh al-Maram 1755"],
+      ["Sahih Muslim 2720", "Riyad as-Salihin 1472"],
+      ["Sahih Muslim 2680a", "Riyad as-Salihin 585"],
+      ["Sahih Muslim 1828a", "Riyad as-Salihin 654"],
+      ["Sahih Muslim 2719a", "Riyad as-Salihin 1476"],
+    ])
+      expect(samePrayer(by(one).arabic, by(other).arabic), one).toBe(true);
+  });
+
+  it("never takes 'to' for 'to me', nor 'over' for 'over me'", () => {
+    const [ILA, ILAYYA] = ["إِلَى", "إِلَيَّ"];
+    const [ALA, ALAYYA] = ["عَلَى", "عَلَيَّ"];
+    for (const [word, me] of [[ILA, ILAYYA], [ALA, ALAYYA]]) {
+      expect(samePrayer(word, me)).toBe(false);
+      // Without its signs the second could still be "to me": that isn't enough to call them one.
+      expect(samePrayer(word, me.replace(/[\u064e\u0651]+$/, ""))).toBe(false);
+      expect(samePrayer(word.replace(/\p{M}/gu, ""), me.replace(/\p{M}/gu, ""))).toBe(false);
+      // The same word with the same signs, typed without the dots.
+      expect(samePrayer(me, me.replace("\u064a", "\u0649"))).toBe(true);
+      expect(samePrayer(word, word)).toBe(true);
+    }
+    // Without a sign on it only at the end of a word; inside one it needs the same sign in both.
+    expect(samePrayer("فِي", "فِى")).toBe(true);
+    expect(samePrayer("فِيهِ", "فِىهِ")).toBe(false);
+    expect(samePrayer("شَيْء", "شَىْء")).toBe(true);
+    for (const other of ["شَىء", "شَىَء"]) expect(samePrayer("شَيْء", other)).toBe(false);
+  });
+
   it("stands apart from both when it contradicts one of them, whatever a third leaves open", () => {
     const like = (arabic: string): Dua => ({ ...by("Sahih Muslim 2696"), arabic });
     const three = [text, text.replace(FATHA, ""), text.replace(FATHA, KASRA)].map(like);
@@ -147,12 +180,13 @@ describe("the same prayer from two books", () => {
 
   it("is what it is in the library of today", () => {
     const more = PRAYERS.filter(({ entries }) => entries.length > 1);
-    expect([DUAS.length, PRAYERS.length, more.length, PUBLISHED.length]).toEqual([321, 290, 27, 199]);
+    expect([DUAS.length, PRAYERS.length, more.length, PUBLISHED.length]).toEqual([321, 282, 34, 194]);
     expect(more.map(sourceLine)).toEqual(
       expect.arrayContaining([
         "Sahih Muslim 2696 dan Riyadhus Shalihin 1414",
         "Sahih al-Bukhari 445 dan Sahih al-Bukhari 477",
         "Sahih al-Bukhari 834, Sahih al-Bukhari 6326, dan Bulughul Maram 387",
+        "Sahih al-Bukhari 3477, Riyadhus Shalihin 36, dan Riyadhus Shalihin 645",
       ]),
     );
     expect(sourcesOf([more.find((d) => sourceLine(d).includes("1414"))!])).toEqual(["Sahih Muslim", "Riyadhus Shalihin"]);

@@ -166,7 +166,7 @@
    "bulugh": false
   },
   "doa": {
-   "total": 199,
+   "total": 194,
    "topics": [
     {
      "slug": "perlindungan",
@@ -180,14 +180,14 @@
      "name": "Doa Minta Ampunan",
      "short": "Ampunan",
      "lead": "memohon ampunan Allah atas dosa",
-     "count": 54
+     "count": 51
     },
     {
      "slug": "tobat",
      "name": "Doa Taubat",
      "short": "Taubat",
      "lead": "kembali kepada Allah setelah berbuat dosa",
-     "count": 43
+     "count": 40
     },
     {
      "slug": "hidayah",
@@ -215,7 +215,7 @@
      "name": "Doa Saat Susah",
      "short": "Saat susah",
      "lead": "memohon jalan keluar saat hidup terasa berat",
-     "count": 18
+     "count": 17
     },
     {
      "slug": "rezeki",
@@ -250,7 +250,7 @@
      "name": "Doa Minta Kesabaran",
      "short": "Sabar",
      "lead": "memohon kesabaran dalam menghadapi ujian",
-     "count": 11
+     "count": 9
     },
     {
      "slug": "safar",
