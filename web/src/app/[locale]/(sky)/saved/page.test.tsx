@@ -55,7 +55,7 @@ describe("what somebody saved", () => {
   it("opens without an account, says where the rest is, and asks the database nothing", async () => {
     state.user = null;
     const html = await draw({ kind: "bacaan" });
-    expect(html).toContain("Masuk dulu untuk membukanya");
+    expect(html).toContain("Belum ada simpanan di perangkat ini.");
     expect(html).toContain("/id/login?callbackUrl=%2Fid%2Fsaved%3Fkind%3Dbacaan");
     expect(state.asked).toBe(0);
   });

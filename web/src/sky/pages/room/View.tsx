@@ -78,7 +78,7 @@ export function RoomView(props: RoomProps) {
   const heading = title ? inQuotes(title) : t("article");
   const asked = question || (article && heading) || "";
   const [first, second] = halves(asked || theme.name);
-  const talk = { id: "diskusi", name: d("heading") };
+  const talk = { id: "diskusi", name: d(discussion.muted ? "heading_closed" : "heading") };
   const contents = article
     ? [
         { id: "h-art", name: t("article") },
@@ -221,7 +221,7 @@ export function RoomView(props: RoomProps) {
           <section id="diskusi" className="diskusi-l" aria-labelledby="h-dis">
             <div className="kolom-d">
               <h2 className="gelar" id="h-dis">
-                {d("heading")}
+                {talk.name}
               </h2>
               <WithMessages names={["Discussion"]}>
                 <Discussion room={room} {...discussion} />

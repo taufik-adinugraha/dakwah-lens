@@ -78,6 +78,8 @@ describe("the room of one question", () => {
     expect(page("room.comments")).not.toContain('data-k="hapus"');
     const closed = page("room.muted");
     expect(textOf(closed)).toContain(words.muted_note);
+    expect(textOf(closed)).toContain(words.heading_closed);
+    expect(textOf(closed)).not.toContain(words.heading);
     expect(closed).not.toContain('id="tulis"');
     expect(closed).not.toContain('data-k="balas"');
   });
