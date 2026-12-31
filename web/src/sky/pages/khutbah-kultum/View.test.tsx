@@ -93,6 +93,10 @@ describe("the library of khutbah and kultum", () => {
     ]);
     // From the newest week there is only an older one.
     expect(sides(page("khutbah-kultum"))).toEqual([["kiri", "2026-12-14"]]);
+    // Every week of the thirty days has its link below the list.
+    expect(fixture("khutbah-kultum").others).toHaveLength(4);
+    const weeks = page("khutbah-kultum").match(/<nav class="pekan-lain[\s\S]*?<\/nav>/)![0];
+    for (const { start } of fixture("khutbah-kultum").others) expect(weeks).toContain(`href="/id/khutbah-kultum?week=${start}"`);
     const list = page("khutbah-kultum.few").match(/<nav class="pekan-lain[\s\S]*?<\/nav>/)![0];
     expect([...list.matchAll(/data-pekan="([\d-]+)"/g)].map(([, week]) => week)).toEqual([
       "2026-12-14",
@@ -186,7 +190,7 @@ describe("all materials", () => {
     expect(html).toContain('href="/id/cari?q=utang"');
     expect(html).toContain('href="/id/khutbah-kultum?jenis=kisah&amp;q=utang#pustaka"');
     const none = page("khutbah-kultum.none");
-    expect(textOf(none)).toContain("Di edisi terbaru belum ada bahan tentang “viking”.");
+    expect(textOf(none)).toContain("Di pustaka ini belum ada bahan tentang “viking”.");
     expect(none).toContain('href="/id/cari?q=viking"');
   });
 

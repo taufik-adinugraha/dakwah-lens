@@ -113,6 +113,25 @@ describe("a search in it", () => {
 });
 
 describe("how far back it goes", () => {
+  it("has thirty days of a theme, each week with its own day and page, and every week by itself", async () => {
+    const days = ["2026-12-24", "2026-12-17", "2026-12-10", "2026-12-03", "2026-11-26"];
+    const texts = days.map((day, i): Text => ({ ...economy, id: `d${i}`, generatedAt: new Date(`${day}T03:00:00Z`), listed: i < 2 }));
+    const { library: long, ...site } = await buildSearch(source(texts)).then((s) => ({ library: s.library!, answer: s.answer.bind(s) }));
+    const { mine } = long.shelf(asked({ kind: "kajian", theme: "ekonomi-bisnis" }));
+    expect(mine.rows.map(({ day, href }) => [day, href.slice(3, 13)])).toEqual([
+      ["24 Desember", days[0]],
+      ["17 Desember", days[1]],
+      ["10 Desember", days[2]],
+      ["3 Desember", days[3]],
+      ["26 November", days[4]],
+    ]);
+    expect(long.themes()).toHaveLength(1);
+    for (const week of ["2026-12-21", "2026-12-14", "2026-12-07", "2026-11-30", "2026-11-23"]) expect(long.shelf(asked({ week })).mine.total, week).toBe(1);
+    // The search of the site knows only what the rest of the site lists.
+    const found = JSON.stringify(site.answer("khutbah utang", { each: 1000 }));
+    for (const [i, day] of days.entries()) expect(found.includes(day), day).toBe(i < 2);
+  });
+
   it("may hold texts the rest of the site no longer lists: those stay out of the search of the site", async () => {
     const old: Text = { ...economy, id: "7", generatedAt: new Date("2026-11-19T03:00:00Z"), listed: false };
     const site = await buildSearch(source([old, fiqh]));

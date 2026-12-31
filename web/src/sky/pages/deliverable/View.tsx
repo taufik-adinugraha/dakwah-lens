@@ -166,7 +166,8 @@ export function DeliverableView(props: DeliverableProps) {
             ))}
             {flyers && (
               <li>
-                <SkyLink href={`/flyers/public?topic=${encodeURIComponent(theme.name)}`}>
+                {/* the gallery has only the newest; those of an older briefing stand on its own page */}
+                <SkyLink href={older ? `/briefings/${briefing}#flyer` : `/flyers/public?topic=${encodeURIComponent(theme.name)}`}>
                   <LineIcon name="flyer" />
                   {t("short.flyer")}
                 </SkyLink>

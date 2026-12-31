@@ -4,7 +4,7 @@
  * A briefing stays LISTED for `BRIEFING_LISTED_DAYS` after it is saved.
  * After that it is unlisted: it drops out of every listing — the
  * /briefings hub (14-grid + Edisi Khusus), group pages, edition
- * navigation, the Khutbah & Kultum library, the public flyer gallery,
+ * navigation, the public flyer gallery,
  * discussion rooms, the landing page, dashboard kits and the sitemap —
  * and its own pages carry `noindex`. A direct link still opens:
  * `getBriefingBySlug` does not apply this rule, so links people shared
@@ -21,15 +21,19 @@
  * event day (`headline_stats.gregorian_date`, WIB) — it is not stale yet.
  *
  * The library (/khutbah-kultum: every kind of material, with a search of its
- * own) has a constant for itself, so it alone could keep older texts:
- * `LIBRARY_LISTED_DAYS`. Until the operator decides otherwise it is the same.
+ * own) goes back further, `LIBRARY_LISTED_DAYS` (operator decision
+ * 2026-12-31). Only its own lists: a text in it that is older than
+ * `BRIEFING_LISTED_DAYS` is in no other listing and in no search of the site,
+ * and its page says `noindex` and of which week it is. Its texts stand in the
+ * server's memory: with the whole texts of December 2026 (71 briefings) 30
+ * days take 36 MB, 10 days 15; with five themes a week 19 and 9.
  */
 import { sql } from "drizzle-orm";
 
 export const BRIEFING_LISTED_DAYS = 10;
 
 /** How long the library lists a text; never less than the rest of the site. */
-export const LIBRARY_LISTED_DAYS = BRIEFING_LISTED_DAYS;
+export const LIBRARY_LISTED_DAYS = 30;
 
 /** SQL predicate: this briefings row is still listed. `alias` qualifies
  *  the columns when the query aliases the table (`FROM briefings i`).

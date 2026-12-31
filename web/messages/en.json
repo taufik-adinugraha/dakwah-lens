@@ -1667,7 +1667,7 @@
     "about_rest": "Other materials about <b>{about}</b>",
     "none_about": "There is no {what} about {about} yet.",
     "none_week": "There is no {what} for {now, select, true {this week} other {the week of {week}}} yet.",
-    "nothing": "The latest editions have nothing about {about} yet.",
+    "nothing": "The library has nothing about {about} yet.",
     "whole_site": "Search all of Dakwah-Lens for “{q}”",
     "kind": {
       "khutbah": "Khutbah",

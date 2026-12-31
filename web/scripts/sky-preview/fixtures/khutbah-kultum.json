@@ -860,6 +860,21 @@
     "start": "2026-12-14",
     "name": "14–20 Des",
     "now": false
+   },
+   {
+    "start": "2026-12-07",
+    "name": "7–13 Des",
+    "now": false
+   },
+   {
+    "start": "2026-11-30",
+    "name": "30 Nov – 6 Des",
+    "now": false
+   },
+   {
+    "start": "2026-11-23",
+    "name": "23–29 Nov",
+    "now": false
    }
   ],
   "shown": {

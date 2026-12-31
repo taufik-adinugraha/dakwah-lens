@@ -71,8 +71,8 @@ const LISTING_USES: Array<[string, number]> = [
   // Two in one query: what the library lists, and which of it the rest of the site does.
   ["./site-search/source.ts", 2],
 ];
-// The library alone may one day keep texts for longer (LIBRARY_LISTED_DAYS): its weeks, their khutbah and kultum, and
-// the texts its lists and its search are made of. Everything else keeps the ten days.
+// The library alone keeps texts for longer (LIBRARY_LISTED_DAYS): its weeks, their khutbah and kultum, and the texts its
+// lists and its search are made of. Everything else keeps the ten days.
 const LIBRARY_USES: Array<[string, number]> = [
   ["./briefing-data.ts", 4],
   ["./site-search/source.ts", 1],
@@ -89,11 +89,14 @@ describe("every briefing listing applies the listing window", () => {
     expect(src.match(/briefingListedSql\([^)]*,/g)?.length ?? 0).toBe(library);
   });
 
-  it("the library lists as long as the rest of the site until the operator decides otherwise, and never shorter", () => {
-    expect(LIBRARY_LISTED_DAYS).toBe(BRIEFING_LISTED_DAYS);
-    const { sql, params } = new PgDialect().sqlToQuery(briefingListedSql(undefined, 90));
+  it("the library lists thirty days, never less than the rest of the site, and doesn't change what the others list", () => {
+    expect(LIBRARY_LISTED_DAYS).toBe(30);
+    expect(LIBRARY_LISTED_DAYS).toBeGreaterThanOrEqual(BRIEFING_LISTED_DAYS);
+    const { sql, params } = new PgDialect().sqlToQuery(briefingListedSql(undefined, LIBRARY_LISTED_DAYS));
     expect(params).toEqual([]);
-    expect(sql).toContain("generated_at >= now() - interval '90 days'");
+    expect(sql).toContain("generated_at >= now() - interval '30 days'");
+    // A text the library still has is no longer listed for the rest: noindex, out of the hub and the sitemap.
+    expect(isBriefingListed({ generatedAt: new Date(NOW.getTime() - 20 * DAY) }, NOW)).toBe(false);
   });
 
   // The hub and the theme rooms have no query of their own:

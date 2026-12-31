@@ -160,6 +160,21 @@
     "start": "2026-12-14",
     "name": "14–20 Des",
     "now": false
+   },
+   {
+    "start": "2026-12-07",
+    "name": "7–13 Des",
+    "now": false
+   },
+   {
+    "start": "2026-11-30",
+    "name": "30 Nov – 6 Des",
+    "now": false
+   },
+   {
+    "start": "2026-11-23",
+    "name": "23–29 Nov",
+    "now": false
    }
   ],
   "shown": {
@@ -171,7 +186,7 @@
    },
    "shelf": {
     "mine": {
-     "total": 1,
+     "total": 5,
      "rows": [
       {
        "kind": "kisah",
@@ -190,11 +205,83 @@
        "day": "24 Desember",
        "question": null,
        "why": null
+      },
+      {
+       "kind": "kisah",
+       "href": "/d/2026-12-18-ekonomi-bisnis/kisah",
+       "title": [
+        [
+         "Batu Pengganjal Lapar Abu Sa'id",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kisah",
+       "href": "/d/2026-12-10-ekonomi-bisnis/kisah",
+       "title": [
+        [
+         "Mangkuk Hafshah Selalu yang Terakhir",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kisah",
+       "href": "/d/2026-12-03-ekonomi-bisnis/kisah",
+       "title": [
+        [
+         "Dua Sha' Kurma dari Satu Malam",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "3 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kisah",
+       "href": "/d/2026-11-26-ekonomi-bisnis/kisah",
+       "title": [
+        [
+         "Seribu Dinar di Dalam Sepotong Kayu",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "26 November",
+       "question": null,
+       "why": null
       }
      ]
     },
     "rest": {
-     "total": 7,
+     "total": 35,
      "rows": [
       {
        "kind": "khutbah",
@@ -319,6 +406,240 @@
         "special": false
        },
        "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "khutbah",
+       "href": "/d/2026-12-18-ekonomi-bisnis/khutbah",
+       "title": [
+        [
+         "Menepati Janji, Melapangkan yang Sempit",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kultum",
+       "href": "/d/2026-12-18-ekonomi-bisnis/kultum",
+       "title": [
+        [
+         "Lapang Memberi, Tenang Saat Cukup",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-18-ekonomi-bisnis/kajian",
+       "title": [
+        [
+         "Dapur Berhitung, Janji Tetap Ditepati",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "content",
+       "href": "/d/2026-12-18-ekonomi-bisnis/content",
+       "title": [
+        [
+         "Turun Kelas, Bukan Turun Martabat",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "home",
+       "href": "/d/2026-12-18-ekonomi-bisnis/home",
+       "title": [
+        [
+         "Uang Saku, Janji Kecil, Tangan di Atas",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "genz",
+       "href": "/m/2026-12-18-ekonomi-bisnis",
+       "title": [
+        [
+         "Janji, Harga, dan Kelas yang Menipis",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "action",
+       "href": "/d/2026-12-18-ekonomi-bisnis/action",
+       "title": [
+        [
+         "Belanja Dekat, Janji Tepat, Pasar Hidup",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "khutbah",
+       "href": "/d/2026-12-10-ekonomi-bisnis/khutbah",
+       "title": [
+        [
+         "Bertemu Allah Tanpa Tuntutan Harta",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kultum",
+       "href": "/d/2026-12-10-ekonomi-bisnis/kultum",
+       "title": [
+        [
+         "Memberi dari Dompet yang Sedang Sempit",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-10-ekonomi-bisnis/kajian",
+       "title": [
+        [
+         "Dompet Menipis, Dapur Tetap Berkah",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "content",
+       "href": "/d/2026-12-10-ekonomi-bisnis/content",
+       "title": [
+        [
+         "Sebelum Ngomel Soal Harga Cabai",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "home",
+       "href": "/d/2026-12-10-ekonomi-bisnis/home",
+       "title": [
+        [
+         "Menghitung Belanja Dapur Bersama Anak",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "genz",
+       "href": "/m/2026-12-10-ekonomi-bisnis",
+       "title": [
+        [
+         "Ketika Biaya Naik, Siapa yang Mengalah?",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "10 Desember",
        "question": null,
        "why": null
       }

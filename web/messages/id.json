@@ -1667,7 +1667,7 @@
     "about_rest": "Bahan lain tentang <b>{about}</b>",
     "none_about": "Belum ada {what} tentang {about}.",
     "none_week": "Belum ada {what} untuk pekan {now, select, true {ini} other {{week}}}.",
-    "nothing": "Di edisi terbaru belum ada bahan tentang {about}.",
+    "nothing": "Di pustaka ini belum ada bahan tentang {about}.",
     "whole_site": "Cari “{q}” di seluruh Dakwah-Lens",
     "kind": {
       "khutbah": "Khutbah",
