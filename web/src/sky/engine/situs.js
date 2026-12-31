@@ -174,7 +174,10 @@ export function situs(W) {
   }
 
   /* ---------- to another page: the Earth is kept as a picture, so the browser can carry it over ---------- */
-  W.on(window, "pageswap", () => {
+  W.on(window, "pageswap", (e) => {
+    // /admin has no soft change: the browser then drops it, which is no fault for anybody to read about.
+    const v = e.viewTransition;
+    if (v) for (const p of [v.ready, v.finished, v.updateCallbackDone]) p?.catch(() => {});
     const b = S.bumi;
     if (!b || !S.lukis || !bumiTampak()) return;
     try {
