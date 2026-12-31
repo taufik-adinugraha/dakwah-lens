@@ -490,6 +490,12 @@
   .sampul img[data-benda^="tema"] {
     filter: brightness(0.64) saturate(1.5) drop-shadow(0 12px 10px rgb(60 34 6/0.32));
   }
+  /* the cover of a video stands in the middle of a wide picture (coverUrl in lib/video.ts) */
+  .sampul img[data-benda="video"] {
+    aspect-ratio: 5 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+  }
   .sampul b {
     font-family: var(--judul);
     font-weight: var(--wj);

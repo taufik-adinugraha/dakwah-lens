@@ -2,6 +2,7 @@
  * its pale end stays to put it back. What is in the account is in the page already (View.tsx); the readings kept on
  * this device (lib/saved-readings) are added here. */
 import { changeSaved, readSaved, savedList, SAVED_READINGS_KEY } from "@/lib/saved-readings";
+import { coverUrl } from "@/lib/video";
 import { closeTanwin } from "@/sky/arabic";
 import { b_bersama } from "@/sky/engine/b_bersama";
 import { grafik } from "@/sky/engine/grafik";
@@ -70,6 +71,7 @@ export function start(W) {
       kaki = el("div", "kakihal"),
       bagian = r.payload.section || K.reading,
       tema = /^(?:[dm]|briefings)\/\d{4}-\d\d-\d\d-([a-z0-9-]+)/.exec(r.ref),
+      video = /^media\/video\/([\w-]+)$/.exec(r.ref),
       alamat = `/${bahasa}/${r.ref}`;
     a.id = "b-" + r.ref.replace(/\W+/g, "-");
     judul.id = a.id + "-n";
@@ -81,6 +83,9 @@ export function start(W) {
     if (tema) {
       g.dataset.benda = themeObject(tema[1]);
       g.src = themePicture(tema[1], "siang", false);
+    } else if (video) {
+      g.dataset.benda = "video";
+      g.src = coverUrl({ youtubeId: video[1], shape: "vertical" }, "small");
     } else g.src = "/langit/lentera-kuning.webp";
     sampul.append(g, el("b", "", bagian));
     if (r.payload.theme) sampul.append(el("span", "", r.payload.theme));

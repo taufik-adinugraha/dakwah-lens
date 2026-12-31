@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { savedList, savedReadings, withReading, type SavedReading } from "./saved-readings";
+import { videoPath } from "./video";
 
 const reading = (name: string, when: number): SavedReading => ({
   name,
@@ -31,10 +32,16 @@ describe("saved readings", () => {
     expect(savedReadings(JSON.stringify(all))).toEqual(all);
   });
 
+  it("keeps a video too, under the address its page saves it with", () => {
+    const all = withReading({}, videoPath("YD8Al1i8h0M").slice(1), reading("Detak jantung", 7));
+    expect(savedReadings(JSON.stringify(all))).toEqual(all);
+  });
+
   it("leaves out what makes no sense", () => {
     const raw = {
       "javascript:alert(1)": reading("x", 1),
       "d/../admin/khutbah": reading("x", 1),
+      "media/video/pendek": reading("x", 1),
       "doa/makan": { name: "", when: 1 },
       "doa/pagi": { name: "Pagi", when: "kemarin" },
       "doa/petang": { name: "Petang", when: 4 },

@@ -4,8 +4,8 @@ import { record } from "./progress";
  * Readings somebody saved on this device (khutbah, kajian, du'a, articles): no account needed, and
  * nothing is sent. Kept in localStorage under SAVED_READINGS_KEY as `{ [ref]: SavedReading }`, where
  * `ref` is the address of the page without its language: "d/2026-12-24-sosial-keluarga/khutbah",
- * "doa/tidur", "m/2026-12-24-sosial-keluarga", "briefings/2026-12-24-sosial-keluarga". The page's title, kind, theme and opening words are kept too,
- * so the list can be drawn without asking the server. An entry that makes no sense is left out.
+ * "doa/tidur", "m/2026-12-24-sosial-keluarga", "briefings/2026-12-24-sosial-keluarga", "media/video/<YouTube id>". The page's title,
+ * kind, theme and opening words are kept too, so the list can be drawn without asking the server. An entry that makes no sense is left out.
  */
 export const SAVED_READINGS_KEY = "simpan:v1:bacaan";
 
@@ -25,7 +25,7 @@ export type SavedReading = {
 };
 export type SavedReadings = Record<string, SavedReading>;
 
-const REF = /^(?:(?:d|briefings)\/[\w-]{2,90}\/[a-z]+(?:-\d)?|briefings\/[\w-]{2,90}|doa\/[a-z0-9-]{1,60}|m\/[\w-]{2,90})$/;
+const REF = /^(?:(?:d|briefings)\/[\w-]{2,90}\/[a-z]+(?:-\d)?|briefings\/[\w-]{2,90}|doa\/[a-z0-9-]{1,60}|m\/[\w-]{2,90}|media\/video\/[\w-]{11})$/;
 /** More than anybody reads again; the oldest ones go first. */
 const KEPT = 300;
 
