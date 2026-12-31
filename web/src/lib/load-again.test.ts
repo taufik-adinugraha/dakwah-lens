@@ -18,6 +18,8 @@ function browser(pathname: string, scrollY: number) {
       removeItem: (k: string) => void kept.delete(k),
     },
     scrollTo: vi.fn(),
+    document: { readyState: "complete" },
+    addEventListener: vi.fn(),
   };
   vi.stubGlobal("window", window);
   return window;
@@ -51,6 +53,20 @@ describe("a form of /admin that is sent", () => {
     backToPlace();
     backToPlace();
     expect(window.scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 1240, behavior: "instant" });
+    expect(window.history.scrollRestoration).toBe("auto");
+  });
+
+  it("does so once more when the rest of the page has come", () => {
+    const window = browser("/id/admin/users", 577);
+    loadAgain();
+    window.document.readyState = "interactive";
+    backToPlace();
+    expect(window.scrollTo).toHaveBeenCalledOnce();
+    expect(window.history.scrollRestoration).toBe("manual");
+    const [event, last] = window.addEventListener.mock.calls[0];
+    expect(event).toBe("load");
+    last();
+    expect(window.scrollTo).toHaveBeenCalledTimes(2);
     expect(window.history.scrollRestoration).toBe("auto");
   });
 

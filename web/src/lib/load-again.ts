@@ -12,14 +12,25 @@ export function loadAgain(path?: string) {
   window.location.reload();
 }
 
-/** For the effect of a form: the page stands again, back to where it was. Only once, and only just after `loadAgain`. */
+/**
+ * For the effect of a form: the page stands again, back to where it was. Only once, and only just after `loadAgain`.
+ * While the page is still loading more of it can come in above, so it is done once more when all is there; until then
+ * the browser's own attempt stays off.
+ */
 export function backToPlace() {
   const kept = window.sessionStorage.getItem(PLACE);
   if (!kept) return;
   window.sessionStorage.removeItem(PLACE);
-  window.history.scrollRestoration = "auto";
   const [path, top, when] = JSON.parse(kept) as [string, number, number];
-  if (path === window.location.pathname && Date.now() - when < 30_000) window.scrollTo({ top, behavior: "instant" });
+  const there = path === window.location.pathname && Date.now() - when < 30_000;
+  const go = () => there && window.scrollTo({ top, behavior: "instant" });
+  const last = () => {
+    go();
+    window.history.scrollRestoration = "auto";
+  };
+  if (window.document.readyState === "complete") return last();
+  go();
+  window.addEventListener("load", last, { once: true });
 }
 
 /** `action`, and when the server has taken it, the page once more. Refused (it throws): the page stays as it is. */
