@@ -1,4 +1,5 @@
 /** 7: the search. 8: the library, the radar, the kitab, and whether every link leads to a page. */
+import { contrasts } from "../contrast.mjs";
 import { BASE, find, follow, isThere, must, pause, press, type, until, words } from "../walker.mjs";
 
 /** Other programs behind the same address on the live site: the atlas and the Qur'an module. */
@@ -171,7 +172,7 @@ export async function search({ person, step, phone }, { slug }) {
       await pause(to.includes("/groups/") ? 2_200 : 900);
       note((await words(page, "main")).slice(0, 120));
     });
-  await step(seeker, "8", "Every theme: the names on its hill can be read", async ({ note }) => {
+  await step(seeker, "8", "Every theme: the words on its hill can be read", async ({ note }) => {
     await seeker.go("/id/radar");
     const themes = [...new Set(await page.$$eval('a[href*="/groups/"]', (all) => all.map((a) => a.pathname)))];
     must(themes.length > 5, `only ${themes.length} themes`);
@@ -183,17 +184,21 @@ export async function search({ person, step, phone }, { slug }) {
         continue;
       }
       await find(page, "#bukit svg", { timeout: 20_000 });
-      if ((await page.$$("#bukit .nama-l")).length < 2) {
-        note(`${theme.split("/").pop()}: one source, no names`);
-        continue;
-      }
+      // A hill of one source has no names; the numbers are always there.
       await page
-        .waitForFunction(() => [...document.querySelectorAll("#bukit .nama-l")].every((e) => getComputedStyle(e).opacity > 0.9), { timeout: 25_000, polling: 200 })
-        .catch(() => wrong.push(`${theme}: the names never came`));
+        .waitForFunction(
+          () => {
+            const names = [...document.querySelectorAll("#bukit .nama-l")];
+            return [...document.querySelectorAll("#bukit .atas-n"), ...(names.length > 1 ? names : [])].every((e) => getComputedStyle(e).opacity > 0.9);
+          },
+          { timeout: 25_000, polling: 200 },
+        )
+        .catch(() => wrong.push(`${theme}: the words never came`));
+      await pause(400);
       const seen = await page.evaluate(() => {
         const layers = [...document.querySelectorAll("#bukit .lp path:not(.lp-licin)")];
         const box = (e) => e.getBoundingClientRect();
-        return [...document.querySelectorAll("#bukit .nama-l")]
+        return [...document.querySelectorAll("#bukit .nama-l, #bukit .belum")]
           .filter((e) => getComputedStyle(e).opacity > 0.9)
           .map((e, i) => {
             const r = box(e);
@@ -201,7 +206,7 @@ export async function search({ person, step, phone }, { slug }) {
               const toPath = path.getScreenCTM().inverse();
               return [0, 0.25, 0.5, 0.75, 1].flatMap((kx) => [0, 1].map((ky) => path.isPointInFill(new DOMPoint(r.left + r.width * kx, r.top + r.height * ky).matrixTransform(toPath))));
             });
-            const out = e.classList.contains("luar");
+            const out = e.matches(".luar, .belum");
             const covered = [...document.querySelectorAll("#bukit .atas-n")].some((n) => {
               const q = box(n);
               return q.left < r.right && q.right > r.left && q.top + 3 < r.bottom && q.bottom - 3 > r.top;
@@ -210,8 +215,9 @@ export async function search({ person, step, phone }, { slug }) {
             return { name: e.textContent, out, good: good && r.left >= 0 && r.right <= innerWidth };
           });
       });
-      note(`${theme.split("/").pop()}: ${seen.map((n) => `${n.name} ${n.out ? "beside" : "inside"}`).join(", ")}`);
-      for (const n of seen) if (!n.good) wrong.push(`${theme}: ${n.name}`);
+      const contrast = new Map(await contrasts(page, "#bukit .nama-l, #bukit .belum"));
+      note(`${theme.split("/").pop()}: ${seen.map((n) => `${n.name} ${n.out ? "beside" : "inside"} (${contrast.get(n.name)})`).join(", ") || "one source, nothing to say"}`);
+      for (const n of seen) if (!n.good || !(contrast.get(n.name) >= 4.5)) wrong.push(`${theme}: ${n.name} (${contrast.get(n.name)})`);
     }
     must(!wrong.length, `can't be read: ${wrong.join(", ")}`);
   });

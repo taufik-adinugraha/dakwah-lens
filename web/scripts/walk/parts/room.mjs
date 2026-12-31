@@ -180,6 +180,7 @@ export async function room({ person, step, downloads, phone }, { seeded, slug, o
     await first.go(at);
     await find(page, ".terkunci");
     must(!(await isThere(page, "#tulis")), "the form is still there");
+    must((await words(page, '#awal a[href="#diskusi"]')) === "Baca diskusinya", "the button at the top still asks to take part");
     await page.evaluate(() => document.querySelector(".terkunci")?.scrollIntoView({ block: "center" }));
   });
   await step(admin, "3", "And opens it again", async ({ note }) => {
