@@ -2185,6 +2185,7 @@
   },
   "Room": {
     "join": "Join the discussion",
+    "read_talk": "Read the discussion",
     "read": "Read the article",
     "lenses": "{n} ways to look at this question",
     "article": "The article",

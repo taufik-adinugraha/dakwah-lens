@@ -2185,6 +2185,7 @@
   },
   "Room": {
     "join": "Ikut diskusi",
+    "read_talk": "Baca diskusinya",
     "read": "Baca artikelnya",
     "lenses": "{n} cara memandang pertanyaan ini",
     "article": "Artikelnya",

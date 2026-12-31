@@ -79,6 +79,8 @@ export function RoomView(props: RoomProps) {
   const asked = question || (article && heading) || "";
   const [first, second] = halves(asked || theme.name);
   const talk = { id: "diskusi", name: d(discussion.muted ? "heading_closed" : "heading") };
+  // A closed room can still be read, when there is something in it.
+  const toTalk = !discussion.muted ? t("join") : discussion.items.length > 0 && t("read_talk");
   const contents = article
     ? [
         { id: "h-art", name: t("article") },
@@ -140,11 +142,13 @@ export function RoomView(props: RoomProps) {
               </p>
             </>
           )}
-          <p>
-            <a className="tombol" href="#diskusi">
-              {t("join")}
-            </a>
-          </p>
+          {toTalk && (
+            <p>
+              <a className="tombol" href="#diskusi">
+                {toTalk}
+              </a>
+            </p>
+          )}
           {article && (
             <p className="alat-baca">
               <a className="taut" id="ke-lensa" href="#h-art">
@@ -166,11 +170,13 @@ export function RoomView(props: RoomProps) {
                 {t("read")}
               </SkyLink>
             </p>
-            <p className="alat-baca">
-              <a className="taut" href="#diskusi">
-                {t("join")}
-              </a>
-            </p>
+            {toTalk && (
+              <p className="alat-baca">
+                <a className="taut" href="#diskusi">
+                  {toTalk}
+                </a>
+              </p>
+            )}
           </div>
         </section>
       )}

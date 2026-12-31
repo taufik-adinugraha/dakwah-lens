@@ -80,6 +80,12 @@ describe("the room of one question", () => {
     expect(textOf(closed)).toContain(words.muted_note);
     expect(textOf(closed)).toContain(words.heading_closed);
     expect(textOf(closed)).not.toContain(words.heading);
+    // The button at the top asks nobody to take part, and isn't there when there is nothing to read.
+    expect(textOf(closed)).toContain(messages.Room.read_talk);
+    expect(textOf(closed)).not.toContain(messages.Room.join);
+    const silent = page("room.muted", { discussion: { ...fixture("room.muted").discussion, items: [] } });
+    expect(textOf(silent)).not.toContain(messages.Room.read_talk);
+    expect(textOf(silent)).not.toContain(messages.Room.join);
     expect(closed).not.toContain('id="tulis"');
     expect(closed).not.toContain('data-k="balas"');
   });
