@@ -53,7 +53,7 @@ export default async function AdminUsersPage({
   }
   const t = await getTranslations("Admin");
 
-  // Gate at the page level too (proxy.ts gates auth but not role).
+  // Gate at the page level too, as proxy.ts does.
   const role = session.user.role;
   if (role !== "admin" && role !== "superadmin") {
     return <AccessDenied message={t("access_denied")} />;
