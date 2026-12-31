@@ -3,6 +3,8 @@
  * `W.data`: see View.tsx. */
 import { grafik as graphs } from "@/sky/engine/grafik";
 
+import { placeNames } from "./names";
+
 export function start(W) {
   graphs(W);
   const S = W.Situs,
@@ -147,12 +149,12 @@ export function start(W) {
     pd = (e, x, y) => {
       e.style.translate = `calc(${x.toFixed(1)}px - 50%) calc(${y.toFixed(1)}px - 50%)`;
     };
-  /** Each layer stands on the ones below it. */
+  /** Each layer stands on the ones below it: the upper edge of layer `i`, day by day. */
+  const naik = (bawah, i, penuh) => bawah.map((b, k) => b - LP[i].days[k] * sk() * penuh);
   function lukis() {
-    const s = sk();
     let bawah = R.days.map(() => h - 1);
     LP.forEach((l, i) => {
-      const y = bawah.map((b, k) => b - l.days[k] * s * K[i]);
+      const y = naik(bawah, i, K[i]);
       P[i].setAttribute("d", G.pita(ujung(y), ujung(bawah)));
       Q[i].setAttribute("d", G.garis(ujung(y)));
       P[i].style.opacity = Math.min(1, K[i] * 3);
@@ -166,33 +168,38 @@ export function start(W) {
       hp = innerWidth < 760,
       p = puncak(),
       di0 = (i, k) => LP.slice(0, i).reduce((a, l, j) => a + (ada(j) ? l.days[k] : 0), 0) * s; // how high the layers below reach
-    atas.forEach((e, k) => {
+    const angka = atas.map((e, k) => {
       const kiri = (k ? tinggi(k - 1) : 0) - tinggi(k),
         kanan = (k < N - 1 ? tinggi(k + 1) : 0) - tinggi(k),
-        geser = (kiri > 26 ? 1 : 0) - (kanan > 26 ? 1 : 0);
+        geser = (kiri > 26 ? 1 : 0) - (kanan > 26 ? 1 : 0),
+        x = X(k) + geser * (hp ? 9 : 13),
+        y = d - tinggi(k) - 15 - Math.abs(geser) * 3;
       e.textContent = G.angka(jml(k));
-      pd(e, X(k) + geser * (hp ? 9 : 13), d - tinggi(k) - 15 - Math.abs(geser) * 3);
+      pd(e, x, y);
       e.style.opacity = siap ? 1 : 0;
+      return { x, y, w: e.offsetWidth, h: e.offsetHeight };
     });
-    /* the name of a layer: inside it where it is thickest, or beside the top when it doesn't fit, above the numbers it
-       passes there. One layer alone needs none: the switch says which it is. */
-    let luar = 0;
-    LP.forEach((l, i) => {
-      const e = nama[i],
-        tebal = l.days[p] * s,
-        y = d - di0(i, p) - tebal / 2,
-        muat = i ? tebal > 28 && !hp : tebal > 24;
-      e.classList.toggle("luar", !muat);
-      if (muat) pd(e, X(p), i ? y + 2 : d - Math.min(tebal * 0.42, tebal / 2));
-      else {
-        const kiri = p > N - 3,
-          lewat = [1, 2].map((j) => tinggi(p + (kiri ? -j : j)) || 0),
-          atap = Math.min(d - tinggi(p) + 2, d - Math.max(...lewat) - 37);
-        e.style.translate = `calc(${(X(p) + (kiri ? -1 : 1) * ((w / N) * (hp ? 0.62 : 0.5) + 8)).toFixed(1)}px - ${kiri ? 100 : 0}%) calc(${(atap - luar * 20).toFixed(1)}px - 50%)`;
-        luar++;
-      }
-      e.style.opacity = pil < 0 && siap && hari < 0 && LP.length > 1 ? 1 : 0;
-    });
+    /* the name of a layer: inside it where the whole of it fits, or beside it on the sky (names.js). One layer alone
+       needs none: the switch says which it is. */
+    const bernama = pil < 0 && LP.length > 1 && hari < 0;
+    if (bernama) {
+      let bawah = R.days.map(() => d);
+      const kotak = benda.offsetWidth,
+        tempat = placeNames({
+          w,
+          floor: d,
+          tops: LP.map((_, i) => ujung((bawah = naik(bawah, i, 1)))),
+          names: nama.map((e) => ({ w: e.offsetWidth, h: e.offsetHeight })),
+          numbers: angka,
+          object: { x: X(p), y: d - tinggi(p) - 27 - kotak / 2, w: kotak * 0.8, h: kotak },
+          until: (w * (N - SMT)) / N,
+        });
+      nama.forEach((e, i) => {
+        e.classList.toggle("luar", !tempat[i].inside);
+        pd(e, tempat[i].x, tempat[i].y);
+      });
+    }
+    nama.forEach((e) => (e.style.opacity = bernama && siap ? 1 : 0));
     LP.forEach((l, i) => {
       const v = hari < 0 ? 0 : l.days[hari],
         tampak = pil < 0 && LP.length > 1 && v * s > 19;
@@ -312,4 +319,6 @@ export function start(W) {
       if (u === 1) tulis();
     });
   });
+  /* the names have another width in their own letters */
+  D.fonts.ready.then(() => w && tulis());
 }
