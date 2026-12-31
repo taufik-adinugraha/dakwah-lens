@@ -151,7 +151,8 @@
   text-decoration: underline 2px;
   text-underline-offset: 0.3em;
 }
-@media (max-width: 1199px) {
+/* the parts stand in the middle: only on a wide screen is there room for the name beside "Kitab & Doa" */
+@media (max-width: 1539px) {
   .akun-nama {
     display: none;
   }

@@ -174,7 +174,12 @@ export function situs(W) {
   }
 
   /* ---------- to another page: the Earth is kept as a picture, so the browser can carry it over ---------- */
-  W.on(window, "pageswap", () => {
+  W.on(window, "pageswap", (e) => {
+    // /admin has the old look and no soft change; begun here all the same, it would end there as a script error.
+    if (e.viewTransition && /^(\/id)?\/admin(\/|$)/.test(new URL(e.activation?.entry?.url || location.href).pathname)) {
+      e.viewTransition.ready.catch(() => {});
+      return e.viewTransition.skipTransition();
+    }
     const b = S.bumi;
     if (!b || !S.lukis || !bumiTampak()) return;
     try {
