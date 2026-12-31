@@ -175,9 +175,11 @@ export function situs(W) {
 
   /* ---------- to another page: the Earth is kept as a picture, so the browser can carry it over ---------- */
   W.on(window, "pageswap", (e) => {
-    // /admin has no soft change: the browser then drops it, which is no fault for anybody to read about.
-    const v = e.viewTransition;
-    if (v) for (const p of [v.ready, v.finished, v.updateCallbackDone]) p?.catch(() => {});
+    // /admin has the old look and no soft change; begun here all the same, it would end there as a script error.
+    if (e.viewTransition && /^(\/id)?\/admin(\/|$)/.test(new URL(e.activation?.entry?.url || location.href).pathname)) {
+      e.viewTransition.ready.catch(() => {});
+      return e.viewTransition.skipTransition();
+    }
     const b = S.bumi;
     if (!b || !S.lukis || !bumiTampak()) return;
     try {
