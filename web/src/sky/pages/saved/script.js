@@ -84,7 +84,7 @@ export function start(W) {
       g.dataset.benda = themeObject(tema[1]);
       g.src = themePicture(tema[1], "siang", false);
     } else if (video) {
-      g.dataset.benda = "video";
+      g.className = "sampul-video";
       g.src = coverUrl({ youtubeId: video[1], shape: "vertical" }, "small");
     } else g.src = "/langit/lentera-kuning.webp";
     sampul.append(g, el("b", "", bagian));
