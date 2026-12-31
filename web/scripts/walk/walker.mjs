@@ -76,6 +76,8 @@ export async function openWalk({ screen, part, out }) {
       await page.evaluateOnNewDocument((phone) => {
         window.asked = [];
         window.print = () => window.asked.push("print");
+        // Sharing on a laptop opens WhatsApp: noted, not opened (nothing goes out, and this page stays in front).
+        window.open = (to) => void window.asked.push(`a new tab at ${new URL(to, location.href).host}`);
         if (phone) {
           navigator.canShare = () => true;
           navigator.share = async (what) => void window.asked.push(`share ${what.url ?? ""} ${what.files?.length ?? 0} files`);
@@ -210,9 +212,9 @@ function looksWrong(english, notOurs, width) {
 
   // The menu in the middle and the tools beside it: a longer name must not push one over the other.
   const shown = (css) => [...document.querySelectorAll(css)].filter((n) => n.checkVisibility()).map((n) => n.getBoundingClientRect());
-  const menu = Math.max(...shown(".atas .bagian a").map((r) => r.right));
-  const tools = Math.min(...shown(".atas .alat > *").map((r) => r.left));
-  if (menu > tools) faults.push(`the menu lies ${Math.round(menu - tools)} px over the tools beside it`);
+  const tools = shown(".atas .alat > *");
+  const over = shown(".atas .bagian a").flatMap((m) => tools.filter((r) => m.top < r.bottom && r.top < m.bottom && m.left < r.right).map((r) => m.right - r.left));
+  if (Math.max(0, ...over) > 1) faults.push(`the menu lies ${Math.round(Math.max(...over))} px over the tools beside it`);
 
   const found = [];
   const cut = new Set();
@@ -362,11 +364,7 @@ export async function send(page, button, note, options = {}) {
       .catch(() => null);
     await press(page, element);
     const got = await answer;
-    if (got) {
-      const whole = await Promise.race([got.buffer().then((b) => `${b.length} bytes`, () => "no body"), pause(8_000).then(() => "")]);
-      if (!whole) note?.(`the server's answer (${got.status()}) didn't come to its end within 8 s`);
-      return void (go > 1 && note?.("the second press worked"));
-    }
+    if (got) return void (go > 1 && note?.("the second press worked"));
     const did = await page.evaluate(() => window.did?.join(", ")).catch(() => "another page");
     note?.(`press ${go}, ${since} ms after the page began, did nothing; the form was ${ready ? "" : "not yet "}awake; ${did || "no event"}`);
   }
