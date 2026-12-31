@@ -1,5 +1,6 @@
-/* Where the names of the layers stand on the hill, so that each can be read whatever the week was like: inside its layer
- * where the whole name fits, else beside the layer on the sky, clear of the hill, its numbers and the object on top.
+/* Where the words stand on the hill, so that each can be read whatever the week was like. The name of a layer: inside it
+ * where the whole name fits, else beside it on the sky, clear of the hill, its numbers and the object on top. What is
+ * said about the hatched days: always on the sky above them, as no letter can be read on the stripes.
  * Every place and box is the middle and the size, in the chart's own pixels. */
 
 /** The height of a curve of engine/grafik.js (`garis`) at every x. */
@@ -20,6 +21,26 @@ export function curve(P) {
 
 const span = (x, wide) => Array.from({ length: 13 }, (_, i) => x - wide / 2 + (wide * i) / 12);
 const meet = (a, b) => Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < (a.h + b.h) / 2;
+/** The lowest place at `x` above the hill and above everything in the way. */
+function above(x, { w, h }, ridge, others) {
+  let bottom = Math.min(...span(x, w).map(ridge)) - 4;
+  // From the lowest up.
+  for (const other of [...others].sort((a, b) => b.y - a.y))
+    if (meet({ x, w, h, y: bottom - h / 2 }, other)) bottom = other.y - other.h / 2;
+  return { x, w, h, y: bottom - h / 2 };
+}
+
+/** The words about the hatched days, which begin at `from`; null where the object leaves no room for them. */
+export function placeNote({ w, top, note, numbers, object, from }) {
+  const ridge = curve(top);
+  let best = null;
+  for (let x = from + note.w / 2; x <= w - note.w / 2; x += 2) {
+    const box = above(x, { w: note.w, h: note.h + 4 }, ridge, numbers),
+      cost = Math.abs(x - (from + w) / 2) - box.y;
+    if (!meet(box, object) && (!best || cost < best.cost)) best = { cost, box };
+  }
+  return best && best.box;
+}
 
 /**
  * `floor`: the height of the ground; `tops`: the upper edge of every layer, from below, each a list of points; `names`:
@@ -44,12 +65,7 @@ export function placeNames({ w, floor, tops, names, numbers, object, until }) {
     const [ax, ay] = tops[i].reduce((a, p) => (under(p[0]) - p[1] > under(a[0]) - a[1] ? p : a));
     let near = { cost: Infinity, x: w / 2, y: 0 };
     for (let x = name.w / 2; x <= w - name.w / 2; x += 2) {
-      const box = { x, w: name.w + 16, h: name.h + 4 };
-      let bottom = Math.min(...span(x, box.w).map(ridge)) - 4;
-      // Above every number and every name that is in the way, from the lowest up.
-      for (const other of [...numbers, ...placed].sort((a, b) => b.y - a.y))
-        if (meet({ ...box, y: bottom - box.h / 2 }, other)) bottom = other.y - other.h / 2;
-      box.y = bottom - box.h / 2;
+      const box = above(x, { w: name.w + 16, h: name.h + 4 }, ridge, [...numbers, ...placed]);
       const cost =
         Math.hypot(Math.max(0, Math.abs(x - ax) - name.w / 2), Math.max(0, Math.abs(box.y - ay) - name.h / 2)) +
         (meet(box, object) ? 1e4 : 0);

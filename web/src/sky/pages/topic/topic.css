@@ -133,10 +133,12 @@
     opacity: 0;
   }
   #bukit .nama-l.luar {
-    color: color-mix(in srgb, var(--w-l) 62%, #fff);
+    color: color-mix(in srgb, var(--w-l) 38%, #fff);
     text-shadow:
       0 0 16px rgb(4 20 68/0.72),
-      0 0 5px rgb(4 20 68/0.66);
+      0 0 8px rgb(4 20 68/0.7),
+      0 0 4px rgb(4 20 68/0.8),
+      0 1px 2px rgb(4 20 68/0.7);
   }
   .lp-kaki {
     display: flex;
@@ -168,10 +170,11 @@
     line-height: 1.15;
     text-align: center;
     font-weight: var(--wk);
-    color: #06205a;
     text-shadow:
-      0 0 5px rgb(196 226 255/0.95),
-      0 0 10px rgb(196 226 255/0.8);
+      0 0 16px rgb(4 20 68/0.72),
+      0 0 8px rgb(4 20 68/0.7),
+      0 0 4px rgb(4 20 68/0.8),
+      0 1px 2px rgb(4 20 68/0.7);
     opacity: 0;
     transition: opacity 0.25s;
   }

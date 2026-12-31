@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { curve, placeNames } from "./names";
+import { curve, placeNames, placeNote } from "./names";
 
 type Point = [number, number];
 type Box = { x: number; y: number; w: number; h: number };
@@ -22,15 +22,28 @@ function hill(layers: number[][], hatched: number, phone: boolean) {
   const numbers = total.map((n, k) => ({ x: X(k), y: floor - n * scale - 15, w: String(n).length * 11, h: 20 }));
   const object = { x: X(top), y: floor - total[top] * scale - 27 - size / 2, w: size * 0.8, h: size };
   const until = (w * (7 - hatched)) / 7;
-  const places: { inside: boolean; x: number; y: number }[] = placeNames({ w, floor, tops, names, numbers, object, until });
-  return { w, floor, tops, names, numbers, object, until, places, total };
+  // "masih bisa / bertambah" on a phone, in one line on a wide screen.
+  const words = phone ? { w: 72, h: 30 } : { w: 150, h: 18 };
+  const note: Box | null = hatched ? placeNote({ w, top: tops.at(-1), note: words, numbers, object, from: until }) : null;
+  const taken = note ? [...numbers, note] : numbers;
+  const places: { inside: boolean; x: number; y: number }[] = placeNames({ w, floor, tops, names, numbers: taken, object, until });
+  return { w, floor, tops, names, numbers: taken, object, until, places, note, top };
 }
 
 function check(layers: number[][], hatched: number, phone: boolean) {
-  const { w, floor, tops, names, numbers, object, until, places } = hill(layers, hatched, phone);
+  const { w, floor, tops, names, numbers, object, until, places, note, top } = hill(layers, hatched, phone);
   const said = JSON.stringify({ layers, hatched, phone });
   const edges = tops.map(curve);
   const boxes = places.map(({ x, y }, i) => ({ x, y, ...names[i] }));
+  // The words about the hatched days are left out only when the object itself stands there.
+  if (hatched && top < 7 - hatched) expect(note, said).not.toBeNull();
+  if (note) {
+    expect(note.x - note.w / 2, said).toBeGreaterThanOrEqual(until);
+    expect(note.x + note.w / 2, said).toBeLessThanOrEqual(w);
+    for (const j of Array(30).keys()) expect(note.y + note.h / 2, said).toBeLessThan(edges.at(-1)!(note.x - note.w / 2 + (note.w * j) / 29));
+    for (const other of numbers) expect(other === note || apart(note, other), said).toBe(true);
+    expect(apart(note, object), said).toBe(true);
+  }
   places.forEach(({ inside }, i) => {
     const box = boxes[i];
     const xs = Array.from({ length: 30 }, (_, j) => box.x - box.w / 2 + (box.w * j) / 29);

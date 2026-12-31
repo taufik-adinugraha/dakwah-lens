@@ -3,7 +3,7 @@
  * `W.data`: see View.tsx. */
 import { grafik as graphs } from "@/sky/engine/grafik";
 
-import { placeNames } from "./names";
+import { placeNames, placeNote } from "./names";
 
 export function start(W) {
   graphs(W);
@@ -181,19 +181,40 @@ export function start(W) {
     });
     /* the name of a layer: inside it where the whole of it fits, or beside it on the sky (names.js). One layer alone
        needs none: the switch says which it is. */
-    const bernama = pil < 0 && LP.length > 1 && hari < 0;
+    const bernama = pil < 0 && LP.length > 1 && hari < 0,
+      kotak = benda.offsetWidth,
+      object = { x: X(p), y: d - tinggi(p) - 27 - kotak / 2, w: kotak * 0.8, h: kotak },
+      batas = (w * (N - SMT)) / N;
+    if (SMT && hari < 0) {
+      belum.style.width = (w - batas) * 0.94 + "px";
+      const huruf = D.createRange();
+      huruf.selectNodeContents(belum);
+      belum.style.width = Math.ceil(huruf.getBoundingClientRect().width) + 1 + "px";
+      const note = placeNote({
+        w,
+        top: ujung(R.days.map((_, k) => d - tinggi(k))),
+        note: { w: belum.offsetWidth, h: belum.offsetHeight },
+        numbers: angka,
+        object,
+        from: batas,
+      });
+      if (note) {
+        pd(belum, note.x, note.y);
+        angka.push(note);
+      }
+      belum.style.opacity = note && siap ? 1 : 0;
+    } else belum.style.opacity = 0;
     if (bernama) {
       let bawah = R.days.map(() => d);
-      const kotak = benda.offsetWidth,
-        tempat = placeNames({
-          w,
-          floor: d,
-          tops: LP.map((_, i) => ujung((bawah = naik(bawah, i, 1)))),
-          names: nama.map((e) => ({ w: e.offsetWidth, h: e.offsetHeight })),
-          numbers: angka,
-          object: { x: X(p), y: d - tinggi(p) - 27 - kotak / 2, w: kotak * 0.8, h: kotak },
-          until: (w * (N - SMT)) / N,
-        });
+      const tempat = placeNames({
+        w,
+        floor: d,
+        tops: LP.map((_, i) => ujung((bawah = naik(bawah, i, 1)))),
+        names: nama.map((e) => ({ w: e.offsetWidth, h: e.offsetHeight })),
+        numbers: angka,
+        object,
+        until: batas,
+      });
       nama.forEach((e, i) => {
         e.classList.toggle("luar", !tempat[i].inside);
         pd(e, tempat[i].x, tempat[i].y);
@@ -209,12 +230,6 @@ export function start(W) {
         pd(di[i], X(hari), d - di0(i, hari) - (v * s) / 2);
       }
     });
-    if (SMT) {
-      const lantai = Math.min(...R.days.slice(-SMT).map((_, j) => tinggi(N - SMT + j)));
-      belum.style.width = (w / N) * SMT * 0.94 + "px";
-      pd(belum, (w * (N - SMT / 2)) / N - 4, d - lantai / 2 + 1);
-      belum.style.opacity = siap && hari < 0 && lantai > 34 && p < N - SMT ? 1 : 0;
-    }
     [...kaki.children].forEach((e, k) => e.classList.toggle("kini", k === hari));
   }
   function duduk() {
