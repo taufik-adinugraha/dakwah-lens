@@ -203,8 +203,10 @@ export function start(W) {
   /* ---------- where they stand: slot 0 in front, 1 to 4 small ---------- */
   function measure() {
     const w = S.W,
-      H = sec.offsetHeight,
-      hp = w < 760,
+      H = sec.offsetHeight;
+    // The page is already being left (signing out goes on without loading a new page): nothing to measure.
+    if (!H) return;
+    const hp = w < 760,
       m = S.posisi($(".atas .nama")).x || 24;
     let r;
     if (hp) {
