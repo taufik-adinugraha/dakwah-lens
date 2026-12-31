@@ -183,8 +183,13 @@ export async function search({ person, step, phone }, { slug }) {
         continue;
       }
       await find(page, "#bukit svg", { timeout: 20_000 });
-      await page.waitForFunction(() => document.querySelectorAll("#bukit .nama-l").length < 2 || document.querySelector('#bukit .nama-l[style*="opacity: 1"]'), { timeout: 5_000 }).catch(() => {});
-      await pause(300);
+      if ((await page.$$("#bukit .nama-l")).length < 2) {
+        note(`${theme.split("/").pop()}: one source, no names`);
+        continue;
+      }
+      await page
+        .waitForFunction(() => [...document.querySelectorAll("#bukit .nama-l")].every((e) => getComputedStyle(e).opacity > 0.9), { timeout: 25_000, polling: 200 })
+        .catch(() => wrong.push(`${theme}: the names never came`));
       const seen = await page.evaluate(() => {
         const layers = [...document.querySelectorAll("#bukit .lp path:not(.lp-licin)")];
         const box = (e) => e.getBoundingClientRect();
@@ -205,10 +210,10 @@ export async function search({ person, step, phone }, { slug }) {
             return { name: e.textContent, out, good: good && r.left >= 0 && r.right <= innerWidth };
           });
       });
-      note(`${theme.split("/").pop()}: ${seen.map((n) => `${n.name} ${n.out ? "beside" : "inside"}`).join(", ") || "one source, no names"}`);
+      note(`${theme.split("/").pop()}: ${seen.map((n) => `${n.name} ${n.out ? "beside" : "inside"}`).join(", ")}`);
       for (const n of seen) if (!n.good) wrong.push(`${theme}: ${n.name}`);
     }
-    must(!wrong.length, `half in its layer, or over something: ${wrong.join(", ")}`);
+    must(!wrong.length, `can't be read: ${wrong.join(", ")}`);
   });
 
   /* ---------- 8: menu, bar, foot, and every link ---------- */
