@@ -70,6 +70,15 @@ const MADINAH = { id: "madinah", name: "Madinah" };
 
 export const CURATED: MediaVideo[] = [
   {
+    youtubeId: "MmVI5xcTPMM",
+    title: "Ribuan Orang Datang ke Pesta Membawa Sapu",
+    blurb:
+      "Di malam tahun baru, ribuan orang datang ke pesta membawa sapu. Begitu pestanya selesai, jalanannya jadi urusan mereka. Siapa yang tahu nama penyapunya?",
+    series: "kabar",
+    published: "2026-12-31T23:42:59+00:00",
+    shape: "vertical",
+  },
+  {
     youtubeId: "5sKV6YYKRcU",
     title: "Bukan Otak yang Memulai Detak Jantungmu",
     blurb:
