@@ -1,18 +1,32 @@
+import { Fragment } from "react";
 import { useLocale, useTranslations } from "next-intl";
 
 import { ATLAS_URL } from "@/lib/atlas";
 import type { MediaVideo } from "@/lib/media-videos";
 import { nextVideos } from "@/lib/next-video";
+import { SITE_URL } from "@/lib/seo";
 import { uploadDay, videoPath, watchUrl } from "@/lib/video";
+import type { VideoText } from "@/lib/video-texts";
 import { address } from "@/sky/address";
 import { Cover, CoverPicture } from "@/sky/Cover";
 import { filmOf } from "@/sky/films";
+import { arrange } from "@/sky/reading/arrange";
+import {
+  ReadingMarks,
+  Sheet,
+  SheetEnd,
+  Sizes,
+  useReadingNames,
+  useReadingWords,
+  type ReadingData,
+} from "@/sky/reading/ReadingParts";
+import { ReadingText } from "@/sky/reading/ReadingText";
 import { SkyLink } from "@/sky/SkyLink";
 
+import "@/sky/reading/baca.css";
+import "./video.css";
 import { journey, sourceParts } from "./data";
 import { VideoScript } from "./VideoScript";
-
-import "./video.css";
 
 /** The four pictures on the line: the drawing of each (engine/ikon.js). */
 const TOOLS = { all: "dinding", about: "kisah", share: "bagi", watched: "centang" } as const;
@@ -20,15 +34,27 @@ const NEXT = 3;
 
 /**
  * One video: its cover alone in the sky. Pressed, the lights go out and the cover becomes the screen; nothing but the cover
- * comes from YouTube before that. What it is about stands on the back of the cover. Below: where on the Earth it happened,
- * and the next ones. Without scripts the page says all of it as text, and the video is a link to YouTube.
+ * comes from YouTube before that. What it is about stands on the back of the cover. Below, on the quiet sheet of the reading
+ * pages, all that is said in it, with the Arabic and the sources; then where on the Earth it happened, and the next ones.
+ * Without scripts the page says all of it as text, and the video is a link to YouTube.
  */
-export function VideoView({ video, videos }: { video: MediaVideo; videos: MediaVideo[] }) {
+export function VideoView({
+  video,
+  videos,
+  text,
+}: {
+  video: MediaVideo;
+  videos: MediaVideo[];
+  text: VideoText | null;
+}) {
   const t = useTranslations("MediaVideo");
   const locale = useLocale();
   const way = journey(video);
   const wide = video.shape === "wide";
   const nf = new Intl.NumberFormat(locale);
+  const names = useReadingNames();
+  const readingWords = useReadingWords();
+  const series = video.about ?? t(`series_${video.series}`);
   const next = nextVideos(videos, {}, { current: video.youtubeId }).slice(0, NEXT);
   const words = {
     play: t("play"),
@@ -40,6 +66,13 @@ export function VideoView({ video, videos }: { video: MediaVideo; videos: MediaV
     copy_failed: t("copy_failed"),
     go_on: t("continue"),
     next: t("next_title"),
+  };
+  const reading: ReadingData | null = text && {
+    ref: videoPath(video.youtubeId).slice(1),
+    url: `${SITE_URL}${address(videoPath(video.youtubeId), locale)}`,
+    title: video.title,
+    saved: { name: video.title, payload: { section: t("heading"), theme: series, text: video.blurb } },
+    words: readingWords,
   };
   return (
     <>
@@ -82,7 +115,7 @@ export function VideoView({ video, videos }: { video: MediaVideo; videos: MediaV
             </button>
             <div className="belakang" id="belakang">
               <p className="asal">
-                {video.about ?? t(`series_${video.series}`)} <br />
+                {series} <br />
                 {uploadDay(video.published, locale)}
               </p>
               {video.blurb && (
@@ -90,17 +123,11 @@ export function VideoView({ video, videos }: { video: MediaVideo; videos: MediaV
                   {video.blurb}
                 </p>
               )}
-              {video.sources && (
-                <p className="sumber" lang="id">
-                  {sourceParts(video.sources).map(({ text, kitab }, i) =>
-                    kitab ? (
-                      <SkyLink key={i} href={`/kitab?q=${encodeURIComponent(kitab)}`} rel="nofollow">
-                        {text}
-                      </SkyLink>
-                    ) : (
-                      text
-                    ),
-                  )}
+              {text && (
+                <p>
+                  <a className="ke-teks" href="#teks">
+                    {t("read")}
+                  </a>
                 </p>
               )}
               {video.place && !way && (
@@ -145,6 +172,52 @@ export function VideoView({ video, videos }: { video: MediaVideo; videos: MediaV
         <p className="sr" id="kabar" role="status" />
       </section>
 
+      {text && (
+        <Sheet
+          contents={[]}
+          end={
+            <SheetEnd>
+              {t("ai_note")} {video.topics?.includes("tubuh") && t("health_note")}
+            </SheetEnd>
+          }
+        >
+          <header className="kepala-t" id="teks" lang="id">
+            {/* On paper, where the cover is gone. */}
+            <p className="cetak">dakwah-lens.id</p>
+            <h2 className="gelar">
+              <span className="sr">{t("full_text")}: </span>
+              {video.title}
+            </h2>
+            <Sizes />
+          </header>
+          <div lang="id">
+            <ReadingText reading={arrange(text.text, "kisah", names)} names={names} name={video.title} />
+            {text.sources.length > 0 && (
+              <section className="naskah pisah pisah-3 sumber-t" aria-label={t("sources")}>
+                {text.sources.map(({ name, lines }) => (
+                  <Fragment key={name}>
+                    <h3>{name}</h3>
+                    <ul>
+                      {lines.map((line, i) => (
+                        <li key={i}>
+                          {typeof line === "string" ? (
+                            <Sources>{line}</Sources>
+                          ) : (
+                            <a href={line.url} target="_blank" rel="noopener nofollow">
+                              {line.text}
+                            </a>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </Fragment>
+                ))}
+              </section>
+            )}
+          </div>
+        </Sheet>
+      )}
+
       {way && (
         <section className="tempat-film" id="di-bumi" aria-labelledby="h-kota">
           <div className="bola" id="bumi" />
@@ -182,8 +255,10 @@ export function VideoView({ video, videos }: { video: MediaVideo; videos: MediaV
         </p>
       </section>
       <div className="celah darat-lagi" aria-hidden="true" />
+      {text && <ReadingMarks />}
       <VideoScript
         data={{
+          reading,
           id: video.youtubeId,
           films: videos.map(filmOf),
           paths: address(videoPath(""), locale),
@@ -201,3 +276,15 @@ export function VideoView({ video, videos }: { video: MediaVideo; videos: MediaV
     </>
   );
 }
+
+/** A line of sources: each verse and hadith our kitab library can open leads there. */
+const Sources = ({ children }: { children: string }) =>
+  sourceParts(children).map(({ text, kitab }, i) =>
+    kitab ? (
+      <SkyLink key={i} href={`/kitab?q=${encodeURIComponent(kitab)}`} rel="nofollow">
+        {text}
+      </SkyLink>
+    ) : (
+      text
+    ),
+  );

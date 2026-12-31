@@ -1,6 +1,7 @@
 /* One video: the cover alone in the sky, with four pictures on one line. Pressed, the lights go out and it becomes the
  * screen; at the end the next one stands in its place. The player tells where it is (lib/player-messages.ts) and that is
- * kept in this browser only. Below, the Earth turns to the place of the story and a light travels there. */
+ * kept in this browser only. Below, all that is said in it on the sheet of the reading pages (reading/baca.js), and the
+ * Earth, which turns to the place of the story while a light travels there. */
 import { backCloses } from "@/lib/back-closes";
 import { halfWatched, nextVideos } from "@/lib/next-video";
 import {
@@ -21,6 +22,7 @@ import { clock, marked, resumeAt, unmarked, videoRecord, watchedTo } from "@/lib
 import { bumi } from "@/sky/engine/bumi";
 import { ikon } from "@/sky/engine/ikon";
 import { showWatched } from "@/sky/films";
+import { baca } from "@/sky/reading/baca";
 
 /** How far apart two saves are while the video plays, in seconds of the video. */
 const SAVE_EVERY = 5;
@@ -41,6 +43,7 @@ export function start(W) {
     wide = film.shape === "wide",
     ratio = wide ? 16 / 9 : 5 / 9, // width by height of the cover, and of the screen
     screen_ = wide ? 16 / 9 : 9 / 16;
+  if (W.data.reading) baca(W);
   ikon(W);
   W.Ruang.tinta($$(".alat-film span"));
   W.Ruang.pasang({
@@ -124,7 +127,7 @@ export function start(W) {
   });
 
   /* ---------- the screen: the lights go out, the cover becomes the screen, and only now YouTube's player is loaded ---------- */
-  const behind = $$(".atas, .kaki-lapang, .alat-film, .tempat-film, .berikut, .badan");
+  const behind = $$(".atas, .kaki-lapang, .alat-film, .bacaan, .tempat-film, .berikut, .badan");
   let later = 0,
     quiet = () => {}; // stops listening to the player, and saves
   function play(from) {

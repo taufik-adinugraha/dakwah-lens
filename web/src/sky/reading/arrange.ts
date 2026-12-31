@@ -110,7 +110,9 @@ const bare = (text: string) =>
 export function citation(text: string): string | null {
   const t = bare(text);
   if (t.length > 170 || /["“”«»]/.test(t)) return null;
-  return /^(?:Q\.?\s?S\.?\s|Al-Qur['’]?an\b)/.test(t) || CITATION.test(t) || parseReference(t) ? t : null;
+  return /^(?:Q\.?\s?S\.?\s|Al-Qur['’]?an\b|Ibnu Jama['’]ah, )/.test(t) || CITATION.test(t) || parseReference(t)
+    ? t
+    : null;
 }
 const isVerse = (cite: string) =>
   /^(?:Q\.?\s?S\.?\s|Al-Qur['’]?an\b)/.test(cite) || parseReference(cite)?.corpus === "quran";

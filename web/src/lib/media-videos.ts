@@ -22,9 +22,9 @@
  *
  * The feed holds a channel's latest 15 uploads, so a video that is not in
  * CURATED leaves the site when 15 newer ones are up: add each new video here
- * within about two weeks, with `sources` word for word as its pinned comment
- * names them (without the link to this site). Older curated videos are listed
- * after the feed.
+ * within about two weeks, and what is said in it, with its sources, to
+ * video-texts.json (lib/video-texts.ts). Older curated videos are listed after
+ * the feed.
  * While the feed holds fewer than 15 it is the whole channel, and a curated
  * video missing from it was taken down and is not shown.
  *
@@ -36,8 +36,8 @@ import { type Series, type VideoCard, YOUTUBE_ID } from "@/lib/video";
 export type MediaVideo = VideoCard & {
   /** One or two sentences: what the video explains. */
   blurb: string;
-  /** The sources, word for word as in the comment pinned under the video. */
-  sources?: string;
+  /** What the video's page on YouTube says of it, for one CURATED does not describe (lib/video-texts.ts). */
+  description?: string;
 };
 
 /** The Dakwah-Lens channel, youtube.com/@dakwahlens. */
@@ -70,6 +70,57 @@ const MADINAH = { id: "madinah", name: "Madinah" };
 
 export const CURATED: MediaVideo[] = [
   {
+    youtubeId: "5sKV6YYKRcU",
+    title: "Bukan Otak yang Memulai Detak Jantungmu",
+    blurb:
+      "Jantungmu menyalakan detaknya sendiri, dari sekelompok sel kecil di serambi kanan. Sel-sel itu memercikkan listrik, yang menyebar dari atas ke bawah.",
+    series: "nikmat",
+    published: "2026-12-30T22:46:38+00:00",
+    topics: ["tubuh"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "OHUJG2CH2Yc",
+    title: "Unta yang Memilih Tempat Masjid",
+    blurb:
+      "Unta Rasulullah ﷺ berlutut di lahan milik dua anak yatim, dan di situlah Masjid Nabawi dibangun. Benarkah unta itu yang memilih tempatnya? Dan tanah anak yatim itu, diberikan, atau dibeli?",
+    series: "sirah",
+    published: "2026-12-30T01:46:12+00:00",
+    place: MADINAH,
+    topics: ["hijrah", "masjid"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "YD8Al1i8h0M",
+    title: "Pegunungan Tinggi Punya Akar yang Lebih Dalam dari Puncaknya",
+    blurb:
+      "Pegunungan tinggi punya akar, yang jauh lebih dalam daripada tinggi puncaknya. Kok bisa? Dan kenapa Indonesia punya begitu banyak gunung api?",
+    series: "tahukah",
+    published: "2026-12-28T22:31:02+00:00",
+    topics: ["bumi"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "Q8yAZcLrMw8",
+    title: "Mencium Hajar Aswad, 100 Riyal?",
+    blurb:
+      "Mau mencium Hajar Aswad, kok ada calo? Tarifnya sampai 100 riyal. Videonya viral akhir Desember 2026, dan pria di video itu, yang diduga calo, sudah ditangkap petugas keamanan Arab Saudi.",
+    series: "kabar",
+    published: "2026-12-27T22:43:41+00:00",
+    place: MAKKAH,
+    topics: ["kabah"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "p1grif4xLwk",
+    title: "Tiap Pekan, Ada Dua Hari Pintu Surga Dibuka",
+    blurb:
+      "Senin, yang sering kita anggap awal pekan, namanya dari angka dua. Selasa tiga, Rabu empat, Kamis lima. Lalu, hari apa yang pertama? Dan dari mana pekan tujuh hari?",
+    series: "tahukah",
+    published: "2026-12-26T22:29:41+00:00",
+    shape: "vertical",
+  },
+  {
     youtubeId: "IdojE6VOaMk",
     title: "Para Paman Nabi: Bisakah Nabi Memberi Hidayah?",
     blurb:
@@ -85,8 +136,6 @@ export const CURATED: MediaVideo[] = [
     title: "Hajar Aswad Pernah Hilang Hampir 22 Tahun",
     blurb:
       "Dari 317 sampai 339 Hijriah, Hajar Aswad tidak ada di Ka'bah. Siapa yang mengambilnya, dan bagaimana batu itu bisa kembali?",
-    sources:
-      "Sumber: Ibnu Katsir, al-Bidayah wan-Nihayah (tahun 317 dan 339 H); Sirah Ibnu Hisyam (riwayat Ibnu Ishaq); HR. al-Bukhari no. 1612-1613; Saudipedia. Dalil: QS. Ali 'Imran: 31; HR. Muslim no. 1270. Peta: NASA Blue Marble, NOAA ETOPO. Model unta: Poly by Google (poly.pizza), CC BY 3.0.",
     series: "tahukah",
     published: "2026-12-24T22:31:13+00:00",
     place: { id: "ahsa", name: "al-Ahsa" },
@@ -117,8 +166,6 @@ export const CURATED: MediaVideo[] = [
     title: "Madinah Dulu Bernama Yatsrib: Kenapa Diganti?",
     blurb:
       "Nama Yatsrib sudah tercatat lebih dari 1.000 tahun sebelum hijrah, dan di Al-Qur'an hanya muncul sekali. Dari mana nama itu, dan kenapa diganti menjadi Madinah?",
-    sources:
-      "Rujukan: HR. Muslim no. 1382; QS. Al-Ahzab: 13 (Tafsir Ibnu Katsir); QS. Al-Hujurat: 11; Imam an-Nawawi, Syarh Shahih Muslim; prasasti Nabonidus (Iatribu). Peta: NASA Blue Marble.",
     series: "sirah",
     published: "2026-12-21T22:34:35+00:00",
     place: MADINAH,
@@ -130,8 +177,6 @@ export const CURATED: MediaVideo[] = [
     title: "Harta Viking di Swedia Bertuliskan Nama Allah",
     blurb:
       "Di sebuah ladang di Pulau Gotland terkubur sekitar 14.000 keping koin, hampir semuanya dirham, uang perak dari negeri Muslim. Siapa yang membawanya ke Swedia, dan mengapa ditinggalkan?",
-    sources:
-      "Sumber: Museum Sejarah Swedia (Historiska museet), Universitas Oxford, IJMES, majalah Archaeology. Foto koin: American Numismatic Society (contoh sejenis, bukan dari harta itu). Dalil: QS. An-Nur: 37, HR. Muslim no. 2959.",
     series: "tahukah",
     published: "2026-12-20T22:44:13+00:00",
     place: { id: "gotland", name: "Gotland" },
@@ -152,8 +197,6 @@ export const CURATED: MediaVideo[] = [
     title: "Hatimu Bisa Tumbuh Lagi, Walau Lebih dari Separuhnya Diangkat",
     blurb:
       "Pada pendonor yang memberikan lebih dari separuh hatinya, sisanya membesar hampir dua kali lipat dalam sekitar 10 hari. Karena itu, satu hati bisa dibagi untuk dua orang.",
-    sources:
-      "Sumber: NHS Organ Donation, Nadalin dkk. 2004, Michalopoulos 2007, NIDDK (NIH), OpenStax Anatomy & Physiology, MedlinePlus (NIH), García Martínez & Bendjelid 2018, Kemenkes, Lalisang dkk. 2023. Dalil: QS. Ar-Rahman: 13.",
     series: "nikmat",
     published: "2026-12-18T22:39:33+00:00",
     topics: ["tubuh"],
@@ -175,8 +218,6 @@ export const CURATED: MediaVideo[] = [
     title: "Gajah yang Menolak Masuk Makkah",
     blurb:
       "Gajah yang dibawa untuk merobohkan Ka'bah justru berlutut, dan tak mau melangkah ke Makkah. Kisah Abrahah, Abdul Muthalib, dan burung-burung dalam surah Al-Fil.",
-    sources:
-      "Sumber: Sirah Ibnu Hisyam (riwayat Ibnu Ishaq); Tafsir Ibnu Katsir (surah Al-Fil). Dalil: QS. Al-Fil: 1-5. Peta: NASA Blue Marble, NOAA ETOPO. Model gajah: elkiotbear (poly.pizza), CC BY 3.0.",
     series: "sirah",
     published: "2026-12-16T22:02:08+00:00",
     place: MAKKAH,
@@ -258,8 +299,6 @@ export const CURATED: MediaVideo[] = [
     title: "3 Hari Tanpa Tahu-Tempe di Jakarta? Kenapa Kedelai Makin Mahal",
     blurb:
       "Para pelaku usaha tahu dan tempe di Jakarta berencana mogok produksi 14-16 Desember 2026. Kenapa kedelai makin mahal, dan apa yang bisa kita lakukan sebagai pembeli dan penjual?",
-    sources:
-      "Sumber: CNBC Indonesia, Kompas.com, detikFinance, detikJabar, Tribun Kaltim, Tribunnews, Banjarmasin Post, Wartakotalive. Dalil: HR. Muslim no. 1532, HR. Muslim no. 1605, QS. Al-Ma'idah: 2.",
     series: "kabar",
     published: "2026-12-08T16:30:58-08:00",
     topics: ["dagang"],
@@ -270,8 +309,6 @@ export const CURATED: MediaVideo[] = [
     title: "Hijrah Pertama Bukan ke Madinah: Kenapa ke Habasyah?",
     blurb:
       "Hijrah pertama umat Islam menyeberangi Laut Merah ke Habasyah, negeri seorang raja Nasrani. Kenapa ke sana, dan bacaan apa yang membuat sang raja menangis?",
-    sources:
-      "Sumber: HR. Muslim no. 951, 952, 2502–2503, HR. al-Bukhari no. 3872, 3877, 3905, QS. An-Nahl: 41, Tafsir Ibnu Katsir, Sirah Ibnu Hisyam, al-Bidayah wan-Nihayah. Kisah utusan Quraisy dan jumlah rombongan menurut riwayat sirah.",
     series: "sirah",
     published: "2026-12-07T13:05:02-08:00",
     place: { id: "habasyah", name: "Habasyah" },
@@ -283,8 +320,6 @@ export const CURATED: MediaVideo[] = [
     title: "Otakmu Cuma 2% Berat Badan, Tapi Pakai Seperlima Oksigen Tubuhmu",
     blurb:
       "Kita bernapas lebih dari 17.000 kali sehari, bahkan saat tidur, tanpa pernah menghitungnya. Bagaimana oksigen diantar sampai ke otak, dan dari mana asalnya?",
-    sources:
-      "Sumber: NIH, NASA, American Lung Association, jurnal PNAS & PLoS Biology. Dalil: QS. Ar-Rahman: 13.",
     series: "nikmat",
     published: "2026-12-06T23:07:35-08:00",
     topics: ["tubuh"],
@@ -295,8 +330,6 @@ export const CURATED: MediaVideo[] = [
     title: "Benarkah Kerusuhan Papua Dipicu Satu Kabar Bohong? Periksa Dulu, Baru Teruskan",
     blurb:
       "Polisi menduga kerusuhan di sejumlah daerah di Papua dipicu kabar bohong tentang 18 mahasiswa. Kenapa kabar bohong begitu mudah menyebar, dan apa yang perlu ditanyakan sebelum meneruskannya?",
-    sources:
-      "Angka per 4 Desember. Sumber: CNN Indonesia, Detik, Tribunnews. Dalil: QS. Al-Hujurat: 6, QS. Al-Ma'idah: 32, HR. Muslim (Muqaddimah).",
     series: "kabar",
     published: "2026-12-05T16:06:31-08:00",
     shape: "vertical",
@@ -306,8 +339,6 @@ export const CURATED: MediaVideo[] = [
     title: "Ke Mana Rasulullah ﷺ Setiap Sabtu?",
     blurb:
       "Setiap Sabtu, ada satu tempat yang didatangi Rasulullah ﷺ. Di mana tempatnya, dan kenapa harinya disebut Sabtu?",
-    sources:
-      "Sumber: HR. al-Bukhari no. 1193, HR. Muslim no. 783 & 1399, QS. An-Naba': 9, Tafsir Ibnu Katsir, Sirah Ibnu Hisyam.",
     series: "tahukah",
     published: "2026-12-04T14:50:07-08:00",
     place: MADINAH,
@@ -319,8 +350,6 @@ export const CURATED: MediaVideo[] = [
     title: "Batang Kurma yang Menangis di Masjid Nabawi",
     blurb:
       "Saat Rasulullah ﷺ naik ke mimbar yang baru, batang kurma di dekat tempat beliau biasa berkhutbah terdengar menangis seperti anak kecil. Kenapa kayu itu menangis?",
-    sources:
-      "Sumber: HR. al-Bukhari no. 918, 2095, 3583-3585, HR. Muslim no. 850, QS. Al-Isra': 44, Ibnu Katsir.",
     series: "tahukah",
     published: "2026-12-03T02:33:03-08:00",
     place: MADINAH,
@@ -332,8 +361,6 @@ export const CURATED: MediaVideo[] = [
     title: "Emas di Ujung Nyawa: Tragedi Tambang Ilegal Pongkor",
     blurb:
       "Pada 23 November 2026, 27 penambang terjebak di dua lubang tambang emas ilegal di Pongkor, Bogor, saat sungai meluap. Apa yang membuat mereka mau turun ke sana, dan kenapa lubang terus digali?",
-    sources:
-      "Angka per 30 November. Sumber: CNN Indonesia, Detik, Antara, RRI, dll. Dalil: QS. An-Nisa: 29, QS. Hud: 6, HR. Muslim no. 2699.",
     series: "kabar",
     published: "2026-12-01T18:31:07-08:00",
     shape: "vertical",
@@ -343,8 +370,6 @@ export const CURATED: MediaVideo[] = [
     title: "Menonton, atau Menolong? Saat Bullying di Depan Kita",
     blurb:
       "Seorang siswi di Kota Malang meninggal dunia pada 25 November 2026, setelah diduga dianiaya. Apa yang bisa kita lakukan saat melihat bullying di depan mata, terutama bila tak berdaya menghentikannya?",
-    sources:
-      "Sumber: CNN Indonesia, Detik, Kumparan, Tribunnews, dll. Dalil: QS. Al-Hujurat: 11, QS. Al-Ma'idah: 8, HR. Muslim no. 49 & 2584.",
     series: "kabar",
     published: "2026-12-01T18:16:06-08:00",
     topics: ["anak"],
@@ -355,8 +380,6 @@ export const CURATED: MediaVideo[] = [
     title: "Hari Guru: Seumur Hidup, Bukan Setahun Sekali",
     blurb:
       "Seorang guru honorer madrasah di Sukabumi diberitakan berjalan kaki sekitar 12 km setiap hari untuk mengajar. Apa yang membuat para guru bertahan, dan bagaimana kita memuliakan mereka?",
-    sources:
-      "Sumber: detikJabar, Tribun Jabar, Tribun Medan. Dalil: QS. Al-Mujadilah: 11, HR. Muslim no. 1631, Ibnu Jama'ah (Tadzkiratus Sami').",
     series: "kabar",
     published: "2026-12-01T17:48:28-08:00",
     topics: ["anak"],
@@ -367,8 +390,6 @@ export const CURATED: MediaVideo[] = [
     title: "Partikel Plastik Ditemukan di Darah Manusia",
     blurb:
       "Partikel plastik sudah ditemukan di darah 17 dari 22 orang sehat. Dari mana datangnya, kenapa kresek daur ulang tidak untuk membungkus makanan siap santap, dan amal kecil yang Allah syukuri.",
-    sources:
-      "Sumber: NOAA, BPOM, jurnal Environment International & ES&T. Dalil: QS. Ar-Rum: 41, QS. Al-Baqarah: 168, HR. Muslim no. 35 & 1914.",
     series: "kabar",
     published: "2026-11-30T18:30:04-08:00",
     topics: ["alam"],
@@ -379,8 +400,6 @@ export const CURATED: MediaVideo[] = [
     title: "Kenapa Kiblat Pernah Menghadap Baitul Maqdis?",
     blurb:
       "Setelah hijrah, selama 16 bulan Nabi ﷺ dan para sahabat salat menghadap Baitul Maqdis. Kenapa kiblat sempat ke sana, bagaimana para sahabat berputar di tengah salat, dan pelajaran tentang bersegera menjalankan perintah Allah.",
-    sources:
-      "Sumber: HR. Muslim no. 525 & 526, HR. al-Bukhari no. 40 & 399, QS. Al-Baqarah: 142-144, Tafsir Ibnu Katsir. Arah kiblat sebelum hijrah ada beda pendapat ulama.",
     series: "sirah",
     published: "2026-11-30T17:59:11-08:00",
     place: { id: "baitulmaqdis", name: "Baitul Maqdis" },
@@ -392,8 +411,6 @@ export const CURATED: MediaVideo[] = [
     title: "Seleksi CPNS: 1 dari 20 yang Lolos",
     blurb:
       "Seleksi CPNS 2026 diperkirakan diikuti sekitar 3 juta orang untuk sekitar 154 ribu formasi. Kenapa jalan pintas berbayar itu penipuan, dan kenapa takdir bukan alasan untuk tidak berusaha.",
-    sources:
-      "Sumber: BKN & Kementerian PANRB. Dalil: HR. Muslim no. 102, 2647, 2664.",
     series: "kabar",
     published: "2026-11-29T22:40:27-08:00",
     shape: "vertical",
@@ -403,8 +420,6 @@ export const CURATED: MediaVideo[] = [
     title: "Apa Itu Dakwah-Lens?",
     blurb:
       "Apa yang dibutuhkan umat pekan ini, dan apa dalilnya? Cara Dakwah-Lens membaca berita, memilahnya ke 14 tema, dan menerbitkan briefing setiap Kamis dengan 8 bahan siap pakai, dalilnya diambil dari kitab.",
-    sources:
-      "Data dari dakwah-lens.id per 26 November. Dalil: QS. An-Nahl: 125, HR. Muslim no. 1893.",
     series: "tentang",
     published: "2026-11-26T04:01:01-08:00",
     shape: "vertical",
@@ -414,8 +429,6 @@ export const CURATED: MediaVideo[] = [
     title: "Berapa Kata di Dalam Al-Qur'an?",
     blurb:
       "Al-Qur'an memuat lebih dari 77.000 kata, tapi kata dasarnya hanya 4.832, dan 60 kata yang paling sering muncul sudah mencakup separuhnya. Cara mulai memahaminya di Belajar, 10 kata sekali belajar.",
-    sources:
-      "Sumber: Quranic Arabic Corpus. Dalil: QS. Yusuf: 2, QS. Al-Qamar: 17, HR. Muslim no. 394.",
     series: "tahukah",
     published: "2026-11-26T03:31:34-08:00",
     shape: "vertical",
@@ -425,8 +438,6 @@ export const CURATED: MediaVideo[] = [
     title: "Kenapa Banjir Datang di Akhir Tahun?",
     blurb:
       "Banjir sudah datang, padahal puncak musim hujan secara umum baru Desember sampai Februari. Kenapa hujan datang di akhir tahun, kenapa arus yang tampak tenang bisa menyeret kita, dan doa Rasulullah ﷺ saat hujan membawa bahaya.",
-    sources:
-      "Sumber: BMKG, BNPB, Detik, Liputan6, dll. Dalil: QS. Ar-Rum: 48, HR. al-Bukhari no. 1014 & 1032, HR. Muslim no. 71, 898, 899.",
     series: "kabar",
     published: "2026-11-25T01:08:59-08:00",
     topics: ["banjir"],
@@ -437,8 +448,6 @@ export const CURATED: MediaVideo[] = [
     title: "Kenapa Badak Jawa Mau Dipindah?",
     blurb:
       "Badak Jawa tinggal kurang dari seratus ekor, semuanya di Ujung Kulon. Kenapa ada wacana memindahkan sebagian, kenapa banyak yang menolak, dan pesan Islam tentang menjaga satwa.",
-    sources:
-      "Sumber: CNN Indonesia, Republika, RRI, CNBC Indonesia, dll. Dalil: QS. Al-An'am: 38, QS. Al-A'raf: 56, HR. Muslim no. 2244 & 2245.",
     series: "kabar",
     published: "2026-11-25T01:00:24-08:00",
     topics: ["alam"],
@@ -511,6 +520,7 @@ export function fromFeed(e: FeedEntry): MediaVideo {
     youtubeId: e.youtubeId,
     title: bar > 0 ? e.title.slice(0, bar).trim() : e.title.replace(TITLE_PREFIX, ""),
     blurb: firstParagraph(e.description),
+    ...(e.description ? { description: e.description } : {}),
     series: series ?? "kabar",
     ...(label && !series ? { about: label } : {}),
     published: e.published,

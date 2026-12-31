@@ -1,5 +1,6 @@
 /* One video: its cover alone in the sky. Pressed, the lights go out and the cover becomes the screen. script.js works out the
-   places. Without scripts: the cover, the text and the links, one below the other (at the end). */
+   places. Below it all that is said, on the sheet of the reading pages (reading/baca.css). Without scripts: the cover, the text
+   and the links, one below the other (at the end). */
 @keyframes ayun-sampul {
   from {
     translate: 0 -6px;
@@ -172,7 +173,7 @@
     line-height: 1.42;
     text-wrap: pretty;
   }
-  .belakang :is(.sumber, .jaga) {
+  .belakang .jaga {
     font-size: 13.5px;
     line-height: 1.4;
     color: #d8ecdf;
@@ -180,9 +181,17 @@
   .belakang .jaga {
     margin-top: auto;
   }
-  .sumber a {
-    color: inherit;
-    text-underline-offset: 0.2em;
+  .ke-teks {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--h);
+    font-weight: var(--wk);
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.28em;
+  }
+  .ke-teks:hover {
+    text-decoration-thickness: 2.5px;
   }
   .yt {
     display: flex;
@@ -434,6 +443,73 @@
       display: none;
     }
   }
+  /* ---------- all that is said, on the sheet: it comes out of the sky and melts into it again ---------- */
+  .bacaan {
+    padding: 34px 0 72px;
+  }
+  .bacaan::before,
+  .bacaan::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: var(--kabut);
+    pointer-events: none;
+  }
+  .bacaan::before {
+    bottom: calc(100% - 1px);
+    background: linear-gradient(0deg, var(--jj));
+    -webkit-mask: linear-gradient(0deg, #000 62%, transparent);
+    mask: linear-gradient(0deg, #000 62%, transparent);
+  }
+  .bacaan::after {
+    top: calc(100% - 1px);
+    background: linear-gradient(180deg, var(--jj));
+    -webkit-mask: linear-gradient(180deg, #000 62%, transparent);
+    mask: linear-gradient(180deg, #000 62%, transparent);
+  }
+  .bacaan + section {
+    margin-top: var(--kabut);
+  }
+  .kepala-t {
+    margin-bottom: 22px;
+    scroll-margin-top: 96px;
+  }
+  .kepala-t .gelar {
+    padding: 0;
+    font-size: clamp(29px, 3vw, 43px);
+    line-height: 1.2;
+    color: var(--b-h);
+    text-align: left;
+  }
+  .kepala-t .dua-a {
+    margin-top: 4px;
+  }
+  /* the sources: smaller than the text, one on each line */
+  .sumber-t {
+    font-size: min(calc(var(--fs) * var(--besar) * 0.88), 6.4vw);
+    line-height: 1.6;
+  }
+  .sumber-t h3 {
+    font: var(--wj) 1.3em/1.3 var(--judul);
+    color: var(--xi);
+  }
+  .sumber-t ul + h3 {
+    margin-top: 1.5em;
+  }
+  .sumber-t h3 + ul {
+    margin-top: 0.5em;
+  }
+  .sumber-t ul li + li {
+    margin-top: 0.35em;
+  }
+  .sumber-t ul li::before {
+    background: var(--xl);
+  }
+  .sumber-t a {
+    color: var(--xi);
+  }
+
   /* the Earth turns to the place of the story, and a line runs there from the other city */
   .tempat-film {
     position: relative;
@@ -610,7 +686,7 @@
     .belakang .asal {
       font-size: 14px;
     }
-    .belakang :is(.sumber, .jaga) {
+    .belakang .jaga {
       font-size: 12.5px;
     }
     .belakang .uraian {
@@ -666,6 +742,22 @@
       transition: none;
     }
   }
+  /* on paper: the text alone */
+  @media print {
+    #awal,
+    .tempat-film,
+    .berikut,
+    .kepala-t .dua-a {
+      display: none !important;
+    }
+    .sumber-t {
+      break-inside: avoid;
+    }
+    .bacaan::before,
+    .bacaan::after {
+      content: none;
+    }
+  }
   .sampul .tombol {
     --sx: 32%;
     --sy: -16%;
@@ -679,7 +771,7 @@
     #awal {
       height: auto;
       min-height: 0;
-      padding: 110px var(--m) 0;
+      padding: 110px var(--m) calc(var(--kabut) + 26px); /* the light of the sheet below lies over the foot */
     }
     #judul {
       max-width: 22em;

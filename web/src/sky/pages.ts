@@ -54,7 +54,7 @@ const PAGES: readonly (readonly [RegExp, PageLook])[] = [
   [/^\/flyers\/public$/, page("flyers", "bahan", { ...marked, above: "/briefings" })],
   [/^\/media$/, page("media", "bahan", { ...marked, above: "/briefings" })],
   [/^\/media\/video$/, page("videos", "video", marked)],
-  [/^\/media\/video\/.+$/, page("video", "video", { ...marked, above: "/media/video" })],
+  [/^\/media\/video\/.+$/, page("video", "video", { ...marked, reading: "bawah", above: "/media/video" })],
   [/^\/kitab$/, page("kitab", "kitab", marked)],
   [/^\/doa$/, page("doa", "kitab", { ...marked, above: "/kitab" })],
   [/^\/doa\/.+$/, page("doa-topic", "kitab", { ...marked, reading: "1", above: "/doa" })],

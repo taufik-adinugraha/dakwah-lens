@@ -6,7 +6,6 @@
    "youtubeId": "ukdmzbrLGms",
    "title": "Seleksi CPNS: 1 dari 20 yang Lolos",
    "blurb": "",
-   "sources": "Sumber: BKN & Kementerian PANRB. Dalil: HR. Muslim no. 102, 2647, 2664.",
    "series": "kabar",
    "published": "2026-11-29T22:40:27-08:00",
    "shape": "wide"
@@ -20,6 +19,28 @@
     "published": "2026-11-29T22:40:27-08:00",
     "shape": "wide"
    }
-  ]
+  ],
+  "text": {
+   "text": "Tahukah kamu? Seleksi CPNS 2026 diperkirakan diikuti sekitar 3 juta orang, untuk sekitar 154 ribu formasi. Artinya, kira-kira hanya 1 dari 20 yang lolos.\n\nDi musim seperti ini, ada saja yang menawarkan jalan pintas: bayar sekian, dijamin lolos. Padahal, seluruh tahapan seleksinya tidak dipungut biaya. Menteri PANRB pun pernah menegaskan: tidak ada satu pun orang yang bisa membantu kelulusan. Daftar hanya lewat portal resmi SSCASN, dan curigai situs yang alamatnya bukan go.id.\n\nRasulullah ﷺ bersabda:\n\nمَنْ غَشَّ فَلَيْسَ مِنِّي\n\n“Barangsiapa menipu, ia bukan dari golonganku.”\n\n(HR. Muslim no. 102)\n\nBeliau juga bersabda:\n\nاحْرِصْ عَلَى مَا يَنْفَعُكَ وَاسْتَعِنْ بِاللَّهِ وَلاَ تَعْجِزْ وَإِنْ أَصَابَكَ شَىْءٌ فَلاَ تَقُلْ لَوْ أَنِّي فَعَلْتُ كَانَ كَذَا وَكَذَا وَلَكِنْ قُلْ قَدَرُ اللَّهِ وَمَا شَاءَ فَعَلَ\n\n“Berusahalah sungguh-sungguh pada apa yang bermanfaat bagimu, dan mintalah pertolongan kepada Allah, dan jangan lemah. Jika sesuatu menimpamu, jangan engkau katakan: andai aku lakukan begini, niscaya begini-begini. Tetapi katakanlah: Qadarullahi wa ma sya'a fa'al. Itu takdir Allah, dan apa yang Dia kehendaki, Dia kerjakan.”\n\n(HR. Muslim no. 2664)\n\nPerhatikan urutannya: berusaha sungguh-sungguh dan berdoa dulu, baru menerima takdir. Bukan berdoa saja tanpa usaha, lalu saat gagal berkata: sudah takdir. Dalam hadits lain, seorang lelaki bertanya:\n\nأَفَلاَ نَمْكُثُ عَلَى كِتَابِنَا وَنَدَعُ الْعَمَلَ\n\n“Apakah kami tidak berdiam pada catatan kami dan meninggalkan amal?”\n\n(HR. Muslim no. 2647)\n\nBeliau bersabda:\n\nاعْمَلُوا فَكُلٌّ مُيَسَّرٌ\n\n“Beramallah, sungguh setiap orang dimudahkan.”\n\n(HR. Muslim no. 2647)\n\nMari kita merenung: kalau kita lolos, kita ingin lolos dengan cara apa? Atau yang penting asal lolos?",
+   "sources": [
+    {
+     "name": "Dalil",
+     "lines": [
+      "HR. Muslim no. 102, 2664, 2647"
+     ]
+    },
+    {
+     "name": "Data",
+     "lines": [
+      "Perkiraan 3,08 juta peserta (Kepala BKN, 23 Nov 2026, CNBC Indonesia/RRI)",
+      "154.052 formasi CPNS prioritas nasional 2026 (Menteri PANRB, 25 Nov 2026, Detik/CNBC Indonesia)",
+      "1 dari 20 = 154.052 ÷ ~3,08 juta",
+      "Kutipan \"tidak dipungut biaya\" dan \"tidak ada satu pun orang yang bisa membantu kelulusan\": Menteri PANRB Abdullah Azwar Anas, detikFinance 16 Okt 2024",
+      "Pendaftaran resmi: sscasn.bkn.go.id",
+      "Alamat situs palsu di video adalah contoh rekaan."
+     ]
+    }
+   ]
+  }
  }
 }

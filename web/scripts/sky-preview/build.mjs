@@ -6,6 +6,7 @@
  *   node scripts/sky-preview/build.mjs                 all fixtures
  *   node scripts/sky-preview/build.mjs about video     only these
  *   node scripts/sky-preview/build.mjs about --serve   and keep them at http://127.0.0.1:4321/about
+ *   node scripts/sky-preview/build.mjs --all-videos    and a page for every video of lib/media-videos.ts
  *   SKY_PREVIEW=<folder> node …                        a copy of your own beside that one (photo.mjs, scroll.mjs too)
  *
  * What it shares with the site: the View, the frame, <html>, the texts, the css through the same Tailwind
@@ -84,6 +85,24 @@ const common = {
   // The complete words of React when page and server don't agree.
   define: { "process.env.NODE_ENV": '"development"', "process.env": "{}" },
 };
+
+// Every video with its own text: they share the script and the css of the example "video".
+if (process.argv.includes("--all-videos") && wanted.includes("video")) {
+  const contents = `export { curatedVideos } from "@/lib/media-videos"; export { videoText } from "@/lib/video-texts";`;
+  const lib = await build({ ...common, stdin: { contents, loader: "ts", resolveDir: WEB }, platform: "node", format: "esm", outfile: path.join(OUT, "videos.mjs") });
+  fs.writeFileSync(path.join(OUT, "videos.mjs"), lib.outputFiles[0].contents);
+  const { curatedVideos, videoText } = await import(`${pathToFileURL(path.join(OUT, "videos.mjs"))}?${Date.now()}`);
+  const videos = curatedVideos();
+  const example = fixtures.find(({ name }) => name === "video");
+  for (const video of videos)
+    fixtures.push({
+      ...example,
+      name: `video.${video.youtubeId}`,
+      like: "video",
+      given: { path: `/media/video/${video.youtubeId}`, props: { video, videos, text: videoText(video) } },
+    });
+}
+
 const page = (f) =>
   `import { Page } from "./scripts/sky-preview/page.tsx";\n` +
   `import { ${f.component} as View } from ${JSON.stringify(f.view)};\n`;
@@ -126,40 +145,42 @@ fs.cpSync(at("src/sky/fonts"), path.join(OUT, "fonts"), { recursive: true });
 const messages = JSON.parse(fs.readFileSync(at("messages/id.json"), "utf8"));
 const addresses = {};
 for (const [i, f] of fixtures.entries()) {
-  const { name, view, given } = f;
+  const { name, view, given, like = name } = f;
   const data = { visitor: null, notice: null, flash: null, deploy: null, props: {}, ...given, messages };
 
   // 3. The script: the same tree again, made alive as in the site.
-  const bundle = await build({
-    ...common,
-    stdin: {
-      contents:
-        `import { hydrateRoot } from "react-dom/client";\n${page(f)}` +
-        `const data = JSON.parse(document.getElementById("data").textContent);\n` +
-        `globalThis.__SKY_PATH = data.path;\n` +
-        `hydrateRoot(document, <Page View={View} data={data} />, { onRecoverableError: (e) => console.error("HYDRATION", e.message) });\n`,
-      loader: "tsx",
-      resolveDir: WEB,
-    },
-    platform: "browser",
-    format: "iife",
-    sourcemap: "inline",
-    metafile: true,
-    outfile: path.join(OUT, `${name}.js`),
-  });
-  fs.writeFileSync(path.join(OUT, `${name}.js`), bundle.outputFiles.find((o) => o.path.endsWith(".js")).contents);
+  if (like === name) {
+    const bundle = await build({
+      ...common,
+      stdin: {
+        contents:
+          `import { hydrateRoot } from "react-dom/client";\n${page(f)}` +
+          `const data = JSON.parse(document.getElementById("data").textContent);\n` +
+          `globalThis.__SKY_PATH = data.path;\n` +
+          `hydrateRoot(document, <Page View={View} data={data} />, { onRecoverableError: (e) => console.error("HYDRATION", e.message) });\n`,
+        loader: "tsx",
+        resolveDir: WEB,
+      },
+      platform: "browser",
+      format: "iife",
+      sourcemap: "inline",
+      metafile: true,
+      outfile: path.join(OUT, `${name}.js`),
+    });
+    fs.writeFileSync(path.join(OUT, `${name}.js`), bundle.outputFiles.find((o) => o.path.endsWith(".js")).contents);
 
-  // The page's own css in the order in which its files import it.
-  const own = Object.keys(bundle.metafile.inputs).filter((p) => p.endsWith(".css"));
-  const parts = [];
-  for (const file of cssInOrder(view, own.map((p) => at(p)))) parts.push(await css(file));
-  fs.writeFileSync(path.join(OUT, `${name}.css`), Buffer.concat(parts));
+    // The page's own css in the order in which its files import it.
+    const own = Object.keys(bundle.metafile.inputs).filter((p) => p.endsWith(".css"));
+    const parts = [];
+    for (const file of cssInOrder(view, own.map((p) => at(p)))) parts.push(await css(file));
+    fs.writeFileSync(path.join(OUT, `${name}.css`), Buffer.concat(parts));
+  }
 
   // What Next puts into the head: charset, viewport (as in `(sky)/layout.tsx`), title, styles.
   const html = render(i, data)
     .replace("<head>", `<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`)
-    .replace("</head>", `<title>${name}</title><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/${name}.css"></head>`)
-    .replace("</body>", () => `<script type="application/json" id="data">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script><script src="/${name}.js"></script></body>`);
+    .replace("</head>", `<title>${name}</title><link rel="stylesheet" href="/base.css"><link rel="stylesheet" href="/${like}.css"></head>`)
+    .replace("</body>", () => `<script type="application/json" id="data">${JSON.stringify(data).replaceAll("<", "\\u003c")}</script><script src="/${like}.js"></script></body>`);
   fs.writeFileSync(path.join(OUT, `${name}.html`), `<!DOCTYPE html>${html}`);
   addresses[`/id${data.path === "/" ? "" : data.path}`] ??= name;
 }

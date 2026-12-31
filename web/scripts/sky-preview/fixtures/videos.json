@@ -4,19 +4,64 @@
  "props": {
   "videos": [
    {
+    "youtubeId": "5sKV6YYKRcU",
+    "title": "Bukan Otak yang Memulai Detak Jantungmu",
+    "blurb": "Jantungmu menyalakan detaknya sendiri, dari sekelompok sel kecil di serambi kanan. Sel-sel itu memercikkan listrik, yang menyebar dari atas ke bawah.",
+    "series": "nikmat",
+    "published": "2026-12-30T22:46:38+00:00",
+    "topics": [
+     "tubuh"
+    ],
+    "shape": "vertical"
+   },
+   {
+    "youtubeId": "OHUJG2CH2Yc",
+    "title": "Unta yang Memilih Tempat Masjid",
+    "blurb": "Unta Rasulullah ﷺ berlutut di lahan milik dua anak yatim, dan di situlah Masjid Nabawi dibangun. Benarkah unta itu yang memilih tempatnya? Dan tanah anak yatim itu, diberikan, atau dibeli?",
+    "series": "sirah",
+    "published": "2026-12-30T01:46:12+00:00",
+    "place": {
+     "id": "madinah",
+     "name": "Madinah"
+    },
+    "topics": [
+     "hijrah",
+     "masjid"
+    ],
+    "shape": "vertical"
+   },
+   {
+    "youtubeId": "YD8Al1i8h0M",
+    "title": "Pegunungan Tinggi Punya Akar yang Lebih Dalam dari Puncaknya",
+    "blurb": "Pegunungan tinggi punya akar, yang jauh lebih dalam daripada tinggi puncaknya. Kok bisa? Dan kenapa Indonesia punya begitu banyak gunung api?",
+    "series": "tahukah",
+    "published": "2026-12-28T22:31:02+00:00",
+    "topics": [
+     "bumi"
+    ],
+    "shape": "vertical"
+   },
+   {
     "youtubeId": "Q8yAZcLrMw8",
     "title": "Mencium Hajar Aswad, 100 Riyal?",
     "blurb": "Mau mencium Hajar Aswad, kok ada calo? Tarifnya sampai 100 riyal. Videonya viral akhir Desember 2026, dan pria di video itu, yang diduga calo, sudah ditangkap petugas keamanan Arab Saudi.",
     "series": "kabar",
-    "published": "2026-12-27T22:40:00+00:00",
+    "published": "2026-12-27T22:43:41+00:00",
+    "place": {
+     "id": "makkah",
+     "name": "Makkah"
+    },
+    "topics": [
+     "kabah"
+    ],
     "shape": "vertical"
    },
    {
     "youtubeId": "p1grif4xLwk",
     "title": "Tiap Pekan, Ada Dua Hari Pintu Surga Dibuka",
-    "blurb": "Tahukah kamu? Senin, yang sering kita anggap awal pekan, namanya dari angka dua. Selasa tiga, Rabu empat, Kamis lima. Lalu, hari apa yang pertama? Dan dari mana pekan tujuh hari?",
+    "blurb": "Senin, yang sering kita anggap awal pekan, namanya dari angka dua. Selasa tiga, Rabu empat, Kamis lima. Lalu, hari apa yang pertama? Dan dari mana pekan tujuh hari?",
     "series": "tahukah",
-    "published": "2026-12-26T22:40:00+00:00",
+    "published": "2026-12-26T22:29:41+00:00",
     "shape": "vertical"
    },
    {

@@ -7,6 +7,7 @@ import { mediaVideos } from "@/lib/media-videos";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
 import { breadcrumbSchema, videoSchema } from "@/lib/seo-schema";
 import { coverUrl, videoPath } from "@/lib/video";
+import { videoText } from "@/lib/video-texts";
 import { VideoView } from "@/sky/pages/video/View";
 
 type Props = PageProps<"/[locale]/media/video/[id]">;
@@ -61,7 +62,7 @@ export default async function VideoPage({ params }: Props) {
           ]),
         ]}
       />
-      <VideoView video={video} videos={videos} />
+      <VideoView video={video} videos={videos} text={videoText(video)} />
     </>
   );
 }
