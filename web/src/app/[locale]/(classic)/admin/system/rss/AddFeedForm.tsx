@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { SentForm } from "@/components/SentForm";
 import { addRssFeed } from "../actions";
 
 /**
@@ -19,7 +20,7 @@ export function AddFeedForm({
   const [scope, setScope] = useState<"national" | "regional">("national");
 
   return (
-    <form action={addRssFeed} className="grid gap-3">
+    <SentForm action={addRssFeed} className="grid gap-3">
       <div className="grid gap-3 sm:grid-cols-[1fr_2fr]">
         <input
           name="name"
@@ -91,6 +92,6 @@ export function AddFeedForm({
         Regional feeds require a region — the dropdown appears once you pick
         the Regional scope. National feeds cover the whole country.
       </p>
-    </form>
+    </SentForm>
   );
 }

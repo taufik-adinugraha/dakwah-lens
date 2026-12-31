@@ -1,6 +1,7 @@
 import { ShieldAlert, ShieldCheck, Trash2 } from "lucide-react";
 import { asc } from "drizzle-orm";
 
+import { SentForm } from "@/components/SentForm";
 import { Link } from "@/i18n/navigation";
 import { db, schema } from "@/db";
 import {
@@ -618,7 +619,7 @@ function ToggleSwitch({
   name: string;
 }) {
   return (
-    <form action={toggleYoutubeChannel} className="flex items-center gap-2">
+    <SentForm action={toggleYoutubeChannel} className="flex items-center gap-2">
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="enabled" value={String(enabled)} />
       <button
@@ -635,6 +636,6 @@ function ToggleSwitch({
           }`}
         />
       </button>
-    </form>
+    </SentForm>
   );
 }

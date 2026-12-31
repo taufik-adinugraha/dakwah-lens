@@ -20,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 
+import { SentForm } from "@/components/SentForm";
 import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
 import { localeAwareFormatDateTime } from "@/lib/date-id";
@@ -696,7 +697,7 @@ function RoomCard({
                 <p className="mt-0.5 line-clamp-2 whitespace-pre-wrap text-[12.5px] leading-snug text-slate-700">
                   {c.body}
                 </p>
-                <form action={togglePinComment} className="mt-1">
+                <SentForm action={togglePinComment} className="mt-1">
                   <input type="hidden" name="id" value={c.id} />
                   <button
                     type="submit"
@@ -705,7 +706,7 @@ function RoomCard({
                     <Pin className="h-2.5 w-2.5" />
                     {c.pinned ? "Unpin" : "Pin"}
                   </button>
-                </form>
+                </SentForm>
               </li>
             ))}
           </ul>
@@ -715,7 +716,7 @@ function RoomCard({
       {/* Admin actions row */}
       <div className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-start">
         {/* Quick reply */}
-        <form
+        <SentForm
           action={postAdminReply}
           className="min-w-0 flex-1 space-y-2"
         >
@@ -752,7 +753,7 @@ function RoomCard({
               Post reply
             </button>
           </div>
-        </form>
+        </SentForm>
 
         {/* Side actions: offline invite + mute toggle. Both wrapped
             in ConfirmForm — one click would otherwise post a pinned

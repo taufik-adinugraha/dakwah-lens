@@ -2,6 +2,8 @@
 
 import type { FormEvent } from "react";
 
+import { SentForm } from "@/components/SentForm";
+
 /**
  * Form-based action button with a native `confirm()` guard. Wraps the
  * same `action={serverAction}` pattern the other admin buttons use,
@@ -41,7 +43,7 @@ export function ConfirmFormButton({
       : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100";
 
   return (
-    <form action={action} onSubmit={onSubmit}>
+    <SentForm action={action} onSubmit={onSubmit}>
       <input type="hidden" name="user_id" value={userId} />
       <button
         type="submit"
@@ -49,6 +51,6 @@ export function ConfirmFormButton({
       >
         {label}
       </button>
-    </form>
+    </SentForm>
   );
 }

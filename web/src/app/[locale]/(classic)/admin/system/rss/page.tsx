@@ -1,6 +1,7 @@
 import { Trash2 } from "lucide-react";
 import { asc } from "drizzle-orm";
 
+import { SentForm } from "@/components/SentForm";
 import { Link } from "@/i18n/navigation";
 import { db, schema } from "@/db";
 import { deleteRssFeed, toggleFetchBody, toggleRssFeed } from "../actions";
@@ -166,7 +167,7 @@ export default async function RssPage({
                 </div>
                 {isSuperadmin && (
                   <>
-                    <form action={toggleFetchBody}>
+                    <SentForm action={toggleFetchBody}>
                       <input type="hidden" name="id" value={f.id} />
                       <input
                         type="hidden"
@@ -188,7 +189,7 @@ export default async function RssPage({
                       >
                         {f.fetchBody ? "Full body" : "Title only"}
                       </button>
-                    </form>
+                    </SentForm>
                     <ToggleSwitch
                       id={f.id}
                       enabled={f.enabled}
@@ -318,7 +319,7 @@ function ToggleSwitch({
   name: string;
 }) {
   return (
-    <form action={toggleRssFeed} className="flex items-center gap-2">
+    <SentForm action={toggleRssFeed} className="flex items-center gap-2">
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="enabled" value={String(enabled)} />
       <button
@@ -335,6 +336,6 @@ function ToggleSwitch({
           }`}
         />
       </button>
-    </form>
+    </SentForm>
   );
 }

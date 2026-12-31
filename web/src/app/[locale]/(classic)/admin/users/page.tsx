@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { desc } from "drizzle-orm";
 import { CheckCircle2, Search, ShieldCheck, UserCircle2, XCircle } from "lucide-react";
 
+import { SentForm } from "@/components/SentForm";
 import { auth } from "@/auth";
 import { Link } from "@/i18n/navigation";
 import { db, schema } from "@/db";
@@ -537,7 +538,7 @@ function AdminFormButton({
           ? "border-brand-200 bg-brand-50 text-brand-700 hover:bg-brand-100"
           : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100";
   return (
-    <form action={action}>
+    <SentForm action={action}>
       <input type="hidden" name="user_id" value={userId} />
       <button
         type="submit"
@@ -546,7 +547,7 @@ function AdminFormButton({
         {Icon && <Icon className="h-3.5 w-3.5" />}
         {label}
       </button>
-    </form>
+    </SentForm>
   );
 }
 

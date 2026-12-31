@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { count, desc, sql } from "drizzle-orm";
 
+import { SentForm } from "@/components/SentForm";
 import { db, schema } from "@/db";
 import { getUsdToIdrRow } from "@/lib/settings";
 import { updateFxRate } from "./actions";
@@ -485,7 +486,7 @@ function FxRateEditor({
             : "factory default"
         }
       >
-        <form
+        <SentForm
           action={updateFxRate}
           className="grid items-end gap-3 sm:grid-cols-[1fr_auto]"
         >
@@ -519,7 +520,7 @@ function FxRateEditor({
           >
             Update rate
           </button>
-        </form>
+        </SentForm>
       </Card>
     </div>
   );

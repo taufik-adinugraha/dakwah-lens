@@ -1,5 +1,6 @@
 "use client";
 
+import { SentForm } from "@/components/SentForm";
 import { updateYoutubeChannelCategory } from "../actions";
 
 const CATEGORIES = [
@@ -49,7 +50,7 @@ export function CategorySelect({
 }) {
   const colors = CATEGORY_COLORS[category] ?? CATEGORY_COLORS.cultural;
   return (
-    <form action={updateYoutubeChannelCategory} className="max-w-fit">
+    <SentForm action={updateYoutubeChannelCategory} className="max-w-fit">
       <input type="hidden" name="id" value={id} />
       <select
         name="category"
@@ -63,6 +64,6 @@ export function CategorySelect({
           </option>
         ))}
       </select>
-    </form>
+    </SentForm>
   );
 }

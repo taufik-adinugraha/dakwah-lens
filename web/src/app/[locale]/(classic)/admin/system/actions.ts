@@ -896,7 +896,7 @@ export async function addManualCost(
   // is rendered by an internal fetch to the container origin (plain
   // http), where Auth.js does not read the `__Secure-` session cookie;
   // the proxy then streamed the /login page into the still-unchanged
-  // /id/admin/system/costs URL. The client form resets and refreshes
+  // /id/admin/system/costs URL. The client form loads the page again
   // on `ok` instead, which also surfaces the flash.
   return { ok: true };
 }

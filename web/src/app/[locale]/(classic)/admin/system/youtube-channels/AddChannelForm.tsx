@@ -1,3 +1,5 @@
+import { SentForm } from "@/components/SentForm";
+
 import { addYoutubeChannel } from "../actions";
 
 /**
@@ -19,7 +21,7 @@ const CATEGORIES: { value: string; label: string }[] = [
 
 export function AddChannelForm() {
   return (
-    <form
+    <SentForm
       action={addYoutubeChannel}
       className="grid gap-3 sm:grid-cols-[1.5fr_2fr_1fr_1.5fr_auto]"
     >
@@ -68,6 +70,6 @@ export function AddChannelForm() {
       >
         Add
       </button>
-    </form>
+    </SentForm>
   );
 }

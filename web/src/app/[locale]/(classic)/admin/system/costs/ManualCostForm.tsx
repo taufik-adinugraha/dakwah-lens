@@ -1,9 +1,10 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState } from "react";
 
-import { Link, useRouter } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { KNOWN_PROVIDERS, providerLabel } from "@/lib/cost-providers";
+import { loadAgain } from "@/lib/load-again";
 import {
   addManualCost,
   updateManualCost,
@@ -35,30 +36,23 @@ export type ManualCostEditRow = {
  * and this component surfaces the warning + a "Save anyway" checkbox
  * WITHOUT remounting — so the operator's typed values (and any picked
  * invoice file) survive the round-trip. On success the action returns
- * `{ ok: true }` and this component resets itself and navigates back to
- * add mode (no server redirect — see addManualCost for why).
+ * `{ ok: true }` and this component loads the page again, in add mode
+ * (no server redirect — see addManualCost for why).
  */
 export function ManualCostForm({ editRow }: { editRow: ManualCostEditRow | null }) {
-  const action = editRow ? updateManualCost : addManualCost;
   const [state, formAction, pending] = useActionState<
     ManualCostFormState,
     FormData
-  >(action, null);
-  const formRef = useRef<HTMLFormElement>(null);
-  const router = useRouter();
-
-  useEffect(() => {
-    if (!state?.ok) return;
-    formRef.current?.reset();
-    // Drops `?edit=<id>` after an update (the page's `key` then remounts
-    // this form in add mode) and re-renders the layout so the flash shows.
-    router.replace("/admin/system/costs", { scroll: false });
-    router.refresh();
-  }, [state, router]);
+  >(async (before, data) => {
+    const answer = await (editRow ? updateManualCost : addManualCost)(before, data);
+    // Here and not in an effect: Next sometimes never shows an answer that changes the page
+    // (components/SentForm.tsx). Without `?edit=<id>`: an updated row leads back to add mode.
+    if (answer?.ok) loadAgain(window.location.pathname);
+    return answer;
+  }, null);
 
   return (
     <form
-      ref={formRef}
       id="manual-cost-form"
       action={formAction}
       className="space-y-4"

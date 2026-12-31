@@ -1,6 +1,7 @@
 import { Pencil, Trash2 } from "lucide-react";
 import { and, asc, eq, sql, type SQL } from "drizzle-orm";
 
+import { SentForm } from "@/components/SentForm";
 import { Link } from "@/i18n/navigation";
 import { db, schema } from "@/db";
 import {
@@ -218,7 +219,7 @@ export default async function QueriesPage({
 
       {isSuperadmin && (
       <Card title="Add a new query">
-        <form action={addIngestQuery} className="space-y-4">
+        <SentForm action={addIngestQuery} className="space-y-4">
           <div className="grid gap-3 sm:grid-cols-[2fr_1fr]">
             <FormField
               label="Query"
@@ -282,7 +283,7 @@ export default async function QueriesPage({
               Add query
             </button>
           </div>
-        </form>
+        </SentForm>
       </Card>
       )}
 
@@ -555,7 +556,7 @@ function ToggleSwitch({
   label: string;
 }) {
   return (
-    <form action={toggleIngestQuery} className="inline-flex">
+    <SentForm action={toggleIngestQuery} className="inline-flex">
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="enabled" value={String(enabled)} />
       <button
@@ -572,6 +573,6 @@ function ToggleSwitch({
           }`}
         />
       </button>
-    </form>
+    </SentForm>
   );
 }

@@ -1,6 +1,7 @@
 import { Trash2 } from "lucide-react";
 import { desc, sql } from "drizzle-orm";
 
+import { SentForm } from "@/components/SentForm";
 import { db, schema } from "@/db";
 import { Link } from "@/i18n/navigation";
 import { addDonation, deleteDonation } from "../actions";
@@ -112,7 +113,7 @@ export default async function DonationsPage() {
       </div>
 
       <Card title="Record a donation">
-        <form
+        <SentForm
           action={addDonation}
           className="space-y-4"
           encType="multipart/form-data"
@@ -198,7 +199,7 @@ export default async function DonationsPage() {
               Record donation
             </button>
           </div>
-        </form>
+        </SentForm>
       </Card>
 
       <Card

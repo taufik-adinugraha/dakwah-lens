@@ -1,6 +1,7 @@
 import { Archive, Mail, MailOpen, Trash2 } from "lucide-react";
 import { desc, sql } from "drizzle-orm";
 
+import { SentForm } from "@/components/SentForm";
 import { db, schema } from "@/db";
 import { deleteContactMessage, setContactStatus } from "../actions";
 import {
@@ -289,7 +290,7 @@ function StatusButton({
       ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
       : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50";
   return (
-    <form action={setContactStatus}>
+    <SentForm action={setContactStatus}>
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="status" value={next} />
       <button
@@ -299,7 +300,7 @@ function StatusButton({
         <Icon className="h-3 w-3" />
         {label}
       </button>
-    </form>
+    </SentForm>
   );
 }
 

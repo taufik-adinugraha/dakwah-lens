@@ -2,6 +2,8 @@
 
 import type { FormEvent, ReactNode } from "react";
 
+import { SentForm } from "@/components/SentForm";
+
 /**
  * Drop-in replacement for `<form action={serverAction}>` that pops a
  * native `window.confirm()` before the submit goes through. Used for
@@ -30,8 +32,8 @@ export function ConfirmForm({
     }
   }
   return (
-    <form action={action} onSubmit={onSubmit} className={className}>
+    <SentForm action={action} onSubmit={onSubmit} className={className}>
       {children}
-    </form>
+    </SentForm>
   );
 }

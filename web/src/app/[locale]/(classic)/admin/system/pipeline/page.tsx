@@ -1,5 +1,6 @@
 import { desc, sql } from "drizzle-orm";
 
+import { SentForm } from "@/components/SentForm";
 import { db, schema } from "@/db";
 import {
   getPipelineFlagsMap,
@@ -469,7 +470,7 @@ function PipelineToggleSwitch({
   label: string;
 }) {
   return (
-    <form action={togglePipelineSchedule} className="inline-flex">
+    <SentForm action={togglePipelineSchedule} className="inline-flex">
       <input type="hidden" name="task" value={task} />
       <input type="hidden" name="platform" value={platform} />
       <input type="hidden" name="enabled" value={String(enabled)} />
@@ -487,6 +488,6 @@ function PipelineToggleSwitch({
           }`}
         />
       </button>
-    </form>
+    </SentForm>
   );
 }
