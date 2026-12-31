@@ -62,7 +62,7 @@ export function UploadFlyerAssetForm() {
             type="text"
             required
             placeholder="contoh: masjid-istiqlal"
-            pattern="[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?"
+            pattern="[a-z0-9](?:[a-z0-9\-]{0,38}[a-z0-9])?"
             className="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
           />
           <span className="mt-1 block text-[11px] text-slate-500">
