@@ -54,6 +54,25 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run build
 
+      # The built site, kept for a day, so it can be tried out as a running site without a build of its own
+      # (`node server.js` in the unpacked folder; layout as in web/Dockerfile).
+      - name: Pack the build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/pack && cp -r .next/standalone/. /tmp/pack/
+          mkdir -p /tmp/pack/.next && cp -r .next/static /tmp/pack/.next/static
+          cp -r public assets /tmp/pack/
+          tar -czf /tmp/web-build.tgz -C /tmp/pack .
+          ls -la /tmp/web-build.tgz
+
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        with:
+          name: web-build
+          path: /tmp/web-build.tgz
+          retention-days: 1
+
   # The steps of the `verify` job in deploy-belajar.yml. Its image and browser
   # jobs can be run on this branch by hand (`workflow_dispatch`); they ship
   # nothing outside `main`.
