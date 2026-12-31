@@ -99,7 +99,9 @@ function family() {
     })),
     top_topics: n.topics.map((t) => ({ label: t.label, post_count: t.posts, sample_headlines: t.headlines })),
   };
-  return { md, stats, references: refs(b.references) };
+  // The page shows both lists as one; the flyers look for the week's prayer in the second.
+  const prayer = (r) => /^(Sahih al-Bukhari (6389|6368|6377)|Riyad as-Salihin 1483|Sahih Muslim (918a|2191c|660a))$/.test(r.source);
+  return { md, stats, references: refs(b.references.filter((r) => !prayer(r))), prayers: refs(b.references.filter(prayer)) };
 }
 
 async function briefings() {
@@ -117,8 +119,8 @@ async function briefings() {
   for (const [theme, md, stats, daleel, hours] of rows) {
     const at = ago(hours);
     await sql`
-      INSERT INTO briefings (generated_at, period_start, period_end, summary_md, headline_stats, model, theme_group, daleel_refs)
-      VALUES (${at}, ${ago(hours + 7 * 24)}, ${at}, ${md}, ${sql.json(stats)}, 'seed', ${theme}, ${sql.json(daleel)})`;
+      INSERT INTO briefings (generated_at, period_start, period_end, summary_md, headline_stats, model, theme_group, daleel_refs, adhkar_refs)
+      VALUES (${at}, ${ago(hours + 7 * 24)}, ${at}, ${md}, ${sql.json(stats)}, 'seed', ${theme}, ${sql.json(daleel)}, ${sql.json(whole.prayers)})`;
   }
 }
 

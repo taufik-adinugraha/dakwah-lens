@@ -172,7 +172,7 @@ export async function pages({ person, step, downloads, phone }, { slug }) {
   });
   await step(reader, "6", "A fiqh article and a tafsir article", async () => {
     const day = slug.slice(0, 10);
-    for (const to of [`${day}-fiqh-pekan-ini/artikel-1`, `${day}-tafsir-pekan-ini/artikel-1`]) {
+    for (const to of [`${day}-fiqh-pekan-ini/artikel-1`, `${day}-tafsir-pekan-ini/tafsir-1`]) {
       const answer = await reader.go(`/id/d/${to}`);
       must(answer.status() === 200, `${to} answers ${answer.status()}`);
     }

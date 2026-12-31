@@ -202,7 +202,7 @@ export async function room({ person, step, downloads, phone }, { seeded, slug, o
   });
   await step(first, "3", "All rooms, and into one of them", async () => {
     await first.go("/id/discussions");
-    await follow(page, `main a[href*="/m/"]`);
+    await follow(page, "#masuk");
     must(/\/m\//.test(page.url()), "not in a room");
   });
 

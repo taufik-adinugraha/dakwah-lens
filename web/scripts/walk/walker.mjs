@@ -28,6 +28,9 @@ export const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 const ENGLISH =
   /\b(the|and|your|you|please|with|this|sign (?:in|up|out)|log ?in|loading|submit|search|settings|not found|something went wrong|click|read more|close|cancel|undefined|NaN|null|MISSING_MESSAGE)\b|\[object|\b[A-Z][A-Za-z]+\.[a-z]+_[a-z_]+\b/g;
 
+/** What isn't said by the site in its own words: a passage marked as English, a written script, what only a robot sees. */
+const NOT_OURS = "[aria-hidden=true], [lang=en], .naskah, script, style, noscript, textarea";
+
 export async function openWalk({ screen, part, out }) {
   fs.mkdirSync(out, { recursive: true });
   const downloads = path.join(out, "downloads");
@@ -62,7 +65,7 @@ export async function openWalk({ screen, part, out }) {
     async function tab() {
       const page = await context.newPage();
       await page.setUserAgent({ userAgent: AGENTS[screen] });
-      await page.setExtraHTTPHeaders({ "x-forwarded-for": address, "accept-language": "id-ID,id;q=0.9" });
+      await page.setExtraHTTPHeaders({ "accept-language": "id-ID,id;q=0.9" });
       await page.emulateTimezone("Asia/Jakarta");
       await page.setViewport(SCREENS[screen]);
       page.on("dialog", (d) => {
@@ -73,9 +76,25 @@ export async function openWalk({ screen, part, out }) {
       await page.evaluateOnNewDocument((phone) => {
         window.asked = [];
         window.print = () => window.asked.push("print");
-        if (phone) navigator.share = async (what) => void window.asked.push(`share ${what.url ?? ""} ${what.files?.length ?? 0} files`);
+        if (phone) {
+          navigator.canShare = () => true;
+          navigator.share = async (what) => void window.asked.push(`share ${what.url ?? ""} ${what.files?.length ?? 0} files`);
+        }
+        const copy = navigator.clipboard?.writeText.bind(navigator.clipboard);
+        if (copy)
+          navigator.clipboard.writeText = (text) =>
+            copy(text).catch((e) => {
+              window.asked.push(`copying failed: ${e.name} ${e.message}`);
+              throw e;
+            });
       }, screen === "phone");
       const cdp = await page.createCDPSession();
+      // The address the server counts tries by: only for our own server, another one would refuse the header.
+      cdp.on("Fetch.requestPaused", ({ requestId, request }) => {
+        const headers = Object.entries({ ...request.headers, "x-forwarded-for": address }).map(([name, value]) => ({ name, value }));
+        void cdp.send("Fetch.continueRequest", { requestId, headers }).catch(() => {});
+      });
+      await cdp.send("Fetch.enable", { patterns: [{ urlPattern: `${BASE}/*` }] });
       await cdp.send("Browser.setDownloadBehavior", {
         behavior: "allow",
         browserContextId: context.id,
@@ -150,19 +169,10 @@ export async function openWalk({ screen, part, out }) {
       const shown = on?.() ?? who.page;
       await pause(350);
       entry.picture = `${part}-${screen}-${at}.jpg`;
-      const look = await shown.evaluate(
-        (source) => {
-          const e = document.documentElement;
-          const text = document.body?.innerText ?? "";
-          const found = [...text.matchAll(new RegExp(source, "g"))].map((m) =>
-            text.slice(Math.max(0, m.index - 40), m.index + 50).replace(/\s+/g, " "),
-          );
-          return { wide: Math.max(e.scrollWidth, document.body?.scrollWidth ?? 0) - e.clientWidth, found, path: location.pathname + location.search };
-        },
-        ENGLISH.source,
-      );
+      const look = await shown.evaluate(looksWrong, ENGLISH.source, NOT_OURS, SCREENS[screen].width);
       entry.path = look.path.replace(/token=[^&]+/, "token=…");
-      if (look.wide > 1) entry.faults.push(`scrolls sideways by ${look.wide} px`);
+      entry.faults.push(...look.faults);
+      entry.notes.push(...look.cut.map((w) => `cut off at the edge: "${w}"`));
       if (english && look.found.length) entry.faults.push(...[...new Set(look.found)].slice(0, 6).map((w) => `English? "${w}"`));
       await shown.screenshot({ path: path.join(out, entry.picture), type: "jpeg", quality: 72 });
     } catch (e) {
@@ -185,6 +195,39 @@ export async function openWalk({ screen, part, out }) {
     return steps;
   }
   return { person, step, close, downloads, screen, phone: screen === "phone" };
+}
+
+/** In the page: what a person would see is wrong with it, wherever they are on it. */
+function looksWrong(english, notOurs, width) {
+  const e = document.documentElement;
+  const faults = [];
+  // Sideways: `clip` and `hidden` on the page hold it still, whatever lies beside it.
+  const held = [e, document.body].some((n) => /clip|hidden/.test(getComputedStyle(n).overflowX));
+  const beside = Math.max(e.scrollWidth, document.body.scrollWidth) - e.clientWidth;
+  if (!held && beside > 1) faults.push(`can be scrolled sideways by ${beside} px`);
+  if (Math.abs(scrollX) > 1) faults.push(`stands ${Math.round(scrollX)} px to the side`);
+  if (innerWidth > width + 1) faults.push(`is ${innerWidth} px wide on a screen of ${width}`);
+
+  const found = [];
+  const cut = new Set();
+  const lines = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = lines.nextNode(); n; n = lines.nextNode()) {
+    const words = n.data.replace(/\s+/g, " ").trim();
+    const by = n.parentElement;
+    if (!words || !by.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+    if (!by.closest(notOurs))
+      for (const m of words.matchAll(new RegExp(english, "g"))) found.push(words.slice(Math.max(0, m.index - 40), m.index + 50));
+    // Words in sight that the edge of the screen cuts through, outside of what is meant to be moved by hand.
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    const r = range.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight || r.width < 3 || r.right <= 3 || r.left >= width - 3) continue;
+    if (r.left >= -3 && r.right <= width + 3) continue;
+    let moved = false;
+    for (let p = by; p && p !== document.body; p = p.parentElement) moved ||= /auto|scroll/.test(getComputedStyle(p).overflowX);
+    if (!moved) cut.add(words.slice(0, 60));
+  }
+  return { faults, found, cut: [...cut].slice(0, 5), path: location.pathname + location.search };
 }
 
 /** The scripts of a page of the new design are at work (`siap`); the pages under /admin only have to be there. */
@@ -237,28 +280,36 @@ export async function press(page, target, options = {}) {
   const point = await element.evaluate(async (e) => {
     const box = () => e.getBoundingClientRect();
     const frame = () => new Promise((done) => requestAnimationFrame(done));
-    const inside = () => {
-      const b = box();
-      return b.top >= 70 && b.bottom <= innerHeight - 70;
+    const stands = async () => {
+      let last = box(), still = 0;
+      for (let i = 0; i < 180 && still < 4; i++) {
+        await frame();
+        const b = box();
+        still = Math.abs(b.top - last.top) + Math.abs(b.left - last.left) < 0.5 ? still + 1 : 0;
+        last = b;
+      }
     };
-    if (!inside()) e.scrollIntoView({ block: "center", behavior: "instant" });
-    let last = box(), still = 0;
-    for (let i = 0; i < 180 && still < 4; i++) {
-      await frame();
-      const b = box();
-      still = Math.abs(b.top - last.top) + Math.abs(b.left - last.left) < 0.5 ? still + 1 : 0;
-      last = b;
+    /** The first place on it where a finger really meets it. */
+    const place = () => {
+      // A link over two lines: the middle of its first line.
+      const r = [...e.getClientRects()].find((q) => q.width > 2 && q.height > 2) ?? box();
+      for (const [kx, ky] of [[0.5, 0.5], [0.5, 0.25], [0.5, 0.75], [0.25, 0.5], [0.75, 0.5]]) {
+        const x = r.left + r.width * kx, y = r.top + r.height * ky;
+        const hit = document.elementFromPoint(x, y);
+        if (hit && (e.contains(hit) || hit.contains(e) && hit.tagName === "LABEL" || hit.closest("label")?.control === e)) return { x, y };
+      }
+      const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { covered: hit ? `${hit.tagName.toLowerCase()}${hit.id ? `#${hit.id}` : ""}.${[...hit.classList].join(".")}` : "nothing (outside the screen)" };
+    };
+    await stands();
+    let at = place();
+    // Not in reach: go there, as often as the page still grows on the way.
+    for (let i = 0; i < 6 && at.covered; i++) {
+      e.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+      await stands();
+      at = place();
     }
-    // A link over two lines: the middle of its first line.
-    const r = [...e.getClientRects()].find((q) => q.width > 2 && q.height > 2) ?? box();
-    // The first place on it where a finger really meets it.
-    for (const [kx, ky] of [[0.5, 0.5], [0.5, 0.25], [0.5, 0.75], [0.25, 0.5], [0.75, 0.5]]) {
-      const x = r.left + r.width * kx, y = r.top + r.height * ky;
-      const hit = document.elementFromPoint(x, y);
-      if (hit && (e.contains(hit) || hit.contains(e) && hit.tagName === "LABEL" || hit.closest("label")?.control === e)) return { x, y };
-    }
-    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-    return { covered: hit ? `${hit.tagName.toLowerCase()}${hit.id ? `#${hit.id}` : ""}.${[...hit.classList].join(".")}` : "nothing (outside the screen)" };
+    return at;
   });
   if (point.covered) throw new Error(`cannot be pressed, over it lies ${point.covered}: ${typeof target === "string" ? target : ""} ${options.text ?? ""}`);
   if (page.viewport().hasTouch) await page.touchscreen.tap(point.x, point.y);
@@ -284,6 +335,21 @@ export async function follow(page, target, options = {}) {
   });
   await page.waitForFunction(() => document.readyState === "complete", { timeout: 20_000 }).catch(() => {});
   await ready(page);
+}
+
+/** Presses the button of a form and waits until the server has answered it. A press that does nothing is written down and
+ *  made once more, as a person would. */
+export async function send(page, button, note, options = {}) {
+  const awake = (e) => Object.keys(e.closest("form") ?? e).some((k) => k.startsWith("__reactProps$"));
+  for (const go of [1, 2]) {
+    const element = await find(page, button, options);
+    const ready = await element.evaluate(awake);
+    const answer = page.waitForResponse((r) => r.request().method() === "POST" && r.url().startsWith(BASE), { timeout: 5_000 }).catch(() => null);
+    await press(page, element);
+    if (await answer) return void (go > 1 && note?.("the second press worked"));
+    note?.(`press ${go} on ${button} did nothing (the page was ${ready ? "" : "not "}awake)`);
+  }
+  throw new Error(`the form isn't sent: ${button}`);
 }
 
 export const words = (page, selector) =>

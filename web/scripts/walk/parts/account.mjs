@@ -34,7 +34,9 @@ export async function account({ person, step }, { fresh, seeded, slug }) {
     await follow(page, 'footer a[href*="/login"]');
     must(new URL(page.url()).pathname === "/id/login", `came to ${page.url()}`);
   });
+  const from = `/id/d/${slug}/khutbah`;
   await step(guest, "1", "Sign up: empty form", async () => {
+    await guest.go(`/id/login?callbackUrl=${encodeURIComponent(from)}`);
     await press(page, ".ganti a");
     await find(page, "#name");
     await send();
@@ -75,7 +77,7 @@ export async function account({ person, step }, { fresh, seeded, slug }) {
     await guest.go("/auth/verify?email=warga@example.com");
     must(/tidak lengkap/i.test(await words(page, "#judul")), "no word about the broken link");
   });
-  let verify;
+  let verify, opened;
   await step(guest, "1", "The link of the mail opens the account", async ({ note }) => {
     const mail = await mailTo(fresh.email, /Verifikasi email/);
     note(`mail: "${mail.subject}"`);
@@ -84,10 +86,24 @@ export async function account({ person, step }, { fresh, seeded, slug }) {
     await guest.go(verify);
     must(/sudah terverifikasi/i.test(await words(page, "#judul")), "the page doesn't say that it worked");
     must((await (await find(page, "#email")).evaluate((e) => e.value)) === fresh.email, "the address isn't filled in");
+    opened = page.url();
   });
   await step(guest, "1", "The same link once more", async () => {
     await guest.go(verify);
     must(/tidak berlaku/i.test(await words(page, "#judul")), "the used link isn't refused");
+  });
+  const arrived = async () => {
+    await until(page, (to) => location.pathname === to && document.readyState === "complete", `didn't come to ${from}`, from);
+    must(/Warga/.test(await words(page, ".akun-nama, .akun")), "the name isn't in the header");
+  };
+  await step(guest, "1", "Signs in for the first time, and comes to the page the account was made for", async () => {
+    await guest.go(opened);
+    await signIn(page, fresh);
+    await arrived();
+  });
+  await step(guest, "1", "Sign out", async ({ note }) => {
+    await signOut(page);
+    note(`then on ${new URL(page.url()).pathname}`);
   });
   await step(guest, "1", "Wrong password", async () => {
     await guest.go("/id/login");
@@ -98,17 +114,27 @@ export async function account({ person, step }, { fresh, seeded, slug }) {
     await signIn(page, { email: "tidak.ada@example.com", password: "bukan-password-ini" });
     await troubleSays(page, "belum terdaftar");
   });
-  const from = `/id/d/${slug}/khutbah`;
   await step(guest, "1", "Signed in, back on the page one came from", async () => {
+    await guest.go(from);
     await guest.go(`/id/login?callbackUrl=${encodeURIComponent(from)}`);
     await signIn(page, fresh);
-    await until(page, (to) => location.pathname === to && document.readyState === "complete", `didn't come to ${from}`, from);
-    must(/Warga/.test(await words(page, ".akun-nama")), "the name isn't in the header");
-  });
-  await step(guest, "1", "Sign out", async ({ note }) => {
+    await arrived();
     await signOut(page);
-    note(`then on ${new URL(page.url()).pathname}`);
   });
+  await step(guest, "1", "The sixth try within five minutes has to wait", async () => {
+    await guest.go("/id/login");
+    await signIn(page, fresh);
+    await troubleSays(page, "Terlalu banyak percobaan");
+  });
+  await guest.close();
+  await forgotten({ person, step }, { fresh });
+  await notSignedIn({ person, step });
+}
+
+/** The lost password, some time later: another device, so the tries count anew. */
+async function forgotten({ person, step }, { fresh }) {
+  const guest = await person("the same person, later");
+  const { page } = guest;
   await step(guest, "1", "Forgot the password: an address that nobody has", async () => {
     await guest.go("/id/login");
     await press(page, ".dua-lupa a");
@@ -166,7 +192,9 @@ export async function account({ person, step }, { fresh, seeded, slug }) {
     must(!(await isThere(page, "#users-search")), "a reader sees the users");
   });
   await guest.close();
+}
 
+async function notSignedIn({ person, step }) {
   const other = await person("somebody else");
   for (const to of ["/admin", "/admin/users", "/admin/rooms", "/admin/system", "/admin/system/costs", "/id/admin/system/inbox", "/en/admin/users"])
     await step(other, "10", `Not signed in: ${to}`, async () => {

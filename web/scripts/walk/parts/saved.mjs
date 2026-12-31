@@ -1,5 +1,5 @@
 /** 2: what one saves, as a guest and with an account, and the page of one's progress. */
-import { find, follow, isThere, must, pause, press, type, until, words } from "../walker.mjs";
+import { find, follow, must, pause, press, type, until, words } from "../walker.mjs";
 import { signIn, signOut } from "./account.mjs";
 
 export async function saved({ person, step, phone }, { seeded, slug }) {
@@ -31,7 +31,7 @@ export async function saved({ person, step, phone }, { seeded, slug }) {
   });
   await step(guest, "2", "Prayers of a topic, as a guest", async () => {
     await guest.go("/id/doa");
-    await follow(page, 'a[href*="/doa/"]');
+    await follow(page, "#buka-doa");
     await press(page, ".kepala-baca [data-simpan]");
     await pressed(page, true);
   });
@@ -40,36 +40,44 @@ export async function saved({ person, step, phone }, { seeded, slug }) {
     await press(page, "[data-simpan]");
     await pressed(page, true);
   });
-  await step(guest, "2", "A video: is there anything to save it with?", async ({ note }) => {
+  await step(guest, "2", "A video, as a guest", async ({ note }) => {
     await guest.go("/id/media/video");
     await follow(page, 'main a[href*="/media/video/"]');
-    must(await isThere(page, ".alat-film"), "no tools");
-    const tools = await page.$$eval(".alat-film button, .alat-film a", (all) => all.map((e) => e.textContent.trim()));
-    note(`tools: ${tools.join(", ")}; save button: ${(await isThere(page, "[data-simpan]")) ? "yes" : "no"}`);
     await press(page, "#nonton");
     await until(page, () => document.querySelector("#nonton").getAttribute("aria-pressed") === "true", "it isn't marked as watched");
+    await press(page, "#isinya", { after: 1_200 });
+    await press(page, "[data-simpan]");
+    await pressed(page, true);
+    note(new URL(page.url()).pathname);
   });
-  await step(guest, "2", "The book of what is saved has all three", async ({ note }) => {
+  await step(guest, "2", "The book of what is saved has all four", async ({ note }) => {
     await guest.go("/id/saved");
-    await count(page, 3);
+    await count(page, 4);
     note((await ribbons(page)).join(" | "));
     note(await words(page, "#milik"));
   });
+  await step(guest, "2", "The video in the book, with its cover", async () => {
+    const all = await ribbons(page);
+    await press(page, (await page.$$("#gantung .pt"))[all.findIndex((name) => /video/i.test(name))]);
+    await pause(1_300);
+    await until(page, () => [...document.querySelectorAll('article.terbuka:not([hidden]) img[data-benda="video"]')].some((i) => i.naturalWidth > 0), "the video's page has no cover");
+    must(/\/media\/video\//.test(await page.$eval("article.terbuka:not([hidden]) .arti a.tombol", (a) => a.href)), "it leads somewhere else");
+  });
   await step(guest, "2", "Another ribbon opens another page", async () => {
     const before = await words(page, "article.terbuka:not([hidden]) h2");
-    await press(page, (await page.$$("#gantung .pt"))[1]);
+    await press(page, (await page.$$("#gantung .pt")).at(-1));
     await pause(1_300);
     must((await words(page, "article.terbuka:not([hidden]) h2")) !== before, "the page stays the same");
   });
   await step(guest, "2", "Let one go", async () => {
     await press(page, "article.terbuka:not([hidden]) [data-lepas]");
-    await count(page, 2);
+    await count(page, 3);
     await find(page, "#gantung .pt.lepas", { text: "Kembalikan" });
     await pause(900);
   });
   await step(guest, "2", "And put it back", async () => {
     await press(page, "#gantung .pt.lepas");
-    await count(page, 3);
+    await count(page, 4);
   });
   await step(guest, "2", "Read one of them", async ({ note }) => {
     await press(page, (await page.$$("#gantung .pt"))[0]);
@@ -83,7 +91,7 @@ export async function saved({ person, step, phone }, { seeded, slug }) {
     await follow(page, "#milik a");
     await signIn(page, seeded.reader);
     await until(page, () => location.pathname.endsWith("/saved") && document.readyState === "complete", "didn't come back to what is saved");
-    await count(page, 3);
+    await count(page, 4);
     note(await words(page, "#milik"));
   });
   await step(guest, "2", "A passage from the kitab, signed in", async () => {
@@ -94,7 +102,7 @@ export async function saved({ person, step, phone }, { seeded, slug }) {
   });
   await step(guest, "2", "Both kinds in one book", async ({ note }) => {
     await guest.go("/id/saved");
-    await count(page, 4);
+    await count(page, 5);
     note((await ribbons(page)).join(" | "));
     note(`choice: ${await words(page, "#saklar")}`);
   });
@@ -122,7 +130,7 @@ export async function saved({ person, step, phone }, { seeded, slug }) {
   await step(guest, "2", "Signed out: the readings stay on this device, the passage is gone", async () => {
     await signOut(page);
     await guest.go("/id/saved");
-    await count(page, 3);
+    await count(page, 4);
   });
 
   /* The same account on another device has the passage, and not the readings: they are kept in the browser. */
