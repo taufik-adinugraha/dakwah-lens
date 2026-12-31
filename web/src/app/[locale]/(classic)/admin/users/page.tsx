@@ -382,14 +382,14 @@ function UserRowCard({
     .join("");
 
   return (
-    <li className="grid grid-cols-[auto_1fr_auto] items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+    <li className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4 md:grid-cols-[auto_minmax(0,1fr)_auto]">
       <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-emerald-500 text-xs font-bold text-white shadow-sm">
         {initials || <UserCircle2 className="h-5 w-5" />}
       </span>
 
       <div className="min-w-0">
         <div className="flex flex-wrap items-center gap-1.5">
-          <p className="truncate text-sm font-semibold text-slate-900 sm:text-base">
+          <p className="max-w-full truncate text-sm font-semibold text-slate-900 sm:text-base">
             {user.name ?? t("no_name")}
           </p>
           {isSelf && (
@@ -446,13 +446,15 @@ function ActionButtons({
   callerRole: string;
   removeConfirm: string;
 }) {
+  // Up to four buttons: below the name until there is room for them beside it.
+  const place = "col-start-2 flex flex-wrap items-center gap-1.5 md:col-start-auto md:justify-end";
   if (disabled) {
-    return <span className="text-[10px] uppercase tracking-wider text-slate-400">—</span>;
+    return <span className="hidden text-[10px] uppercase tracking-wider text-slate-400 md:inline">—</span>;
   }
 
   if (actions === "pending") {
     return (
-      <div className="flex flex-wrap items-center gap-1.5">
+      <div className={place}>
         <AdminFormButton
           action={approveUserAction}
           userId={userId}
@@ -472,7 +474,7 @@ function ActionButtons({
 
   if (actions === "approved") {
     return (
-      <div className="flex flex-wrap items-center justify-end gap-1.5">
+      <div className={place}>
         <RoleControls
           userId={userId}
           userRole={userRole}
@@ -497,7 +499,7 @@ function ActionButtons({
   }
 
   return (
-    <div className="flex flex-wrap items-center justify-end gap-1.5">
+    <div className={place}>
       <AdminFormButton
         action={reinstateUserAction}
         userId={userId}
