@@ -15,6 +15,8 @@ const NS = "http://www.w3.org/2000/svg";
 const SHEET = "M5.5 3.5h9l4 4v13h-13ZM14.5 3.5v4h4M8.5 11.5h7M8.5 14.5h7M8.5 17.5h4.5";
 const PAPER = "M3.5 5h14v13.5a1.8 1.8 0 0 0 3.6 0V9h-3.6M3.5 5v13.3c0 1.2.9 2.1 2 2.1h13.7M6.7 8.7h7.6M6.7 12.3h7.6M6.7 15.9h4.6";
 const LENGTHS = [0, 15, 4, 22, 9, 18, 2, 13, 25];
+/** As wide as "Kembalikan" with air on both sides; the gold threads wave up to 11 px in. */
+const RELEASED = 118;
 
 export function start(W) {
   b_bersama(W);
@@ -155,8 +157,9 @@ export function start(W) {
   }
 
   /* ---------- a ribbon ---------- */
+  const lebar = (x) => (x.lepas ? RELEASED : parseFloat(getComputedStyle(akar).getPropertyValue("--T")) || 104);
   function helai(x) {
-    const T = parseFloat(getComputedStyle(akar).getPropertyValue("--T")) || 104,
+    const T = lebar(x),
       P = Math.round((ul.clientHeight || 236) - 60 + LENGTHS[x.i % 9]) - (x.lepas ? 40 : 0),
       b = x.pt || (x.pt = el("button")),
       d = x.a.dataset,
@@ -173,6 +176,8 @@ export function start(W) {
     b.type = "button";
     b.className = "pt" + (x.lepas ? " lepas" : "");
     b.style.setProperty("--L", P + "px");
+    b.style.setProperty("--T", T + "px");
+    x.li.style.width = T + "px";
     b.innerHTML = satin(P, T, SATIN[x.k]);
     if (x.lepas) nm.textContent = K.putBack;
     else if (x.k === "kitab") {
@@ -263,9 +268,16 @@ export function start(W) {
     panah();
     if (fokus === maju && maju.disabled) mundur.focus();
     if (fokus === mundur && mundur.disabled) maju.focus();
-    const li = H[i].li;
-    gt.scrollTo({ left: li.offsetLeft - gt.clientWidth / 2 + li.offsetWidth / 2, behavior: diam || TENANG ? "auto" : "smooth" });
+    keTengah(diam);
     S.minta(1);
+  }
+  /* the ribbon of the open page comes to the middle, as far as there are others beside it; with the one just let go
+     next to it, the two together */
+  function keTengah(diam, dekat = H[di]) {
+    const dua = [H[di].li, dekat.li],
+      kiri = Math.min(...dua.map((li) => li.offsetLeft)),
+      kanan = Math.max(...dua.map((li) => li.offsetLeft + li.offsetWidth));
+    gt.scrollTo({ left: (kiri + kanan - gt.clientWidth) / 2, behavior: diam || TENANG ? "auto" : "smooth" });
   }
 
   /* ---------- letting go and putting back ---------- */
@@ -278,8 +290,11 @@ export function start(W) {
       ganti = () => {
         helai(x);
         x.pt.focus({ preventScroll: true });
+        if (di >= 0 && Math.abs(H.indexOf(x) - di) < 2) keTengah(false, x);
       },
       j = ada(i + 1, 1) >= 0 ? ada(i + 1, 1) : ada(i - 1, -1);
+    /* the others make room while it falls */
+    x.li.style.width = lebar(x) + "px";
     if (TENANG || !x.li.animate) ganti();
     else
       x.li.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(70%) rotate(7deg)", opacity: 0 }], {
@@ -379,8 +394,7 @@ export function start(W) {
   /* more than hang from the book: all of them below it, to run through */
   const semuanya = $("#semuanya");
   function daftar() {
-    const T = H[0] ? H[0].li.offsetWidth + 10 : 114,
-      penuh = H.length * T + 30 > gt.clientWidth;
+    const penuh = H.reduce((n, x) => n + lebar(x) + 10, 30) > gt.clientWidth;
     gt.classList.toggle("lebih", penuh);
     semuanya.hidden = !(penuh && H.length > 9);
     if (semuanya.hidden) return;

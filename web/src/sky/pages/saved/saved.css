@@ -184,8 +184,11 @@
     padding: 0 20px;
   }
   .gantung li {
+    display: grid;
+    justify-content: center;
     flex: none;
     width: var(--T);
+    transition: width 0.3s;
     transform-origin: 50% 0;
     animation: saved-ayun calc(6s + var(--i) * 0.53s) calc(var(--i) * -1.7s) ease-in-out infinite alternate;
   }
@@ -280,7 +283,9 @@
     filter: saturate(0.3);
   }
   .pt.lepas .nm {
-    font-size: 15.5px;
+    left: 16px;
+    right: 16px;
+    font-size: 15px;
     bottom: calc(var(--T) * 0.44);
     text-decoration: underline 1.5px;
     text-underline-offset: 0.26em;
@@ -464,6 +469,7 @@
   @media (prefers-reduced-motion: reduce) {
     .gantung li {
       animation: none;
+      transition: none;
     }
     .pt,
     .kakihal svg {
