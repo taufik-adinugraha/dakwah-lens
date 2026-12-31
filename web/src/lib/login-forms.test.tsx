@@ -24,7 +24,7 @@ const h = vi.hoisted(() => ({
 
 vi.mock("next/server", () => ({ after: (job: () => unknown) => void h.later.push(job) }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers({ "x-real-ip": h.ip }) }));
-vi.mock("next-auth", () => ({ AuthError: class extends Error {} }));
+vi.mock("next-auth", () => import("@auth/core/errors"));
 vi.mock("@/auth", () => ({ signIn: vi.fn() }));
 vi.mock("@/sky/messages", () => ({ WithMessages: (p: { children: React.ReactNode }) => p.children }));
 vi.mock("@/lib/auth-tokens", () => ({

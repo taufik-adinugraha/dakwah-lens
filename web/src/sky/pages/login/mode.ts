@@ -25,3 +25,22 @@ export function loginAddress(mode: Mode, from: URLSearchParams, email?: string):
 export function goOnTo(callbackUrl: string | null): string {
   return callbackUrl && /^\/(?![/\\])/.test(callbackUrl) ? callbackUrl : "/dashboard";
 }
+
+/** Longer than any page of this site: it isn't put into a mail. */
+const LONG = 400;
+
+/** The page the reader came from, for an address that has to carry it on; nothing when it is where one goes anyway. */
+function onward(callbackUrl: string | null): Record<string, string> {
+  const to = goOnTo(callbackUrl);
+  return to === "/dashboard" || to.length > LONG ? {} : { callbackUrl: to };
+}
+
+/** The link in the verification mail. The page somebody made the account for goes along. */
+export function verifyAddress(email: string, token: string, callbackUrl: string | null): string {
+  return `/auth/verify?${new URLSearchParams({ email, token, ...onward(callbackUrl) })}`;
+}
+
+/** Where that link leads when it worked: to signing in, and from there to that page. */
+export function verifiedAddress(email: string, callbackUrl: string | null): string {
+  return `/login?${new URLSearchParams({ verified: "1", email, ...onward(callbackUrl) })}`;
+}

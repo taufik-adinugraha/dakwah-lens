@@ -11,6 +11,8 @@ import { db, schema } from "@/db";
 import { consumeAuthToken, issueAuthToken } from "@/lib/auth-tokens";
 import { appUrl, renderEmail, sendEmail } from "@/lib/email";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { refusalMessage } from "@/lib/sign-in-refusal";
+import { verifyAddress } from "@/sky/pages/login/mode";
 
 /* ───────────────────────────────────────────────────────────────
  * Rate-limit budgets per auth endpoint.
@@ -155,7 +157,7 @@ export async function signupAction(formData: FormData): Promise<SignupResult> {
     role,
   });
 
-  await sendVerificationEmail(email);
+  await sendVerificationEmail(email, formData);
 
   return {
     ok: true,
@@ -168,11 +170,9 @@ export async function signupAction(formData: FormData): Promise<SignupResult> {
  * Email verification
  * ─────────────────────────────────────────────────────────────── */
 
-async function sendVerificationEmail(email: string): Promise<void> {
+async function sendVerificationEmail(email: string, form: FormData): Promise<void> {
   const { token } = await issueAuthToken("verify", email);
-  const link = appUrl(
-    `/auth/verify?email=${encodeURIComponent(email)}&token=${token}`,
-  );
+  const link = appUrl(verifyAddress(email, token, form.get("callbackUrl")?.toString() ?? null));
   await sendEmail({
     to: email,
     subject: "Verifikasi email · Dakwah-Lens",
@@ -240,7 +240,7 @@ export async function resendVerificationAction(
     return { ok: true };
   }
   // After the answer, so that the wait for the mail doesn't tell which addresses have an account.
-  after(() => sendVerificationEmail(email));
+  after(() => sendVerificationEmail(email, formData));
   return { ok: true };
 }
 
@@ -480,24 +480,8 @@ export async function signinAction(
     // Unreachable on success — signIn throws the redirect.
   } catch (error) {
     if (error instanceof AuthError) {
-      // The authorize callback in auth.ts throws CredentialsSignin
-      // with a distinct `.code` for each failure mode so the UI can
-      // surface a useful message instead of one generic "invalid".
-      const code = (error as AuthError & { code?: string }).code;
-      if (code === "email_unverified") {
-        return { ok: false, error: "error_email_unverified" };
-      }
-      if (code === "email_not_registered") {
-        return { ok: false, error: "error_email_not_registered" };
-      }
-      if (code === "oauth_only_account") {
-        return { ok: false, error: "error_oauth_only_account" };
-      }
-      if (code === "account_blocked") {
-        return { ok: false, error: "error_account_blocked" };
-      }
-      // Wrong password (authorize returned null) falls through to here.
-      return { ok: false, error: "error_invalid_credentials" };
+      // authorize() in auth.ts says why it refused; without a reason it was the wrong password.
+      return { ok: false, error: refusalMessage(error) };
     }
     // NEXT_REDIRECT and similar framework errors must propagate.
     throw error;
