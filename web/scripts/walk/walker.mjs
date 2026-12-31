@@ -373,10 +373,15 @@ export async function send(page, button, note, options = {}) {
 
 /** The same for a form of /admin: with the answer the page loads itself again (src/components/SentForm.tsx says why). */
 export async function save(page, button, note, options) {
-  const before = await page.evaluate(() => performance.timeOrigin);
+  await (await find(page, button, options)).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
+  const [before, height] = await page.evaluate(() => [performance.timeOrigin, scrollY]);
   await send(page, button, note, options);
   await until(page, (was) => performance.timeOrigin !== was && document.readyState === "complete", "sent, but the page didn't load itself again", before);
   await ready(page);
+  // Where the last form of a list has gone, nothing is left that could bring the page back to its place.
+  const [now, most, forms] = await page.evaluate(() => [scrollY, document.documentElement.scrollHeight - innerHeight, document.querySelectorAll("main form:not([method])").length]);
+  if (forms) must(Math.abs(now - Math.min(height, most)) < 80, `after loading again the page stands at ${Math.round(now)}, not at ${Math.round(height)}`);
+  else note?.("no form is left on the page");
 }
 
 export const words = (page, selector) =>
