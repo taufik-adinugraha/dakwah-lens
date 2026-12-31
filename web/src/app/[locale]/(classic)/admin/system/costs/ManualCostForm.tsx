@@ -1,10 +1,10 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 
 import { Link } from "@/i18n/navigation";
 import { KNOWN_PROVIDERS, providerLabel } from "@/lib/cost-providers";
-import { loadAgain } from "@/lib/load-again";
+import { backToPlace, loadAgain } from "@/lib/load-again";
 import {
   addManualCost,
   updateManualCost,
@@ -50,6 +50,7 @@ export function ManualCostForm({ editRow }: { editRow: ManualCostEditRow | null 
     if (answer?.ok) loadAgain(window.location.pathname);
     return answer;
   }, null);
+  useEffect(backToPlace, []);
 
   return (
     <form

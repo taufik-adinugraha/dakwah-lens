@@ -1,9 +1,29 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { thenLoadAgain } from "./load-again";
+import { backToPlace, loadAgain, thenLoadAgain } from "./load-again";
+
+/** As much of a browser as this needs. */
+function browser(pathname: string, scrollY: number) {
+  const kept = new Map<string, string>();
+  const window = {
+    scrollY,
+    location: { pathname, reload: vi.fn() },
+    history: { scrollRestoration: "auto", replaceState: (_: unknown, __: string, to: string) => void (window.location.pathname = to) },
+    sessionStorage: {
+      getItem: (k: string) => kept.get(k) ?? null,
+      setItem: (k: string, v: string) => void kept.set(k, v),
+      removeItem: (k: string) => void kept.delete(k),
+    },
+    scrollTo: vi.fn(),
+  };
+  vi.stubGlobal("window", window);
+  return window;
+}
+
+afterEach(() => vi.unstubAllGlobals());
 
 describe("a form of /admin that is sent", () => {
   it("loads the page again when the server has taken it, not before", async () => {
@@ -21,6 +41,25 @@ describe("a form of /admin that is sent", () => {
     const load = vi.fn();
     await expect(thenLoadAgain(() => Promise.reject(new Error("vendor_required")), load)(new FormData())).rejects.toThrow("vendor_required");
     expect(load).not.toHaveBeenCalled();
+  });
+
+  it("puts the page back at the same height, once", () => {
+    const window = browser("/id/admin/rooms", 1240.4);
+    loadAgain();
+    expect(window.location.reload).toHaveBeenCalledOnce();
+    expect(window.history.scrollRestoration).toBe("manual");
+    backToPlace();
+    backToPlace();
+    expect(window.scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 1240, behavior: "instant" });
+    expect(window.history.scrollRestoration).toBe("auto");
+  });
+
+  it("leaves another page where it is", () => {
+    const window = browser("/id/admin/system/inbox", 800);
+    loadAgain();
+    window.location.pathname = "/id/admin/system/rss";
+    backToPlace();
+    expect(window.scrollTo).not.toHaveBeenCalled();
   });
 
   // Next 16.2 sometimes doesn't show what such a form has changed (components/SentForm.tsx says more).
