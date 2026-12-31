@@ -38,14 +38,19 @@ describe("one piece of a briefing", () => {
     expect(page("deliverable", { pieces: [] })).toContain(`href="/id/briefings/${briefing}"`);
   });
 
-  it("leads to flyers one can still see: of a past week those of its own briefing, not the gallery of the newest", () => {
+  it("leads to the flyers of its own briefing, whatever its age: the gallery has only the newest edition", () => {
     const { briefing } = fixture("deliverable");
-    expect(page("deliverable")).toContain('href="/id/flyers/public?topic=');
-    const older = page("deliverable", { older: true, sameWeek: false });
-    expect(older).toContain(`href="/id/briefings/${briefing}#flyer"`);
-    expect(older).not.toContain("/flyers/public");
-    expect(textOf(older)).toContain(words.all_theme);
-    for (const now of [words.all_week, words.more_khutbah]) expect(textOf(older)).not.toContain(now);
+    for (const more of [{}, { older: true, sameWeek: false }]) {
+      const html = page("deliverable", more);
+      expect(html).toContain(`href="/id/briefings/${briefing}#flyer"`);
+      expect(html).not.toContain("/flyers/public");
+    }
+  });
+
+  it("doesn't call the materials of a past week this week's", () => {
+    const older = textOf(page("deliverable", { older: true, sameWeek: false }));
+    expect(older).toContain(words.all_theme);
+    for (const now of [words.all_week, words.more_khutbah]) expect(older).not.toContain(now);
   });
 
   it("says that it is no fatwa, and that a text of a past week is one", () => {
