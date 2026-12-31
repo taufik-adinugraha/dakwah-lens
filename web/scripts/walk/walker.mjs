@@ -1,0 +1,306 @@
+/**
+ * What every part of the walk uses: a Chrome without a window, a "person" with a browser of their own, steps that end
+ * in a picture, and the watch over everything that goes wrong meanwhile (console, answers of 400 and up, the server's
+ * log, sideways scrolling, English where Indonesian belongs).
+ */
+import fs from "node:fs";
+import path from "node:path";
+import puppeteer from "puppeteer";
+
+import { newLines } from "./server-log.mjs";
+
+export const BASE = process.env.WALK_URL ?? "http://localhost:3000";
+export const SCREENS = {
+  phone: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+  laptop: { width: 1427, height: 695, isMobile: false, hasTouch: false, deviceScaleFactor: 1 },
+};
+const AGENTS = {
+  phone:
+    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36",
+  laptop:
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+};
+/** "2026-12-31", the day in Jakarta. */
+export const dayOf = (date) => new Date(date.getTime() + 7 * 3_600_000).toISOString().slice(0, 10);
+export const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+
+/** Words that only stand on a page when a text was forgotten, and faults that show as text. */
+const ENGLISH =
+  /\b(the|and|your|you|please|with|this|sign (?:in|up|out)|log ?in|loading|submit|search|settings|not found|something went wrong|click|read more|close|cancel|undefined|NaN|null|MISSING_MESSAGE)\b|\[object|\b[A-Z][A-Za-z]+\.[a-z]+_[a-z_]+\b/g;
+
+export async function openWalk({ screen, part, out }) {
+  fs.mkdirSync(out, { recursive: true });
+  const downloads = path.join(out, "downloads");
+  const browser = await puppeteer.launch({
+    executablePath: process.env.CHROME ?? "/usr/bin/google-chrome",
+    headless: true,
+    args: [
+      "--no-sandbox",
+      "--hide-scrollbars",
+      "--enable-unsafe-swiftshader",
+      "--ignore-gpu-blocklist",
+      "--lang=id-ID",
+      "--disable-features=HttpsUpgrades",
+    ],
+  });
+  /** Everything of this walk, for the report. */
+  const steps = [];
+  let people = 0;
+
+  /** Somebody with a browser of their own: nothing kept, an address of their own (the site counts tries per address). */
+  async function person(name) {
+    const context = await browser.createBrowserContext();
+    await context.overridePermissions(new URL(BASE).origin, ["clipboard-read", "clipboard-write"]);
+    const address = `203.0.113.${++people + (screen === "phone" ? 0 : 100)}`;
+    /** What went wrong in the browser since the last step. */
+    let faults = [];
+    /** Answers the next step expects, like 404: they are no fault there. */
+    let expected = [];
+    const pages = [];
+
+    async function tab() {
+      const page = await context.newPage();
+      pages.push(page);
+      await page.setUserAgent({ userAgent: AGENTS[screen] });
+      await page.setExtraHTTPHeaders({ "x-forwarded-for": address, "accept-language": "id-ID,id;q=0.9" });
+      await page.emulateTimezone("Asia/Jakarta");
+      await page.setViewport(SCREENS[screen]);
+      const cdp = await page.createCDPSession();
+      await cdp.send("Browser.setDownloadBehavior", {
+        behavior: "allow",
+        browserContextId: context.id,
+        downloadPath: downloads,
+        eventsEnabled: true,
+      });
+      page.on("pageerror", (e) => faults.push(`script: ${e.message}`));
+      page.on("console", (m) => {
+        if (m.type() !== "error" && !/hydrat/i.test(m.text())) return;
+        const from = m.location()?.url ?? "";
+        // The answer itself is written down below, with its address.
+        if (/Failed to load resource/.test(m.text())) return;
+        faults.push(`console: ${m.text().slice(0, 300)}${from ? ` (${from.replace(BASE, "")})` : ""}`);
+      });
+      page.on("response", (r) => {
+        if (r.status() < 400) return;
+        const url = r.url();
+        const ours = url.startsWith(BASE);
+        if (ours && expected.includes(r.status())) return;
+        faults.push(`answer ${r.status()}: ${ours ? url.slice(BASE.length) : url}`.slice(0, 300));
+      });
+      page.on("requestfailed", (r) => {
+        const why = r.failure()?.errorText ?? "";
+        if (!r.url().startsWith(BASE) || /ABORTED/.test(why)) return;
+        faults.push(`request failed: ${r.url().slice(BASE.length)} ${why}`);
+      });
+      return page;
+    }
+    const page = await tab();
+
+    const self = {
+      name,
+      page,
+      tab,
+      context,
+      expect: (...statuses) => (expected = statuses),
+      takeFaults() {
+        const got = [...new Set(faults)];
+        faults = [];
+        expected = [];
+        return got;
+      },
+      async go(to, { on = page } = {}) {
+        const answer = await on.goto(to.startsWith("http") ? to : BASE + to, { waitUntil: "load", timeout: 45_000 });
+        await ready(on);
+        return answer;
+      },
+      close: () => context.close(),
+    };
+    return self;
+  }
+
+  /**
+   * One step of the walk: what is done, a picture of how the page then looks, and everything that went wrong meanwhile.
+   * A step that fails is written down and the walk goes on. `english: false` for the pages of the owner.
+   */
+  async function step(who, no, title, act, { english = true, on, expect = [] } = {}) {
+    const started = Date.now();
+    const page = on?.() ?? who.page;
+    who.expect(...expect);
+    const at = String(steps.length + 1).padStart(2, "0");
+    const entry = { no, title, ok: true, notes: [], faults: [], picture: null };
+    steps.push(entry);
+    const note = (words) => entry.notes.push(words);
+    try {
+      await act({ page, note });
+    } catch (e) {
+      entry.ok = false;
+      entry.error = String(e?.message ?? e).slice(0, 600);
+    }
+    try {
+      const shown = on?.() ?? who.page;
+      await pause(350);
+      entry.picture = `${part}-${screen}-${at}.jpg`;
+      const look = await shown.evaluate(
+        (source) => {
+          const e = document.documentElement;
+          const text = document.body?.innerText ?? "";
+          const found = [...text.matchAll(new RegExp(source, "g"))].map((m) =>
+            text.slice(Math.max(0, m.index - 40), m.index + 50).replace(/\s+/g, " "),
+          );
+          return { wide: Math.max(e.scrollWidth, document.body?.scrollWidth ?? 0) - e.clientWidth, found, path: location.pathname + location.search };
+        },
+        ENGLISH.source,
+      );
+      entry.path = look.path.replace(/token=[^&]+/, "token=…");
+      if (look.wide > 1) entry.faults.push(`scrolls sideways by ${look.wide} px`);
+      if (english && look.found.length) entry.faults.push(...[...new Set(look.found)].slice(0, 6).map((w) => `English? "${w}"`));
+      await shown.screenshot({ path: path.join(out, entry.picture), type: "jpeg", quality: 72 });
+    } catch (e) {
+      entry.faults.push(`no picture: ${String(e.message).slice(0, 200)}`);
+      entry.picture = null;
+    }
+    entry.faults.push(...who.takeFaults(), ...newLines());
+    entry.ms = Date.now() - started;
+    const mark = !entry.ok ? "FAILED" : entry.faults.length ? "ok, but" : "ok";
+    console.log(`${mark.padEnd(7)} ${no} ${title} (${entry.ms} ms)`);
+    if (entry.error) console.log(`        ${entry.error}`);
+    for (const line of [...entry.notes.map((n) => `. ${n}`), ...entry.faults.map((f) => `! ${f}`)])
+      console.log(`        ${line}`);
+    return entry.ok;
+  }
+
+  async function close() {
+    fs.writeFileSync(path.join(out, `${part}-${screen}.json`), JSON.stringify({ part, screen, steps }, null, 1));
+    await browser.close();
+    return steps;
+  }
+  return { person, step, close, downloads, screen, phone: screen === "phone" };
+}
+
+/** The scripts of a page of the new design are at work (`siap`); the pages under /admin only have to be there. */
+export async function ready(page) {
+  await page
+    .waitForFunction(
+      () => {
+        const c = document.documentElement.classList;
+        return document.readyState === "complete" && (!document.querySelector("header.atas") || c.contains("siap") || c.contains("tanpa-gl"));
+      },
+      { timeout: 20_000 },
+    )
+    .catch(() => {});
+  await pause(500);
+}
+
+/** The first thing that matches and can be seen; waits for it. `text` is part of its words, or a RegExp. */
+export async function find(page, selector, { text, timeout = 12_000 } = {}) {
+  const words = text instanceof RegExp ? { source: text.source, flags: text.flags } : text;
+  const handle = await page
+    .waitForFunction(
+      (css, want) => {
+        const fits = (e) => {
+          if (!want) return true;
+          const all = `${e.innerText ?? ""} ${e.getAttribute("aria-label") ?? ""}`;
+          return typeof want === "string" ? all.includes(want) : new RegExp(want.source, want.flags).test(all);
+        };
+        return [...document.querySelectorAll(css)].find(
+          (e) => e.checkVisibility({ visibilityProperty: true, opacityProperty: false }) && e.getClientRects().length > 0 && fits(e),
+        );
+      },
+      { timeout, polling: 100 },
+      selector,
+      words ?? null,
+    )
+    .catch(() => null);
+  if (!handle) throw new Error(`not on the page: ${selector}${text ? ` with "${text}"` : ""}`);
+  return handle.asElement();
+}
+
+export const isThere = (page, selector, options) =>
+  find(page, selector, { timeout: 1_500, ...options }).then(
+    () => true,
+    () => false,
+  );
+
+/** Presses it as a person does: it has to be in sight, stand still, and nothing may lie over it. */
+export async function press(page, target, options = {}) {
+  const element = typeof target === "string" ? await find(page, target, options) : target;
+  const point = await element.evaluate(async (e) => {
+    const box = () => e.getBoundingClientRect();
+    const frame = () => new Promise((done) => requestAnimationFrame(done));
+    const inside = () => {
+      const b = box();
+      return b.top >= 70 && b.bottom <= innerHeight - 70;
+    };
+    if (!inside()) e.scrollIntoView({ block: "center", behavior: "instant" });
+    let last = box(), still = 0;
+    for (let i = 0; i < 180 && still < 4; i++) {
+      await frame();
+      const b = box();
+      still = Math.abs(b.top - last.top) + Math.abs(b.left - last.left) < 0.5 ? still + 1 : 0;
+      last = b;
+    }
+    // A link over two lines: the middle of its first line.
+    const r = [...e.getClientRects()].find((q) => q.width > 2 && q.height > 2) ?? box();
+    // The first place on it where a finger really meets it.
+    for (const [kx, ky] of [[0.5, 0.5], [0.5, 0.25], [0.5, 0.75], [0.25, 0.5], [0.75, 0.5]]) {
+      const x = r.left + r.width * kx, y = r.top + r.height * ky;
+      const hit = document.elementFromPoint(x, y);
+      if (hit && (e.contains(hit) || hit.contains(e) && hit.tagName === "LABEL" || hit.closest("label")?.control === e)) return { x, y };
+    }
+    const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    return { covered: hit ? `${hit.tagName.toLowerCase()}${hit.id ? `#${hit.id}` : ""}.${[...hit.classList].join(".")}` : "nothing (outside the screen)" };
+  });
+  if (point.covered) throw new Error(`cannot be pressed, over it lies ${point.covered}: ${typeof target === "string" ? target : ""} ${options.text ?? ""}`);
+  if (page.viewport().hasTouch) await page.touchscreen.tap(point.x, point.y);
+  else await page.mouse.click(point.x, point.y);
+  await pause(options.after ?? 250);
+  return element;
+}
+
+/** Types into a field, as with a keyboard; what stood there goes. */
+export async function type(page, selector, words) {
+  const field = await press(page, selector, { after: 60 });
+  await field.evaluate((e) => e.select?.());
+  if (words) await field.type(words, { delay: 8 });
+  else await page.keyboard.press("Backspace");
+}
+
+/** Presses something that leads to another page and waits until that one stands. */
+export async function follow(page, target, options = {}) {
+  const before = page.url();
+  await press(page, target, options);
+  await page.waitForFunction((was) => location.href !== was, { timeout: options.timeout ?? 20_000 }, before).catch(() => {
+    throw new Error(`pressed, but the page stayed: ${typeof target === "string" ? target : ""} ${options.text ?? ""}`);
+  });
+  await page.waitForFunction(() => document.readyState === "complete", { timeout: 20_000 }).catch(() => {});
+  await ready(page);
+}
+
+export const words = (page, selector) =>
+  find(page, selector).then((e) => e.evaluate((n) => (n.innerText ?? n.textContent).replace(/\s+/g, " ").trim()));
+
+export function must(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+/** Waits until `ask` in the page is true. */
+export const until = (page, ask, message, ...args) =>
+  page.waitForFunction(ask, { timeout: 12_000, polling: 100 }, ...args).catch(() => {
+    throw new Error(message);
+  });
+
+/** Waits for a file with that ending in the folder of the downloads and gives its first bytes. */
+export async function downloaded(folder, ending, { timeout = 60_000 } = {}) {
+  const end = Date.now() + timeout;
+  while (Date.now() < end) {
+    const name = fs.existsSync(folder) && fs.readdirSync(folder).find((f) => f.endsWith(ending));
+    if (name) {
+      const file = path.join(folder, name);
+      const bytes = fs.readFileSync(file);
+      fs.rmSync(file);
+      return { name, bytes };
+    }
+    await pause(200);
+  }
+  throw new Error(`no file *${ending} came down`);
+}

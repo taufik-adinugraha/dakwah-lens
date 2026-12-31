@@ -1,0 +1,172 @@
+name: Design branch walk
+
+# Somebody walks through the new design as it runs: signs up, saves, writes in a discussion room, opens every page of
+# the owner, on a phone and on a laptop. The site stands on this machine with an empty database, texts it published
+# before, and people who don't exist (web/scripts/walk). It uses no secrets, sends no mail and deploys nothing.
+# Remove this file, or give it another branch, when `desain-langit` is merged.
+on:
+  push:
+    branches: [desain-langit]
+    paths: ["web/**", ".github/workflows/design-walk.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-walk-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PUPPETEER_SKIP_DOWNLOAD: "true"
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  # The built site, as in web/Dockerfile. Kept until something it is built from changes.
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: kept
+        with:
+          path: /tmp/site.tgz
+          key: walk-site-${{ hashFiles('web/src/**', 'web/public/**', 'web/assets/**', 'web/messages/**', 'web/package-lock.json', 'web/next.config.ts', 'web/postcss.config.mjs', 'web/tsconfig.json') }}
+      - uses: actions/setup-node@v4
+        if: steps.kept.outputs.cache-hit != 'true'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build
+        if: steps.kept.outputs.cache-hit != 'true'
+        working-directory: web
+        run: |
+          set -euo pipefail
+          npm ci --prefer-offline --no-audit
+          npm run build
+          mkdir -p /tmp/pack/.next
+          cp -r .next/standalone/. /tmp/pack/
+          cp -r .next/static /tmp/pack/.next/static
+          cp -r public assets /tmp/pack/
+          tar -czf /tmp/site.tgz -C /tmp/pack .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: walk-site
+          path: /tmp/site.tgz
+          retention-days: 1
+          compression-level: 0
+
+  # The tables, made by the api's own migrations.
+  tables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: kept
+        with:
+          path: /tmp/tables.sql
+          key: walk-tables-${{ hashFiles('api/alembic/**', 'api/alembic.ini', 'api/src/api/models/**', 'api/uv.lock') }}
+      - uses: astral-sh/setup-uv@v5
+        if: steps.kept.outputs.cache-hit != 'true'
+      - name: Run the migrations
+        if: steps.kept.outputs.cache-hit != 'true'
+        working-directory: api
+        env:
+          DATABASE_URL: postgresql+asyncpg://postgres@localhost:5432/walk
+        run: |
+          set -euo pipefail
+          docker run -d --name pg -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=walk -p 5432:5432 postgres:16
+          uv sync --frozen --no-dev
+          timeout 60 sh -c 'until docker exec pg pg_isready -h localhost -U postgres; do sleep 1; done'
+          uv run --no-dev alembic upgrade head
+          docker exec pg pg_dump -U postgres --no-owner walk > /tmp/tables.sql
+          wc -l /tmp/tables.sql
+      - uses: actions/upload-artifact@v4
+        with:
+          name: walk-tables
+          path: /tmp/tables.sql
+          retention-days: 1
+
+  walk:
+    needs: [site, tables]
+    name: ${{ matrix.part }}, ${{ matrix.screen }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [account]
+        screen: [phone, laptop]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: walk
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 3s --health-retries 20
+      qdrant:
+        image: qdrant/qdrant:v1.12.4
+        ports: ["6333:6333"]
+    defaults:
+      run:
+        shell: bash
+    env:
+      DATABASE_URL: postgresql://postgres@localhost:5432/walk
+      QDRANT_URL: http://localhost:6333
+      WALK_SECRETS: /tmp/walk-secrets.json
+      SERVER_LOG: /tmp/server.log
+      CHROME: /usr/bin/google-chrome
+      TZ: Asia/Jakarta
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --prefer-offline --no-audit
+        working-directory: web
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: walk-*
+          path: /tmp/built
+      - name: Tables, texts and people
+        run: |
+          set -euo pipefail
+          docker exec -i ${{ job.services.postgres.id }} psql -q -v ON_ERROR_STOP=1 -U postgres walk < /tmp/built/walk-tables/tables.sql > /dev/null
+          node web/scripts/walk/secrets.mjs "$WALK_SECRETS" > /tmp/walk.env
+          (cd web && node scripts/walk/seed.mjs)
+      - name: Start the site
+        env:
+          NODE_ENV: production
+          HOSTNAME: 0.0.0.0
+          PORT: "3000"
+          NEXTAUTH_URL: http://localhost:3000
+          AUTH_TRUST_HOST: "true"
+          PUPPETEER_EXECUTABLE_PATH: /usr/bin/google-chrome
+          UPLOAD_DIR: /tmp/uploads
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/site /tmp/uploads && tar -xzf /tmp/built/walk-site/site.tgz -C /tmp/site
+          set -a; . /tmp/walk.env; set +a
+          cd /tmp/site && nohup node server.js > "$SERVER_LOG" 2>&1 &
+          timeout 60 sh -c 'until curl -fsS -o /dev/null http://localhost:3000/id; do sleep 1; done'
+      - name: Walk
+        working-directory: web
+        run: node scripts/walk/walk.mjs --part ${{ matrix.part }} --screen ${{ matrix.screen }} --out /tmp/walk
+      # Mails with their links stand in the log: the links go, and nothing in it is a real person's.
+      - name: The server's log
+        if: always()
+        run: |
+          mkdir -p /tmp/walk && rm -rf /tmp/walk/downloads
+          sed -E 's/token=[A-Za-z0-9._-]+/token=…/g' "$SERVER_LOG" > /tmp/walk/server-${{ matrix.part }}-${{ matrix.screen }}.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seen-${{ matrix.part }}-${{ matrix.screen }}
+          path: /tmp/walk
+          retention-days: 3
