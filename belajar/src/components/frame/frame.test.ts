@@ -86,7 +86,9 @@ describe("the header", () => {
       const [, home, ...rest] = all;
       const main = (path: string) => `/${locale}${path}`;
       expect("data-brand" in home.a && home.a.href).toBe(main(""));
-      expect(home.text).toBe("Dakwah-Lens");
+      // the emblem alone, and it carries the name for whoever listens
+      expect(home.text).toBe("");
+      expect(headerOf(render(locale, "/konsep"))).toMatch(/<img [^>]*emblem-kecil\.webp[^>]*alt="Dakwah-Lens"|<img [^>]*alt="Dakwah-Lens"[^>]*emblem-kecil\.webp/);
       expect(rest.map((l) => l.a.href)).toEqual(["/atlas/", main("/media/video"), main("/briefings"), `/belajar/${locale}`, main("/kitab"), main("/cari"), main("/dashboard")]);
       expect(all.filter((l) => l.a["aria-current"]).map((l) => [l.a.href, l.a["aria-current"]])).toEqual([[`/belajar/${locale}`, "true"]]);
       expect(links(headerOf(render(locale, "/", framed(FrontFrame)))).find((l) => l.a["aria-current"])?.a["aria-current"]).toBe("page");
