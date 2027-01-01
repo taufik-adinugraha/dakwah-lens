@@ -25,12 +25,12 @@ const MOVE = "text-[0.82rem]! px-1! @[19.5rem]:text-base! max-sm:@[19.5rem]:px-3
 const MOVE_ICON = "hidden size-4 shrink-0 @[19.5rem]:block";
 
 /** What is heard and where: a lemma has no recording of its own (pipeline/kosakata_voice.py). */
-function Heard({ card, noteId }: { card: Card; noteId: string }) {
+function Heard({ card, noteId, autoPlay }: { card: Card; noteId: string; autoPlay: boolean }) {
   const t = useTranslations("Kosakata");
   const v = card.voice;
   return (
     <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-      <ClipButton loc={v.loc} clip={v.clip} word={card.translit} noteId={v.final ? noteId : undefined} />
+      <ClipButton loc={v.loc} clip={v.clip} word={card.translit} noteId={v.final ? noteId : undefined} autoPlay={autoPlay} />
       <p className="min-w-0 text-sm text-ink-muted">
         {t("heard")}{" "}
         <bdi lang="ar" dir="rtl" className="arabic-inline text-ar-sm text-ink">
@@ -44,7 +44,7 @@ function Heard({ card, noteId }: { card: Card; noteId: string }) {
   );
 }
 
-function WordCardView({ card, source }: { card: WordCard; source: string }) {
+function WordCardView({ card, source, autoPlay }: { card: WordCard; source: string; autoPlay: boolean }) {
   const t = useTranslations("KosakataPath");
   const locale = useLocale();
   const mine = locale === "en" ? "en" : "id";
@@ -56,7 +56,7 @@ function WordCardView({ card, source }: { card: WordCard; source: string }) {
         </p>
         <p className="-mt-2 text-lg text-ink-muted sm:mt-1">{card.translit}</p>
       </div>
-      <Heard card={card} noteId={`voice-note-${card.key}`} />
+      <Heard card={card} noteId={`voice-note-${card.key}`} autoPlay={autoPlay} />
       <section data-path-meaning="">
         <h2 className="font-display text-xl text-ink">{t("meanings")}</h2>
         <ol className="mt-2 space-y-2">
@@ -82,7 +82,7 @@ function WordCardView({ card, source }: { card: WordCard; source: string }) {
   );
 }
 
-function PartCardView({ card }: { card: PartCard }) {
+function PartCardView({ card, autoPlay }: { card: PartCard; autoPlay: boolean }) {
   const t = useTranslations("KosakataPath");
   const locale = useLocale();
   const mine = locale === "en" ? "en" : "id";
@@ -108,7 +108,7 @@ function PartCardView({ card }: { card: PartCard }) {
           <PartTiles word={card.word} />
         </div>
         <div className="mt-3">
-          <Heard card={card} noteId={`voice-note-${card.key}`} />
+          <Heard card={card} noteId={`voice-note-${card.key}`} autoPlay={autoPlay} />
         </div>
         <p className="mt-3 text-base text-ink">
           <MixedText text={t("part_note", { translit: card.translit, meaning: card.meaning[mine] })} />
@@ -128,7 +128,8 @@ function PartCardView({ card }: { card: PartCard }) {
 
 /**
  * One batch, a card at a time. Its ten recordings are fetched at idle, so a press plays at once (nothing
- * with Save-Data). A locked batch's address says so and offers the way in: nothing here is secret, the
+ * with Save-Data), and a card plays its word when it opens (owner 2027-01-01), once it is known which card that
+ * is: the one the learner was at. A locked batch's address says so and offers the way in: nothing here is secret, the
  * list shows every word. The page opens at the card the learner was at, and the cards seen are marked, until
  * the batch's test has been taken (visitors' list of 2026-12-30, A36).
  */
@@ -181,7 +182,7 @@ export function BatchLearn({ level, batch, cards, order, testHref, source }: { l
   const card = cards[i];
   const last = i === cards.length - 1;
   return (
-    <ClipPlayerProvider prefetch={cards.map((c) => c.voice.clip.url)}>
+    <ClipPlayerProvider card prefetch={cards.map((c) => c.voice.clip.url)}>
       <NextBarPage
         head={<PageHead up={up} meta={t(level === 0 ? "part_of" : "word_of", { i: i + 1, n: cards.length })} title={title} />}
         bar={
@@ -231,7 +232,7 @@ export function BatchLearn({ level, batch, cards, order, testHref, source }: { l
           ))}
         </ol>
         <div ref={cardRef} className="mt-3">
-          {card.type === "word" ? <WordCardView key={card.key} card={card} source={source} /> : <PartCardView key={card.key} card={card} />}
+          {card.type === "word" ? <WordCardView key={card.key} card={card} source={source} autoPlay={open} /> : <PartCardView key={card.key} card={card} autoPlay={open} />}
         </div>
       </NextBarPage>
       {last ? null : (

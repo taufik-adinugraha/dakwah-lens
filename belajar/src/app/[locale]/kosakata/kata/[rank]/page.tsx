@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/kosakata
  * One word of the Qur'an vocabulary list: its recording, its meanings, each with the ayat that show it
  * (the chips open the same ayah popup as the fact cards: Arabic, translation, the imam's recitation),
  * its counts, root and forms. A lemma has no recording of its own, so the recording of one real place
- * is played and the page says which form that is and where (pipeline/kosakata_voice.py). Rendered per request from one small file (lib/kosakata.ts). Lighter than
+ * is played, by itself when the page opens (owner 2027-01-01), and the page says which form that is and where (pipeline/kosakata_voice.py). Rendered per request from one small file (lib/kosakata.ts). Lighter than
  * the lesson Kosakata page, which cites a kitab by page: this page says so, and links to that page
  * when the word has one.
  */
@@ -93,13 +93,14 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
         </PageHead>
 
         <Sheet>
-          <ClipPlayerProvider prefetch={[word.voice.url]}>
+          <ClipPlayerProvider card prefetch={[word.voice.url]}>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <ClipButton
                 loc={word.voice.loc}
                 clip={wordClip(word.voice)}
                 word={word.translit}
                 noteId={word.voice.final ? "kosakata-voice-note" : undefined}
+                autoPlay
               />
               <p className="min-w-0 text-sm text-ink-muted">
                 {t("heard")}{" "}

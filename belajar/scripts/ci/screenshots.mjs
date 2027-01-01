@@ -1492,6 +1492,11 @@ async function kosakataVoiceChecks(page, vp) {
     if (!(await page.locator("main").innerText()).includes(a.voice.form)) fail(`the page of ${a.translit} does not show ${a.voice.form}`);
     if ((await page.locator("[data-clip-note]").count()) !== 0) fail(`${a.translit} is not ayah-final, yet its page has a stop note`);
     await page.screenshot({ path: `shots/${vp}-kosakata-word.png`, fullPage: true });
+    // Opened from the list, a word plays by itself (owner 2027-01-01).
+    await page.goto(`${BASE}/belajar/id/kosakata?hal=1`, { waitUntil: "networkidle" });
+    await page.locator(`main a[href$="/kosakata/kata/${b.rank}"]`).first().click();
+    await page.waitForSelector(`${button(b)}[data-state="playing"]`, { timeout: 8000 }).catch(() => fail(`${b.translit}, opened from the list, does not play by itself`));
+    if (!page.url().endsWith(`/kosakata/kata/${b.rank}`)) fail(`the word of the list opened ${page.url()}`);
     const atEnd = words.find((w) => w.voice.final);
     if (!atEnd) fail("no word on the first page has an ayah-final place: this check needs one");
     await page.goto(`${BASE}/belajar/id/kosakata/kata/${atEnd.rank}`, { waitUntil: "networkidle" });
@@ -1691,7 +1696,11 @@ async function kosakataPathChecks(page, vp) {
     await sideways("a part's card");
     await page.screenshot({ path: `shots/${vp}-kosakata-path-part.png`, fullPage: true });
     const cards = pathFile.levels[0].batches[0].length;
-    for (let i = 1; i < cards; i++) await page.locator("[data-path-next]").click();
+    // A card plays its word when it opens (owner 2027-01-01): the press that opens it is the only one.
+    for (let i = 1; i < cards; i++) {
+      await page.locator("[data-path-next]").click();
+      if (i === 1) await page.waitForSelector('[data-path-card]:not([data-path-card="p-wa"]) button[data-clip][data-state="playing"]', { timeout: 8000 }).catch(() => fail("the next card does not play its word by itself"));
+    }
     await page.locator("[data-path-start-test]").click();
     await page.waitForSelector("[data-path-begin]", { timeout: 8000 });
     await page.locator("[data-path-begin]").click();

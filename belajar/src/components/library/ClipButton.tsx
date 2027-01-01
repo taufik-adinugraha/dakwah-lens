@@ -3,10 +3,11 @@
 import clsx from "clsx";
 import { Play, RotateCcw, Square } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { createContext, type ReactNode, useContext, useId } from "react";
+import { createContext, type ReactNode, useContext, useEffect, useEffectEvent, useId } from "react";
 
 import { useClipPlayer } from "@/hooks/useClipPlayer";
 import { useMediaPrefetch } from "@/hooks/useMediaPrefetch";
+import { firstTouch } from "@/lib/card-sound";
 import { type Clip, clipView } from "@/lib/clips";
 import { pageMediaPlan } from "@/lib/media-prefetch";
 import { isQuranCom } from "@/lib/wordvoice-core";
@@ -18,9 +19,10 @@ const ClipPlayerContext = createContext<Player | null>(null);
  * The page's one clip player (src/hooks/useClipPlayer.ts: one Audio element) for the example
  * buttons under it, and the fetch ahead of their files (`prefetch`, the page's own order). One per page: the concept page's card
  * (ConceptCard) and the Harakat page's signs (HarakatChart) each put one around their examples.
+ * `card`: a page whose card plays by itself (Kosakata: src/lib/card-sound.ts).
  */
-export function ClipPlayerProvider({ children, prefetch = [] }: { children: ReactNode; prefetch?: readonly (string | null | undefined)[] }) {
-  const player = useClipPlayer();
+export function ClipPlayerProvider({ children, prefetch = [], card = false }: { children: ReactNode; prefetch?: readonly (string | null | undefined)[]; card?: boolean }) {
+  const player = useClipPlayer({ card });
   // The page's example files, fetched at idle in the order the page shows them (at most
   // PAGE_PREFETCH_MAX_FILES; nothing with Save-Data): a press then plays at once.
   useMediaPrefetch({ page: pageMediaPlan(prefetch) });
@@ -70,6 +72,8 @@ function LoadingMark({ className }: { className?: string }) {
  *   are said once, by the page's ClipPageStatus; the button shows only the turning mark.
  * - `playerKey`: the player's key for this button, for a caller that also plays it itself (a test, on a
  *   right answer), so the button shows that it is playing. By default the button's own id.
+ * - `autoPlay`: the word plays by itself once the button is there (a Kosakata card that opens, owner
+ *   2027-01-01), as if it had been pressed; where the browser wants a touch first, at the first touch.
  * - Without a ClipPlayerProvider above it, nothing is drawn.
  */
 export function ClipButton({
@@ -80,6 +84,7 @@ export function ClipButton({
   className,
   compact = false,
   playerKey,
+  autoPlay = false,
 }: {
   loc: string;
   clip: Clip;
@@ -88,6 +93,7 @@ export function ClipButton({
   className?: string;
   compact?: boolean;
   playerKey?: string;
+  autoPlay?: boolean;
 }) {
   const player = useContext(ClipPlayerContext);
   const t = useTranslations("Clip");
@@ -96,6 +102,19 @@ export function ClipButton({
   const ownId = useId();
   const id = playerKey ?? ownId;
   const statusId = `${ownId}-status`;
+  const openWith = useEffectEvent((onBlocked: () => void) => player?.play(id, clip, onBlocked) ?? true);
+  useEffect(() => {
+    if (!autoPlay || document.hidden) return;
+    let undo = () => {};
+    const go = () => openWith(() => void (undo = firstTouch(go)));
+    // In the click that opened the next card, while the browser still counts it as one. On a page just opened the
+    // player above has no element yet (effects run from the inside out): right after.
+    if (!go()) {
+      const wait = setTimeout(go, 0);
+      undo = () => clearTimeout(wait);
+    }
+    return () => undo();
+  }, [autoPlay, clip.url, clip.start]);
   if (!player) return null;
   const view = clipView(player.state, id, player.notice);
   // Where the sound comes from, said on the button (operator 2026-10-15): Quran.com's recording of

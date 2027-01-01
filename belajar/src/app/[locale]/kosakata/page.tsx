@@ -152,7 +152,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
           ) : null}
 
           {shown.length > 0 ? (
-            <ClipPlayerProvider>
+            <ClipPlayerProvider card>
               <ol className="mt-3 divide-y divide-hairline">
                 {shown.map((r) => {
                   const voice = rowVoice(r.v);
