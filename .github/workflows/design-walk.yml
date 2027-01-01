@@ -1,13 +1,10 @@
-name: Design branch walk
+name: Walk through the site
 
-# Somebody walks through the new design as it runs: signs up, saves, writes in a discussion room, opens every page of
+# Somebody walks through the site as it runs: signs up, saves, writes in a discussion room, opens every page of
 # the owner, on a phone and on a laptop. The site stands on this machine with an empty database, texts it published
 # before, and people who don't exist (web/scripts/walk). It uses no secrets, sends no mail and deploys nothing.
-# Remove this file, or give it another branch, when `desain-langit` is merged.
+# Started by hand (Actions, or `gh workflow run design-walk.yml --ref <branch>`), e.g. before an upgrade of Next.js.
 on:
-  push:
-    branches: [desain-langit]
-    paths: ["web/**", ".github/workflows/design-walk.yml"]
   workflow_dispatch:
 
 permissions:
