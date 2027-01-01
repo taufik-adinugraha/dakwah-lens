@@ -958,7 +958,6 @@ async function ayahDialogChecks(page, vp) {
     if (!entry) fail(`the first chip (${loc}) has no entry in content/ayat/locations.json`);
     if ((await chip.evaluate((el) => el.tagName)) !== "BUTTON") fail(`the chip ${loc} is not a button`);
     const address = page.url();
-    const y = await page.evaluate(() => window.scrollY);
 
     // 1–2. Open, modal, focus inside; the ayah as the data file has it.
     await chip.click();
@@ -978,7 +977,10 @@ async function ayahDialogChecks(page, vp) {
     if (opened.length) fail(`a page was opened: ${opened.join(", ")}`);
     if (watch.seen.length) fail(`the reciters' host was asked before play: ${watch.list()}`);
 
-    // 3. The page behind stays put; nothing scrolls sideways.
+    // 3. The page behind stays put; nothing scrolls sideways. Its place is read with the dialog open: the runner
+    // hides the scrollbar, so there the room kept for it (scrollbar-gutter) is new, the page gets 15px narrower
+    // and a line above may wrap once more.
+    const y = await page.evaluate(() => window.scrollY);
     await page.mouse.move(4, 4);
     await page.mouse.wheel(0, 900);
     await page.waitForTimeout(400);

@@ -79,7 +79,8 @@ export function ExampleCard({
           // "akhirnya kasrah (كَسْرَة) · bunyi i": the term never leaves its Arabic nor the dot after
           // it, so a narrow column (Sangat besar on a phone) breaks only before "akhirnya"'s term
           // or before the sound — never a line that starts with "·" (line breaks, 2026-10-10).
-          <p data-example-ending={example.ending ?? undefined} className="text-base text-pretty text-ink sm:order-5">
+          // Plain wrapping: with "pretty" an older Chromium (131) keeps the term on a line it is too wide for.
+          <p data-example-ending={example.ending ?? undefined} className="text-base text-wrap text-ink sm:order-5">
             {t("example_ending")}{" "}
             <span className="whitespace-nowrap">
               <MixedText text={mark.display} />

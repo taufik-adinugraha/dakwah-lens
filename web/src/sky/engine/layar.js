@@ -46,7 +46,36 @@ export function layar(W) {
     return isi;
   }
 
+  /**
+   * The reader's place stays where it is while the page is measured. A browser that keeps the place by itself also counts the
+   * margins that are away for that moment: an answer in an exercise then threw the page hundreds of pixels up. So it looks
+   * away until the next frame, and the part in the middle of the screen is put back where it was.
+   */
+  let pertama = true;
+  function pegang() {
+    if (pertama) {
+      pertama = false;
+      return () => {};
+    }
+    const kaki = $(".kaki-lapang"),
+      e = [...kumpul().flatMap((b) => b.e), ...(kaki ? [kaki] : [])].findLast(
+        (e) => e.getBoundingClientRect().top <= S.H / 2,
+      ),
+      y = e?.getBoundingClientRect().top;
+    html.style.overflowAnchor = "none";
+    return () => {
+      const geser = e && scrollY > 0 ? e.getBoundingClientRect().top - y : 0;
+      if (Math.abs(geser) >= 1) scrollBy({ top: geser, behavior: "instant" });
+      W.requestAnimationFrame(() => (html.style.overflowAnchor = ""));
+    };
+  }
+
   S.saatUkur(() => {
+    const kembali = pegang();
+    hitung();
+    kembali();
+  });
+  function hitung() {
     /* not while it is measured: with its stops gone for a moment the page would run to the foot */
     html.classList.remove("berlayar");
     lepas();
@@ -111,8 +140,11 @@ export function layar(W) {
     });
     if (kaki) bagian.push({ dari: jepit(yKaki(kaki)), sampai: batas });
     html.classList.toggle("berlayar", jari.matches);
+  }
+  W.atEnd(() => {
+    lepas();
+    html.style.overflowAnchor = "";
   });
-  W.atEnd(lepas);
 
   perLayar(W, {
     aktif: () => bagian.length > 1 && !jari.matches,
