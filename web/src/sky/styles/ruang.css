@@ -19,6 +19,31 @@
   height: 44svh;
   pointer-events: none;
 }
+/* one scroll, one whole part (engine/layar.js): between two parts the page doesn't come to rest */
+html.berlayar {
+  scroll-snap-type: y mandatory;
+  scroll-padding: var(--bar-atas, 64px) 0 var(--bar-bawah, 76px);
+}
+html.berlayar [data-henti],
+html.berlayar .kaki-lapang {
+  scroll-margin-block: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+html.berlayar [data-henti="tengah"] {
+  scroll-snap-align: center;
+}
+/* the first part: at the very top of the page */
+html.berlayar [data-henti="mula"] {
+  scroll-margin-top: 50vh;
+}
+html.berlayar [data-henti="akhir"] {
+  scroll-snap-align: end;
+}
+/* while somebody types, the results grow and shrink under the field */
+html.berlayar:has(input:focus, textarea:focus) {
+  scroll-snap-type: none;
+}
 .gelar {
   font-family: var(--judul);
   font-weight: var(--wj);

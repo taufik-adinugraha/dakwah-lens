@@ -4,11 +4,11 @@
 import { bumi } from "@/sky/engine/bumi";
 import { ketik } from "@/sky/engine/ketik";
 import { orbit } from "@/sky/engine/orbit";
+import { perLayar } from "@/sky/engine/per_layar";
 
 import { drawCovers } from "./covers";
 import { laser } from "./laser";
 import { openBook } from "./open_book";
-import { sound } from "./sound";
 import { years } from "./years";
 
 /* clouds over the seams between the screens (data-celah): picture, x, width (of the screen), lower edge in the gap, speed, strength, mirrored. Another arrangement in each gap, thinner the higher it is */
@@ -37,7 +37,6 @@ export function start(W) {
   bumi(W);
   orbit(W, (put) => drawCovers(W.data.films, put));
   years(W);
-  sound(W);
   openBook(W);
   home(W);
   laser(W);
@@ -73,7 +72,7 @@ function home(W) {
     sentuhAn = null,
     uji = null;
   const naik = [0, 0, 0, 0, 0];
-  /* the pause is kept on this device, like the sound: "1" = this visitor wants it still */
+  /* the pause is kept on this device: "1" = this visitor wants it still */
   const DIAM = "beranda-jeda",
     simpanJeda = (v) => {
       try {
@@ -208,10 +207,11 @@ function home(W) {
     seam.style.height = Math.max(0, S.H - kaki.offsetHeight) + "px";
     /* a cloud's place is counted in a strip over the seam, narrow enough to stay off the words */
     celah = $$(".celah").map((e) => ({ awan: CELAH[e.dataset.celah] || [], y: S.posisi(e).y - strip / 2, h: strip }));
-    /* one scroll, one whole screen: only as long as every part fits on it (large letters, a low window) */
+    /* one scroll, one whole screen. A part that is higher than a low window gets a second stop, at its lower end (`henti`
+       below); only with letters so large that a part takes more than two screens the page scrolls like any other */
     document.documentElement.classList.toggle(
       "layar-penuh",
-      $$("#awal, .lanjutan > section").every((e) => e.offsetHeight <= S.H + 1),
+      $$("#awal, .lanjutan > section").every((e) => e.offsetHeight <= S.H * 2),
     );
     {
       const e = $(".gulungan"),
@@ -325,8 +325,7 @@ function home(W) {
       y: G.cy + y,
     };
   }
-  const mulus = (u) => u * u * u * (u * (u * 6 - 15) + 10),
-    TIBA = [0.62, 0.84, 0.84, 0.93, 2];
+  const mulus = (u) => u * u * u * (u * (u * 6 - 15) + 10);
   function ke(i, sendiri) {
     /* i may go beyond 0..4; always the shortest way, except by itself: always +1 */
     if (putar) return;
@@ -353,8 +352,6 @@ function home(W) {
     };
     mulaiSinar(d > 0 ? 1 : -1, putar.T * 0.91, true);
     if (Math.abs(d) < 0.5) putar.T = 500;
-    putar.sendiri = !!sendiri;
-    if (W.Bunyi) W.Bunyi.putar(d > 0 ? 1 : -1, putar.T, sendiri);
     S.minta(1);
   }
   function selesai() {
@@ -449,7 +446,6 @@ function home(W) {
           e.preventDefault();
           berhenti();
           vPutar(x > 0 ? 1 : -1, 4.5);
-          if (W.Bunyi) W.Bunyi.kartu();
           return;
         }
       }
@@ -495,118 +491,25 @@ function home(W) {
     berhenti();
     ke(kini + d);
   });
-  /* one turn of the wheel, one push on a touchpad or one key = the next whole screen. The browser alone springs back after a
-     small turn. A touchpad goes on sending for a second after the push: that is still the same push */
+  /* one turn of the wheel, one push on a touchpad or one key = the next whole screen */
   {
     const html = document.documentElement,
       kaki = $(".kaki-lapang"),
       atas = (e) => Math.round(e.getBoundingClientRect().top + scrollY);
-    let akhir = 0,
-      kapan = -1e4,
-      kuat = 0,
-      puncak = 0,
-      jumlah = 0,
-      arah = 0,
-      tuju = 0;
-    /* the way there takes most of a second and starts and ends softly: the browser's own glide crosses two thirds of the screen
-       in a seventh of a second, which makes some people dizzy. A new push in the middle goes on at the same speed */
-    const LAMA = 850;
-    let luncur = null;
-    const selesai = () => {
-      if (!luncur) return;
-      cancelAnimationFrame(luncur.id);
-      luncur = null;
-      html.style.scrollSnapType = "";
-    };
-    const luncurKe = (y1) => {
-      const v0 = luncur ? luncur.v : 0,
-        y0 = scrollY,
-        t0 = performance.now(),
-        g = { id: 0, v: v0, y: y0 };
-      if (luncur) cancelAnimationFrame(luncur.id);
-      luncur = g;
-      html.style.scrollSnapType = "none";
-      const maju = (t) => {
-        /* somebody else moved the page (the keyboard, a link, the scroll bar): leave it there */
-        if (Math.abs(scrollY - g.y) > 3) return selesai();
-        const k = Math.min(1, Math.max(0, (t - t0) / LAMA)),
-          a = k * k * (3 - 2 * k),
-          b = k * (1 - k) * (1 - k) * LAMA;
-        const y = y0 + (y1 - y0) * a + v0 * b;
-        g.v = ((y1 - y0) * 6 * k * (1 - k)) / LAMA + v0 * (1 - k) * (1 - 3 * k);
-        scrollTo({ top: k < 1 ? y : y1, behavior: "instant" });
-        g.y = scrollY;
-        if (k < 1) g.id = W.requestAnimationFrame(maju);
-        else selesai();
-      };
-      g.id = W.requestAnimationFrame(maju);
-    };
-    /* a finger takes hold of the page; a mouse button may be on its way to a link, so the glide goes on */
-    W.on(window, "pointerdown", (e) => e.pointerType === "touch" && selesai());
-    /* the foot is longer than the screen on a phone: inside it the page scrolls as always */
-    const diKaki = (a) => kaki.offsetHeight > S.H + 1 && scrollY > atas(kaki) - (a > 0 ? 2 : -2);
-    const langkah = (a, t) => {
-      const y = t - kapan < 900 ? tuju : scrollY,
-        batas = html.scrollHeight - S.H,
-        henti = $$('#awal, .lanjutan > section, [data-celah="darat-lagi"]').map((e) => Math.min(batas, atas(e))),
-        ke = a > 0 ? henti.find((h) => h > y + 2) : henti.findLast((h) => h < y - 2);
-      kapan = t;
-      if (ke === undefined) return;
-      tuju = ke;
-      if (TENANG) scrollTo({ top: ke, behavior: "auto" });
-      else luncurKe(ke);
-    };
-    W.on(
-      window,
-      "wheel",
-      (e) => {
-        const a = Math.sign(e.deltaY);
-        if (
-          !a ||
-          e.ctrlKey ||
-          e.defaultPrevented ||
-          !html.classList.contains("layar-penuh") ||
-          Math.abs(e.deltaX) >= Math.abs(e.deltaY) ||
-          diKaki(a)
-        )
-          return;
-        e.preventDefault();
-        const t = e.timeStamp,
-          d = Math.abs(e.deltaY) * (e.deltaMode ? 30 : 1),
-          sejak = t - kapan,
-          dorong =
-            a !== arah ||
-            t - akhir > 180 ||
-            (sejak > 420 && d > kuat * 1.6 + 8) ||
-            (sejak > 700 && d > 30 && d >= puncak * 0.9);
-        akhir = t;
-        kuat = d;
-        if (dorong) {
-          jumlah = 0;
-          puncak = 0;
-        }
-        puncak = Math.max(puncak, d);
-        /* a push counts from four points on: a finger resting on the touchpad is no push */
-        const belum = jumlah < 4;
-        jumlah += d;
-        if (!belum || jumlah < 4 || (a === arah && sejak < 350)) return;
-        arah = a;
-        langkah(a, t);
+    perLayar(W, {
+      aktif: () => html.classList.contains("layar-penuh"),
+      tujuan: (a, y) => {
+        /* the foot is longer than the screen on a phone: inside it the page scrolls as always */
+        if (kaki.offsetHeight > S.H + 1 && scrollY > atas(kaki) - (a > 0 ? 2 : -2)) return undefined;
+        const batas = html.scrollHeight - S.H,
+          /* what a part is higher than the screen: up to 40 px that is only the free edge below its words */
+          henti = $$('#awal, .lanjutan > section, [data-celah="darat-lagi"]').flatMap((e) => {
+            const y0 = atas(e),
+              lebih = e.matches("section") ? e.offsetHeight - S.H : 0;
+            return (lebih > 40 ? [y0, y0 + lebih] : [y0]).map((v) => Math.min(batas, v));
+          });
+        return (a > 0 ? henti.find((h) => h > y + 2) : henti.findLast((h) => h < y - 2)) ?? null;
       },
-      { passive: false },
-    );
-    W.on(window, "keydown", (e) => {
-      const a = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, " ": e.shiftKey ? -1 : 1 }[e.key];
-      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || !html.classList.contains("layar-penuh"))
-        return;
-      if (
-        e.target.closest("input, textarea, select, [contenteditable]") ||
-        (e.key === " " && e.target.closest("a, button"))
-      )
-        return;
-      if (diKaki(a)) return;
-      e.preventDefault();
-      if (e.timeStamp - kapan > 250) langkah(a, e.timeStamp);
     });
   }
   /* swipe: the ring follows the finger, then settles at the nearest place */
@@ -648,9 +551,7 @@ function home(W) {
       T: 620,
       tulis: false,
       lembut: 1,
-      bunyi: t === Math.round(q.r),
     };
-    if (W.Bunyi && Math.abs(rot - t) > 0.12) W.Bunyi.ayun(t > rot ? 1 : -1);
     S.minta(1);
   };
   W.on(sec, "pointerup", lepas);
@@ -983,11 +884,6 @@ function home(W) {
         sec.classList.remove("putar");
       }
       putar.u = u;
-      /* the sound of what arrives: together with its movement, never after it (the kitab: when it opens, from open_book.js) */
-      if (!putar.bunyi && u >= (putar.lembut && kini !== 3 ? 0.3 : TIBA[kini])) {
-        putar.bunyi = 1;
-        if (kini !== 4 && W.Bunyi) W.Bunyi.tiba(kini, putar.sendiri);
-      }
       if (u >= 1) selesai();
       else o.lagi = true;
     }
@@ -1301,13 +1197,12 @@ function home(W) {
     bicara.a.pause();
     bicara.b.classList.remove("bunyi");
     bicara = null;
-    if (W.Bunyi) W.Bunyi.tahan(false);
   };
   function ucapkan(i) {
     diamkan();
     const a = muat(i),
       { from: dari, to: sampai } = POTONG[i],
-      q = (bicara = (W.Bunyi && W.Bunyi.tahan(true), { a, b: kata[i] })),
+      q = (bicara = { a, b: kata[i] }),
       jaga = () => {
         if (bicara !== q) return;
         if (a.currentTime * 1000 >= sampai - 12 || a.ended) diamkan();

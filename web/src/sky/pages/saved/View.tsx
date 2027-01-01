@@ -66,12 +66,15 @@ export function SavedView({ items, only, counts, opened }: SavedProps) {
             <div className="muka" />
             <div className="punggungnya" />
           </div>
-          <button type="button" className="arah kiri" id="mundur" aria-label={t("previous")} hidden>
-            <Arrow to="left" />
-          </button>
-          <button type="button" className="arah kanan" id="maju" aria-label={t("next")} hidden>
-            <Arrow to="right" />
-          </button>
+          {/* They go along while a long passage is read, and stand still at its usual place before and after it. */}
+          <div className="lintasan">
+            <button type="button" className="arah kiri" id="mundur" aria-label={t("previous")} hidden>
+              <Arrow to="left" />
+            </button>
+            <button type="button" className="arah kanan" id="maju" aria-label={t("next")} hidden>
+              <Arrow to="right" />
+            </button>
+          </div>
         </div>
         <div className="gantung" id="gantung" role="group" aria-label={t("ribbons")} hidden>
           <ul />

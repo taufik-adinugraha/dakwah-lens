@@ -44,7 +44,7 @@
   }
   .muka-r .alat-baca {
     justify-content: center;
-    gap: 4px 30px;
+    gap: 8px 12px;
   }
   .muka-r .alat-baca .taut,
   .lain-r .alat-baca .taut,
@@ -53,7 +53,7 @@
   }
   .lain-r .alat-baca {
     justify-content: center;
-    gap: 4px 30px;
+    gap: 8px 12px;
   }
   .celah.tipis {
     height: 22svh;
@@ -218,12 +218,35 @@
   }
   .bd img {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: 13%;
+    width: 74%;
+    height: 74%;
     object-fit: contain;
     filter: brightness(1) drop-shadow(0 14px 10px rgb(3 14 46/0.22));
     transition: filter 0.35s;
+  }
+  /* what can be pressed stands on a ball of glass with a golden rim */
+  .bd::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 112px;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    z-index: -1;
+    border-radius: 50%;
+    background:
+      radial-gradient(60% 34% at 50% 15%, rgb(255 255 255/0.5), transparent),
+      linear-gradient(180deg, rgb(96 158 255/0.5), rgb(20 66 168/0.66));
+    box-shadow:
+      inset 0 0 0 2px #ffc53d,
+      0 14px 20px -12px rgb(1 12 44/0.85);
+  }
+  .rak-l [aria-pressed="true"] .bd::after {
+    box-shadow:
+      inset 0 0 0 3.5px #ffc53d,
+      0 0 20px rgb(255 197 61/0.6);
   }
   .bd::before {
     content: "";
@@ -295,7 +318,7 @@
     margin-top: clamp(8px, 1.6svh, 16px);
   }
   .muka-r > p.alat-baca {
-    margin-top: 4px;
+    margin-top: 12px;
   }
   .tanpa-artikel .benda-besar {
     width: min(260px, 34svh);
@@ -585,16 +608,13 @@
   .alat-s {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 22px;
+    gap: 6px 9px;
+    margin-top: 6px;
   }
   .alat-s .taut {
-    font-size: 15.5px;
     min-height: 44px;
-    color: var(--b-redup);
-    cursor: pointer;
-  }
-  .alat-s .taut:hover {
-    color: var(--b-tinta);
+    padding: 0 13px 1px 10px;
+    font-size: 15px;
   }
   .alat-s .taut::before {
     width: 18px;
@@ -918,7 +938,10 @@
     }
     .bd {
       width: 78px;
-      height: 76px;
+      height: 80px;
+    }
+    .bd::after {
+      width: 78px;
     }
     .tanya-l {
       font-size: 17.5px;

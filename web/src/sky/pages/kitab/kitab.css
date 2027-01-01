@@ -807,11 +807,8 @@
       gap: 56px;
     }
     /* the arrows stand below the book here, away from the small Earth above "Kitab" */
-    .baca .buku .arah.kiri {
-      left: 24%;
-    }
-    .baca .buku .arah.kanan {
-      right: 24%;
+    .baca .lintasan {
+      inset-inline: 24%;
     }
     .baca .catatan {
       margin-top: 92px;

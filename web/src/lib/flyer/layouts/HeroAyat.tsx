@@ -1,5 +1,5 @@
 import { isQuotableDaleel, pickDaleelTranslation } from "../content";
-import { Citation, DaleelSourceChip, HeadlineRule } from "./decor";
+import { BrandMark, Citation, DaleelSourceChip, HeadlineRule } from "./decor";
 import type { FlyerLayoutComponent } from "./types";
 
 /**
@@ -97,17 +97,8 @@ export const HeroAyat: FlyerLayoutComponent = ({
 
       <div className="relative z-10 flex h-full flex-col justify-between px-[80px] pt-[80px] pb-[150px]">
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <div
-            className="rounded-full px-5 py-2 text-[18px] font-extrabold tracking-widest"
-            style={{
-              backgroundColor: "rgba(255,255,255,0.94)",
-              color: palette.accentDeep,
-              boxShadow: `0 4px 14px ${palette.accentDeep}55`,
-            }}
-          >
-            {brand}
-          </div>
+        <div className="mb-[30px] -mt-[30px] flex items-center justify-between">
+          <BrandMark logo={assets.logo} brand={brand} color={palette.accentDeep} />
         </div>
 
         {/* Hero block */}

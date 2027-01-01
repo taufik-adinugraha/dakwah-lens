@@ -117,8 +117,7 @@ export function start(W) {
         if (L.semua || e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         tampil(+b.hash.slice(7) - 1);
-        const y = S.posisi(buku).y - 150;
-        if (S.y > y + 80) B.gulir(y);
+        L.keAtas();
       }),
     );
     /* all of them at once */

@@ -457,9 +457,6 @@
 :is([data-ruang], [data-bilah]) .bagian a[aria-current] span {
   text-decoration: none;
 }
-:is([data-ruang], [data-bilah]) .nama {
-  font-size: 16px;
-}
 :is([data-ruang], [data-bilah]) .alat a[aria-current] {
   text-decoration: none;
 }
@@ -479,14 +476,6 @@
 
 /* narrow phone: the two words on the right closer together */
 @media (max-width: 349px) {
-  .atas .nama.nama {
-    font-size: 14.5px;
-    gap: 7px;
-  }
-  .atas .nama.nama img {
-    width: 30px;
-    height: 30px;
-  }
   .alat.alat.alat a {
     font-size: 14px;
   }
@@ -501,12 +490,5 @@
   .alat a::before,
   .alat a::after {
     left: -8px !important;
-  }
-}
-/* narrow laptop: only the emblem, so the five names have room */
-@media (min-width: 900px) and (max-width: 1070px) {
-  :is([data-lapang], [data-ruang], [data-bilah]) .nama {
-    font-size: 0;
-    gap: 0;
   }
 }

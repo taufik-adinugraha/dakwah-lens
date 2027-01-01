@@ -159,9 +159,6 @@ export function VideoView({
             <p className="akhir-habis" hidden>
               {t("next_none")}
             </p>
-            <button type="button" className="taut" id="ulang">
-              {t("replay")}
-            </button>
           </div>
         </div>
         <p className="aksi-putar">

@@ -23,24 +23,18 @@
   .tombol {
     text-shadow: none !important;
   }
-  /* drawings of one line before the small buttons */
-  .taut {
-    gap: 0.5em;
-  }
-  .taut::before {
+  /* a drawing of one line before the way to the search */
+  #ke-cari::before {
+    content: "";
+    flex: none;
     width: 23px;
     height: 23px;
-    border-radius: 0;
     background: currentColor;
-    box-shadow: none;
-    --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7l9 9-9 9'/%3E%3C/svg%3E");
     -webkit-mask: var(--ik) center/contain no-repeat;
     mask: var(--ik) center/contain no-repeat;
-    transition: translate 0.2s;
   }
-  .taut:is(:hover, :focus-visible)::before {
-    transform: none;
-    translate: 0 -3px;
+  #ke-cari::after {
+    content: none;
   }
   #ke-cari::before {
     --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 14a8.500 8.500 0 1 1-17 0 8.500 8.500 0 0 1 17 0Z'/%3E%3Cpath d='M20 20l7 7'/%3E%3C/svg%3E");

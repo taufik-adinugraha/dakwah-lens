@@ -535,6 +535,10 @@ export function grafik(W) {
       if (pil < 0 && i >= 0) {
         pilih(i);
         tunjuk(k, -1);
+      } else if (banyak && pil >= 0) {
+        /* tapped again: all of them are back */
+        pilih(-1);
+        tunjuk(-1, -1);
       }
     });
     W.on(bd, "keydown", (e) => {
@@ -561,7 +565,8 @@ export function grafik(W) {
     });
     W.on(bd, "blur", () => tunjuk(-1, -1));
     /* the row with the name: from one topic to the next */
-    let nm = null;
+    let nm = null,
+      balik = null;
     if (banyak) {
       const b = E("div", "g-pilih"),
         P = (d, t, k) => {
@@ -582,7 +587,12 @@ export function grafik(W) {
         nm,
         P("M18 9.5 31 24 18 38.5", "Topik berikutnya", 1),
       );
-      el.append(b);
+      balik = lepas(o.kembali || "Tampilkan semua topik", () => {
+        pilih(-1);
+        bd.focus({ preventScroll: true });
+        tunjuk(-1, -1);
+      });
+      el.append(b, balik.p);
     }
     function bacaan(k, s, v) {
       if (nm)
@@ -608,6 +618,7 @@ export function grafik(W) {
       pil = i;
       sorot = -1;
       namai();
+      if (balik) balik.tampak(i >= 0);
       if (nm) ucap.textContent = nm.textContent;
       gerak(750);
       if (hk >= 0) el.classList.remove("ada-hari");
@@ -679,6 +690,19 @@ export function grafik(W) {
     };
   }
 
+  /* the way back from a part that was tapped: under the graph, seen only while one is chosen; its place is always there */
+  function lepas(teks, klik) {
+    const p = E("p", "g-lepas"),
+      b = E("button", "taut");
+    b.type = "button";
+    b.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg>';
+    b.append(teks);
+    b.hidden = true;
+    W.on(b, "click", klik);
+    p.append(b);
+    return { p, tampak: (ya) => (b.hidden = !ya) };
+  }
+
   /* ---------- tone: negative on the left, neutral in the middle, positive on the right, their widths exact ---------- */
   const N3 = ["negatif", "netral", "positif"],
     NM = { negatif: "Negatif", netral: "Netral", positif: "Positif" };
@@ -717,7 +741,14 @@ export function grafik(W) {
     svg.prepend(df);
     svg.append(kc, nol, bs);
     bd.append(svg);
-    el.append(bd, kt, ucap);
+    const balik = o.klik
+      ? lepas(o.kembali || "Tampilkan semua", () => {
+          const b = tb3[N3.indexOf(dipilih)];
+          klik(dipilih);
+          if (b) b.focus({ preventScroll: true });
+        })
+      : null;
+    el.append(bd, kt, ...(balik ? [balik.p] : []), ucap);
     const tb3 = N3.map((k, i) => {
       const b = E("button");
       b.type = "button";
@@ -743,10 +774,15 @@ export function grafik(W) {
       });
       tulis();
     }
-    function klik(k) {
-      dipilih = dipilih === k ? null : k;
+    /* shows this part as the chosen one (null: none of them), without calling o.klik */
+    function pilih(k) {
+      dipilih = k || null;
       tb3.forEach((b, i) => b.setAttribute("aria-pressed", N3[i] === dipilih));
+      if (balik) balik.tampak(!!dipilih);
       terang(-1);
+    }
+    function klik(k) {
+      pilih(dipilih === k ? null : k);
       const j = jml();
       ucap.textContent = `${NM[k]}: ${angka(d[k])} dari ${angka(j)} ${sat}`;
       if (o.klik) o.klik(dipilih);
@@ -867,6 +903,7 @@ export function grafik(W) {
     });
     return {
       ke,
+      pilih,
       get dipilih() {
         return dipilih;
       },

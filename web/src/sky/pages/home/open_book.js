@@ -80,8 +80,7 @@ float cahaya(vec2 g){vec2 d=(g-uKt)*vec2(1.,1.25);return exp(-dot(d,d)*34.);}
     lup0 = [0, 0, 1],
     dariTutup = 0,
     dariLup = null,
-    sejakKetemu = 0,
-    bersuara = 0;
+    sejakKetemu = 0;
   const MED = {};
   let kini = null; /* pictures by light */
   const minta = () => W.Situs && W.Situs.minta(1),
@@ -264,7 +263,6 @@ float cahaya(vec2 g){vec2 d=(g-uKt)*vec2(1.,1.25);return exp(-dot(d,d)*34.);}
         kini = m;
         keadaan = "buka";
         T = 0;
-        bersuara = 0;
         cam = ny = 0;
         sejakKetemu = 0;
         if (m.film) {
@@ -277,13 +275,6 @@ float cahaya(vec2 g){vec2 d=(g-uKt)*vec2(1.,1.25);return exp(-dot(d,d)*34.);}
         mulaiTutup();
         depanLalu = depan;
         return;
-      }
-      {
-        const t0 = T;
-        if (!bersuara && t0 >= 0.9 && t0 < 1.3) {
-          bersuara = 1;
-          if (W.Bunyi) W.Bunyi.tiba(4);
-        }
       }
       if (v && T < BUKA) {
         if (dt === 0) {

@@ -263,30 +263,6 @@
     outline-offset: 4px;
     border-radius: 4px;
   }
-  .semua-nada {
-    min-height: 44px;
-    margin-top: 18px;
-  }
-  #semua-nada {
-    min-height: 44px;
-    padding: 0 6px;
-    border: 0;
-    background: none;
-    color: inherit;
-    font: inherit;
-    font-size: 17px;
-    text-decoration: underline 1.5px;
-    text-underline-offset: 0.25em;
-    text-shadow: var(--teduh);
-    cursor: pointer;
-  }
-  #semua-nada:hover {
-    color: var(--h);
-  }
-  #semua-nada:focus-visible {
-    outline: 2.5px solid var(--tubuh);
-    border-radius: 4px;
-  }
   #nada {
     width: min(1080px, calc(100% - 2 * var(--m)));
     margin: 48px auto 0;

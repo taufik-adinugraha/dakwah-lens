@@ -4,7 +4,7 @@ import { CURATED, type MediaVideo } from "@/lib/media-videos";
 import { SERIES } from "@/lib/video";
 import { filmOf } from "@/sky/films";
 
-import { examples, finds, ON_THE_LINE, plain, searchText } from "./data";
+import { examples, finds, ON_THE_LINE, plain, ring, searchText } from "./data";
 
 const found = (typed: string) => CURATED.filter((v) => finds(searchText(v), typed)).map((v) => v.title);
 
@@ -37,5 +37,19 @@ describe("the gallery", () => {
     expect(filmOf(video)).not.toHaveProperty("blurb");
     expect(filmOf(video)).not.toHaveProperty("published");
     expect(filmOf(video)).toMatchObject({ youtubeId: video.youtubeId, title: video.title, shape: video.shape });
+  });
+});
+
+describe("the wall as a ring", () => {
+  it("can always be moved, also with one video", () => {
+    for (let columns = 1; columns < 30; columns++) expect(ring(columns, 14, 27), `${columns}`).toBeGreaterThan(0);
+    expect(ring(0, 14, 27)).toBe(0);
+  });
+
+  it("has room for every column, and a cover comes round out of sight", () => {
+    for (let columns = 1; columns < 30; columns++) {
+      expect(ring(columns, 14, 27)).toBeGreaterThanOrEqual(columns * 14);
+      expect(ring(columns, 14, 27) / 2).toBeGreaterThanOrEqual(27);
+    }
   });
 });

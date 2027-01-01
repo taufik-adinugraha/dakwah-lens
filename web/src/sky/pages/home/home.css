@@ -6,15 +6,6 @@
     width: 2px;
   }
 }
-@keyframes home-breathe {
-  0%,
-  100% {
-    opacity: 0.28;
-  }
-  45% {
-    opacity: 1;
-  }
-}
 @keyframes home-glint {
   to {
     background-position:
@@ -519,13 +510,13 @@
     height: 17px;
     fill: currentColor;
   }
-  /* a breath of light (at night: of dark) behind both, so that no palm or hill swallows them */
-  :is(.waktu-c button, .suara-c) {
+  /* a breath of light (at night: of dark) behind it, so that no palm or hill swallows it */
+  .waktu-c button {
     --napas: rgb(255 255 255/0.78);
     background: radial-gradient(closest-side, var(--napas) 40%, transparent);
-    scroll-margin-bottom: -110px; /* they stand in the lowest edge of the screen on purpose: the keyboard moves no page */
+    scroll-margin-bottom: -110px; /* it stands in the lowest edge of the screen on purpose: the keyboard moves no page */
   }
-  &[data-cahaya="malam"] :is(.waktu-c button, .suara-c) {
+  &[data-cahaya="malam"] .waktu-c button {
     --napas: rgb(4 14 48/0.6);
   }
   .waktu-c .lanjutkan {
@@ -539,20 +530,16 @@
   .dijeda .waktu-c .jeda {
     display: none;
   }
-  /* sound: a small speaker of the same metal as the four logos, beside the pause. Off: a cross. On: two waves */
+  /* the metal of the four logos in each light */
   & {
     --lo1: #2f74dc;
     --lo2: #0f47a6;
     --lo3: #06296f;
-    --lo-k: rgb(214 236 255/0.9);
-    --lo-s: rgb(255 255 255/0.5);
   }
   &[data-cahaya="sore"] {
     --lo1: #5f38a3;
     --lo2: #4a2380;
     --lo3: #260c4e;
-    --lo-k: rgb(255 226 236/0.85);
-    --lo-s: rgb(255 214 170/0.45);
   }
   &[data-cahaya="sore"] .waktu-c {
     color: #2c1058;
@@ -561,75 +548,6 @@
     --lo1: #fff;
     --lo2: #e8f3ff;
     --lo3: #9fbfe6;
-    --lo-k: #fff;
-    --lo-s: rgb(0 8 40/0.6);
-  }
-  .suara-c {
-    position: absolute;
-    right: 64px;
-    bottom: 12px;
-    width: 44px;
-    height: 44px;
-    z-index: 4;
-    display: grid;
-    place-items: center;
-    opacity: var(--pudar, 1);
-    -webkit-tap-highlight-color: transparent;
-  }
-  .suara-c[hidden] {
-    display: none;
-  }
-  .suara-c svg {
-    width: 27px;
-    height: 27px;
-    overflow: visible;
-    filter: drop-shadow(0 1px 2px var(--lo-s));
-    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .suara-c:hover svg {
-    transform: scale(1.14);
-  }
-  .suara-c:active svg {
-    transform: scale(0.94);
-  }
-  .suara-c path {
-    fill: none;
-    stroke: url(#logam);
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  .suara-c .c {
-    fill: url(#logam);
-    stroke: none;
-  }
-  .suara-c .k {
-    stroke: var(--lo-k);
-    stroke-width: 1.1;
-    opacity: 0.85;
-  }
-  .suara-c .g {
-    opacity: 0;
-    transition: opacity 0.25s;
-  }
-  .suara-c .x {
-    transition: opacity 0.2s;
-  }
-  .suara-c.hidup .x {
-    opacity: 0;
-  }
-  .suara-c.hidup .g {
-    opacity: 1;
-  }
-  .suara-c.hidup .dua {
-    transition-delay: 0.12s;
-  }
-  /* on from the start, waiting for the browser's permission (the first touch): its waves breathe */
-  .suara-c.tunggu .g {
-    animation: home-breathe 2.6s ease-in-out infinite;
-  }
-  .suara-c.tunggu .dua {
-    animation-delay: 0.35s;
   }
   /* four logos: brushed metal in the deep part of the sky. When the light has gone round the orbit, its glint crosses from logo to logo */
   #awal .logo {
@@ -772,10 +690,6 @@
     }
     .waktu-c {
       right: 8px;
-      bottom: 8px;
-    }
-    .suara-c {
-      right: 50px;
       bottom: 8px;
     }
     #awal .logo {
@@ -942,13 +856,6 @@
     .waktu-c {
       display: none;
     }
-    .suara-c {
-      right: 16px;
-    }
-    .suara-c * {
-      transition: none !important;
-      animation: none !important;
-    }
     .papar article,
     .lima b {
       transition: none !important;
@@ -967,7 +874,7 @@
   }
   /* what the keyboard stands on is never faded */
   :is(.papar, .waktu-c, #awal .logo):focus-within,
-  :is(.arah, .suara-c):focus-visible {
+  .arah:focus-visible {
     opacity: 1;
   }
   /* a white frame with a dark edge: seen on the deep sky above and on the pale one below */
@@ -995,13 +902,13 @@
   }
   .lanjutan .deret {
     margin-top: 30px;
-    gap: 12px 32px;
+    gap: 12px 16px;
   }
   .lanjutan .taut {
     font-size: 16px;
   }
   /* One scroll, one whole screen. Every part fills the screen, its content in the middle of what the bars leave free.
-     The state layar-penuh (script.js) makes the page stop only there, as long as every part fits. No empty sky in between:
+     The state layar-penuh (script.js) makes the page stop only there. No empty sky in between:
      the clouds pass over the seams. */
   .celah {
     height: 0;
@@ -2242,7 +2149,7 @@
   }
 
   /* without scripts everything stands still and can be read */
-  &:not(.hidup) :is(.arah, .waktu-c, .suara-c, #hitung) {
+  &:not(.hidup) :is(.arah, .waktu-c, #hitung) {
     display: none;
   }
   &:not(.hidup) .bintang i {

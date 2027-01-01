@@ -19,8 +19,7 @@ export function Header({ visitor }: { visitor: Visitor | null }) {
     <header className={visitor ? "atas berakun" : "atas"} data-zone="header">
       <Back />
       <SkyLink className="nama" href="/">
-        <img src="/langit/emblem-kecil.webp" width={52} height={52} alt="" />
-        Dakwah-Lens
+        <img src="/langit/emblem-kecil.webp" width={52} height={52} alt="Dakwah-Lens" />
       </SkyLink>
       <Parts />
       <div className="alat">

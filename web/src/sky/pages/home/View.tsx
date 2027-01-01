@@ -104,18 +104,6 @@ export function HomeView({
             </svg>
           </button>
         </div>
-        <button type="button" className="suara-c" aria-label={t("sound_on")} title={t("sound_on")}>
-          <svg viewBox="0 0 28 28" aria-hidden="true">
-            <path
-              className="c"
-              d="M4.2 10.4h4.3l6-5a.6.6 0 0 1 1 .5v16.2a.6.6 0 0 1-1 .5l-6-5H4.2a1 1 0 0 1-1-1v-5.2a1 1 0 0 1 1-1z"
-            />
-            <path className="k" d="M5 11.9h4.1l4.8-4" />
-            <path className="x" d="m19.4 11.2 5.6 5.6m0-5.6-5.6 5.6" />
-            <path className="g" d="M19 10.6a5 5 0 0 1 0 6.8" />
-            <path className="g dua" d="M22 7.6a9.2 9.2 0 0 1 0 12.8" />
-          </svg>
-        </button>
         <nav className="cincin" aria-label={tSky("parts")} data-zone="doors">
           <span className="takar" aria-hidden="true" />
           <span className="takar s" style={{ width: "var(--s)", height: "var(--s)" }} aria-hidden="true" />
@@ -499,7 +487,6 @@ export function HomeView({
         <Gap after="darat-lagi" />
       </div>
 
-      <SpeakerMetal />
       <HomeScript
         data={{
           films: films.map((v) => ({
@@ -513,8 +500,6 @@ export function HomeView({
           atlas_href: ATLAS_URL,
           pause: t("pause"),
           resume: t("resume"),
-          sound_on: t("sound_on"),
-          sound_off: t("sound_off"),
           before_hijra: t("before_hijra"),
           words: KOSAKATA_TOP.map((w) => ({
             ...wordVoice(w.v),
@@ -615,21 +600,5 @@ function Strings() {
       {string("tali hp", 60, 80)}
       {string("tali hp dua", 60, 80)}
     </>
-  );
-}
-
-/** The metal of the speaker, the same as that of the logos. */
-function SpeakerMetal() {
-  const stop = (offset: string, colour: string) => <stop offset={offset} style={{ stopColor: `var(--${colour})` }} />;
-  return (
-    <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
-      <linearGradient id="logam" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="24">
-        {stop("0", "lo1")}
-        {stop(".34", "lo2")}
-        {stop(".54", "lo3")}
-        {stop(".68", "lo2")}
-        {stop("1", "lo1")}
-      </linearGradient>
-    </svg>
   );
 }

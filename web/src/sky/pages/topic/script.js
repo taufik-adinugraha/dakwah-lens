@@ -34,25 +34,14 @@ export function start(W) {
 
   /* ---------- the tone, and the newspaper below it ---------- */
   const nada = $("#nada"),
-    semua = $("#semua-nada"),
     NADA = { positif: "positive", netral: "neutral", negatif: "negative" };
   if (nada) {
     G.nada(nada, {
       data: { semua: R.tone },
       kini: "semua",
       satuan: kata.unit,
-      klik(k) {
-        semua.hidden = !k;
-        $("#koran").dispatchEvent(new CustomEvent("dl:tone", { detail: k ? NADA[k] : null }));
-      },
-    });
-    /* the chosen part of the graph is let go of, as if tapped again */
-    W.on(semua, "click", () => {
-      const b = $('#nada button[aria-pressed="true"]');
-      if (b) {
-        b.click();
-        b.focus({ preventScroll: true });
-      }
+      kembali: kata.allTones,
+      klik: (k) => $("#koran").dispatchEvent(new CustomEvent("dl:tone", { detail: k ? NADA[k] : null })),
     });
   }
   /* the bars of the topics grow when they come into view */

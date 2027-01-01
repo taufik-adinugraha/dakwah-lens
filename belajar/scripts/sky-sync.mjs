@@ -14,7 +14,7 @@ const HERE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const WEB = join(HERE, "../web");
 
 const SKY = [
-  ...["sky", "start", "langit", "bumi_kecil", "lapang", "situs", "ruang", "kaki_jalan", "pictures", "grafik"].map((f) => `engine/${f}.js`),
+  ...["sky", "start", "langit", "bumi_kecil", "lapang", "situs", "ruang", "layar", "per_layar", "kaki_jalan", "pictures", "grafik"].map((f) => `engine/${f}.js`),
   ...["base", "dasar", "lapang", "ruang", "warna", "kaki", "kaki_jalan", "chrome", "grafik"].map((f) => `styles/${f}.css`),
   ...["Footer.tsx", "footer-lines.ts", "SocialLogos.tsx", "Marks.tsx", "BackToTop.tsx"].map((f) => `chrome/${f}`),
   "SkyScript.tsx",

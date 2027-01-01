@@ -50,7 +50,7 @@ function mimeForExt(ext: string): string {
   }
 }
 
-export async function assetToDataUrl(asset: FlyerImageAsset): Promise<string> {
+export async function assetToDataUrl(asset: Pick<FlyerImageAsset, "src">): Promise<string> {
   const cached = cache.get(asset.src);
   if (cached) return cached;
 

@@ -196,6 +196,33 @@
 .g-pilih .geser:is(:hover, :focus-visible) svg {
   scale: 1.18;
 }
+/* the way back to all: yellow, under the graph, while something is chosen */
+.g-lepas {
+  min-height: 48px;
+  margin: 10px 0 0;
+  text-align: center;
+}
+/* the button itself is .taut (dasar.css), in the colour of what was chosen */
+.g-lepas .taut {
+  color: var(--h);
+}
+.g-lepas .taut[hidden] {
+  display: none;
+}
+.g-lepas svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+@media print {
+  .g-lepas {
+    display: none;
+  }
+}
 /* tone: three parts on one line, told apart by place and by material */
 .g-nada .bagian-n {
   cursor: pointer;

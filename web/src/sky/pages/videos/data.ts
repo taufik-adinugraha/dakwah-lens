@@ -28,3 +28,10 @@ export function examples(videos: MediaVideo[]): string[] {
   const texts = videos.map(searchText);
   return EXAMPLES.filter((word) => texts.some((text) => finds(text, word)));
 }
+
+/**
+ * The wall is a ring: after so many degrees the same cover comes round again. Never shorter than what one sees of it at
+ * once (`half` = from the middle to where a cover is out of sight), so that after a choice of series with only a few
+ * videos the wall can still be moved: what leaves on one side comes in on the other. 0 = nothing to move.
+ */
+export const ring = (columns: number, step: number, half: number) => (columns ? Math.max(columns * step, 2 * half) : 0);

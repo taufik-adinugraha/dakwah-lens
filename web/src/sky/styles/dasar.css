@@ -253,7 +253,7 @@ main {
   height: 16vh;
 }
 /* ---------- what can be clicked ----------
-   Yellow = click, never for anything else. One main button on a screen, two at most. Other links: a dot of light, or bold with a thick underline and an arrow. */
+   Yellow = click, never for anything else. One main button on a screen, two at most. Other links: glass with a golden rim, or bold with a thick underline and an arrow. */
 .tombol {
   --ka: #ffdc68;
   --kb: #ffc21d;
@@ -361,17 +361,6 @@ main {
   filter: saturate(0.25) brightness(1.06);
   cursor: default;
 }
-/* a link that stands alone */
-.taut {
-  display: inline-block;
-  padding: 10px 0;
-  min-height: 46px;
-  font-size: 16.5px;
-  line-height: 1.55;
-  font-weight: var(--wt);
-  text-decoration: underline 1px;
-  text-underline-offset: 0.4em;
-}
 .panah::after,
 .taut::after,
 .daftar .j::after,
@@ -388,31 +377,68 @@ main {
     center/contain no-repeat;
   transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-/* the second choice: a dot of light with its name */
+/* the second choice: a button of glass with a golden rim (owner 2027-01-01: a dot of light with a name did not look like
+   something to press). Its name takes the colour of the text around it; a link has an arrow after it, down for a place on
+   the same page. On paper --rim and --kaca are darker (reading/baca.css). */
 .taut {
+  --rim: #ffc53d;
+  --kaca: rgb(255 255 255/0.2);
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.62em;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 5px 20px 6px;
+  border-radius: 12px;
+  color: inherit;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--kaca), rgb(255 255 255/0.42) 60%),
+    var(--kaca) 46%,
+    color-mix(in srgb, var(--kaca), transparent 55%)
+  );
+  box-shadow:
+    inset 0 0 0 1.7px var(--rim),
+    inset 0 3px 1px -1px rgb(255 255 255/0.6),
+    0 12px 16px -13px rgb(1 16 40/0.6);
+  font-size: 16.5px;
+  line-height: 1.25;
+  font-weight: var(--wk);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.16s;
+}
+@supports (corner-shape: squircle) {
+  .taut {
+    border-radius: 20px;
+    corner-shape: squircle;
+  }
+}
+.taut:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  background-color: color-mix(in srgb, var(--rim) 24%, transparent);
   text-decoration: none;
 }
-.taut::before {
-  content: "";
-  flex: none;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 36%, #fff, #ffe3a0 45%, #f7ab2c);
-  box-shadow:
-    0 0 0 1px rgb(150 84 0/0.35),
-    0 0 12px 3px rgb(255 184 66/0.85);
-  transition: transform 0.2s;
+.taut:active {
+  transform: translateY(1px);
 }
-.taut:hover::before,
-.taut:focus-visible::before {
-  transform: scale(1.5);
+.taut[disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+.taut:not(a)::after {
+  content: none;
 }
 .taut::after {
-  content: none !important;
+  flex: none;
+  margin-left: 0.1em;
+}
+.taut[href^="#"]::after {
+  rotate: 90deg;
 }
 a:hover .panah::after,
 a.panah:hover::after,
@@ -585,6 +611,41 @@ a.panah:hover::after,
 }
 .papan input::-webkit-search-cancel-button {
   display: none;
+}
+/* empties a search field with one tap; engine/ketik.js puts it there. The pages place their own search button with
+   "form button", so this one says everything about itself with more weight */
+.mengetik input::-webkit-search-cancel-button {
+  display: none;
+}
+.mengetik .kosongkan {
+  position: absolute !important;
+  z-index: 2;
+  left: calc(var(--kx) + var(--kw) - var(--kr, 0px) - 46px) !important;
+  right: auto !important;
+  top: calc(var(--ky) + (var(--kh) - 46px) / 2) !important;
+  width: 46px !important;
+  height: 46px !important;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.mengetik .kosongkan[hidden] {
+  display: none;
+}
+.mengetik .kosongkan svg {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  filter: none;
+}
+.mengetik .kosongkan circle {
+  fill: currentColor;
+  fill-opacity: 0.2;
+  stroke: none;
 }
 .papan input:focus {
   outline: none;
@@ -953,30 +1014,13 @@ a.panah:hover::after,
   }
 }
 @media (min-width: 900px) and (max-width: 1120px) {
-  .nama {
-    font-size: 16.74px;
-    gap: 8px;
-  }
-  .nama img {
-    width: 44px;
-    height: 44px;
-  }
   .bagian {
-    left: calc(var(--m) + 168px);
+    left: calc(var(--m) + 56px);
     right: calc(var(--m) + 206px);
     gap: clamp(8px, 1.3vw, 14px);
   }
   .alat {
     gap: 14px;
-  }
-}
-@media (min-width: 900px) and (max-width: 1070px) {
-  .nama {
-    font-size: 0;
-    gap: 0;
-  }
-  .bagian {
-    left: calc(var(--m) + 56px);
   }
 }
 /* the search field with an example in it (engine/ketik.js). The field is seen without text too: a thin hollow of glass above one line of light */

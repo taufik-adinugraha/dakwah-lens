@@ -1,4 +1,4 @@
-import { Citation } from "./decor";
+import { BrandMark, Citation } from "./decor";
 import type { FlyerLayoutComponent, FlyerPalette } from "./types";
 
 /**
@@ -70,6 +70,7 @@ export const DuaHero: FlyerLayoutComponent = ({
     translation,
     citation,
     brand,
+    logo: assets.logo,
     kicker: isEnglish ? "Du'a of the Week" : "Doa Pekan Ini",
     palette,
     bgSrc,
@@ -86,6 +87,7 @@ type DuaProps = {
   translation: string;
   citation: string;
   brand: string;
+  logo: string;
   kicker: string;
   palette: FlyerPalette;
   bgSrc: string;
@@ -154,6 +156,7 @@ function CardComposition({
   translation,
   citation,
   brand,
+  logo,
   kicker,
   palette,
   bgSrc,
@@ -174,12 +177,7 @@ function CardComposition({
           fully outside the card (2026-06-11). */}
 
       <div className="absolute left-0 right-0 top-[60px] z-10 flex items-center justify-between px-[64px]">
-        <span
-          className="rounded-full bg-white/90 px-4 py-1.5 text-[18px] font-extrabold tracking-tight shadow-sm"
-          style={{ color: palette.accentDeep }}
-        >
-          {brand}
-        </span>
+        <BrandMark logo={logo} brand={brand} color={palette.accentDeep} size={84} />
       </div>
 
       <div

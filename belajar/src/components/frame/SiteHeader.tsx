@@ -18,7 +18,7 @@ const PARTS = [
  * (owner 2026-12-30: "same top, bottom bar and buttons everywhere"), so nobody thinks they have left the site.
  *
  * `back` is the arrow: on the front page its script answers it, elsewhere <BackArrow />. `front`: the page is
- * Belajar's front page itself, which the marked name leads to.
+ * Belajar's front page itself, which the marked emblem leads to.
  */
 export function SiteHeader({ back, front = false }: { back: ReactNode; front?: boolean }) {
   const t = useTranslations("Sky");
@@ -28,8 +28,7 @@ export function SiteHeader({ back, front = false }: { back: ReactNode; front?: b
     <header className="atas" data-zone="header">
       {back}
       <SkyLink className="nama" href="/" data-brand="">
-        <img src="/belajar/langit/emblem-kecil.webp" width={52} height={52} alt="" />
-        Dakwah-Lens
+        <img src="/belajar/langit/emblem-kecil.webp" width={52} height={52} alt="Dakwah-Lens" />
       </SkyLink>
       <nav className="bagian" aria-label={t("parts")}>
         {PARTS.map(([part, href]) => (

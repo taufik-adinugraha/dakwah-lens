@@ -198,11 +198,6 @@ export function TopicView(props: TopicData & { posts: Post[]; more: boolean; nex
           </figure>
         )}
         <h2 className="sr">{t("posts_title")}</h2>
-        <p className="semua-nada hanya-hidup">
-          <button type="button" id="semua-nada" hidden>
-            {t("tone_all")}
-          </button>
-        </p>
         <Posts
           slug={slug}
           topic={chosen?.id ?? null}
@@ -246,6 +241,7 @@ export function TopicView(props: TopicData & { posts: Post[]; more: boolean; nex
             from: t("from"),
             keys: t("hill_keys"),
             unit,
+            allTones: t("tone_all"),
           },
         }}
       />

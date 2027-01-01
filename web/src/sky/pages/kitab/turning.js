@@ -7,6 +7,7 @@
  *                                      only, 1 lifts the old page off and -1 lays the new one on. The next page is always
  *                                      to the right, as in every book of this website.
  *                                      a fourth argument measures the new opening instead of `ukur`
+ *   buku.keAtas()                      whoever is far down in a long passage comes back to the top of the book (`balik` does it too)
  *   buku.teks(article)                 Arabic, meaning and citation as plain text
  */
 import { closeTanwin } from "@/sky/arabic";
@@ -138,7 +139,17 @@ export function lembaran(W, { awal, buku, lembar }) {
       );
       return isi;
     };
+  /* the next opening begins at its beginning, also when the arrow was tapped halfway down a long passage */
+  function keAtas() {
+    const y = S.posisi(buku).y - 84;
+    if (S.y > y + 80) W.B.gulir(y);
+  }
+  /* on a phone the two arrows wait below the book; as long as that is out of sight they stand over its words (buku.css) */
+  const melayang = () =>
+    buku.classList.toggle("melayang", hp() && !L.semua && buku.getBoundingClientRect().bottom > innerHeight - 130);
+
   function balik(lama, baru, arah, siap = () => ukur(baru)) {
+    keAtas();
     if (gerak) gerak();
     lama.hidden = true;
     baru.hidden = false;
@@ -223,11 +234,14 @@ export function lembaran(W, { awal, buku, lembar }) {
     semua: false,
     ukur,
     balik,
+    keAtas,
     nama,
     teks,
     /** Ends a leaf that is still turning. */
     selesai: () => gerak && gerak(),
     berbalik: () => !!gerak,
   };
+  W.on(window, "scroll", melayang, { passive: true });
+  S.saatUkur(melayang);
   return L;
 }

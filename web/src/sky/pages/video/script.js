@@ -73,6 +73,7 @@ export function start(W) {
     li = $$(".alat-film li");
   let playing = false,
     turned = false,
+    atEnd = false, // it is being closed because it is over
     step = null; // the phone's Back closes the screen and not the page
   back.inert = true;
 
@@ -212,13 +213,12 @@ export function start(W) {
     };
   }
   W.atEnd(() => quiet());
-  /** The video is over: the next one in its place. Nothing starts by itself. */
+  /** The video is over: the lights come on again, so the page can be walked as before, and the next video stands in the
+   *  place of the cover. Nothing starts by itself. */
   function over() {
-    quiet();
-    layer.replaceChildren();
-    known();
-    end.hidden = false;
-    end.focus({ preventScroll: true });
+    atEnd = true;
+    if (step) step.close();
+    else shut();
   }
   function shut() {
     step?.stop();
@@ -228,17 +228,19 @@ export function start(W) {
     quiet();
     layer.classList.remove("nyala");
     layer.replaceChildren();
-    end.hidden = true;
     html.classList.remove("putar-video");
     main.classList.remove("putih");
     behind.forEach((e) => (e.inert = false));
     place();
     known();
+    end.hidden = !atEnd;
+    front.inert = atEnd;
+    if (atEnd) end.focus({ preventScroll: true });
+    atEnd = false;
   }
   const from = () => resumeAt(record()[id]);
   W.on(front, "click", () => play(from()));
   W.on(main, "click", () => (playing ? step?.close() : play(from())));
-  W.on($("#ulang"), "click", () => play(0));
   W.on($(".gelap"), "click", () => playing && matchMedia("(hover: hover)").matches && step?.close());
   W.atEnd(() => step?.stop());
   W.on(window, "keydown", (e) => {
@@ -255,6 +257,7 @@ export function start(W) {
   /* ---------- what it is about stands on the back of the cover ---------- */
   function turn(y) {
     turned = y;
+    end.hidden = true;
     cover.classList.toggle("terbalik", y);
     back.inert = !y;
     front.inert = y;

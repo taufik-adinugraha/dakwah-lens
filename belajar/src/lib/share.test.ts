@@ -115,8 +115,8 @@ describe("sharing (lib/share.ts)", () => {
 describe("brand in the header and footer", () => {
   it("marks what CI checks and screenshots", () => {
     const header = read("src/components/frame/SiteHeader.tsx");
-    // The name stands beside the emblem; both lead to the site's home page, not to the hub (owner 2026-12-29).
-    expect(header).toMatch(/<SkyLink className="nama" href="\/" data-brand="">\s*<img src="\/belajar\/langit\/emblem-kecil\.webp"[^>]*alt="" \/>\s*Dakwah-Lens\s*<\/SkyLink>/);
+    // The emblem alone, without the name beside it (owner 2027-01-01), leads to the site's home page, not to the hub (owner 2026-12-29).
+    expect(header).toMatch(/<SkyLink className="nama" href="\/" data-brand="">\s*<img src="\/belajar\/langit\/emblem-kecil\.webp"[^>]*alt="Dakwah-Lens" \/>\s*<\/SkyLink>/);
     expect(existsSync(join(BELAJAR, "public/langit/emblem-kecil.webp"))).toBe(true);
     expect(read("src/components/frame/PageEnd.tsx")).toContain('data-main-site="footer"');
     expect(read("src/components/autoplay/SurahEndCard.tsx")).toContain('<MainSiteBridge id="surah_end"');

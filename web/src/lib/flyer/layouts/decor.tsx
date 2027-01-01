@@ -222,6 +222,57 @@ export function SocialFooter() {
 }
 
 /**
+ * Who made this: the emblem, and the address on a white band that comes out from behind it, so both stay readable on
+ * every photo. In the same corner on every flyer.
+ */
+export function BrandMark({
+  logo,
+  brand,
+  color,
+  size = 96,
+}: {
+  logo: string;
+  brand: string;
+  color: string;
+  size?: number;
+}) {
+  return (
+    /* it takes no more room in the layout than the plain name did: the emblem reaches out above and below */
+    <div style={{ display: "flex", alignItems: "center", height: size, marginBlock: (36 - size) / 2 }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={logo}
+        alt=""
+        width={size}
+        height={size}
+        style={{
+          position: "relative",
+          zIndex: 1,
+          flexShrink: 0,
+          filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.38))",
+        }}
+      />
+      <span
+        style={{
+          marginLeft: size * -0.5,
+          padding: `${size * 0.1}px ${size * 0.25}px ${size * 0.1}px ${size * 0.62}px`,
+          borderRadius: `0 ${size}px ${size}px 0`,
+          background: "rgba(255,255,255,0.95)",
+          color,
+          fontSize: size * 0.24,
+          fontWeight: 800,
+          lineHeight: 1.25,
+          whiteSpace: "nowrap",
+          boxShadow: "0 4px 14px rgba(0,0,0,0.25)",
+        }}
+      >
+        {brand}
+      </span>
+    </div>
+  );
+}
+
+/**
  * Short rounded accent bar placed under a headline — a small visual
  * anchor lifted from the reference posters' bold-title treatment.
  */

@@ -176,7 +176,11 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
             </p>
           ) : null}
 
-          <nav aria-label={t("word_pager_label")} className="mt-6 flex flex-wrap items-center justify-between gap-x-3">
+          {/* It stays at the lower edge of the screen while the word is read, and comes to rest here (owner 2027-01-01). */}
+          <nav
+            aria-label={t("word_pager_label")}
+            className="ikut-bawah mt-6 flex flex-wrap items-center justify-between gap-x-3"
+          >
             {rank > 1 ? (
               <Link href={kosakataWordHref(rank - 1)} rel="prev" className="btn-nav -ml-3">
                 <ChevronLeft aria-hidden className="size-5" />

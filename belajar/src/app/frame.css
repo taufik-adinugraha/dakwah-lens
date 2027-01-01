@@ -369,6 +369,25 @@ a:is(:hover, :focus-visible) > .bintang {
   margin-top: 14px;
 }
 
+/* ---------- previous and next ----------
+   They stay at the lower edge of the screen while the page runs on below them, above the five names on a phone, and come
+   to rest at their own place. */
+.ikut-bawah {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: var(--lembar);
+}
+@media (max-width: 899px) {
+  .ikut-bawah {
+    bottom: calc(58px + env(safe-area-inset-bottom));
+    transition: bottom 0.32s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .turun .ikut-bawah {
+    bottom: 0;
+  }
+}
+
 /* ---------- while a lesson or a test runs ----------
    Its own controls have the lower edge (`data-lower-edge`), so the five names leave it; the header stays: it is
    the way out. */

@@ -39,24 +39,6 @@
   .ks .alat-k {
     margin-top: 6px;
   }
-  .taut {
-    gap: 0.5em;
-  }
-  .taut::before {
-    width: 23px;
-    height: 23px;
-    border-radius: 0;
-    background: currentColor !important;
-    box-shadow: none;
-    --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7l9 9-9 9'/%3E%3C/svg%3E");
-    -webkit-mask: var(--ik) center/contain no-repeat;
-    mask: var(--ik) center/contain no-repeat;
-    transition: translate 0.2s;
-  }
-  .taut:is(:hover, :focus-visible)::before {
-    transform: none;
-    translate: 3px 0;
-  }
   @media screen and (max-width: 759px) {
     .muka-k {
       display: flex;

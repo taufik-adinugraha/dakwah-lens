@@ -255,11 +255,10 @@
   }
   .alat-baca .taut {
     min-height: 44px;
-    padding: 0;
+    --pl: 7px;
+    padding: 0 13px 0 var(--pl);
     gap: 6px;
     font-size: 14.5px;
-    color: inherit;
-    cursor: pointer;
     text-shadow: inherit;
   }
   .alat-baca .putus {
@@ -292,11 +291,10 @@
     text-shadow: var(--teduh);
     max-width: none;
   }
-  /* a line icon in front of the name of a button */
-  .taut {
-    gap: 0.42em;
-  }
-  .taut::before {
+  /* a line icon in front of the name of a button that has one */
+  .taut:is(.buka-isi, [data-k])::before {
+    content: "";
+    flex: none;
     width: 21px;
     height: 21px;
     border-radius: 0;
@@ -305,27 +303,23 @@
     -webkit-mask: var(--ik) center/contain no-repeat;
     mask: var(--ik) center/contain no-repeat;
   }
-  .taut {
+  .alat-baca .taut {
     --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 7l9 9-9 9'/%3E%3C/svg%3E");
+  }
+  /* on paper: the gold of ink */
+  :is(.bacaan, .bantu-b, #papan-mimbar) .taut {
+    --rim: #c98a12;
+    --kaca: rgb(255 255 255/0.5);
+  }
+  &[data-cahaya="malam"] :is(.bacaan, .bantu-b, #papan-mimbar) .taut {
+    --kaca: rgb(255 255 255/0.08);
   }
   .bacaan .taut:is([data-simpan], [data-bagi], [data-unduh], .salin-d, .bagi-d, [data-salin]) {
     color: var(--ti);
   }
-  .taut:is(:hover, :focus-visible)::before {
-    transform: none;
-  }
-  .taut:hover {
-    text-decoration: underline 1.5px;
-    text-underline-offset: 0.3em;
-  }
   .taut.buka-isi {
     --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9h.1M6 16h.1M6 23h.1M12 9h14M12 16h14M12 23h10'/%3E%3C/svg%3E");
   }
-  .kendali .taut::before,
-  #papan-mimbar .taut::before {
-    content: none;
-  }
-
   /* ---------- the sheet ---------- */
   .bacaan {
     --tinta: var(--b-tinta);
@@ -798,12 +792,10 @@
     margin-right: auto;
   }
   .alat-d .taut {
-    min-height: 44px;
-    padding: 0;
+    --pl: 7px;
+    padding: 0 13px 0 var(--pl);
     gap: 6px;
     font-size: 15px;
-    color: inherit;
-    cursor: pointer;
   }
   .alat-d {
     --ck: 27px;
@@ -1004,9 +996,30 @@
     }
   }
   .bantu-b .taut {
-    min-height: 48px;
+    min-height: 46px;
+    padding: 3px 14px 4px 11px;
     font-size: 16px;
-    cursor: pointer;
+  }
+  /* save and share in the bar: only their two signs */
+  .bantu-b .alat-d {
+    --ck: 32px;
+    display: flex;
+    gap: 4px;
+    margin: 0 0 0 10px;
+    padding: 0;
+    border: 0;
+  }
+  .bantu-b .alat-d .taut {
+    justify-content: flex-start;
+    width: 44px;
+    --pl: 6px;
+    padding: 0 0 0 var(--pl);
+    background: none;
+    box-shadow: none;
+    font-size: 0;
+  }
+  .bantu-b .alat-d .taut[aria-pressed="true"]::before {
+    box-shadow: 0 0 0 2.5px var(--b-aksen);
   }
   .bantu-b .dua-a {
     margin-left: auto;
@@ -1341,7 +1354,7 @@
       font-size: 16px;
     }
     .alat-baca {
-      gap: 4px 26px;
+      gap: 8px 12px;
       margin-top: 16px;
     }
     .alat-baca .taut {
@@ -1460,11 +1473,13 @@
   }
   @media (max-width: 759px) {
     .alat-baca {
-      column-gap: 11px;
+      gap: 8px 7px;
     }
     .alat-baca .taut {
-      --ck: 25px;
+      --ck: 24px;
       gap: 5px;
+      --pl: 6px;
+      padding: 0 10px 0 var(--pl);
     }
   }
   /* one row that keeps standing: "Simpan" may become the longer "Tersimpan" without pushing the A's to a new line */
@@ -1476,8 +1491,10 @@
   }
   @media (max-width: 379px) {
     .kepala-baca .alat-baca .taut {
-      --ck: 24px;
+      --ck: 21px;
       gap: 4px;
+      --pl: 5px;
+      padding: 0 8px 0 var(--pl);
       font-size: 13.5px;
     }
     .kepala-baca .dua-a button {
@@ -1566,7 +1583,7 @@
     display: none;
   }
   &.mimbar :is(.atas, .kaki-lapang, #awal, .daftar-b, .habis-b, .lanjut-b, .diskusi-l, .ujung-b, .lompat),
-  &.mimbar .bantu-b .buka-isi {
+  &.mimbar .bantu-b :is(.buka-isi, .alat-d) {
     display: none !important;
   }
   &.mimbar {
@@ -1628,10 +1645,6 @@
   }
   #papan-mimbar .tombol {
     min-width: 112px;
-  }
-  #papan-mimbar .taut {
-    color: inherit;
-    cursor: pointer;
   }
   #nyala {
     position: absolute;

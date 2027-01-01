@@ -60,6 +60,8 @@ export type ResolvedAssets = {
    *  du'a flyer this is the content-hashed pick from the vetted du'a
    *  background pool (see compose.ts pickDuaBackground). */
   primary: string;
+  /** The Dakwah-Lens emblem (BrandMark). */
+  logo: string;
   /** Shared decorative SVGs. Each layout uses a subset. */
   starsRow: string;
   dotsPattern: string;

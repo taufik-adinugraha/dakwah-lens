@@ -13,8 +13,8 @@
   #awal.awal-rak {
     isolation: isolate;
     height: auto;
-    min-height: max(560px, 113svh);
-    padding-bottom: 104px;
+    min-height: max(560px, 100svh);
+    padding-bottom: 24px;
     text-align: center;
   }
   #judul {
@@ -970,7 +970,7 @@
 
   @media (min-width: 760px) and (max-height: 719px) {
     #awal.awal-rak {
-      min-height: 117svh;
+      min-height: 104svh;
     }
     #judul {
       font-size: 25px;
@@ -986,7 +986,7 @@
   }
   @media screen and (max-width: 759px) {
     #awal.awal-rak {
-      min-height: calc(max(560px, 114svh) - var(--buka));
+      min-height: calc(max(560px, 104svh) - var(--buka));
     }
   } /* on a phone the space below the menu (ruang.css) */
   /* on paper: the list of this week, with the steps and passages of every script */

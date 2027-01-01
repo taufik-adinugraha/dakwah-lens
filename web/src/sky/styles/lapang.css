@@ -110,12 +110,9 @@ html:not(.tanpa-gl) .darat {
   --tinta-cincin: #fff;
 }
 /* the top row: emblem, search, progress */
-[data-lapang] .nama {
-  font-size: 16px;
-}
 [data-lapang] .nama img {
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
 }
 [data-lapang] .alat {
   gap: 26px;

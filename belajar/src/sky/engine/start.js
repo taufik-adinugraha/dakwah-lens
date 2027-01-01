@@ -5,6 +5,7 @@ import { lapang } from "./lapang";
 import { situs } from "./situs";
 import { ruang } from "./ruang";
 import { kaki_jalan } from "./kaki_jalan";
+import { layar } from "./layar";
 
 /**
  * Starts the sky of a page: the engine, then the page's own script, then the foot (last, because it
@@ -18,7 +19,7 @@ export function startSky(stage, data, page) {
   // On a very slow line the head script has given up by now and the page stands as one without scripts.
   document.documentElement.classList.add("hidup");
   const W = createSky(stage, data);
-  for (const part of [langit, bumi_kecil, lapang, situs, ruang, page, kaki_jalan]) {
+  for (const part of [langit, bumi_kecil, lapang, situs, ruang, layar, page, kaki_jalan]) {
     if (!part) continue;
     try {
       part(W);

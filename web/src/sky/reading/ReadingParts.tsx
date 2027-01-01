@@ -224,6 +224,15 @@ export function Sheet({
             {t("contents_open")}
           </button>
         )}
+        {/* the two that one wants in the middle of a text too: only their signs, the words are for who doesn't see them */}
+        <span className="alat-d perlu-skrip">
+          <button type="button" className="taut" data-simpan="" aria-pressed="false">
+            {t("save")}
+          </button>
+          <button type="button" className="taut" data-bagi="" data-tersalin={t("link_copied")} data-gagal={t("not_copied")}>
+            {t("share")}
+          </button>
+        </span>
         <Sizes />
       </div>
     </div>

@@ -78,8 +78,16 @@ export function start(W) {
 
   /* ---------- graphs ---------- */
   const elNada = $("#nada");
-  if (elNada)
-    G.nada(elNada, { data: { semua: R.tone }, kini: "semua", satuan: kata.unit, klik: (k) => pilihNada(NADA[k], true) });
+  const grafikNada =
+    elNada &&
+    G.nada(elNada, {
+      data: { semua: R.tone },
+      kini: "semua",
+      satuan: kata.unit,
+      klik: (k) => pilihNada(k ? NADA[k] : "", !!k),
+    });
+  /* the graph and the choice above the list always show the same tone */
+  const samakan = (tone) => grafikNada && grafikNada.pilih(Object.keys(NADA).find((k) => NADA[k] === tone));
   const elArus = $("#arus");
   if (elArus)
     G.hari(elArus, {
@@ -229,6 +237,7 @@ export function start(W) {
   W.atEnd(() => {
     usai = true;
   });
+  if (nada) samakan(nada);
   const muat = () =>
     (semua ??= fetch(kr.dataset.url)
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
@@ -304,12 +313,14 @@ export function start(W) {
     if (!(await gambar())) {
       kr.before(gagal); // told where it was asked: under the choice, not below the whole list
       nada = dulu;
+      samakan(dulu);
       return;
     }
     pn.forEach((a) => {
       if (a.dataset.n === k) a.setAttribute("aria-current", "true");
       else a.removeAttribute("aria-current");
     });
+    samakan(k);
     if (turun) $("#daftar").scrollIntoView({ behavior: S.TENANG ? "auto" : "smooth", block: "start" });
   }
   const biasa = (e) => !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && !e.button;

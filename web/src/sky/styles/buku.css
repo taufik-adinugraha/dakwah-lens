@@ -236,6 +236,27 @@
   margin-top: -28px;
   z-index: 6;
 }
+/* the way along a book that is longer than the screen: its two arrows go with the reader. At the top they stand where
+   they stand in every book */
+.lintasan {
+  position: absolute;
+  inset: calc(var(--tengah, clamp(165px, 25svh, 230px)) - 28px) -74px 0;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.buku .lintasan .arah {
+  position: sticky;
+  inset: auto;
+  top: calc(50svh - 28px);
+  margin: 0;
+  pointer-events: auto;
+}
+.buku .lintasan .arah[disabled] {
+  pointer-events: none;
+}
 .buku .arah.kiri {
   left: -74px;
 }
@@ -356,5 +377,28 @@
   }
   .buku .arah.kanan {
     right: 4px;
+  }
+  /* on a phone they wait below the book; over its words they stand on a small round piece of the book's own leather */
+  .lintasan {
+    inset: 0 4px -66px;
+    align-items: flex-end;
+  }
+  .buku .lintasan .arah {
+    top: auto;
+    bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+  .buku .lintasan .arah::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, #2a62c4, #153c8a 62%, #0c2660);
+    box-shadow: 0 3px 9px rgb(2 10 40/0.42);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .melayang .lintasan .arah::before {
+    opacity: 1;
   }
 }

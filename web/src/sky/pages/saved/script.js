@@ -108,7 +108,7 @@ export function start(W) {
     c.dataset.salin = "";
     cs.dataset.tersalin = K.copied;
     cs.dataset.gagal = K.notCopied;
-    tombol("bagi", K.share, "M16 20V4m0 0-6 6m6-6 6 6M8 15H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1")[0].dataset.bagi = "";
+    tombol("bagi", K.share, "M19.5 7.5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M4.5 16a4 4 0 1 0 8 0a4 4 0 1 0-8 0M19.5 24.5a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 14l8-4.5M12 18l8 4.5")[0].dataset.bagi = "";
     const [l] = tombol("lepas", K.release, "M10 4h12v17l-6-5-6 5ZM16 21v7m0 0-3.5-3.5M16 28l3.5-3.5");
     l.setAttribute("aria-label", isi(K.releaseName, r.name));
     l.dataset.lepas = "";

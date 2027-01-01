@@ -8,7 +8,7 @@ import { ketik } from "@/sky/engine/ketik";
 import { ikon } from "@/sky/engine/ikon";
 import { showWatched } from "@/sky/films";
 
-import { finds, ON_THE_LINE } from "./data";
+import { finds, ON_THE_LINE, ring } from "./data";
 
 const RAD = Math.PI / 180;
 /** Seconds the wall stands still after somebody moved it, and before it starts to drift. */
@@ -120,10 +120,9 @@ export function start(W) {
       o.a.tabIndex = o.on ? 0 : -1;
       o.el.setAttribute("aria-hidden", String(!o.on));
     }
-    const columns = row ? s : Math.ceil(s / 2);
-    range = columns * G.step > G.seen * 2 + G.step ? columns * G.step : 0;
-    if (!range) thT = th = 0;
     sizeT = row && s ? jepit((G.seen * 1.6) / (s * G.step), 1, G.hp ? 1.25 : 1.75) : 1;
+    range = ring(row ? s : Math.ceil(s / 2), G.step * sizeT, G.seen);
+    if (!range) thT = th = 0;
     const said = s
       ? typed || series
         ? fill(K.found, { count: s })
@@ -138,7 +137,7 @@ export function start(W) {
       b.setAttribute("aria-pressed", String(f));
       icons[k].classList.toggle("pilih", f);
     });
-    aside = !!(series || typed);
+    aside = !!typed || s < 2; // what somebody looked for stays in front until they move it
     arrows.forEach((b) => (b.disabled = !range));
     /* the keyboard goes round the wall in one direction: from the middle to the right, and on from the left end */
     if (!wall.contains(document.activeElement)) {
@@ -342,7 +341,7 @@ export function start(W) {
     if (!range) return;
     rest();
     pace = 0;
-    thT -= k * G.step * (G.hp ? 2 : 3);
+    thT -= k * G.step * sizeT * (G.hp ? 2 : 3);
     S.minta(1);
   };
   arrows.forEach((b, i) => W.on(b, "click", () => shift(i ? 1 : -1)));
@@ -376,7 +375,7 @@ export function start(W) {
       if (!c.a.matches(":focus-visible")) return;
       keys = true;
       if (range) {
-        const a = wrap(c.k * G.step + thT, range);
+        const a = wrap(c.k * G.step * sizeT + thT, range);
         if (Math.abs(a) > G.seen * 0.6) thT -= a;
       }
       wall.scrollLeft = wall.scrollTop = 0;
