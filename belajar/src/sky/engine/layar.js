@@ -66,10 +66,11 @@ export function layar(W) {
     html.style.setProperty("--bar-atas", atas + "px");
     html.style.setProperty("--bar-bawah", bawah + "px");
     const T = isi.map((b) => ujung(b) - y(b.e[0]));
-    /* as much sky between two parts that the neighbours are out of sight */
+    /* as much sky between two parts that the neighbours are out of sight, also while the bars are away (going down) */
+    const sisa = (h, bar) => (muat(h) ? Math.max(0, bar + (bebas - h) / 2) : bar) + 14;
     isi.forEach((b, i) => {
       if (!i) return;
-      const perlu = Math.max(bebas - T[i - 1], bebas - T[i]) / 2 + 14,
+      const perlu = Math.max(sisa(T[i - 1], bawah), sisa(T[i], atas)),
         kurang = Math.round(perlu - (y(b.e[0]) - ujung(isi[i - 1]))),
         e = b.sela[0] ?? b.e[0];
       if (kurang <= 0) return;
@@ -80,7 +81,7 @@ export function layar(W) {
     const kaki = $(".kaki-lapang");
     if (kaki) {
       /* also at the very end of the page, where a low foot leaves room above it */
-      const perlu = Math.max((bebas - T.at(-1)) / 2, S.H - atas - kaki.offsetHeight) + 14,
+      const perlu = Math.max(sisa(T.at(-1), bawah), S.H - kaki.offsetHeight + 14),
         kurang = Math.round(perlu - (yKaki(kaki) - ujung(isi.at(-1)))),
         e = isi.ekor;
       if (kurang > 0) {

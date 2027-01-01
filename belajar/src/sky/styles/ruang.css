@@ -40,6 +40,12 @@ html.berlayar [data-henti="mula"] {
 html.berlayar [data-henti="akhir"] {
   scroll-snap-align: end;
 }
+/* the very end of the page is a stop too: a link or a key that goes there must not be pulled back to where the foot begins */
+html.berlayar body::after {
+  content: "";
+  display: block;
+  scroll-snap-align: end;
+}
 /* while somebody types, the results grow and shrink under the field */
 html.berlayar:has(input:focus, textarea:focus) {
   scroll-snap-type: none;
