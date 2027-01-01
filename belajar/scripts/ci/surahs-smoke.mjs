@@ -373,7 +373,8 @@ async function frequencyList() {
   const DIR = new URL("../../content/kosakata/", import.meta.url);
   const index = JSON.parse(await readFile(new URL("index.json", DIR), "utf8"));
   const hub = await get("/belajar/id");
-  if (!/href="[^"]*\/kosakata"/.test(hub.html)) fail("/belajar/id", "the hub has no card for the vocabulary list");
+  // ?hal=1 is the list itself: bare /kosakata leads to the learning path while that is listed.
+  if (!/href="[^"]*\/kosakata\?hal=1"/.test(hub.html)) fail("/belajar/id", "the hub has no link to the vocabulary list");
   const list = await get("/belajar/id/kosakata");
   if (list.status !== 200) fail("/kosakata", `status ${list.status}, expected 200`);
   else if (!visibleText(list.html).includes(index.rows[0].translit)) fail("/kosakata", "the first word is not listed");

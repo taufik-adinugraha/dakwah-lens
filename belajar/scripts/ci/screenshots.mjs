@@ -556,7 +556,7 @@ async function setTextSizeAttr(page, size) {
 /**
  * What stands around every page (components/frame; owner 2026-12-30: "same top, bottom bar and buttons everywhere"),
  * measured on the Konsep page, a lesson and the course of Kosakata at every text size: the way back, the emblem
- * (loaded) with its name on one line and leading to the site's home page, search and progress, all on one row and
+ * (loaded, alone, its alt the site's name) leading to the site's home page, search and progress, all on one row and
  * none over another; the five parts beside them on a desktop, in a bar on the lower edge of the screen on a phone,
  * each at least 44px high; no button in the header; nothing scrolls sideways.
  * Then, with a real mouse and real keys: the skip link comes first and leads to the content; "A A" makes the
@@ -585,12 +585,11 @@ async function frameShots(page, vp) {
         };
         const brand = header.querySelector("[data-brand]");
         const img = brand?.querySelector("img");
-        const name = document.createRange();
-        if (brand) name.selectNodeContents(brand.lastChild);
         const letters = document.querySelector("[data-page-head] [data-letter-size]");
         return {
           img: img ? { loaded: img.complete && img.naturalWidth > 0, src: img.currentSrc } : null,
-          name: { text: brand?.textContent.trim(), lines: new Set([...name.getClientRects()].map((r) => Math.round(r.top))).size },
+          // The emblem stands alone (owner 2027-01-01) and carries the name for whoever listens.
+          name: { text: brand?.textContent.trim(), alt: img?.alt },
           home: brand?.getAttribute("href"),
           // The arrow's drawing: its square for the finger is larger and reaches under the emblem's edge, as on the site.
           row: { back: box(header.querySelector(".balik svg")), brand: box(brand), search: box(header.querySelector(".alat a")), progress: box(header.querySelector(".alat a:last-child")) },
@@ -606,7 +605,7 @@ async function frameShots(page, vp) {
       const problems = [];
       const over = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
       if (!m.img?.loaded) problems.push(`the emblem did not load (${m.img?.src ?? "none"})`);
-      if (m.name.text !== "Dakwah-Lens" || m.name.lines !== 1) problems.push(`the name is not "Dakwah-Lens" on one line: ${JSON.stringify(m.name)}`);
+      if (m.name.text !== "" || m.name.alt !== "Dakwah-Lens") problems.push(`the home link is not the emblem alone, named "Dakwah-Lens": ${JSON.stringify(m.name)}`);
       if (m.home !== "/id") problems.push(`the brand mark leads to ${m.home}, not to the site's home page`);
       if (!m.finger || m.finger.height < 44 || m.finger.right - m.finger.left < 44) problems.push(`the arrow back is ${JSON.stringify(m.finger)}: too small for a finger`);
       if (m.buttons !== 0) problems.push(`${m.buttons} button(s) in the header, which only has links`);

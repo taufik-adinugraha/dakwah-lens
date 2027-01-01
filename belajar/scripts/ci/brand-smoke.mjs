@@ -5,8 +5,8 @@
 //
 // What the server renders (the rendered DOM, layout and clicks are scripts/ci/screenshots.mjs):
 //   - on every page, the main site's own header and foot (src/sky, components/frame; the front page:
-//     app/(front)): the emblem (fetched: 200, an image; its alt is empty, the name stands beside it) and
-//     "Dakwah-Lens", both one link to the site's home page; the five parts of the site with Belajar marked,
+//     app/(front)): the emblem alone (owner 2027-01-01; fetched: 200, an image; its alt is the name "Dakwah-Lens",
+//     and no words stand beside it), a link to the site's home page; the five parts of the site with Belajar marked,
 //     search and progress; the foot's eight links; the head: the main site's favicon and apple-touch icon
 //     under /belajar, the same bytes;
 //   - the end of the page (data-page-end; on the front page it is in <main>): the AI label, the doors to
@@ -104,7 +104,8 @@ async function chrome(path, locale, { front = false } = {}) {
       const img = await get(src);
       if (img.status !== 200 || !img.type.startsWith("image/")) fail(path, `header logo ${src} → ${img.status} ${img.type}`);
     }
-    if (text(brand) !== "Dakwah-Lens") fail(path, `the header's brand mark says "${text(brand)}", expected "Dakwah-Lens"`);
+    if (logo.alt !== "Dakwah-Lens") fail(path, `the emblem's alt is "${logo.alt ?? ""}", expected "Dakwah-Lens": it is the home link's only name`);
+    if (text(brand) !== "") fail(path, `the header's brand mark says "${text(brand)}", expected the emblem alone`);
   }
   const links = tags(html, "link");
   const icon = links.find((l) => l.rel === "icon")?.href ?? "";
