@@ -75,6 +75,28 @@ dakwah-lens.id, www.dakwah-lens.id {
         }
     }
 
+    # The website's own files: scripts, styles, fonts, and the pictures of the sky pages. Caddy sends
+    # them from disk, where deploy/web-static.sh puts them at every update. Only for a file that is
+    # there: anything else goes on to the website program below, which has them too, so an update that
+    # could not copy them, or a rollback, changes nothing for the visitor.
+    @web_static {
+        path /_next/static/* /langit/* /atlas-globe/*
+        file {
+            root /srv/dakwah-lens/data/web-static
+        }
+    }
+    handle @web_static {
+        root * /srv/dakwah-lens/data/web-static
+        # The same times as in web/next.config.ts. A script's name belongs to its content for good.
+        header /_next/static/* Cache-Control "public, max-age=31536000, immutable"
+        header /langit/* Cache-Control "public, max-age=604800"
+        header /atlas-globe/* Cache-Control "public, max-age=86400"
+        header X-Frame-Options "DENY"
+        file_server {
+            precompressed br gzip
+        }
+    }
+
     # Everything else — Next.js owns every public route, including
     # /api/auth/* (NextAuth) and /api/admin/attachments/* (uploads).
     # FastAPI is reachable only inside the dakwah docker network at

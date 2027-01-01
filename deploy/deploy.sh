@@ -15,6 +15,7 @@
 #   3. Start data services    (postgres, qdrant, redis)
 #   4. Run Alembic migrations (on the api image; aborts the deploy
 #      if any migration fails)
+#      (4.8: the website's own files go where Caddy sends them)
 #   5. Roll the app services  (web, api, worker, beat) — Docker does
 #      this in-place, briefly serving the old then the new
 #   6. Prune dangling images  (frees disk from build artifacts)
@@ -181,6 +182,14 @@ for i in {1..30}; do
     say "   ⚠ queue still has $depth tasks after 5min — proceeding anyway (acks_late will re-queue interrupted ones)"
   fi
 done
+
+# 4.8 The website's own files for Caddy ───────────────────────
+# Before the containers change, so a page of the new version never asks for
+# a file that is not there yet. Not worth stopping an update for: without it
+# the website program sends them, as it did until January 2027.
+say "▶ page files for Caddy"
+bash "$REPO_DIR/deploy/web-static.sh" dakwah-lens-web \
+  || say "   ⚠ not copied — the website program sends them itself"
 
 # 5. Roll the app services ────────────────────────────────────
 say "▶ rolling web/api/worker/beat"
