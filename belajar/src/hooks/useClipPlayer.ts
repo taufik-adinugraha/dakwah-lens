@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 
 import { type AudioLoading, mediaLoading, type MediaEventType } from "@/lib/autoplay/loading";
+import { cardAudio } from "@/lib/card-sound";
 import { atClipEnd, type Clip, CLIP_IDLE, clipReducer, clipStartSeconds, endTimerMs, needsSeek, pressAction } from "@/lib/clips";
 
 import { useRecitationNotice } from "./useAyahRecitation";
@@ -37,14 +38,16 @@ const isAbort = (e: unknown) => e instanceof DOMException && e.name === "AbortEr
  *   LOADING_SLOW_MS; src/lib/autoplay/loading.ts), from the element's events as the ayah popup's.
  * - A failed file is loaded anew on the next press (the button says "Coba lagi").
  * - `onEnd(key)`: the clip of `key` played to its end (Dengar dan klik: the word is heard).
+ * - `card`: the Kosakata cards' element, kept for the whole visit (src/lib/card-sound.ts), instead of the
+ *   page's own: a card plays its word when it opens, with no press.
  */
-export function useClipPlayer(opts: { onEnd?: (key: string) => void } = {}) {
+export function useClipPlayer({ onEnd, card = false }: { onEnd?: (key: string) => void; card?: boolean } = {}) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   /** The latest onEnd (read by the element's handlers, which are set up once). */
-  const onEndRef = useRef(opts.onEnd);
+  const onEndRef = useRef(onEnd);
   useEffect(() => {
-    onEndRef.current = opts.onEnd;
-  }, [opts.onEnd]);
+    onEndRef.current = onEnd;
+  }, [onEnd]);
   /** The key of the clip asked for (what onEnd names). */
   const keyRef = useRef<string | null>(null);
   /** The clip asked for: the loop stops the element at its end. */
@@ -56,7 +59,7 @@ export function useClipPlayer(opts: { onEnd?: (key: string) => void } = {}) {
   const notice = useRecitationNotice(loading);
 
   useEffect(() => {
-    const a = new Audio();
+    const a = card ? cardAudio() : new Audio();
     a.preload = "none";
     audioRef.current = a;
     let raf: number | null = null;
@@ -183,13 +186,14 @@ export function useClipPlayer(opts: { onEnd?: (key: string) => void } = {}) {
       }
       audioRef.current = null;
     };
-  }, []);
+  }, [card]);
 
   /** Play `clip` (the example `key`) from its start: the first press of a file is the first
-   *  request to the reciter's host. Inside the click, so every browser lets it sound. */
-  const play = useCallback((key: string, clip: Clip) => {
+   *  request to the reciter's host. Inside the click, so every browser lets it sound; outside one
+   *  (a card that opens) a browser may say no: `onBlocked`. False while there is no element yet. */
+  const play = useCallback((key: string, clip: Clip, onBlocked?: () => void): boolean => {
     const a = audioRef.current;
-    if (!a) return;
+    if (!a) return false;
     clipRef.current = clip;
     keyRef.current = key;
     // The copy the page fetched ahead (useMediaPrefetch), else the file itself; a copy that failed
@@ -206,7 +210,9 @@ export function useClipPlayer(opts: { onEnd?: (key: string) => void } = {}) {
       askedRef.current = false;
       // A browser that still wants a tap (cannot happen inside the click): back to play, no error.
       dispatch(isBlocked(e) ? { type: "stop" } : { type: "error" });
+      if (isBlocked(e)) onBlocked?.();
     });
+    return true;
   }, []);
 
   const stop = useCallback(() => {
@@ -218,7 +224,7 @@ export function useClipPlayer(opts: { onEnd?: (key: string) => void } = {}) {
   /** A press on the button of `key`: stops it while it plays, else plays it (a retry after a
    *  failure; another clip that plays stops, the page has one element). */
   const press = useCallback(
-    (key: string, clip: Clip) => (pressAction(state, key) === "stop" ? stop() : play(key, clip)),
+    (key: string, clip: Clip) => (pressAction(state, key) === "stop" ? stop() : void play(key, clip)),
     [state, play, stop],
   );
 

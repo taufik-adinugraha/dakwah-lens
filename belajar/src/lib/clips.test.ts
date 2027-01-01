@@ -532,10 +532,10 @@ describe("the clip player's logic (one Audio element per page)", () => {
     expect(hook).toMatch(/const onVisibility = \(\) => \{\s*if \(!document\.hidden \|\| a\.paused\) return;[\s\S]*?a\.pause\(\);/);
     // every stop is at or after the end, on the element's own clock (CI measures it on the real page)
     expect(hook.match(/atClipEnd\(/g)).toHaveLength(1);
-    // src only inside play(), which only a press calls: the page's copy of the file when it holds
+    // src only inside play(), which a press calls, or a Kosakata card that opens: the page's copy of the file when it holds
     // one (useMediaPrefetch, fetched at idle), else the file
     expect(hook.match(/a\.src = /g)).toHaveLength(1);
-    expect(hook).toMatch(/const play = useCallback\(\(key: string, clip: Clip\) => \{[\s\S]*?const held = mediaSrc\(clip\.url\);[\s\S]*?a\.src = src/);
+    expect(hook).toMatch(/const play = useCallback\(\(key: string, clip: Clip, onBlocked\?: \(\) => void\): boolean => \{[\s\S]*?const held = mediaSrc\(clip\.url\);[\s\S]*?a\.src = src/);
   });
 
   it("the button: a real button, its aria-label naming the word and starting with its visible word, 48px", () => {
