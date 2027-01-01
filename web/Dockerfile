@@ -43,6 +43,9 @@ COPY web/ ./
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
 RUN npm run build
+# Smaller copies of the scripts and styles, made once here. deploy/web-static.sh puts them where Caddy
+# sends them.
+RUN node scripts/press-static.mjs .next/static public/langit public/atlas-globe
 
 # Runner: Debian-based so we can install a glibc Chromium + the runtime
 # libs it needs. Smaller than installing all the libs on alpine, more
