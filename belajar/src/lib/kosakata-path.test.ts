@@ -15,6 +15,9 @@ import {
   chooseReview,
   coveredPercent,
   firstSense,
+  atCard,
+  cardAt,
+  goOnKey,
   isOpen,
   levelTest,
   meaningWords,
@@ -187,6 +190,8 @@ describe("what opens", () => {
   it("opens the first batch only, to begin with", () => {
     expect(order.filter((id) => isOpen(NO_PROGRESS, order, id))).toEqual(["0-1"]);
     expect(nextBatch(NO_PROGRESS, order)).toBe("0-1");
+    // Nothing passed yet: there is nothing to go on with, so the button says "Mulai".
+    expect(goOnKey(NO_PROGRESS, "0-1")).toBe("begin");
   });
 
   it("opens the next batch when one is passed, and not when it is failed", () => {
@@ -195,6 +200,7 @@ describe("what opens", () => {
     const passed = afterTest(NO_PROGRESS, { ...result, passed: true, opens: ["0-1"] });
     expect(order.filter((id) => isOpen(passed, order, id))).toEqual(["0-1", "0-2"]);
     expect(nextBatch(passed, order)).toBe("0-2");
+    expect([goOnKey(failed, "0-1"), goOnKey(passed, "0-2")]).toEqual(["begin", "continue"]);
   });
 
   it("opens a whole level from its test, and the next level's first batch with it", () => {
@@ -223,6 +229,19 @@ describe("what opens", () => {
     p = afterTest(p, { ...result, passed: true, opens: [], rightKeys: ["w5"] });
     p = afterTest(p, { ...result, passed: true, opens: [], rightKeys: ["w5"] });
     expect(p.missed).toEqual({});
+  });
+
+  it("remembers the card the learner was at and those seen, until the batch is tested", () => {
+    let p: PathProgress = NO_PROGRESS;
+    for (const k of [0, 1, 2, 1]) p = atCard(p, "1-3", k);
+    expect(p.seen).toEqual({ "1-3": [0, 2, 1] });
+    expect(parseProgress(JSON.stringify(p))).toEqual(p);
+    expect([cardAt(p, "1-3"), cardAt(p, "1-3", 1), cardAt(p, "1-4"), cardAt(null, "1-3")]).toEqual([1, 0, 0, 0]);
+    expect([goOnKey(p, "1-3"), goOnKey(atCard(p, "0-1", 6), "0-1"), goOnKey(atCard(NO_PROGRESS, "0-1", 0), "0-1")]).toEqual(["continue_word", "continue_part", "begin"]);
+    for (const passed of [true, false]) expect(afterTest(p, { ...result, passed, opens: ["1-3"] }).seen).toBeUndefined();
+    // A level's test that was not passed takes nothing away from the batch the learner is reading.
+    expect(afterTest(p, { ...result, passed: false, opens: ["1-3"], viaLevel: true }).seen).toEqual(p.seen);
+    expect(parseProgress('{"passed":{},"missed":{},"seen":{"1-3":"x","1-4":[2]}}').seen).toEqual({ "1-4": [2] });
   });
 
   it("adds up what the passed batches cover", () => {

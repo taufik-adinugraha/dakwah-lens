@@ -1,0 +1,150 @@
+{
+  "page": "flyers",
+  "path": "/flyers/public",
+  "props": {
+    "month": null,
+    "months": [
+      {
+        "key": "2026-12",
+        "name": "Desember 2026"
+      }
+    ],
+    "flyers": [
+      {
+        "name": "Pegang Tali yang Amat Kuat",
+        "kind": "Pesan Pekan Ini",
+        "topic": "Toleransi & Lintas-Iman",
+        "theme": "toleransi-lintas-iman",
+        "day": "24 Desember 2026",
+        "text": [
+          "Tidak ada paksaan dalam agama, dan jalan yang benar sudah jelas. Orang yang ingkar kepada Thaghut dan beriman kepada Allah digambarkan berpegang pada tali yang tidak akan putus. Yang bisa kita ambil: orang yang pegangannya kokoh bisa tenang, tanpa meninggikan suara atau merendahkan orang lain. Malam ini, periksa cara kita berbicara tentang agama di rumah dan di layar, apakah mengajak dengan jernih atau menekan. Perbaiki satu kalimat yang biasa kita ucapkan, lalu eratkan pegangan kita sendiri lewat satu ibadah yang selama ini sering tertunda.",
+          "QS. Al-Baqara: 256"
+        ],
+        "full": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-toleransi-lintas-iman-general-a.png"
+      },
+      {
+        "name": "Jaga Pendengaran, Lisan, dan Hatiku",
+        "kind": "Doa Pekan Ini",
+        "topic": "Toleransi & Lintas-Iman",
+        "theme": "toleransi-lintas-iman",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي، وَمِنْ شَرِّ بَصَرِي، وَمِنْ شَرِّ لِسَانِي، وَمِنْ شَرِّ قَلْبِي، وَمِنْ شَرِّ مَنِيِّي",
+          "\"Ya Allah, aku berlindung kepada-Mu dari keburukan pendengaranku, penglihatanku, lisanku, hatiku, dan dari keburukan syahwatku.\"",
+          "(Riyad as-Salihin 1483)",
+          "Banyak gesekan antarmanusia masuk lewat pintu yang sama: telinga yang menerima cerita buruk, mata yang mencari cela, lisan yang menambahi, dan hati yang menyimpan curiga. Doa ini memohon perlindungan Allah dari keburukan semua pintu itu, termasuk dari syahwat kita sendiri. Jadikan ia wirid pekan ini. Setelah membacanya, tanyakan pada diri sendiri pintu mana yang paling sering terbuka. Lalu tahan satu komentar tentang orang yang berbeda dari kita, dan gantilah dengan satu kalimat yang baik."
+        ],
+        "full": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-toleransi-lintas-iman-sunnah-b.png"
+      },
+      {
+        "name": "Setiap Penyakit Diturunkan Penyembuhnya",
+        "kind": "Pesan Pekan Ini",
+        "topic": "Kesehatan & Kehidupan",
+        "theme": "kesehatan-kehidupan",
+        "day": "24 Desember 2026",
+        "text": [
+          "Penyakit dan penyembuhnya sama-sama diturunkan oleh Allah. Yang bisa kita ambil dari hadits ini, sakit bukan alasan untuk berputus asa, dan mencari pengobatan adalah ikhtiar yang pantas dijalani dengan hati tenang. Kapan sembuhnya, Allah yang menentukan, sedangkan bagian kita adalah melangkah dan berdoa. Sering kali langkah itu tertahan oleh rasa takut, rasa malu, atau kalimat \"nanti saja\". Pekan ini, pilih satu keluhan yang sudah lama tertunda, datangi tenaga kesehatan, dan berangkatlah sambil berdoa.",
+          "Sahih al-Bukhari 5678"
+        ],
+        "full": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-kesehatan-kehidupan-general-a.png"
+      },
+      {
+        "name": "Berilah Kami Kebaikan, Ya Allah",
+        "kind": "Doa Pekan Ini",
+        "topic": "Kesehatan & Kehidupan",
+        "theme": "kesehatan-kehidupan",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+          "\"Ya Allah, berilah kami di dunia kebaikan dan di akhirat kebaikan, dan lindungi kami dari azab neraka.\"",
+          "(Sahih Muslim 2688a)",
+          "Rasulullah ﷺ mengajarkan doa ini ketika menjenguk seorang muslim yang badannya sudah sangat lemah. Isinya lengkap: kebaikan di dunia, kebaikan di akhirat, dan perlindungan dari azab neraka. Yang bisa kita ambil, kesehatan dan ketenangan termasuk kebaikan dunia yang boleh kita minta, tanpa melupakan bekal akhirat. Kalimatnya pendek, sehingga mudah dibaca oleh yang sakit maupun yang menjaganya. Jadikan doa ini wirid pribadi, dan pekan ini bacakan untuk satu orang sakit yang kita kenal."
+        ],
+        "full": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-kesehatan-kehidupan-sunnah-b.png"
+      },
+      {
+        "name": "Allah Memberi Petunjuk kepada Hati",
+        "kind": "Pesan Pekan Ini",
+        "topic": "Lingkungan & Bencana",
+        "theme": "lingkungan-bencana",
+        "day": "24 Desember 2026",
+        "text": [
+          "Tidak ada musibah yang terjadi di luar izin Allah, dan bagi orang yang beriman ada satu janji: hatinya diberi petunjuk. Yang bisa kita ambil: ketika sesuatu yang kita sayangi hilang, arah hati perlu dijaga lebih dulu, karena dari sanalah langkah berikutnya dimulai. Kita boleh menangis, boleh bercerita, dan tidak perlu menebak itu salah siapa. Hati juga dirawat pada hari yang tenang, lewat shalat dan zikir. Malam ini, sebut satu kehilangan yang masih terasa berat, lalu mintalah petunjuk kepada-Nya.",
+          "QS. At-Taghaabun: 11"
+        ],
+        "full": "/api/briefings/2026-12-24-lingkungan-bencana/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-lingkungan-bencana/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-lingkungan-bencana-general-a.png"
+      },
+      {
+        "name": "Sesudah Sempit, Allah Beri Kelapangan",
+        "kind": "Pesan Pekan Ini",
+        "topic": "Ekonomi & Bisnis",
+        "theme": "ekonomi-bisnis",
+        "day": "24 Desember 2026",
+        "text": [
+          "Nafkah ditakar menurut kemampuan, dan orang yang sedang sempit pun tetap disebut sebagai pemberi nafkah. Maka sepiring lauk sederhana dari uang yang ada hari ini sudah bernilai, tanpa perlu dibandingkan dengan meja makan orang lain. Rasa bersalah karena belum bisa memberi lebih boleh kita letakkan, sebab Allah tidak membebani kita melebihi apa yang Ia berikan. Malam ini, duduklah bersama keluarga, hitung uang yang ada dengan jujur, lalu susun belanja yang sanggup ditanggung bersama sambil menanti kelapangan yang Allah janjikan.",
+          "QS. At-Talaaq: 7"
+        ],
+        "full": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-ekonomi-bisnis-general-a.png"
+      },
+      {
+        "name": "Saat Kaya, Saat Miskin, Berlindunglah",
+        "kind": "Doa Pekan Ini",
+        "topic": "Ekonomi & Bisnis",
+        "theme": "ekonomi-bisnis",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ فِتْنَةِ النَّارِ وَعَذَابِ النَّارِ، وَفِتْنَةِ الْقَبْرِ وَعَذَابِ الْقَبْرِ، وَشَرِّ فِتْنَةِ الْغِنَى، وَشَرِّ فِتْنَةِ الْفَقْرِ",
+          "\"Ya Allah, aku berlindung kepada-Mu dari fitnah neraka dan azab neraka, dari fitnah kubur dan azab kubur, dari buruknya ujian kekayaan, dan dari buruknya ujian kemiskinan.\"",
+          "(Sahih al-Bukhari 6377)",
+          "Nabi ﷺ biasa berdoa dengan kalimat ini, dan di dalamnya kekayaan serta kemiskinan sama-sama disebut sebagai ujian. Yang lapang bisa tergoda lupa diri, dan yang sempit bisa tergoda putus asa. Karena itu kita memohon perlindungan untuk dua keadaan sekaligus, sebab tidak seorang pun tahu di mana ia berada esok hari. Hafalkan doa ini, jadikan wirid, lalu doakan juga satu orang yang sedang kesulitan dengan menyebut namanya, dan tanyakan kabarnya hari ini juga."
+        ],
+        "full": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-ekonomi-bisnis-sunnah-b.png"
+      },
+      {
+        "name": "Kebaikan Menghapus Perbuatan yang Buruk",
+        "kind": "Pesan Pekan Ini",
+        "topic": "Aqidah & Ibadah",
+        "theme": "aqidah-ibadah",
+        "day": "24 Desember 2026",
+        "text": [
+          "Ada hari ketika kita salah bicara, lalu menyimpan rasa bersalah itu sampai malam tanpa berbuat apa-apa. Ayat ini menyebut shalat lebih dulu, lalu memberi kabar bahwa perbuatan baik menghapuskan yang buruk. Yang bisa kita ambil: sesudah terpeleset, jangan berlama-lama di tempat jatuhnya. Kalau yang tersakiti adalah orang lain, kebaikan itu dimulai dengan minta maaf dan mengembalikan haknya. Malam ini, pilih satu kesalahan hari ini, lalu susul dengan shalat yang tenang dan satu kebaikan nyata.",
+          "QS. Hud: 114"
+        ],
+        "full": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-aqidah-ibadah-general-a.png"
+      },
+      {
+        "name": "Sucikanlah Jiwaku, Engkaulah Pelindungnya",
+        "kind": "Doa Pekan Ini",
+        "topic": "Aqidah & Ibadah",
+        "theme": "aqidah-ibadah",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا أَنْتَ وَلِيُّهَا وَمَوْلاَهَا",
+          "\"Ya Allah, berikanlah kepada jiwaku ketakwaannya dan sucikanlah ia; Engkau sebaik-baik yang menyucikannya, Engkaulah Pelindung dan Pemiliknya.\"",
+          "(HR. Muslim 2722)",
+          "Sering kali kita sibuk merapikan yang terlihat, sementara jiwa kita biarkan menunggu. Doa ini meminta ketakwaan dan kesucian jiwa, lalu mengakui bahwa Allah sebaik-baik yang menyucikannya. Yang bisa kita ambil: memperbaiki diri tidak kita kerjakan sendirian, karena jiwa ini punya Pelindung. Ketika hati gelisah atau kebiasaan lama kembali menarik, mintalah kepada Pemiliknya dengan bahasa yang jujur. Hafalkan doa ini dan jadikan wirid, lalu iringi dengan meninggalkan satu kebiasaan yang mengotori hati.",
+          "Sahih Muslim 2722"
+        ],
+        "full": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-aqidah-ibadah-sunnah-b.png"
+      }
+    ]
+  }
+}

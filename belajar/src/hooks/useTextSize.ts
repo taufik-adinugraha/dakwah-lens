@@ -2,38 +2,27 @@
 
 import { useSyncExternalStore } from "react";
 
+import { OLD_SIZE_KEY, SIZE_KEY, sizeOf, stepOf, type TextSize } from "@/lib/textSize";
+
 /**
  * "Ukuran huruf" (docs/belajar-research/senior-ux.md §3.4): the learner's
- * text size, kept in localStorage and applied as html[data-text-size] (see
+ * text size, one choice with the reading pages of the website (lib/textSize.ts),
+ * applied as html[data-text-size] (see
  * globals.css: a percentage of the browser default, so the learner's own
- * OS/browser setting is still respected). The inline script in
- * app/[locale]/layout.tsx applies the stored value before first paint; this
+ * OS/browser setting is still respected). The inline script in the head
+ * (lib/textSize.ts) applies the stored value before first paint; this
  * hook keeps the switch in step with it. Same pattern as useProgress:
  * useSyncExternalStore keeps SSR and the first client render equal
  * ("normal"), then reads storage, with no setState in an effect.
- *
- * Keep the two storage keys below in sync with the pre-paint script in
- * app/[locale]/layout.tsx.
  */
-export type TextSize = "normal" | "besar" | "sangat-besar";
-
-export const TEXT_SIZES: readonly TextSize[] = ["normal", "besar", "sangat-besar"];
-
-const KEY = "belajar:v1:text-size";
-
 const listeners = new Set<() => void>();
 // Fallback when storage is blocked (private mode): the choice still applies
 // for this page view, it just isn't remembered.
 let memory: TextSize = "normal";
 
-function isTextSize(v: unknown): v is TextSize {
-  return v === "normal" || v === "besar" || v === "sangat-besar";
-}
-
 function read(): TextSize {
   try {
-    const raw = window.localStorage.getItem(KEY);
-    return isTextSize(raw) ? raw : memory;
+    return sizeOf(window.localStorage.getItem(SIZE_KEY), window.localStorage.getItem(OLD_SIZE_KEY)) ?? memory;
   } catch {
     return memory;
   }
@@ -53,8 +42,8 @@ function subscribe(cb: () => void) {
   listeners.add(cb);
   // Another tab changed the size: follow it here too.
   const onStorage = (e: StorageEvent) => {
-    if (e.key !== KEY) return;
-    applyToDocument(isTextSize(e.newValue) ? e.newValue : "normal");
+    if (e.key !== SIZE_KEY) return;
+    applyToDocument(sizeOf(e.newValue, null) ?? "normal");
     cb();
   };
   window.addEventListener("storage", onStorage);
@@ -67,7 +56,7 @@ function subscribe(cb: () => void) {
 export function setTextSize(size: TextSize) {
   memory = size;
   try {
-    window.localStorage.setItem(KEY, size);
+    window.localStorage.setItem(SIZE_KEY, stepOf(size));
   } catch {
     // blocked storage: keep the in-memory choice
   }

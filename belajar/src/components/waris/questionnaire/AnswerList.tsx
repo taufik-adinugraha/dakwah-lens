@@ -11,6 +11,8 @@ export interface AnswerRow {
   section: SectionId;
   question: string;
   answer: string;
+  /** One short line beside the answer: whose mother this is, when a wife stands in the list too. */
+  note?: string;
 }
 
 function bySection(rows: readonly AnswerRow[]): { section: SectionId; rows: AnswerRow[] }[] {
@@ -24,21 +26,22 @@ function bySection(rows: readonly AnswerRow[]): { section: SectionId; rows: Answ
 }
 
 /** The review screen's list (plan §5.2 H "every answer with Ubah"). */
-export function ReviewList({ rows, onUbah }: { rows: readonly AnswerRow[]; onUbah: (key: QKey) => void }) {
+export function ReviewList({ rows, vars, onUbah }: { rows: readonly AnswerRow[]; vars: Record<string, string>; onUbah: (key: QKey) => void }) {
   const t = useTranslations("Q");
   return (
     <div className="space-y-6">
       {bySection(rows).map((g, gi) => (
         <section key={`${g.section}-${gi}`} aria-labelledby={`waris-rv-${gi}`}>
           <h3 id={`waris-rv-${gi}`} className="text-lg font-semibold text-ink">
-            {t(`bagian.${g.section}`)}
+            {t(`bagian.${g.section}`, vars)}
           </h3>
           <ul className="mt-2 space-y-2">
             {g.rows.map((r) => (
-              <li key={r.key} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl border border-hairline bg-white px-4 py-3">
+              <li key={r.key} className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl white-card px-4 py-3">
                 <div className="min-w-0 flex-1 basis-60">
                   <p className="text-base text-ink-muted">{r.question}</p>
                   <p className="text-lg font-semibold text-ink">{r.answer}</p>
+                  {r.note ? <p className="text-base text-ink">{r.note}</p> : null}
                 </div>
                 <button type="button" className="btn-secondary" onClick={() => onUbah(r.key)} aria-label={t("ui.ubah_label", { pertanyaan: r.question })}>
                   <Pencil className="h-4 w-4" aria-hidden />
@@ -58,7 +61,17 @@ export function ReviewList({ rows, onUbah }: { rows: readonly AnswerRow[]; onUba
  * ustadz, an ahli faraid or the Pengadilan Agama. Answers only, never a number. Not rendered at
  * all on E-BUNUH (the parent passes no rows there).
  */
-export function AnswerPrintout({ rows, code, printedOn }: { rows: readonly AnswerRow[]; code: string | null; printedOn: string | null }) {
+export function AnswerPrintout({
+  rows,
+  vars,
+  code,
+  printedOn,
+}: {
+  rows: readonly AnswerRow[];
+  vars: Record<string, string>;
+  code: string | null;
+  printedOn: string | null;
+}) {
   const t = useTranslations("Q");
   const te = useTranslations("Exit");
   return (
@@ -70,12 +83,15 @@ export function AnswerPrintout({ rows, code, printedOn }: { rows: readonly Answe
       {code ? <p className="text-base text-ink">{te("kode", { kode: code })}</p> : null}
       {bySection(rows).map((g, gi) => (
         <div key={`${g.section}-${gi}`} className="mt-4 break-inside-avoid">
-          <p className="text-base font-semibold text-ink">{t(`bagian.${g.section}`)}</p>
+          <p className="text-base font-semibold text-ink">{t(`bagian.${g.section}`, vars)}</p>
           <dl className="mt-1">
             {g.rows.map((r) => (
               <div key={r.key} className="break-inside-avoid py-1">
                 <dt className="text-base text-ink">{r.question}</dt>
-                <dd className="ml-0 text-base font-semibold text-ink">{r.answer}</dd>
+                <dd className="ml-0 text-base font-semibold text-ink">
+                  {r.answer}
+                  {r.note ? <span className="font-normal"> ({r.note})</span> : null}
+                </dd>
               </div>
             ))}
           </dl>

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { routeFile } from "@/test/route-file";
 
 // 2026-11-26: /radar took 5-10 s and /radar/youtube 16 s on every visit. The layout reads the
 // session cookie, so `revalidate` never cached them, and /radar began with two lifetime counts
@@ -28,6 +29,7 @@ const calls = h.state.calls;
 vi.mock("@/lib/briefing-data", () => ({
   getPlatformInsights: h.fake("getPlatformInsights", null),
   getTopEngagedPosts: h.fake("getTopEngagedPosts"),
+  getThemeBriefings: h.fake("getThemeBriefings", { edition: new Map([["Hukum & Keadilan", {}]]) }),
 }));
 vi.mock("@/db", () => ({ db: {}, schema: {} }));
 // The sums over the week's rows are the real ones (dashboard-metrics.week.test.ts).
@@ -37,8 +39,8 @@ vi.mock("@/lib/dashboard-metrics", async (real) => ({
   getRisingVideos: h.fake("getRisingVideos"),
   getThemeGroupReachDelta: h.fake("getThemeGroupReachDelta"),
   getTopIssues: h.fake("getTopIssues"),
-  getTopicDistribution7d: h.fake("getTopicDistribution7d"),
-  getTopicsByPlatform7d: h.fake("getTopicsByPlatform7d"),
+  readTopicWeek: h.fake("readTopicWeek"),
+  readRegionWeek: h.fake("readRegionWeek"),
 }));
 
 const { clearCache } = await import("./stale-while-revalidate");
@@ -77,6 +79,10 @@ describe("the radar figures are kept", () => {
     expect(calls.filter((c) => c.startsWith("getPlatformInsights"))).toHaveLength(1);
   });
 
+  it("keeps which themes have material this week as plain names, not whole briefings", async () => {
+    expect((await radar.getRadarOverview()).briefed).toEqual(["Hukum & Keadilan"]);
+  });
+
   it("each platform gets the panels it showed before", async () => {
     await radar.getCachedPlatformExtras("youtube");
     await radar.getCachedPlatformExtras("mainstream");
@@ -87,6 +93,7 @@ describe("the radar figures are kept", () => {
         'getThemeGroupReachDelta("mainstream")',
         'getThemeGroupReachDelta("youtube")',
         'getTopEngagedPosts("youtube",10)',
+        'readRegionWeek()',
       ].sort(),
     );
   });
@@ -119,12 +126,12 @@ const read = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.met
 const code = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
 describe("the pages read through the cache", () => {
-  const RADAR = read("../app/[locale]/radar/page.tsx");
-  const PLATFORM = read("../app/[locale]/radar/[platform]/page.tsx");
+  const RADAR = readFileSync(routeFile("radar/page.tsx"), "utf8");
+  const PLATFORM = readFileSync(routeFile("radar/[platform]/page.tsx"), "utf8");
 
   it("/radar asks radar-data and runs none of its queries itself", () => {
     expect(RADAR).toMatch(/await getRadarOverview\(\)/);
-    expect(RADAR).not.toMatch(/readWeek|getTopIssues\(|Distribution7d\(|ByPlatform7d\(/);
+    expect(RADAR).not.toMatch(/readWeek|getTopIssues\(|readTopicWeek|getThemeBriefings/);
   });
 
   // It read the session for the "apply for access" box until 2026-12-26; now it is the same
@@ -152,7 +159,7 @@ describe("the same week everywhere on Radar", () => {
   // 2026-12-28: half of the queries asked for posted_at and half for created_at, so /radar
   // showed 19,355 and 14,422 posts for one week, and two different sentiment bars.
   it("every query counts the posts that arrived in the last seven days", () => {
-    for (const name of ["readWeek", "getTopIssues", "getTopicDistribution7d", "getTopicsByPlatform7d", "getThemeGroupReachDelta"]) {
+    for (const name of ["readWeek", "getTopIssues", "readTopicWeek", "readRegionWeek", "getThemeGroupReachDelta"]) {
       const sql = body(METRICS, name);
       expect(sql, name).toContain("created_at >= ${WEEK_START}");
       expect(sql, name).not.toMatch(/posted_at\s*(>=|<)/);
@@ -162,12 +169,6 @@ describe("the same week everywhere on Radar", () => {
   it("a platform page counts that week too, and everything it has only where fetching is paused", () => {
     const sql = body(PLATFORMS, "getPlatformInsights");
     expect(sql).toMatch(/isPausedPlatform\(platform\)\s*\? undefined\s*: sql`\$\{schema\.socialPosts\.createdAt\} >= \$\{WEEK_START\}`/);
-  });
-
-  it("the page draws one sentiment bar and takes the platform cards from the same counts", () => {
-    const page = code(read("../app/[locale]/radar/page.tsx"));
-    expect(page).toContain("platforms={platformDist}");
-    expect(page).not.toMatch(/sentimentMix|platformBreakdown|platform_top_topic_pending/);
   });
 });
 

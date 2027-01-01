@@ -127,7 +127,7 @@ export function MushafLine({
             className={`inline-flex flex-col rounded-xl border-[1.5px] px-2.5 motion-safe:transition-colors ${
               active
                 ? "border-forest bg-forest text-paper"
-                : "border-border-ui bg-paper-deep text-ink hover:border-forest"
+                : "tile text-ink hover:border-forest"
             } ${isMarked ? "ring-4 ring-forest ring-offset-2 ring-offset-white" : ""}`}
           >
             {/* The chip's border above the word, its number under it: room for the marks

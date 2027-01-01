@@ -1,3 +1,6 @@
+import { readdirSync } from "node:fs";
+import { join } from "node:path";
+
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
@@ -250,13 +253,21 @@ describe("proxy: only the surahs BELAJAR_SURAHS publishes (unset: Al-Fatihah onl
     expect(landing("/belajar/id/quran/rumus")).toBe("/belajar/id/quran/rumus");
     expect(landing("/belajar/en/quran/rumus")).toBe("/belajar/en/quran/rumus");
     expect(landing("/belajar/id/quran/rumus/og")).toBe("/belajar/id/quran/rumus/og");
-    // Not a lesson: the lesson routes' own 404 (dynamicParams = false), not the gate's.
-    expect(landing("/belajar/id/quran/al-baqarah")).toBe("/belajar/id/quran/al-baqarah");
-    expect(landing("/belajar/id/quran/al-ikhlasan")).toBe("/belajar/id/quran/al-ikhlasan");
     // Outside /quran, a slug is no lesson (next.config.ts redirects the pre-hub URLs first).
     expect(landing("/belajar/id/al-ikhlas")).toBe("/belajar/id/al-ikhlas");
     // A redirect into a hidden surah is gated when the redirected request comes back.
     expect(landing("/belajar/quran/al-ikhlas")).toBe("307 /belajar/id/quran/al-ikhlas");
+  });
+
+  it("answers a surah without a lesson with the module's own 404, and never a page of the track", () => {
+    setSurahs(undefined);
+    for (const path of ["1", "al-baqarah", "al-ikhlasan", "al-baqarah/2", "1/1/og"]) {
+      expect(landing(`/belajar/id/quran/${path}`), path).toMatch(HIDDEN_404);
+    }
+    const folders = readdirSync(join(process.cwd(), "src/app/[locale]/quran"), { withFileTypes: true });
+    const pages = folders.filter((f) => f.isDirectory() && !f.name.startsWith("[")).map((f) => f.name);
+    expect(pages).toContain("kurikulum");
+    for (const page of pages) expect(landing(`/belajar/id/quran/${page}`), page).toBe(`/belajar/id/quran/${page}`);
   });
 
   it("publishes exactly what the switch lists, and nothing it does not", () => {
@@ -499,5 +510,23 @@ describe("proxy: English off on the live site (BELAJAR_ENGLISH=off; owner, 2026-
   it("keeps the English pages without the switch", () => {
     delete process.env.BELAJAR_ENGLISH;
     expect(landing("/belajar/en/quran/al-fatihah/1")).toBe("/belajar/en/quran/al-fatihah/1");
+  });
+});
+
+// An ayah the surah does not have: Next answers its address with a bare English page of its own, without a
+// header or a way back (audit 2026-12-28); the module's 404 has both.
+describe("proxy: an ayah number that does not exist", () => {
+  it("is answered with the module's 404, in every surah that can be reached", () => {
+    setSurahs(EVERY_SURAH);
+    for (const path of ["al-fatihah/8", "al-fatihah/0", "al-fatihah/01", "al-fatihah/satu", "al-ikhlas/5", "al-falaq/6", "an-nas/7", "al-fatihah/8/og"]) {
+      expect(landing(`/belajar/id/quran/${path}`), path).toMatch(HIDDEN_404);
+    }
+  });
+
+  it("leaves every ayah there is, its share card, and the pages beside the surahs", () => {
+    setSurahs(EVERY_SURAH);
+    for (const path of ["al-fatihah/1", "al-fatihah/7", "al-fatihah/7/og", "al-ikhlas/4", "an-nas/6", "al-fatihah", "kurikulum", "kurikulum/og", "pengantar", "rumus"]) {
+      expect(landing(`/belajar/id/quran/${path}`), path).toBe(`/belajar/id/quran/${path}`);
+    }
   });
 });

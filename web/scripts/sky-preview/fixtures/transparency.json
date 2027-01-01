@@ -1,0 +1,95 @@
+{
+  "page": "transparency",
+  "path": "/transparency",
+  "props": {
+    "books": {
+      "months": [
+        {
+          "month": "2026-05",
+          "in": 0,
+          "out": 1938193
+        },
+        {
+          "month": "2026-06",
+          "in": 1400000,
+          "out": 1263913
+        },
+        {
+          "month": "2026-07",
+          "in": 1400000,
+          "out": 889578
+        },
+        {
+          "month": "2026-08",
+          "in": 1400000,
+          "out": 1060195
+        },
+        {
+          "month": "2026-09",
+          "in": 1400000,
+          "out": 436965
+        },
+        {
+          "month": "2026-10",
+          "in": 1400000,
+          "out": 1855100
+        },
+        {
+          "month": "2026-11",
+          "in": 1400000,
+          "out": 1400000
+        },
+        {
+          "month": "2026-12",
+          "in": 1400000,
+          "out": 1834628
+        }
+      ],
+      "donations": [
+        {
+          "date": "2026-12-10",
+          "amount": 1400000,
+          "donor": "Sukses & Berkah Group",
+          "channel": "bank_transfer"
+        },
+        {
+          "date": "2026-11-10",
+          "amount": 1400000,
+          "donor": "Sukses & Berkah Group",
+          "channel": "bank_transfer"
+        },
+        {
+          "date": "2026-10-16",
+          "amount": 1400000,
+          "donor": "Sukses & Berkah Group",
+          "channel": "bank_transfer"
+        },
+        {
+          "date": "2026-09-12",
+          "amount": 1400000,
+          "donor": "Sukses & Berkah Group",
+          "channel": "bank_transfer"
+        },
+        {
+          "date": "2026-08-18",
+          "amount": 1400000,
+          "donor": "Sukses & Berkah Group",
+          "channel": "bank_transfer"
+        },
+        {
+          "date": "2026-07-13",
+          "amount": 1400000,
+          "donor": "Sukses & Berkah Group",
+          "channel": "bank_transfer"
+        },
+        {
+          "date": "2026-06-17",
+          "amount": 1400000,
+          "donor": "Sukses & Berkah Group",
+          "channel": "bank_transfer"
+        }
+      ]
+    },
+    "donationsOpen": false
+  }
+}

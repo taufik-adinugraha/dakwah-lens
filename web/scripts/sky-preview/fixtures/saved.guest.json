@@ -1,0 +1,13 @@
+{
+ "page": "saved",
+ "path": "/saved",
+ "props": {
+  "items": null,
+  "only": null,
+  "counts": {
+   "kitab": 0,
+   "post": 0
+  },
+  "opened": false
+ }
+}

@@ -101,7 +101,7 @@ export function RuleNote({ rule, refs = true }: { rule: RuleRefView; refs?: bool
       {rule.method ? <p className="mt-1 text-pretty text-ink-muted">{rule.method}</p> : null}
       {refs ? <RefLinks dalilIds={rule.dalilIds} legal={rule.legal} /> : null}
       {rule.ikhtilaf ? (
-        <details className="mt-2 rounded-xl border border-hairline bg-white px-4">
+        <details className="mt-2 rounded-xl white-card px-4">
           <summary className="disclosure-row text-ink">
             {R(msg("laporan.dalil.pendapat_lain"))}
             <ChevronDown className="chev h-5 w-5 shrink-0" aria-hidden />
@@ -117,13 +117,14 @@ export function RuleNote({ rule, refs = true }: { rule: RuleRefView; refs?: bool
 }
 
 /** A report section: same order on screen and in print (plan §6). */
-export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+export function Section({ id, title, first, children }: { id: string; title: string; first?: boolean; children: ReactNode }) {
+  // The first section follows the page's own title: its heading is for screen readers, the shares come at once.
   return (
-    <section id={id} aria-labelledby={`${id}-judul`} className="wr-section mt-12 scroll-mt-24">
-      <h2 id={`${id}-judul`} className="font-display text-2xl font-medium text-ink sm:text-3xl">
+    <section id={id} aria-labelledby={`${id}-judul`} className={`wr-section scroll-mt-24 ${first ? "mt-6" : "mt-12"}`}>
+      <h2 id={`${id}-judul`} className={first ? "sr-only" : "font-display text-2xl font-medium text-ink sm:text-3xl"}>
         {title}
       </h2>
-      <div className="mt-4">{children}</div>
+      <div className={first ? undefined : "mt-4"}>{children}</div>
     </section>
   );
 }

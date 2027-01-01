@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowLeft } from "lucide-react";
+import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { ForestGlow } from "@/components/ForestGlow";
+import { PageHead, Sheet } from "@/components/frame/PageHead";
 import { ConceptCard } from "@/components/library/ConceptCard";
 import { HarakatChart } from "@/components/library/HarakatChart";
 import { MixedText } from "@/components/library/MixedText";
@@ -67,54 +67,44 @@ export default async function ConceptPage({ params }: PageProps<"/[locale]/konse
     return c ? [c] : [];
   });
 
-  return (
-    <div className="relative isolate">
-      <ForestGlow />
-      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-        <nav aria-label={t("index_title")}>
-          <Link href={conceptIndexHref()} className="chip-link bg-white">
-            <ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0" />
-            {t("index_title")}
-          </Link>
-        </nav>
-        <div className="mt-5">
-          {basic ? (
-            <BasicArticle
-              basic={basic}
-              labels={{
-                dasar: t("dasar"),
-                signs: t("signs_heading"),
-                sound: t("sign_sound"),
-                example: t("sign_example"),
-                from: t("sign_from"),
-                bare: t("sign_bare"),
-                read: (sign: string) => t("sign_read", { sign }),
-                credit: tc("credit"),
-                waqf: tc("waqf_note"),
-                sources: tw("sources"),
-              }}
-            />
-          ) : (
-            <ConceptCard
-              concept={concept!}
-              surahs={SURAH_INDEX}
-              wordAr={WORD_AR}
-              page
-              scope={new Scope()}
-              labels={{
-                nahwu: t("nahwu"),
-                sharaf: t("sharaf"),
-                bridge: t("bridge"),
-                examples: t("examples"),
-                more: t("more"),
-                sources: tw("sources"),
-              }}
-            />
-          )}
-        </div>
-        {related.length > 0 && <Related concepts={related} heading={t("related")} />}
-      </div>
-    </div>
+  const more = related.length > 0 ? <Related concepts={related} heading={t("related")} /> : null;
+  return basic ? (
+    <BasicArticle
+      basic={basic}
+      labels={{
+        index: (await getTranslations("App"))("nav_concepts"),
+        dasar: t("dasar"),
+        signs: t("signs_heading"),
+        sound: t("sign_sound"),
+        example: t("sign_example"),
+        from: t("sign_from"),
+        bare: t("sign_bare"),
+        read: (sign: string) => t("sign_read", { sign }),
+        credit: tc("credit"),
+        waqf: tc("waqf_note"),
+        sources: tw("sources"),
+      }}
+    >
+      {more}
+    </BasicArticle>
+  ) : (
+    <ConceptCard
+      concept={concept!}
+      surahs={SURAH_INDEX}
+      wordAr={WORD_AR}
+      page
+      scope={new Scope()}
+      labels={{
+        nahwu: t("nahwu"),
+        sharaf: t("sharaf"),
+        bridge: t("bridge"),
+        examples: t("examples"),
+        more: t("more"),
+        sources: tw("sources"),
+      }}
+    >
+      {more}
+    </ConceptCard>
   );
 }
 
@@ -123,9 +113,13 @@ export default async function ConceptPage({ params }: PageProps<"/[locale]/konse
 function BasicArticle({
   basic,
   labels,
+  children,
 }: {
   basic: Basic;
+  /** What stands at the end of the sheet. */
+  children?: ReactNode;
   labels: {
+    index: string;
     dasar: string;
     signs: string;
     sound: string;
@@ -148,16 +142,15 @@ function BasicArticle({
   );
   const signs = prepareSigns(basic.signs, TERMS);
   return (
-    <article className="stage-card p-5 sm:p-8">
-      <p className="text-sm font-semibold text-forest">{labels.dasar}</p>
-      <h1 className="mt-1 text-balance font-display text-3xl font-medium text-ink sm:text-4xl">
-        <TermText tokens={title.tokens} links={false} />
-      </h1>
-      <Headword head={title.head} className="mt-2 text-ar-lg" />
-      <p className="mt-4 max-w-prose text-pretty text-lg text-ink">
-        <TermText tokens={summary} links={false} emphasis />
-      </p>
-      <section className="mt-6" aria-labelledby="signs">
+    <article className="[--kolom:44rem]">
+      <PageHead up={{ href: conceptIndexHref(), label: labels.index }} meta={labels.dasar} title={<TermText tokens={title.tokens} links={false} />}>
+        <Headword head={title.head} className="mt-1 text-ar-lg" />
+        <p className="mt-2 max-w-prose text-pretty text-lg">
+          <TermText tokens={summary} links={false} emphasis />
+        </p>
+      </PageHead>
+      <Sheet>
+      <section aria-labelledby="signs">
         <h2 id="signs" className="sr-only">
           {labels.signs}
         </h2>
@@ -176,6 +169,8 @@ function BasicArticle({
         ))}
       </div>
       <SourcesDisclosure sources={basic.sources} label={labels.sources} className="mt-6" />
+      {children}
+      </Sheet>
     </article>
   );
 }
@@ -186,12 +181,12 @@ function Related({ concepts, heading }: { concepts: Concept[]; heading: string }
       <h2 id="related" className="font-display text-2xl font-medium">
         {heading}
       </h2>
-      <ul className="mt-3 flex flex-wrap gap-2">
+      <ul className="-mx-3.5 mt-2 flex flex-wrap">
         {concepts.map((c) => {
           const { head } = c.marked ? titleParts(c.marked.title, new Scope(), TERMS) : { head: [] };
           return (
             <li key={c.id}>
-              <Link href={conceptHref(c.id)} className="chip-link bg-white">
+              <Link href={conceptHref(c.id)} className="chip-link">
                 {/* MixedText: "jar-majrur" is never cut (rule 15, CI 2026-10-11). */}
                 <span>
                   <MixedText text={c.title} />

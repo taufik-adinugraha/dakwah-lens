@@ -1,6 +1,7 @@
 import { getBriefingBySlug } from "@/lib/briefing-data";
 import { FlyerSlotMissingError } from "@/lib/flyer/compose";
-import { renderFlyerPng, renderPosterPdf } from "@/lib/flyer/render-flyer";
+import { flyerKey, keptFlyer } from "@/lib/flyer/keep";
+import { renderFlyerPictures, renderPosterPdf } from "@/lib/flyer/render-flyer";
 
 /**
  * Briefing flyer endpoint — 4 message-driven variants behind one route.
@@ -10,6 +11,9 @@ import { renderFlyerPng, renderPosterPdf } from "@/lib/flyer/render-flyer";
  * Query params:
  *   `variant` = "general-a" (default) | "general-b" | "genz-a" | "genz-b"
  *   `lang`    = "id" (default) | "en"
+ *   `size`    = "small": half as wide, as webp, for a gallery
+ *
+ * A picture is drawn once and then kept (lib/flyer/keep.ts).
  *
  * Each variant pulls from a different slice of the briefing (khutbah
  * tagline, aksi-sosial campaign, kreator hook, gen-z penutup) so the
@@ -120,16 +124,18 @@ export async function GET(
     });
   }
 
-  let png: Buffer;
+  const flyer = {
+    generatedAt: brief.generatedAt,
+    body,
+    daleelRefs: brief.daleelRefs,
+    adhkarRefs: brief.adhkarRefs,
+    slot,
+    locale: lang,
+  } as const;
+  const size = url.searchParams.get("size") === "small" ? "small" : "full";
+  let picture: Buffer;
   try {
-    png = await renderFlyerPng({
-      generatedAt: brief.generatedAt,
-      body,
-      daleelRefs: brief.daleelRefs,
-      adhkarRefs: brief.adhkarRefs,
-      slot,
-      locale: lang,
-    });
+    picture = await keptFlyer(flyerKey(flyer), size, () => renderFlyerPictures(flyer));
   } catch (err) {
     // Strict-mode skip: the briefing has no dedicated `## Pesan Flyer N`
     // block for this persona slot. Return 404 so the gallery hides the
@@ -143,9 +149,9 @@ export async function GET(
     throw err;
   }
 
-  return new Response(new Uint8Array(png), {
+  return new Response(new Uint8Array(picture), {
     headers: {
-      "Content-Type": "image/png",
+      "Content-Type": size === "small" ? "image/webp" : "image/png",
       "Cache-Control": "public, max-age=300, must-revalidate",
     },
   });

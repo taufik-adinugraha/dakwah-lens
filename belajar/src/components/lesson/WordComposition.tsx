@@ -31,7 +31,7 @@ const VOWEL: ReadonlySet<ComposeMark> = new Set(["fathah", "kasrah", "dhammah", 
  * imam once more, over its last frame — the frame that says he stops on it
  * ("recited": the tile filled forest, as the mushaf's active word); every
  * other composition ends with its last line (operator 2026-10-13, plan L24:
- * a word is recited when its step opens, not again at the end).
+ * a word is heard with its meaning, not again at the end).
  * On a `base` frame the imam may recite the bentuk dasar itself (operator
  * 2026-10-12: "ismu (read by voice + show visual) … becomes ismi (read by voice
  * + visual)"; plan L20, an example beat): `example` names that beat, and while
@@ -120,7 +120,7 @@ export function WordComposition({
       // 2026-10-17) given back where the figure already rides up over the end of the mushaf line.
       // On its side (low) a phone has room for the word and a figure of about 130px: what changes
       // stands beside the tiles, which are those of a phone held upright.
-      className="mx-auto flex max-w-xl flex-col rounded-2xl border-[1.5px] border-forest bg-forest-tint px-3 py-1.5 sm:min-h-56 sm:px-5 sm:py-3 low:min-h-0 low:max-w-3xl low:py-1"
+      className="mx-auto flex max-w-xl flex-col rounded-2xl bg-forest-tint px-3 py-1.5 sm:min-h-56 sm:px-5 sm:py-3 low:min-h-0 low:max-w-3xl low:py-1"
     >
       <figcaption className="sr-only">{describe}</figcaption>
       {/* pb-1: a frame may open with a mark's term ("dhammah (ضَمَّة)", the chips' line height 1.6),

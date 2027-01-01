@@ -1,0 +1,10 @@
+{
+ "page": "briefing",
+ "path": "/briefings/lingkungan-bencana",
+ "props": {
+  "waiting": {
+   "theme": "lingkungan-bencana",
+   "group": "Lingkungan & Bencana"
+  }
+ }
+}

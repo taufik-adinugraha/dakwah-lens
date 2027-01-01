@@ -1,0 +1,13 @@
+{
+  "page": "search",
+  "path": "/cari",
+  "props": {
+    "query": "",
+    "only": null,
+    "answer": null,
+    "video": {
+      "youtubeId": "IdojE6VOaMk",
+      "shape": "vertical"
+    }
+  }
+}

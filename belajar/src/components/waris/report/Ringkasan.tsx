@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { Ban, Calculator, CircleCheck, Stamp } from "lucide-react";
 import { useTranslations } from "next-intl";
 
@@ -18,7 +19,7 @@ import {
 } from "@/lib/waris/report";
 
 import { FracFigure, FracText, RuleNote, Section } from "./bits";
-import { revealTarget } from "./context";
+import { DASAR_LINK, revealTarget, TABLE_ID } from "./context";
 import { Reasons } from "./Reasons";
 import { useReportText } from "./text";
 
@@ -81,13 +82,13 @@ function ShareCell({ head, cell, row, label }: { head: ColumnHead; cell: CellVie
         <span className="text-ink">{R(msg("laporan.ringkasan.tidak_mendapat"))}</span>
       ) : null}
       {per && row.count > 1 ? (
-        <p className="mt-1 text-base text-ink">{R(msg("laporan.ringkasan.masing", { bagian: `${per.figure} (${per.words})` }))}</p>
+        <p className="mt-1 text-base text-ink">{R(msg("laporan.ringkasan.masing", { bagian: `${per.figure} (${per.words}, ${per.percent} %)` }))}</p>
       ) : null}
       {cell.persons ? (
         <ul className="mt-1 space-y-1 text-base text-ink">
           {cell.persons.map((p, i) => (
             <li key={p.personId}>
-              {t("orang_ke", { n: i + 1 })}: <FracText f={p.share} />
+              {t("orang_ke", { n: i + 1 })}: <FracText f={p.share} withPercent />
               {p.rupiah ? <span className="text-ink-muted"> · {p.rupiah.text}</span> : null}
             </li>
           ))}
@@ -120,7 +121,7 @@ function Outcome({ o, g }: { o: OutcomeView; g: RingkasanView }) {
   const { R } = useReportText();
   const t = useTranslations("Report.ui");
   return (
-    <div className="wr-keep rounded-2xl border border-hairline bg-white p-4">
+    <div className="wr-keep rounded-2xl white-card p-4">
       <p className="font-semibold text-ink">{R(o.option)}</p>
       {o.base ? <p className="text-sm text-ink-soft">{t("dipakai_di_tabel")}</p> : null}
       {(["fikih", "court"] as const).map((col) => {
@@ -142,6 +143,7 @@ export function Ringkasan({
   diff,
   dasarAnchors,
   onRupiah,
+  actions,
 }: {
   g: RingkasanView;
   diff: readonly DiffRow[];
@@ -149,6 +151,8 @@ export function Ringkasan({
   dasarAnchors: ReadonlySet<string>;
   /** Opens the rupiah panel (null when the panel is not offered). */
   onRupiah: (() => void) | null;
+  /** Print, Copy and "Ubah jawaban", beside "Hitung dalam rupiah" under the table. */
+  actions: ReactNode;
 }) {
   const { R } = useReportText();
   const t = useTranslations("Report.ui");
@@ -165,7 +169,7 @@ export function Ringkasan({
   };
 
   return (
-    <Section id="ringkasan" title={R(g.title)}>
+    <Section id="ringkasan" title={R(g.title)} first>
       <p className="text-pretty text-lg text-ink">{g.sentence.map((s) => R(s)).join(" ")}</p>
 
       {otherRefused ? (
@@ -175,9 +179,7 @@ export function Ringkasan({
             <Reasons reasons={otherHead.refusal ?? []} />
           </div>
         </div>
-      ) : (
-        <p className="mt-4 rounded-xl border border-hairline bg-forest-tint px-4 py-3 text-base font-medium text-ink">{R(g.agreeLine)}</p>
-      )}
+      ) : null}
 
       {g.bergantung ? (
         <div className="mt-6">
@@ -214,7 +216,7 @@ export function Ringkasan({
       ) : null}
 
       {g.preLines.length > 0 ? (
-        <div className="wr-keep mt-6 rounded-xl border border-hairline bg-white p-4">
+        <div className="wr-keep mt-6 rounded-xl white-card p-4">
           <p className="font-semibold text-ink">{R(msg("laporan.ringkasan.diambil_dulu"))}</p>
           <ul className="mt-2 space-y-3">
             {g.preLines.map((p) => (
@@ -239,14 +241,14 @@ export function Ringkasan({
         </div>
       ) : null}
 
-      <div className="wr-table-wrap mt-6">
+      <div id={TABLE_ID} className="wr-table-wrap mt-4 scroll-mt-24">
         <table className="wr-table" role="table">
           <caption className="mb-2 text-left text-base text-ink">
             <span className="font-semibold">{R(leadHead.label)}</span>
+            {leadHead.table ? <span className="text-sm text-ink-muted"> · {R(leadHead.table.caption)}</span> : null}
             {g.bergantung ? (
               <span className="mt-1 block font-medium text-notice">{R(msg("laporan.ringkasan.tabel_kemungkinan", { kemungkinan: g.bergantung.baseOption }))}</span>
             ) : null}
-            {leadHead.table ? <span className="block text-sm text-ink-muted">{R(leadHead.table.caption)}</span> : null}
           </caption>
           <thead role="rowgroup">
             <tr role="row">
@@ -294,7 +296,7 @@ export function Ringkasan({
                     <span className="wr-cell-label" aria-hidden="true">
                       {R(msg("laporan.ringkasan.kolom_persen"))}
                     </span>
-                    {main.value ? `${main.value.percent} %` : "–"}
+                    <span className="whitespace-nowrap">{main.value ? `${main.value.percent} %` : "–"}</span>
                   </td>
                   {g.rupiahShown ? (
                     <td role="cell">
@@ -331,7 +333,7 @@ export function Ringkasan({
                   ) : null}
                   <td role="cell" data-print="hide">
                     {dasarAnchors.has(row.dasarAnchor) ? (
-                      <a href={`#${row.dasarAnchor}`} onClick={(e) => revealTarget(e, row.dasarAnchor)} className="chip-link">
+                      <a id={`${DASAR_LINK}${row.dasarAnchor}`} href={`#${row.dasarAnchor}`} onClick={(e) => revealTarget(e, row.dasarAnchor)} className="chip-link">
                         {R(msg("laporan.ringkasan.lihat_dasar"))}
                         <span className="sr-only"> {label}</span>
                         <span aria-hidden="true">›</span>
@@ -363,18 +365,25 @@ export function Ringkasan({
         </div>
       ) : null}
 
-      <div className="mt-4 space-y-1 text-sm text-ink-muted">
-        <p>{R(g.fractionNote)}</p>
-        {g.rupiahNote ? <p>{R(g.rupiahNote)}</p> : null}
+      {otherRefused ? null : (
+        <p className="mt-4 rounded-xl border border-hairline bg-forest-tint px-4 py-3 text-base font-medium text-ink">{R(g.agreeLine)}</p>
+      )}
+      <div className="mt-4 space-y-2 text-base text-ink">
+        {otherCells ? <p className="text-pretty">{R(msg("laporan.catatan.mengapa_dua"))}</p> : null}
+        <p className="text-pretty">{R(msg("laporan.rujuk.ke_mana"))}</p>
+        <p className="text-sm text-ink-muted">{R(g.fractionNote)}</p>
+        {g.rupiahNote ? <p className="text-sm text-ink-muted">{R(g.rupiahNote)}</p> : null}
       </div>
 
-      {onRupiah && !g.rupiahShown && !g.rupiahNote ? (
-        <button type="button" onClick={onRupiah} className="btn-secondary mt-4 w-full sm:w-auto" data-print="hide">
-          <Calculator className="h-5 w-5" aria-hidden />
-          {R(msg("laporan.ringkasan.hitung_rupiah"))}
-        </button>
-      ) : null}
-
+      <div className="mt-6 flex flex-wrap gap-3" data-print="hide">
+        {onRupiah && !g.rupiahShown && !g.rupiahNote ? (
+          <button type="button" onClick={onRupiah} className="btn-secondary w-full sm:w-auto">
+            <Calculator className="h-5 w-5" aria-hidden />
+            {R(msg("laporan.ringkasan.hitung_rupiah"))}
+          </button>
+        ) : null}
+        {actions}
+      </div>
     </Section>
   );
 }

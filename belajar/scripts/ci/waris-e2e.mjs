@@ -49,7 +49,7 @@ const ok = (msg) => console.log(`  ✓ ${msg}`);
 // ---------------------------------------------------------------------------------------------
 // NETWORK (plan §9.4 "E2E check"): fail on any POST (any non-GET), any request body, any other
 // origin, and any request other than
-//   - static assets under /belajar/_next/,
+//   - static assets under /belajar/_next/ and the sky's pictures under /belajar/langit/ (no query),
 //   - the module's own pages: the documents this script opens, and the App Router's GET fetches
 //     of in-module pages (client navigation hitung → laporan and <Link> prefetch, "?_rsc=" only).
 // A page fetch carries no answers: they travel in memory, sessionStorage or the URL FRAGMENT,
@@ -79,6 +79,8 @@ function classify(req) {
   const searchable = u.pathname.startsWith("/belajar/_next/static/") ? u.search : sent;
   for (const s of secrets) if (searchable.includes(s)) return { bad: "URL carries a share token or an amount" };
   if (u.pathname.startsWith("/belajar/_next/")) return { cls: "static" };
+  // The pictures of the sky and the emblem (public/langit, the site's own frame since 2026-12-30): a bare name only.
+  if (/^\/belajar\/langit\/[a-z-]+\.webp$/.test(u.pathname) && u.search === "") return { cls: "static" };
   // The browser's own icon fetches: the site root's guess, and the module's icon links (the main
   // site's favicon set under the basePath since 2026-10-10, src/app/favicon.ico + apple-icon.png).
   if (BROWSER_ICONS.has(u.pathname)) return { cls: "browser" };
@@ -148,6 +150,10 @@ async function waitText(locator, want, timeout = 5000) {
   throw new Error(`expected "${want}", found "${got}"`);
 }
 
+/** The questionnaire ignores a press in the half second after a new screen (HitungApp.tsx SETTLE_MS: a
+ *  double press on "Lanjut" must not answer the next question); a hand is slower than this script. */
+const SETTLE_MS = 550;
+
 async function act(page, a) {
   if (a.do === "label") {
     // OptionRow: the native input is visually hidden inside its 56px label; click the label.
@@ -192,6 +198,7 @@ async function answerAll(page, c, where, onScreen) {
       return false;
     }
     if (onScreen) await onScreen(i, s);
+    await page.waitForTimeout(SETTLE_MS);
     try {
       for (const a of s.actions) await act(page, a);
       await page.locator(s.next).click({ timeout: T });
@@ -210,6 +217,7 @@ async function answerAll(page, c, where, onScreen) {
     return false;
   }
   if (onScreen) await onScreen(c.steps.length, null);
+  await page.waitForTimeout(SETTLE_MS);
   await review.locator("button.btn-primary").click();
   try {
     await page.waitForURL(/\/waris\/laporan/, { timeout: T });
@@ -573,10 +581,12 @@ try {
         await page.goto(BASE + plan.routes.hitung, { waitUntil: "domcontentloaded" });
         for (const s of [a1, a2]) {
           await page.locator(s.probe).first().waitFor({ state: "attached" });
+          await page.waitForTimeout(SETTLE_MS);
           for (const a of s.actions) await act(page, a);
           await page.locator(s.next).click();
         }
         await page.locator(a3.probe).first().waitFor({ state: "attached" });
+        await page.waitForTimeout(SETTLE_MS);
         await act(page, { do: "label", input: 'input[type="checkbox"][name="A3-k6"]', nth: 0 });
         await page.locator(a3.next).click();
         await page.locator('section[aria-labelledby="waris-exit-heading"]').waitFor();

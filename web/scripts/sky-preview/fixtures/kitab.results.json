@@ -1,0 +1,836 @@
+{
+ "page": "kitab",
+ "path": "/kitab",
+ "props": {
+  "query": "sabar",
+  "here": "/kitab?q=sabar",
+  "shelf": [
+   {
+    "corpus": "quran",
+    "count": 6236,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.96,
+    "on": true
+   },
+   {
+    "corpus": "bukhari",
+    "count": 7554,
+    "language": "en",
+    "leather": "#57297a",
+    "thick": 0.98,
+    "on": true
+   },
+   {
+    "corpus": "muslim",
+    "count": 7218,
+    "language": "id",
+    "leather": "#3f4d17",
+    "thick": 0.98,
+    "on": true
+   },
+   {
+    "corpus": "riyad",
+    "count": 1896,
+    "language": "en",
+    "leather": "#7d1f2d",
+    "thick": 0.81,
+    "on": true
+   },
+   {
+    "corpus": "bulugh",
+    "count": 1767,
+    "language": "en",
+    "leather": "#80420f",
+    "thick": 0.8,
+    "on": true
+   },
+   {
+    "corpus": "tafsir",
+    "count": 11843,
+    "language": "en",
+    "leather": "#6d1b52",
+    "thick": 1.04,
+    "on": true
+   },
+   {
+    "corpus": "bn",
+    "count": 2529,
+    "language": "ar",
+    "leather": "#17407f",
+    "thick": 0.85,
+    "on": true
+   },
+   {
+    "corpus": "umm",
+    "count": 1332,
+    "language": "ar",
+    "leather": "#0c5b6d",
+    "thick": 0.77,
+    "on": true
+   },
+   {
+    "corpus": "fs",
+    "count": 866,
+    "language": "ar",
+    "leather": "#7d1f2d",
+    "thick": 0.71,
+    "on": true
+   },
+   {
+    "corpus": "hs",
+    "count": 747,
+    "language": "ar",
+    "leather": "#80420f",
+    "thick": 0.69,
+    "on": true
+   },
+   {
+    "corpus": "sirah",
+    "count": 228,
+    "language": "ar",
+    "leather": "#6d1b52",
+    "thick": 0.55,
+    "on": true
+   },
+   {
+    "corpus": "fqarib",
+    "count": 183,
+    "language": "id",
+    "leather": "#17407f",
+    "thick": 0.52,
+    "on": true
+   },
+   {
+    "corpus": "fmuin",
+    "count": 112,
+    "language": "ar",
+    "leather": "#0c5b6d",
+    "thick": 0.46,
+    "on": true
+   },
+   {
+    "corpus": "adab",
+    "count": 97,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.44,
+    "on": true
+   },
+   {
+    "corpus": "syamail",
+    "count": 74,
+    "language": "id",
+    "leather": "#57297a",
+    "thick": 0.41,
+    "on": true
+   },
+   {
+    "corpus": "nashaih",
+    "count": 34,
+    "language": "id",
+    "leather": "#3f4d17",
+    "thick": 0.31,
+    "on": true
+   },
+   {
+    "corpus": "bidayat",
+    "count": 28,
+    "language": "id",
+    "leather": "#17407f",
+    "thick": 0.28,
+    "on": true
+   },
+   {
+    "corpus": "aqidah",
+    "count": 12,
+    "language": "id",
+    "leather": "#0c5b6d",
+    "thick": 0.18,
+    "on": true
+   },
+   {
+    "corpus": "ts3",
+    "count": 3,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.01,
+    "on": true
+   }
+  ],
+  "answer": {
+   "state": "ok",
+   "passages": [
+    {
+     "key": "quran-1000",
+     "corpus": "quran",
+     "citation": "QS. Al-Ma'aarij: 5",
+     "arabic": "فَٱصْبِرْ صَبْرًۭا جَمِيلًا",
+     "translation": "Maka bersabarlah kamu dengan sabar yang baik.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS+70:5",
+     "saved": false
+    },
+    {
+     "key": "quran-1001",
+     "corpus": "quran",
+     "citation": "QS. Ash-Shura: 43",
+     "arabic": "وَلَمَن صَبَرَ وَغَفَرَ إِنَّ ذَٰلِكَ لَمِنْ عَزْمِ ٱلْأُمُورِ",
+     "translation": "Tetapi orang yang bersabar dan memaafkan, sesungguhnya (perbuatan) yang demikian itu termasuk hal-hal yang diutamakan.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS+42:43",
+     "saved": false
+    },
+    {
+     "key": "quran-1002",
+     "corpus": "quran",
+     "citation": "QS. An-Nahl: 127",
+     "arabic": "وَٱصْبِرْ وَمَا صَبْرُكَ إِلَّا بِٱللَّهِ ۚ وَلَا تَحْزَنْ عَلَيْهِمْ وَلَا تَكُ فِى ضَيْقٍۢ مِّمَّا يَمْكُرُونَ",
+     "translation": "Bersabarlah (hai Muhammad) dan tiadalah kesabaranmu itu melainkan dengan pertolongan Allah dan janganlah kamu bersedih hati terhadap (kekafiran) mereka dan janganlah kamu bersempit dada terhadap apa yang mereka tipu dayakan.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS+16:127",
+     "saved": false
+    },
+    {
+     "key": "quran-1003",
+     "corpus": "quran",
+     "citation": "QS. Al-Muddaththir: 7",
+     "arabic": "وَلِرَبِّكَ فَٱصْبِرْ",
+     "translation": "Dan untuk (memenuhi perintah) Tuhanmu, bersabarlah.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS+74:7",
+     "saved": false
+    },
+    {
+     "key": "quran-1004",
+     "corpus": "quran",
+     "citation": "QS. Al-Baqara: 153",
+     "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
+     "translation": "Hai orang-orang yang beriman, jadikanlah sabar dan shalat sebagai penolongmu, sesungguhnya Allah beserta orang-orang yang sabar.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS+2:153",
+     "saved": false
+    },
+    {
+     "key": "riyad-1005",
+     "corpus": "riyad",
+     "citation": "Riyad as-Salihin 632",
+     "arabic": "وعن عائشة رضي الله عنها قالت‏:‏ قال رسول الله صلى الله عليه وسلم‏:‏ “ إن الله رفيق يحب الرفق في الأمر كله” ‏(‏‏(‏متفق عليه‏)‏‏)‏‏.‏",
+     "translation": "'Aishah (May Allah be pleased with her) reported:\nThe Messenger of Allah (ﷺ) said, \"Allah is Forbearer and loves forbearance in all matters.\".",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Riyad+as-Salihin+632",
+     "saved": false
+    },
+    {
+     "key": "riyad-1014",
+     "corpus": "riyad",
+     "citation": "Riyad as-Salihin 633",
+     "arabic": "وعنها أن النبى صلى الله عليه وسلم قال‏:‏ ‏\n\"‏ إن الله رفيق يحب الرفق، ويعطى على الرفق ما لا يعطى على العنف ومالا يعطى على ما سواه‏\"‏ ‏(‏‏(‏رواه مسلم‏)‏‏)‏‏.‏",
+     "translation": "'Aishah (May Allah be pleased with him) reported:\nThe Prophet (ﷺ) said, \"Allah is Forbearer and He loves forbearance, and rewards for forbearance while He does not reward severity, and does not give for any thing besides it (forbearance).\"",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Riyad+as-Salihin+633",
+     "saved": false
+    },
+    {
+     "key": "riyad-1013",
+     "corpus": "riyad",
+     "citation": "Riyad as-Salihin 634",
+     "arabic": "وعنها أن النبى صلى الله عليه وسلم قال‏:‏ “إن الرفق لا يكون في شئ إلا زانه، ولا ينزع من شئ إلا شانه” ‏(‏‏(‏رواه مسلم‏)‏‏)‏‏.‏",
+     "translation": "'Aishah (May Allah be pleased with her) reported:\nThe Prophet (ﷺ) said, \"Whenever forbearance is added to something, it adorns it; and whenever it is withdrawn from something, it leaves it defective.\".",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Riyad+as-Salihin+634",
+     "saved": false
+    },
+    {
+     "key": "riyad-1015",
+     "corpus": "riyad",
+     "citation": "Riyad as-Salihin 37",
+     "arabic": "وعن أبي سعيد وأبي هريرة رضي الله عنهما عن النبي صلى الله عليه وسلم قال‏:‏ ‏\n\"‏ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم، حتى الشوكة يشاكها إلا كفر الله بها من خطاياه‏\"‏ ‏(‏‏(‏متفق عليه‏)‏‏)‏ ‏.‏ \n\n'‏و‏ ‏الوصب‏ ‏':‏ المرض .‏",
+     "translation": "Abu Sa'id and Abu Hurairah (May Allah be pleased with him) reported that the Prophet (ﷺ) said:\n\"Never a believer is stricken with a discomfort, an illness, an anxiety, a grief or mental worry or even the pricking of a thorn but Allah will expiate his sins on account of his patience\"..",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Riyad+as-Salihin+37",
+     "saved": false
+    },
+    {
+     "key": "riyad-1016",
+     "corpus": "riyad",
+     "citation": "Riyad as-Salihin 637",
+     "arabic": "وعن جرير بن عبد الله رضي الله عنه قال‏:‏ سمعت رسول الله صلى الله عليه وسلم يقول‏:‏ “من يحرم الرفق يحرم الخير كله” ‏(‏‏(‏رواه مسلم‏)‏‏)‏‏.‏",
+     "translation": "Jarir bin 'Abdullah (May Allah be pleased with him) reported:\nMessenger of Allah (ﷺ) said, \"He who is deprived of forbearance and gentleness is, in fact, deprived of all good.\".",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Riyad+as-Salihin+637",
+     "saved": false
+    },
+    {
+     "key": "bukhari-1006",
+     "corpus": "bukhari",
+     "citation": "Sahih al-Bukhari 2833",
+     "arabic": "حَدَّثَنِي عَبْدُ اللَّهِ بْنُ مُحَمَّدٍ، حَدَّثَنَا مُعَاوِيَةُ بْنُ عَمْرٍو، حَدَّثَنَا أَبُو إِسْحَاقَ، عَنْ مُوسَى بْنِ عُقْبَةَ، عَنْ سَالِمٍ أَبِي النَّضْرِ، أَنَّ عَبْدَ اللَّهِ بْنَ أَبِي أَوْفَى، كَتَبَ فَقَرَأْتُهُ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ إِذَا لَقِيتُمُوهُمْ فَاصْبِرُوا ‏\"‏‏.‏",
+     "translation": "Narrated Salim Abu-An-Nadr:`Abdullah bin Abi `Aufa wrote and I read what he wrote that Allah's Messenger (ﷺ) said, \"When you face them ( i.e. your enemy) then be patient",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+al-Bukhari+2833",
+     "saved": false
+    },
+    {
+     "key": "bukhari-1017",
+     "corpus": "bukhari",
+     "citation": "Sahih al-Bukhari 1302",
+     "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ، حَدَّثَنَا غُنْدَرٌ، حَدَّثَنَا شُعْبَةُ، عَنْ ثَابِتٍ، قَالَ سَمِعْتُ أَنَسًا ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى ‏\"‏‏.‏",
+     "translation": "Narrated Anas:The Prophet (ﷺ) said, \"The real patience is at the first stroke of a calamity",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+al-Bukhari+1302",
+     "saved": false
+    },
+    {
+     "key": "bukhari-1018",
+     "corpus": "bukhari",
+     "citation": "Sahih al-Bukhari 6099",
+     "arabic": "حَدَّثَنَا مُسَدَّدٌ، حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ، عَنْ سُفْيَانَ، قَالَ حَدَّثَنِي الأَعْمَشُ، عَنْ سَعِيدِ بْنِ جُبَيْرٍ، عَنْ أَبِي عَبْدِ الرَّحْمَنِ السُّلَمِيِّ، عَنْ أَبِي مُوسَى ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ لَيْسَ أَحَدٌ ـ أَوْ لَيْسَ شَىْءٌ ـ أَصْبَرَ عَلَى أَذًى سَمِعَهُ مِنَ اللَّهِ، إِنَّهُمْ لَيَدْعُونَ لَهُ وَلَدًا، وَإِنَّهُ لَيُعَافِيهِمْ وَيَرْزُقُهُمْ ‏\"‏‏.‏",
+     "translation": "Narrated Abu Musa:The Prophet (ﷺ) said: None is more patient than Allah against the harmful saying. He hears from the people they ascribe children to Him, yet He gives them health and (supplies them with) provision",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+al-Bukhari+6099",
+     "saved": false
+    },
+    {
+     "key": "bukhari-1019",
+     "corpus": "bukhari",
+     "citation": "Sahih al-Bukhari 7378",
+     "arabic": "حَدَّثَنَا عَبْدَانُ، عَنْ أَبِي حَمْزَةَ، عَنِ الأَعْمَشِ، عَنْ سَعِيدِ بْنِ جُبَيْرٍ، عَنْ أَبِي عَبْدِ الرَّحْمَنِ السُّلَمِيِّ، عَنْ أَبِي مُوسَى الأَشْعَرِيِّ، قَالَ قَالَ النَّبِيُّ صلى الله عليه وسلم ‏ \"‏ مَا أَحَدٌ أَصْبَرُ عَلَى أَذًى سَمِعَهُ مِنَ اللَّهِ، يَدَّعُونَ لَهُ الْوَلَدَ، ثُمَّ يُعَافِيهِمْ وَيَرْزُقُهُمْ ‏\"‏‏.‏",
+     "translation": "Narrated Abu Musa Al-Ash`ari:The Prophet (ﷺ) said, \"None is more patient than Allah against the harmful and annoying words He hears (from the people): They ascribe children to Him, yet He bestows upon them health and provision",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+al-Bukhari+7378",
+     "saved": false
+    },
+    {
+     "key": "bukhari-1020",
+     "corpus": "bukhari",
+     "citation": "Sahih al-Bukhari 5644",
+     "arabic": "حَدَّثَنَا إِبْرَاهِيمُ بْنُ الْمُنْذِرِ، قَالَ حَدَّثَنِي مُحَمَّدُ بْنُ فُلَيْحٍ، قَالَ حَدَّثَنِي أَبِي، عَنْ هِلاَلِ بْنِ عَلِيٍّ، مِنْ بَنِي عَامِرِ بْنِ لُؤَىٍّ عَنْ عَطَاءِ بْنِ يَسَارٍ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ مَثَلُ الْمُؤْمِنِ كَمَثَلِ الْخَامَةِ مِنَ الزَّرْعِ مِنْ حَيْثُ أَتَتْهَا الرِّيحُ كَفَأَتْهَا، فَإِذَا اعْتَدَلَتْ تَكَفَّأُ بِالْبَلاَءِ، وَالْفَاجِرُ كَالأَرْزَةِ صَمَّاءَ مُعْتَدِلَةً حَتَّى يَقْصِمَهَا اللَّهُ إِذَا شَاءَ ‏\"‏‏.‏",
+     "translation": "Narrated Abu Huraira:Allah's Messenger (ﷺ) said, \"The example of a believer is that of a fresh tender plant; from whatever direction the wind comes, it bends it, but when the wind becomes quiet, it becomes straight again. Similarly, a believer is afflicted with calamities (but he remains patient till Allah removes his difficulties.) And an impious wicked person is like a pine tree which keeps hard and straight till Allah cuts (breaks) it down when He wishes.\" (See Hadith No. 558, Vol)",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+al-Bukhari+5644",
+     "saved": false
+    },
+    {
+     "key": "muslim-1007",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 926a",
+     "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ الْعَبْدِيُّ، حَدَّثَنَا مُحَمَّدٌ، - يَعْنِي ابْنَ جَعْفَرٍ - حَدَّثَنَا شُعْبَةُ، عَنْ ثَابِتٍ، قَالَ سَمِعْتُ أَنَسَ بْنَ مَالِكٍ، يَقُولُ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى ‏\"‏ ‏.‏",
+     "translation": "Telah menceritakan kepada kami Muhammad bin Basysyar al-'Abdi, telah menceritakan kepada kami Muhammad — yaitu Ibnu Ja'far — telah menceritakan kepada kami Syu'bah, dari Tsabit, ia berkata: aku mendengar Anas bin Malik berkata: Rasulullah ﷺ bersabda, \"Kesabaran (yang sejati) adalah pada saat goncangan (musibah) pertama.\"",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+926a",
+     "saved": false
+    },
+    {
+     "key": "muslim-1021",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 1377a",
+     "arabic": "حَدَّثَنِي زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا عُثْمَانُ بْنُ عُمَرَ، أَخْبَرَنَا عِيسَى بْنُ حَفْصِ بْنِ عَاصِمٍ، حَدَّثَنَا نَافِعٌ، عَنِ ابْنِ عُمَرَ، قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏ \"‏ مَنْ صَبَرَ عَلَى لأْوَائِهَا كُنْتُ لَهُ شَفِيعًا أَوْ شَهِيدًا يَوْمَ الْقِيَامَةِ ‏\"‏ ‏.‏",
+     "translation": "Telah menceritakan kepadaku Zuhair bin Harb, telah menceritakan kepada kami 'Utsman bin 'Umar, telah mengabarkan kepada kami 'Isa bin Hafsh bin 'Ashim, telah menceritakan kepada kami Nafi', dari Ibnu 'Umar, ia berkata: Aku mendengar Rasulullah ﷺ bersabda: \"Siapa yang sabar atas kesempitannya, aku menjadi pemberi syafaat atau saksi baginya pada hari Kiamat.\"",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+1377a",
+     "saved": false
+    },
+    {
+     "key": "muslim-1022",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 1378c",
+     "arabic": "وَحَدَّثَنَا يُوسُفُ بْنُ عِيسَى، حَدَّثَنَا الْفَضْلُ بْنُ مُوسَى، أَخْبَرَنَا هِشَامُ بْنُ عُرْوَةَ، عَنْ صَالِحِ بْنِ أَبِي صَالِحٍ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ لاَ يَصْبِرُ أَحَدٌ عَلَى لأْوَاءِ الْمَدِينَةِ ‏\"‏ ‏.‏ بِمِثْلِهِ ‏.‏",
+     "translation": "Dan telah menceritakan kepada kami Yusuf bin 'Isa, telah menceritakan kepada kami al-Fadhl bin Musa, telah mengabarkan kepada kami Hisyam bin 'Urwah, dari Shalih bin Abi Shalih, dari ayahnya, dari Abu Hurairah, ia berkata: Rasulullah ﷺ bersabda: \"Tidaklah seseorang bersabar atas kesempitan Madinah...\" semisalnya. (Matan: lihat riwayat 3347)",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+1378c",
+     "saved": false
+    },
+    {
+     "key": "muslim-1023",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 1377c",
+     "arabic": "وَحَدَّثَنَا ابْنُ رَافِعٍ، حَدَّثَنَا ابْنُ أَبِي فُدَيْكٍ، أَخْبَرَنَا الضَّحَّاكُ، عَنْ قَطَنٍ الْخُزَاعِيِّ، عَنْ يُحَنِّسَ، مَوْلَى مُصْعَبٍ عَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ، قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏ \"‏ مَنْ صَبَرَ عَلَى لأْوَائِهَا وَشِدَّتِهَا كُنْتُ لَهُ شَهِيدًا أَوْ شَفِيعًا يَوْمَ الْقِيَامَةِ ‏\"‏ ‏.‏ يَعْنِي الْمَدِينَةَ ‏.‏",
+     "translation": "Dan telah menceritakan kepada kami Ibnu Rafi', telah menceritakan kepada kami Ibnu Abi Fudaik, telah mengabarkan kepada kami adh-Dhahhak, dari Qathan al-Khuza'i, dari Yuhannis maula Mush'ab, dari 'Abdullah bin 'Umar, ia berkata: Aku mendengar Rasulullah ﷺ bersabda: \"Siapa yang sabar atas kesempitan dan kepayahannya, aku menjadi saksi atau pemberi syafaat baginya pada hari Kiamat.\" Yakni Madinah.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+1377c",
+     "saved": false
+    },
+    {
+     "key": "muslim-1024",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 1378a",
+     "arabic": "وَحَدَّثَنَا يَحْيَى بْنُ أَيُّوبَ، وَقُتَيْبَةُ، وَابْنُ، حُجْرٍ جَمِيعًا عَنْ إِسْمَاعِيلَ بْنِ جَعْفَرٍ، عَنِ الْعَلاَءِ بْنِ عَبْدِ الرَّحْمَنِ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ لاَ يَصْبِرُ عَلَى لأْوَاءِ الْمَدِينَةِ وَشِدَّتِهَا أَحَدٌ مِنْ أُمَّتِي إِلاَّ كُنْتُ لَهُ شَفِيعًا يَوْمَ الْقِيَامَةِ أَوْ شَهِيدًا ‏\"‏ ‏.‏",
+     "translation": "Dan telah menceritakan kepada kami Yahya bin Ayyub, Qutaibah, dan Ibnu Hujr, semuanya dari Isma'il bin Ja'far, dari al-'Ala' bin 'Abdurrahman, dari ayahnya, dari Abu Hurairah, bahwa Rasulullah ﷺ bersabda: \"Tidaklah seseorang dari umatku sabar atas kesempitan Madinah dan kepayahannya, kecuali aku menjadi pemberi syafaat atau saksi baginya pada hari Kiamat.\"",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+1378a",
+     "saved": false
+    },
+    {
+     "key": "hs-1012",
+     "corpus": "hs",
+     "citation": "Hayat as-Sahabah",
+     "chapter": "الباب العاشر باب أخلاق الصحابة وشمائلهم / صبر المسلمين على موت عمر بن الخطاب",
+     "arabic": "صبر المسلمين على موت عمر بن الخطاب وأخرج ابن سعد وابن مَنِيع وابن عساكر عن الأحنف ابن قيس رضي الله عنه قال: سمعت عمر بن الخطاب رضي الله عنه يقول: إن قريشاً رؤوس الناس لا يدخل أحد منهم في باب إلا دخل معه فيه طائفة من الناس. فلم أدرِ ما تأويل قوله في ذات حتى طُعن، فلما احتُضر أمر صهيباً رضي الله عنه أن يصلي بالناس ثلاثة أيام، وأمر أن يُجعل للناس طعام فيطعموا حتى يستخلفوا إنساناً، فلما رجعوا من الجنازة جيء بالطعام، ووضعت الموائد، فأمسك الناس عنها للحزن الذي هم فيه، فقال العباس ابن عبد المطلب رضي الله عنه: يا أيها الناس إن رسول الله صلى الله عليه وسلم قد مات فأكلنا بعده وشربنا، ومات أبو بكر رضي الله عنه فأكلنا بعده وشربنا، وإنه لا بدَّ من الأكل فكلوا من هذا الطعام، ثم مص6 العباس يده فأكل ومدَّ الناس أيديهم فأكلوا، فعرفت قول عمر إنهم رؤوس الناس. كذا في الكنز؛ وأخرجه الطبراني نحوه، قال الهيثمي: وفيه علي بن زيد وحديثه حسن وبقية رجاله رجال الصحيح. أمر أبي بكر وعلي الناس بالصبر على فَقْد الأقارب وأخرج ابن أبي خيثمة والدينوري في المجالسة وابن عساكر عن أبي عُيينة رضي الله عنه قال: كان أبو بكر الصدضيق رضي الله عنه إذا عزَّى رجلاً قال: ليس مع العزاء مصيبة وليس مع الجزع فائدة. الموت أهون ما قبله وأشد ما بعده، اذكروا فَقْدَ رسول الله صلى الله عليه وسلم تصغر مصيبتكم وأعظمَ الله أجركم. كذا في الكنز. وأخرج ابن عساكر عن سفيان قال: عزّى علي بن أبي طالب رضي الله عنه الأشعث بن قيس رضي الله عنه على ابنه فقال: إن تحزن فقد استحقت منكم الرَّحِم، وإن تصبر ففي الله خَلَف من ابنك، إنك إن صبرت جرى عليك القدر وأنت مأجور، وإن جزعت جرى عليك وأنت مأثوم. كذا في الكنز.",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=hs-1012",
+     "saved": false
+    },
+    {
+     "key": "hs-1011",
+     "corpus": "hs",
+     "citation": "Hayat as-Sahabah",
+     "chapter": "الباب العاشر باب أخلاق الصحابة وشمائلهم / جود أصحاب النبي صلى الله عليه وسلم / الإيثار / الصبر",
+     "arabic": "جود أصحاب النبي صلى الله عليه وسلم > أخرج الزبير بن بكار وابن عساكر عن ابن عمر رضي الله عنهما قال: جاءت امرأة إلى رسول الله صلى الله عليه وسلم فقالت: إني نويت أن أعطي هذا الثوب أكرم العرب، فقال: «أعطيه هذا الغلام» - يعني سعيد بن العاص رضي الله عنه - وهو واقف، فلذلك سميت الثياب السعيدية. كذا في المنتخب. وقد تقدمت قصص جود الصحابة وكرمهم في إنفاق الأموال. الإيثار أخرج الطبراني عن ابن عمرو رضي الله عنهما قال: أتى علينا زمان وما يري أحد منا أنّه أحق بالدينار والدرهم من أخيه المسلم، وإنا في زمان الدينار والدرهم أحبإلينا من أخينا المسلم - فذكر الحديث. قال الهيثمي: رواه الطبراني بأسانيد وبعضها حسن - اهـ. وقد تقدَّمت قصص الإيثار في شدَّة العطش، وفي قلة الثياب، وفي قصص الأنصار، وفي الإنفاق مع الحاجة. الصبر الصبر على الأمراض مطلقا صبر سيدنا محمد رسول الله صلى الله عليه وسلم عل شدة الحمى أخرج ابن ماجه وابن أبي الدينا والحاكم - واللفظ له وقال صحيح على شرط مسلم وله شواهد كثيرة - عن أبي سعيد رضي الله عنه أنه دخل على رسول الله صلى الله عليه وسلم وهو موعوك عليه قطيفة، فوضع يده فوق القطيفة، فقال: ما أشد حمَّاك يا رسول الله؟ قال: «إنا كذلك يُشددَّ علينا البلاء ويضاعف لنا الأجر» ، ثم قال: يا رسول الله مَنْ؟ أشد الناس بلاء؟ قال: «الأنبياء» ، قال: ثم مَنْ؟ قال: «العلماء» ، قال: ثم مَنْ؟ قال: «الصالحون» ، وكان أحدهم يُبتلى بالقمل حتى يقتله، ويُبتلى أحدهم بالفقر تحى ما يجد إلا العباءة يلبسها، ولأحدهم كان أشد فرحاً بالبلاء من أحدكم بالعطاء» . وكذا في الترغيب؛ وأخرجه البيهقي، كما في الكنزل وأبو نُعيم في الحلية نحوه. وأخرج البيهقي عن أبي عبيدة بن حذيفة رضي الله عنه عن عمته فاطمة رضي الله عنها قالت: أتينا رسول الله صلى الله عليه وسلم في نساء نعوده وقد حُمَّ، فأمر بسقاء فعُقِّ على شجرة ثم اضطجع تحته، فجعل يقطر على فواقه من شدة ما يجد من الحمى، فقلت: يا رسول الله لو دعوتَ الله أن يكشف عنك، فقال: «إنَّ أشد الناس بلاءً الأنبياء، ثم الذين يلونهم، ثم الذين يلونهم، ثم الذين يلونهم» . كذا في الكنزل؛ وأخرجه أحمد والطبراني في الكبير بنحوه، قال الهيثمي: وإسناد أحمد حسن. وأخرج ابن سعد والحاكم والبيهقي عن عائشة رضي الله عنها أن رسول الله صلى الله عليه وسلم طرقه وجع، فجعل يشتكي ويتقلَّب على فراشه، فقالت له عائشة: لو فعل هذا بعضنا جدتَ عليه فقال: «إنَّ المؤمنين ليشدَّد عليهم، وإنَّه ليس من مؤمن تصيبه نكبة شوكة ولا وجع إلا كفَّر الله عنه بها خطيئة ورفع له بها درجة» . كذا في الكنز، وأخرجه أحمد نحوه، قال الهيثمي: ورجاله ثقات.",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=hs-1011",
+     "saved": false
+    },
+    {
+     "key": "hs-1036",
+     "corpus": "hs",
+     "citation": "Hayat as-Sahabah",
+     "chapter": "الباب العاشر باب أخلاق الصحابة وشمائلهم / الصبر على البلايا مطلقا",
+     "arabic": "الصبر على البلايا مطلقا صبر امرأة أنصارية على داء الصرع أخرج البزار عن ابن عباس رضي الله عنهما قال: كان النبي صلى الله عليه وسلم بمكة فجاءته امرأة من الأنصار فقالت: يا رسول الله إن هذا الخبيث قد غلبني، فقال له: «إن تصبري على ما أنت عليه تجيئين يوم القيامة ليس عليك ذنوب ولا حساب» ، قالت: والذي بعثك بالحق لأصبرنَّ حتى ألقى الله. قالت: إني أخاف الخبيث أن يجرِّدني، فدعا له، فكانت إذا خشيت أن يأتيها تأتي أستارالكعبة فَتَعَلَّق بها وتقول له: اخسأ فيذهب عنها. وعند أحمد عن عطاء رضي الله عنه قال: قال لي ابن عباس رضي الله عنهما: ألا أريك امرأة من أهل الجنة؟ قلت: بلى، قال: هذه السوداء، أتت رسول الله صلى الله عليه وسلم فقالت: إني أصرع وأنكشف فادع الله لي، قال: «إن شئت صبرت ولك الجنة، وإن شئت دعوت الله لك أن يعافيك» قالت: لا، بل أصبر فادع الله ألا أنكشف ولا ينكشف عني. قال: فدعا لها. وهكذا رواه الشيخان ثم قال البخاري عن عطاء: أنه رأى أم زُفَر رضي الله عنها تلك امرأة طويلة سوداء على ستر الكعبة. كذا في البداية. قصة رجل مع امرأة كانت بغياً في الجاهلية. وأخرج البيهقي عن عبد الله بن مغفَّل رضي الله عنه أن امرأة كانت بَغِياً في الجاهلية، فمر بها رجل أو مرت به، فبسط يده إليها فقالت: مَهْ، إنّ الله ذهب بالشرك وجاء بالإسلام، فتركها وولَّى، وجعل ينظر إليها حتى أصاب وجهه الحائط، فأتى النبي صلى الله عليه وسلم فذكر ذلك له فقال: «أنت عبد أراد الله بك خيراً، إن الله إذا أراد بعبد خيراً عجل له عقوبة ذنبه، وإذا أراد بعبد شراً أمسك عليه بذنبه حتى يوافي به يوم القيامة» . كذا في الكنز. قول عمر: كل شيء يصيب المؤمن يكرهه فهو مصيبة وأخرج ابن سعد وابن أبي شيبة وعبد بن حُمَيد وابن المنذر والبيهقي عن عبد الله بن خليفة قال: كنت مع عمر رضي الله عنه في جنازة فانقطع شِسْعه، فاسترجع، ثم قال: كلُّ ما ساءك فهو لك مصيبة. وعند المروزي عن سعيد بن المسيب قال: انقطع قِبال نعل عمر، فقال: إنا لله وإنا إليه راجعون، فقالوا: يا أمير المؤمنين أتسترجع في قِبال نعلك؟ قال: إنَّ كل شيء يصيب المؤمن يكرهه فهو مصيبة. كذا في الكنز. أمر عمر أبا عبيدة بالصبر على العدو، وصبر عثمان حتى قتل مظلوما وأخرج مالك وابن أبي شيبة وابن أبي الدنيا وابن جرير والحاك والبيهقي عن أسلم قال: كتب أبو عبيدة رضي الله عنه إلى عمر بنا لخطاب رضي الله عنه يذكر له جموعاً من الروم وما يتخوف منهم، فكتب إليه عمر: أما بعد، فإنه مهما ينزل بعبد مؤمن من شدة يجعل الله بعدها فرجاً، وإنه لن يغلب عسر يسرين، وإن الله تعالى يقول في كتابه: {يَأَيُّهَا الَّذِينَ ءامَنُواْ اصْبِرُواْ} {وَصَابِرُواْ} {وَرَابِطُواْ} {وَاتَّقُواْ اللَّهَ لَعَلَّكُمْ تُفْلِحُونَ} (سورة آل عمران، الآية: 200) . كذا في الكنز. وأخرج أبو نعيم في الحلية عن عبد الرحمن ابن مهدي يقول: كان لعثمان رضي الله عنه شيئان ليس لأبي بكر ولا عمر - رضي الله عنهما - مثلهما: صبره على نفسه حتى قُتل مظلوماً، وجمعه الناس على المصحف.",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=hs-1036",
+     "saved": false
+    },
+    {
+     "key": "adab-1025",
+     "corpus": "adab",
+     "citation": "Bab 3 Fasal 2 — Nau' 5: Sabar atas Kekasaran/Buruk Akhlak Syaikh",
+     "arabic": "[الخامس] أن يصبر على جفوة تصدر من شيخه أو سوء خلق ولا يصده ذلك عن ملازمته وحسن عقيدته، ويتأول أفعاله التي يظهر أن الصواب خلافها على أحسن تأويل، ويبدأ هو عند جفوة الشيخ بالاعتذار والتوبة مما وقع والاستغفار، وينسب الموجب إليه ويجعل العَتْبَ عليه فإن ذلك أبقى لمودة شيخه واحفظ لقلبه وأنفع للطالب في دنياه وآخرته. وعن بعض السلف: من لم يصبر على ذل التعليم بقي عمره في عماية الجهالة، ومن صبر عليه آل أمره إلى عز الدنيا والآخرة. ولبعضهم: اصبر لدائك إن جفوت طبيبه ... واصبر لجهلك إن جفوت معلمًا وعن ابن عباس: ذللت طالبًا فعززت مطلوبًا. وقال قبله: إن المعلم والطبيب كليهما ... لا ينصحان إذا هما لم يكرما وقال معافى بن عمران: مثل الذي يغضب على العالم مثل الذي يغضب على أساطين الجامع. وقال الشافعي رضي الله عنه: قيل لسفيان بن عيينة: إن قومًا يأتونك من",
+     "translation": "### النَّوْعُ الخَامِس — Nau' Kelima: Sabar atas Kekasaran Syaikh\n\n**Sabar atas jafwah (kekasaran) yang muncul dari syaikhnya atau buruk akhlak**, dan **itu tidak menghalanginya dari malazamah (menetapi syaikh) dan baiknya akidahnya tentang syaikh**.\n\nIa **menakwilkan perbuatan-perbuatan yang tampak salah dengan takwil terbaik**.\n\nDan ia **memulai — saat kekasaran syaikh — dengan i'tidzar (meminta maaf) dan taubat dari yang terjadi, serta istighfar**.\n\n**Menisbatkan sebab itu kepada dirinya sendiri** dan menempatkan teguran atas dirinya. Sebab itu **lebih menjaga mawaddah syaikh, lebih melindungi hatinya, dan lebih bermanfaat bagi penuntut di dunia dan akhiratnya**.\n\nSebagian salaf: \"**Barangsiapa tidak sabar atas hinanya belajar, umurnya akan tetap dalam kegelapan kebodohan. Dan barangsiapa sabar atasnya, akhirnya menuju kemuliaan dunia dan akhirat.**\"\n\nSebagian penyair:\n\n**اِصْبِرْ لِدَائِكَ إِنْ جَفَوْتَ طَبِيبَهُ ۞ وَاصْبِرْ لِجَهْلِكَ إِنْ جَفَوْتَ مُعَلِّمًا**\n\nSabarlah pada penyakitmu bila engkau kasar pada dokternya ۞ sabarlah pada kebodohanmu bila engkau kasar pada gurunya\n\n**Ibn 'Abbas:** \"**Aku menghinakan diri sebagai pencari, sehingga aku dimuliakan sebagai yang dicari.**\"\n\nDan sebelumnya:\n\n**إِنَّ الْمُعَلِّمَ وَالطَّبِيبَ كِلَيْهِمَا ۞ لَا يَنْصَحَانِ إِذَا هُمَا لَمْ يُكْرَمَا**\n\nSungguh guru dan tabib, keduanya ۞ tidak akan menasihati bila keduanya tidak dimuliakan\n\n**Mu'afa bin 'Imran:** \"Perumpamaan orang yang marah pada al-'alim seperti yang marah pada **tiang-tiang masjid jami'**.\"\n\n**Asy-Syafi'i** رحمه الله berkata: Dikatakan kepada **Sufyan bin 'Uyaynah**: \"Sekelompok orang yang datang kepadamu dari pelosok bumi — engkau marah pada mereka. Mereka boleh jadi akan pergi dan meninggalkanmu.\" Beliau berkata kepada yang berkata itu: **\"Kalau begitu, mereka itu dungu seperti engkau, jika mereka meninggalkan yang bermanfaat bagi mereka karena buruk akhlakku.\"**",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=adab-1025",
+     "saved": false
+    },
+    {
+     "key": "adab-1037",
+     "corpus": "adab",
+     "citation": "Bab 2 Fasal 1 — Nau' 6: Menjaga Syiar Islam",
+     "arabic": "مواضع التهم وإن بعدت ولا يفعل شيئًا يتضمن نقص مروءة أو ما يُسْتَنْكَرُ ظاهرًا وإن كان جائزًا باطنًا فإنه يُعَرِّضُ نفسه للتهمة وعرضه للوقيعة ويوقع الناس في الظنون المكروهة وتأثيم الوقيعة فإن اتفق وقوع شيء من ذلك لحاجة أو نحوها أخبر من شاهده بحلمه وبعذره ومقصوده كيلا يأثم بسببه أو يَنْفر عنه فلا ينتفع بعلمه وليستفيد ذلك الجاهل به. ولذلك قال النبي - صلى الله عليه وسلم - للرجلين لما رأياه يتحدث مع صفية فَوَلَّيَا: \"على رسلكما إنها صفية\" ، ثم قال: \"إن الشيطان يجري من ابن آدم مجرى الدم فَخِفْتُ أن يقذف في قلوبكما شيئًا\" أو قال: \"فتهلكا\" . [السادس] أن يحافظ على القيام بشعائر الإسلام وظواهر الأحكام كإقامة الصلاة في المساجد للجماعات وإفشاء السلام للخواص والعوام والأمر بالمعروف والنهي عن المنكر والصبر على الأذى بسبب ذلك صادعًا بالحق عند السلاطين باذلاً نفسه لله لا يخاف فيه لومة لائم ذاكرًا قوله تعالى: {وَاصْبِرْ عَلَى مَا أَصَابَكَ إِنَّ ذَلِكَ مِنْ عَزْمِ الْأُمُورِ} [لقمان: ١٧] . وما كان سيدنا رسول الله - صلى الله عليه وسلم - وغيره من الأنبياء عليه من الصبر على الأذى وما كانوا يتحملونه في الله تعالى حتى كانت لهم العقبى وكذلك القيام بإظهار السنن وإخمال البدع والقيام لله",
+     "translation": "### Lanjutan Nau' 5 — Menjauhi Tempat-Tempat Tuhmah\n\nDan ia **menjauhi tempat-tempat tuhmah (kecurigaan) walaupun jauh**, dan **tidak melakukan sesuatu yang mengandung kekurangan muru'ah, atau yang diingkari secara zahir walaupun secara batin boleh** — sebab itu **mengekspos dirinya pada tuhmah, kehormatannya pada celaan, dan menjatuhkan manusia pada zhan yang dibenci dan dosa ghibah**.\n\nJika kebetulan terjadi sesuatu (yang menimbulkan tuhmah) karena hajat atau semisalnya, **ia memberi tahu yang menyaksikannya tentang kelembutan, 'uzurnya, dan maksudnya** — agar yang menyaksikan tidak berdosa karenanya atau menjauh sehingga tidak mendapat manfaat dari ilmunya, dan agar **yang jahil tentangnya pun mengambil faedah**.\n\n### Hadis Shafiyyah — Dua Sabda\n\nKarena itu Nabi ﷺ berkata kepada dua orang ketika mereka melihat beliau berbicara dengan **Shafiyyah** lalu berpaling pergi:\n\n«عَلَى رِسْلِكُمَا إِنَّهَا صَفِيَّةُ»\n\n\"Tetaplah kalian (jangan tergesa)! Sesungguhnya ia adalah Shafiyyah (istriku).\"\n\nKemudian beliau ﷺ bersabda:\n\n«إِنَّ الشَّيْطَانَ يَجْرِي مِنِ ابْنِ آدَمَ مَجْرَى الدَّمِ، فَخِفْتُ أَنْ يَقْذِفَ فِي قُلُوبِكُمَا شَيْئًا» — أَوْ قَالَ: «فَتَهْلِكَا»\n\n\"Sungguh setan mengalir dalam diri anak Adam seperti aliran darah — aku khawatir ia melemparkan sesuatu ke dalam hati kalian\" — atau beliau bersabda: \"...sehingga kalian binasa.\"\n\n### النَّوْعُ السَّادِس — Nau' Keenam: Menjaga Syiar Islam\n\n**Menjaga penegakan syiar Islam dan zhahir hukum-hukum** seperti:\n- **Menegakkan shalat di masjid-masjid secara berjamaah**\n- **Menyebarkan salam** kepada khawas (orang khusus) dan awam\n- **Amar makruf, nahi munkar**\n- **Sabar atas gangguan** karena hal-hal itu, **lantang menyuarakan kebenaran di hadapan para sultan**, mempersembahkan dirinya kepada Allah, **tidak takut celaan orang yang mencela** dalam itu\n\nSambil mengingat firman Allah Ta'ala:\n\n**{وَاصْبِرْ عَلَى مَا أَصَابَكَ إِنَّ ذَلِكَ مِنْ عَزْمِ الْأُمُورِ}** (QS. Luqman: 17)\n\n\"Bersabarlah atas apa yang menimpamu — sesungguhnya itu termasuk perkara yang teguh.\"\n\nDan junjungan kita Rasulullah ﷺ serta para nabi sebelumnya — sungguh mereka **bersabar atas gangguan, dan menanggung apa yang mereka tanggung karena Allah Ta'ala**, sehingga **akibat baik adalah milik mereka**.\n\nDemikian pula menegakkan **menampakkan sunnah-sunnah, memudarkan bid'ah-bid'ah, dan menegakkan (urusan) untuk Allah**.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=adab-1037",
+     "saved": false
+    },
+    {
+     "key": "adab-1038",
+     "corpus": "adab",
+     "citation": "Bab 2 Fasal 1 — Nau' 10: Senantiasa Bersungguh-sungguh Menambah Ilmu",
+     "arabic": "ولا ضرًا مع أن الله تعالى يطلعهم على نيته وقبح سريرته كما صح في الحديث: \"من سمّع سمّع الله به ومن راءى راءى الله به\" . ومن أدوية احتقار الناس تدبر قوله تعالى: {لا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ عَسَى أَنْ يَكُونُوا خَيْراً مِنْهُمْ} الآية [الحجرات: ١١] ، {إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَى وَجَعَلْنَاكُمْ شُعُوباً وَقَبَائِلَ لِتَعَارَفُوا إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ} [الحجرات: ١٣] ، {فَلا تُزَكُّوا أَنْفُسَكُمْ هُوَ أَعْلَمُ بِمَنِ اتَّقَى} [النجم: ٣٢] ، وربما كان المحتقر أطهر عند الله قلبًا وأزكى عملاً وأخلص نية كما قيل: إن الله تعالى أخفى ثلاثة في ثلاثة؛ وليه في عباده، ورضاه في طاعاته، وغضبه في معاصيه. ومن الأخلاق المرضية دوام التوبة، والإخلاص، واليقين، والتقوى، والصبر، والرضا، والقناعة، والزهد، والتوكل، والتفويض، وسلامة الباطن، وحسن الظن، والتجاوز، وحسن الخلق، ورؤية الإحسان، وشكر النعمة، والشفقة على خلق الله تعالى، والحياء من الله تعالى ومن الناس، ومحبة الله تعالى هي الخصلة الجامعة لمحاسن الصفات كلها وإنما تتحقق بمتابعة الرسول - صلى الله عليه وسلم - {قُلْ …",
+     "translation": "### Lanjutan Nau' 9 — Obat untuk Sifat Meremehkan Manusia\n\n…dan tidak pula mendatangkan mudarat, padahal Allah Ta'ala benar-benar memperlihatkan kepada mereka niat (orang yang riya') dan buruknya isi batinnya, sebagaimana tersebut dalam hadits shahih:\n\n«مَنْ سَمَّعَ سَمَّعَ اللَّهُ بِهِ، وَمَنْ رَاءَى رَاءَى اللَّهُ بِهِ»\n\n\"Barang siapa berbuat sum'ah (memperdengarkan amalnya supaya didengar manusia), Allah akan memperdengarkannya (membongkar aibnya) di hari kiamat; dan barang siapa berbuat riya', Allah akan memperlihatkan (kepalsuannya kepada manusia di hari kiamat).\"\n\n**Termasuk obat penyakit meremehkan manusia** adalah mentadabburi firman Allah Ta'ala:\n\n**{لَا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ عَسَى أَنْ يَكُونُوا خَيْرًا مِنْهُمْ}** (QS. al-Hujurat: 11)\n\n\"Janganlah satu kaum mengolok-olok kaum yang lain, boleh jadi mereka (yang diolok-olok) lebih baik daripada mereka (yang mengolok)…\" — sampai akhir ayat.\n\n**{إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَى وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ}** (QS. al-Hujurat: 13)\n\n\"Sungguh Kami telah menciptakan kalian dari seorang laki-laki dan seorang perempuan, dan Kami jadikan kalian berbangsa-bangsa dan bersuku-suku supaya kalian saling mengenal. Sungguh yang paling mulia di antara kalian di sisi Allah adalah yang paling bertakwa.\"\n\n…",
+     "language": "id",
+     "grade": null,
+     "more": true,
+     "address": "/kitab?buka=adab-1038",
+     "saved": false
+    },
+    {
+     "key": "bulugh-1008",
+     "corpus": "bulugh",
+     "citation": "Bulugh al-Maram 1704",
+     "arabic": "وَعَنْ أَنَسٍ ‏- رضى الله عنه ‏- قَالَ: قَالَ رَسُولُ اَللَّهِ ‏- صلى الله عليه وسلم ‏-{ مَنْ كَفَّ غَضَبَهُ, كَفَّ اَللَّهُ عَنْهُ عَذَابَهُ }  أَخْرَجَهُ اَلطَّبَرَانِيُّ فِي\n\" اَلْأَوْسَطِ\".‏  1‏ .‏‏1 ‏- صحيح بشواهده، وحديث أنس عند أبي يعلى، والدولابي أيضا.‏",
+     "translation": "Anas (RAA) narrated that the Messenger of Allah (ﷺ) said:\n“If one restrained his anger, Allah will keep His punishment from him (on the Day of Resurrection).” Related by At-Tabarani in al-Awsat.",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Bulugh+al-Maram+1704",
+     "saved": false
+    },
+    {
+     "key": "bulugh-1026",
+     "corpus": "bulugh",
+     "citation": "Bulugh al-Maram 1724",
+     "arabic": "وَعَنْ أَبِي هُرَيْرَةَ ‏- رضى الله عنه ‏- قَالَ: قَالَ رَسُولُ اَللَّهِ ‏- صلى الله عليه وسلم ‏-{ اَلْمُؤْمِنُ اَلْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اَللَّهِ مِنْ اَلْمُؤْمِنِ اَلضَّعِيفِ, وَفِي كُلٍّ خَيْرٌ, اِحْرِصْ عَلَى مَا يَنْفَعُكَ, وَاسْتَعِنْ بِاَللَّهِ, وَلَا تَعْجَزْ, وَإِنْ أَصَابَكَ شَيْءٌ فَلَا تَقُلْ: لَوْ أَنِّي فَعَلْتُ كَانَ كَذَا وَكَذَا, وَلَكِنْ قُلْ: قَدَّرَ اَللَّهُ وَمَا شَاءَ فَعَلَ; فَإِنَّ لَوْ تَفْتَحُ عَمَلَ اَلشَّيْطَانِ }  أَخْرَجَهُ مُسْلِمٌ .‏  1‏ .‏‏1 ‏- صحيح.‏ رواه مسلم (2664)‏.‏",
+     "translation": "Abu Hurairah (RAA) narrated that the Messenger of Allah (ﷺ) said:\n“A believer who is strong (and healthy) is better and dearer to Allah than the weak believer, but there is goodness in both of them. Be keen on what benefits you and seek help from Allah, and do not give up. If anything afflicts you do not say, ‘If I had done such and such things, such and such would have happened.’ But say, ‘Allah decrees and what He wills He does,’ for (the utterance) ‘If I had’ provides an opening for the deeds of the devil.” Related by Muslim.",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Bulugh+al-Maram+1724",
+     "saved": false
+    },
+    {
+     "key": "bulugh-1027",
+     "corpus": "bulugh",
+     "citation": "Bulugh al-Maram 1734",
+     "arabic": "وَعَنِ اِبْنِ عُمَرَ ‏-رَضِيَ اَللَّهُ عَنْهُمَا‏- قَالَ: قَالَ رَسُولُ اَللَّهِ ‏- صلى الله عليه وسلم ‏-{ اَلْمُؤْمِنُ اَلَّذِي يُخَالِطُ اَلنَّاسَ, وَيَصْبِرُ عَلَى أَذَاهُمْ خَيْرٌ مِنْ اَلَّذِي لَا يُخَالِطُ اَلنَّاسَ وَلَا يَصْبِرُ عَلَى أَذَاهُمْ }  أَخْرَجَهُ اِبْنُ مَاجَهْ بِإِسْنَادٍ حَسَنٍ, وَهُوَ عِنْدَ اَلتِّرْمِذِيِّ: إِلَّا أَنَّهُ لَمْ يُسَمِّ اَلصِّحَابِيَّ .‏  1‏ .‏‏1 ‏- صحيح.‏ وإن كان على صنيع الحافظ هنا ‏-رحمه الله‏- مؤاخذات، فالحديث بهذا اللفظ رواه البخاري في\" الأدب المفرد\" (388)‏ بسند صحيح، وأما ابن ماجه (4032)‏ فسنده ضعيف ‏-وليس حسنا كما قال الحافظ‏- إذ فيه عبد الواحد بن صالح، وهو\"مجهول\" باعتراف الحافظ نفسه في\" التقريب\" وعنده لفظ:\" أعظم أجرا\" بدل لفظ\"خير\"، والباقي مثله، وأما الترمذي (2507)‏ فقال: عن شيخ من أصحاب النبي ‏-صلى الله عليه وسلم‏-، عن النبي ‏-صلى الله عليه وسلم‏- قال:\" المسلم إذا كان مخالطا للناس.‏.‏.‏.‏.‏.‏ المسلم.‏.‏.‏.‏.‏\"، ثم قال أبو موسى محمد بن المثنى: قال ابن أبي عدي: كان شعبة يرى أنه ابن عمر.‏",
+     "translation": "Ibn ’Umar (RAA) narrated that the Messenger of Allah (ﷺ) said:\n“A believer who mixes with people and endures their annoyance is better than the one who does not mix with them and does not endure their annoyance.” Related by Ibn Majah with a good chain of narrators. At-Tirmidhi reported the hadith without mentioning the Companion.",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Bulugh+al-Maram+1734",
+     "saved": false
+    },
+    {
+     "key": "bulugh-1028",
+     "corpus": "bulugh",
+     "citation": "Bulugh al-Maram 1679",
+     "arabic": "وَعَنْهُ  1‏ قَالَ: قَالَ رَسُولُ اَللَّهِ ‏- صلى الله عليه وسلم ‏-{ لَيْسَ اَلشَّدِيدُ بِالصُّرَعَةِ, إِنَّمَا اَلشَّدِيدُ اَلَّذِي يَمْلِكُ نَفْسَهُ عِنْدَ اَلْغَضَبِ }  مُتَّفَقٌ عَلَيْهِ.‏  2‏ .‏‏1 ‏- أي: عن أبي هريرة ‏-رضي الله عنه‏-.‏‏2 ‏- صحيح.‏ رواه البخاري (6114)‏، ومسلم (2609)‏.‏",
+     "translation": "Abu Hurairah (RAA) narrated that Allah's Messenger (ﷺ) said:\n“The strong man is not the good wrestler; but the strong man is he who controls himself when he is angry.” Agreed upon.",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Bulugh+al-Maram+1679",
+     "saved": false
+    },
+    {
+     "key": "bulugh-1029",
+     "corpus": "bulugh",
+     "citation": "Bulugh al-Maram 1710",
+     "arabic": "وَعَنْ سَهْلِ بْنِ سَعْدٍ ‏-رَضِيَ اَللَّهُ عَنْهُمَا‏- قَالَ: قَالَ رَسُولُ اَللَّهِ ‏- صلى الله عليه وسلم ‏-{ اَلْعَجَلَةُ مِنَ اَلشَّيْطَانِ }  أَخْرَجَهُ اَلتِّرْمِذِيُّ, وَقَالَ: حَسَنٌ.‏  1‏ .‏‏1 ‏- ضعيف.‏ رواه الترمذي (2012)‏ من طريق عبد المهيمن بن عباس بن سهل بن سعد الساعدي، عن أبيه، عن جده، به.‏ وزاد في أوله:\" الأناة من الله.‏.‏.‏.‏\".‏ وكذا نقل الحافظ هنا التحسين عن الترمذي، ونقل عنه صاحب\" التحفة\" (4 / 129)‏:\" حسن غريب\".‏ والذي في المطبوع قوله:\" هذا حديث غريب، وقد تكلم بعض أهل الحديث في عبد المهيمن بن عباس بن سهل، وضعفه من قبل حفظه.‏",
+     "translation": "Sahl bin Sa’d (RAA) narrated that the Messenger of Allah (ﷺ) said:\n“Haste comes from Satan.” Related by At-Tirmidhi who graded is as Hasan.",
+     "language": "en",
+     "grade": "weak",
+     "more": false,
+     "address": "/kitab?q=Bulugh+al-Maram+1710",
+     "saved": false
+    },
+    {
+     "key": "fs-1009",
+     "corpus": "fs",
+     "citation": "Fiqh as-Sunnah",
+     "chapter": "الجنائز / التعزية",
+     "arabic": "> التعزية : العزاء: الصبر. والتعزية التصبير والحمل على الصبر بذكر ما يسلي المصاب ويخفف حزنه ويهون عليه مصيبته. حكمها: التعزية مستحبة ولو كان ذميا، لما رواه ابن ماجه والبيهقي بسند حسن عن عمرو بن حزم عن النبي صلى الله عليه وسلم قال: \" ما من مؤمن يعزي أخاه بمصيبة إلا كساه الله عز وجل من حلل الكرامة يوم القيامة \" وهي لا تستحب إلا مرة واحدة. وينبغي أن تكون التعزية لجميع أهل الميت وأقاربه الكبار والصغار والرجال والنساء (1) . سواء أكان ذلك قبل الدفن أم بعده، إلى ثلاثة أيام، إلا إذا كان المعزي أو المعزى غائبا، فلا بأس بالتعزية بعد الثلاث. ألفاظها: والتعزية تؤدى بأي لفظ يخفف المصيبة ويحمل الصبر والسلوان، فإن اقتصر على اللفظ الوارد كان أفضل. روى البخاري عن أسامة بن زيد رضي الله عنهما. قال: أرسلت ابنة النبي صلى الله عليه وسلم إليه إن ابنا لي قبض فأتنا. فأرسل يقرئ السلام ويقول: \" إن لله ما أخذ، وله ما أعطى، وكل شئ عنده بأجل مسمى، فلتصبر، ولتحتسب (2) \" وروى الطبراني والحاكم وابن مردويه بسند فيه رجل ضعيف عن معاذ (1) استثنى العلماء الشابة الفاتنة. فقالوا: لامعز بها الا محارمها. (2) قال النووي: هذا الحديث من أعظم قواعد الاسلام المشتملة على مهمات كثيرة من أصول الدين وفروعه وآدابه والصبر على النوازل كلها والهموم والاسقام، وغير ذلك من الاعراض. ومعنى أن لله تعالى ما أخذ: أن العالم كله ملك لله تعالى، فلم يأخذ ما هو لكم، بل أخذ ما هو له عندكم في معنى العارية. ومعنى له ما أعطى، أن ما وهبه لكم ليس خارجا عن ملكه، بل هو له سبحانه يفعل فيه ما يشاء، وكل شئ عنده بأجل مسمى، فلا تجزعوا، فان من قبضه قد انقضى أجله المسمى، فمحال تأخره أو تقدمه، فإذا علمتم هذا كله، فاصبروا، واحتسبوا ما نزل بكم",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=fs-1009",
+     "saved": false
+    },
+    {
+     "key": "fs-1030",
+     "corpus": "fs",
+     "citation": "Fiqh as-Sunnah",
+     "chapter": "الجنائز / شكوى المريض / المريض يكتب له ما كان يعمل وهو صحيح",
+     "arabic": "> 1 - روى مسلم عن صهيب بن سنان أن النبي صلى الله عليه وسلم قال \" عجبا لامر المؤمن إن أمره كله خير - وليس ذلك لاحد إلا للمؤمن - إن أصابته سراء شكر فكان خيرا له وإن أصابته ضراء صبر فكان خيرا له \". 2 - وروى البخاري عن أنس قال: سمعت رسول الله صلى الله عليه وسلم يقول: \" إن الله تعالى قال: إذا ابتليت عبدي بحبيبتيه فصبر عوضته منهما الجنة \" يريد عينيه. 3 - وروى البخاري ومسلم عن عطاء بن رباح عن ابن عباس قال: ألا أريك امرأة من أهل الجنة فقلت: بلى، فقال هذه المرأة السوداء، أتت النبي صلى الله عليه وسلم فقالت: إني أصرع، وإني أتكشف، فادع الله تعالى لي. فقال: \" إن شئت صبرت ولك الجنة، وإن شئت دعوت الله تعالى أن يعافيك؟ \" فقالت: أصبر، ثم قالت، إني أتكشف فادع الله لي أن لا أتكشف، فدعا لها. شكوى المريض : يجوز للمريض أن يشكو للطبيب والصديق ما يجده من الالم والمرض ما لم يكن ذلك على سبيل التسخط وإظهار الجزع. وقد تقدم قول الرسول صلى الله عليه وسلم، \" إني أوعك كما يوعك رجلان منكم \" وشكت عائشة فقالت لرسول الله صلى الله عليه وسلم: وارأساه، فقال: \" بل أنا، وارأساه \" وقال عبد الله بن الزبير لاسماء - وهي وجعة - كيف تجدينك؟ قالت: وجعة. وينبغي أن يحمد المريض ربه قبل ذكر ما به. قال ابن مسعود: إذا كان الشكر قبل الشكوى فليس بشاك والشكوى إلى الله مشروعة، قال يعقوب: (إنما أشكو بثي وحزني إلى الله) وقال الرسول: \" اللهم إليك أشكو ضعف قوتي \" الخ. المريض يكتب له ما كان يعمل وهو صحيح : وروى البخاري عن أبي موسى الاشعري أن النبي صلى الله عليه وسلم قال: \" إذا مرض العبد أو سافر كتب له مثل ما كان يعمل مقيما صحيحا \".",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=fs-1030",
+     "saved": false
+    },
+    {
+     "key": "fs-1031",
+     "corpus": "fs",
+     "citation": "Fiqh as-Sunnah",
+     "chapter": "الجهاد / وجوب الثبات أثناء الزحف",
+     "arabic": "> وجوب الثبات أثناء الزحف : يجب الثبات عند لقاء العدو، ويحرم الفرار. يقول الله سبحانه وتعالى: \" يا أيها الذين آمنوا إذا لقيتم فئة فاثبتوا واذكروا الله كثيرا لعلكم تفلحون (1) \". ويقول عز من قائل: \" يا أيها الذين آمنوا إذا لقيتم الذين كفروا زحفا فلا تولوهم الادبار - ومن يولهم يومئذ دبره إلا متحرفا لقتال أو متحيزا إلى فئة فقد باء بغضب من الله ومأواه جهنم وبئس المصير \" (2) والآية توجب الثبات وتحرم الفرار إلا في إحدى حالتين، فإنه يجوز فيهما الانصراف عن العدو. (الحالة الاولى) أن ينحرف للقتال، أي أن ينصرف من جهة إلى جهة إخرى حسب ما يقتضيه الحال، فله أن ينتقل من مكان ضيق إلى مكان أرحب منه، أو من موضع مكشوف إلى موضع آخر يستره، أو من جهة سفلى إلى جهة عليا وهكذا، مما هو أصلح له في ميدان الحرب والقتال. (الحالة الثانية) أن يتحيز إلى فئة، أي ينحاز إلى جماعة من المسلمين، إما مقاتلا معهم، أو مستنجدا بهم. وسواء أكانت هذه الفئة قريبة أم بعيدة. روى سعيد بن منصور: أن عمر رضي الله عنه، قال: لو أن أبا عبيدة تحيز إلي لكنت له فئة. وأبو عبيدة كان بالعراق، وعمر كان بالمدينة! وقال عمر أيضا: \" أنا فئة كل مسلم \". وروى ابن عمر رضي الله عنهما - أنهم أقبلوا على رسول الله صلى الله عليه وسلم - لما خرج من بيته قبل صلاة الفجر، وكانوا قد فروامن عدوهم، فقالوا: \" نحن الفرارون \" فقال صلى الله عليه وسلم: \" بل أنتم العكارون (3) ، أنافئة كل مسلم \". (1) سورة الانفال: الآية 16. (2) سورة الانفال: الآية 16. (3) عكارون: جمع عكار، وهو العطاف الذي يعطف إلى الحرب بعد الحياد عنها.",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=fs-1031",
+     "saved": false
+    },
+    {
+     "key": "fqarib-1033",
+     "corpus": "fqarib",
+     "citation": "Shaum — Lanjut Usia, Hamil/Menyusui, Sakit, Musafir",
+     "arabic": "فتح القريب المجيب في شرح ألفاظ التقريب = القول المختار في شرح غاية الاختصار • صوم الكبير (والشيخ الهرم) والعجوز والمريض الذي لا يُرجى بُرؤه (إذاعجز) كل منهم (عن الصوم يفطر ويطعم عن كل يوم مدا)، ولا يجوز تعجيل المد قبل رمضان، ويجوز بعد فجر كل يوم. • صوم الحامل والمرضع (والحامل والمرضع إن خافتا على أنفسهما) ضررا يلحقهما بالصوم، كضرر المريض (أفطرتا، و) وجب (عليهما القضاء، وإن خافتا على أولادهما) أي إسقاط الولد في الحامل وقلة اللبن في المرضع (أفطرتا، و) وجب (عليهما القضاء) للإفطار (والكفارة) أيضا. والكفارة أن يُخرج (عن كل يوم مد؛ وهو) كما سبق (رطل وثلث بالعراقي). ويعبر عنه بالبغدادي. • صوم المريض والمسافر (والمريض والمسافر سفرًا طويلا) مباحا إن تضررا بالصوم (يفطران ويقضيان). وللمريض إن كان مرضه مطبقا تركُ النية من الليل، وإن لم",
+     "translation": "## فَصْل — Fasal: Shaum Orang Tua Renta\n\n**(الشَّيْخُ الْهَرِمُ وَالْعَجُوزُ وَالْمَرِيضُ الَّذِي لَا يُرْجَى بُرْؤُهُ)** \"Lansia, lanjut usia, dan orang yang **tidak diharapkan kesembuhannya**\":\n\nBila tidak mampu shaum — **berbuka dan membayar fidyah 1 mudd setiap hari**.\n\nTidak boleh **menyegerakan mudd sebelum Ramadhan**. Boleh **setelah fajar setiap hari**.\n\n## فَصْل — Fasal: Hamil dan Menyusui\n\n### Bila Khawatir atas Diri\n\nSeperti madhar orang sakit — **berbuka + wajib qadha**.\n\n### Bila Khawatir atas Anak\n\n(janin di hamil, susu kurang di menyusui) — **berbuka + wajib qadha + kaffarat fidyah**.\n\n**Kaffarat**: **1 mudd setiap hari** (= 1 1/3 rithl 'Iraqi/Baghdadi).\n\n## فَصْل — Fasal: Sakit dan Musafir\n\n**(الْمَرِيضُ وَالْمُسَافِرُ سَفَرًا طَوِيلًا مُبَاحًا إِنْ تَضَرَّرَا بِالصَّوْمِ يُفْطِرَانِ وَيَقْضِيَانِ)**.\n\nBagi **orang sakit kronis (muthbiq)** — boleh **tidak berniat dari malam**. Bila **tidak muthbiq** (kambuh kadang-kadang) dan saat memulai puasa sedang demam — **boleh tidak niat**. Selain itu — **wajib niat malam**. Bila demam kembali — **boleh berbuka**.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=fqarib-1033",
+     "saved": false
+    },
+    {
+     "key": "fqarib-1041",
+     "corpus": "fqarib",
+     "citation": "Zakat — Tabel Nishab Sapi",
+     "arabic": "فتح القريب المجيب في شرح ألفاظ التقريب = القول المختار في شرح غاية الاختصار وعشرين وزيادة عشر بعد زيادة التسع وجملة ذلك مائة وأربعون يستقيم الحساب على أن في كل (أربعين بنت لبون، وفي كل خمسين حقة) ففي مائة وأربعين حقتان وبنت لبون وفي مائة وخمسين ثلاث حقاق وهكذا. • نصاب البقر {فصل} (وأول نصاب البقر ثلاثون، و) يجب (فيها) وفي بعض النسخ «وفيه» - أي النصاب (تبيع) ابن سنة ودخل في الثانية. سُمي بذلك لتبعية أمه في المرعى. ولو أخرج تبيعة أجزأت بطريق الأولى. (و) يجب (في أربعين مُسِنَّةٌ) لها سنتان ودخلت في الثالثة. سميت بذلك لتكامل أسنانها. ولو أخرج عن أربعين تبيعين أجزأه على الصحيح. (وعلى هذا أبَدًا فقِسْ). وفي مائة وعشرين ثلاث مسنات أو أربعة أتبعة.",
+     "translation": "## فَصْل — Fasal: Nishab Sapi (Baqar)\n\n**(أَوَّلُ نِصَابِ الْبَقَرِ ثَلَاثُونَ)** \"Awal nishab sapi **30 ekor**\".\n\n### Tabel Nishab Sapi\n\n| Jumlah | Wajib |\n|---|---|\n| **30 ekor** | **1 tabi' (anak jantan 1 tahun)** — dinamai \"tabi'\" karena masih ikut induk gembala. Bila keluarkan **tabi'ah (betina)** — boleh, lebih utama. |\n| **40 ekor** | **1 musinnah (betina 2 tahun)** — dinamai karena giginya sempurna. Bila keluarkan **2 tabi'** — sah menurut as-shahih. |\n| **70 ekor** | 1 musinnah + 1 tabi' |\n| **120 ekor** | **3 musinnat** atau **4 tabi'** |\n\n**(عَلَى هَذَا أَبَدًا فَقِسْ)** \"Demikian seterusnya kiaskan\".",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=fqarib-1041",
+     "saved": false
+    },
+    {
+     "key": "fqarib-1042",
+     "corpus": "fqarib",
+     "citation": "Shaum — I'tikaf di Masjid",
+     "arabic": "فتح القريب المجيب في شرح ألفاظ التقريب = القول المختار في شرح غاية الاختصار يكن مطبقا كما لو كان يحُمّ وقتا دون وقت، وكان وقت الشروع في الصوم محموما فله ترك النية، وإلا فعليه النية ليلا؛ فإن عادت الحُمَّى واحتاج للفطر أفطر. وسكت المصنف عن صوم التطوع، وهو مذكور في المطولات، ومنه صوم عرفة وعاشوراء وتاسوعا وأيام البيض وستة من شوال. • الاعتكاف {فصل} في أحكام الاعتكاف. وهو لغةً الإقامة على الشيء من خير أو شر، وشرعًا إقامة بمسجد بصفة مخصوصة. (والاعتكاف سنة مستحبة) في كل وقت، وهو في العشر الأواخر من رمضان أفضل منه في غيره لأجل طلب ليلة القدر. وهي عند الشافعي - رضي الله عنه - منحصرة في العشر الأخير من رمضان؛ فكل ليلة منه محتملة لها، لكن ليالي الوتر أرجاها، وأرجى ليالي الوتر ليلة الحادي أو الثالث والعشرين. (وله) أي للاعتكاف المذكور (شرطان): أحدهما (النية)، وينوي في الاعتكاف المنذور الفرضيةَ أو النذرَ، (و) الثاني (اللبث في المسجد). ولا يكفي في اللبث قدر الطمأنينة،",
+     "translation": "## فَصْل — Fasal: I'tikaf\n\nAl-Mushannif tidak menyebut **shaum tathawwu'** — disebut di mabsuthat: **shaum 'Arafah, 'Asyura, Tasu'a, ayyam al-bidh, 6 hari Syawwal**.\n\n### Definisi I'tikaf\n\nLughah: **menetap pada sesuatu** (kebaikan atau keburukan).\n\nSyara': **menetap di masjid dengan sifat khusus**.\n\n### Hukum I'tikaf\n\n**(الِاعْتِكَافُ سُنَّةٌ مُسْتَحَبَّةٌ)** \"Sunnah mustahabbah\" — di setiap waktu. **Sepuluh terakhir Ramadhan lebih utama** untuk mencari **Lailatul Qadar**.\n\n### Lailatul Qadar Menurut Asy-Syafi'i\n\nMenurut **asy-Syafi'i رضي الله عنه**: **terbatas pada 10 terakhir Ramadhan** — setiap malam mungkin. **Malam-malam ganjil lebih diharapkan**. **Paling diharapkan**: malam **ke-21 atau ke-23**.\n\n### Dua Syarat I'tikaf\n\n**(وَلَهُ شَرْطَانِ)**:\n\n#### Syarat 1: Niat\n\nDalam i'tikaf **nadzar** — wajib niat **fardhiyyah atau nadzar**.\n\n#### Syarat 2: Berdiam di Masjid (al-Lubts)\n\n**Tidak cukup seukuran thuma'ninah** — harus **lebih banyak hingga disebut 'ukuf** (berdiam).",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=fqarib-1042",
+     "saved": false
+    },
+    {
+     "key": "nashaih-1032",
+     "corpus": "nashaih",
+     "citation": "Nashaihul Ibad — Bab Tsuna'i, Maqalat ke-25 s/d ke-27",
+     "arabic": "(وَ) المقالة الخامسة والعشرون (قِيْلَ: المُقِرُّ بِالتَقْص يِرِ) أي بالعجز عن الطاعة (أبَدًا مَحْمُوْدٌ، وَالإِقْرَارُ بِالتَقْصِيْرِ عَلَامَةُ القَبُوْلِ) لأنه إشارة إلى عدم العجب والكبر.\n(وَ) المقالة السادسة والعشرون (قِيْلَ: كُفْرَانُ النِعْمَةِ لُؤْمٌ) أي عدم شكر النعمة دليل على دناءة النفس (وَصُحْبَةُ الأَحْمَقِ) وهي واضع الشيء فى غير محله مع العلم بقبحه (شُؤْمٌ) أي غير مبارك، كما روى الطبراني عن بشير أنه صلى الله عليه وسلم قال: \"اصْرِمِ الأَحْمَقَ\" بكسر الهمزة والراء أي اقطع ودّه، والمعنى لا تصاحبه لقبح حالته ولأن الطباع سرّاقة وقد يسرق طبعك منه. وروى الترمذي عن ابن عمر أنّ النبيَّ صلى الله عليه وسلم قال: \"خَصْلَتانِ مَنْ كانَتا فيهِ كَتَبَهُ الله شاكِراً صابِرًا، ومَنْ لَمْ تَكُونَا فِيهِ لَمْ يَكْتُبْهُ اللهُ شَاكِراً ولا صَابِرًا: مَنْ نَظَرَ في دِينِهِ إلى مَنْ هُوَ فَوْقَهُ فاقْتَدَى بِهِ ونَظَرَ في دُنْياهُ إلى مَنْ هُوَ دُونَهُ فَحَمِدَ اللهَ على ما فَضَّلَهُ بِهِ عَلَيْهِ كَتَبَهُ الله شاكِراً صابِرًا، ومَنْ نَظَرَ في دِينِهِ إلى مَنْ هُوَ دُونَهُ وَنَظَرَ في دُنْياهُ إلى مَنْ هُوَ فَوْقَهُ فَأسِفَ عَلى ما فاتَهُ لَمْ يَكْتُبْهُ الله شاكِراً ولا صابِرًا\" اهـ. هذا الحديث جامع لجميع أنواع الخير.\n(وَ) المقالة السابعة والعشرون (قال الشاعر:) من بحر الكامل المجزوّ: (يَا مَنْ بِدُنْيَاهُ اشْتَغَلْ ... قَدْ غَرَّهُ طُوْلُ الأَمَل أَوَ لَمْ يَزَلْ فِىْ غَفْلَةٍ ... حَتَّى دَنَا مِنْهُ الأَجَل المَوْتُ يَأتِيْ بَغْتَةً ... وَالقَبْرُ صُنْدُوقْ العَمَل إِصْبِرْ عَلى أَهْوَالِهَا ... لَا مَوْتَ إِلَّا بِالأَجَل)",
+     "translation": "### Maqalat ke-25 — Perkataan Hukama\n\n**(الْمُقِرُّ بِالتَّقْصِيرِ أَبَدًا مَحْمُودٌ، وَالْإِقْرَارُ بِالتَّقْصِيرِ عَلَامَةُ الْقَبُولِ)**\n\n\"Orang yang mengakui kekurangannya (dalam ketaatan) selamanya terpuji, dan pengakuan akan kekurangan adalah tanda diterimanya (amal).\"\n\n**Penjelasan:** Karena hal itu menunjukkan tidak adanya 'ujub (berbangga diri) dan kibr (sombong).\n\n### Maqalat ke-26 — Perkataan Hukama\n\n**(كُفْرَانُ النِّعْمَةِ لُؤْمٌ، وَصُحْبَةُ الْأَحْمَقِ شُؤْمٌ)**\n\n\"Mengingkari nikmat adalah kehinaan, dan berteman dengan orang dungu adalah tidak diberkahi.\"\n\n**Penjelasan:** Tidak bersyukur atas nikmat menunjukkan rendahnya jiwa. Orang dungu adalah yang menempatkan sesuatu bukan pada tempatnya padahal ia tahu keburukannya.\n\nDiriwayatkan ath-Thabarani dari Basyir bahwa Nabi ﷺ bersabda: \"اِصْرِمِ الْأَحْمَقَ\" — yakni \"Putuskanlah persahabatanmu dengan orang dungu.\" Maknanya: jangan engkau bersahabat dengannya karena buruknya keadaannya, dan karena tabiat itu pencuri — boleh jadi tabiatnya menular kepada tabiatmu.\n\nDan at-Tirmidzi meriwayatkan dari Ibn 'Umar bahwa Nabi ﷺ bersabda:\n\n«خَصْلَتَانِ مَنْ كَانَتَا فِيهِ كَتَبَهُ اللَّهُ شَاكِرًا صَابِرًا، وَمَنْ لَمْ تَكُونَا فِيهِ لَمْ يَكْتُبْهُ اللَّهُ شَاكِرًا وَلَا صَابِرًا: مَنْ نَظَرَ فِي دِينِهِ إِلَى مَنْ هُوَ فَوْقَهُ فَاقْتَدَى بِهِ وَنَظَرَ فِي دُنْيَاهُ إِلَى مَنْ هُوَ دُونَهُ فَحَمِدَ اللَّهَ عَلَى مَا فَضَّلَهُ بِهِ عَلَيْهِ كَتَبَهُ اللَّهُ شَاكِرًا صَابِرًا، وَمَنْ نَظَرَ فِي دِينِهِ إِلَى مَنْ هُوَ دُونَهُ وَنَظَرَ فِي دُنْيَاهُ إِلَى مَنْ هُوَ فَوْقَهُ فَأَسِفَ عَلَى مَا فَاتَهُ لَمْ يَكْتُبْهُ اللَّهُ شَاكِرًا وَلَا صَابِرًا»\n\n\"Dua perkara yang jika ada pada seseorang, Allah akan menulisnya sebagai orang yang bersyukur lagi sabar; dan jika keduanya tidak ada, Allah tidak akan menulisnya demikian. (Yaitu:) **Barangsiapa dalam agamanya melihat kepada orang yang lebih tinggi darinya lalu meneladaninya, dan dalam dunianya melihat kepada orang yang lebih rendah darinya lalu memuji Allah atas keutamaan yang Allah berikan kepadanya — Allah menulisnya sebagai orang yang bersyukur dan sabar. Dan barangsiapa dalam agamanya melihat kepada orang yang lebih rendah darinya, dan dalam dunianya melihat kepada orang yang lebih tinggi darinya lalu menyesali apa yang luput darinya — Allah tidak akan menulisnya sebagai orang yang bersyukur dan tidak pula sabar.**\"\n\nHadis ini mencakup semua jenis kebaikan.\n\n### Maqalat ke-27 — Sya'ir dari Bahr al-Kamil al-Majzu'\n\n**يَا مَنْ بِدُنْيَاهُ اشْتَغَلْ ۞ قَدْ غَرَّهُ طُولُ الْأَمَلْ**\n\nWahai orang yang sibuk dengan dunianya ۞ angan-angan panjang telah memperdayanya\n\n**أَوَلَمْ يَزَلْ فِي غَفْلَةٍ ۞ حَتَّى دَنَا مِنْهُ الْأَجَلْ**\n\nMasihkah ia dalam kelalaian ۞ hingga ajalnya semakin dekat?\n\n**الْمَوْتُ يَأْتِي بَغْتَةً ۞ وَالْقَبْرُ صُنْدُوقُ الْعَمَلْ**\n\nMaut datang tiba-tiba ۞ dan kubur adalah peti amal\n\n**اِصْبِرْ عَلَى أَهْوَالِهَا ۞ لَا مَوْتَ إِلَّا بِالْأَجَلْ**\n\nBersabarlah atas dahsyatnya ۞ tiada kematian kecuali pada waktu yang ditentukan",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=nashaih-1032",
+     "saved": false
+    },
+    {
+     "key": "nashaih-1039",
+     "corpus": "nashaih",
+     "citation": "Nashaihul Ibad — Bab Khumasi, bagian 2",
+     "arabic": "وعن سفيان الثوري أنه قال: اختار الفقراء خمسا واختار الأغنياء خمسا: اختار الفقراء راحة النفس، وفراغة القلب، وعبودية الرب، وخفة الحساب، والدرجة العليا، واختار الأغنياء تعب النفس، وشغل القلب، وعبودية الدنيا، وشدة الحساب، والدرجة السفلى.\nوعن عبد الله الأنطاكي (رحمه الله): خمسة هن من دواء القلب: مجالسة الصالحين، وقراءة القرآن، وخلاء البطن، وقيام الليل، والتضرع عند الصباح.\nوعن جمهور العلماء أن الفكرة على خمسة أوجه: فكرة فى آيات الله يتولد منها التوحيد واليقين، وفكرة فى آلاء الله يتولد منها المحبة، وفكرة فى وعد الله تعالى يتولد منها الرغبة، وفكرة فى وعيد الله يتولد منها الهيبة، وفكرة فى تقصير نفسه عن الطاعة مع إحسان الله إليه يتولد منها الحياء.\nوعن بعض الحكماء [قولهم]: بين يدي التقوى خمس عقبات من جاوزها نال التقوى، أولها: اختيار الشدة على النعمة، وثانيها: اختيار الجهد على الراحة، وثالثها: اختيار الذل على العز، ورابعها: اختيار السكوت على الفضول، وخامسها: اختيار الموت على الحياة.\nوعن النبي عليه السلام: النجوى يحصن الأسرار، الصدقة تحصن الأموال، والإخلاص يحصن الأعمال، والصدق يحصن الأقوال، …",
+     "translation": "### Sufyan ats-Tsauri — Lima Pilihan Fakir, Lima Pilihan Kaya\n\n\"Orang-orang fakir memilih lima, orang-orang kaya memilih lima:\n\n**Pilihan kaum fakir:** istirahat jiwa, kelapangan hati, ibadah kepada Rabb, ringannya hisab, derajat tinggi.\n\n**Pilihan kaum kaya:** kepenatan jiwa, kesibukan hati, perbudakan kepada dunia, beratnya hisab, derajat rendah.\"\n\n### 'Abdullah al-Antaki — Lima Obat Hati\n\n\"Lima obat hati: **majelis orang-orang saleh, membaca al-Qur'an, kosongnya perut, qiyamul lail, dan tadharru' (merendah) di waktu subuh**.\"\n\n### Para Ulama — Lima Aspek Tafakur\n\n\"Tafakur ada lima sisi:\n1. **Tafakur pada ayat-ayat (kauniyah) Allah** → lahir tauhid dan yakin.\n2. **Tafakur pada nikmat-nikmat Allah** → lahir mahabbah.\n3. **Tafakur pada janji Allah** → lahir raghbah (keinginan).\n4. **Tafakur pada ancaman Allah** → lahir haibah (rasa takut hormat).\n5. **Tafakur pada kekurangan diri dalam ketaatan padahal Allah berbuat ihsan padanya** → lahir haya' (malu).\"\n\n### Hukama — Lima Tanjakan menuju Takwa\n\n\"Di hadapan takwa ada lima tanjakan, siapa melewatinya mencapai takwa:\n1. **Memilih kesempitan di atas kenikmatan.**\n2. **Memilih kepayahan di atas kenyamanan.**\n3. **Memilih kehinaan di atas kemuliaan.**\n4. **Memilih diam di atas berlebih bicara.**\n5. **Memilih kematian di atas kehidupan (yang penuh maksiat).**\"\n\n### Sabda Nabi ﷺ — Lima Pelindung\n\n…",
+     "language": "id",
+     "grade": null,
+     "more": true,
+     "address": "/kitab?buka=nashaih-1039",
+     "saved": false
+    },
+    {
+     "key": "nashaih-1040",
+     "corpus": "nashaih",
+     "citation": "Nashaihul Ibad — Bab Tsuna'i, Maqalat ke-14 s/d ke-17",
+     "arabic": "(وَ) المقالة الرابعة عشرة (عَنْ بَعْضِ الحُكَمَاءِ) أي أطبّاء القلوب، وهم الأولياء (مَنْ تَوَهَّمَ أَنَّ لَهُ وَلِيًّا أَوْلَى مِنَ اللهِ قَلَّتْ مَعْرِفَتُهُ بِاللهِ) والمعنى من ظن أن له ناصرا أقرب من الله وأكثر نصرةً منه فإنه لم يعرف الله تعالى (وَمَنْ تَوَهَّمَ أَنَّ لَهُ عَدُوًّا أَعْدَى مِنْ نَفْسِهِ قَلَّتْ مَعْرِفَتُهُ بِنَفْسِهِ) أي ومن ظن أن له عدوّا أقوى من نفسه الأمارة واللوّامة فإنه لم يعرف نفسه.\n(وَ) المقالة الخامسة عشرة (عَنْ أَبِى بَكْرٍ الصِّدِّيْقِ رضي الله عنه فِىْ قَوْلِهِ تَعَاَلى: \"ظَهَرَ الْفَسَادُ فِي الْبَرِّ وَالْبَحْرِ\" [الروم: ٤١] قال) أي أبو بكر فى تفسير ذلك (\"البَرّ هُوَ اللِسَانُ، وَالبَحْرُ هُوَ القَلْبُ؛ فَإِذَا فَسَدَ اللِّسَانُ) بالسبّ مثلا (بَكَتْ عَلَيْهِ النُفُوْسُ،) أي الأشخاص من بنى آدم (وَإِذَا فَسَدَ القَلْبُ) بالرياء مثلا (بَكَتْ عَلَيْهِ الَملَائِكَةُ\".) قيل: الحكمة فى أن اللسان واحد تنبيه للعبد فى أنه لا ينبغى أن يتكلم إلّا فيما يهمّه وفى خيرٍ. وقيل: لأنّ اللسان الذاكر بكل لغات كان ذكره للمذكور الواحد وهو الله تعالى، وكذلك القلب بخلاف نحو …",
+     "translation": "### Maqalat ke-14 — Sebagian Hukama (Dokter Hati, yakni Para Wali)\n\n**(مَنْ تَوَهَّمَ أَنَّ لَهُ وَلِيًّا أَوْلَى مِنَ اللَّهِ قَلَّتْ مَعْرِفَتُهُ بِاللَّهِ، وَمَنْ تَوَهَّمَ أَنَّ لَهُ عَدُوًّا أَعْدَى مِنْ نَفْسِهِ قَلَّتْ مَعْرِفَتُهُ بِنَفْسِهِ)**\n\n\"Barangsiapa menyangka bahwa ia mempunyai penolong yang lebih utama daripada Allah, maka sedikit pengenalannya kepada Allah. Dan barangsiapa menyangka bahwa ia mempunyai musuh yang lebih besar dari dirinya sendiri, maka sedikit pengenalannya pada dirinya sendiri.\"\n\n**Penjelasan:** Siapa yang menyangka ada penolong yang lebih dekat dan lebih kuat dari Allah, ia belum mengenal Allah. Dan siapa yang menyangka ada musuh yang lebih kuat dari nafsunya yang **ammarah** (selalu menyuruh kepada kejahatan) dan **lawwamah** (yang menyesali), ia belum mengenal dirinya.\n\n### Maqalat ke-15 — Sayyiduna Abu Bakr ash-Shiddiq رضي الله عنه\n\nTentang firman Allah Ta'ala: **\"Telah tampak kerusakan di darat dan di laut\"** (QS. ar-Rum: 41), Abu Bakr berkata:\n\n**(الْبَرُّ هُوَ اللِّسَانُ، وَالْبَحْرُ هُوَ الْقَلْبُ، فَإِذَا فَسَدَ اللِّسَانُ بَكَتْ عَلَيْهِ النُّفُوسُ، وَإِذَا فَسَدَ الْقَلْبُ بَكَتْ عَلَيْهِ الْمَلَائِكَةُ)**\n\n\"**Darat** itu adalah lisan, dan **laut** itu adalah hati. Jika lisan rusak (misalnya dengan mengumpat), maka manusia akan menangisinya. Dan jika hati rusak (misalnya dengan riya), maka para malaikat akan menangisinya.\"\n\n…",
+     "language": "id",
+     "grade": null,
+     "more": true,
+     "address": "/kitab?buka=nashaih-1040",
+     "saved": false
+    },
+    {
+     "key": "bn-1010",
+     "corpus": "bn",
+     "citation": "Al-Bidayah wan-Nihayah",
+     "chapter": "فصل في شجاعته صلى الله عليه وسلم",
+     "arabic": "> [فَصْلٌ فِي شَجَاعَتِهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ] ذَكَرْتُ فِي \" التَّفْسِيرِ \" عَنْ بَعْضِ السَّلَفِ أَنَّهُ اسْتَنْبَطَ مِنْ قَوْلِهِ تَعَالَى: {فَقَاتِلْ فِي سَبِيلِ اللَّهِ لَا تُكَلَّفُ إِلَّا نَفْسَكَ وَحَرِّضِ الْمُؤْمِنِينَ} [النساء: 84] . أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ كَانَ مَأْمُورًا أَنْ لَا يَفِرَّ مِنَ الْمُشْرِكِينَ إِذَا وَاجَهُوهُ، وَلَوْ كَانَ وَحْدَهُ، مِنْ قَوْلِهِ: {لَا تُكَلَّفُ إِلَّا نَفْسَكَ} [النساء: 84] وَقَدْ كَانَ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مِنْ أَشْجَعِ النَّاسِ وَأَصْبَرِ النَّاسِ وَأَجْلِدِهِمْ، مَا فَرَّ قَطُّ مِنْ مَصَافَّ وَلَوْ تَوَلَّى عَنْهُ أَصْحَابُهُ. قَالَ بَعْضُ الصَّحَابَةِ: كُنَّا إِذَا اشْتَدَّ الْحَرْبُ وَحَمِيَ الْبَأْسُ نَتَّقِي بِرَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ. فَفِي يَوْمِ بَدْرٍ رَمَى أَلْفَ مُشْرِكٍ بِقَبْضَةٍ مِنْ حَصْبَاءَ، فَنَالَتْهُمْ أَجْمَعِينَ حِينَ قَالَ: ( «شَاهَتِ الْوُجُوهُ» وَكَذَلِكَ يَوْمَ حُنَيْنٍ كَمَا تَقَدَّمَ، وَفَرَّ أَكْثَرُ أَصْحَابِهِ فِي ثَانِي الْحَالِ يَوْمَ أُحُدٍ وَهُوَ ثَابِتٌ فِي مُقَامِهِ لَمْ يَبْرَحْ مِنْهُ، وَلَمْ يَبْقَ مَعَهُ إِلَّا اثْنَا عَشَرَ، قُتِلَ مِنْهُمْ سَبْعَةٌ، وَبَقِيَ الْخَمْسَةُ، وَفِي هَذَا الْوَقْتِ قُتِلَ أُبَيُّ بْنُ خَلَفٍ، لَعَنَهُ اللَّهُ، فَعَجَّلَهُ اللَّهُ إِلَى النَّارِ، وَيَوْمَ حُنَيْنٍ وَلَّى النَّاسُ كُلُّهُمْ، وَكَانُوا يَوْمَئِذٍ اثَّنَيْ عَشَرَ أَلْفًا، وَثَبَتَ هُوَ فِي نَحْوٍ مِنْ مِائَةٍ مِنْ أَصْحَابِهِ وَهُوَ رَاكِبٌ يَوْمَئِذٍ بَغْلَتَهُ، وَهُوَ يَرْكُضُ بِهَا إِلَى نَحْوِ الْعَدُوِّ، وَهُوَ يُنَوِّهُ بِاسْمِهِ الْكَرِيمِ وَيُعْلِنُ بِذَلِكَ",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=bn-1010",
+     "saved": false
+    },
+    {
+     "key": "bn-1035",
+     "corpus": "bn",
+     "citation": "Al-Bidayah wan-Nihayah",
+     "chapter": "فصل شدة حرصه عليه السلام على أخذ ما يوحى إليه عن الله عز وجل",
+     "arabic": "> [فَصْلُ شِدَّةِ حِرْصِهِ عَلَيْهِ السَّلَامُ عَلَى أَخْذِ مَا يُوحَى إِلَيْهِ عَنِ اللَّهِ عَزَّ وَجَلَّ] فَصْلٌ قَالَ اللَّهُ تَعَالَى: {لَا تُحَرِّكْ بِهِ لِسَانَكَ لِتَعْجَلَ بِهِ إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ فَإِذَا قَرَأْنَاهُ فَاتَّبِعْ قُرْآنَهُ ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُ} [القيامة: 16] [طه: 114] . وَكَانَ هَذَا فِي الِابْتِدَاءِ ; كَانَ عَلَيْهِ السَّلَامُ مِنْ شِدَّةِ حِرْصِهِ عَلَى أَخْذِهِ مِنَ الْمَلَكِ مَا يُوحَى إِلَيْهِ عَنِ اللَّهِ عَزَّ وَجَلَّ لَيُسَاوِقُهُ فِي التِّلَاوَةِ، فَأَمَرَهُ اللَّهُ تَعَالَى أَنْ يُنْصِتَ لِذَلِكَ حَتَّى يَفْرُغَ مِنَ الْوَحْيِ، وَتَكَفَّلَ لَهُ أَنْ يَجْمَعَهُ فِي صَدْرِهِ، وَأَنْ يُيَسِّرَ عَلَيْهِ تِلَاوَتَهُ، وَتَبْلِيغَهُ، وَأَنْ يُبَيِّنَهُ لَهُ، وَيُفَسِّرَهُ، وَيُوَضِّحَهُ، وَيُوقِفَهُ عَلَى الْمُرَادِ مِنْهُ ; وَلِهَذَا قَالَ: {وَلَا تَعْجَلْ بِالْقُرْآنِ مِنْ قَبْلِ أَنْ يُقْضَى إِلَيْكَ وَحْيُهُ وَقُلْ رَبِّ زِدْنِي عِلْمًا} [طه: 114] ، وَقَالَ: {لَا تُحَرِّكْ بِهِ لِسَانَكَ لِتَعْجَلَ بِهِ إِنَّ عَلَيْنَا جَمْعَهُ} [القيامة: 16] أَيْ فِي صَدْرِكَ {وَقُرْآنَهُ} [القيامة: 17] أَيْ وَأَنْ تَقْرَأَهُ {فَإِذَا قَرَأْنَاهُ} [القيامة: 18] أَيْ تَلَاهُ عَلَيْكَ الْمَلَكُ {فَاتَّبِعْ قُرْآنَهُ} [القيامة: 18] أَيْ فَاسْتَمِعْ لَهُ وَتَدَبَّرْهُ {ثُمَّ إِنَّ عَلَيْنَا بَيَانَهُ} [القيامة: 19] وَهُوَ نَظِيرُ قَوْلِهِ {وَقُلْ رَبِّ زِدْنِي عِلْمًا} [طه: 114] وَفِي \" الصَّحِيحَيْنِ \" مِنْ حَدِيثِ مُوسَى بْنِ أَبِي عَائِشَةَ عَنْ سَعِيدِ بْنِ",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=bn-1035",
+     "saved": false
+    },
+    {
+     "key": "bidayat-1034",
+     "corpus": "bidayat",
+     "citation": "Pertama: Dusta / Kedua: Mengingkari Janji / Ketiga: Ghibah",
+     "arabic": "الأول الكذب\nفاحفظ منه لسانك في الجد والهزل، ولا تعود لسانك الكذب هزلا فيتداعى إلى الجد، والكذب من أمهات الكبائر، ثم إنك إذا عرفت بذلك سقطت عدالتك والثقة بقولك، وتزدريك الأعين وتحتقرك.\nوإذا أردت أن تعرف قبح الكذب من نفسك، فانظر إلى كذب غيرك، وعلى نفرة نفسك عنه، واستحقارك لصاحبه واستقباحك له.\nوكذلك فافعل في جميع عيوب نفسك؛ فإنك لا ترى قبح عيوبك من نفسك، بل من غيرك، فما استقبحته من غيرك يستقبحه غيرك منك لا محلاة؛ فلا ترض لنفسك ذلك.\nالثاني الخلف في الوعد\nفإياك أن تعد بشيء ولا تفي به، بل ينبغي أن يكون إحسانك إلى الناس فعلا بلا قول، فإن اضطررت إلى الوعد، فإياك أن تخلف إلا لعجز أو ضرورة؛ فإن ذلك من امارات النفاثق وخبائث الاخلاق، قال النبي صلى الله عليه وسلم: (ثلاث من كن فيه فهو منافق وإن صام وصلى: من إذا حدث كذب، وإذا وعد أخلف، وإذا أؤتمن خان) .\nالثالث الغيبة\nفاحفظ لسانك عنها، والغيبة أشد من ثلاثين زنية في الاسلام. كذلك ورد في الخبر.\nومعنى الغيبة: أن تذكر إنسانا بما يكرهه لو سمعه، فأنت مغتاب ظالم وإن كنت صادقا.\nوإياك وغيبة القراء المرائين، وهو أن تفهم المقصود من غير تصريح فتقول: أصلحه الله …",
+     "translation": "## الأول الكذب — Pertama: Dusta\n\nJagalah lisanmu dari dusta, baik dalam keadaan serius maupun bergurau. Janganlah engkau biasakan lisanmu berdusta dalam gurauan, sebab ia akan menyeretmu kepada dusta yang sungguh-sungguh. Dusta termasuk **induk dari dosa-dosa besar** (ummahat al-kaba'ir). Apabila engkau dikenal sebagai pendusta, gugurlah 'adalah-mu (kredibilitasmu) dan hilanglah kepercayaan orang terhadap perkataanmu, mata-mata pun memandangmu rendah dan menghinakanmu.\n\nJika engkau ingin mengetahui betapa buruknya dusta pada dirimu sendiri, perhatikanlah dusta orang lain — bagaimana hatimu lari menjauhinya, bagaimana engkau merendahkan pelakunya dan menganggap perbuatannya keji. Lakukanlah demikian pada seluruh aib dirimu; sebab engkau memang tidak melihat keburukan aibmu dari dirimu sendiri, melainkan dari orang lain. Apa pun yang engkau anggap buruk pada orang lain, pastilah orang lain pun menganggap buruk hal itu padamu — tidak diragukan lagi. Maka janganlah engkau rela diri sendiri berada dalam keadaan demikian.\n\n### الثاني الخلف في الوعد — Kedua: Mengingkari Janji\n\n…",
+     "language": "id",
+     "grade": null,
+     "more": true,
+     "address": "/kitab?buka=bidayat-1034",
+     "saved": false
+    },
+    {
+     "key": "bidayat-1043",
+     "corpus": "bidayat",
+     "citation": "Bagian Pertama: Tentang Ketaatan-ketaatan — Pendahuluan (Tauthi'ah)",
+     "arabic": "القسم الأول في الطاعات\nتوطئة\nاعلم أن أوامر الله تعالى فرائض ونوافل؛ فالفرض رأس المال، وهو أصل التجارة وبه تحصل النجاة، والنفل هو الربح وبه الفوز بالدرجات، قال صلى الله عليه وسلم: (يقول الله تبارك وتعالى: (ما تقرب إلي المتقربون بمثل أداء ما افترضت عليهم، ولا يزال العبد يتقرب إلى بالنوافل حتى أحبه، فإذا أحببته كنت سمعه الذي يسمع به، وبصره الذي يبصر به، ولسانه الذي ينطق به، ويده التي يبطش بها، ورجله التي يمشي بها) .\nولن تصل أيها الطالب إلى القيام بأوامر الله تعالى إلا بمراقبة قلبك وجوارحك في لحظاتك وأنفاسك، حين تصبح إلى حين تمسى. فاعلم أن الله تعالى مطلع على ضميرك، ومشرف على ظاهرك وباطنك، ومحيط بجميع لحظاتك، وخطراتك، وخطواتك، وسائر سكناتك وحركاتك؛ وأنك في مخالطتك وخلواتك متردد بين يديه؛ فلا يسكن في الملك والملكوت ساكن، ولا يتحرك متحرك، إلا وجبار السموات والأرض مطلع عليه، يعلم خائنة الأعين وما تخفي الصدور، ويعلم السر وأخفى؛ فتأدب أيها المسكين ظاهرا وباطنا بين يدي الله تعالى تأدب العبد الذليل المذنب في حضرة الملك الجبار القهار، واجتهد ألا يراك مولاك حيث نهاك، ولا يفقدك حيث أمرك.\nولن تقدر …",
+     "translation": "## القسم الأول في الطاعات — Bagian Pertama: Tentang Ketaatan\n\n### توطئة — Mukadimah\n\nKetahuilah — semoga Allah membimbingmu — bahwa perintah-perintah Allah Ta'ala terbagi menjadi **fara'idh** (yang fardhu/wajib) dan **nawafil** (yang sunnah). Maka **al-fardh** itu ibarat **modal pokok** (ra'su al-mal), ialah dasar perniagaan, dan dengannya tercapai keselamatan. Sedangkan **an-nafl** itu ibarat **laba/keuntungan** (ar-ribh), dan dengannya diraihlah kemenangan berupa derajat-derajat (yang tinggi di sisi Allah).\n\nNabi ﷺ bersabda — meriwayatkan firman Tuhannya:\n\n«يَقُولُ اللَّهُ تَبَارَكَ وَتَعَالَى: مَا تَقَرَّبَ إِلَيَّ الْمُتَقَرِّبُونَ بِمِثْلِ أَدَاءِ مَا افْتَرَضْتُ عَلَيْهِمْ، وَلَا يَزَالُ الْعَبْدُ يَتَقَرَّبُ إِلَيَّ بِالنَّوَافِلِ حَتَّى أُحِبَّهُ، فَإِذَا أَحْبَبْتُهُ كُنْتُ سَمْعَهُ الَّذِي يَسْمَعُ بِهِ، وَبَصَرَهُ الَّذِي يُبْصِرُ بِهِ، وَلِسَانَهُ الَّذِي يَنْطِقُ بِهِ، وَيَدَهُ الَّتِي يَبْطِشُ بِهَا، وَرِجْلَهُ الَّتِي يَمْشِي بِهَا»\n\n…",
+     "language": "id",
+     "grade": null,
+     "more": true,
+     "address": "/kitab?buka=bidayat-1043",
+     "saved": false
+    },
+    {
+     "key": "bidayat-1044",
+     "corpus": "bidayat",
+     "citation": "Bidayatul Hidayah — Adab Puasa",
+     "arabic": "آداب الصيام\nلا ينبغي أن تقتصر على صوم رمضان فتترك التجارة بالنوافل، وكسب الدرجات العالية في الفراديس؛ فتتحسر إذ نظرت إلى منازل الصائمين، كما تنظر إلى الكواكب الدرية، وهم في أعلى عليين.\nوالأيام الفاضلة التي شهدت الأخبار بشرفها وفضلها، وبجزالة الثواب في صيامها: يوم عرفة لغير الحاج، ويوم عاشوراء، والعشر الاول من ذي الحجة، والعشر الأول من المحرم، ورجب وشعبان، وصوم الأشهر الحرم من الفضائل، وهي ذو القعدة وذو الحجة والمحرم ورجب، واحد فرد وثلاثة سرد، وهذه في السنة. وأما في الشهر فأول الشهر وأوسطه وآخره، والأيام البيض وهي الثالث عشر والرابع عشر والخامس عشر، وأما في الاسبوع فيوم الاثنين والخميس والجمعة؛ فتكفر ذنوب الاسبوع بصوم الاثنين والخميس والجمعة، وتكفر ذنوب الشهر باليوم الأول واليوم الأوسط واليوم الآخر والأيام البيض، وتكفر ذنوب السنة بصيام هذه الأيام والاشهر المذكورة.\nولا تظن إذا صمت أن الصوم هو ترك الطعام والشراب والوقاع فقط، فقد قال صلى الله عليه وسلم: (كم من صائم ليس له من صيامه إلا الجوع والعطش) ، بل تمام الصوم بكف الجوارح كلها عما يكرهه الله تعالى، بل ينبغي أن تحفظ العين عن النظر إلى …",
+     "translation": "## آداب الصيام — Adab Puasa\n\nTidak sepatutnya engkau membatasi diri pada puasa Ramadhan saja, lalu engkau meninggalkan **perdagangan dengan amalan-amalan sunnah** dan tidak meraih derajat-derajat yang tinggi di surga Firdaus. Sebab kelak engkau akan menyesal tatkala memandang kedudukan orang-orang yang berpuasa (sunnah), sebagaimana engkau memandang **bintang-bintang yang gemerlap** (*al-kawâkib ad-durriyyah*), sedangkan mereka berada di **'illiyyîn yang tertinggi**.\n\n### Hari-hari utama untuk berpuasa\n\nHari-hari mulia yang telah disaksikan oleh khabar-khabar (atsar/hadits) tentang kemuliaan dan keutamaannya, serta tentang besarnya pahala berpuasa padanya, adalah:\n\n- **Hari 'Arafah** bagi selain orang yang sedang berhaji.\n- **Hari 'Asyura**.\n- **Sepuluh hari pertama bulan Dzulhijjah**.\n- **Sepuluh hari pertama bulan Muharram**.\n- **Bulan Rajab** dan **Sya'ban**.\n\nTermasuk pula keutamaan adalah berpuasa pada **bulan-bulan haram** (*al-asyhur al-hurum*), yaitu: **Dzulqa'dah, Dzulhijjah, Muharram, dan Rajab** — satu berdiri sendiri (Rajab) dan tiga berurutan (Dzulqa'dah, Dzulhijjah, Muharram). Inilah keutamaan pada hitungan **tahun**.\n\nAdapun pada hitungan **bulan**, maka utama berpuasa pada:\n- **awal bulan**,\n- **pertengahan bulan**,\n- **akhir bulan**,\n- serta **ayyâm al-bîdh**, yaitu tanggal **13, 14, dan 15**.\n\n…",
+     "language": "id",
+     "grade": null,
+     "more": true,
+     "address": "/kitab?buka=bidayat-1044",
+     "saved": false
+    }
+   ],
+   "low": false,
+   "asked": "words",
+   "bulugh": false
+  },
+  "doa": {
+   "total": 194,
+   "topics": [
+    {
+     "slug": "perlindungan",
+     "name": "Doa Perlindungan",
+     "short": "Perlindungan",
+     "lead": "memohon perlindungan Allah dari keburukan",
+     "count": 65
+    },
+    {
+     "slug": "ampunan",
+     "name": "Doa Minta Ampunan",
+     "short": "Ampunan",
+     "lead": "memohon ampunan Allah atas dosa",
+     "count": 51
+    },
+    {
+     "slug": "tobat",
+     "name": "Doa Taubat",
+     "short": "Taubat",
+     "lead": "kembali kepada Allah setelah berbuat dosa",
+     "count": 40
+    },
+    {
+     "slug": "hidayah",
+     "name": "Doa Minta Hidayah",
+     "short": "Hidayah",
+     "lead": "memohon petunjuk dan keteguhan di jalan yang lurus",
+     "count": 20
+    },
+    {
+     "slug": "syukur",
+     "name": "Doa Syukur",
+     "short": "Syukur",
+     "lead": "mensyukuri nikmat yang Allah berikan",
+     "count": 19
+    },
+    {
+     "slug": "wafat-kubur",
+     "name": "Doa untuk Orang Meninggal",
+     "short": "Yang wafat",
+     "lead": "mendoakan yang telah wafat",
+     "count": 18
+    },
+    {
+     "slug": "waktu-sulit",
+     "name": "Doa Saat Susah",
+     "short": "Saat susah",
+     "lead": "memohon jalan keluar saat hidup terasa berat",
+     "count": 17
+    },
+    {
+     "slug": "rezeki",
+     "name": "Doa Minta Rezeki",
+     "short": "Rezeki",
+     "lead": "memohon rezeki yang halal dan berkah",
+     "count": 17
+    },
+    {
+     "slug": "fitnah",
+     "name": "Doa Terhindar dari Fitnah",
+     "short": "Fitnah",
+     "lead": "memohon dijauhkan dari fitnah dan ujian",
+     "count": 13
+    },
+    {
+     "slug": "sakit-syifa",
+     "name": "Doa untuk Orang Sakit",
+     "short": "Orang sakit",
+     "lead": "memohon kesembuhan bagi yang sakit",
+     "count": 12
+    },
+    {
+     "slug": "pagi-petang",
+     "name": "Dzikir Pagi dan Petang",
+     "short": "Pagi & petang",
+     "lead": "dibaca di pagi dan sore hari",
+     "count": 11
+    },
+    {
+     "slug": "sabar",
+     "name": "Doa Minta Kesabaran",
+     "short": "Sabar",
+     "lead": "memohon kesabaran dalam menghadapi ujian",
+     "count": 9
+    },
+    {
+     "slug": "safar",
+     "name": "Doa Safar dan Naik Kendaraan",
+     "short": "Bepergian",
+     "lead": "dibaca ketika bepergian",
+     "count": 9
+    },
+    {
+     "slug": "keluarga-anak",
+     "name": "Doa untuk Anak dan Keluarga",
+     "short": "Anak & keluarga",
+     "lead": "mendoakan keluarga dan keturunan",
+     "count": 6
+    },
+    {
+     "slug": "ilmu",
+     "name": "Doa Menuntut Ilmu",
+     "short": "Ilmu",
+     "lead": "memohon ilmu yang bermanfaat",
+     "count": 6
+    },
+    {
+     "slug": "hutang",
+     "name": "Doa Lunas Hutang",
+     "short": "Hutang",
+     "lead": "memohon dilunaskan dari beban hutang",
+     "count": 4
+    }
+   ]
+  },
+  "signedIn": false
+ }
+}

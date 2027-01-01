@@ -1,3 +1,4 @@
+import { BrandMark } from "./decor";
 import type { FlyerLayoutComponent } from "./types";
 
 /** QR + URL badge — a white card with the article-page QR code on top
@@ -163,15 +164,7 @@ export const PosterQuestion: FlyerLayoutComponent = ({
           />
           {/* Brand chip floating on the photo */}
           <div className="absolute left-[60px] top-[50px]">
-            <div
-              className="inline-flex items-center rounded-full px-5 py-2.5 text-[20px] font-extrabold tracking-tight shadow-xl backdrop-blur"
-              style={{
-                background: "rgba(255,255,255,0.94)",
-                color: palette.accentDeep,
-              }}
-            >
-              {brand}
-            </div>
+            <BrandMark logo={assets.logo} brand={brand} color={palette.accentDeep} />
           </div>
           <div
             className="absolute right-[60px] top-[58px] text-[18px] font-bold"
@@ -287,12 +280,7 @@ export const PosterQuestion: FlyerLayoutComponent = ({
 
         <div className="relative z-10 flex h-full flex-col justify-between px-[100px] py-[80px]">
           <div className="flex items-center justify-between">
-            <div
-              className="text-[24px] font-extrabold tracking-tight"
-              style={{ color: palette.accentDeep }}
-            >
-              {brand}
-            </div>
+            <BrandMark logo={assets.logo} brand={brand} color={palette.accentDeep} />
             <div
               className="text-[18px] font-bold opacity-80"
               style={{ color: palette.accentDeep }}
@@ -362,9 +350,7 @@ export const PosterQuestion: FlyerLayoutComponent = ({
 
         <div className="relative z-10 flex h-full flex-col justify-between px-[80px] py-[80px] text-white">
           <div className="flex items-start justify-between">
-            <div className="text-[24px] font-extrabold tracking-tight drop-shadow-md">
-              {brand}
-            </div>
+            <BrandMark logo={assets.logo} brand={brand} color={palette.accentDeep} />
             <div className="text-[18px] font-bold opacity-90 drop-shadow-md">
               {dateLabel}
             </div>
@@ -457,12 +443,7 @@ export const PosterQuestion: FlyerLayoutComponent = ({
 
       <div className="relative z-10 flex h-full flex-col justify-between px-[80px] py-[70px]">
         <div className="flex items-start justify-between">
-          <div
-            className="text-[22px] font-extrabold tracking-tight"
-            style={{ color: palette.accentDeep }}
-          >
-            {brand}
-          </div>
+          <BrandMark logo={assets.logo} brand={brand} color={palette.accentDeep} />
           <div
             className="text-[18px] font-bold opacity-80"
             style={{ color: palette.accentDeep }}

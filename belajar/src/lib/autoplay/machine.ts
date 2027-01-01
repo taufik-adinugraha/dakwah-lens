@@ -23,15 +23,15 @@
  *    settle pause; without audio, after captionMs(part, pace) per caption
  *    part. "Tunggu saya" (pace "tunggu") holds every narration caption and
  *    the end of every step until `next` (the "Lanjut" button).
- *  - A WORD IS RECITED ONCE, when its part of the lesson opens ("w${n}:recite";
- *    "Pelan": twice there, with a gap), and the lesson then explains it and
- *    goes straight on to the next word (operator 2026-10-13: "when transation
- *    from word X to X+1, i think we dont need to recite the X, just directly to
- *    X+1"; plan L24). The word is the narrator's recording of it (the
- *    sequence's wordVoices; operator 2026-10-14), and its step ends with that
- *    recording and the pause after it when the narrator's voice explains the
- *    word next (wordVoiced); only where that line is caption-only does its
- *    caption keep a reading time (timing.ts: what the word waits for). EXCEPT
+ *  - A WORD IS RECITED ONCE, when the lesson says what it means ("w${n}:recite",
+ *    all the words one after another before any grammar, owner 2026-12-30;
+ *    "Pelan": twice there, with a gap): the word, a pause, then its line ("Itu
+ *    kata kedua, yaitu …, yang artinya …"), which is the caption from the start,
+ *    so nothing waits for a caption of the word's own. When the lesson later
+ *    takes each word apart it is not recited again (operator 2026-10-13: "when
+ *    transation from word X to X+1, i think we dont need to recite the X, just
+ *    directly to X+1"; plan L24). The word is the narrator's recording of it
+ *    (the sequence's wordVoices; operator 2026-10-14). EXCEPT
  *    THE AYAH'S LAST WORD: the last line of its composition says the
  *    recitation stops on it and what is not heard there, and no next word
  *    follows — so it is heard once more right after that line (its step
@@ -222,8 +222,8 @@ export type Action =
   /** A silent pause: EXERCISE_DONE_HOLD_MS, or `ms`. */
   | { t: "hold"; ms?: number; part?: GuidePart }
   /** Word `word` (its recording), or (null) the whole ayah (the imam). `hold`: it lasts at least the reading time
-   *  of the caption shown with it — only where no voice follows to say what that caption says
-   *  (a caption-only lesson; never in "Tunggu saya", which waits for Lanjut instead). */
+   *  of the caption shown with it — the imam's ayah in a caption-only lesson (never in "Tunggu
+   *  saya", which waits for Lanjut instead). */
   | { t: "recite"; word: number | null; show: CaptionRef | null; hold: boolean; resume: boolean; part?: GuidePart }
   /** Shows a caption without saying it (a control's prompt met again). */
   | { t: "show"; ref: CueRef; part: GuidePart }
@@ -367,18 +367,6 @@ function cueOf(seq: AutoplaySequence, step: AutoplayStep, ref: CueRef): Cue {
 
 const audible = (s: AutoplayState, cue: Cue) => cue.audio.length > 0 && !s.noAudio.includes(cue.line);
 
-/**
- * Does the narrator's VOICE explain word `word` right after the word is heard — is the word's own
- * line (its "explain" step's) narration audio that has not failed this visit? Then the word's
- * opening step need not wait for its caption to be read (planFor). Asked of that one line, not of
- * the sequence (`hasAudio` is true as soon as any line has a voice, the shared "Kita lanjutkan."
- * included): a lesson whose own lines are caption-only keeps its reading pace.
- */
-function wordVoiced(seq: AutoplaySequence, s: AutoplayState, word: number): boolean {
-  const line = seq.steps.find((x) => x.kind === "explain" && x.word === word)?.cues[0];
-  return line !== undefined && audible(s, line);
-}
-
 const isOpen = (ex: ExerciseState | null): ex is ExerciseState => !!ex && ex.closed === null;
 
 function narrate(s: AutoplayState, cue: Cue, seg: number): AutoplayState {
@@ -421,9 +409,8 @@ function explainPlan(s: AutoplayState, step: AutoplayStep, seq: AutoplaySequence
 }
 
 function captionParts(seq: AutoplaySequence, step: AutoplayStep, ref: CaptionRef): { parts: string[]; line: string | null } {
-  // A step's own caption: its first line's (a step shown before any line plays), or — a word's
-  // opening step, which has no line — the imam's word ("Kata ke-1: bismi. Dengarkan imam
-  // membacanya.").
+  // A step's own caption: its first line's (a step shown before any line plays, and a word while
+  // it is heard: the line that says what it means comes next), or, with no line, the step's.
   if (ref === "step") {
     return step.cues.length ? { parts: step.cues[0].parts, line: null } : { parts: [step.caption], line: null };
   }
@@ -512,20 +499,20 @@ function planFor(seq: AutoplaySequence, s: AutoplayState, step: AutoplayStep): A
     return plan;
   }
   if (step.recite?.target === "word") {
-    // A word's opening step, the one time the word is heard (plan L24): the narrator's recording
-    // of it. Its caption names the word the card shows; it is held for its reading time only
-    // where the word's explanation has no voice — there the caption is all the learner has.
+    // The word, then the line that says what it means, already the caption while the word is heard
+    // (plan L24: the one time it is heard; owner 2026-12-30: its meaning right after it).
     // Or the composition of the ayah's last word: its lines, then the word once more — the last
     // line (what is not heard where the recitation stops) stays the caption, so nothing waits.
     const word = step.recite.word;
-    const opening = step.kind === "recite_word";
-    const show: CaptionRef | null = opening ? "step" : null;
-    step.cues.forEach((_, i) => say(i));
-    plan.push({ t: "recite", word, show, hold: opening && !wordVoiced(seq, s, word), resume: false });
+    const first = step.kind === "recite_word";
+    const show: CaptionRef | null = first ? "step" : null;
+    if (!first) step.cues.forEach((_, i) => say(i));
+    plan.push({ t: "recite", word, show, hold: false, resume: false });
     if (s.pace === "pelan") {
       plan.push({ t: "gap" }, { t: "recite", word, show, hold: false, resume: false });
     }
     plan.push({ t: "settle", after: "recite" });
+    if (first) step.cues.forEach((_, i) => say(i));
     return plan;
   }
   if (step.recite?.target === "ayah") {
@@ -1373,8 +1360,8 @@ function clipOf(seq: AutoplaySequence, step: AutoplayStep, a: Action): ExampleCl
  * The recordings the example player will play next along the lesson's own path (for warm.ts
  * clipsToWarm): a word's or an example's, in play order, each once — the rest of the current step,
  * then the step the lesson moves on to by itself, with the plan it gets on entry. So the word that
- * OPENS the next step ("w${n}:recite" plays it at once) is known while the narrator still speaks
- * this step's lines. Never past the last step; a recording playing now is listed too (the
+ * OPENS the next step ("w${n}:recite" plays it at once) is known while the narrator still says what
+ * this one means. Never past the last step; a recording playing now is listed too (the
  * player itself refuses to warm while one plays).
  */
 export function clipsAhead(seq: AutoplaySequence, s: AutoplayState): ExampleClip[] {

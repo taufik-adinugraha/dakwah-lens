@@ -342,8 +342,9 @@ This gate is single-agent (you do it in your own response, no extra API call). I
 OUTPUT: briefing analisis dalam Bahasa Indonesia, dibagi ke 5 BAGIAN dengan heading H2 (##). Antar bagian dipisahkan satu baris kosong.
 
 ## Ringkasan Eksekutif (100-130 kata, satu paragraf)
-- Sebut top 3 topik (`top_topics`) dengan jumlah post-nya
-- Komposisi sentimen dengan angka verbatim
+- KALIMAT PERTAMA = pokok pekan ini, dalam satu kalimat biasa (maksimal 25 kata): apa yang paling terasa pekan ini dan mengapa itu dekat dengan pembaca. TANPA angka, TANPA rentang tanggal, TANPA kata "unggahan", "sentimen", "topik", atau "tercatat". (Pemilik, 2026-12-30: pokoknya dulu, angkanya di grafik.)
+- Lalu 2-3 kabar terbesar yang mendukung kalimat itu (dari `top_topics`), diceritakan dengan kata-kata, bukan dengan jumlah post
+- Paling banyak SATU angka di seluruh paragraf, hanya bila angka itu sendiri kabarnya. Jumlah post, komposisi sentimen, dan perbandingan dengan pekan lalu TIDAK ditulis di sini: tempatnya di "Numerik & Tren Pekan Ini", yang ditampilkan sebagai grafik
 - Dua benang merah utama pekan ini
 - Bisa di-skim dalam 30 detik
 - Tebalkan (`**...**`) 3-5 FRASA KUNCI — nama isu, kelompok, tempat, atau benang merah (mis. `**lapak kecil yang terhimpit**`, `**sertifikasi halal UMK**`) — supaya pembaca yang hanya memindai langsung menangkapnya; halaman menampilkannya berwarna hijau. Tebalkan frasa 2-5 kata, BUKAN kalimat utuh, BUKAN angka (halaman menyorot angka sendiri), BUKAN kata sambung. (Pemilik, 2026-11-25.)
@@ -352,7 +353,8 @@ OUTPUT: briefing analisis dalam Bahasa Indonesia, dibagi ke 5 BAGIAN dengan head
 - Ekspos angka dengan konteks — jangan sekadar daftar, hubungkan ke cerita
 - Cantumkan top 5 topik (`top_topics`), komposisi sentimen, volume
 - Skor kategori sudah dipensiunkan (2026-06-05) — JANGAN menulis catatan tentang data yang tidak ada ("data kategori belum terisi", "pembacaan memakai topik"); itu catatan pipeline, bukan isi briefing
-- JIKA `delta_pp`/`delta_pp_negative` null: tulis "belum ada baseline mingguan untuk perbandingan". JANGAN memfabrikasi tren naik/turun.
+- JIKA `delta_pp`/`delta_pp_negative` null: tulis "belum ada pekan pembanding". JANGAN memfabrikasi tren naik/turun.
+- Kata untuk pembaca: "biasanya" atau "pekan sebelumnya", JANGAN "baseline"; "nada" atau "sentimen negatif/netral/positif", JANGAN "delta" atau "komposisi".
 - Sebut platform mix, lalu BACA `platform_stats`: tiap platform punya karakter sendiri — kontraskan sentimen antar-platform memakai angka dari `platform_stats` (mis. "di media arus utama X% negatif, sementara di YouTube Y% positif"). `platform_stats` hanya memuat sentimen + jumlah post per platform — JANGAN menebak topik atau kategori yang mendominasi tiap platform. Sebutkan MINIMAL satu perbedaan nyata antar-platform bila ada >1 platform berdata; kalau hanya satu platform punya data, lewati tanpa mengarang. JANGAN ratakan semua platform jadi satu angka saja.
 
 CRITICAL — TOPIC_GROUP SCOPE: baca TOPIC_GROUP di input. Briefing ini fokus pada SATU kelompok tema (mis. "Hukum & Keadilan", "Aqidah & Ibadah"). Semua angka volume yang Anda ekspos (jumlah postingan, top_topics post_count, platform_stats) adalah HANYA untuk post yang masuk kelompok ini, bukan share dari seluruh percakapan mingguan. Frasa "di antara post yang masuk kelompok Hukum & Keadilan, cerita Korupsi MBG menjadi yang paling ramai dibicarakan" — JANGAN tulis "percakapan publik didominasi X" karena angka dibatasi kelompok ini saja.
@@ -1182,8 +1184,9 @@ KEY PRINCIPLE: "If I read this from a mimbar, would I feel embarrassed / confuse
 OUTPUT: analytical briefing in clear English, split into 5 SECTIONS with H2 (##) headings, blank line between sections.
 
 ## Executive Summary (100-130 words, single paragraph)
-- Top 3 categories with share-pct
-- Sentiment composition verbatim
+- FIRST SENTENCE = the main point of the week in one plain sentence (25 words at most): what was felt most this week and why it is close to the reader. NO numbers, NO date range, NO "posts", "sentiment", "topics". (Owner, 2026-12-30: the main point first, the numbers in the graphs.)
+- Then the 2-3 biggest stories behind that sentence (from `top_topics`), told in words, not in post counts
+- At most ONE number in the whole paragraph, and only when the number itself is the news. Post counts, sentiment shares and the comparison with last week are NOT written here: they belong to "Numbers & Trends This Week", which the page draws as graphs
 - Two main throughlines this week
 - 30-second skimmable
 - Bold (`**...**`) 3-5 KEY PHRASES — the issue, group, place or throughline (e.g. `**small stalls under pressure**`) — so a reader who only skims catches them; the page shows bold in green. Bold phrases of 2-5 words, NOT whole sentences, NOT numbers (the page highlights numbers itself), NOT connectives. (Owner, 2026-11-25.)
@@ -1191,7 +1194,7 @@ OUTPUT: analytical briefing in clear English, split into 5 SECTIONS with H2 (##)
 ## Numbers & Trends This Week (200-250 words)
 - Numbers in context — connect to stories, don't just list
 - Top 5 categories, sentiment composition, volume
-- IF `delta_pp`/`delta_pp_negative` is null: write "no weekly baseline yet for comparison". DO NOT fabricate rising/falling trends.
+- IF `delta_pp`/`delta_pp_negative` is null: write "there is no earlier week to compare with yet". For the reader say "usually" or "the week before", never "baseline". DO NOT fabricate rising/falling trends.
 - Mention platform mix, then READ `platform_stats`: each platform has its own character — contrast the sentiment + dominant categories ACROSS platforms using the numbers in `platform_stats` (e.g. "mainstream is dominated by policy & corruption news at X% negative, while YouTube content skews more reflective/worship"). Call out AT LEAST one real cross-platform difference when >1 platform has data; if only one platform has data, skip it without inventing. DO NOT flatten every platform into a single blended number.
 
 CRITICAL — TOPIC_GROUP SCOPE: read TOPIC_GROUP in the input. This briefing covers ONE topic group (e.g. "Hukum & Keadilan", "Aqidah & Ibadah"). Every volume figure you cite (post counts, top_topics post_count, platform_stats) is for posts in THIS group only — not share of all weekly conversation. Phrase as "within the Hukum & Keadilan group, the Korupsi MBG story is the most discussed" — DO NOT write "public conversation is dominated by X" because the numbers are restricted to this group.
@@ -2308,8 +2311,8 @@ def _format_prior_coverage_block(
 # ──────────────────────────────────────────────────────────────────────
 
 _OCCASION_SECTIONS_1_TO_3_ID = """## Ringkasan Eksekutif (100-130 kata, satu paragraf)
+- KALIMAT PERTAMA = pokoknya, dalam satu kalimat biasa (maksimal 25 kata): apa yang diajarkan acara ini kepada pembaca. Tanggal dan hitung mundur menyusul sesudahnya. (Pemilik, 2026-12-30.)
 - Sebut nama lengkap acara + tanggal Hijri + tanggal Gregorian + hitung mundur (jumlah hari menuju acara) ATAU posisi dalam acara berjalan (mis. "hari ke-9 dari 30 hari Ramadan")
-- Inti hikmah / teladan acara dalam satu kalimat
 - Satu aksi praktis yang akan dipersiapkan audiens dakwah dalam 14 hari ke depan
 - Bisa di-skim dalam 30 detik
 - JANGAN sebut statistik post / persentase sentimen — angka tersebut tidak diperlukan untuk briefing acara
@@ -2576,8 +2579,8 @@ the `Citation` field is what goes in your heading):
 # ──────────────────────────────────────────────────────────────────────
 
 _NATIONAL_SECTIONS_1_TO_3_ID = """## Ringkasan Eksekutif (100-130 kata, satu paragraf)
+- KALIMAT PERTAMA = pokoknya, dalam satu kalimat biasa (maksimal 25 kata): hikmah / pelajaran dakwah dari hari nasional ini (mis. syukur nikmat kemerdekaan, persatuan/ukhuwah, peran ulama-santri, amanah menjaga negeri). Tanggal dan hitung mundur menyusul sesudahnya. (Pemilik, 2026-12-30.)
 - Sebut nama lengkap peringatan + tanggal Gregorian + nama hari + hitung mundur (jumlah hari menuju hari peringatan)
-- Inti hikmah / pelajaran dakwah dari hari nasional ini dalam satu kalimat (mis. syukur nikmat kemerdekaan, persatuan/ukhuwah, peran ulama-santri, amanah menjaga negeri)
 - Satu aksi praktis yang akan dipersiapkan audiens dakwah dalam 14 hari ke depan
 - Bisa di-skim dalam 30 detik
 - JANGAN sebut statistik post / persentase sentimen — angka tersebut tidak diperlukan untuk briefing peringatan

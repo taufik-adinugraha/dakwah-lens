@@ -28,12 +28,12 @@ export function SourceList({ sources }: { sources: SourceRef[] }) {
               <MixedText text={d.name} />
             </span>
             {d.edition ? (
-              <span className="text-xs text-ink-soft">
+              <span className="text-sm text-ink-soft">
                 <MixedText text={d.edition} />
               </span>
             ) : null}
             {d.detail ? (
-              <span className="text-xs text-ink-soft">
+              <span className="text-sm text-ink-soft">
                 <MixedText text={d.detail} />
               </span>
             ) : null}

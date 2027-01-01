@@ -1,0 +1,106 @@
+{
+  "page": "radar",
+  "path": "/radar",
+  "props": {
+    "platforms": [],
+    "paused": [
+      "tiktok",
+      "x",
+      "instagram",
+      "facebook"
+    ],
+    "total": 0,
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "unlabelled": 0,
+    "topics": [],
+    "days": [],
+    "themes": [
+      {
+        "name": "Hukum & Keadilan",
+        "slug": "hukum-keadilan",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Lingkungan & Bencana",
+        "slug": "lingkungan-bencana",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Pemerintahan & Kebijakan",
+        "slug": "pemerintahan-kebijakan",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Ekonomi & Bisnis",
+        "slug": "ekonomi-bisnis",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Konflik & Geopolitik",
+        "slug": "konflik-geopolitik",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Kesehatan & Kehidupan",
+        "slug": "kesehatan-kehidupan",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Aqidah & Ibadah",
+        "slug": "aqidah-ibadah",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Pekerja & Pertanian Rakyat",
+        "slug": "pekerja-pertanian-rakyat",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Pendidikan & SDM",
+        "slug": "pendidikan-sdm",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Sosial & Keluarga",
+        "slug": "sosial-keluarga",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Toleransi & Lintas-Iman",
+        "slug": "toleransi-lintas-iman",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Inspirasi & Kisah Pribadi",
+        "slug": "inspirasi-kisah-pribadi",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Teknologi & AI",
+        "slug": "teknologi-ai",
+        "counts": [],
+        "briefed": false
+      },
+      {
+        "name": "Patologi Sosial Digital",
+        "slug": "patologi-sosial-digital",
+        "counts": [],
+        "briefed": false
+      }
+    ],
+    "outside": 0
+  }
+}

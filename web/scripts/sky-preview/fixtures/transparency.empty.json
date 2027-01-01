@@ -1,0 +1,11 @@
+{
+  "page": "transparency",
+  "path": "/transparency",
+  "props": {
+    "books": {
+      "months": [],
+      "donations": []
+    },
+    "donationsOpen": false
+  }
+}

@@ -71,13 +71,13 @@ export function HarakatChart({
   });
   return (
     <ClipPlayerProvider prefetch={prefetch}>
-      <ul className="grid gap-3 sm:grid-cols-2">
+      <ul className="grid gap-x-10 sm:grid-cols-2">
         {signs.map((s, i) => {
           const w = words[s.loc] ?? s.word;
           const clip = w?.ar ? wordVoice(w.ar) : null;
           const waqfId = hasWaqfNote(clip, w?.ar) ? clipNoteId(`sign-${i + 1}`, s.loc) : undefined;
           return (
-            <li key={i} className="flex flex-wrap items-start gap-x-4 gap-y-3 rounded-2xl border-[1.5px] border-teal-line bg-white p-4">
+            <li key={i} className="flex flex-wrap items-start gap-x-4 gap-y-3 border-b border-hairline py-5">
               <MarkCircle mark={s.mark} />
               <div className="min-w-[min(10rem,100%)] flex-1">
                 <p className="text-lg font-semibold text-ink">
@@ -140,7 +140,7 @@ export function HarakatChart({
           );
         })}
       </ul>
-      <p className="mt-3 text-xs text-ink-soft">
+      <p className="mt-3 text-sm text-ink-soft">
         <MixedText text={labels.credit} />
       </p>
     </ClipPlayerProvider>

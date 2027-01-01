@@ -43,23 +43,28 @@ describe("wordProgress", () => {
   it.each(["", "no json", "[]", "null", "3", '{"passed":null}', '{"passed":"0-1"}'])("reads %j as no progress", (raw) => {
     expect(wordProgress(raw)).toMatchObject({ words: 0, started: false });
   });
+
+  it("counts a batch read past its first card as begun", () => {
+    const read = (cards: number[]) => wordProgress(JSON.stringify({ passed: {}, missed: {}, seen: { "0-1": cards } })).started;
+    expect([read([0]), read([0, 1]), read([1, 0])]).toEqual([false, true, false]);
+  });
 });
 
 describe("lessonProgress", () => {
   const read = (...ids: string[]) => lessonProgress(JSON.stringify(Object.fromEntries(ids.map((id) => [id, { score: 1, at: 1 }]))), "al-fatihah", FATIHAH_EXERCISES);
 
   it("does not call an ayah finished after one of its exercises", () => {
-    expect(read("al-fatihah/2/kind")).toEqual({ ayahs: [], done: 1, total: 22 });
+    expect(read("al-fatihah/2/kind")).toEqual({ ayahs: [], begun: [2], done: 1, total: 22 });
   });
 
   it("marks an ayah once all its exercises are finished", () => {
-    expect(read("al-fatihah/1/tap", "al-fatihah/1/kind", "al-fatihah/3/tap")).toEqual({ ayahs: [1], done: 3, total: 22 });
-    expect(read(...FATIHAH_EXERCISES.flatMap((keys, i) => keys.map((k) => `al-fatihah/${i + 1}/${k}`)))).toEqual({ ayahs: [1, 2, 3, 4, 5, 6, 7], done: 22, total: 22 });
+    expect(read("al-fatihah/1/tap", "al-fatihah/1/kind", "al-fatihah/3/tap")).toEqual({ ayahs: [1], begun: [3], done: 3, total: 22 });
+    expect(read(...FATIHAH_EXERCISES.flatMap((keys, i) => keys.map((k) => `al-fatihah/${i + 1}/${k}`)))).toEqual({ ayahs: [1, 2, 3, 4, 5, 6, 7], begun: [], done: 22, total: 22 });
   });
 
   it("leaves out what the lessons do not have: an exercise that is gone, another surah, an ayah too many", () => {
-    expect(read("al-fatihah/2/wazn", "al-ikhlas/2/tap", "al-fatihah/9/tap", "al-fatihah/2")).toEqual({ ayahs: [], done: 0, total: 22 });
-    expect(lessonProgress("{", "al-fatihah", FATIHAH_EXERCISES)).toEqual({ ayahs: [], done: 0, total: 22 });
+    expect(read("al-fatihah/2/wazn", "al-ikhlas/2/tap", "al-fatihah/9/tap", "al-fatihah/2")).toEqual({ ayahs: [], begun: [], done: 0, total: 22 });
+    expect(lessonProgress("{", "al-fatihah", FATIHAH_EXERCISES)).toEqual({ ayahs: [], begun: [], done: 0, total: 22 });
   });
 });
 

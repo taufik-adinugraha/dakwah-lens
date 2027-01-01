@@ -31,7 +31,7 @@ export function AyahTranslation({ line, reference, source }: { line: AyahLine; r
           ))}
         </ul>
       ) : null}
-      <figcaption className="mt-2 text-xs text-ink-soft">
+      <figcaption className="mt-2 text-sm text-ink-soft">
         <MixedText text={`${reference}. ${source}`} />
       </figcaption>
     </figure>

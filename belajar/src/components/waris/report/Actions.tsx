@@ -31,24 +31,6 @@ export function hitungHref(token: string | undefined): string {
   return token ? `${warisHref.hitung()}#${fragmentFor(token)}` : warisHref.hitung();
 }
 
-export function ReportActions({ printAllowed, token }: { printAllowed: boolean; token?: string }) {
-  const t = useTranslations("Report.ui");
-  return (
-    <div className="mt-8 flex flex-wrap gap-3" data-print="hide">
-      {printAllowed ? (
-        <button type="button" className="btn-primary w-full sm:w-auto" onClick={() => window.print()}>
-          <Printer className="h-5 w-5" aria-hidden />
-          {t("cetak")}
-        </button>
-      ) : null}
-      <Link prefetch={false} href={hitungHref(token)} className="btn-secondary w-full sm:w-auto">
-        <Pencil className="h-5 w-5" aria-hidden />
-        {t("ubah_jawaban")}
-      </Link>
-    </div>
-  );
-}
-
 async function copy(text: string): Promise<boolean> {
   try {
     if (!navigator.clipboard) return false;
@@ -59,35 +41,19 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
-export function ShareActions({
-  model,
-  answers,
-  amounts,
-  lookup,
-}: {
+interface ShareProps {
   model: ReportModel;
   answers: Answers;
   amounts: Amounts | undefined;
   lookup: (key: ReportMsgKey) => string;
-}) {
+}
+
+/** Copy the link or the text: one behaviour for the buttons beside "Print" and those at the end of the report. */
+function useCopy({ model, answers, amounts, lookup }: ShareProps, includeRupiah: boolean) {
   const t = useTranslations("Report.ui");
-  const [withRupiah, setWithRupiah] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [manual, setManual] = useState<string | null>(null);
   const [link, setLink] = useState<string | null>(null);
-  const [confirmHapus, setConfirmHapus] = useState(false);
-  const hapusRef = useRef<HTMLButtonElement>(null);
-  const batalRef = useRef<HTMLButtonElement>(null);
-  const openHapus = () => {
-    flushSync(() => setConfirmHapus(true));
-    batalRef.current?.focus();
-  };
-  const closeHapus = () => {
-    flushSync(() => setConfirmHapus(false));
-    hapusRef.current?.focus();
-  };
-  const rupiahAvailable = !!amounts && !!model.ringkasan?.rupiahShown;
-  const includeRupiah = rupiahAvailable && withRupiah;
 
   const makeLink = (): string => {
     const token = shareToken({ v: 1, answers, at: null }, amounts, { sertakanRupiah: includeRupiah });
@@ -121,14 +87,109 @@ export function ShareActions({
     }
   };
 
+  return { status, manual, onLink, onText };
+}
+
+type Copying = ReturnType<typeof useCopy>;
+
+function CopyButtons({ c }: { c: Copying }) {
+  const t = useTranslations("Report.ui");
   return (
-    <section aria-labelledby="bagikan-judul" className="mt-12 rounded-2xl border border-hairline bg-white p-5 sm:p-6" data-print="hide">
+    <>
+      <button type="button" className="btn-secondary w-full sm:w-auto" onClick={c.onLink}>
+        <Link2 className="h-5 w-5" aria-hidden />
+        {t("salin_tautan")}
+      </button>
+      <button type="button" className="btn-secondary w-full sm:w-auto" onClick={c.onText}>
+        <ClipboardCopy className="h-5 w-5" aria-hidden />
+        {t("salin_teks")}
+      </button>
+    </>
+  );
+}
+
+/** The text to select by hand, when the browser refused the copy. */
+function ManualCopy({ c }: { c: Copying }) {
+  const t = useTranslations("Report.ui");
+  if (!c.manual) return null;
+  return (
+    <textarea
+      readOnly
+      value={c.manual}
+      rows={6}
+      aria-label={t("salin_manual")}
+      onFocus={(e) => e.currentTarget.select()}
+      className="mt-2 w-full rounded-xl border-[1.5px] border-border-ui bg-white p-3 text-base text-ink"
+    />
+  );
+}
+
+/**
+ * The row under the table: print, copy, "Ubah jawaban". Who can read what was copied is said the moment something is
+ * copied; rupiah never goes along from here (that is the tick box of ShareActions).
+ */
+export function ReportActions({ token, ...share }: ShareProps & { token?: string }) {
+  const t = useTranslations("Report.ui");
+  const c = useCopy(share, false);
+  return (
+    <>
+      {share.model.printAllowed ? (
+        <button type="button" className="btn-primary w-full sm:w-auto" onClick={() => window.print()}>
+          <Printer className="h-5 w-5" aria-hidden />
+          {t("cetak")}
+        </button>
+      ) : null}
+      {share.model.shareAllowed ? <CopyButtons c={c} /> : null}
+      <Link prefetch={false} href={hitungHref(token)} className="btn-secondary w-full sm:w-auto">
+        <Pencil className="h-5 w-5" aria-hidden />
+        {t("ubah_jawaban")}
+      </Link>
+      <div className="basis-full empty:hidden" role="status" aria-live="polite">
+        {c.status ? (
+          <p className="max-w-prose text-pretty text-base text-ink">
+            <span className="font-medium">{c.status}</span> {t("bagikan_peringatan")}
+          </p>
+        ) : null}
+      </div>
+      {c.manual ? (
+        <div className="basis-full">
+          <ManualCopy c={c} />
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+export function ShareActions({ model, answers, amounts, lookup }: ShareProps) {
+  const t = useTranslations("Report.ui");
+  const [withRupiah, setWithRupiah] = useState(false);
+  const [confirmHapus, setConfirmHapus] = useState(false);
+  const hapusRef = useRef<HTMLButtonElement>(null);
+  const batalRef = useRef<HTMLButtonElement>(null);
+  const openHapus = () => {
+    flushSync(() => setConfirmHapus(true));
+    batalRef.current?.focus();
+  };
+  const closeHapus = () => {
+    flushSync(() => setConfirmHapus(false));
+    hapusRef.current?.focus();
+  };
+  const rupiahAvailable = !!amounts && !!model.ringkasan?.rupiahShown;
+  const includeRupiah = rupiahAvailable && withRupiah;
+
+  const c = useCopy({ model, answers, amounts, lookup }, includeRupiah);
+
+  return (
+    <section aria-labelledby="bagikan-judul" className="mt-12 rounded-2xl white-card p-5 sm:p-6" data-print="hide">
       <h2 id="bagikan-judul" className="font-display text-2xl font-medium text-ink">
         {t("bagikan_judul")}
       </h2>
       {model.shareAllowed ? (
         <>
-          <p className="mt-2 text-pretty text-base text-ink-muted">{t("bagikan_peringatan")}</p>
+          <p className="mt-2 text-pretty text-base text-ink-muted">
+            {t("bagikan_peringatan")}
+            {rupiahAvailable ? ` ${t("bagikan_rupiah")}` : ""}
+          </p>
           {rupiahAvailable ? (
             <label className="mt-4 flex min-h-12 cursor-pointer items-center gap-3 text-base text-ink">
               <input type="checkbox" className="wr-check" checked={withRupiah} onChange={(e) => setWithRupiah(e.target.checked)} />
@@ -136,28 +197,12 @@ export function ShareActions({
             </label>
           ) : null}
           <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" className="btn-secondary w-full sm:w-auto" onClick={onLink}>
-              <Link2 className="h-5 w-5" aria-hidden />
-              {t("salin_tautan")}
-            </button>
-            <button type="button" className="btn-secondary w-full sm:w-auto" onClick={onText}>
-              <ClipboardCopy className="h-5 w-5" aria-hidden />
-              {t("salin_teks")}
-            </button>
+            <CopyButtons c={c} />
           </div>
           <p className="mt-3 min-h-7 text-base font-medium text-ink" role="status" aria-live="polite">
-            {status ?? ""}
+            {c.status ?? ""}
           </p>
-          {manual ? (
-            <textarea
-              readOnly
-              value={manual}
-              rows={6}
-              aria-label={t("salin_manual")}
-              onFocus={(e) => e.currentTarget.select()}
-              className="mt-2 w-full rounded-xl border-[1.5px] border-border-ui bg-white p-3 text-base text-ink"
-            />
-          ) : null}
+          <ManualCopy c={c} />
         </>
       ) : null}
 

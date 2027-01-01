@@ -17,6 +17,7 @@
 import { PLATFORM_SLUGS } from "@/data/drilldowns";
 import {
   getPlatformInsights,
+  getThemeBriefings,
   getTopEngagedPosts,
   type InsightsFilters,
   type TopEngagedPost,
@@ -25,13 +26,10 @@ import {
   getRisingVideos,
   getThemeGroupReachDelta,
   getTopIssues,
-  getTopicDistribution7d,
-  getTopicsByPlatform7d,
-  groupsOf,
-  platformsOf,
+  readRegionWeek,
+  readTopicWeek,
   readWeek,
-  sentimentByPlatformOf,
-  sentimentOf,
+  type RegionWeekRow,
   type RisingVideo,
   type ThemeGroupReach,
 } from "@/lib/dashboard-metrics";
@@ -47,26 +45,21 @@ export const RADAR_TTL_MS = 15 * 60 * 1000;
  *  7-day views keep the cache's 24 h default. */
 const maxStale = (platform: string) => (isPausedPlatform(platform) ? 3 * 24 * 3_600_000 : undefined);
 
-/** Every number on /radar comes from the same week: `week` holds the counts per
- *  platform, sentiment and theme, the other three the topics of those posts. */
+/**
+ * Every number on /radar comes from the same week: `week` holds the counts per platform, sentiment
+ * and theme, `topics` what is said about each topic, `days` how the topics rose and fell. The page
+ * adds up what it shows (src/sky/pages/radar/data.ts).
+ */
 async function loadOverview() {
-  const [week, topIssues, topicDist, topicsByPlatform] = await Promise.all([
+  const [week, topics, days, { edition }] = await Promise.all([
     readWeek(),
     // High cap, not "no limit" — the SQL HAVING count >= 2 already does the
     // real curation; this just protects against a pathological ingest spike.
     getTopIssues(100),
-    getTopicDistribution7d(10),
-    getTopicsByPlatform7d(5),
+    readTopicWeek(),
+    getThemeBriefings(),
   ]);
-  return {
-    platformDist: platformsOf(week),
-    sentimentDist: sentimentOf(week),
-    sentimentByPlatform: sentimentByPlatformOf(week),
-    groups: groupsOf(week),
-    topIssues,
-    topicDist,
-    topicsByPlatform,
-  };
+  return { week, topics, days, briefed: [...edition.keys()] };
 }
 
 export type RadarOverview = Awaited<ReturnType<typeof loadOverview>>;
@@ -94,6 +87,8 @@ export type PlatformExtras = {
   risingVideos: RisingVideo[];
   topEngaged: TopEngagedPost[];
   themeGroupReach: ThemeGroupReach[];
+  /** Only for the news: the week per region, for the map. */
+  regions: RegionWeekRow[];
 };
 
 /** The secondary panels, which do not depend on scope or region. Which ones a
@@ -107,12 +102,13 @@ async function loadExtras(platform: string): Promise<PlatformExtras> {
   const hasEngagement = platform === "x" || platform === "instagram" || platform === "youtube";
   const showBucketReach =
     platform === "youtube" || platform === "x" || platform === "instagram" || platform === "mainstream";
-  const [risingVideos, topEngaged, themeGroupReach] = await Promise.all([
+  const [risingVideos, topEngaged, themeGroupReach, regions] = await Promise.all([
     isYouTube ? getRisingVideos(10) : Promise.resolve([] as RisingVideo[]),
     hasEngagement ? getTopEngagedPosts(platform, 10) : Promise.resolve([] as TopEngagedPost[]),
     showBucketReach ? getThemeGroupReachDelta(platform) : Promise.resolve([] as ThemeGroupReach[]),
+    platform === "mainstream" ? readRegionWeek() : Promise.resolve([] as RegionWeekRow[]),
   ]);
-  return { risingVideos, topEngaged, themeGroupReach };
+  return { risingVideos, topEngaged, themeGroupReach, regions };
 }
 
 export function getCachedPlatformExtras(platform: string): Promise<PlatformExtras> {

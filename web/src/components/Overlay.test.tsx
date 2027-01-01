@@ -30,9 +30,4 @@ describe("windows that open over a page", () => {
     });
     expect(inside).toEqual([]);
   });
-
-  it("have a button that says it closes, not that it opens", () => {
-    const grid = readFileSync(join(SRC, "app/[locale]/flyers/FlyerGrid.tsx"), "utf8");
-    expect(grid).toContain("closeLabel={labels.close}");
-  });
 });

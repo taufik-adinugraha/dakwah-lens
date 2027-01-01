@@ -1,0 +1,14 @@
+{
+  "page": "search",
+  "path": "/cari",
+  "props": {
+    "query": "sabar",
+    "only": null,
+    "answer": null,
+    "trouble": "busy",
+    "video": {
+      "youtubeId": "IdojE6VOaMk",
+      "shape": "vertical"
+    }
+  }
+}

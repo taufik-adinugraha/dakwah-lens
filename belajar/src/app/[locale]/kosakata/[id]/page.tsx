@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { PageHead, Sheet } from "@/components/frame/PageHead";
 import { JsonLd } from "@/components/JsonLd";
 import { MixedText } from "@/components/library/MixedText";
 import { SharafPanel, sharafTokens } from "@/components/library/SharafPanel";
@@ -11,7 +12,7 @@ import { Link } from "@/i18n/navigation";
 import { SURAHS } from "@/lib/content";
 import { publishedSurahs, visibleSurahs } from "@/lib/features";
 import { getLexeme, LIBRARY, parseLoc, rootFor, TERMS } from "@/lib/library";
-import { ayahHref, lexemeHref } from "@/lib/routes";
+import { ayahHref, kosakataHref, lexemeHref } from "@/lib/routes";
 import { lexemeIndexable } from "@/lib/indexing";
 import { lexemeTermLd } from "@/lib/jsonld";
 import { lexemeSurahsOf } from "@/lib/lexemes";
@@ -83,7 +84,7 @@ export default async function LexemePage({ params }: PageProps<"/[locale]/kosaka
   const tk = await getTranslations("Kosakata");
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <div className="[--kolom:44rem]">
       <JsonLd
         data={lexemeTermLd(locale, tk("title"), {
           id: lex.id,
@@ -92,36 +93,37 @@ export default async function LexemePage({ params }: PageProps<"/[locale]/kosaka
           meaning: shorten(lex.meaning, 300),
         })}
       />
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm font-semibold text-forest">{t("eyebrow")}</p>
-          <h1 className="mt-1 font-display text-3xl font-medium">{lex.translit}</h1>
-          <p className="mt-1 max-w-prose text-base text-ink-muted">
-            {/* The core meaning it opens with, in forest (operator 2026-10-11), and every gloss
-                quoted after it (operator 2026-10-13, plan L22: a meaning is always forest). */}
-            <Prose tokens={meaning} plain={lex.meaning} emphasis="lead" />
-          </p>
-        </div>
-        <div className="text-end">
-          {/* Its caption right under it: room for the marks (ar-clear, globals.css). */}
-          <p lang="ar" dir="rtl" className="arabic-inline ar-clear text-ar-xl text-ink">
-            {lex.lemma_ar}
-          </p>
-          {/* The headword is QAC's lemma form (e.g. the mudhari' for some
-              verbs), not always the madhi a textbook would list first. */}
-          <p className="mt-1 text-sm text-ink-soft">{t("lemma_caption")}</p>
-        </div>
-      </div>
+      <PageHead
+        up={{ href: kosakataHref(), label: t("eyebrow") }}
+        title={
+          <span className="flex flex-wrap items-center justify-between gap-x-6">
+            <span>{lex.translit}</span>
+            <span lang="ar" dir="rtl" className="arabic-inline ar-clear text-ar-xl">
+              {lex.lemma_ar}
+            </span>
+          </span>
+        }
+      >
+        {/* The headword is QAC's lemma form (e.g. the mudhari' for some
+            verbs), not always the madhi a textbook would list first. */}
+        <p className="text-right text-sm">{t("lemma_caption")}</p>
+        <p className="mt-2 max-w-prose text-lg">
+          {/* The core meaning it opens with, in green (operator 2026-10-11), and every gloss
+              quoted after it (operator 2026-10-13, plan L22: a meaning is always green). */}
+          <Prose tokens={meaning} plain={lex.meaning} emphasis="lead" />
+        </p>
+      </PageHead>
 
-      <dl className="mt-6 space-y-4 rounded-2xl border border-hairline bg-white p-5">
+      <Sheet>
+      <dl className="space-y-4">
         <div>
-          <dt className="text-sm font-semibold text-ink-muted">{t("pos")}</dt>
+          <dt className="text-sm text-ink-muted">{t("pos")}</dt>
           <dd className="text-base text-ink">
             <Prose tokens={pos} plain={lex.pos} />
           </dd>
         </div>
         <div>
-          <dt className="text-sm font-semibold text-ink-muted">{t("root")}</dt>
+          <dt className="text-sm text-ink-muted">{t("root")}</dt>
           {/* One line of text, not a wrapping flex row: the meaning follows
               the root and wraps under it, instead of its "(" dropping to a row
               of its own; the parentheses inside the text (line breaks,
@@ -152,9 +154,6 @@ export default async function LexemePage({ params }: PageProps<"/[locale]/kosaka
           </dt>
             <dd className="text-base text-ink">
               {t("occurrences_value", { count: lex.occurrences.count, ayat: lex.occurrences.ayat })}
-              <span className="mt-1 block text-sm text-ink-soft">
-                <MixedText text={lex.occurrences.method} />
-              </span>
             </dd>
           </div>
         )}
@@ -178,13 +177,13 @@ export default async function LexemePage({ params }: PageProps<"/[locale]/kosaka
           <h2 id="in-lessons" className="font-display text-2xl font-medium">
             {t("in_lessons")}
           </h2>
-          <ul className="mt-3 flex flex-col gap-2">
+          <ul className="mt-2 divide-y divide-hairline">
             {appearances.map(({ s, a, w }) => {
               const { word } = parseLoc(w.loc);
               const open = published.has(s.slug);
               const row = (
                 <>
-                  <span className={open ? "text-sm font-semibold text-forest" : "text-sm font-semibold text-ink-muted"}>
+                  <span className={open ? "link-text text-base" : "text-base text-ink-muted"}>
                     <MixedText text={t("loc_label", { surah: s.name_id, ayah: a.ayah, word })} />
                   </span>
                   <span lang="ar" dir="rtl" className="quran ar-clear text-ar-md text-ink">
@@ -200,12 +199,12 @@ export default async function LexemePage({ params }: PageProps<"/[locale]/kosaka
                   {open ? (
                     <Link
                       href={ayahHref(s.slug, a.ayah, w.loc)}
-                      className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-hairline bg-white px-4 py-2 transition-colors hover:border-forest"
+                      className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 py-2"
                     >
                       {row}
                     </Link>
                   ) : (
-                    <span className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">{row}</span>
+                    <span className="flex min-h-12 flex-wrap items-center gap-x-4 gap-y-1 py-2">{row}</span>
                   )}
                 </li>
               );
@@ -215,6 +214,7 @@ export default async function LexemePage({ params }: PageProps<"/[locale]/kosaka
       )}
 
       <SourcesDisclosure sources={lex.sources} label={tw("sources")} className="mt-8" />
+      </Sheet>
     </div>
   );
 }

@@ -1,0 +1,217 @@
+{
+ "page": "doa",
+ "path": "/doa",
+ "props": {
+  "topics": [
+   {
+    "slug": "ampunan",
+    "name": "Doa Minta Ampunan",
+    "parts": [
+     "Doa Minta ",
+     "Ampunan"
+    ],
+    "lead": "memohon ampunan Allah atas dosa",
+    "short": "Ampunan",
+    "glass": "#a3d9ff",
+    "ink": "#a3d9ff",
+    "count": 51
+   },
+   {
+    "slug": "perlindungan",
+    "name": "Doa Perlindungan",
+    "parts": [
+     "Doa ",
+     "Perlindungan"
+    ],
+    "lead": "memohon perlindungan Allah dari keburukan",
+    "short": "Perlindungan",
+    "glass": "#3363ff",
+    "ink": "#bccbff",
+    "count": 65
+   },
+   {
+    "slug": "tobat",
+    "name": "Doa Taubat",
+    "parts": [
+     "Doa ",
+     "Taubat"
+    ],
+    "lead": "kembali kepada Allah setelah berbuat dosa",
+    "short": "Taubat",
+    "glass": "#ab61ff",
+    "ink": "#ddc0ff",
+    "count": 40
+   },
+   {
+    "slug": "wafat-kubur",
+    "name": "Doa untuk Orang Meninggal",
+    "parts": [
+     "Doa untuk ",
+     "Orang Meninggal"
+    ],
+    "lead": "mendoakan yang telah wafat",
+    "short": "Yang wafat",
+    "glass": "#d1f3ff",
+    "ink": "#d1f3ff",
+    "count": 18
+   },
+   {
+    "slug": "waktu-sulit",
+    "name": "Doa Saat Susah",
+    "parts": [
+     "Doa ",
+     "Saat Susah"
+    ],
+    "lead": "memohon jalan keluar saat hidup terasa berat",
+    "short": "Saat susah",
+    "glass": "#6857ff",
+    "ink": "#ccc6ff",
+    "count": 17
+   },
+   {
+    "slug": "syukur",
+    "name": "Doa Syukur",
+    "parts": [
+     "Doa ",
+     "Syukur"
+    ],
+    "lead": "mensyukuri nikmat yang Allah berikan",
+    "short": "Syukur",
+    "glass": "#ffcc24",
+    "ink": "#ffdf77",
+    "count": 19
+   },
+   {
+    "slug": "rezeki",
+    "name": "Doa Minta Rezeki",
+    "parts": [
+     "Doa Minta ",
+     "Rezeki"
+    ],
+    "lead": "memohon rezeki yang halal dan berkah",
+    "short": "Rezeki",
+    "glass": "#47ff97",
+    "ink": "#8dffbe",
+    "count": 17
+   },
+   {
+    "slug": "hidayah",
+    "name": "Doa Minta Hidayah",
+    "parts": [
+     "Doa Minta ",
+     "Hidayah"
+    ],
+    "lead": "memohon petunjuk dan keteguhan di jalan yang lurus",
+    "short": "Hidayah",
+    "glass": "#faff73",
+    "ink": "#fcffa8",
+    "count": 20
+   },
+   {
+    "slug": "pagi-petang",
+    "name": "Dzikir Pagi dan Petang",
+    "parts": [
+     "Dzikir ",
+     "Pagi dan Petang"
+    ],
+    "lead": "dibaca di pagi dan sore hari",
+    "short": "Pagi & petang",
+    "glass": "#ff7729",
+    "ink": "#ffbe98",
+    "count": 11
+   },
+   {
+    "slug": "fitnah",
+    "name": "Doa Terhindar dari Fitnah",
+    "parts": [
+     "Doa Terhindar ",
+     "dari Fitnah"
+    ],
+    "lead": "memohon dijauhkan dari fitnah dan ujian",
+    "short": "Fitnah",
+    "glass": "#42ecff",
+    "ink": "#8af3ff",
+    "count": 13
+   },
+   {
+    "slug": "sabar",
+    "name": "Doa Minta Kesabaran",
+    "parts": [
+     "Doa Minta ",
+     "Kesabaran"
+    ],
+    "lead": "memohon kesabaran dalam menghadapi ujian",
+    "short": "Sabar",
+    "glass": "#4dffdb",
+    "ink": "#90ffe9",
+    "count": 9
+   },
+   {
+    "slug": "sakit-syifa",
+    "name": "Doa untuk Orang Sakit",
+    "parts": [
+     "Doa untuk ",
+     "Orang Sakit"
+    ],
+    "lead": "memohon kesembuhan bagi yang sakit",
+    "short": "Orang sakit",
+    "glass": "#ff66a3",
+    "ink": "#ffb9d5",
+    "count": 12
+   },
+   {
+    "slug": "safar",
+    "name": "Doa Safar dan Naik Kendaraan",
+    "parts": [
+     "Doa ",
+     "Safar dan Naik Kendaraan"
+    ],
+    "lead": "dibaca ketika bepergian",
+    "short": "Bepergian",
+    "glass": "#42b4ff",
+    "ink": "#93d4ff",
+    "count": 9
+   },
+   {
+    "slug": "keluarga-anak",
+    "name": "Doa untuk Anak dan Keluarga",
+    "parts": [
+     "Doa untuk ",
+     "Anak dan Keluarga"
+    ],
+    "lead": "mendoakan keluarga dan keturunan",
+    "short": "Anak & keluarga",
+    "glass": "#ff6d57",
+    "ink": "#ffbcb2",
+    "count": 6
+   },
+   {
+    "slug": "ilmu",
+    "name": "Doa Menuntut Ilmu",
+    "parts": [
+     "Doa Menuntut ",
+     "Ilmu"
+    ],
+    "lead": "memohon ilmu yang bermanfaat",
+    "short": "Ilmu",
+    "glass": "#b8ff4d",
+    "ink": "#d3ff90",
+    "count": 6
+   },
+   {
+    "slug": "hutang",
+    "name": "Doa Lunas Hutang",
+    "parts": [
+     "Doa ",
+     "Lunas Hutang"
+    ],
+    "lead": "memohon dilunaskan dari beban hutang",
+    "short": "Hutang",
+    "glass": "#ff70ff",
+    "ink": "#ffb2ff",
+    "count": 4
+   }
+  ],
+  "total": 194
+ }
+}

@@ -1,5 +1,5 @@
 import { isQuotableDaleel, pickDaleelTranslation } from "../content";
-import { Citation, DaleelSourceChip, QuoteGlyph } from "./decor";
+import { BrandMark, Citation, DaleelSourceChip, QuoteGlyph } from "./decor";
 import type { FlyerLayoutComponent } from "./types";
 
 /**
@@ -93,16 +93,7 @@ export const QuoteCard: FlyerLayoutComponent = ({
 
       {/* Top chrome: brand chip + date — pinned regardless of variant */}
       <div className="absolute left-[80px] right-[80px] top-[70px] z-20 flex items-center justify-between">
-        <div
-          className="inline-flex items-center rounded-full px-5 py-2 text-[18px] font-extrabold tracking-widest"
-          style={{
-            backgroundColor: "rgba(255,255,255,0.95)",
-            color: palette.accentDeep,
-            boxShadow: `0 4px 14px ${dark}88`,
-          }}
-        >
-          {brand}
-        </div>
+        <BrandMark logo={assets.logo} brand={brand} color={palette.accentDeep} />
       </div>
 
       <div

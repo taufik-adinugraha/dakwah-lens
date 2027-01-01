@@ -1,0 +1,1981 @@
+{
+ "page": "khutbah-kultum",
+ "path": "/khutbah-kultum",
+ "props": {
+  "scroll": "khutbah",
+  "week": {
+   "start": "2026-12-21",
+   "name": "21–27 Des",
+   "now": true
+  },
+  "pinned": false,
+  "scripts": {
+   "khutbah": [
+    {
+     "slug": "hukum-keadilan",
+     "theme": "hukum-keadilan",
+     "name": "Hukum & Keadilan",
+     "special": false,
+     "href": "/d/2026-12-24-hukum-keadilan/khutbah",
+     "title": "Mengembalikan Amanat kepada yang Berhak",
+     "steps": [
+      "Periksalah satu titipan",
+      "Bacalah sebelum menandatangani",
+      "Beri anak-anak kita waktu untuk bercerita"
+     ],
+     "lead": null,
+     "words": 3394,
+     "passages": []
+    },
+    {
+     "slug": "sosial-keluarga",
+     "theme": "sosial-keluarga",
+     "name": "Sosial & Keluarga",
+     "special": false,
+     "href": "/d/2026-12-24-sosial-keluarga/khutbah",
+     "title": "Rumah yang Berat, Dipikul Bersama",
+     "steps": [
+      "Perbaiki satu kebiasaan dalam bergaul dengan pasangan",
+      "Hubungi satu kerabat yang sudah lama tidak kita sapa",
+      "Perhatikan anak-anak di sekitar kita pada jam sekolah"
+     ],
+     "lead": null,
+     "words": 3754,
+     "passages": []
+    },
+    {
+     "slug": "ekonomi-bisnis",
+     "theme": "ekonomi-bisnis",
+     "name": "Ekonomi & Bisnis",
+     "special": false,
+     "href": "/d/2026-12-24-ekonomi-bisnis/khutbah",
+     "title": "Nafkah Menurut Kemampuan, Hati Tetap Lapang",
+     "steps": [
+      "Duduklah bersama keluarga malam ini dan susunlah belanja satu pekan menurut kemampuan…",
+      "Bagi kita yang lapang, pilihlah satu pengeluaran yang sebenarnya tidak kita perlukan…",
+      "Bukalah catatan utang"
+     ],
+     "lead": null,
+     "words": 3442,
+     "passages": []
+    },
+    {
+     "slug": "aqidah-ibadah",
+     "theme": "aqidah-ibadah",
+     "name": "Aqidah & Ibadah",
+     "special": false,
+     "href": "/d/2026-12-24-aqidah-ibadah/khutbah",
+     "title": "Masjid yang Menyambut, Iman yang Ditemani",
+     "steps": [
+      "Kenali satu wajah baru di masjid ini",
+      "Hafalkan doa yang diajarkan Rasulullah ﷺ kepada orang yang baru masuk Islam",
+      "Tambah satu langkah ke masjid"
+     ],
+     "lead": null,
+     "words": 3453,
+     "passages": []
+    },
+    {
+     "slug": "kesehatan-kehidupan",
+     "theme": "kesehatan-kehidupan",
+     "name": "Kesehatan & Kehidupan",
+     "special": false,
+     "href": "/d/2026-12-24-kesehatan-kehidupan/khutbah",
+     "title": "Melawan Penyakit, Memuliakan Orang yang Sakit",
+     "steps": [
+      "Periksa satu keluhan yang selama ini kita tunda",
+      "Bersihkan lisan kita dari cap",
+      "Jenguk satu orang"
+     ],
+     "lead": null,
+     "words": 3369,
+     "passages": []
+    }
+   ],
+   "kultum": [
+    {
+     "slug": "hukum-keadilan",
+     "theme": "hukum-keadilan",
+     "name": "Hukum & Keadilan",
+     "special": false,
+     "href": "/d/2026-12-24-hukum-keadilan/kultum",
+     "title": "Tetangga Tenang karena Kita Menahan Diri",
+     "steps": [],
+     "lead": "Di antara kabar pekan ini ada satu yang membuat kita refleks menoleh ke jendela rumah sendiri: seorang warga diduga merekam tetangganya di ruang yang paling pribadi. Perkaranya kita serahkan kepada yang berwenang.…",
+     "words": 1073,
+     "passages": []
+    },
+    {
+     "slug": "sosial-keluarga",
+     "theme": "sosial-keluarga",
+     "name": "Sosial & Keluarga",
+     "special": false,
+     "href": "/d/2026-12-24-sosial-keluarga/kultum",
+     "title": "Jangan Menebak Isi Rumah Orang",
+     "steps": [],
+     "lead": "Pekan ini beberapa kabar tentang keluarga sampai kepada kita, dan beberapa di antaranya punya kesamaan yang menarik: judulnya menyisakan hal yang tidak disebutkan, entah sebabnya, entah peristiwanya. Malam ini saya…",
+     "words": 1037,
+     "passages": []
+    },
+    {
+     "slug": "ekonomi-bisnis",
+     "theme": "ekonomi-bisnis",
+     "name": "Ekonomi & Bisnis",
+     "special": false,
+     "href": "/d/2026-12-24-ekonomi-bisnis/kultum",
+     "title": "Derajat yang Tidak Dijual di Pasar",
+     "steps": [],
+     "lead": "Sepanjang pekan ini kabar yang sampai ke kita banyak berbicara tentang harga. Tepung, cabai, telur, daging ayam. Seorang pedagang bakso bahkan mencurahkan keluhannya karena harga tepung naik tajam sementara omzetnya…",
+     "words": 1070,
+     "passages": []
+    },
+    {
+     "slug": "aqidah-ibadah",
+     "theme": "aqidah-ibadah",
+     "name": "Aqidah & Ibadah",
+     "special": false,
+     "href": "/d/2026-12-24-aqidah-ibadah/kultum",
+     "title": "Duduk Sebentar Setelah Salam",
+     "steps": [],
+     "lead": "Pekan ini ada beberapa tulisan yang dekat sekali dengan sajadah kita. Ada yang mengingatkan supaya kita waspada terhadap waswas. Ada yang menuliskan panduan dzikir dan doa sesudah shalat fardhu. Berangkat dari dua…",
+     "words": 950,
+     "passages": []
+    },
+    {
+     "slug": "kesehatan-kehidupan",
+     "theme": "kesehatan-kehidupan",
+     "name": "Kesehatan & Kehidupan",
+     "special": false,
+     "href": "/d/2026-12-24-kesehatan-kehidupan/kultum",
+     "title": "Setiap Gerak Badan Adalah Nikmat",
+     "steps": [],
+     "lead": "Pekan ini ada kabar yang menarik perhatian saya. Sebuah festival mengajak anak muda merefleksikan perjalanan mereka di usia 20-an. Ajakan itu sebenarnya cocok juga untuk kita yang usianya sudah lewat jauh dari angka…",
+     "words": 1024,
+     "passages": []
+    }
+   ]
+  },
+  "others": [
+   {
+    "start": "2026-12-14",
+    "name": "14–20 Des",
+    "now": false
+   },
+   {
+    "start": "2026-12-07",
+    "name": "7–13 Des",
+    "now": false
+   },
+   {
+    "start": "2026-11-30",
+    "name": "30 Nov – 6 Des",
+    "now": false
+   },
+   {
+    "start": "2026-11-23",
+    "name": "23–29 Nov",
+    "now": false
+   }
+  ],
+  "shown": {
+   "asked": {
+    "week": "2026-12-21",
+    "theme": null,
+    "query": "utang",
+    "kind": "kajian"
+   },
+   "shelf": {
+    "mine": {
+     "total": 25,
+     "rows": [
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-03-patologi-sosial-digital/kajian",
+       "title": [
+        [
+         "Kabar, Rahasia, Ilmu, dan ",
+         false
+        ],
+        [
+         "Utang",
+         true
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "3 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "hari lewat di tangan kita, yaitu kabar, rahasia, ilmu, dan ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         ". Keempatnya titipan. Kita belajar menjaganya",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-11-26-patologi-sosial-digital/kajian",
+       "title": [
+        [
+         "Nama, Gambar, dan Titipan di Ponsel",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "26 November",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "lain, gambar yang kita lihat, anak-anak kita, dan urusan ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " di rumah. Poin 1 — Pesan atas nama orang",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-ekonomi-bisnis/kajian",
+       "title": [
+        [
+         "Menakar Dapur Tanpa Rasa Malu",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "rumah: menakar belanja, menahan yang berlebihan, merapikan ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " warung, dan menghitung dagangan yang tidak",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-10-patologi-sosial-digital/kajian",
+       "title": [
+        [
+         "Sebelum Diteruskan ke Grup Keluarga",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "kita: kabar yang kita teruskan, gurauan yang kita kirim, ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " yang kita simpan, dan rasa malu yang kita",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-18-patologi-sosial-digital/kajian",
+       "title": [
+        [
+         "Mata yang Tak Pernah Kenyang Memandang",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": [
+        [
+         "Poin ketiga: ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " di dapur kita, dibicarakan dengan jujur. Ibu-ibu, pekan ini juga ada berita tentang",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-patologi-sosial-digital/kajian",
+       "title": [
+        [
+         "Tautan, Tagihan, dan Meja Makan Kita",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": [
+        [
+         "Poin kedua: ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " yang diceritakan lebih ringan daripada ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " yang disembunyikan. Berita yang sampai ke kita",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-18-pekerja-pertanian-rakyat/kajian",
+       "title": [
+        [
+         "Upah Bibi, Bon Warung, dan Telur Langganan",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "pekerja-pertanian-rakyat",
+        "name": "Pekerja & Pertanian Rakyat",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "hari: upah orang yang membantu di rumah, bon di warung, ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         "-piutang dengan tetangga, dan telur serta tempe",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-10-ekonomi-bisnis/kajian",
+       "title": [
+        [
+         "Dompet Menipis, Dapur Tetap Berkah",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": [
+        [
+         "Ada juga sisi lain yang sering kita lupa: ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " di warung. Bon belanja yang ditulis di buku kecil penjual",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-03-ekonomi-bisnis/kajian",
+       "title": [
+        [
+         "Dari Dapur Penjual ke Dapur Kita",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "3 Desember",
+       "question": null,
+       "why": [
+        [
+         "Bayar tunai dan tepat waktu kepada pedagang kecil; jangan biarkan catatan ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " warung kita menumpuk. Jangan",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-18-ekonomi-bisnis/kajian",
+       "title": [
+        [
+         "Dapur Berhitung, Janji Tetap Ditepati",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "tidak adil, misalnya ketika ada yang lama tidak membayar ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " kepada kita atau ketika kita dibicarakan di",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-10-pekerja-pertanian-rakyat/kajian",
+       "title": [
+        [
+         "Tempe, Tetangga, dan Tangan yang Menolong",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "pekerja-pertanian-rakyat",
+        "name": "Pekerja & Pertanian Rakyat",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": [
+        [
+         "Barangsiapa memudahkan urusan orang yang ",
+         false
+        ],
+        [
+         "berutang",
+         true
+        ],
+        [
+         " kepadanya (sementara ia merasa sulit untuk membayarnya),",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-10-aqidah-ibadah/kajian",
+       "title": [
+        [
+         "Resep Obat Hati dari Dapur Kita",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "aqidah-ibadah",
+        "name": "Aqidah & Ibadah",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": [
+        [
+         "Kalau ada tanda-tanda ia sudah terjerat, misalnya uang yang sering hilang atau ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " yang tidak jelas, jangan",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-10-teknologi-ai/kajian",
+       "title": [
+        [
+         "Rumah Berpagar di Zaman Layar Terbuka",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "teknologi-ai",
+        "name": "Teknologi & AI",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": [
+        [
+         "Ayat ini turun dalam urusan muamalah dan ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         "-piutang. Yang bisa kita ambil untuk dapur kita: ketika anak",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-03-aqidah-ibadah/kajian",
+       "title": [
+        [
+         "Subuh di Rumah, Lisan yang Menjaga",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "aqidah-ibadah",
+        "name": "Aqidah & Ibadah",
+        "special": false
+       },
+       "day": "3 Desember",
+       "question": null,
+       "why": [
+        [
+         "Bereskan satu ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " kecil atau satu barang pinjaman yang belum kembali. Pilih satu sedekah yang ringan dan",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-03-teknologi-ai/kajian",
+       "title": [
+        [
+         "Dapur, Layar, dan Empat Titipan",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "teknologi-ai",
+        "name": "Teknologi & AI",
+        "special": false
+       },
+       "day": "3 Desember",
+       "question": null,
+       "why": [
+        [
+         "Ibu-ibu, ayat ini berbicara tentang ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         "-piutang dan barang tanggungan ketika orang sedang dalam perjalanan.",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-11-26-hukum-keadilan/kajian",
+       "title": [
+        [
+         "Kas Arisan, Janji, dan Lisan di Pasar",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "hukum-keadilan",
+        "name": "Hukum & Keadilan",
+        "special": false
+       },
+       "day": "26 November",
+       "question": null,
+       "why": [
+        [
+         "Catat ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " kecil di warung atau ke tetangga, lalu lunasi tepat waktu. Kalau hendak umrah atau menitipkan uang",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-11-26-ekonomi-bisnis/kajian",
+       "title": [
+        [
+         "Dapur Jujur, Belanja Secukupnya, Tangan Terbuka",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "26 November",
+       "question": null,
+       "why": [
+        [
+         "Tanya: \"Ustadzah, saya masih punya ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " di warung tetangga dan belum bisa melunasi. Saya jadi malu lewat",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-11-26-aqidah-ibadah/kajian",
+       "title": [
+        [
+         "Istighfar di Dapur, Damai di Grup",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "aqidah-ibadah",
+        "name": "Aqidah & Ibadah",
+        "special": false
+       },
+       "day": "26 November",
+       "question": null,
+       "why": [
+        [
+         "Periksa satu sumber rezeki atau belanja: ada ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " kecil di warung yang terlupa? Lunasi pekan ini. Ganti satu",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-11-26-pekerja-pertanian-rakyat/kajian",
+       "title": [
+        [
+         "Upah Tukang, Takaran Kue, Tetangga Berduka",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "pekerja-pertanian-rakyat",
+        "name": "Pekerja & Pertanian Rakyat",
+        "special": false
+       },
+       "day": "26 November",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "kita jujur sama-sama: siapa yang pekan ini masih punya \"",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " kecil\" ke tukang galon, tukang sayur, atau",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-toleransi-lintas-iman/kajian",
+       "title": [
+        [
+         "Sepiring Kue, Sehelai Sarung, Satu Gang",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "toleransi-lintas-iman",
+        "name": "Toleransi & Lintas-Iman",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": [
+        [
+         "Pakai wadah yang tidak perlu dikembalikan, supaya yang menerima tidak merasa ",
+         false
+        ],
+        [
+         "berutang",
+         true
+        ],
+        [
+         ". Ajak anak yang",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-03-lingkungan-bencana/kajian",
+       "title": [
+        [
+         "Air Dibagi, Duka Ditemani, Bibit Ditanam",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "lingkungan-bencana",
+        "name": "Lingkungan & Bencana",
+        "special": false
+       },
+       "day": "3 Desember",
+       "question": null,
+       "why": [
+        [
+         "Tidak ada yang merasa ",
+         false
+        ],
+        [
+         "berutang",
+         true
+        ],
+        [
+         ". Aplikasi untuk kita pekan ini: Tampung air cucian beras dan sayur di satu",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-hukum-keadilan/kajian",
+       "title": [
+        [
+         "Bereskan Selagi Masih Bisa Dibicarakan",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "hukum-keadilan",
+        "name": "Hukum & Keadilan",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "tentang apa yang ditinggalkan orang tua, termasuk ",
+         false
+        ],
+        [
+         "utangnya",
+         true
+        ],
+        [
+         ". Tentukan satu tanggal untuk duduk bersama, dan",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-10-pendidikan-sdm/kajian",
+       "title": [
+        [
+         "Rumah yang Mendengar, Anak yang Berani Jujur",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "pendidikan-sdm",
+        "name": "Pendidikan & SDM",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "laparnya, menghilangkan kesusahannya, atau melunasi ",
+         false
+        ],
+        [
+         "utangnya",
+         true
+        ],
+        [
+         ".\" Ibu-ibu, memberi manfaat itu tidak selalu",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-10-inspirasi-kisah-pribadi/kajian",
+       "title": [
+        [
+         "Membalas Kebaikan, Menjaga Martabat Anak",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "inspirasi-kisah-pribadi",
+        "name": "Inspirasi & Kisah Pribadi",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "mengusir laparnya, menyingkap kesusahannya, atau melunasi ",
+         false
+        ],
+        [
+         "utangnya",
+         true
+        ],
+        [
+         ".\" Ibu-ibu, memasukkan rasa gembira ke hati",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-11-26-pendidikan-sdm/kajian",
+       "title": [
+        [
+         "Hormat pada Guru, Aman bagi Anak",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "pendidikan-sdm",
+        "name": "Pendidikan & SDM",
+        "special": false
+       },
+       "day": "26 November",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "laparnya, menghilangkan kesusahannya, atau melunasi ",
+         false
+        ],
+        [
+         "utangnya",
+         true
+        ],
+        [
+         ".\" Ibu-ibu, ukuran yang dipakai di sini bukan",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      }
+     ]
+    },
+    "rest": {
+     "total": 67,
+     "rows": [
+      {
+       "kind": "kisah",
+       "href": "/d/2026-12-18-pekerja-pertanian-rakyat/kisah",
+       "title": [
+        [
+         "Tumpukan Kurma untuk ",
+         false
+        ],
+        [
+         "Utang",
+         true
+        ],
+        [
+         " Sang Ayah",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "pekerja-pertanian-rakyat",
+        "name": "Pekerja & Pertanian Rakyat",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": [
+        [
+         "Kisah ini tentang seorang sahabat bernama Jabir, ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " mendiang ayahnya, dan kebun kurma yang hasilnya tidak",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kultum",
+       "href": "/d/2026-12-10-patologi-sosial-digital/kultum",
+       "title": [
+        [
+         "Utang",
+         true
+        ],
+        [
+         " Itu Amanat, Bukan Aib",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": [
+        [
+         "Malam ini saya ingin berbagi satu pesan saja: ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " itu amanat, dan karena ia amanat, ia perlu dibicarakan",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "home",
+       "href": "/d/2026-12-10-patologi-sosial-digital/home",
+       "title": [
+        [
+         "Cek Kabar, Jaga Malu, Pahami ",
+         false
+        ],
+        [
+         "Utang",
+         true
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "ketika membuat konten di tempat umum, dan memahami bahwa ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " adalah amanah. Setiap obrolan berdiri sendiri",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "action",
+       "href": "/d/2026-12-10-patologi-sosial-digital/action",
+       "title": [
+        [
+         "Pos Tanya Dulu dan Teman Hitung ",
+         false
+        ],
+        [
+         "Utang",
+         true
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "sebelum meneruskan, dan menemani tetangga yang terhimpit ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         ". Prinsipnya ada dalam QS. Al-Hujuraat: 6",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "khutbah",
+       "href": "/d/2026-12-18-ekonomi-bisnis/khutbah",
+       "title": [
+        [
+         "Menepati Janji, Melapangkan yang Sempit",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": [
+        [
+         "Beliau juga menuliskan bahwa pada masa Jahiliyah, ketika ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " jatuh tempo, pemberi ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " berkata kepada yang",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "khutbah",
+       "href": "/d/2026-12-18-patologi-sosial-digital/khutbah",
+       "title": [
+        [
+         "Yang Mudah Belum Tentu Ringan",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": [
+        [
+         "Allah Ta'ala mengingatkan kita tentang kedudukan ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " dalam QS. Al-Baqara: 283: Artinya: \"Jika kamu dalam",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "tafsir",
+       "href": "/d/2026-12-10-tafsir-pekan-ini/tafsir-2",
+       "title": [
+        [
+         "Tenggang Waktu bagi yang Sedang Kesulitan",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "tafsir-pekan-ini",
+        "name": "Tafsir Pekan Ini",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": "Kalau saudara saya belum bisa membayar utangnya, apa yang diminta ayat ini dari saya?",
+       "why": [
+        [
+         "Apakah \"menyedekahkan\" berarti saya harus menghapus semua ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         "? Saya yang sedang ",
+         false
+        ],
+        [
+         "berutang",
+         true
+        ],
+        [
+         ": apa yang bisa saya",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "khutbah",
+       "href": "/d/2026-11-26-patologi-sosial-digital/khutbah",
+       "title": [
+        [
+         "Jujur dan Amanah di Zaman Layar",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "26 November",
+       "question": null,
+       "why": [
+        [
+         "Yang ketiga: ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " adalah amanat, dan orang yang ",
+         false
+        ],
+        [
+         "berutang",
+         true
+        ],
+        [
+         " tetap saudara kita. Ayat yang kita dengar tadi",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "khutbah",
+       "href": "/d/2026-12-24-ekonomi-bisnis/khutbah",
+       "title": [
+        [
+         "Nafkah Menurut Kemampuan, Hati Tetap Lapang",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "dan ketika tidak ada seorang pun yang melihat catatan ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " kita selain Allah. Allah Subhanahu wa Ta'ala",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "khutbah",
+       "href": "/d/2026-12-10-patologi-sosial-digital/khutbah",
+       "title": [
+        [
+         "Sebelum Kabar Menjadi Luka Bersama",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": [
+        [
+         "Sebuah judul berita menyebut banyak orang terjebak ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         ", dan judul lain menyebut banyak guru terjerat pinjol,",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "khutbah",
+       "href": "/d/2026-11-26-ekonomi-bisnis/khutbah",
+       "title": [
+        [
+         "Lapang Sesudah Sempit, Jujur di Setiap Lapak",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "26 November",
+       "question": null,
+       "why": [
+        [
+         "Dan bagaimana kita memperlakukan orang yang ",
+         false
+        ],
+        [
+         "berutang",
+         true
+        ],
+        [
+         " dan ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " kita sendiri? Mari kita cari jawabannya dalam",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "fiqh",
+       "href": "/d/2026-12-03-fiqh-pekan-ini/artikel-3",
+       "title": [
+        [
+         "Jujur dan Jelas Sebelum Umrah Dibayar",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "fiqh-pekan-ini",
+        "name": "Fiqh Pekan Ini",
+        "special": false
+       },
+       "day": "3 Desember",
+       "question": "Saya ingin mendaftar umrah dan belum menerima rincian paketnya secara tertulis. Apakah tidak sopan kalau saya meminta?",
+       "why": [
+        [
+         "Saya punya tabungan yang cukup untuk umrah, tetapi masih ada ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " dan anak yang harus dinafkahi. Bagaimana",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "genz",
+       "href": "/m/2026-12-03-patologi-sosial-digital",
+       "title": [
+        [
+         "Klik Dulu, Paham Belakangan",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "3 Desember",
+       "question": null,
+       "why": [
+        [
+         "Poster Question: \"Kalau literasi itu obatnya, apakah orang yang paham pasti selamat dari ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         "?\" Beberapa",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "khutbah",
+       "href": "/d/2026-12-24-patologi-sosial-digital/khutbah",
+       "title": [
+        [
+         "Di Antara Janji Allah dan Tipuan",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "mulai peduli kepada orang yang hari ini sedang menanggung ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " di sebelah rumah kita. Kabar kedua tentang",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "khutbah",
+       "href": "/d/2026-12-10-ekonomi-bisnis/khutbah",
+       "title": [
+        [
+         "Bertemu Allah Tanpa Tuntutan Harta",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "10 Desember",
+       "question": null,
+       "why": [
+        [
+         "… ",
+         false
+        ],
+        [
+         "ketika kita menimbang belanja, ikut ke warung ketika kita ",
+         false
+        ],
+        [
+         "berutang",
+         true
+        ],
+        [
+         ", dan ikut ke lapak ketika kita menentukan",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kisah",
+       "href": "/d/2026-12-18-patologi-sosial-digital/kisah",
+       "title": [
+        [
+         "Seribu Dinar dan Sebilah Kayu",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": [
+        [
+         "Ini kisah tentang ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         ", janji, dan sebilah kayu yang dilepas ke laut. Imam Ibnu Katsir rahimahullah dalam",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "khutbah",
+       "href": "/d/2026-12-18-pekerja-pertanian-rakyat/khutbah",
+       "title": [
+        [
+         "Hak yang Tertahan, Harapan yang Dititipkan",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "pekerja-pertanian-rakyat",
+        "name": "Pekerja & Pertanian Rakyat",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": [
+        [
+         "Upah yang kita bayarkan, harga yang kita sepakati, ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " yang kita janjikan, titipan yang kita pegang,",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kisah",
+       "href": "/d/2026-11-26-ekonomi-bisnis/kisah",
+       "title": [
+        [
+         "Seribu Dinar di Dalam Sepotong Kayu",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "26 November",
+       "question": null,
+       "why": [
+        [
+         "Sebuah ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " biasanya dimulai dengan saksi dan penjamin. ",
+         false
+        ],
+        [
+         "Utang",
+         true
+        ],
+        [
+         " dalam kisah ini dimulai dengan dua kalimat",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "kultum",
+       "href": "/d/2026-12-18-aqidah-ibadah/kultum",
+       "title": [
+        [
+         "Perbarui Perahu, Lengkapi Bekal",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "aqidah-ibadah",
+        "name": "Aqidah & Ibadah",
+        "special": false
+       },
+       "day": "18 Desember",
+       "question": null,
+       "why": [
+        [
+         "Muatan yang diringankan adalah dosa, ",
+         false
+        ],
+        [
+         "utang",
+         true
+        ],
+        [
+         " yang tertunda, dan dendam yang kita bawa ke mana-mana. Dan",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      },
+      {
+       "kind": "khutbah",
+       "href": "/d/2026-12-03-patologi-sosial-digital/khutbah",
+       "title": [
+        [
+         "Kabar, Kehormatan, dan Harta Saudara Kita",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "3 Desember",
+       "question": null,
+       "why": [
+        [
+         "Sikap pertama untuk yang belum ",
+         false
+        ],
+        [
+         "berutang",
+         true
+        ],
+        [
+         ": pahamilah dulu sebelum melangkah, sebab sebuah tanda tangan digital",
+         false
+        ],
+        [
+         " …",
+         false
+        ]
+       ]
+      }
+     ]
+    },
+    "meant": null
+   }
+  },
+  "themes": [
+   {
+    "slug": "hukum-keadilan",
+    "name": "Hukum & Keadilan",
+    "special": false
+   },
+   {
+    "slug": "sosial-keluarga",
+    "name": "Sosial & Keluarga",
+    "special": false
+   },
+   {
+    "slug": "ekonomi-bisnis",
+    "name": "Ekonomi & Bisnis",
+    "special": false
+   },
+   {
+    "slug": "aqidah-ibadah",
+    "name": "Aqidah & Ibadah",
+    "special": false
+   },
+   {
+    "slug": "kesehatan-kehidupan",
+    "name": "Kesehatan & Kehidupan",
+    "special": false
+   },
+   {
+    "slug": "pendidikan-sdm",
+    "name": "Pendidikan & SDM",
+    "special": false
+   },
+   {
+    "slug": "lingkungan-bencana",
+    "name": "Lingkungan & Bencana",
+    "special": false
+   },
+   {
+    "slug": "pemerintahan-kebijakan",
+    "name": "Pemerintahan & Kebijakan",
+    "special": false
+   },
+   {
+    "slug": "patologi-sosial-digital",
+    "name": "Patologi Sosial Digital",
+    "special": false
+   },
+   {
+    "slug": "teknologi-ai",
+    "name": "Teknologi & AI",
+    "special": false
+   },
+   {
+    "slug": "pekerja-pertanian-rakyat",
+    "name": "Pekerja & Pertanian Rakyat",
+    "special": false
+   },
+   {
+    "slug": "konflik-geopolitik",
+    "name": "Konflik & Geopolitik",
+    "special": false
+   },
+   {
+    "slug": "inspirasi-kisah-pribadi",
+    "name": "Inspirasi & Kisah Pribadi",
+    "special": false
+   },
+   {
+    "slug": "toleransi-lintas-iman",
+    "name": "Toleransi & Lintas-Iman",
+    "special": false
+   }
+  ]
+ }
+}

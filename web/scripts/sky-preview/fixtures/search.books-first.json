@@ -1,0 +1,273 @@
+{
+  "page": "search",
+  "path": "/cari",
+  "props": {
+    "query": "hadits upah pekerja",
+    "only": null,
+    "answer": {
+      "state": "found",
+      "groups": [
+        {
+          "group": "bahan",
+          "total": 18,
+          "lines": [
+            {
+              "kind": "khutbah",
+              "object": "pekerja-pertanian-rakyat",
+              "href": "/d/2026-12-24-pekerja-pertanian-rakyat/khutbah",
+              "title": [
+                [
+                  "Tetap Menanam di Tengah Ketidakpastian",
+                  false
+                ]
+              ],
+              "detail": "Pekerja & Pertanian Rakyat, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "… ",
+                  false
+                ],
+                [
+                  "untuk mengamankan diri dengan mengambil bagian orang lain. ",
+                  false
+                ],
+                [
+                  "Upah pekerja",
+                  true
+                ],
+                [
+                  " kita potong diam-diam karena kita sendiri sedang cemas. Hasil panen tetangga kita tawar",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "action",
+              "object": "toleransi-lintas-iman",
+              "href": "/d/2026-12-24-toleransi-lintas-iman/action",
+              "title": [
+                [
+                  "Pinjam Alat, Bagi ",
+                  false
+                ],
+                [
+                  "Kerja",
+                  true
+                ],
+                [
+                  ", Rawat Cerita",
+                  false
+                ]
+              ],
+              "detail": "Toleransi & Lintas-Iman, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "… ",
+                  false
+                ],
+                [
+                  "ditawari lebih dulu, tanpa mengumumkan keadaannya. ",
+                  false
+                ],
+                [
+                  "Upah",
+                  true
+                ],
+                [
+                  " disepakati di awal dan dibayar pada hari ",
+                  false
+                ],
+                [
+                  "pekerjaan",
+                  true
+                ],
+                [
+                  " selesai. Arah aksi ini bersandar pada QS. Al-Baqara: 177, yang",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "toleransi-lintas-iman",
+              "href": "/d/2026-12-24-toleransi-lintas-iman/khutbah",
+              "title": [
+                [
+                  "Berbuat Baik Tanpa Melepas Pegangan Iman",
+                  false
+                ]
+              ],
+              "detail": "Toleransi & Lintas-Iman, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Kita tidak menunda ",
+                  false
+                ],
+                [
+                  "upah",
+                  true
+                ],
+                [
+                  " karena ",
+                  false
+                ],
+                [
+                  "pekerjanya",
+                  true
+                ],
+                [
+                  " bukan dari golongan kita. Kita tidak bersaksi miring hanya karena yang diperkarakan orang lain. Itu adil. Adapun berbuat baik",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "briefing",
+              "object": "pekerja-pertanian-rakyat",
+              "href": "/briefings/2026-12-24-pekerja-pertanian-rakyat",
+              "title": [
+                [
+                  "Pekerja",
+                  true
+                ],
+                [
+                  " & Pertanian Rakyat",
+                  false
+                ]
+              ],
+              "detail": "24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Yang tersedia bagi audiens dakwah adalah ",
+                  false
+                ],
+                [
+                  "pekerjaan",
+                  true
+                ],
+                [
+                  " yang dekat: menghargai ",
+                  false
+                ],
+                [
+                  "kerja",
+                  true
+                ],
+                [
+                  " tangan, berbagi dari hasil yang sudah dipetik, berlaku jujur dalam menjual dan menawarkan",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "group": "atlas",
+          "total": 2,
+          "lines": [
+            {
+              "kind": "story",
+              "href": "/atlas/#deli-1891",
+              "title": [
+                [
+                  "Dari kampung 200 orang, Medan jadi kota dalam 70 tahun",
+                  false
+                ]
+              ],
+              "detail": "Deli (Medan), 1891 M, sekitar 1308 H",
+              "arabic": null,
+              "why": [
+                [
+                  "Yang pergi tanpa izin bisa dihukum ",
+                  false
+                ],
+                [
+                  "kerja",
+                  true
+                ],
+                [
+                  " tanpa ",
+                  false
+                ],
+                [
+                  "upah",
+                  true
+                ],
+                [
+                  ".",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "story",
+              "href": "/atlas/#kruszyniany-1679",
+              "title": [
+                [
+                  "Dari jauh seperti gereja desa, ternyata masjid",
+                  false
+                ]
+              ],
+              "detail": "Kruszyniany, 1679 M, sekitar 1090 H",
+              "arabic": null,
+              "why": [
+                [
+                  "Tahun 1679 raja Polandia memberi tanah di desa ini kepada tentara Tatar Muslim, pengganti ",
+                  false
+                ],
+                [
+                  "upah",
+                  true
+                ],
+                [
+                  " yang belum dibayar. Masjid kayunya ",
+                  false
+                ],
+                [
+                  "dikerjakan",
+                  true
+                ],
+                [
+                  " tukang setempat, yang meniru",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "meant": null,
+      "missing": null,
+      "kitabFirst": true,
+      "partial": false
+    },
+    "video": {
+      "youtubeId": "IdojE6VOaMk",
+      "shape": "vertical"
+    }
+  }
+}

@@ -13,7 +13,7 @@
  * ExerciseShell.tsx.
  */
 
-/** The exercises — the warm-up that opens a lesson ("word-kind": isim, fi'il, or huruf?), then
+/** The exercises — a lesson's first, the warm-up ("word-kind": isim, fi'il, or huruf?), then
  *  the five that follow its explanations — by the key used in targets and narration line ids
  *  (`${slug}:${ayah}:ex:${key}:${lineKey}`). */
 export const EXERCISE_KEYS = ["word-kind", "tap-word", "why-harakat", "sort-case", "label-role", "wazn-factory"] as const;

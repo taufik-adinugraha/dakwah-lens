@@ -1424,9 +1424,9 @@ export function extractKreatorMessage(markdown: string): string {
   const body = sliceSubSection(markdown, /^###\s+.*kreator|^###\s+.*content/i).join("\n");
   if (!body) return "";
 
-  // Style 0 (current format): `**Body:** "…"` — the spoken script.
+  // Style 0 (current format): `**Body:** "…"`, in later texts `**Isi:** "…"` — the spoken script.
   // Without this the content card rendered an empty message (2026-10-08).
-  const bodyField = body.match(/\*\*\s*body(?:\s*\([^)\n]*\))?\s*[:：]\s*\*\*\s*([^\n]+)/i);
+  const bodyField = body.match(/\*\*\s*(?:body|isi)(?:\s*\([^)\n]*\))?\s*[:：]\s*\*\*\s*([^\n]+)/i);
   if (bodyField && bodyField[1]) {
     const text = trimToSentences(
       stripMd(bodyField[1]).replace(/^["“]\s*|\s*["”]$/g, "").trim(),
@@ -1456,7 +1456,7 @@ export function extractKreatorMessage(markdown: string): string {
     const t = line.trim();
     if (!t) continue;
     // Skip stage directions / section headers.
-    if (/^\*\*\s*\(/.test(t) || /^\*\*\s*(visual|scene|hook|body|cta|teks)/i.test(t)) continue;
+    if (/^\*\*\s*\(/.test(t) || /^\*\*\s*(visual|scene|hook|body|cta|pembuka|isi\s*[:.(*]|ajakan|teks)/i.test(t)) continue;
     if (/^\*\*[^*]+\*\*\s*$/.test(t)) continue; // bare bold header
     // Grab the quoted content if any.
     const q = t.match(/^["“]([^"”\n]{20,300})["”]/);
@@ -1476,7 +1476,7 @@ export function extractKreatorMessage(markdown: string): string {
       (p) =>
         p.length > 80 &&
         !isArabicHeavy(p) &&
-        !/^visual|^teks|^hook|^body|^cta|^scene|^transisi/i.test(p),
+        !/^visual|^teks|^hook|^body|^cta|^pembuka|^isi\s*[:.(]|^ajakan|^scene|^transisi/i.test(p),
     );
   return trimToSentences(paragraphs[0] ?? "", 3, 320);
 }

@@ -70,9 +70,9 @@ vi.mock("@/db", async () => {
 });
 
 const { findRoom, isRoomSlug } = await import("@/lib/discussion-room");
-const { postAdminReply, toggleRoomMute } = await import("@/app/[locale]/admin/rooms/actions");
-const { confirmUnsubscribeAction } = await import("@/app/[locale]/m/[id]/unsubscribe/actions");
-const { confirmSubscriptionAction } = await import("@/app/[locale]/m/[id]/confirm/actions");
+const { postAdminReply, toggleRoomMute } = await import("@/app/[locale]/(classic)/admin/rooms/actions");
+const { confirmUnsubscribeAction } = await import("@/app/[locale]/(sky)/m/[id]/unsubscribe/actions");
+const { confirmSubscriptionAction } = await import("@/app/[locale]/(sky)/m/[id]/confirm/actions");
 const { GET: activity } = await import("@/app/api/m/rooms/activity/route");
 const { notifySubscribers } = await import("@/lib/notify-subscribers");
 const { subscribeToRoom } = await import("@/lib/room-subscription");

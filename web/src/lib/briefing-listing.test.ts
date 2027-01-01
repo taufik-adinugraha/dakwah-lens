@@ -8,7 +8,9 @@ import {
   BRIEFING_LISTED_DAYS,
   briefingListedSql,
   isBriefingListed,
+  LIBRARY_LISTED_DAYS,
 } from "./briefing-listing";
+import { routeFile } from "@/test/route-file";
 
 const DAY = 86_400_000;
 const NOW = new Date("2026-10-29T05:00:00Z"); // 12:00 WIB
@@ -64,15 +66,37 @@ describe("briefingListedSql", () => {
 const LISTING_USES: Array<[string, number]> = [
   ["./briefing-data.ts", 9],
   ["./discussions-data.ts", 1],
-  ["../app/[locale]/flyers/public/page.tsx", 3],
+  [routeFile("flyers/public/page.tsx"), 3],
   ["../app/sitemap.ts", 1],
+  // Two in one query: what the library lists, and which of it the rest of the site does.
+  ["./site-search/source.ts", 2],
+];
+// The library alone keeps texts for longer (LIBRARY_LISTED_DAYS): its weeks, their khutbah and kultum, and the texts its
+// lists and its search are made of. Everything else keeps the ten days.
+const LIBRARY_USES: Array<[string, number]> = [
+  ["./briefing-data.ts", 4],
+  ["./site-search/source.ts", 1],
 ];
 
 describe("every briefing listing applies the listing window", () => {
   it.each(LISTING_USES)("%s", (rel, n) => {
     const src = readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
-    expect(src).toMatch(/import \{ briefingListedSql(, isBriefingListed)? \} from "@\/lib\/briefing-listing";/);
+    expect(src).toMatch(/import \{ briefingListedSql(, isBriefingListed)?(, LIBRARY_LISTED_DAYS)? \} from "@\/lib\/briefing-listing";/);
     expect(src.match(/briefingListedSql\(/g)?.length ?? 0).toBe(n);
+    // Another number of days than the site's is given by the library alone, by its name.
+    const library = LIBRARY_USES.find(([file]) => file === rel)?.[1] ?? 0;
+    expect(src.match(/briefingListedSql\(undefined, LIBRARY_LISTED_DAYS\)/g)?.length ?? 0).toBe(library);
+    expect(src.match(/briefingListedSql\([^)]*,/g)?.length ?? 0).toBe(library);
+  });
+
+  it("the library lists thirty days, never less than the rest of the site, and doesn't change what the others list", () => {
+    expect(LIBRARY_LISTED_DAYS).toBe(30);
+    expect(LIBRARY_LISTED_DAYS).toBeGreaterThanOrEqual(BRIEFING_LISTED_DAYS);
+    const { sql, params } = new PgDialect().sqlToQuery(briefingListedSql(undefined, LIBRARY_LISTED_DAYS));
+    expect(params).toEqual([]);
+    expect(sql).toContain("generated_at >= now() - interval '30 days'");
+    // A text the library still has is no longer listed for the rest: noindex, out of the hub and the sitemap.
+    expect(isBriefingListed({ generatedAt: new Date(NOW.getTime() - 20 * DAY) }, NOW)).toBe(false);
   });
 
   // The hub and the theme rooms have no query of their own:
@@ -83,19 +107,19 @@ describe("every briefing listing applies the listing window", () => {
       /newestEdition\(latest, BRIEFING_GROUPS\)\.filter\(\(b\) => isBriefingListed\(b\)\)/,
     );
     for (const rel of [
-      "../app/[locale]/briefings/page.tsx",
-      "../app/[locale]/groups/[slug]/page.tsx",
+      routeFile("briefings/page.tsx"),
+      routeFile("groups/[slug]/page.tsx"),
     ]) {
       expect(read(rel), rel).toMatch(/getThemeBriefings\(\)/);
       expect(read(rel), rel).not.toMatch(/FROM briefings|schema\.briefings/);
     }
   });
 
-  // A briefing's page and the same page at another address take theirs from one place.
+  // A briefing's page and the same page at another address take theirs from one place. Those of a piece have theirs too:
+  // sky/pages/deliverable/page-data.test.ts, which also proves its noindex.
   it.each([
-    "../app/[locale]/briefings/[id]/page.tsx",
-    "../app/[locale]/briefings/[id]/[deliverable]/page.tsx",
-    "../app/[locale]/d/[brief]/page.tsx",
+    routeFile("briefings/[id]/page.tsx"),
+    routeFile("d/[brief]/page.tsx"),
   ])("%s takes its metadata from briefing-metadata", (rel) => {
     const src = readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
     expect(src).toMatch(/return briefingMetadata\(/);
@@ -103,8 +127,8 @@ describe("every briefing listing applies the listing window", () => {
 
   it.each([
     "./briefing-metadata.ts",
-    "../app/[locale]/d/[brief]/[deliverable]/page.tsx",
-    "../app/[locale]/m/[id]/page.tsx",
+    "../sky/pages/deliverable/page-data.tsx",
+    routeFile("m/[id]/page.tsx"),
   ])("%s noindexes an unlisted briefing", (rel) => {
     const src = readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
     expect(src).toMatch(/robots: isBriefingListed\(\w+\) \? undefined : \{ index: false, follow: true \}/);

@@ -10,7 +10,6 @@ import {
   mergeVideos,
   newestVideos,
   parseFeed,
-  videoCards,
 } from "@/lib/media-videos";
 import { clearCache } from "@/lib/stale-while-revalidate";
 import { coverUrl, SERIES, uploadDay, watchUrl } from "@/lib/video";
@@ -192,11 +191,6 @@ describe("CURATED, the whole catalogue", () => {
     const named = CURATED.flatMap((v) => (v.place ? [v.place.id] : []));
     expect(named.length).toBeGreaterThan(0);
     for (const id of named) expect(places, id).toContain(id);
-  });
-
-  it("goes to the browser without the blurbs", () => {
-    expect(videoCards(CURATED)).toHaveLength(CURATED.length);
-    expect(videoCards(CURATED).every((v) => !("blurb" in v) && v.title)).toBe(true);
   });
 });
 

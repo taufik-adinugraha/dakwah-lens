@@ -3,6 +3,8 @@ import { assetToDataUrl } from "./load";
 import { findAsset, type FlyerImageAsset } from "./registry";
 import type { ResolvedAssets } from "../layouts/types";
 
+const LOGO = { src: "/flyer-assets/logo.webp" };
+
 /**
  * Resolve every asset a layout might need into a data URL — single
  * Promise.all so disk reads happen in parallel, results cached
@@ -41,15 +43,17 @@ export async function resolveAssets(
   // pool is inlined here anymore (was 3 photos on EVERY flyer render).
   const results = await Promise.all([
     assetToDataUrl(primaryAsset),
+    assetToDataUrl(LOGO),
     ...sharedAssets.map((a) => assetToDataUrl(a)),
   ]);
 
-  const primary = results[0];
+  const [primary, logo] = results;
   const [starsRow, dotsPattern, arabesque, arch, star8, lantern, calligraphyFrame] =
-    results.slice(1);
+    results.slice(2);
 
   return {
     primary,
+    logo,
     starsRow,
     dotsPattern,
     arabesque,

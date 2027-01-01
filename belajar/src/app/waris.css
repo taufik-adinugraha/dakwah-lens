@@ -1,24 +1,12 @@
 /* Ilmu Waris styles (docs/waris-plan.md §6, §9.3; architecture.md §7.3). Waris-scoped: every
    rule sits under .waris (track pages) or .waris-report (the report), so nothing here reaches the
-   Qur'an track. globals.css is not touched; its tokens are read through var() with the same hex
-   values as fallbacks, because Tailwind may drop theme variables no utility uses.
+   Qur'an track. The colours are the module's own (globals.css, light.css), read where they are used, never
+   copied to a name of their own at the top: the same name is one colour on the sky and another on a white
+   card, and a report has both.
 
    Senior UX (docs/belajar-research/senior-ux.md): layout switches use container queries, so they
    follow the learner's text size; state is never shown by colour alone (patterns, icons and
    words); nothing here animates, so reduced motion always shows the final frame. */
-
-.waris {
-  --wr-ink: var(--color-ink, #1b1a17);
-  --wr-ink-muted: var(--color-ink-muted, #4a4840);
-  --wr-ink-soft: var(--color-ink-soft, #5f5d55);
-  --wr-border-ui: var(--color-border-ui, #807e74);
-  --wr-hairline: var(--color-hairline, #e7e4da);
-  --wr-forest: var(--color-forest, #0e5a3c);
-  --wr-forest-tint: var(--color-forest-tint, #eef3ef);
-  --wr-notice: var(--color-notice, #8a4d00);
-  --wr-notice-bg: var(--color-notice-bg, #fbefe3);
-  --wr-paper-deep: var(--color-paper-deep, #f5f3ec);
-}
 
 /* Every waris target is at least 48px (the shared chip-link utility and the shared Breadcrumb
    stop at 44px). */
@@ -66,23 +54,24 @@
 .waris .wr-table td {
   padding: 0.75rem 0.75rem;
   vertical-align: top;
-  border-bottom: 1px solid var(--wr-hairline);
+  border-bottom: 1px solid var(--color-hairline);
 }
 .waris .wr-table thead th {
   font-size: var(--text-sm, 1rem);
   font-weight: 600;
-  color: var(--wr-ink-muted);
-  border-bottom: 2px solid var(--wr-border-ui);
+  color: var(--color-ink-muted);
+  border-bottom: 2px solid var(--color-border-ui);
 }
 .waris .wr-cell-label {
   display: none;
 }
 .waris .wr-court-cell {
-  background: var(--wr-paper-deep);
+  background: var(--color-paper-deep);
 }
 
 @container (max-width: 46rem) {
   .waris .wr-table,
+  .waris .wr-table caption,
   .waris .wr-table tbody,
   .waris .wr-table tr,
   .waris .wr-table th,
@@ -98,11 +87,10 @@
     white-space: nowrap;
   }
   .waris .wr-table tr {
+    /* each row a white card: globals.css */
     margin-bottom: 0.75rem;
     padding: 0.75rem 1rem;
-    border: 1px solid var(--wr-hairline);
     border-radius: 1rem;
-    background: #fff;
   }
   .waris .wr-table th,
   .waris .wr-table td {
@@ -112,13 +100,13 @@
   .waris .wr-table .wr-court-cell {
     margin-top: 0.5rem;
     padding: 0.5rem 0.75rem;
-    border-left: 4px solid var(--wr-border-ui);
+    border-left: 4px solid var(--color-border-ui);
     border-radius: 0.5rem;
   }
   .waris .wr-cell-label {
     display: block;
     font-size: var(--text-sm, 1rem);
-    color: var(--wr-ink-soft);
+    color: var(--color-ink-soft);
   }
 }
 
@@ -126,8 +114,8 @@
 .waris .wr-hatch {
   background-image: repeating-linear-gradient(
     135deg,
-    rgba(27, 26, 23, 0.1) 0,
-    rgba(27, 26, 23, 0.1) 2px,
+    color-mix(in srgb, var(--color-ink) 10%, transparent) 0,
+    color-mix(in srgb, var(--color-ink) 10%, transparent) 2px,
     transparent 2px,
     transparent 9px
   );
@@ -157,8 +145,8 @@
   left: -1rem;
   width: 0.875rem;
   height: 1.75rem;
-  border-left: 2px solid var(--wr-border-ui);
-  border-bottom: 2px solid var(--wr-border-ui);
+  border-left: 2px solid var(--color-border-ui);
+  border-bottom: 2px solid var(--color-border-ui);
 }
 .waris .wr-tree ul ul > li:not(:last-child)::after {
   content: "";
@@ -166,7 +154,7 @@
   top: 1.75rem;
   bottom: 0;
   left: -1rem;
-  border-left: 2px solid var(--wr-border-ui);
+  border-left: 2px solid var(--color-border-ui);
 }
 
 /* ── Dalil cards: Arabic never below text-ar-sm on screen ─────────────────────────────────── */
@@ -179,9 +167,12 @@
 
 /* ── Checklist boxes (Langkah berikutnya): real 48px targets on screen ────────────────────── */
 .waris .wr-check {
+  flex: none;
   width: 1.5rem;
   height: 1.5rem;
-  accent-color: var(--wr-forest);
+  accent-color: var(--color-forest);
+  /* On the sky too a white box with a tick, not the browser's own grey one for dark pages. */
+  color-scheme: light;
 }
 
 /* ── Print and "Save sebagai PDF" (plan §6; ux.md §5.3) ───────────────────────────────────── */
@@ -366,13 +357,13 @@
 
   /* 0 Kepala */
   .waris-report .wr-cetak .wr-c-h1 {
-    font-family: var(--font-fraunces), Georgia, serif;
+    font-family: var(--font-display), Georgia, serif;
     font-size: 17pt;
     font-weight: 500;
     line-height: 1.2;
   }
   .waris-report .wr-cetak .wr-c-subjudul {
-    font-family: var(--font-inter), Arial, sans-serif;
+    font-family: var(--font-body), Arial, sans-serif;
     font-size: 10pt;
     font-weight: 400;
   }
@@ -398,7 +389,7 @@
     margin: 0 0 3pt;
     padding-bottom: 1pt;
     border-bottom: 0.75pt solid #000;
-    font-family: var(--font-fraunces), Georgia, serif;
+    font-family: var(--font-display), Georgia, serif;
     font-size: 12.5pt;
     font-weight: 600;
     line-height: 1.25;

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ChevronDown } from "lucide-react";
+import { PageHead, Sheet } from "@/components/frame/PageHead";
 import { MixedText } from "@/components/library/MixedText";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
@@ -29,7 +30,7 @@ function VersionList({ title, versions }: { title: string; versions: Record<stri
   return (
     <div>
       <h3 className="text-base font-semibold text-ink">{title}</h3>
-      <dl className="mt-2 divide-y divide-hairline rounded-xl border border-hairline bg-white">
+      <dl className="mt-2 divide-y divide-hairline rounded-xl white-card">
         {Object.entries(versions).map(([k, v]) => (
           <div key={k} className="px-4 py-2">
             <dt className="text-sm font-medium text-ink-muted">{k}</dt>
@@ -60,16 +61,16 @@ export default async function CreditsPage({
   ];
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="font-display text-3xl font-medium">{t("title")}</h1>
-      <p className="mt-3 max-w-prose text-pretty text-lg text-ink-muted">
-        {t("intro")}
-      </p>
-      <ul className="mt-8 space-y-4">
+    <div className="[--kolom:44rem]">
+      <PageHead title={t("title")}>
+        <p className="mt-3 max-w-prose text-pretty text-lg">{t("intro")}</p>
+      </PageHead>
+      <Sheet>
+      <ul className="divide-y divide-hairline">
         {SOURCES.map((s) => (
           <li
             key={s.name}
-            className="rounded-2xl border border-hairline bg-white p-5"
+            className="py-5 first:pt-0"
           >
             <p className="text-lg font-semibold">{s.name}</p>
             <p className="mt-1 text-base text-ink-muted">{s.role}</p>
@@ -87,7 +88,7 @@ export default async function CreditsPage({
       {/* The words' voice (operator 2026-10-15: "use quran.com, mention the credit"): Quran.com's
           word-by-word recordings, our unaltered copies (pipeline/host_media.py). */}
       <section className="mt-8" aria-labelledby="word-recordings">
-        <h2 id="word-recordings" className="text-lg font-semibold text-ink">
+        <h2 id="word-recordings" className="font-display text-xl font-medium text-ink">
           {t("words_heading")}
         </h2>
         <p className="mt-1 max-w-prose text-base text-ink-muted">{t("words_body")}</p>
@@ -97,7 +98,7 @@ export default async function CreditsPage({
       </section>
       {/* The vocabulary list: what is computed, what is AI, and that it cites no kitab. */}
       <section className="mt-8" aria-labelledby="kosakata-list">
-        <h2 id="kosakata-list" className="text-lg font-semibold text-ink">
+        <h2 id="kosakata-list" className="font-display text-xl font-medium text-ink">
           <MixedText text={t("kosakata_heading")} />
         </h2>
         <p className="mt-1 max-w-prose text-base text-ink-muted">
@@ -107,27 +108,27 @@ export default async function CreditsPage({
       {/* The narrator's voice of the explanations and of what has no word recording
           (src/lib/wordvoice.ts): AI, and said so. */}
       <section className="mt-8" aria-labelledby="narrator-voice">
-        <h2 id="narrator-voice" className="text-lg font-semibold text-ink">
+        <h2 id="narrator-voice" className="font-display text-xl font-medium text-ink">
           {t("voice_heading")}
         </h2>
         <p className="mt-1 max-w-prose text-base text-ink-muted">{t("voice_body")}</p>
       </section>
       {recitationCredits.length > 0 && (
         <section className="mt-8" aria-labelledby="recitations">
-          <h2 id="recitations" className="text-lg font-semibold text-ink">
+          <h2 id="recitations" className="font-display text-xl font-medium text-ink">
             {t("recitation_heading")}
           </h2>
           <p className="mt-1 max-w-prose text-base text-ink-muted">{t("recitation_body")}</p>
           <ul className="mt-3 space-y-2">
             {recitationCredits.map((c) => (
-              <li key={c} className="rounded-xl border border-hairline bg-white px-4 py-3 text-sm text-ink">
+              <li key={c} className="text-sm text-ink">
                 {c}
               </li>
             ))}
           </ul>
         </section>
       )}
-      <p className="mt-8 rounded-2xl bg-paper-deep p-5 text-base text-ink-muted">
+      <p className="mt-8 max-w-prose text-base text-ink-muted">
         {t("streaming_note")}
       </p>
 
@@ -140,7 +141,7 @@ export default async function CreditsPage({
         <p className="mt-2 max-w-prose text-base text-ink-muted">
           {t("data_versions_body")}
         </p>
-        <details className="mt-4 rounded-2xl border border-hairline bg-white px-5">
+        <details className="mt-4 border-y border-hairline">
           <summary className="disclosure-row text-ink">
             {t("data_versions_summary")}
             <ChevronDown className="chev h-5 w-5 shrink-0 text-ink-muted" aria-hidden />
@@ -155,6 +156,7 @@ export default async function CreditsPage({
           </div>
         </details>
       </section>
+      </Sheet>
     </div>
   );
 }

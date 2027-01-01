@@ -147,7 +147,13 @@ export function batchOrder(levels: readonly { n: number; batches: number }[]): s
 }
 
 export type PassedTest = { score: number; total: number; at: number; viaLevel?: boolean };
-export type PathProgress = { passed: Record<string, PassedTest>; missed: Record<string, number> };
+export type PathProgress = {
+  passed: Record<string, PassedTest>;
+  missed: Record<string, number>;
+  /** The cards seen of a batch whose test has not been taken since, by their place (0 the first); the last one is
+   *  where the learner is. */
+  seen?: Record<string, number[]>;
+};
 export const NO_PROGRESS: PathProgress = { passed: {}, missed: {} };
 
 /** A batch is open when it is the first, it was passed, or the one before it was passed. */
@@ -160,6 +166,24 @@ export function isOpen(progress: PathProgress, order: readonly string[], id: str
 export const nextBatch = (progress: PathProgress, order: readonly string[]): string | null =>
   order.find((id) => !(id in progress.passed)) ?? null;
 
+/** The card of a batch the learner was at (0 the first), however many cards it has now. */
+export const cardAt = (progress: PathProgress | null, id: string, cards = Infinity): number => {
+  const at = progress?.seen?.[id]?.at(-1) ?? 0;
+  return at < cards ? at : 0;
+};
+
+/** The progress with card `at` of batch `id` on the screen. */
+export function atCard(progress: PathProgress, id: string, at: number): PathProgress {
+  return { ...progress, seen: { ...progress.seen, [id]: [...(progress.seen?.[id] ?? []).filter((k) => k !== at), at] } };
+}
+
+/** What the button to batch `id` says: "Mulai" until a test has been passed, then "Lanjutkan", and from the second
+ *  card on where it goes on: a part in Level 0, else a word (messages KosakataPath). */
+export function goOnKey(progress: PathProgress, id: string): "begin" | "continue" | "continue_part" | "continue_word" {
+  if (cardAt(progress, id) > 0) return parseBatchId(id).level === 0 ? "continue_part" : "continue_word";
+  return Object.keys(progress.passed).length === 0 ? "begin" : "continue";
+}
+
 /** "2-14" as its level and batch. */
 export function parseBatchId(id: string): { level: number; batch: number } {
   const [level, batch] = id.split("-").map(Number);
@@ -169,7 +193,7 @@ export function parseBatchId(id: string): { level: number; batch: number } {
 /**
  * The progress after a finished test. A pass marks `opens`: the batch, or for a level test every batch
  * of the level. A word that was missed counts up and a word answered right counts down, so a later
- * test asks again what this learner keeps missing.
+ * test asks again what this learner keeps missing. A batch that was tested is read from its first card again.
  */
 export function afterTest(
   progress: PathProgress,
@@ -191,7 +215,9 @@ export function afterTest(
       }
     }
   }
-  return { passed, missed };
+  const seen = { ...progress.seen };
+  if (result.passed || !result.viaLevel) for (const id of result.opens) delete seen[id];
+  return { passed, missed, ...(Object.keys(seen).length ? { seen } : {}) };
 }
 
 /** The share of the Qur'an's words the passed batches cover, in percent. */
@@ -211,7 +237,8 @@ export function parseProgress(raw: string | null): PathProgress {
   try {
     const v = JSON.parse(raw) as Partial<PathProgress> | null;
     if (!v || typeof v !== "object" || typeof v.passed !== "object" || typeof v.missed !== "object" || !v.passed || !v.missed) return NO_PROGRESS;
-    return { passed: v.passed, missed: v.missed };
+    const seen = Object.entries(typeof v.seen === "object" && v.seen ? v.seen : {}).filter(([, at]) => Array.isArray(at) && at.every((k) => Number.isInteger(k) && k >= 0));
+    return { passed: v.passed, missed: v.missed, ...(seen.length ? { seen: Object.fromEntries(seen) } : {}) };
   } catch {
     return NO_PROGRESS;
   }

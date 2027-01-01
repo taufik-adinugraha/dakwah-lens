@@ -11,16 +11,15 @@ import { useReportText } from "./text";
 
 /**
  * Section 0, Kepala (plan §6 row 0; D16 amended): "Rekomendasi Pembagian Waris" (or "Simulasi …"),
- * "berdasarkan jawaban Anda", the mandatory label, the chip, the date, the answer code, which
- * column leads, the legal route (Penetapan Ahli Waris) and musyawarah (KHI 183).
+ * "berdasarkan jawaban Anda" and the mandatory label. The rest of the head (Rincian) stands below the
+ * table, so that the shares are on the first screen: that is what the reader came for.
  */
 export function Kepala({ k }: { k: KepalaView }) {
   const { R } = useReportText();
   const t = useTranslations("Report.ui");
   return (
     <header className="wr-keep">
-      <AiChip label={R(k.chip)} />
-      <h1 className="mt-3 text-balance font-display text-3xl font-medium tracking-[-0.015em] text-ink sm:text-5xl">
+      <h1 className="text-balance font-display text-3xl font-medium tracking-[-0.015em] text-ink sm:text-5xl">
         {R(k.title)}
       </h1>
       <p className="mt-2 text-lg text-ink-muted">{R(k.subtitle)}</p>
@@ -35,8 +34,18 @@ export function Kepala({ k }: { k: KepalaView }) {
           <span className="font-semibold">{t("simulasi_tag")}</span> {R(k.simulasiNote)}
         </p>
       ) : null}
+    </header>
+  );
+}
 
-      <dl className="mt-5 grid gap-x-6 gap-y-2 text-base sm:grid-cols-[auto_1fr]">
+/** The chip, the date, the answer code, which column leads, the legal route (Penetapan Ahli Waris) and musyawarah (KHI 183). */
+export function Rincian({ k }: { k: KepalaView }) {
+  const { R } = useReportText();
+  const t = useTranslations("Report.ui");
+  return (
+    <div className="wr-keep mt-10">
+      <AiChip label={R(k.chip)} />
+      <dl className="mt-4 grid gap-x-6 gap-y-2 text-base sm:grid-cols-[auto_1fr]">
         {k.date ? (
           <>
             <dt className="font-semibold text-ink-muted">{t("tanggal")}</dt>
@@ -58,7 +67,7 @@ export function Kepala({ k }: { k: KepalaView }) {
       <div className="mt-5 space-y-2 text-base text-ink">
         <p className="text-pretty">{R(k.route)}</p>
         <p className="text-pretty">{R(k.musyawarah)}</p>
-        <details className="rounded-xl border border-hairline bg-white px-4">
+        <details className="rounded-xl white-card px-4">
           <summary className="disclosure-row text-ink">
             {t("dasar_musyawarah")}
             <ChevronDown className="chev h-5 w-5 shrink-0" aria-hidden />
@@ -68,6 +77,6 @@ export function Kepala({ k }: { k: KepalaView }) {
           </div>
         </details>
       </div>
-    </header>
+    </div>
   );
 }

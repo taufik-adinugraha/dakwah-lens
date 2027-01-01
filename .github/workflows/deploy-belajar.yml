@@ -43,6 +43,9 @@ on:
       - ".github/workflows/deploy-belajar.yml"
       - "docs/waris-plan.md"
       - "docs/waris-research/**"
+      # Belajar wears the main site's sky: its copy and its hours are compared with these files
+      # (belajar/scripts/sky-sync.mjs, check-token-parity.mjs). PRs only, like the docs above.
+      - "web/src/sky/**"
   workflow_dispatch:
 
 concurrency:

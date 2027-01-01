@@ -9,6 +9,7 @@ import { readyPagePath } from "@/lib/ready-page";
 const intl = createIntlMiddleware(routing);
 
 const PROTECTED_PREFIXES = ["/admin"];
+const ADMINS = ["admin", "superadmin"];
 
 /**
  * Pages that were retired on 2026-12-26 (owner: "retire custom briefings, including custom flyer
@@ -104,6 +105,12 @@ const site = auth((req) => {
     const loginUrl = new URL("/login", req.nextUrl);
     loginUrl.searchParams.set("callbackUrl", pathname);
     return NextResponse.redirect(loginUrl);
+  }
+  // The pages say no themselves too. Decided here because /dashboard has another root layout: sent there while a page
+  // of /admin is already on its way, the browser showed "This page couldn't load".
+  if (isProtected(pathname) && !ADMINS.includes(req.auth?.user?.role ?? "")) {
+    const localePrefix = pathname.slice(0, pathname.length - stripped.length);
+    return NextResponse.redirect(new URL(`${localePrefix}/dashboard?error=forbidden`, req.nextUrl));
   }
 
   return intl(req as NextRequest);

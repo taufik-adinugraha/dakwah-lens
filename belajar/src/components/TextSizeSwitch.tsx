@@ -5,14 +5,12 @@ import clsx from "clsx";
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 
-import { useTextSize, type TextSize } from "@/hooks/useTextSize";
+import { useTextSize } from "@/hooks/useTextSize";
+import type { TextSize } from "@/lib/textSize";
 
 /**
- * "Ukuran huruf" controls (docs/belajar-research/senior-ux.md §3.4):
- * - TextSizeOptions: the bare three-option radio group, used by the header's
- *   "Aa" panel (HeaderControls) and the lesson's Pengaturan panel. (The
- *   one-time Home card "Tulisan kurang jelas? …" was removed 2026-10-14: the
- *   header's "Aa" button is the one place to change the size.)
+ * "Ukuran huruf" by name, in the lesson's Pengaturan panel (docs/belajar-research/senior-ux.md §3.4): the three
+ * sizes as rows. The same choice as "A A" at the head of every page (components/frame/LetterSize.tsx).
  */
 
 // Each option is shown in its own size: body 16px · 18px · 20.25px at the browser's default
@@ -27,18 +25,17 @@ const OPTIONS: {
   { value: "sangat-besar", label: "size_sangat_besar", sample: "text-[1.265625rem]" },
 ];
 
-/** `showLegend`: print the group's name ("Ukuran huruf") above the options,
- *  where nothing else on screen names them (the lesson's Pengaturan panel). */
-export function TextSizeOptions({ showLegend = false }: { showLegend?: boolean }) {
+/** The lesson's Pengaturan panel. */
+export function TextSizeOptions() {
   const t = useTranslations("Settings");
   const [size, setSize] = useTextSize();
   const name = useId();
 
   return (
     <fieldset>
-      <legend className={showLegend ? "text-base font-semibold text-ink" : "sr-only"}>{t("group_label")}</legend>
+      <legend className="text-base font-semibold text-ink">{t("group_label")}</legend>
       {/* Container query: options stack as the text grows. */}
-      <div className={clsx("@container", showLegend && "mt-2")}>
+      <div className="@container mt-2">
         <div className="grid gap-3 @xl:grid-cols-3">
           {OPTIONS.map((o) => {
             const checked = size === o.value;
@@ -49,7 +46,7 @@ export function TextSizeOptions({ showLegend = false }: { showLegend?: boolean }
                   "flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 py-2 transition-colors",
                   checked
                     ? "border-2 border-forest bg-forest-tint"
-                    : "border-[1.5px] border-border-ui bg-white hover:border-forest",
+                    : "tile border-[1.5px] hover:border-forest",
                 )}
               >
                 <input

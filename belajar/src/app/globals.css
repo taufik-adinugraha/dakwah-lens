@@ -1,22 +1,33 @@
+/* The site's sky, header and foot (src/sky, copies of the main site's) lie in a layer of their own below the
+   module's: unlayered, their `* { padding: 0 }` would beat every utility. */
+@layer theme, base, sky, components, utilities;
 @import "tailwindcss";
+@import "../sky/styles/base.css" layer(sky);
+@import "./light.css";
+@import "./frame.css" layer(components);
 
-/* A phone on its side (844×390): room for two lines of caption, one row of controls and the words. */
-@custom-variant low (@media (orientation: landscape) and (max-height: 30rem));
+/* A phone on its side (844×390), and a laptop enlarged to 150 % (910×512): room for two lines of caption, one row of
+   controls and the words. */
+@custom-variant low (@media (orientation: landscape) and (max-height: 36rem));
 
-/* Design tokens copied from web/src/app/globals.css (landing redesign,
-   2026-07: "one deep green on warm paper"). The module is a separate app but
-   must read as the same site. Keep in sync with web/ — see
-   scripts/check-token-parity.mjs.
+/* THE LOOK (owner 2026-12-29, "all approved"): one sky in four lights behind every page, the lesson on a
+   white card in every light, one action colour, glossy buttons. The palette itself is light.css; here
+   its colours get their roles. Two grounds, and every colour name means the right thing on both:
 
-   Deliberate divergence (senior-readability audit,
-   docs/belajar-research/senior-ux.md §3.2): many learners are 60+, so
-   ink-muted is darker here than on web/ (AAA on every background) and the
-   web/ "faint" grey is not defined at all — it failed WCAG AA everywhere.
-   Secondary text uses ink-soft instead. */
+     on the sky   (the page, the header, the Menu, the bars): @theme below;
+     on a card    (`white-card`, further down: it gives the same names their values on white).
+
+   So a component never asks where it stands: text-ink is white on the sky and near black on a card.
+
+   Senior readability (docs/belajar-research/senior-ux.md §3.2; many learners are 60+): no faint grey
+   anywhere, secondary text is ink-soft at the least (AA on every ground). */
 @theme {
   --font-arabic: var(--font-amiri);
-  --font-display: var(--font-fraunces);
-  --font-body: var(--font-inter);
+  /* Titles: Marcellus, its digits, "%" and "&" from Nunito Sans (Marcellus has old-style digits that
+     jump up and down), and any letter it lacks (ḥ ṣ ḍ ṭ ẓ ṡ) from Nunito Sans too. Files, ranges and
+     licences: src/app/fonts/. */
+  --font-display: var(--font-digits), var(--font-marcellus), var(--font-marcellus-ext), var(--font-nunito-ext), var(--font-nunito);
+  --font-body: var(--font-nunito-ext), var(--font-nunito);
 
   /* Type scale (senior-ux.md §3.1, changed 2026-10-14). NORMAL is the main site's scale
      (dakwah-lens.id: Tailwind's own sizes, body 16px; operator: "for ordinary people i think
@@ -56,55 +67,177 @@
   --text-ar-lg--line-height: 2;
   --text-ar-xl: 2.75rem; /* ayah stage from 640px */
   --text-ar-xl--line-height: 2;
+}
 
-  --color-paper: #fbfaf6;
-  --color-paper-deep: #f5f3ec;
-  --color-ink: #1b1a17;
-  --color-ink-muted: #4a4840;
-  /* Secondary/meta text (6.32 on paper, AA). Replaces the old faint grey. */
-  --color-ink-soft: #5f5d55;
+/* On the sky. `static`: every one of them is emitted, also where only light.css or waris.css reads it. */
+@theme static {
+  --color-paper: var(--sky-paper);
+  --color-paper-deep: var(--sky-paper-deep);
+  /* bg-white: the ground of a panel or a control. On the sky a pane of glass, on a card its white. */
+  --color-white: var(--sky-panel);
+  --color-ink: #ffffff;
+  --color-ink-muted: var(--sky-ink-muted);
+  /* Secondary/meta text: the quietest text there is. */
+  --color-ink-soft: var(--sky-ink-soft);
   /* Borders of interactive controls: ≥3:1 on every background (1.4.11). */
-  --color-border-ui: #807e74;
+  --color-border-ui: var(--sky-border-ui);
   /* Decorative card edges and dividers only, never a control's border. */
-  --color-hairline: #e7e4da;
-  --color-forest: #0e5a3c;
-  --color-forest-hover: #0a4a31;
-  --color-forest-tint: #eef3ef;
-  /* Module-only (design pass, operator 2026-10-10: "more colourful, green
-     teal shadow like the home page"). Edges only, never text:
-     forest-teal is the lesson stage's 1.5px edge (5.95:1 on white);
-     teal-line is the softer edge of hub / track cards. */
-  --color-forest-teal: #0e715a;
-  --color-teal-line: #cde3d8;
+  --color-hairline: var(--sky-hairline);
+  /* THE ACTION COLOUR (the name is from the green days, kept in some 200 places): the main button, what
+     is chosen, the word being read. Yellow on the sky, the light's own colour on a card. */
+  --color-forest: #ffce45;
+  --color-forest-hover: #ffdf83;
+  --color-forest-tint: var(--sky-chosen);
+  /* Edges only, never text: the lesson stage's and the softer one of hub / track cards. */
+  --color-forest-teal: var(--sky-edge-strong);
+  --color-teal-line: var(--sky-edge);
+
+  /* GREEN, for what is right, a meaning, a term being taught: `text-forest` is this green, never the
+     action colour (Tailwind reads --text-color-* before --color-*), so a meaning is green in every light. */
+  --color-good: #a6fbdf;
+  --text-color-forest: var(--color-good);
+  /* Text on the action colour. */
+  --text-color-paper: var(--sky-paper);
 
   /* Notices: draft marker text, "not yet" feedback (calm amber, not red). */
+  --color-notice: #ffd8a6;
+  --color-ok-bg: var(--sky-ok);
+  --color-notice-bg: var(--sky-notice);
+
+  /* The word or part a question or a card points at (operator 2026-11-04: the green was
+     indistinguishable from the black). Red, as a teacher marks a word in print; wrong answers stay
+     amber, so red means one thing only. On a card #c8321e: 5.34:1 on white and 4.67:1 on its tint (AA),
+     and at least 43 apart from the ink (CIE76) for protan, deutan and tritan eyes. */
+  --color-mark: #ffa0a4;
+  --color-mark-bg: var(--sky-mark);
+
+  /* Case colours (plan §4.1, senior-ux.md §3.2), the same four hues on both grounds. GRAPHIC colours
+     only: the shape icon and the chip border. A case label's TEXT is always ink, and the shape carries
+     the meaning, never the colour alone. */
+  --color-case-raf: #3df297;
+  --color-case-nasb: #ff9233;
+  --color-case-jarr: #73b0ff;
+  --color-case-mabni: #de9fc7;
+
+  /* The focus ring. */
+  --color-focus: #ffffff;
+}
+
+/* The glosses that lie over a colour: what is filled (the word being read, a chosen number), a tile at rest, a
+   quiet ground, what is chosen, a case chip. `on-white` gives a white ground its own. */
+:root {
+  --fill-action: linear-gradient(#ffe07a, #ffcb38 55%, #f9b000);
+  --fill-tile: linear-gradient(rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.06) 60%, rgb(255 255 255 / 0.1));
+  --shadow-tile: inset 0 1px 0.5px rgb(255 255 255 / 0.3), inset 0 -1px 0.5px rgb(255 255 255 / 0.14);
+  --fill-deep: var(--fill-tile);
+  --fill-chosen: linear-gradient(150deg, rgb(255 214 98 / 0.3), rgb(255 214 98 / 0.06));
+  --fill-case: none;
+  color-scheme: dark;
+}
+/* The morning's sky is the lightest of the four: glass laid on it is a little darker than the sky, never lighter
+   where words stand in it. */
+[data-cahaya="pagi"] {
+  --fill-tile: linear-gradient(rgb(255 255 255 / 0.12), rgb(28 34 102 / 0.14) 34%, rgb(28 34 102 / 0.04));
+}
+
+/* The same names on a white ground. */
+@utility on-white {
+  --color-paper: #fbfaf6;
+  --color-paper-deep: #f5f3ec;
+  --color-white: var(--card);
+  --color-ink: #1b1a17;
+  --color-ink-muted: #4a4840;
+  --color-ink-soft: #5f5d55;
+  --color-border-ui: #807e74;
+  --color-hairline: #e7e4da;
+  --color-forest: var(--card-action);
+  --color-forest-hover: var(--card-action-hover);
+  --color-forest-tint: var(--card-chosen);
+  --color-forest-teal: var(--card-edge);
+  --color-teal-line: var(--card-edge);
+  --color-good: #0e5a3c;
+  --text-color-forest: #0e5a3c;
+  --text-color-paper: #ffffff;
   --color-notice: #8a4d00;
   --color-ok-bg: #e6f0ea;
   --color-notice-bg: #fbefe3;
-
-  /* The word or part a question or a card points at (operator 2026-11-04: the
-     green was indistinguishable from the black). Red, as a teacher marks a
-     word in print; wrong answers stay amber, so red means one thing only.
-     Text 5.34:1 on white and 4.67:1 on its tint (AA). Against the ink 3.26:1,
-     where the forest was 2.11:1, and at least 43 apart (CIE76) for protan,
-     deutan and tritan eyes, where the forest was 24 to 36. */
   --color-mark: #c8321e;
   --color-mark-bg: #fdece8;
-
-  /* Case colours (plan §4.1, senior-ux.md §3.2). GRAPHIC colours only: the
-     shape icon and the chip border. A case label's TEXT is always ink, and
-     the shape carries the meaning, never the colour alone. */
   --color-case-raf: #0e5a3c;
   --color-case-nasb: #a85f00;
   --color-case-jarr: #2563b8;
   --color-case-mabni: #7a2f5c;
+  --color-focus: var(--card-action);
+  --fill-action:
+    linear-gradient(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 46%),
+    linear-gradient(98deg, var(--card-button-1), var(--card-button-2) 52%, var(--card-button-3));
+  --fill-tile: linear-gradient(#ffffff, var(--card-tile-1) 40%, var(--card-tile-2) 84%, var(--card-tile-1));
+  --shadow-tile: inset 0 1px 0.5px #ffffff, inset 0 -1.2px 0.5px rgb(24 62 122 / 0.36), 0 0 0 0.5px rgb(24 62 122 / 0.12), 0 9px 13px -9px rgb(1 16 40 / 0.5);
+  --fill-deep: linear-gradient(158deg, color-mix(in oklab, var(--card-tile-2), #ffffff 40%), var(--card-tile-2));
+  --fill-chosen: linear-gradient(140deg, var(--card-tile-2), color-mix(in oklab, var(--card-tile-2), var(--card-button-3) 16%));
+  --fill-case: linear-gradient(120deg, rgb(255 255 255 / 0.72), rgb(255 255 255 / 0) 70%);
+}
+
+/* THE WHITE CARD (owner 2026-12-29: "we stay with white version no matter what the time is … but the
+   button and the background screen can change the color following the time"). Inside it every colour is
+   the one it had on the old white page, the grammar's colours with them; only the action colour, the
+   tiles and the edges follow the light. Put it on every box a learner READS in: the lesson, a word, a
+   concept, an exercise, a row of a list, a dialog. Not on the page's own controls (a chip, a menu row, a
+   bar): those are glass on the sky. */
+@utility white-card {
+  @apply on-white;
+  background-color: var(--color-white);
+  box-shadow: 0 24px 54px -26px rgb(2 8 40 / 0.7);
+  color: var(--color-ink);
+  color-scheme: light;
+  font-weight: 400;
+}
+
+/* THE SHEET (components/frame/PageHead.tsx, its ground in frame.css): light by day, so the names mean what they
+   mean on white, with the inks of the site's reading pages; dark at night, where they stay the sky's. */
+html:not([data-cahaya="malam"]) .lembar {
+  @apply on-white;
+  --color-ink: var(--b-tinta);
+  --color-ink-muted: var(--b-redup);
+  --color-ink-soft: var(--b-redup);
+  --color-hairline: var(--b-garis);
+}
+.lembar {
+  --tinta: var(--color-ink);
+  --tubuh: var(--color-ink);
+  --h: var(--b-h);
+  --teduh: none;
+  color: var(--color-ink);
+}
+
+/* One of a list on the sheet (a word, a concept, a fact): a thin line above it, nothing around it. */
+@utility piece {
+  border-top: 1px solid var(--color-hairline);
+  padding-block: 1.25rem 1.75rem;
+}
+
+/* What can be pressed and is no button: a word to tap, an answer, a choice. A piece of white glass (on the sky a
+   clear one), without an outline. The border is there for the states: chosen, right, "not yet". Bring its width
+   and the corners. */
+@utility tile {
+  border-color: transparent;
+  background-image: var(--fill-tile);
+  background-origin: border-box;
+  box-shadow: var(--shadow-tile);
+}
+
+/* What is clicked, where it is only words or an arrow: the action colour. (text-forest is the green.) */
+@utility text-action {
+  color: var(--color-forest);
+}
+
+/* A case chip or a Sortir bin: the light falls on its left (src/lib/cases.ts). */
+@utility case-gloss {
+  background-image: var(--fill-case);
+  background-origin: border-box;
 }
 
 @layer base {
-  body {
-    font-size: var(--text-base);
-    line-height: var(--text-base--line-height);
-  }
   /* No word left alone on a paragraph's last line, no heading with one long
      and one short line (line breaks, operator 2026-10-10). Base layer: a
      text-* or whitespace-* utility on the element still wins. */
@@ -141,14 +274,50 @@
   bdi[lang|="ar"] {
     white-space: nowrap;
   }
+  /* The example inside an empty field is read too (Tailwind's own is half see-through: 3.3:1 on white). */
+  ::placeholder {
+    color: var(--color-ink-soft);
+  }
 }
 
 body {
-  background: var(--color-paper);
   color: var(--color-ink);
-  font-feature-settings: "ss01", "cv11";
+  font: 420 var(--text-base) / var(--text-base--line-height) var(--font-body);
+  letter-spacing: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Marcellus has one weight. Unlayered: a heading's font-medium would otherwise ask for a bold it hasn't got. */
+.font-display {
+  font-weight: 400;
+  letter-spacing: 0.004em;
+}
+
+/* What is filled with a colour gets its gloss. Not the word the narrator is saying: its Arabic carries the
+   fill itself (--karaoke-fill below), and a gloss would start over at every word. */
+.bg-forest:not([data-karaoke]) {
+  background-image: var(--fill-action);
+  background-origin: border-box;
+}
+.bg-forest-tint {
+  background-image: var(--fill-chosen);
+  background-origin: border-box;
+}
+.bg-paper-deep {
+  background-image: var(--fill-deep);
+  background-origin: border-box;
+}
+/* A card on a card lies flat. */
+:is(.white-card, .stage-card, .lembar) .white-card {
+  box-shadow: none;
+}
+
+/* The inheritance report's table on a narrow screen: each row is a card of its own (laid out in waris.css). */
+@container (max-width: 46rem) {
+  .waris .wr-table tr {
+    @apply white-card;
+  }
 }
 
 /* ── Room for the marks (operator 2026-10-17: "fix some layout to avoid overlapping between words
@@ -246,7 +415,7 @@ body {
   :where(.lb-ar bdi[lang|="ar"]) {
     white-space: normal;
   }
-  /* Karaoke (CaptionView): Amiri's harakat reach above and below the Inter
+  /* Karaoke (CaptionView): Amiri's harakat reach above and below the Latin
      line that a spoken word's fill covers, so the Arabic inside the word
      carries the fill itself (--karaoke-fill, set on the word being said):
      paper-coloured marks never fall on the paper ground. It fades with the
@@ -279,115 +448,163 @@ body {
 
 /* ── Shared controls (senior-ux.md §3.3). Use these; don't hand-roll. ── */
 
-/* The one primary action on a screen: 56px tall. */
-@utility btn-primary {
+/* THE SITE'S OWN BUTTONS (src/sky/styles/dasar.css `.tombol`), in rem, so that they grow with the letters.
+   Yellow is only for what is pressed: `gold` is the main step, one on a screen; `glass` is the second. */
+@utility gold {
+  color: #01070f;
+  background:
+    radial-gradient(84% 74% at 32% -16%, rgb(255 255 255 / 0.66), rgb(255 255 255 / 0.2) 52%, rgb(255 255 255 / 0) 72%),
+    linear-gradient(#ffdc68, #ffc21d 40%, #f6aa00 78%, #ffcb40);
+  box-shadow:
+    inset 0 1.2px 0.5px rgb(255 255 255 / 0.95),
+    inset 0 -1.2px 0.5px rgb(150 84 0 / 0.38),
+    inset 0 -9px 14px -9px rgb(255 236 170 / 0.75),
+    0 12px 16px -13px rgb(1 16 40 / 0.55);
+}
+@utility glass {
+  color: #01070f;
+  background:
+    radial-gradient(84% 74% at 32% -16%, #ffffff, rgb(255 255 255 / 0.2) 52%, rgb(255 255 255 / 0) 72%),
+    linear-gradient(#ffffff, #f3f9fe 40%, #dcebf7 78%, #f7fbff);
+  box-shadow:
+    inset 0 1.2px 0.5px rgb(255 255 255 / 0.95),
+    inset 0 -1.2px 0.5px rgb(24 78 132 / 0.34),
+    0 0 0 0.5px rgb(24 78 132 / 0.14),
+    0 12px 16px -13px rgb(1 16 40 / 0.55);
+}
+/* What every button is, whatever its colour. */
+@utility btn-form {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 3.5rem;
-  padding: 0.5rem 1.5rem;
-  border: 1.5px solid var(--color-forest);
-  border-radius: 9999px;
-  background-color: var(--color-forest);
-  color: var(--color-paper);
+  min-height: 3rem;
+  padding: 0.375rem 1.375rem;
+  border-radius: 12px;
   font-size: var(--text-base);
   line-height: 1.35;
-  font-weight: 600;
+  font-weight: 560;
+  letter-spacing: 0.005em;
   text-align: center;
   text-decoration: none;
+  text-shadow: none;
   cursor: pointer;
-  transition-property: background-color, border-color, color;
-  transition-duration: 150ms;
+  transition-property: transform, filter;
+  transition-duration: 160ms;
+  @supports (corner-shape: squircle) {
+    border-radius: 20px;
+    corner-shape: squircle;
+  }
   @media (hover: hover) {
     &:hover:not(:disabled, [aria-disabled="true"]) {
-      background-color: var(--color-forest-hover);
-      border-color: var(--color-forest-hover);
+      transform: translateY(-2px);
+      filter: brightness(1.04) saturate(1.06);
     }
   }
-  /* Disabled is shown by fill, text AND a dashed border, never by opacity. */
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    transform: translateY(1px);
+    filter: brightness(0.96);
+  }
+  /* Not possible now: grey and flat, and its words quieter; never by opacity. */
   &:disabled,
-  &[aria-disabled="true"] {
-    background-color: var(--color-paper-deep);
-    border-color: var(--color-border-ui);
-    border-style: dashed;
+  &[aria-disabled="true"]:not([aria-busy="true"]) {
+    background: var(--color-paper-deep);
+    box-shadow: none;
     color: var(--color-ink-muted);
     cursor: not-allowed;
   }
   /* Busy ("Menyiapkan pelajaran…" with its turning mark, operator 2026-10-11): working, not
      unavailable, so it keeps its own look; it ignores clicks meanwhile (aria-disabled too). */
   &[aria-busy="true"] {
-    background-color: var(--color-forest);
-    border-color: var(--color-forest);
-    border-style: solid;
-    color: var(--color-paper);
     cursor: progress;
   }
 }
 
-/* The imam's voice of one example (operator 2026-10-12: "each explanation should be followed by
-   examples (visual + voice)"): btn-primary's family — play is forest in the module's three colours,
-   paper text 7.9:1 — at the 48px standard size, so a page of examples is not a page of 56px
-   primary actions. Icon + word (▶ Dengarkan, ■ Hentikan, ↺ Coba lagi), never cut across lines.
-   src/components/library/ClipButton.tsx. */
-@utility btn-listen {
+/* The one main step of a screen: 56px tall. */
+@utility btn-primary {
+  @apply btn-form gold;
+  min-height: 3.5rem;
+  padding-inline: 1.625rem;
+}
+
+@utility btn-secondary {
+  @apply btn-form glass;
+  font-weight: 460;
+  &[aria-pressed="true"],
+  &[aria-expanded="true"] {
+    font-weight: 620;
+  }
+}
+
+/* A tool beside a text: a glossy coloured ball with its drawing, and its word, as the site's reading pages have
+   for Simpan, Share and Print (web/src/sky/reading/baca.css). The drawing is the first svg. */
+@utility btn-ball {
+  --ball-1: #b9e2ff;
+  --ball-2: #2b8df2;
+  --ball-ink: #05285a;
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
+  gap: 0.5rem;
   min-height: 3rem;
   min-width: 3rem;
-  padding: 0.25rem 1rem;
-  border: 1.5px solid var(--color-forest);
-  border-radius: 9999px;
-  background-color: var(--color-forest);
-  color: var(--color-paper);
+  padding: 0;
+  color: var(--color-ink);
   font-size: var(--text-base);
   line-height: 1.35;
-  font-weight: 600;
+  font-weight: 460;
   white-space: nowrap;
+  text-decoration: none;
   cursor: pointer;
-  transition-property: background-color, border-color, color;
-  transition-duration: 150ms;
+  & > svg:first-child {
+    box-sizing: border-box;
+    flex: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.5625rem;
+    border-radius: 9999px;
+    color: var(--ball-ink);
+    background:
+      radial-gradient(62% 40% at 50% 17%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.1) 92%, transparent),
+      linear-gradient(170deg, var(--ball-1), var(--ball-2) 72%);
+    box-shadow:
+      0 2px 9px color-mix(in srgb, var(--ball-2) 46%, transparent),
+      inset 0 -2px 3px rgb(255 255 255 / 0.32);
+  }
   @media (hover: hover) {
     &:hover {
-      background-color: var(--color-forest-hover);
-      border-color: var(--color-forest-hover);
+      text-decoration: underline 1.5px;
+      text-underline-offset: 0.3em;
     }
   }
 }
 
-/* Standard buttons and toggles: 48px tall, visible ≥3:1 border. */
-/* The lesson's controls bar, three colours by role (operator, 2026-10-11: "let use 3 different
+/* Share: the site's green ball. */
+@utility btn-share {
+  @apply btn-ball;
+  --ball-1: #a9f5d8;
+  --ball-2: #10b487;
+  --ball-ink: #003a2b;
+}
+
+/* The imam's voice of one example (operator 2026-10-12: "each explanation should be followed by
+   examples (visual + voice)"): ▶ Dengarkan, ■ Hentikan, ↺ Coba lagi. src/components/library/ClipButton.tsx. */
+@utility btn-listen {
+  @apply btn-ball;
+}
+
+/* The lesson's controls bar, three looks by role (operator, 2026-10-11: "let use 3 different
    colors: 1 color for sebelumnya & berikutnya, also make the size equal; 1 color for
    play/resume, 1 color for reply, make reply button slightly longer"): play / pause / resume is
-   btn-primary (forest), the replay is amber (btn-replay), moving between steps is a warm grey
-   (btn-nav). Each keeps the 48–56px target, the visible ≥3:1 border and the module's focus ring;
-   colour is never the only cue (each button also has its icon and its word). */
+   btn-primary (gold), the replay has the amber ball (btn-replay), moving between steps is its word and an arrow
+   (btn-nav). Each keeps the 48–56px target and the module's focus ring; colour is never the only cue (each
+   button also has its icon and its word). */
 @utility btn-replay {
-  display: inline-flex;
-  align-items: center;
+  @apply btn-ball;
+  --ball-1: #ffe9a6;
+  --ball-2: #ffab14;
+  --ball-ink: #5a2f00;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0.375rem 1.25rem;
-  border: 1.5px solid var(--color-notice);
-  border-radius: 9999px;
-  background-color: var(--color-notice-bg); /* #8a4d00 on #fbefe3: 5.9:1 */
-  color: var(--color-notice);
-  font-size: var(--text-base);
-  line-height: 1.35;
-  font-weight: 600;
-  text-align: center;
-  cursor: pointer;
-  transition-property: background-color, border-color, color;
-  transition-duration: 150ms;
-  @media (hover: hover) {
-    &:hover {
-      background-color: #f6e2cc;
-    }
-  }
 }
 
 @utility btn-nav {
@@ -397,218 +614,74 @@ body {
   gap: 0.375rem;
   min-height: 3rem;
   padding: 0.375rem 0.75rem;
-  border: 1.5px solid var(--color-border-ui);
-  border-radius: 9999px;
-  background-color: #ebe7dc; /* ink #1b1a17 on it: 14.1:1 */
   color: var(--color-ink);
   font-size: var(--text-base);
   line-height: 1.35;
-  font-weight: 500;
+  font-weight: 460;
   text-align: center;
+  text-decoration: none;
   cursor: pointer;
-  transition-property: background-color, border-color, color;
-  transition-duration: 150ms;
   @media (hover: hover) {
     &:hover:not(:disabled, [aria-disabled="true"]) {
-      border-color: var(--color-forest);
-      background-color: #e3dfd2;
+      text-decoration: underline 1.5px;
+      text-underline-offset: 0.3em;
     }
   }
-  /* Not yet possible (the first step): dashed and paler, never only a colour change. */
+  /* Not yet possible (the first step): quieter, and it says so (aria-disabled). */
   &:disabled,
   &[aria-disabled="true"] {
-    background-color: var(--color-paper);
-    border-style: dashed;
-    color: var(--color-ink-muted);
+    color: var(--color-ink-soft);
+    opacity: 0.6;
     cursor: not-allowed;
   }
 }
 
-@utility btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0.375rem 1.25rem;
-  border: 1.5px solid var(--color-border-ui);
-  border-radius: 9999px;
-  background-color: #ffffff;
-  color: var(--color-ink);
-  font-size: var(--text-base);
-  line-height: 1.35;
-  font-weight: 500;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition-property: background-color, border-color, color;
-  transition-duration: 150ms;
-  @media (hover: hover) {
-    &:hover:not(:disabled, [aria-disabled="true"]) {
-      border-color: var(--color-forest);
-    }
-  }
-  &[aria-pressed="true"] {
-    border-color: var(--color-forest);
-    background-color: var(--color-forest-tint);
-  }
-  &:disabled,
-  &[aria-disabled="true"] {
-    background-color: var(--color-paper-deep);
-    border-style: dashed;
-    color: var(--color-ink-muted);
-    cursor: not-allowed;
-  }
-  /* Busy, as btn-primary's: its own look, not the disabled one. */
-  &[aria-busy="true"] {
-    background-color: #ffffff;
-    border-color: var(--color-forest);
-    border-style: solid;
-    color: var(--color-ink);
-    cursor: progress;
-  }
-}
-
-/* The two ways into Kosakata (operator 2026-11-03: underlined tabs were "easily overlooked"): each a
-   large control of its own, 72px on a phone with the icon above the word, 56px from sm up. The page
-   it is on is filled; the other is outlined in the same green, so it reads as something to press and
-   not as a muted label. Filled or outlined, never only a colour change.
-   src/components/kosakata/KosakataTabs.tsx. */
-@utility btn-tab {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  min-width: 0;
-  min-height: 4.5rem;
-  padding: 0.5rem;
-  border: 1.5px solid var(--color-forest);
-  border-radius: 1rem;
-  background-color: #ffffff; /* forest #0e5a3c on it: 8.25:1; paper on forest, the page it is on: 7.9:1 */
-  color: var(--color-forest);
-  font-size: var(--text-base);
-  line-height: 1.35;
-  font-weight: 600;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
-  transition-property: background-color, border-color, color;
-  transition-duration: 150ms;
-  @media (min-width: 40rem) {
-    flex-direction: row;
-    gap: 0.5rem;
-    min-height: 3.5rem;
-  }
-  @media (hover: hover) {
-    &:hover {
-      background-color: var(--color-forest-tint);
-    }
-  }
-  /* After the hover above, which it overrides: the page it is on stays filled. */
-  &[aria-current="page"] {
-    background-color: var(--color-forest);
-    color: var(--color-paper);
-  }
-}
-
-/* Chip-shaped links (concepts, locations, related items): 44px minimum. */
+/* The small choices of a page (the two ways into Kosakata, a filter, related items): words with a thin line under
+   them, as the site's `.kendali`; the one it is on is a piece of white glass. 48px. Filled or underlined, never
+   only a colour change. */
 @utility chip-link {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  min-height: 2.75rem;
-  padding: 0.25rem 1rem;
-  border: 1px solid var(--color-border-ui);
-  border-radius: 9999px;
-  color: var(--color-forest);
-  font-size: var(--text-sm);
-  line-height: 1.35;
-  font-weight: 500;
-  text-decoration: none;
-  transition-property: border-color, background-color;
-  transition-duration: 150ms;
-  @media (hover: hover) {
-    &:hover {
-      border-color: var(--color-forest);
-    }
-  }
-  &[aria-current="page"] {
-    border-color: var(--color-forest);
-    background-color: var(--color-forest-tint);
-  }
-}
-
-/* A row of the header's Menu panel: a 48px link (or the signed-in name),
-   icon + words, with a visible ≥3:1 edge. */
-@utility menu-row {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
   min-height: 3rem;
-  padding: 0.5rem 1rem;
-  border: 1.5px solid var(--color-border-ui);
-  border-radius: 0.75rem;
-  background-color: #ffffff;
+  padding: 0.25rem 0.875rem;
+  border-radius: 10px;
   color: var(--color-ink);
   font-size: var(--text-base);
   line-height: 1.35;
-  font-weight: 500;
-  text-decoration: none;
-  transition-property: border-color, background-color;
-  transition-duration: 150ms;
-  @media (hover: hover) {
-    &:is(a):hover {
-      border-color: var(--color-forest);
-    }
+  font-weight: 420;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.4em;
+  cursor: pointer;
+  @supports (corner-shape: squircle) {
+    border-radius: 16px;
+    corner-shape: squircle;
   }
-  &[aria-current="page"] {
-    border-color: var(--color-forest);
-    background-color: var(--color-forest-tint);
-  }
-}
-
-/* The menu's "Kembali ke Dakwah-Lens" (operator 2026-11-06: "highlight this button in different
-   color. we want encourage people to go there"): the same row, filled forest with paper text, the
-   module's primary-button colours (8.0:1). Not red or amber: those already mean "the marked word" and
-   "not yet". The fill, not the colour alone, is what sets it apart (1.4.1). */
-@utility menu-row-main {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  width: 100%;
-  min-height: 3rem;
-  padding: 0.5rem 1rem;
-  border: 1.5px solid var(--color-forest);
-  border-radius: 0.75rem;
-  background-color: var(--color-forest);
-  color: #ffffff;
-  font-size: var(--text-base);
-  line-height: 1.35;
-  font-weight: 600;
-  text-decoration: none;
-  transition-property: border-color, background-color;
-  transition-duration: 150ms;
   @media (hover: hover) {
     &:hover {
-      background-color: var(--color-forest-hover);
-      border-color: var(--color-forest-hover);
+      text-decoration-thickness: 2.4px;
     }
+  }
+  &[aria-current],
+  &[aria-pressed="true"] {
+    @apply glass;
+    font-weight: 560;
+    text-decoration: none;
+    text-shadow: none;
   }
 }
 
-/* Links inside text: the underline carries the meaning (link vs ink text is
-   only 2.11:1, so colour alone would fail 1.4.1). */
+/* Links inside text: ink like the text around them, with a line under them (1.4.1: never colour alone). */
 @utility link-text {
-  color: var(--color-forest);
+  color: inherit;
   text-decoration-line: underline;
   text-decoration-style: solid;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-decoration-thickness: 1.2px;
+  text-underline-offset: 0.26em;
   @media (hover: hover) {
     &:hover {
+      text-decoration-color: currentColor;
       text-decoration-thickness: 2px;
     }
   }
@@ -657,40 +730,12 @@ body {
   }
 }
 
-/* ── Colour (design pass, operator 2026-10-10) ──
-   The main site's forest glow and a soft green-teal shadow. Cards stay
-   white, so their text keeps its contrast; text that sits straight on the
-   glow is ink, ink-muted or forest (≥ 5.2:1 at the glow's strongest, the
-   band under the header), never ink-soft (4.2:1 there). */
+/* ── The two large cards ── */
 
-/* The lesson stage: the one focused card on the lesson page. */
+/* The lesson stage: the one focused paper on the lesson page, white in every light (owner 2026-12-29). */
 @utility stage-card {
-  border: 1.5px solid var(--color-forest-teal);
-  border-radius: 1rem;
-  background-color: #ffffff;
-  box-shadow:
-    0 24px 60px -24px rgb(14 90 60 / 0.45),
-    0 2px 0 rgb(13 148 136 / 0.1);
-}
-
-/* Hub and track cards (each one whole-card link): the same shadow, softer. */
-@utility glow-card {
-  border: 1.5px solid var(--color-teal-line);
-  border-radius: 1rem;
-  background-color: #ffffff;
-  box-shadow:
-    0 18px 44px -26px rgb(14 90 60 / 0.4),
-    0 1px 0 rgb(13 148 136 / 0.08);
-  transition-property: border-color, box-shadow;
-  transition-duration: 150ms;
-  @media (hover: hover) {
-    &:hover {
-      border-color: var(--color-forest);
-      box-shadow:
-        0 22px 52px -24px rgb(14 90 60 / 0.5),
-        0 1px 0 rgb(13 148 136 / 0.12);
-    }
-  }
+  @apply white-card;
+  border-radius: 1.25rem;
 }
 
 /* A harakah mark shown on its own (the Harakat page, a word's changing ending): a dotted circle
@@ -703,24 +748,9 @@ body {
   justify-content: center;
   width: 4.5rem;
   height: 4.5rem;
-  border: 2px dotted var(--color-forest-teal);
+  border: 2px dotted var(--color-border-ui);
   border-radius: 9999px;
-  background-color: #ffffff;
-}
-
-/* Background of the hub, the Qur'an track and its lesson pages: exactly the
-   glow of web/src/app/[locale]/login/page.tsx, drawn by <ForestGlow />. The
-   module has no dark palette; a browser that asks for dark gets the glow
-   toned down. */
-.forest-glow {
-  background:
-    radial-gradient(90rem 42rem at 50% -12rem, rgba(14, 90, 60, 0.42), transparent 68%),
-    radial-gradient(64rem 36rem at 88% 108%, rgba(14, 90, 60, 0.26), transparent 68%);
-}
-@media (prefers-color-scheme: dark) {
-  .forest-glow {
-    opacity: 0.5;
-  }
+  background-color: var(--color-white);
 }
 
 details[open] > summary .chev {
@@ -734,16 +764,8 @@ details[open] > summary .chev {
 
 /* ── Focus, scrolling, motion (§3.8). Unlayered on purpose. ── */
 
-/* 2.4.11: the sticky header never hides a focused element or an anchor. */
-html {
-  scroll-padding-top: 5rem;
-}
-/* At large text sizes the desktop sticky header can wrap to two rows. */
-@media (min-width: 64rem) {
-  html[data-text-size] {
-    scroll-padding-top: 9rem;
-  }
-}
+/* 2.4.11: the header never hides a focused element or an anchor, nor does a phone's bottom bar: the site's
+   scroll-padding (src/sky/styles/dasar.css). */
 
 /* The fact cards' ayah dialog (src/components/surah/AyahDialog.tsx, a modal <dialog>): while it is
    open the page behind does not scroll (wheel, touch, keys; the dialog scrolls inside itself), and
@@ -756,14 +778,14 @@ html:has(dialog[data-ayah-dialog][open]) {
   scrollbar-gutter: stable;
 }
 
-/* 2.4.7 / 2.4.13: one strong focus ring everywhere (forest vs paper 7.90). */
+/* 2.4.7 / 2.4.13: one strong focus ring everywhere: white on the sky, the action colour on a card. */
 :where(a, button, summary, select, input, textarea, [tabindex]):focus-visible {
-  outline: 3px solid var(--color-forest);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 /* Visually hidden radios/checkboxes: ring the label the learner sees. */
 label:has(> .sr-only:focus-visible) {
-  outline: 3px solid var(--color-forest);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -947,14 +969,32 @@ html[data-text-size="sangat-besar"] {
 }
 
 /* ── Print: the cheat sheet (/quran/rumus, plan L32) is a page people print and keep beside a
-   reading. One column on the paper, no header controls and no skip link, each step kept whole on
-   a page (its formula, its example and its basis are one thing); the footer stays, because the
-   page's label ("Dibantu AI, bukan fatwa otoritatif") must travel with it. Only a page that carries
-   [data-rumus-sheet] is touched. */
+   reading. One column on the paper, no header and no skip link, each step kept whole on
+   a page (its formula, its example and its basis are one thing); the end of the page stays, because the
+   page's label ("Dibantu AI, bukan fatwa otoritatif") must travel with it. That layout is only for a page
+   that carries [data-rumus-sheet]; the colours of paper, first, are every page's. */
 @media print {
-  body:has([data-rumus-sheet]) > header,
-  body:has([data-rumus-sheet]) > a[href="#isi"],
-  [data-rumus-sheet] [data-print-hide] {
+  /* Paper is a card without a sky: every page prints in the card's colours, dark on white. */
+  :root {
+    @apply white-card;
+    --card: #ffffff;
+    background: #ffffff;
+    box-shadow: none;
+  }
+  html .lembar {
+    @apply on-white;
+    background: none;
+  }
+  body {
+    color: #000000;
+  }
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+  }
+  /* The page's own controls. The site's header, its foot and its sky are not printed on any page (frame.css). */
+  body:has([data-rumus-sheet]) [data-print-hide] {
     display: none !important;
   }
   [data-rumus-sheet] {

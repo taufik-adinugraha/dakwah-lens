@@ -17,8 +17,8 @@ import { growIn } from "./motion";
  *
  * State is never colour alone (senior-ux.md §3.2): a relative of another religion gets a hatched
  * pattern AND the words "berbeda agama"; a child who died first a dashed border AND "wafat lebih
- * dulu"; an adopted or step child a dotted border AND "bukan ahli waris"; the newest node a 3px
- * outline AND the word "baru". Groups the questionnaire skipped are not drawn: a muted line under
+ * dulu"; an adopted or step child a dotted border AND "bukan ahli waris". The newest node only glows
+ * for a moment, without a word: "baru" under "Istri" read as "istri baru", a new wife. Groups the questionnaire skipped are not drawn: a muted line under
  * the tree says why ("Saudara tidak ditanyakan karena ada anak laki-laki"), which teaches hajb in
  * passing. Under reduced motion new nodes simply appear (motion.ts).
  */
@@ -87,7 +87,7 @@ export function FamilyTree({
 }
 
 const HATCH: CSSProperties = {
-  backgroundImage: "repeating-linear-gradient(135deg, var(--color-paper-deep) 0 6px, #ffffff 6px 12px)",
+  backgroundImage: "repeating-linear-gradient(135deg, var(--color-paper-deep) 0 6px, var(--color-white) 6px 12px)",
 };
 
 function flagKey(f: TreeFlag): string {
@@ -96,8 +96,7 @@ function flagKey(f: TreeFlag): string {
 
 function nodeClass(n: TreeNode): string {
   const border = n.role === "pewaris" ? "border-[3px] border-double border-ink" : n.flags.includes("wafat_dulu") ? "border-2 border-dashed border-border-ui" : n.flags.includes("bukan_ahli") ? "border-2 border-dotted border-border-ui" : "border-[1.5px] border-border-ui";
-  const outline = n.baru ? "outline outline-[3px] outline-offset-2 outline-forest" : "";
-  return `flex min-h-12 min-w-[7.5rem] max-w-[12rem] flex-col items-center justify-center rounded-xl bg-white px-3 py-2 text-center text-base leading-snug text-ink ${border} ${outline}`;
+  return `flex min-h-12 min-w-[7.5rem] max-w-[12rem] flex-col items-center justify-center rounded-xl bg-white px-3 py-2 text-center text-base leading-snug text-ink ${border}`;
 }
 
 function NodeBody({ n, label }: { n: TreeNode; label: (role: string) => string }) {
@@ -114,7 +113,6 @@ function NodeBody({ n, label }: { n: TreeNode; label: (role: string) => string }
           {t(flagKey(f))}
         </span>
       ))}
-      {n.baru ? <span className="mt-0.5 rounded-full bg-forest px-2 text-sm font-semibold text-paper">{t("ui.keluarga_baru")}</span> : null}
     </>
   );
 }
@@ -180,7 +178,7 @@ function TreeList({ rows, label }: { rows: TreeRow[]; label: (role: string) => s
           <li
             key={n.id}
             data-baru={n.baru ? "true" : undefined}
-            className="flex min-h-12 flex-wrap items-center gap-x-2 rounded-xl border border-hairline bg-white px-3 py-2 text-base text-ink"
+            className="flex min-h-12 flex-wrap items-center gap-x-2 rounded-xl white-card px-3 py-2 text-base text-ink"
           >
             <span className="font-semibold">{label(n.role)}</span>
             {n.count > 1 ? <span>{t("ui.keluarga_kali", { n: n.count })}</span> : null}
@@ -190,7 +188,6 @@ function TreeList({ rows, label }: { rows: TreeRow[]; label: (role: string) => s
                 · {t(flagKey(f))}
               </span>
             ))}
-            {n.baru ? <span className="rounded-full bg-forest px-2 text-sm font-semibold text-paper">{t("ui.keluarga_baru")}</span> : null}
           </li>
         )),
       )}

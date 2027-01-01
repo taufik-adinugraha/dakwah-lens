@@ -1,0 +1,517 @@
+{
+ "page": "kitab",
+ "path": "/kitab",
+ "visitor": {
+  "email": "aisyah@example.id",
+  "name": "Aisyah Putri",
+  "role": "superadmin"
+ },
+ "props": {
+  "query": "utang yang belum lunas",
+  "here": "/kitab?q=utang+yang+belum+lunas&kitab=quran,bulugh,tafsir,fs",
+  "shelf": [
+   {
+    "corpus": "quran",
+    "count": 6236,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.96,
+    "on": true
+   },
+   {
+    "corpus": "bukhari",
+    "count": 7554,
+    "language": "en",
+    "leather": "#57297a",
+    "thick": 0.98,
+    "on": false
+   },
+   {
+    "corpus": "muslim",
+    "count": 7218,
+    "language": "id",
+    "leather": "#3f4d17",
+    "thick": 0.98,
+    "on": false
+   },
+   {
+    "corpus": "riyad",
+    "count": 1896,
+    "language": "en",
+    "leather": "#7d1f2d",
+    "thick": 0.81,
+    "on": false
+   },
+   {
+    "corpus": "bulugh",
+    "count": 1767,
+    "language": "en",
+    "leather": "#80420f",
+    "thick": 0.8,
+    "on": true
+   },
+   {
+    "corpus": "tafsir",
+    "count": 11843,
+    "language": "en",
+    "leather": "#6d1b52",
+    "thick": 1.04,
+    "on": true
+   },
+   {
+    "corpus": "bn",
+    "count": 2529,
+    "language": "ar",
+    "leather": "#17407f",
+    "thick": 0.85,
+    "on": false
+   },
+   {
+    "corpus": "umm",
+    "count": 1332,
+    "language": "ar",
+    "leather": "#0c5b6d",
+    "thick": 0.77,
+    "on": false
+   },
+   {
+    "corpus": "fs",
+    "count": 866,
+    "language": "ar",
+    "leather": "#7d1f2d",
+    "thick": 0.71,
+    "on": true
+   },
+   {
+    "corpus": "hs",
+    "count": 747,
+    "language": "ar",
+    "leather": "#80420f",
+    "thick": 0.69,
+    "on": false
+   },
+   {
+    "corpus": "sirah",
+    "count": 228,
+    "language": "ar",
+    "leather": "#6d1b52",
+    "thick": 0.55,
+    "on": false
+   },
+   {
+    "corpus": "fqarib",
+    "count": 183,
+    "language": "id",
+    "leather": "#17407f",
+    "thick": 0.52,
+    "on": false
+   },
+   {
+    "corpus": "fmuin",
+    "count": 112,
+    "language": "ar",
+    "leather": "#0c5b6d",
+    "thick": 0.46,
+    "on": false
+   },
+   {
+    "corpus": "adab",
+    "count": 97,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.44,
+    "on": false
+   },
+   {
+    "corpus": "syamail",
+    "count": 74,
+    "language": "id",
+    "leather": "#57297a",
+    "thick": 0.41,
+    "on": false
+   },
+   {
+    "corpus": "nashaih",
+    "count": 34,
+    "language": "id",
+    "leather": "#3f4d17",
+    "thick": 0.31,
+    "on": false
+   },
+   {
+    "corpus": "bidayat",
+    "count": 28,
+    "language": "id",
+    "leather": "#17407f",
+    "thick": 0.28,
+    "on": false
+   },
+   {
+    "corpus": "aqidah",
+    "count": 12,
+    "language": "id",
+    "leather": "#0c5b6d",
+    "thick": 0.18,
+    "on": false
+   },
+   {
+    "corpus": "ts3",
+    "count": 3,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.01,
+    "on": false
+   }
+  ],
+  "answer": {
+   "state": "partial",
+   "passages": [
+    {
+     "key": "quran-1000",
+     "corpus": "quran",
+     "citation": "QS. Al-Qalam: 46",
+     "arabic": "أَمْ تَسْـَٔلُهُمْ أَجْرًۭا فَهُم مِّن مَّغْرَمٍۢ مُّثْقَلُونَ",
+     "translation": "Apakah kamu meminta upah kepada mereka, lalu mereka diberati dengan hutang?",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS+68:46",
+     "saved": true
+    },
+    {
+     "key": "quran-1001",
+     "corpus": "quran",
+     "citation": "QS. Al-Baqara: 280",
+     "arabic": "وَإِن كَانَ ذُو عُسْرَةٍۢ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍۢ ۚ وَأَن تَصَدَّقُوا۟ خَيْرٌۭ لَّكُمْ ۖ إِن كُنتُمْ تَعْلَمُونَ",
+     "translation": "Dan jika (orang yang berhutang itu) dalam kesukaran, maka berilah tangguh sampai dia berkelapangan. Dan menyedekahkan (sebagian atau semua utang) itu, lebih baik bagimu, jika kamu mengetahui.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS+2:280",
+     "saved": false
+    },
+    {
+     "key": "quran-1002",
+     "corpus": "quran",
+     "citation": "QS. At-Tur: 40",
+     "arabic": "أَمْ تَسْـَٔلُهُمْ أَجْرًۭا فَهُم مِّن مَّغْرَمٍۢ مُّثْقَلُونَ",
+     "translation": "Ataukah kamu meminta upah kepada mereka sehingga mereka dibebani dengan hutang?",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS+52:40",
+     "saved": false
+    },
+    {
+     "key": "quran-1003",
+     "corpus": "quran",
+     "citation": "QS. At-Tin: 7",
+     "arabic": "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ",
+     "translation": "Maka apakah yang menyebabkan kamu mendustakan (hari) pembalasan sesudah (adanya keterangan-keterangan) itu?",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS+95:7",
+     "saved": false
+    },
+    {
+     "key": "quran-1004",
+     "corpus": "quran",
+     "citation": "QS. Al-Mutaffifin: 11",
+     "arabic": "ٱلَّذِينَ يُكَذِّبُونَ بِيَوْمِ ٱلدِّينِ",
+     "translation": "(yaitu) orang-orang yang mendustakan hari pembalasan.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS+83:11",
+     "saved": false
+    },
+    {
+     "key": "bulugh-1005",
+     "corpus": "bulugh",
+     "citation": "Bulugh al-Maram 649",
+     "arabic": "وَعَنْ أَبِي هُرَيْرَةَ ‏- رضى الله عنه ‏- عَنِ اَلنَّبِيِّ ‏- صلى الله عليه وسلم ‏-قَالَ: { نَفْسُ اَلْمُؤْمِنِ مُعَلَّقَةٌ بِدَيْنِهِ, حَتَّى يُقْضَى عَنْهُ }  رَوَاهُ أَحْمَدُ, وَاَلتِّرْمِذِيُّ وَحَسَّنَهُ  1‏ .‏‏1 ‏- صحيح.‏ رواه أحمد (2/440 و 475 و 508)‏، والترمذي (1078)‏ و (1079)‏، وقال الترمذي: \"هذا حديث حسن\".‏ قلت: هو صحيح؛ إذ له شواهد عن أربعة من الصحابة ذكرتها \"بالأصل\".‏",
+     "translation": "Abu Hurairah (RAA) narrated that the Messenger of Allah said, \"A believer‘s soul remains suspended according to his debt until it is settled or paid off on his behalf\". Related by Ahmad and At-Tirmidhi.",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Bulugh+al-Maram+649",
+     "saved": false
+    },
+    {
+     "key": "bulugh-1007",
+     "corpus": "bulugh",
+     "citation": "Bulugh al-Maram 969",
+     "arabic": "وَعَنِ اِبْنِ عُمَرَ ‏-رَضِيَ اَللَّهُ عَنْهُمَا‏-; { أَنَّ اَلنَّبِيَّ ‏- صلى الله عليه وسلم ‏-نَهَى عَنْ بَيْعِ اَلْكَالِئِ بِالْكَالِئِ, يَعْنِي: اَلدَّيْنِ بِالدَّيْنِ }  رَوَاهُ إِسْحَاقُ, وَالْبَزَّارُ بِإِسْنَادٍ ضَعِيفٍ  1‏ .‏‏1 ‏- ضعيف.‏ وهو في \" كشف الأستار \" ( 1280 )‏، ورواه الدارقطني، والطحاوي، والحاكم، والبيهقي، وضعفه جمع غفير من أهل العلم، وذلك لتفرد موسى بن عبيدة الزبيدي، به.‏ قال الحافظ في \" التلخيص \" ( 3 / 26 )‏: \" قال أحمد بن حنبل: لا تحل عندي عنه الرواية، ولا أعرف هذا الحديث عن غيره، وقال أيضا: ليس في هذا صحيح يصح، لكن إجماع الناس على أنه لا يجوز بيع دين بدين \".‏",
+     "translation": "Dari Ibnu 'Umar radhiyallahu 'anhuma: Nabi ﷺ melarang menjual utang dengan utang, yakni piutang yang pembayarannya ditangguhkan ditukar dengan piutang lain yang juga ditangguhkan.",
+     "language": "en",
+     "grade": "weak",
+     "more": false,
+     "address": "/kitab?q=Bulugh+al-Maram+969",
+     "saved": false
+    },
+    {
+     "key": "bulugh-1008",
+     "corpus": "bulugh",
+     "citation": "Bulugh al-Maram 1011",
+     "arabic": "وَفِي رِوَايَةٍ لِلْبُخَارِيِّ: { فَمَنْ مَاتَ وَلَمْ يَتْرُكْ وَفَاءً }   1‏ .‏‏1 ‏- البخاري برقم ( 6731 )‏.‏",
+     "translation": "A narration by al-Bukhari has:\n\"Whoever dies and leavings nothing to discharge his debt...\"",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Bulugh+al-Maram+1011",
+     "saved": false
+    },
+    {
+     "key": "bulugh-1009",
+     "corpus": "bulugh",
+     "citation": "Bulugh al-Maram 991",
+     "arabic": "عَنْ أَبِي بَكْرِ بْنِ عَبْدِ اَلرَّحْمَنِ, عَنْ أَبِي هُرَيْرَةَ ‏- رضى الله عنه ‏- : سَمِعْتُ رَسُولَ اَللَّهِ ‏- صلى الله عليه وسلم ‏-يَقُولُ: { مَنْ أَدْرَكَ مَالَهُ بِعَيْنِهِ عِنْدَ رَجُلٍ قَدْ أَفْلَسَ, فَهُوَ أَحَقُّ بِهِ مِنْ غَيْرِهِ }  مُتَّفَقٌ عَلَيْهِ  1‏ .‏‏1 ‏- صحيح.‏ رواه البخاري ( 2402 )‏، ومسلم ( 1559 )‏.‏",
+     "translation": "Narrated Abu Bakr bin 'Abdur-Rahman on the authority of Abu Hurairah (RA):\nWe heard Allah's Messenger (ﷺ) say: \"If a creditor finds his very property with a debtor who becomes bankrupt, he is more entitled to it than anyone else.\"\n\n.",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Bulugh+al-Maram+991",
+     "saved": false
+    },
+    {
+     "key": "bulugh-1010",
+     "corpus": "bulugh",
+     "citation": "Bulugh al-Maram 995",
+     "arabic": "وَعَنْ عَمْرِو بْنِ اَلشَّرِيدِ, عَنْ أَبِيهِ قَالَ: قَالَ رَسُولُ اَللَّهِ ‏- صلى الله عليه وسلم ‏-{ لَيُّ اَلْوَاجِدِ يُحِلُّ عِرْضَهُ وَعُقُوبَتَهُ }  رَوَاهُ أَبُو دَاوُدَ, وَالنَّسَائِيُّ, وَعَلَّقَهُ اَلْبُخَارِيُّ, وَصَحَّحَهُ اِبْنُ حِبَّانَ  1‏ .‏‏1 ‏- حسن.‏ رواه البخاري معلقا ( 5 / 62 )‏، ووصله أبو داود ( 3628 )‏، والنسائي ( 7 / 316 )‏، وأيضا ابن ماجه ( 3627 )‏، وابن حبان ( 1164 )‏.‏ وقال الحافظ في \" الفتح \": \" إسناده حسن \".‏ و\" اللي \": المطل.‏ و \" الواجد \": الغني.‏ علق البخاري عن سفيان قوله: عرضه: يقول: مطلتني.‏ وعقوبته: الحبس.‏ قلت: ودليل الحبس في الشريعة حديث بهز بن حكيم، عن أبيه، عن جده، أن النبي ‏-صلى الله عليه وسلم‏- حبس رجلا في تهمة، ثم خلى عنه وهو حديث حسن، وقد خرجته في كتاب \" الأقضية النبوية \" لابن الطلاع ‏-يسر الله نشره‏-.‏",
+     "translation": "Narrated 'Amr bin ash-Sharid on the authority of his father:\nAllah's Messenger (ﷺ) said: \"Delay in payment on the part of one who possesses the means, makes it lawful to dishonor and punish him.\"\n\n.",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Bulugh+al-Maram+995",
+     "saved": false
+    },
+    {
+     "key": "tafsir-1011",
+     "corpus": "tafsir",
+     "citation": "Tafsir Ibn Kathir on 2:278",
+     "verse": "QS 2:278",
+     "arabic": "يقول تعالى آمرا عباده المؤمنين بتقواه ناهيا لهم عما يقربهم إلى سخطه ويبعدهم عن رضاه فقال \"يا أيها الذين آمنوا اتقوا الله\" أي خافوه وراقبوه فيما تفعلون \"وذروا ما بقي من الربا\" أي اتركوا ما لكم على الناس من الزيادة على رءوس الأموال بعد هذا الإنذار \"إن كنتم مؤمنين\" أي بما شرع الله لكم من تحليل البيع وتحريم الربا وغير ذلك. وقد ذكر زيد بن أسلم وابن جريج ومقاتل بن حيان والسدي أن هذا السياق نزل في بني عمرو بن عمير من ثقيف وبني المغيرة من بني مخزوم كان بينهم ربا في الجاهلية فلما جاء الإسلام ودخلوا فيه طلبت ثقيف أن تأخذه منهم فتشاوروا وقالت بنو المغيرة لا نؤدي الربا في الإسلام بكسب الإسلام فكتب في ذلك عتاب بن أسيد نائب مكة إلى رسول الله صلى الله عليه وسلم فنزلت هذه الآية فكتب بها رسول الله - صلى الله عليه وسلم - إليه \"يا أيها الذين آمنوا اتقوا الله وذروا ما بقي من الربا إن كنتم مؤمنين فإن لم تفعلوا فأذنوا بحرب من الله ورسوله\" فقالوا نتوب إلى الله ونذر ما بقي من الربا فتركوه كلهم وهذا تهديد شديد ووعيد أكيد لمن استمر على تعاطي الربا بعد الإنذار قال ابن جريج قال ابن عباس فأذنوا بحرب أي استيقنوا …",
+     "translation": "ease or decrease. The first Riba that I annul is the Riba of Al-`Abbas bin `Abdul-Muttalib, all of it is annulled.)\nBeing Kind to Debtors Who Face Financial Difficulties\nAllah said,\nوَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَى مَيْسَرَةٍ وَأَن تَصَدَّقُواْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ\n(And if the debtor is having a hard time, then grant him time till it is easy for him to repay; but if you remit it by way of charity, that is better for you if you did but know.) Allah commands creditors to be patient with debtors who are having a hard time financially,\nوَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَى مَيْسَرَةٍ\n(And if the debtor is having a hard time (has no money), then grant him time till it is easy for him to repay.)\nDuring the time of Jahiliyyah, when the debt came to term, the creditor would say to the debtor, \"Either pay now or interest will be added to the debt.\"\nAllah encouraged creditors to give debtors respite regarding their debts and promised all that is good, and a great reward from Him for this righteous deed,\nوَأَن تَصَدَّقُواْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ\n(But if you remit it by way of charity, that is better for you if you did but know) meaning, if you forfeit your debts and cancel them completely.\nImam Ahmad recorded that Sulayman bin Buraydah said that his father said, \"I heard the Messenger of Allah ﷺ say,\n«مَنْ أَنْظَرَ مُعْسِرًا، فَلَهُ بِكُلِّ …",
+     "language": "en",
+     "grade": null,
+     "more": true,
+     "address": "/kitab?buka=tafsir-1011",
+     "saved": false
+    },
+    {
+     "key": "tafsir-1014",
+     "corpus": "tafsir",
+     "citation": "Tafsir Ibn Kathir on 2:280",
+     "verse": "QS 2:280",
+     "arabic": "يأمر تعالى بالصبر على المعسر الذي لا يجد وفاء فقال \"وإن كان ذو عسرة فنظرة إلى ميسرة\" لا كما كان أهل الجاهلية يقول أحدهم لمدينه إذا حل عليه الدين إما أن تقضي وإما أن تربي ثم يندب إلى الوضع عنه ويعد على ذلك الخير والثواب الجزيل فقال \"وأن تصدقوا خير لكم إن كنتم تعلمون\" أي وإن تتركوا رأس المال بالكلية وتضعوه عن المدين وقد وردت الأحاديث من طرق متعددة عن النبي - صلى الله عليه وسلم - بذلك \"فالحديث الأول\" عن أبي أمامة أسعد بن زرارة قال الطبراني حدثنا عبدالله بن محمد بن شعيب المرجاني حدثنا يحيى بن حكيم المقوم حدثنا محمد بن بكر البرساني حدثنا عبدالله بن أبي زياد حدثني عاصم بن عبيدالله عن أبي أمامة أسعد بن زرارة قال: قال رسول الله - صلى الله عليه وسلم - \"من سره أن يظله الله يوم لا ظل إلا ظله فلييسر علي معسر أو ليضع عنه\". \"حديث آخر\" عن بريدة قال الإمام أحمد حدثنا عفان حدثنا عبدالوارث حدثنا محمد بن جحادة عن سليمان بن بريدة عن أبيه قال سمعت النبي - صلى الله عليه وسلم - يقول \"من أنظر معسرا فله بكل يوم مثله صدقة\". قال ثم سمعته يقول \"من أنظر معسرا فله بكل يوم مثلاه صدقة\" قلت سمعتك يا رسول الله تقول \"من …",
+     "translation": "ease or decrease. The first Riba that I annul is the Riba of Al-`Abbas bin `Abdul-Muttalib, all of it is annulled.)\nBeing Kind to Debtors Who Face Financial Difficulties\nAllah said,\nوَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَى مَيْسَرَةٍ وَأَن تَصَدَّقُواْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ\n(And if the debtor is having a hard time, then grant him time till it is easy for him to repay; but if you remit it by way of charity, that is better for you if you did but know.) Allah commands creditors to be patient with debtors who are having a hard time financially,\nوَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَى مَيْسَرَةٍ\n(And if the debtor is having a hard time (has no money), then grant him time till it is easy for him to repay.)\nDuring the time of Jahiliyyah, when the debt came to term, the creditor would say to the debtor, \"Either pay now or interest will be added to the debt.\"\nAllah encouraged creditors to give debtors respite regarding their debts and promised all that is good, and a great reward from Him for this righteous deed,\nوَأَن تَصَدَّقُواْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ\n(But if you remit it by way of charity, that is better for you if you did but know) meaning, if you forfeit your debts and cancel them completely.\nImam Ahmad recorded that Sulayman bin Buraydah said that his father said, \"I heard the Messenger of Allah ﷺ say,\n«مَنْ أَنْظَرَ مُعْسِرًا، فَلَهُ بِكُلِّ …",
+     "language": "en",
+     "grade": null,
+     "more": true,
+     "address": "/kitab?buka=tafsir-1014",
+     "saved": false
+    },
+    {
+     "key": "tafsir-1015",
+     "corpus": "tafsir",
+     "citation": "Tafsir Ibn Kathir on 2:281",
+     "verse": "QS 2:281",
+     "arabic": "ثم قال تعالى يعظ عباده ويذكرهم زوال الدنيا وفناء ما فيها من الأموال وغيرها وإتيان الآخرة والرجوع إليه تعالى ومحاسبته تعالى خلقه على ما عملوا ومجازاته إياهم بما كسبوا من خير وشر ويحذرهم عقوبته: \"واتقوا يوما ترجعون فيه إلى الله ثم توفى كل نفس ما كسبت وهم لا يظلمون\" وقد روي أن هذه الآية آخر آية نزلت من القرآن العظيم فقال ابن لهيعة حدثني عطاء بن دينار عن سعيد بن جبير قال آخر ما نزل من القرآن كله \"واتقوا يوما ترجعون فيه إلى الله ثم توفى كل نفس ما كسبت وهم لا يظلمون\" وعاش النبي - صلى الله عليه وسلم - بعد نزول هذه الآية تسع ليال ثم مات يوم الاثنين لليلتين خلتا من ربيع الأول رواه ابن أبي حاتم وقد رواه ابن مردويه من حديث المسعودي عن حبيب بن أبي ثابت عن سعيد بن جبير عن ابن عباس قال آخر آية نزلت \"واتقوا يوما ترجعون فيه إلى الله\" وقد رواه النسائي من حديث يزيد النحوي عن عكرمة عن عبدالله بن عباس قال آخر شيء نزل من القرآن \"واتقوا يوما ترجعون فيه إلى الله ثم توفى كل نفس ما كسبت وهم لا يظلمون\" وكذا رواه الضحاك والعوفي عن ابن عباس وروى الثوري عن الكلبي عن أبي صالح عن ابن عباس قال آخر آية نزلت \"واتقوا …",
+     "translation": "ease or decrease. The first Riba that I annul is the Riba of Al-`Abbas bin `Abdul-Muttalib, all of it is annulled.)\nBeing Kind to Debtors Who Face Financial Difficulties\nAllah said,\nوَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَى مَيْسَرَةٍ وَأَن تَصَدَّقُواْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ\n(And if the debtor is having a hard time, then grant him time till it is easy for him to repay; but if you remit it by way of charity, that is better for you if you did but know.) Allah commands creditors to be patient with debtors who are having a hard time financially,\nوَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَى مَيْسَرَةٍ\n(And if the debtor is having a hard time (has no money), then grant him time till it is easy for him to repay.)\nDuring the time of Jahiliyyah, when the debt came to term, the creditor would say to the debtor, \"Either pay now or interest will be added to the debt.\"\nAllah encouraged creditors to give debtors respite regarding their debts and promised all that is good, and a great reward from Him for this righteous deed,\nوَأَن تَصَدَّقُواْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ\n(But if you remit it by way of charity, that is better for you if you did but know) meaning, if you forfeit your debts and cancel them completely.\nImam Ahmad recorded that Sulayman bin Buraydah said that his father said, \"I heard the Messenger of Allah ﷺ say,\n«مَنْ أَنْظَرَ مُعْسِرًا، فَلَهُ بِكُلِّ …",
+     "language": "en",
+     "grade": null,
+     "more": true,
+     "address": "/kitab?buka=tafsir-1015",
+     "saved": false
+    },
+    {
+     "key": "tafsir-1016",
+     "corpus": "tafsir",
+     "citation": "Tafsir Ibn Kathir on 2:279",
+     "verse": "QS 2:279",
+     "arabic": "وهذا تهديد شديد ووعيد أكيد لمن استمر على تعاطي الربا بعد الإنذار قال ابن جريج قال ابن عباس فأذنوا بحرب أي استيقنوا بحرب من الله ورسوله وتقدم من رواية ربيعة بن كلثوم عن أبيه عن سعيد بن جبير عن ابن عباس قال: يقال يوم القيامة لآكل الربا خذ سلاحك للحرب ثم قرأ \"فإن لم تفعلوا فأذنوا بحرب من الله ورسوله\" وقال علي بن أبي طلحة عن ابن عباس \"فإن لم تفعلوا فأذنوا بحرب من الله ورسوله\" فمن كان مقيما على الربا لا ينزع عنه كان حقا على إمام المسلمين أن يستتيبه فإن نزع وإلا ضرب عنقه وقال ابن أبي حاتم حدثنا علي بن الحسين حدثنا محمد بن بشار حدثنا عبدالأعلى حدثنا هشام بن حسان عن الحسن وابن سيرين أنهما قالا والله إن هؤلاء الصيارفة لأكلة الربا وإنهم قد أذنوا بحرب من الله ورسوله ولو كان على الناس إمام عادل لاستتابهم فإن تابوا وإلا وضع فيهم السلاح وقال قتادة أوعدهم الله بالقتل كما يسمعون وجعلهم بهرجا أين ما أتوا فإياكم ومخالطة هذه البيوع من الربا فإن الله قد أوسع الحلال وأطابه فلا يلجئنكم إلى معصيته فاقة. رواه ابن أبي حاتم وقال الربيع بن أنس أوعد الله آكل الربا بالقتل رواه ابن جرير وقال السهيلي: ولهذا قالت …",
+     "translation": "ease or decrease. The first Riba that I annul is the Riba of Al-`Abbas bin `Abdul-Muttalib, all of it is annulled.)\nBeing Kind to Debtors Who Face Financial Difficulties\nAllah said,\nوَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَى مَيْسَرَةٍ وَأَن تَصَدَّقُواْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ\n(And if the debtor is having a hard time, then grant him time till it is easy for him to repay; but if you remit it by way of charity, that is better for you if you did but know.) Allah commands creditors to be patient with debtors who are having a hard time financially,\nوَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَى مَيْسَرَةٍ\n(And if the debtor is having a hard time (has no money), then grant him time till it is easy for him to repay.)\nDuring the time of Jahiliyyah, when the debt came to term, the creditor would say to the debtor, \"Either pay now or interest will be added to the debt.\"\nAllah encouraged creditors to give debtors respite regarding their debts and promised all that is good, and a great reward from Him for this righteous deed,\nوَأَن تَصَدَّقُواْ خَيْرٌ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ\n(But if you remit it by way of charity, that is better for you if you did but know) meaning, if you forfeit your debts and cancel them completely.\nImam Ahmad recorded that Sulayman bin Buraydah said that his father said, \"I heard the Messenger of Allah ﷺ say,\n«مَنْ أَنْظَرَ مُعْسِرًا، فَلَهُ بِكُلِّ …",
+     "language": "en",
+     "grade": null,
+     "more": true,
+     "address": "/kitab?buka=tafsir-1016",
+     "saved": false
+    },
+    {
+     "key": "tafsir-1017",
+     "corpus": "tafsir",
+     "citation": "Tafsir Ibn Kathir on 2:282",
+     "verse": "QS 2:282",
+     "arabic": "هذه الآية الكريمة أطول آية في القرآن العظيم وقد قال الإمام أبو جعفر بن جرير حدثنا يونس أخبرنا ابن وهب أخبرني يونس عن ابن شهاب قال حدثني سعيد بن المسيب أنه بلغه أن أحدث القرآن بالعرش آية الدين وقال الإمام أحمد حدثنا عفان حدثنا حماد بن سلمة عن علي بن زيد عن يوسف بن مهران عن ابن عباس أنه قال لما نزلت آية الدين قال رسول الله - صلى الله عليه وسلم - \"إن أول من جحد آدم عليه السلام إن الله لما خلق آدم مسح ظهره فأخرج منه ما هو ذار إلى يوم القيامة فجعل يعرض ذريته عليه فرأى فيهم رجلا يزهر فقال أي رب من هذا؟ قال هو ابنك داود قال أي رب كم عمره؟ قال ستون عاما قال رب زد في عمره قال لا إلا أن أزيده من عمرك وكان عمر آدم ألف سنة فزاده أربعين عاما فكتب عليه بذلك كتابا وأشهد عليه الملائكة فلما احتضر آدم وأتته الملائكة قال إنه قد بقي من عمري أربعون عاما فقيل له إنك قد وهبتها لابنك داود قال ما فعلت فأبرز الله عليه الكتاب وأشهد عليه الملائكة\" وحدثنا أسود بن عامر عن حماد بن سلمة فذكره وزاد فيه \"فأتمها الله لداود مائة وأتمها لآدم ألف سنة\". وكذا رواه ابن أبي حاتم عن يوسف بن أبي حبيب عن أبي داود الطيالسي عن حماد …",
+     "translation": "The Necessity of Writing Transactions That Take Effect Later on\nThis Ayah is the longest in the Glorious Qur'an. Imam Abu Ja`far bin Jarir recorded that Sa`id bin Al-Musayyib said that he was told that the Ayah most recently revealed from above the Throne -- the last Ayah to be revealed in the Qur'an -- was the Ayah about debts.\nAllah's statement,\nيأَيُّهَا الَّذِينَ ءَامَنُواْ إِذَا تَدَايَنتُم بِدَيْنٍ إِلَى أَجَلٍ مُّسَمًّى فَاكْتُبُوهُ\n(O you who believe! When you contract a debt for a fixed period, write it down) directs Allah's believing servants to record their business transactions when their term is delayed, to preserve the terms and timing of these transactions, and the memory of witnesses, as mentioned at the end of the Ayah,\nذَلِكُمْ أَقْسَطُ عِندَ اللَّهِ وَأَقْوَمُ لِلشَّهَـدَةِ وَأَدْنَى أَلاَّ تَرْتَابُواْ\n(that is more just with Allah; more solid as evidence, and more convenient to prevent doubts among yourselves.)\nThe Two Sahihs recorded that Ibn `Abbas said, \"Allah's Messenger ﷺ came to Al-Madinah, while the people were in the habit of paying in advance for fruits to be delivered within one or two years. The Messenger of Allah ﷺ said,\n«مَنْ أَسْلَفَ، فَلْيُسْلِفْ فِي كَيْلٍ مَعْلُومٍ، وَوَزْنٍ مَعْلُومٍ، إِلَى أَجَلٍ مَعْلُوم»\n(Whoever pays money in advance (for dates to be delivered later) should pay it for known specified measure and weight (of the dates) …",
+     "language": "en",
+     "grade": null,
+     "more": true,
+     "address": "/kitab?buka=tafsir-1017",
+     "saved": false
+    },
+    {
+     "key": "fs-1006",
+     "corpus": "fs",
+     "citation": "Fiqh as-Sunnah",
+     "chapter": "القرض / مطل الغني ظلم",
+     "arabic": "> أداءها أدى الله عنه، ومن أخذها يريد إتلافها أتلفه الله \". مطل الغني ظلم : عن أبي هريرة أن رسول الله، صلى الله عليه وسلم، قال: \" مطل الغني ظلم، وإذا أتبع أحدكم على ملئ فليتبع \" (1) . رواه أبو داودو غيره. استحباب إنظار المعسر: يقول الله سبحانه: \" وإن كان ذو عسرة فنظرة إلى ميسرة وأن تصدقوا خير لكم إن كنتم تعلمون \" (2) . 1 - وروي عن أبي قتادة أنه طلب غريما له فتوارى ثم وجده، فقال: إني معسر، فقال: الله (3) ؟ قال: فإني سمعت رسول الله، صلى الله عليه وسلم، يقول: \" من سره أن ينجيه الله من كرب يوم القيامة فلينفس (1) أي إذا أحيل على غني فليقبل الاحالة. (2) سورة البقرة آية رقم 280. (3) الهمزة الاولى ممدودة على الاستفهام والثانية من غير مدوالهاء فيهما مكسورة.",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=fs-1006",
+     "saved": false
+    },
+    {
+     "key": "fs-1012",
+     "corpus": "fs",
+     "citation": "Fiqh as-Sunnah",
+     "chapter": "القرض",
+     "arabic": "> القرض : معناه: القرض هو المال الذي يعطيه المقرض للمقترض ليرد مثله إليه عند قدرته عليه، وهو في أصل اللغة: القطع. وسمي المال الذي يأخذه المقترض بالقرض لان المقرض يقطعه قطعة من ماله. مشروعيته: وهو قربة يتقرب بها إلى الله سبحانه، لما فيه من الرفق بالناس، والرحمة بهم، وتيسير أمورهم، وتفريج كربهم. وإذا كان الاسلام ندب إليه وحبب فيه بالنسبة للمقترض فإنه أباحه للمقترض، ولم يجعله من باب المسألة المكروهة لانه يأخذ المال لينتفع به في قضاء حوائجه ثم يرد مثله. 1 - روى أبو هريرة أن النبي، صلى الله عليه وسلم،",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=fs-1012",
+     "saved": false
+    },
+    {
+     "key": "fs-1013",
+     "corpus": "fs",
+     "citation": "Fiqh as-Sunnah",
+     "chapter": "الرهن",
+     "arabic": "> الرهن : تعريفه: يطلق الرهن في اللغة على الثبوت والدوام، كما يطلق على الحبس. فمن الاول قولهم: نعمة راهنة، أي ثابتة ودائمة. ومن الثاني قوله تعالى: \" كل نفس بما كسبت رهينة \" (1) . أي محبوسة بكسبها وعملها. وأما معناه في الشرع: فقد عرفه العلماء بأنه جعل عين لها قيمة مالية في نظر الشرع وثيقة بدين (2) ، بحيث يمكن أخذ ذلك الدين، أو أخذ بعضه من تلك العين. فإذا استدان شخص دينا من شخص آخر وجعل له في (1) سورة المدثر آية رقم 38. (2) شيئا مستوثقا به، وذلك لان الدين أصبح بحبس هذه العين محكما لابد من أدائه أو تضيع على المدين العين المرهونة كلها أو بعضها بحسب ذلك الدين.",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?buka=fs-1013",
+     "saved": false
+    }
+   ],
+   "low": false,
+   "asked": "words",
+   "bulugh": false
+  },
+  "doa": {
+   "total": 194,
+   "topics": [
+    {
+     "slug": "perlindungan",
+     "name": "Doa Perlindungan",
+     "short": "Perlindungan",
+     "lead": "memohon perlindungan Allah dari keburukan",
+     "count": 65
+    },
+    {
+     "slug": "ampunan",
+     "name": "Doa Minta Ampunan",
+     "short": "Ampunan",
+     "lead": "memohon ampunan Allah atas dosa",
+     "count": 51
+    },
+    {
+     "slug": "tobat",
+     "name": "Doa Taubat",
+     "short": "Taubat",
+     "lead": "kembali kepada Allah setelah berbuat dosa",
+     "count": 40
+    },
+    {
+     "slug": "hidayah",
+     "name": "Doa Minta Hidayah",
+     "short": "Hidayah",
+     "lead": "memohon petunjuk dan keteguhan di jalan yang lurus",
+     "count": 20
+    },
+    {
+     "slug": "syukur",
+     "name": "Doa Syukur",
+     "short": "Syukur",
+     "lead": "mensyukuri nikmat yang Allah berikan",
+     "count": 19
+    },
+    {
+     "slug": "wafat-kubur",
+     "name": "Doa untuk Orang Meninggal",
+     "short": "Yang wafat",
+     "lead": "mendoakan yang telah wafat",
+     "count": 18
+    },
+    {
+     "slug": "waktu-sulit",
+     "name": "Doa Saat Susah",
+     "short": "Saat susah",
+     "lead": "memohon jalan keluar saat hidup terasa berat",
+     "count": 17
+    },
+    {
+     "slug": "rezeki",
+     "name": "Doa Minta Rezeki",
+     "short": "Rezeki",
+     "lead": "memohon rezeki yang halal dan berkah",
+     "count": 17
+    },
+    {
+     "slug": "fitnah",
+     "name": "Doa Terhindar dari Fitnah",
+     "short": "Fitnah",
+     "lead": "memohon dijauhkan dari fitnah dan ujian",
+     "count": 13
+    },
+    {
+     "slug": "sakit-syifa",
+     "name": "Doa untuk Orang Sakit",
+     "short": "Orang sakit",
+     "lead": "memohon kesembuhan bagi yang sakit",
+     "count": 12
+    },
+    {
+     "slug": "pagi-petang",
+     "name": "Dzikir Pagi dan Petang",
+     "short": "Pagi & petang",
+     "lead": "dibaca di pagi dan sore hari",
+     "count": 11
+    },
+    {
+     "slug": "sabar",
+     "name": "Doa Minta Kesabaran",
+     "short": "Sabar",
+     "lead": "memohon kesabaran dalam menghadapi ujian",
+     "count": 9
+    },
+    {
+     "slug": "safar",
+     "name": "Doa Safar dan Naik Kendaraan",
+     "short": "Bepergian",
+     "lead": "dibaca ketika bepergian",
+     "count": 9
+    },
+    {
+     "slug": "keluarga-anak",
+     "name": "Doa untuk Anak dan Keluarga",
+     "short": "Anak & keluarga",
+     "lead": "mendoakan keluarga dan keturunan",
+     "count": 6
+    },
+    {
+     "slug": "ilmu",
+     "name": "Doa Menuntut Ilmu",
+     "short": "Ilmu",
+     "lead": "memohon ilmu yang bermanfaat",
+     "count": 6
+    },
+    {
+     "slug": "hutang",
+     "name": "Doa Lunas Hutang",
+     "short": "Hutang",
+     "lead": "memohon dilunaskan dari beban hutang",
+     "count": 4
+    }
+   ]
+  },
+  "signedIn": true
+ }
+}

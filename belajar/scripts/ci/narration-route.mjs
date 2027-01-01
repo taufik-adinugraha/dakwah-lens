@@ -251,3 +251,14 @@ async function answerNarration(route, pathname, index, served, delays, holdMs, f
   }
   return answer();
 }
+
+/**
+ * The site's own css cuts off whatever sticks out sideways (`overflow-x: clip` on html and body, src/sky/styles/dasar.css),
+ * so a page too wide would no longer scroll sideways: it would lose its edge, unseen by every check that asks how far
+ * the page scrolls. In these checks nothing is cut off, so they see it as before. (An adopted sheet: the CSP allows it.)
+ */
+export const nothingCutOff = () => {
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync("html, body { overflow-x: visible !important; }");
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+};

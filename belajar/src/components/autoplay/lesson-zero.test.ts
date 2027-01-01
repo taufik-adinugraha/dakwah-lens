@@ -24,7 +24,7 @@ import {
   type AutoplaySequence,
   type AutoplayState,
 } from "@/lib/autoplay";
-import { exampleProblems, sequenceProblems } from "@/lib/autoplay/checks";
+import { driveToEnd, exampleProblems, sequenceProblems } from "@/lib/autoplay/checks";
 import { composeFor, composeInput } from "@/lib/compose-content";
 import { SURAHS, WORD_AR } from "@/lib/content";
 import { CURRICULUM, taughtAt, taughtInZero, ZERO_HOST } from "@/lib/curriculum";
@@ -35,6 +35,8 @@ import { wordVoice } from "@/lib/wordvoice";
 
 import en from "../../../messages/en.json";
 import id from "../../../messages/id.json";
+
+import { BA_FATHAH } from "@/lib/star";
 
 import { stageSequence, zeroExamplesFor, zeroSequence } from "./build";
 import { captionCue, stageExample, stageFrame, stageMarks } from "./caption";
@@ -340,11 +342,15 @@ describe("where it is linked", () => {
     expect(read("src/proxy.ts")).toContain("new Set(SURAH_SLUGS)");
   });
 
-  it("the card: one link to it, its title, no Arabic, nothing else to click", () => {
+  it("the card: one link to it, its title, nothing else to click; its only Arabic is the letter in its star", () => {
     const html = card("id");
     expect(html).toMatch(/^<a [^>]*href="\/quran\/pengantar"[^>]*data-intro-card="true"|^<a [^>]*data-intro-card="true"[^>]*href="\/quran\/pengantar"/);
     expect(html.match(/<a /g)).toHaveLength(1);
-    expect(html).not.toMatch(/<button|[؀-ۿ]|sr-only/);
+    expect(html).not.toMatch(/<button|sr-only/);
+    // ba with fathah, as on the front page, and not read aloud: the lesson has no ayah, so it cites nothing.
+    const star = /<span class="bintang" aria-hidden="true">[\s\S]*?<\/svg><span [^>]*>([^<]*)<\/span><\/span>/.exec(html);
+    expect(star?.[1]).toBe(BA_FATHAH);
+    expect(html.replace(star![0], "")).not.toMatch(/[؀-ۿ]/);
     expect(html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")).toContain("Pengantar: harakat dan tiga jenis kata");
     expect(card("en").replace(/<[^>]+>/g, " ")).toContain("Introduction: vowel marks and the three kinds of word");
     expect(Object.keys(id.Intro)).toEqual(Object.keys(en.Intro));
@@ -353,7 +359,7 @@ describe("where it is linked", () => {
   it("listed FIRST on the track page and on the Al-Fatihah page; one quiet line on the first ayah", () => {
     const track = read("src/app/[locale]/quran/page.tsx");
     expect(track.indexOf("<IntroCard")).toBeGreaterThan(-1);
-    expect(track.indexOf("<IntroCard")).toBeLessThan(track.indexOf("{SURAHS.map((s) => {"));
+    expect(track.indexOf("<IntroCard")).toBeLessThan(track.indexOf("{available.map((s) => ("));
     // … only while the surah that hosts it is published: the ONE rule (lib/curriculum.ts
     // introOpen), which the curriculum page asks for its row too (curriculumOutline.test.ts).
     expect(track).toContain("{introOpen(published) && (");
@@ -366,7 +372,11 @@ describe("where it is linked", () => {
     const ayah = read("src/app/[locale]/quran/[surah]/[ayah]/page.tsx");
     expect(ayah).toContain("data-intro-hint");
     expect(ayah).toContain("ZERO_HOST?.slug === s.slug && a.ayah === s.ayat[0].ayah");
-    expect([id.Intro.ayah1_question, id.Intro.ayah1_link]).toEqual(["Belum mengenal harakat?", "Mulai dari Pengantar."]);
+    // In words a first-time visitor knows ("harakat" is what the lesson teaches), and how long it takes.
+    expect([id.Intro.ayah1_question, id.Intro.ayah1_link]).toEqual(["Belum kenal tanda bunyi huruf Arab?", "Mulai dari Pengantar, 5 menit."]);
+    expect(id.Front.primer).toBe(id.Intro.ayah1_question);
+    expect(en.Front.primer).toBe(en.Intro.ayah1_question);
+    expect(driveToEnd(seq, "biasa", "prompt").ms / 60_000).toBeCloseTo(5, 0);
     // The ayah page no longer hands the primer to its stage by the primer's own ayah.
     expect(ayah).toContain("primerAyah(composeFile.primer) === a.ayah");
     expect(ayahHref("al-fatihah", 1)).toBe("/quran/al-fatihah/1");

@@ -18,11 +18,14 @@
  * the curriculum's, copied by the pipeline (build_map.py) into content/map/${slug}.json with each
  * name, for every surah that is switched on (pipeline/authored/${slug}.map.json; Al-Fatihah only
  * today). lessonMapProblems holds a file to the curriculum at build time (src/lib/map-content.ts)
- * and in the tests; lessonMapInputOf turns one ayah's entry into what the lesson needs: the
- * opening steps of the autoplay sequence — ONE per group, in step with the narrator ("map:new",
- * "map:learnt", "map:later", right after the imam's recitation; each with its lines, MAP_LINES)
- * —, the closing ("learned", right before the recap), and the card the stage shows with each
- * (LessonMapCard.tsx).
+ * and in the tests; lessonMapInputOf turns one ayah's entry into what the lesson needs: its map
+ * steps in the autoplay sequence — ONE per group, in step with the narrator, each with its lines
+ * (MAP_LINES): "map:learnt" before the warm-up, "map:new" after the words, "learned" right before
+ * the recap — and the card the stage shows with each (LessonMapCard.tsx).
+ *
+ * What is taught LATER is in the file and in no lesson (owner 2026-12-30: "new things after the
+ * words, no coming later list"): `later` and `lanjut` hold the file to the curriculum, and their
+ * recorded lines (map:later, map:focus) stay in the manifests unplayed.
  *
  * Pure (type imports only): scripts/autoplay-check.ts runs it under tsx without node_modules.
  */
@@ -80,15 +83,12 @@ export type LessonMapItem = { id: string; name: string };
 
 /** One ayah's lesson map as the lesson takes it. */
 export type LessonMapInput = {
-  /** This ayah's surah (a step taught in another surah is shown with that surah). */
-  surah: number;
   new: LessonMapItem[];
   /** The whole list learnt so far, in teaching order; `here`: it comes up again in this ayah. */
   learnt: (LessonMapItem & { here: boolean })[];
-  /** Where each is taught: an ayah (`surah`, `ayah`), or null for both (a lesson that is no
-   *  whole ayah). */
-  later: (LessonMapItem & { surah: number | null; ayah: number | null })[];
-  lanjut: LessonMapItem[];
+  /** No ayah's lesson came before this one, only lesson zero (or nothing): what is learnt so far is
+   *  not said there. A visitor who begins with ayah 1 has learnt none of it. */
+  first: boolean;
   /** The step of the three kinds of word and the kinds this ayah has (null: the file has no such
    *  step). Operator 2026-10-18: "we always say in this ayat we find 3 jenis kata: isim, fi'il,
    *  huruf. But actually in that ayat (example ayat-3) we only have isim" — so where a line or the
@@ -111,8 +111,9 @@ export type MapKindsHere = {
   here: (LessonMapItem & { latin: string })[];
 };
 
-/** The groups of the opening, in the order their steps are played. */
-export const MAP_GROUPS = ["new", "learnt", "later"] as const;
+/** The groups with a step of their own ("map:<group>"), in the order they are played: what comes up
+ *  again, before the warm-up; what is new, after the words. */
+export const MAP_GROUPS = ["learnt", "new"] as const;
 export type MapGroup = (typeof MAP_GROUPS)[number];
 /** The closing step and its first line. */
 export const MAP_CLOSING = "learned";
@@ -125,16 +126,14 @@ export const MAP_CLOSING = "learned";
  * of its own and each such sentence is ONE line (never split): the learnt step says "map:again"
  * (which of what was learnt comes up again here; since 2026-10-17 alone — operator: "better to
  * remove this line in every ayat beginning: 'Sebelum ayat ini, kita sudah mempelajari XX hal'",
- * so the learnt-so-far count is said only in the closing's "map:total"); the later step
- * "map:later" (what is taught later, and how many next-level topics) then "map:focus" (the
- * reassurance: none of that needs learning now, focus on the new steps); the closing "learned"
+ * so the learnt-so-far count is said only in the closing's "map:total"); the closing "learned"
  * (what was new) then "map:total" (the running total, every step named). One card per step: the
- * card stays while both its lines are said.
+ * card stays while both its lines are said. The pipeline still writes and checks "map:later" and
+ * "map:focus"; no lesson says them (owner 2026-12-30).
  */
 export const MAP_LINES = {
-  new: ["map:new"],
   learnt: ["map:again"],
-  later: ["map:later", "map:focus"],
+  new: ["map:new"],
   learned: ["learned", "map:total"],
 } as const satisfies Record<MapGroup | typeof MAP_CLOSING, readonly string[]>;
 
@@ -165,33 +164,10 @@ export function mapListId(names: readonly string[]): string {
   return `${names.slice(0, -1).join(", ")}, ${last} ${names[names.length - 1]}`;
 }
 
-/** The reassurance's word for `n` things the ayah puts aside (operator 2026-10-15: "ketiganya /
- *  keduanya / semuanya … 1: yang satu ini"; validate_narration.py FOCUS_PRONOUN). */
-export const mapPronounId = (n: number): string => (n === 1 ? "yang satu ini" : n === 2 ? "keduanya" : n === 3 ? "ketiganya" : "semuanya");
-
-/** A postponed step as a caption names it: `ayah`, the ayah of THIS surah that teaches it, or null
- *  (another surah, or a lesson that is no whole ayah). */
-export type MapLaterName = { name: string; ayah: number | null };
-
-/** Where a caption says the postponed steps are taught (pipeline/build_narration.py map_later):
- *  null — "nanti": one of them is not taught in an ayah of this surah; a number — the one ayah of
- *  this surah that teaches them all; "each" — each with its own ayah. */
-export function mapLaterWhere(later: readonly MapLaterName[]): number | "each" | null {
-  if (later.some((x) => x.ayah === null)) return null;
-  const at = new Set(later.map((x) => x.ayah));
-  return at.size === 1 ? (later[0].ayah as number) : "each";
-}
-
-/** The postponed steps of a map as the captions name them (this surah's ayah, or none). */
-export const mapLaterNames = (map: Pick<LessonMapInput, "surah" | "later">): MapLaterName[] =>
-  map.later.map((it) => ({ name: mapSaidName(it.name), ayah: it.surah === map.surah ? it.ayah : null }));
-
-/** The opening groups an ayah's map has (the twin of pipeline/validate_narration.py
- *  map_opening_parts): what is new always; what was learnt so far once something was; what is
- *  postponed or next-level when there is any. */
-export function mapOpening(map: Pick<LessonMapInput, "learnt" | "later" | "lanjut">): MapGroup[] {
-  return ["new", ...(map.learnt.length ? (["learnt"] as const) : []), ...(map.later.length || map.lanjut.length ? (["later"] as const) : [])];
-}
+/** The groups an ayah's map has a step for: what comes up again, once an earlier ayah's lesson
+ *  taught something; what is new, always ("Di ayat ini tidak ada hal baru." too). */
+export const mapSteps = (map: Pick<LessonMapInput, "learnt" | "first">): MapGroup[] =>
+  MAP_GROUPS.filter((g) => g === "new" || (map.learnt.length > 0 && !map.first));
 
 /** The steps learnt so far that come up again in this ayah. */
 export const mapHere = (map: Pick<LessonMapInput, "learnt">) => map.learnt.filter((x) => x.here);
@@ -228,10 +204,6 @@ export const mapTotal = (map: Pick<LessonMapInput, "learnt" | "new">) => map.lea
  *  265px. */
 export const MAP_HERE_FULL = 3;
 
-/** … and up to this many postponed steps, each with its ayah (the next-level topics share their
- *  card): more are a flowing line too. */
-export const MAP_LATER_FULL = 2;
-
 /** The Arabic a caption name carries in brackets after a term, with the space before it
  *  (scripts/ci/screenshots.mjs lessonMapChecks strips a name with the same pattern;
  *  lesson-map.test.ts checks they agree). */
@@ -249,7 +221,7 @@ export function lessonMapInputOf(file: LessonMapFile | null | undefined, ayah: n
   const step = (id: string): LessonMapItem[] => (file.steps[id] ? [{ id, name: file.steps[id].name }] : []);
   const kinds = file.kinds;
   return {
-    surah: file.surah,
+    first: entry.learnt.every((x) => !file.steps[x.id] || lessonAyah(file.steps[x.id].lesson) === null),
     kinds: kinds
       ? {
           step: kinds.step,
@@ -261,13 +233,6 @@ export function lessonMapInputOf(file: LessonMapFile | null | undefined, ayah: n
       : null,
     new: entry.new.flatMap(step),
     learnt: entry.learnt.flatMap((x) => step(x.id).map((it) => ({ ...it, here: x.here }))),
-    later: entry.later.flatMap((id) =>
-      step(id).map((it) => {
-        const at = lessonAyah(file.steps[id].lesson);
-        return { ...it, surah: at?.surah ?? null, ayah: at?.ayah ?? null };
-      }),
-    ),
-    lanjut: entry.lanjut.flatMap((id) => (file.lanjut[id] ? [{ id, name: file.lanjut[id].name }] : [])),
     total: (entry.total ?? []).map((g) => ({ from: g.from.map((u) => file.units?.[u] ?? u), steps: g.steps.flatMap(step) })),
   };
 }

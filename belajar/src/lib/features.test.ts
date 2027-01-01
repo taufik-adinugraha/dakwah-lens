@@ -51,7 +51,7 @@ describe("BELAJAR_WARIS (operator, 2026-10-10: Ilmu Waris hidden until shown aga
     const proxy = read("src/proxy.ts");
     expect(proxy).toContain("warisSwitchOn()");
     expect(proxy).toContain("NextResponse.rewrite(");
-    const hub = read("src/app/[locale]/page.tsx");
+    const hub = read("src/app/(front)/[locale]/page.tsx");
     const gate = hub.indexOf("await warisVisible()");
     expect(gate).toBeGreaterThan(-1);
     expect(hub.indexOf("warisHref.track()")).toBeGreaterThan(gate);
@@ -59,7 +59,7 @@ describe("BELAJAR_WARIS (operator, 2026-10-10: Ilmu Waris hidden until shown aga
 
   it("nothing outside the track links into it but the hub's gated card", () => {
     const inTrack = /^(src\/app\/\[locale\]\/waris\/|src\/components\/waris\/|src\/lib\/waris\/)/;
-    const allowed = new Set(["src/lib/routes.ts", "src/app/[locale]/page.tsx"]);
+    const allowed = new Set(["src/lib/routes.ts", "src/app/(front)/[locale]/page.tsx"]);
     const files = readdirSync(join(BELAJAR, "src"), { recursive: true, encoding: "utf8" })
       .map((f) => `src/${f.split("\\").join("/")}`)
       .filter((f) => /\.(ts|tsx)$/.test(f) && !/\.test\.ts$/.test(f) && !inTrack.test(f) && !allowed.has(f));

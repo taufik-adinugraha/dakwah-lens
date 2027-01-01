@@ -38,7 +38,7 @@ export function Langkah({ v }: { v: LangkahView }) {
         {v.items.map((it, i) => {
           const id = `${base}-${it.id}`;
           return (
-            <li key={it.id} className={`wr-keep rounded-2xl border border-hairline bg-white p-4 ${it.sub ? "ml-6 sm:ml-10" : ""}`}>
+            <li key={it.id} className={`wr-keep rounded-2xl white-card p-4 ${it.sub ? "ml-6 sm:ml-10" : ""}`}>
               <div className="flex items-start gap-3">
                 <input id={id} type="checkbox" className="wr-check mt-1 shrink-0" />
                 <label htmlFor={id} className="min-h-12 flex-1 cursor-pointer text-pretty text-base text-ink">

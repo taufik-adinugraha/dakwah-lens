@@ -5,9 +5,10 @@ import { Calculator, ChevronDown, Eraser } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import type { Amounts } from "@/lib/waris/questionnaire";
-import { numberWords } from "@/lib/waris/report";
+import { numberWords, type RefusalView } from "@/lib/waris/report";
 
 import type { RupiahFields } from "./compute";
+import { Reasons } from "./Reasons";
 
 /**
  * "Isi nilai harta" (plan D5, §5.7 "Rupiah panel"; ux.md §4.3 R1–R6): optional amounts in whole
@@ -48,6 +49,9 @@ function clean(raw: string): string {
   return d.slice(0, MAX_DIGITS);
 }
 
+/** Beside the button: why there is no division with these amounts. */
+export const REFUSAL_ID = "rupiah-alasan";
+
 export interface RupiahPanelProps {
   initial: Amounts | undefined;
   fields: RupiahFields;
@@ -60,9 +64,11 @@ export interface RupiahPanelProps {
   onApply: (amounts: Amounts | undefined) => void;
   /** The current report shows rupiah. */
   applied: boolean;
+  /** Why these amounts give no division (debts above the property): said here too, beside the button. */
+  refusal: readonly RefusalView[] | null;
 }
 
-export function RupiahPanel({ initial, fields, vars, notes, open, onOpenChange, onApply, applied }: RupiahPanelProps) {
+export function RupiahPanel({ initial, fields, vars, notes, open, onOpenChange, onApply, applied, refusal }: RupiahPanelProps) {
   const t = useTranslations("Report.ui");
   const base = useId().replace(/[^A-Za-z0-9_-]/g, "");
   const [values, setValues] = useState<Record<FieldKey, string>>(() => ({
@@ -205,6 +211,11 @@ export function RupiahPanel({ initial, fields, vars, notes, open, onOpenChange, 
             <p role="alert" className="mt-4 rounded-xl border-[1.5px] border-notice bg-notice-bg px-4 py-3 text-base font-medium text-ink">
               {problem}
             </p>
+          ) : null}
+          {refusal && !problem ? (
+            <div id={REFUSAL_ID} role="alert" className="mt-4 rounded-xl border-[1.5px] border-notice bg-notice-bg p-4 text-base text-ink">
+              <Reasons reasons={refusal} refs={false} />
+            </div>
           ) : null}
           <div className="mt-6 flex flex-wrap gap-3">
             <button type="button" className="btn-secondary w-full sm:w-auto" onClick={apply}>

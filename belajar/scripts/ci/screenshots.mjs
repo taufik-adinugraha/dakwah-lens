@@ -34,6 +34,7 @@ import {
   isWordVoice,
   narrationIndex,
   narrationRoute,
+  nothingCutOff,
   QURAN_COM_PREFIX,
   wordVoiceEnds,
   wordVoiceFile,
@@ -155,7 +156,8 @@ function scrollStopped(page) {
  * be jumped over): each "Berikutnya ›" then enters the next step paused — on a step with animation
  * frames (the primer, a composition) the next FRAME, paused (machine.ts, 2026-10-15), so such a step
  * takes a press per frame —, and the caller starts the step with "↺ Ulangi" (it plays a step from
- * its start, paused or not). Fails naming the steps it passed.
+ * its start, paused or not). Returns the steps it passed, in order (the first is the one it began
+ * on); fails naming them.
  */
 async function toStep(page, vp, id) {
   const stage = page.locator('[data-autoplay="stage"]');
@@ -171,11 +173,13 @@ async function toStep(page, vp, id) {
   for (let i = 0; i < 120; i++) {
     await pause();
     const at = await stage.getAttribute("data-step");
-    if (at === id) return;
+    if (at === id) return seen;
     if (at && seen.at(-1) !== at) seen.push(at);
     if (!(await next.isVisible().catch(() => false))) break;
     await next.click();
     await page.waitForTimeout(250);
+    // An exercise glides clear of the panel as it opens: no click during a glide (see lessonMapChecks).
+    await scrollStopped(page);
   }
   throw new Error(`${vp}: the lesson never reached step "${id}" (passed: ${seen.join(" → ") || "no step"})`);
 }
@@ -320,7 +324,7 @@ async function autoplayShots(page, vp) {
   await page.locator('[data-autoplay="start"]').click();
   await settleScroll(page);
   const next = page.locator('[data-autoplay="next"]');
-  // intro → the ayah → the imam says word 1 → its explanation, played from its start.
+  // intro → the ayah → the words' meanings → the warm-up → word 1's explanation, played from its start.
   await toStep(page, vp, "w1");
   await page.locator('[data-autoplay="replay"]').click();
   await page.waitForTimeout(600);
@@ -495,7 +499,7 @@ async function visitCountChecks(page, vp) {
     // The next page of a visit is not an arrival, whatever the referrer still says.
     await wantArrival(HUB, { referer: `${BASE}/id` }, "main", "main");
     sent.length = 0;
-    // The hub's own card, in <main>: the first such link in the page is the closed Menu's row, which is hidden.
+    // The hub's own link, in <main>.
     await page.locator('main a[href$="/id/konsep"]').first().click();
     if (!(await until(page, async () => sent.length > 0, 5_000))) fail("the next page of a visit sent no count");
     const next = JSON.parse(sent[0]);
@@ -534,88 +538,13 @@ async function visitCountChecks(page, vp) {
   await page.goto("about:blank");
 }
 
-/**
- * The header's one "Menu" button, open, on the hub (viewport): the panel holding Halaman Belajar
- * (the hub, first: operator, 2026-10-17), Konsep tata bahasa, Kembali ke Dakwah-Lens and Sumber &
- * lisensi (no sign-in: operator, 2026-10-12). Checked (src/lib/dismiss.ts; operator, 2026-10-17:
- * the menu closes on a click outside it): the first Tab stop after the button is Halaman Belajar;
- * Escape closes the panel and puts focus back on the button; a press inside the panel leaves it
- * open; a press outside it, on a plain spot of the page, closes it without navigating; the button
- * still toggles (a second click closes it, not closed by the press and reopened by the click); the
- * home link leads to the hub in each locale. Mouse presses: this context has no touch screen.
- * Fails the job if any of it does not hold.
- */
-async function menuShots(page, vp) {
-  const toggle = page.locator("[data-header-menu-toggle]");
-  const menu = page.locator("[data-header-menu]");
-  const home = page.locator("[data-header-menu-home]");
-  const fail = (what) => {
-    throw new Error(`${vp}: header Menu — ${what}`);
-  };
-  await page.goto(BASE + "/belajar/id", { waitUntil: "networkidle" });
-  await page.evaluate(() => document.fonts.ready);
-  await toggle.click();
-  await menu.waitFor({ state: "visible", timeout: 10_000 });
-  await page.waitForTimeout(200);
-  await page.screenshot({ path: `shots/${vp}-menu-open.png` });
-  console.log(`shot ${vp}-menu-open`);
-  if ((await home.getAttribute("aria-current")) !== "page") fail("Halaman Belajar is not marked as the current page on the hub");
-  await toggle.focus();
-  await page.keyboard.press("Tab");
-  if (!(await home.evaluate((a) => a === document.activeElement))) fail("the first Tab stop after the button is not Halaman Belajar");
-  await page.keyboard.press("Escape");
-  await menu.waitFor({ state: "hidden", timeout: 5_000 });
-  if (!(await toggle.evaluate((b) => b === document.activeElement))) fail("Escape did not put focus back on the button");
-
-  await toggle.click();
-  await menu.waitFor({ state: "visible", timeout: 5_000 });
-  const box = await menu.boundingBox();
-  // Inside: the panel's own padding, no link under it.
-  await page.mouse.click(box.x + 4, box.y + 4);
-  await page.waitForTimeout(200);
-  if (!(await menu.isVisible())) fail("a press inside the panel closed it");
-  // Outside: a spot under the panel in the page's side gutter that is no control.
-  const spot = await page.evaluate((top) => {
-    for (let y = Math.ceil(top) + 16; y < window.innerHeight - 4; y += 16) {
-      const el = document.elementFromPoint(8, y);
-      if (el && !el.closest("a, button, input, label, select, textarea, summary, [role=button], [role=link], header")) return { x: 8, y };
-    }
-    return null;
-  }, box.y + box.height);
-  if (!spot) fail("no plain spot under the panel to press");
-  const before = page.url();
-  await page.mouse.click(spot.x, spot.y);
-  await menu.waitFor({ state: "hidden", timeout: 5_000 }).catch(() => fail("a press outside the panel did not close it"));
-  if (page.url() !== before) fail(`the press outside navigated to ${page.url()}`);
-  await toggle.click();
-  await menu.waitFor({ state: "visible", timeout: 5_000 });
-  await toggle.click();
-  await menu.waitFor({ state: "hidden", timeout: 5_000 }).catch(() => fail("a second click on the button did not close the panel"));
-  console.log(`  menu ok ${vp}: Tab, Escape, press inside, press outside, toggle`);
-
-  // The home link: the hub in the page's locale; chosen, it navigates there and the panel closes.
-  for (const locale of ["id", "en"]) {
-    await page.goto(BASE + `/belajar/${locale}/kredit`, { waitUntil: "networkidle" });
-    const href = await home.getAttribute("href");
-    if (href !== `/belajar/${locale}`) fail(`Halaman Belajar links to ${href} on /belajar/${locale}/kredit`);
-  }
-  await page.goto(BASE + "/belajar/id/konsep", { waitUntil: "networkidle" });
-  await toggle.click();
-  await menu.waitFor({ state: "visible", timeout: 5_000 });
-  await home.click();
-  await page.waitForURL((u) => u.pathname === "/belajar/id", { timeout: 10_000 }).catch(() => fail(`Halaman Belajar led to ${page.url()}`));
-  await menu.waitFor({ state: "hidden", timeout: 5_000 }).catch(() => fail("the panel stayed open after Halaman Belajar"));
-  console.log(`  menu ok ${vp}: Halaman Belajar → /belajar/id`);
-  await page.goto("about:blank");
-}
-
 // ─────────────── Brand, bridges to the main site, sharing (operator, 2026-10-10) ───────────────
 
 const SIZES = [null, "besar", "sangat-besar"];
 const MAIN = "https://dakwah-lens.id";
 const UTM = (campaign) => `utm_source=belajar&utm_medium=referral&utm_campaign=${campaign}`;
 
-/** Sets the learner's text size the way the "Aa" panel does (the attribute on <html>). */
+/** Sets the learner's text size the way "A A" and the lesson's Pengaturan do (the attribute on <html>). */
 async function setTextSizeAttr(page, size) {
   await page.evaluate((s) => {
     if (s) document.documentElement.dataset.textSize = s;
@@ -625,93 +554,223 @@ async function setTextSizeAttr(page, size) {
 }
 
 /**
- * The header holds ONE brand mark (the Dakwah-Lens logo with "Dakwah-Lens" over "Belajar"), the
- * "Aa" button and ONE Menu, and stays uncluttered: measured on the hub and a lesson at every text
- * size. The logo is a rendered <img alt="Dakwah-Lens"> that actually loaded (next/image); each
- * of the two words stays on one line; nothing overlaps or scrolls sideways; "Aa" and Menu share
- * a row; the header is one row on the desktop and at most two on a phone (the buttons under the
- * mark: they do not fit beside it below about 440px). Shots of the header at the normal and the
- * largest size.
+ * What stands around every page (components/frame; owner 2026-12-30: "same top, bottom bar and buttons everywhere"),
+ * measured on the Konsep page, a lesson and the course of Kosakata at every text size: the way back, the emblem
+ * (loaded, alone, its alt the site's name) leading to the site's home page, search and progress, all on one row and
+ * none over another; the five parts beside them on a desktop, in a bar on the lower edge of the screen on a phone,
+ * each at least 44px high; no button in the header; nothing scrolls sideways.
+ * Then, with a real mouse and real keys: the skip link comes first and leads to the content; "A A" makes the
+ * letters larger, stops at the largest, keeps the focus and is remembered on the next page (as on the site's reading
+ * pages, src/lib/textSize.ts); the arrow goes back to the page before, and leads one page up for somebody who has
+ * none. And the lower edge belongs to one thing at a time: while a lesson runs or a card is open, its own bar.
  */
-async function headerShots(page, vp) {
-  for (const path of ["/belajar/id", AYAH_1]) {
+async function frameShots(page, vp) {
+  const fail = (what) => {
+    throw new Error(`${vp}: frame — ${what}`);
+  };
+  const open = async (path) => {
     await page.goto(BASE + path, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
+  };
+  const PATHS = ["/belajar/id/konsep", AYAH_1, "/belajar/id/kosakata/bertahap"];
+  for (const path of PATHS) {
+    await open(path);
     for (const size of SIZES) {
       await setTextSizeAttr(page, size);
-      const m = await page.locator("header").evaluate((header) => {
-        const brand = header.querySelector("[data-brand]");
-        const img = brand?.querySelector('img[alt="Dakwah-Lens"]');
+      const m = await page.evaluate(() => {
+        const header = document.querySelector("header.atas");
         const box = (el) => {
-          const r = el.getBoundingClientRect();
-          return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, mid: r.top + r.height / 2 };
+          const r = el?.getBoundingClientRect();
+          return r && r.width > 0 && r.height > 0 ? { top: r.top, bottom: r.bottom, left: r.left, right: r.right, mid: r.top + r.height / 2, height: r.height } : null;
         };
-        const lines = [...(brand?.querySelectorAll("span > span") ?? [])].map((s) => {
-          const range = document.createRange();
-          range.selectNodeContents(s);
-          return { text: s.textContent, lines: new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size };
-        });
-        const size = header.querySelector("[data-text-size-toggle]");
-        const menu = header.querySelector("[data-header-menu-toggle]");
+        const brand = header.querySelector("[data-brand]");
+        const img = brand?.querySelector("img");
+        const letters = document.querySelector("[data-page-head] [data-letter-size]");
         return {
-          img: img ? { loaded: img.complete && img.naturalWidth > 0, src: img.currentSrc, w: img.getBoundingClientRect().width } : null,
-          lines,
-          brand: brand ? box(brand) : null,
-          size: size ? box(size) : null,
-          menu: menu ? box(menu) : null,
-          height: header.getBoundingClientRect().height,
+          img: img ? { loaded: img.complete && img.naturalWidth > 0, src: img.currentSrc } : null,
+          // The emblem stands alone (owner 2027-01-01) and carries the name for whoever listens.
+          name: { text: brand?.textContent.trim(), alt: img?.alt },
+          home: brand?.getAttribute("href"),
+          // The arrow's drawing: its square for the finger is larger and reaches under the emblem's edge, as on the site.
+          row: { back: box(header.querySelector(".balik svg")), brand: box(brand), search: box(header.querySelector(".alat a")), progress: box(header.querySelector(".alat a:last-child")) },
+          parts: [...header.querySelectorAll(".bagian a")].map((a) => ({ ...box(a), text: a.textContent.trim(), marked: a.hasAttribute("aria-current") })),
+          letters: letters ? [...letters.querySelectorAll("button")].map(box) : [],
+          finger: box(header.querySelector(".balik")),
+          buttons: header.querySelectorAll("button").length,
+          screen: { width: document.documentElement.clientWidth, height: window.innerHeight },
           overflow: document.documentElement.scrollWidth - window.innerWidth,
         };
       });
-      const where = `${vp} ${path} [${size ?? "normal"}]`;
+      const where = `${path} [${size ?? "normal"}]`;
       const problems = [];
-      if (!m.img) problems.push('no <img alt="Dakwah-Lens"> in the brand mark');
-      else if (!m.img.loaded) problems.push(`the logo did not load (${m.img.src})`);
-      if (m.lines.length !== 2 || m.lines.some((l) => l.lines !== 1)) problems.push(`brand words wrap: ${JSON.stringify(m.lines)}`);
-      if (!m.brand || !m.size || !m.menu) problems.push("brand, Aa or Menu not rendered");
-      else {
-        const overlap = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-        if (overlap(m.brand, m.size) || overlap(m.brand, m.menu)) problems.push("the brand mark overlaps a button");
-        if (Math.abs(m.size.mid - m.menu.mid) > 4) problems.push("Aa and Menu are not on one row");
-        const rows = Math.abs(m.brand.mid - m.size.mid) > 4 ? 2 : 1;
-        if (vp === "desktop" && rows !== 1) problems.push("the desktop header is not one row");
+      const over = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+      if (!m.img?.loaded) problems.push(`the emblem did not load (${m.img?.src ?? "none"})`);
+      if (m.name.text !== "" || m.name.alt !== "Dakwah-Lens") problems.push(`the home link is not the emblem alone, named "Dakwah-Lens": ${JSON.stringify(m.name)}`);
+      if (m.home !== "/id") problems.push(`the brand mark leads to ${m.home}, not to the site's home page`);
+      if (!m.finger || m.finger.height < 44 || m.finger.right - m.finger.left < 44) problems.push(`the arrow back is ${JSON.stringify(m.finger)}: too small for a finger`);
+      if (m.buttons !== 0) problems.push(`${m.buttons} button(s) in the header, which only has links`);
+      if (m.parts.length !== 5 || m.parts.filter((x) => x.marked).length !== 1) problems.push(`the parts of the site: ${JSON.stringify(m.parts)}`);
+      const row = Object.entries({ ...m.row, ...(vp === "phone" ? {} : Object.fromEntries(m.parts.map((x) => [x.text, x]))) });
+      for (const [what, b] of row) if (!b) problems.push(`no ${what} in the header`);
+      if (row.every(([, b]) => b)) {
+        for (const [k, [what, b]] of row.entries()) {
+          if (b.left < 0 || b.right > m.screen.width || b.top < 0) problems.push(`${what} runs off the screen`);
+          if (Math.abs(b.mid - m.row.brand.mid) > 6) problems.push(`${what} is not on the header's row`);
+          for (const [other, c] of row.slice(k + 1)) if (over(b, c)) problems.push(`${what} and ${other} overlap`);
+        }
       }
+      if (vp === "phone") {
+        for (const [k, x] of m.parts.entries()) {
+          if (x.height < 44 || x.left < 0 || x.right > m.screen.width || x.bottom > m.screen.height + 0.5 || x.top < m.screen.height - 110) problems.push(`"${x.text}" stands at ${JSON.stringify(x)}: not in the bar on the lower edge`);
+          if (k > 0 && over(m.parts[k - 1], x)) problems.push(`"${m.parts[k - 1].text}" and "${x.text}" overlap`);
+        }
+      }
+      if (m.letters.length !== 2 || m.letters.some((b) => !b || b.height < 44)) problems.push(`"A A" at the head of the page: ${JSON.stringify(m.letters)}`);
       if (m.overflow > 0) problems.push(`the page scrolls sideways by ${m.overflow}px`);
-      if (problems.length) throw new Error(`${where}: header — ${problems.join("; ")}`);
-      console.log(`  header ok ${where}: ${Math.round(m.height)}px tall, logo ${Math.round(m.img.w)}px`);
-      if (path === "/belajar/id" && size !== "besar") {
-        await page.locator("header").screenshot({ path: `shots/${vp}-header-${size ?? "normal"}.png` });
-        console.log(`shot ${vp}-header-${size ?? "normal"}`);
+      if (problems.length) fail(`${where}: ${problems.join("; ")}`);
+      if (size !== "besar") {
+        const name = `${vp}-frame-${path.split("/").at(-1)}-${size ?? "normal"}`;
+        await page.screenshot({ path: `shots/${name}.png` });
+        console.log(`shot ${name}`);
       }
     }
     await setTextSizeAttr(page, null);
   }
+  console.log(`  frame ok ${vp}: header, parts and "A A" on ${PATHS.length} pages at every text size`);
+
+  // The keyboard.
+  await open("/belajar/id/konsep");
+  await page.keyboard.press("Tab");
+  if (!(await page.evaluate(() => document.activeElement?.matches("a.lompat")))) fail("the first Tab stop is not the skip link");
+  await page.keyboard.press("Enter");
+  if (!(await until(page, () => page.evaluate(() => document.activeElement?.id === "isi" || location.hash === "#isi"), 5_000))) fail("the skip link did not lead to the content");
+
+  // The size of the letters.
+  const larger = page.locator("[data-letter-size-larger]");
+  const smaller = page.locator("[data-letter-size-smaller]");
+  const sizeNow = () => page.evaluate(() => document.documentElement.dataset.textSize ?? "normal");
+  await larger.focus();
+  for (const want of ["besar", "sangat-besar", "sangat-besar"]) {
+    await page.keyboard.press("Enter");
+    if (!(await until(page, async () => (await sizeNow()) === want, 5_000))) fail(`"A A": the letters are ${await sizeNow()}, expected ${want}`);
+  }
+  if ((await larger.getAttribute("aria-disabled")) !== "true") fail('"A A": at the largest size the button for larger letters does not say it is at its end');
+  if (!(await larger.evaluate((b) => b === document.activeElement))) fail('"A A" lost the focus');
+  await open(AYAH_1);
+  if ((await sizeNow()) !== "sangat-besar") fail("the larger letters are gone on the next page");
+  for (const want of ["besar", "normal"]) {
+    await smaller.click();
+    if (!(await until(page, async () => (await sizeNow()) === want, 5_000))) fail(`"A A": the letters are ${await sizeNow()}, expected ${want}`);
+  }
+
+  // The way back.
+  await open("/belajar/id/konsep");
+  await page.locator("main a[href*='/konsep/']").first().click();
+  await page.waitForURL((u) => /\/konsep\/[^/]+$/.test(u.pathname), { timeout: 10_000 }).catch(() => fail(`a concept did not open (${page.url()})`));
+  await page.locator("header.atas .balik").click();
+  await page.waitForURL((u) => u.pathname === "/belajar/id/konsep", { timeout: 10_000 }).catch(() => fail("the arrow did not go back to the page before"));
+  for (const [path, up] of [[AYAH_1, "/belajar/id/quran/al-fatihah"], ["/belajar/en/konsep", "/belajar/en"]]) {
+    await open(path);
+    const href = await page.locator("header.atas .balik").getAttribute("href");
+    if (href !== up) fail(`the arrow on ${path} leads to ${href}, not one page up`);
+  }
+
+  // The lower edge.
+  const edge = () =>
+    page.evaluate(() => {
+      const seen = (el) => !!el && el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+      return { bars: [...document.querySelectorAll("[data-lower-edge]")].length, parts: seen(document.querySelector("header.atas .bagian")), home: seen(document.querySelector("header.atas [data-brand]")) };
+    });
+  await open(AYAH_1);
+  let e = await edge();
+  if (e.bars !== 0 || !e.parts) fail(`before the lesson: ${JSON.stringify(e)}`);
+  await page.locator('[data-autoplay="start"]').click();
+  await settleScroll(page);
+  e = await edge();
+  if (e.bars !== 1 || !e.home || e.parts !== (vp !== "phone")) fail(`while the lesson runs: ${JSON.stringify(e)}`);
+  await open("/belajar/id/kosakata/bertahap/0/1");
+  e = await edge();
+  if (e.bars !== 1 || !e.home || e.parts !== (vp !== "phone")) fail(`while a card is open: ${JSON.stringify(e)}`);
+  await page.evaluate(() => localStorage.clear());
+  console.log(`  frame ok ${vp}: skip link, "A A", the way back, the lower edge`);
   await page.goto("about:blank");
 }
 
 /**
- * The footer's "Bagian dari Dakwah-Lens" (en "Part of Dakwah-Lens"): a rendered, visible link to
- * the main site's home in the page's locale, UTM-tagged; the AI label beside it is untouched.
- * Checked on the rendered element, not the HTML: next-intl ships every message in the page's
- * scripts, so the words alone prove nothing.
+ * The front page (app/(front), components/front): the sky starts, or gives up without a graphics card, and
+ * either way the page works. A star shows its ayah and its button leads to the lesson; the next thing comes
+ * to the middle; a word that is played lights up, and is still lit after a reload; the graph's switch
+ * moves it; nothing scrolls sideways at any text size.
  */
-async function footerCheck(page, vp) {
-  for (const [locale, words] of [["id", "Bagian dari Dakwah-Lens"], ["en", "Part of Dakwah-Lens"]]) {
-    await page.goto(`${BASE}/belajar/${locale}`, { waitUntil: "networkidle" });
-    const link = page.locator('footer [data-main-site="footer"]');
-    await link.waitFor({ state: "visible", timeout: 10_000 });
-    const [href, label, height] = [await link.getAttribute("href"), (await link.innerText()).trim(), (await link.boundingBox())?.height ?? 0];
-    const want = `${MAIN}/${locale}?${UTM("footer")}`;
-    if (href !== want || label !== words || height < 47.5) {
-      throw new Error(`${vp} /belajar/${locale}: footer link "${label}" → ${href} (${Math.round(height)}px); expected "${words}" → ${want}, ≥48px`);
-    }
-    if (locale === "id" && !(await page.locator("footer").innerText()).includes("Dibantu AI, bukan fatwa otoritatif")) {
-      throw new Error(`${vp}: the footer's AI label is gone`);
-    }
-    console.log(`  footer ok ${vp} ${locale}: "${label}" → ${href}`);
+async function frontShots(page, vp) {
+  const fail = (m) => {
+    throw new Error(`${vp}: front page — ${m}`);
+  };
+  const errors = [];
+  const onError = (e) => errors.push(e.message);
+  page.on("pageerror", onError);
+  const open = async () => {
+    await page.goto(`${BASE}/belajar/id`, { waitUntil: "networkidle" });
+    if (!(await until(page, () => page.evaluate(() => /\b(siap|tanpa-gl)\b/.test(document.documentElement.className)), 15_000))) fail("the sky neither started nor gave up");
+  };
+  /** Dispatched on the element: while the sky moves, a real press may wait for ever for it to stand still. */
+  const press = (sel) => page.locator(sel).first().dispatchEvent("click");
+  const says = (sel) => page.locator(sel).innerText();
+  await open();
+  await press('.benda-b[data-k="kata"]');
+  if (!(await until(page, async () => (await page.locator("#buka").getAttribute("href"))?.includes("/kosakata"), 5_000))) fail("the words do not come to the middle");
+  await press('.gugus a[href$="/al-fatihah/5"]');
+  if (!(await until(page, async () => (await page.locator("#ay-b").getAttribute("href"))?.endsWith("/quran/al-fatihah/5"), 5_000))) fail("the star of ayah 5 does not show it");
+  const before = await says("#kenal-n");
+  await press(".sepuluh button");
+  if ((await page.locator(".sepuluh button").first().getAttribute("aria-expanded")) !== "true" || (await says("#kenal-n")) === before) fail("a word that is played does not light up");
+  await open();
+  if ((await page.locator(".sepuluh button").first().getAttribute("aria-expanded")) !== "true") fail("the word is dark again after a reload");
+  await press("#s-kata label:nth-of-type(3)");
+  if (!(await until(page, async () => (await page.locator("#g-kata [role=slider]").getAttribute("aria-valuenow")) === "500", 5_000))) fail("the graph does not go to 500 words");
+  for (const size of SIZES) {
+    await setTextSizeAttr(page, size);
+    const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (wide > 0) fail(`scrolls sideways by ${wide}px at the text size ${size ?? "normal"}`);
   }
-  await page.locator("footer").screenshot({ path: `shots/${vp}-footer-en.png` });
-  console.log(`shot ${vp}-footer-en`);
+  await setTextSizeAttr(page, null);
+  await page.evaluate(() => localStorage.clear());
+  page.off("pageerror", onError);
+  if (errors.length) fail(`errors: ${errors.join("; ")}`);
+  console.log(`  front page ok ${vp}`);
+  await page.goto("about:blank");
+}
+
+/**
+ * The end of every page (components/frame/PageEnd.tsx), above the site's own foot: the AI label, and the doors to
+ * Konsep, Sumber & lisensi and the main site's home in the page's locale, UTM-tagged; each a visible link of 48px.
+ * Checked on the rendered element, not the HTML: next-intl ships every message in the page's scripts, so the
+ * words alone prove nothing.
+ */
+async function endCheck(page, vp) {
+  for (const locale of ["id", "en"]) {
+    const msgs = JSON.parse(await readFile(path.join(BELAJAR_DIR, "messages", `${locale}.json`), "utf8"));
+    const at = `/belajar/${locale}/konsep`; // the hub has its label and doors in the page itself (frontShots)
+    await page.goto(BASE + at, { waitUntil: "networkidle" });
+    const end = page.locator("[data-page-end]");
+    await end.waitFor({ state: "visible", timeout: 10_000 });
+    const doors = await end.locator("a").evaluateAll((els) => els.map((a) => ({ href: a.getAttribute("href"), text: a.innerText.trim(), height: a.getBoundingClientRect().height, bridge: a.matches('[data-main-site="footer"]') })));
+    const want = [
+      [`/belajar/${locale}/konsep`, msgs.App.nav_concepts, false],
+      [`/belajar/${locale}/kredit`, msgs.Footer.credits, false],
+      [`${MAIN}/${locale}?${UTM("footer")}`, msgs.Front.bridge, true],
+    ];
+    if (JSON.stringify(doors.map((d) => [d.href, d.text, d.bridge])) !== JSON.stringify(want) || doors.some((d) => d.height < 47.5)) {
+      throw new Error(`${vp} ${at}: the doors at the end of the page are ${JSON.stringify(doors)}; expected ${JSON.stringify(want)}, each ≥48px`);
+    }
+    if (!(await end.innerText()).includes(msgs.Footer.disclaimer)) throw new Error(`${vp} ${at}: the AI label is gone from the end of the page`);
+    // The site's foot under it, its eight names on the screen (a phone has them along its road and once more at its end).
+    const foot = await page.locator(`footer.kaki-lapang a[href^="/${locale}/"]`).evaluateAll((els) => [...new Set(els.filter((a) => a.checkVisibility() && a.getBoundingClientRect().width > 0).map((a) => a.getAttribute("href")))]);
+    if (foot.length !== 8 || !foot.includes(`/${locale}/privacy`)) throw new Error(`${vp} ${at}: the site's foot shows ${JSON.stringify(foot)}`);
+    console.log(`  end of the page ok ${vp} ${locale}`);
+  }
+  await page.locator("[data-page-end]").screenshot({ path: `shots/${vp}-page-end-en.png` });
+  console.log(`shot ${vp}-page-end-en`);
   await page.goto("about:blank");
 }
 
@@ -899,7 +958,6 @@ async function ayahDialogChecks(page, vp) {
     if (!entry) fail(`the first chip (${loc}) has no entry in content/ayat/locations.json`);
     if ((await chip.evaluate((el) => el.tagName)) !== "BUTTON") fail(`the chip ${loc} is not a button`);
     const address = page.url();
-    const y = await page.evaluate(() => window.scrollY);
 
     // 1–2. Open, modal, focus inside; the ayah as the data file has it.
     await chip.click();
@@ -919,7 +977,10 @@ async function ayahDialogChecks(page, vp) {
     if (opened.length) fail(`a page was opened: ${opened.join(", ")}`);
     if (watch.seen.length) fail(`the reciters' host was asked before play: ${watch.list()}`);
 
-    // 3. The page behind stays put; nothing scrolls sideways.
+    // 3. The page behind stays put; nothing scrolls sideways. Its place is read with the dialog open: the runner
+    // hides the scrollbar, so there the room kept for it (scrollbar-gutter) is new, the page gets 15px narrower
+    // and a line above may wrap once more.
+    const y = await page.evaluate(() => window.scrollY);
     await page.mouse.move(4, 4);
     await page.mouse.wheel(0, 900);
     await page.waitForTimeout(400);
@@ -1161,8 +1222,8 @@ async function curriculumCheck(page, vp, surahsOn) {
  *   3. as production shows it, no byte of a hidden surah's formula is on the page and no link
  *      leads into a hidden surah;
  *   4. at the largest text size nothing scrolls sideways (phone: shot);
- *   5. printed (print media): the header and the page's own controls are gone, the footer (with the
- *      AI label) stays, and every step is kept whole. Desktop saves the page as a PDF too.
+ *   5. printed (print media): the site's header and foot and the page's own controls are gone, the end of
+ *      the page (with the AI label) stays, and every step is kept whole. Desktop saves the page as a PDF too.
  * Fails the job otherwise.
  */
 async function rumusCheck(page, vp, surahsOn) {
@@ -1277,17 +1338,17 @@ async function rumusCheck(page, vp, surahsOn) {
   const printed = await page.evaluate(() => {
     const shown = (el) => !!el && getComputedStyle(el).display !== "none" && el.getBoundingClientRect().height > 0;
     return {
-      header: shown(document.querySelector("body > header")),
-      hidden: [...document.querySelectorAll("[data-rumus-sheet] [data-print-hide]")].filter(shown).length,
+      header: shown(document.querySelector("header.atas")) || shown(document.querySelector(".kaki-lapang")),
+      hidden: [...document.querySelectorAll("[data-print-hide]")].filter(shown).length,
       sheet: shown(document.querySelector("[data-rumus-sheet]")),
-      footer: shown(document.querySelector("body > footer")),
+      label: shown(document.querySelector("[data-page-end] .jaga")),
       keep: [...document.querySelectorAll("[data-rumus-step]")].every((e) => getComputedStyle(e).breakInside === "avoid"),
     };
   });
-  if (printed.header) problems.push("printed: the site header is still drawn");
+  if (printed.header) problems.push("printed: the site's header or foot is still drawn");
   if (printed.hidden > 0) problems.push(`printed: ${printed.hidden} control(s) marked data-print-hide are still drawn`);
   if (!printed.sheet) problems.push("printed: the sheet is not drawn");
-  if (!printed.footer) problems.push("printed: the footer (with the AI label) is not drawn");
+  if (!printed.label) problems.push("printed: the AI label at the end of the page is not drawn");
   if (!printed.keep) problems.push("printed: a step may be cut across pages (break-inside is not avoid)");
   if (vp === "desktop" && !surahsOn) {
     await page.pdf({ path: `shots/${vp}-rumus-cetak.pdf`, format: "A4", printBackground: false });
@@ -1505,6 +1566,9 @@ async function kosakataPathChecks(page, vp) {
         bar: box(document.querySelector("[data-next-bar]")),
         button: box(document.querySelector(sel)),
         card: box(document.querySelector("[data-path-card]")),
+        meaning: box(document.querySelector("[data-path-meaning]")),
+        firstSense: box(document.querySelector("[data-path-meaning] .text-xl.font-semibold")),
+        header: box(document.querySelector("header.atas")),
         verdict: box(document.querySelector("[data-path-feedback]")),
         screen: window.innerHeight,
         width: root.clientWidth,
@@ -1578,7 +1642,7 @@ async function kosakataPathChecks(page, vp) {
     await page.screenshot({ path: `shots/${vp}-kosakata-path-map.png`, fullPage: true });
 
     // The two tabs (operator 2026-11-03: "people easily overlook them"): large, in the first screen, the
-    // path first and filled on its own page, the list outlined, and the list's tab reaching the list.
+    // path first and a piece of white glass on its own page, the list an underlined link, and it reaches the list.
     // The mouse off them first: an earlier step's click may have left it over a tab, which tints it.
     await page.mouse.move(0, 0);
     await page.waitForTimeout(300);
@@ -1587,7 +1651,7 @@ async function kosakataPathChecks(page, vp) {
       els.map((e) => {
         const r = e.getBoundingClientRect();
         const s = getComputedStyle(e);
-        return { href: e.getAttribute("href"), current: e.getAttribute("aria-current"), top: r.top, bottom: r.bottom, height: r.height, width: r.width, bg: s.backgroundColor, border: s.borderTopWidth };
+        return { href: e.getAttribute("href"), current: e.getAttribute("aria-current"), top: r.top, bottom: r.bottom, height: r.height, width: r.width, glass: s.backgroundImage !== "none", line: s.textDecorationLine };
       }),
     );
     if (tabs.length !== 2) fail(`the map has ${tabs.length} tabs`);
@@ -1599,21 +1663,21 @@ async function kosakataPathChecks(page, vp) {
       if (t.bottom > viewportHeight) fail(`a tab ends ${t.bottom}px down, below the first screen`);
     }
     if (tabs[0].top !== tabs[1].top || tabs[0].height !== tabs[1].height) fail("the two tabs are not one even row");
-    if (tabs[0].bg !== "rgb(14, 90, 60)" || tabs[1].bg !== "rgb(255, 255, 255)") fail(`the tabs' fills are ${tabs[0].bg} and ${tabs[1].bg}: on its page a tab is filled, the other outlined`);
+    if (!tabs[0].glass || tabs[0].line !== "none" || tabs[1].glass || tabs[1].line !== "underline") fail(`the tabs are drawn ${JSON.stringify(tabs)}: on its page a tab has a ground, the other is an underlined link`);
     await page.locator('[data-kosakata-tabs] a[href$="?hal=1"]').click();
     await page.waitForSelector("main button[data-clip]", { timeout: 8000 });
     if (!page.url().endsWith("/kosakata?hal=1")) fail(`the list's tab went to ${page.url()}`);
     // The switch is on in this container (BELAJAR_KOSAKATA_BERTAHAP, the workflow's shots job): the list
-    // carries the same tabs with its own filled, bare /kosakata opens the path, and the hub's card goes
-    // there and says so.
+    // carries the same tabs with its own filled, bare /kosakata opens the path, and the hub's button goes
+    // to its first cards.
     const listTabs = await page.locator("[data-kosakata-tabs] a").evaluateAll((els) => els.map((e) => e.getAttribute("aria-current")));
     if (JSON.stringify(listTabs) !== JSON.stringify([null, "page"])) fail(`the list's tabs are marked ${JSON.stringify(listTabs)}`);
     await go(`${BASE}/belajar/id/kosakata`);
     if (!page.url().endsWith("/kosakata/bertahap")) fail(`bare /kosakata went to ${page.url()}`);
     await go(`${BASE}/belajar/id`);
-    const hubCard = page.locator('main a[href$="/kosakata/bertahap"]');
+    const hubCard = page.locator('main a#kata-b[href$="/kosakata/bertahap/0/1"]');
     if ((await hubCard.count()) !== 1) fail(`the hub has ${await hubCard.count()} links to the path`);
-    if (!(await hubCard.innerText()).includes("sepuluh kata sekali belajar")) fail(`the hub's card says ${JSON.stringify(await hubCard.innerText())}`);
+    if (!(await hubCard.innerText()).includes("100 kata")) fail(`the hub's button says ${JSON.stringify(await hubCard.innerText())}`);
     await go(MAP);
 
     await go(`${MAP}/1/1`);
@@ -1670,11 +1734,25 @@ async function kosakataPathChecks(page, vp) {
     // The next step on the cards, on a small phone (on a desktop, its own screen), at every text size: on
     // screen on every card with no scrolling, and at the page's end nothing is left under the bar. On a
     // phone the bar is on the screen's bottom edge and the button does not move from card to card.
+    // Every card one goes on to shows its word and its meaning at once (visitors' list of 2026-12-30, A40):
+    // from the top of the page where the meaning ends above the bar, and only where it doesn't from the card's top.
     const screenSize = page.viewportSize();
     const barShot = (name) => page.screenshot({ path: `shots/${vp}-kosakata-bar-${name}.png`, fullPage: false });
     if (vp === "phone") await page.setViewportSize({ width: 360, height: 640 });
     const batchSize = pathFile.levels[1].batches[0].length;
+    let lastCard = null;
     for (const size of [null, "besar", "sangat-besar"]) {
+      if (size === "besar") {
+        // The page opens at the card one was at (visitors' list of 2026-12-30, A36): here the batch's last.
+        await go(`${MAP}/1/1`);
+        await page.waitForSelector(`[data-path-card="${lastCard}"]`, { timeout: 8000 });
+      }
+      // From the first card again: forget the cards seen, not the tests passed.
+      await page.evaluate(() => {
+        const key = "belajar:v1:kosakata-bertahap";
+        const { seen: _seen, ...rest } = JSON.parse(localStorage.getItem(key) ?? "{}");
+        localStorage.setItem(key, JSON.stringify(rest));
+      });
       await go(`${MAP}/1/1`);
       await page.waitForSelector(`[data-path-card="w${first.rank}"]`, { timeout: 8000 });
       await setTextSizeAttr(page, size);
@@ -1685,9 +1763,16 @@ async function kosakataPathChecks(page, vp) {
         // The bar grows when "Sebelumnya" comes in on the second card, and its scroll padding follows
         // through a ResizeObserver, which the browser runs before its next paint: look after that.
         await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+        // The golden button lifts a little under the mouse: take the mouse away and let it settle.
+        await page.mouse.move(1, 1);
+        await page.evaluate((sel) => Promise.all((document.querySelector(sel)?.getAnimations() ?? []).map((a) => a.finished.catch(() => {}))), button);
         const m = await measureBar(button);
         expectInReach(m, where);
-        if (m.y !== 0) fail(`${where} opens ${m.y}px down the page`);
+        if (i === 0 && m.y !== 0) fail(`${where} opens ${m.y}px down the page`);
+        if (i > 0 && m.y !== 0 && m.meaning.bottom + m.y <= m.bar.top) fail(`${where} opens ${m.y}px down the page, though its meaning ends above the bar from the top`);
+        if (i > 0 && (m.card.top < m.header.bottom - 0.5 || !m.firstSense || m.firstSense.bottom > m.bar.top + 0.5)) {
+          fail(`${where}: the word from ${m.card.top}px and its meaning to ${m.firstSense?.bottom}px are not between the header (${m.header.bottom}px) and the bar (${m.bar.top}px)`);
+        }
         if (vp === "phone" && Math.abs(m.bar.bottom - m.screen) > 1) fail(`${where}: the bar ends at ${m.bar.bottom}px of a ${m.screen}px screen`);
         if (vp === "phone" && i >= 2 && (Math.abs(m.button.top - place.top) > 1 || Math.abs(m.button.right - place.right) > 1)) {
           fail(`${where}: the button moved from ${JSON.stringify(place)} to ${JSON.stringify(m.button)}`);
@@ -1703,6 +1788,7 @@ async function kosakataPathChecks(page, vp) {
         if (i === 1 && !size) await barShot("page-end");
         await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
         if (i < batchSize - 1) await page.locator("[data-path-next]").click();
+        else lastCard = await page.locator("[data-path-card]").getAttribute("data-path-card");
       }
     }
     await page.setViewportSize(screenSize);
@@ -2125,10 +2211,22 @@ async function assertKaraokeLayout(page, vp) {
 }
 const fmt = (b) => `${Math.round(b.top)}–${Math.round(b.bottom)}`;
 
-/** The module's forest and paper as getComputedStyle reports them (globals.css --color-forest,
- *  --color-paper). */
+/** On the white card, as getComputedStyle reports them (globals.css `white-card`): the green of a meaning
+ *  (--text-color-forest) and the text on what is filled (--text-color-paper). Both are the same in all four
+ *  lights; the fill itself is not (fillOf). */
 const FOREST = "rgb(14, 90, 60)";
-const PAPER = "rgb(251, 250, 246)";
+const PAPER = "rgb(255, 255, 255)";
+
+/** The fill of what is chosen or being said (`bg-forest`) where `locator` stands: the light's own colour. */
+const fillOf = (locator) =>
+  locator.first().evaluate((el) => {
+    const probe = document.createElement("i");
+    probe.style.cssText = "display: none; color: var(--color-forest)";
+    el.append(probe);
+    const { color } = getComputedStyle(probe);
+    probe.remove();
+    return color;
+  });
 
 /** How every emphasised meaning in `scope` ([data-emph="meaning"]: MixedText's overlay, a karaoke
  *  word) looks right now: its text, weight and colour, whether it is the word being said, and
@@ -2180,8 +2278,8 @@ const KARAOKE = { slug: "al-fatihah", step: "w1", line: "al-fatihah:1:w1" };
  * word 1 — the KARAOKE caption (the narrator's current word filled forest, words said in ink,
  * words to come muted) under the large WORD CARD (the word's Arabic · transliteration · "yang
  * artinya …"), the mushaf words numbered with word 1 marked. "Berikutnya ›" jumps whole steps up to
- * the step named "w1" on the stage (toStep: intro → the ayah → what the ayah brings, a step per group → the imam says
- * word 1 → its explanation, whatever steps come between), then "↺ Ulangi langkah ini" plays the
+ * the step named "w1" on the stage (toStep: intro → the ayah → every word with its meaning → the warm-up → word 1
+ * explained, whatever steps come between), then "↺ Ulangi langkah ini" plays the
  * explanation from its start — the replay control, and a start that holds even when the imam's
  * stream paused the lesson on the way — and the caption must be that line (data-line) with half
  * its words said. Needs the line rendered (audio + word timings in content/narration/
@@ -2347,7 +2445,7 @@ async function everyMeaningCheck(page, vp, index) {
  *      "Menyiapkan pelajaran…" (aria-busy) and the playing stage is not there; it appears once the
  *      line plays (not before the hold is over), the button gone;
  *   2. word 1's explanation (step "w1", started with "↺ Ulangi") with its line held back
- *      LINE_HOLD_MS: within 1.5 s the bottom panel's status names the narrator ("Memuat suara
+ *      LINE_HOLD_MS (and not fetched ahead: that fetch fails): within 1.5 s the bottom panel's status names the narrator ("Memuat suara
  *      narator…", data-kind="narration"), the word card and the caption still clear of the panel
  *      (assertKaraokeLayout); it goes once the line plays (not before the hold is over), and the
  *      karaoke caption then follows the narrator with no status.
@@ -2365,7 +2463,9 @@ async function loadingChecks(page, vp, index) {
   if (!line.voiced || !line.url) throw new Error(`${vp}: loading check — ${KARAOKE.line} has no rendered narration in ${line.file}`);
   const served = [];
   const delays = new Map();
-  const handler = narrationRoute(index, served, { delays });
+  // Word 1's explanation comes after the words' meanings and the warm-up: by then the page has its own copy of the
+  // line (the look-ahead), and nothing would load. Its fetch() is made to fail, as on a connection that drops.
+  const handler = narrationRoute(index, served, { delays, failFetch: new Set([line.url]) });
   await page.route(isNarration, handler);
   const stage = page.locator('[data-autoplay="stage"]');
   const panel = page.locator('[data-autoplay="panel"]');
@@ -3032,10 +3132,9 @@ function lineFiles(lines, id) {
  * other checks), its remembered place cleared. The narration is answered in the browser
  * (narrationRoute): every request is recorded with its kind ("media": an audio element; "fetch":
  * the page's fetch() ahead) and its times; every fetch() is held back AHEAD_HOLD_MS, so that two
- * made at once would overlap; one file's fetch() is made to fail (503: the lesson map's first
- * line, "al-fatihah:1:map:new" — what is new in the ayah —, the step two ahead of the first since
- * 2026-10-13, plan L23 and L26: the harakat primer came there before it, and until the basic
- * curriculum the map was one step, "map"); and the check holds back two of the PLAYER's own loads
+ * made at once would overlap; one file's fetch() is made to fail (503: what the first word means,
+ * "al-fatihah:1:meaning:1", the line two steps ahead of the first since 2026-12-30; the lesson map
+ * stood there before it, and the harakat primer until 2026-10-13); and the check holds back two of the PLAYER's own loads
  * (a slow connection for that file). navigator.wakeLock is the recorder above.
  *   1. A page view alone, AHEAD_IDLE_MS after load: no fetch() of narration at all, nothing but
  *      the idle warm of the first line ("shared:start", by the narration player's preload
@@ -3049,8 +3148,8 @@ function lineFiles(lines, id) {
  *      time (AHEAD_SETTLE_MS, the app's PREFETCH_SETTLE_MS).
  *   4. While the lesson is still on its first step ("intro": the opening line, then the intro
  *      line, ~36 s): the page fetches the next line of this step (the intro line), then the next
- *      step's (the ayah: "al-fatihah:1:recite"), then the step after's (the lesson map's first
- *      line) —
+ *      step's (the ayah: "al-fatihah:1:recite"), then the step after's (what the first word
+ *      means) —
  *      ONE AT A TIME (each fetch() starts after the previous was answered); each file once;
  *      nothing but those (never a later step's, never another ayah's); and NO audio element asks
  *      for any of them (the preload element downloads nothing the page fetches: no file twice)
@@ -3061,12 +3160,12 @@ function lineFiles(lines, id) {
  *      all — the page's fetch. The player made none: an object URL never reaches the network.
  *      No loading status either.
  *   6. A FILE THE PAGE COULD NOT FETCH PLAYS FROM THE NETWORK, AND A STALLED LINE STOPS NEW
- *      FETCHES: "Berikutnya ›" twice, to the lesson map's first step, whose line's fetch() failed in 4
- *      and whose own load is now held back AHEAD_STALL_MS. The player asks the network for it (never
+ *      FETCHES: "Berikutnya ›" twice, to the first word, whose line's fetch() failed in 4 and whose
+ *      own load is now held back AHEAD_STALL_MS. The word is heard, then the player asks the network for its line (never
  *      silence: its karaoke caption runs once it is answered), "Memuat suara narator…" shows
  *      meanwhile as it always did, and from that request until it was answered plus the settle
- *      time NO fetch() starts — though one is due (the step after it: what was learnt so far,
- *      the map's second line), and comes right after.
+ *      time NO fetch() starts — though one is due (what the words after it mean), and comes
+ *      right after.
  *   7. The wake lock through the lesson's life: the browser dropping it while the page is visible
  *      (held since "Mulai") → asked for again at once; "Jeda" releases it; "Lanjutkan" asks again;
  *      dropped again right after that grant → NOT asked again (no loop with a browser that drops
@@ -3105,26 +3204,26 @@ async function aheadChecks(page, vp, index) {
   const shared = JSON.parse(await readFile(path.join(BELAJAR_DIR, "content", "narration", "shared.json"), "utf8")).lines ?? {};
   const lines = JSON.parse(await readFile(path.join(BELAJAR_DIR, "content", "narration", "al-fatihah.json"), "utf8")).lines ?? {};
   const INTRO = "al-fatihah:1:intro";
-  // The one line of the step two ahead of the first: what is new in the ayah, the first of the
-  // lesson map's steps (plan L23, L26). The step is named as its line is ("map:new").
-  const MAP_1 = "al-fatihah:1:map:new";
-  const MAP_STEP = MAP_1.replace(/^al-fatihah:1:/, "");
+  // The one line of the step two ahead of the first: what the first word means (owner 2026-12-30),
+  // said after the word is heard.
+  const AHEAD_1 = "al-fatihah:1:meaning:1";
+  const AHEAD_STEP = "w1:recite";
   const startUrl = lineFiles(shared, "shared:start")[0];
   const introFiles = lineFiles(lines, INTRO);
   const reciteFiles = lineFiles(lines, "al-fatihah:1:recite");
-  const mapFiles = lineFiles(lines, MAP_1);
-  const [intro1, recite1, map1] = [introFiles[0], reciteFiles[0], mapFiles[0]];
-  const [introLine, mapLine] = [await narratedLine("al-fatihah", INTRO), await narratedLine("al-fatihah", MAP_1)];
-  if (!startUrl || !intro1 || !recite1 || !map1 || !introLine.voiced || !mapLine.voiced) {
+  const wordFiles = lineFiles(lines, AHEAD_1);
+  const [intro1, recite1, word1] = [introFiles[0], reciteFiles[0], wordFiles[0]];
+  const [introLine, wordLine] = [await narratedLine("al-fatihah", INTRO), await narratedLine("al-fatihah", AHEAD_1)];
+  if (!startUrl || !intro1 || !recite1 || !word1 || !introLine.voiced || !wordLine.voiced) {
     throw new Error(
-      `${vp}: look-ahead check — Al-Fatihah 1's opening lines have no rendered narration (shared:start ${!!startUrl}, intro ${introFiles.length}, recite ${!!recite1}, map ${!!map1}; ` +
-        `word timings: intro ${introLine.voiced}, map ${mapLine.voiced}). A line whose text is new has neither until it is rendered: ` +
-        "pipeline/render_narration.py (pipeline/README.md, “Peta pelajaran”), commit the manifest, and run again.",
+      `${vp}: look-ahead check — Al-Fatihah 1's opening lines have no rendered narration (shared:start ${!!startUrl}, intro ${introFiles.length}, recite ${!!recite1}, the first word's ${!!word1}; ` +
+        `word timings: intro ${introLine.voiced}, the first word's ${wordLine.voiced}). A line whose text is new has neither until it is rendered: ` +
+        "pipeline/render_narration.py (pipeline/README.md), commit the manifest, and run again.",
     );
   }
   /** What the page may fetch while the lesson is on "intro": the rest of that step (the intro
    *  line) and the next two steps' files. */
-  const ahead = new Set([...introFiles, ...reciteFiles, ...mapFiles]);
+  const ahead = new Set([...introFiles, ...reciteFiles, ...wordFiles]);
   const short = (p) => p.split("/").slice(-2).join("/");
 
   const pg = await page.context().newPage();
@@ -3132,8 +3231,8 @@ async function aheadChecks(page, vp, index) {
   const served = [];
   const timeline = [];
   const delays = new Map();
-  // The page's copy of the lesson map's line cannot be made (step 6).
-  const failFetch = new Set([map1]);
+  // The page's copy of the first word's line cannot be made (step 6).
+  const failFetch = new Set([word1]);
   // The lesson media the page fetches at idle (src/lib/media-prefetch.ts: words, the imam's ayah)
   // are not narration lines: left out of the timeline these rules are about (mediaPrefetchChecks).
   const handler = narrationRoute(index, served, { delays, timeline, holdFetchMs: AHEAD_HOLD_MS, failFetch, record: (p) => !isLessonMedia(p) });
@@ -3193,10 +3292,10 @@ async function aheadChecks(page, vp, index) {
       const at = await stage.getAttribute("data-step");
       if (at !== "intro") throw new Error(`${vp}: ${what} only once the lesson was on step "${at}", not while it is still on its first step ("intro")`);
     };
-    if (!(await until(pg, () => fetches(mark2).some((e) => e.path === map1), 25_000))) {
-      throw new Error(`${vp}: 25 s after "Mulai" the lesson map's line (${short(map1)}) was not fetched ahead (fetches: ${fetches(mark2).map((e) => short(e.path)).join(", ") || "none"})`);
+    if (!(await until(pg, () => fetches(mark2).some((e) => e.path === word1), 25_000))) {
+      throw new Error(`${vp}: 25 s after "Mulai" the first word's line (${short(word1)}) was not fetched ahead (fetches: ${fetches(mark2).map((e) => short(e.path)).join(", ") || "none"})`);
     }
-    await onIntro(`${short(map1)} was fetched`);
+    await onIntro(`${short(word1)} was fetched`);
     const load = opening();
     const firstFetch = fetches(mark2)[0];
     const held = (load.end ?? Date.now()) - load.start;
@@ -3232,7 +3331,7 @@ async function aheadChecks(page, vp, index) {
     if (order[0] !== intro1) problems.push(`the first fetched is ${short(order[0] ?? "(none)")}, not the next line of this step ${short(intro1)}`);
     if (!order.includes(recite1)) problems.push(`the next step's first line ${short(recite1)} was not fetched`);
     else if (order.indexOf(recite1) < order.lastIndexOf(introFiles.at(-1))) problems.push(`${short(recite1)} was fetched before this step's own ${short(introFiles.at(-1))}`);
-    if (order.indexOf(map1) < order.indexOf(recite1)) problems.push(`${short(map1)} was fetched before ${short(recite1)}`);
+    if (order.indexOf(word1) < order.indexOf(recite1)) problems.push(`${short(word1)} was fetched before ${short(recite1)}`);
     if (new Set(order).size !== order.length) problems.push("a file was fetched twice");
     const outside = order.filter((p) => !ahead.has(p));
     if (outside.length) problems.push(`fetched beyond this step and the next two: ${outside.map(short).join(", ")}`);
@@ -3248,7 +3347,7 @@ async function aheadChecks(page, vp, index) {
     console.log(
       `  ahead 4/9: on step "intro", ${got.length} file(s) fetched ahead, one at a time (held ${AHEAD_HOLD_MS} ms each): ` +
         got.map((e) => `${short(e.path)} ${rel(e.start)}–${rel(e.end)} ms`).join(", ") +
-        ` — this step's next line, the next step's, then the lesson map's; nothing past them, and no audio element asked for any of them`,
+        ` — this step's next line, the next step's, then the first word's; nothing past them, and no audio element asked for any of them`,
     );
 
     // 5. The intro line, reached by the lesson itself, plays from the page's copy.
@@ -3273,23 +3372,29 @@ async function aheadChecks(page, vp, index) {
     console.log(`  ahead 5/9: the intro line plays (karaoke ${saidThen} → ${saidNow} word(s) said) and ${short(intro1)} had one request in all, the page's fetch at ${rel(asked[0].start)} ms: played from the copy, no second download`);
 
     // 6. A file the page could not fetch: from the network; while it loads, no new fetch.
-    const failed = timeline.slice(mark2).filter((e) => e.path === map1);
-    if (failed.length !== 1 || failed[0].type !== "fetch") throw new Error(`${vp}: ${short(map1)} (its fetch() answered 503) was requested ${failed.length} time(s) before its step (${failed.map((e) => e.type).join(", ")}): expected the one failed fetch, not tried again`);
-    delays.set(map1, AHEAD_STALL_MS);
+    const failed = timeline.slice(mark2).filter((e) => e.path === word1);
+    if (failed.length !== 1 || failed[0].type !== "fetch") throw new Error(`${vp}: ${short(word1)} (its fetch() answered 503) was requested ${failed.length} time(s) before its step (${failed.map((e) => e.type).join(", ")}): expected the one failed fetch, not tried again`);
+    delays.set(word1, AHEAD_STALL_MS);
     const mark6 = timeline.length;
     await forward.click(); // the ayah ("recite")
-    await forward.click(); // what is new in the ayah ("map:new")
-    if (!(await until(pg, async () => (await stage.getAttribute("data-step")) === MAP_STEP, 5_000))) {
-      throw new Error(`${vp}: two "Berikutnya ›" from the first step did not reach the lesson map's first step ("${MAP_STEP}"; on "${await stage.getAttribute("data-step")}")`);
+    await forward.click(); // the first word ("w1:recite")
+    if (!(await until(pg, async () => (await stage.getAttribute("data-step")) === AHEAD_STEP, 5_000))) {
+      throw new Error(`${vp}: two "Berikutnya ›" from the first step did not reach the first word ("${AHEAD_STEP}"; on "${await stage.getAttribute("data-step")}")`);
     }
-    const stream = () => timeline.slice(mark6).find((e) => e.path === map1 && e.type === "media");
-    if (!(await until(pg, () => !!stream(), 3_000))) {
-      throw new Error(`${vp}: on the lesson map's step, whose line the page could not fetch, the player did not ask the network for ${short(map1)} within 3 s (requests since: ${timeline.slice(mark6).map((e) => `${short(e.path)} ${e.type}`).join(", ") || "none"})`);
+    /** The player's own request for it: it may prepare the line while the word is heard, and ask again when it is due. */
+    const stream = () => timeline.slice(mark6).filter((e) => e.path === word1 && e.type === "media").at(-1);
+    // The word is heard first (its recording and the pause after it), then its line is due.
+    if (!(await until(pg, async () => (await caption(AHEAD_1).count()) > 0, 10_000))) {
+      throw new Error(`${vp}: 10 s on the first word its line ${AHEAD_1} was not due (line on screen: ${await pg.locator('[data-autoplay="caption"]').first().getAttribute("data-line").catch(() => null)})`);
+    }
+    const due = Date.now();
+    if (!(await until(pg, () => !!stream(), 2_000))) {
+      throw new Error(`${vp}: on the first word, whose line the page could not fetch, the player did not ask the network for ${short(word1)} (requests since: ${timeline.slice(mark6).map((e) => `${short(e.path)} ${e.type}`).join(", ") || "none"})`);
     }
     try {
       await status.waitFor({ state: "visible", timeout: 2_000 });
     } catch {
-      throw new Error(`${vp}: the lesson map's line is loading from the network (held back ${AHEAD_STALL_MS} ms) and no loading status shows`);
+      throw new Error(`${vp}: the first word's line is loading from the network (held back ${AHEAD_STALL_MS} ms) and no loading status shows`);
     }
     const [text, kind] = [(await status.innerText()).replace(/\s+/g, " ").trim(), await status.getAttribute("data-kind")];
     if (text !== msgs.loading_narration || kind !== "narration") throw new Error(`${vp}: the loading status says “${text}” (data-kind ${kind}), expected “${msgs.loading_narration}” (narration)`);
@@ -3298,30 +3403,29 @@ async function aheadChecks(page, vp, index) {
     // arrived (CI 2026-10-13: it showed 822 ms into the 4 s hold, and the check took the hold for
     // broken).
     if (!(await until(pg, () => stream().end !== null, AHEAD_STALL_MS + 10_000))) {
-      throw new Error(`${vp}: the lesson map's line, held back ${AHEAD_STALL_MS} ms, was never answered (${Date.now() - stream().start} ms on)`);
+      throw new Error(`${vp}: the first word's line, held back ${AHEAD_STALL_MS} ms, was never answered (${Date.now() - stream().start} ms on)`);
     }
-    delays.delete(map1);
-    const mapSaid = () => caption(MAP_1).locator('[data-karaoke="said"]').count();
-    const saidAtAnswer = await mapSaid();
-    if (!(await until(pg, async () => (await mapSaid()) > saidAtAnswer, 10_000))) {
-      throw new Error(`${vp}: the lesson map's line never played from the network after its fetch ahead had failed (${saidAtAnswer} word(s) said 10 s after its load was answered; line on screen: ${await pg.locator('[data-autoplay="caption"]').first().getAttribute("data-line").catch(() => null)})`);
+    delays.delete(word1);
+    const wordSaid = () => caption(AHEAD_1).locator('[data-karaoke="said"]').count();
+    const saidAtAnswer = await wordSaid();
+    if (!(await until(pg, async () => (await wordSaid()) > saidAtAnswer, 10_000))) {
+      throw new Error(`${vp}: the first word's line never played from the network after its fetch ahead had failed (${saidAtAnswer} word(s) said 10 s after its load was answered; line on screen: ${await pg.locator('[data-autoplay="caption"]').first().getAttribute("data-line").catch(() => null)})`);
     }
     const line = stream();
     const stalled = line.end - line.start;
-    if (stalled < AHEAD_STALL_MS - AHEAD_SLACK_MS) throw new Error(`${vp}: the lesson map's line was answered after ${stalled} ms, not held back ${AHEAD_STALL_MS} ms: the check cannot show the stall`);
-    const since = timeline.slice(timeline.indexOf(line) + 1).filter((e) => e.type === "fetch");
-    const during = since.filter((e) => e.start < line.end + AHEAD_SETTLE_MS - AHEAD_SLACK_MS);
+    if (stalled < AHEAD_STALL_MS - AHEAD_SLACK_MS) throw new Error(`${vp}: the first word's line was answered after ${stalled} ms, not held back ${AHEAD_STALL_MS} ms: the check cannot show the stall`);
+    const during = timeline.filter((e) => e.type === "fetch" && e.start >= due && e.start < line.end + AHEAD_SETTLE_MS - AHEAD_SLACK_MS);
     if (during.length) {
-      throw new Error(`${vp}: while the lesson map's line was loading (${rel(line.start)}–${rel(line.end)} ms), the page started fetching ahead: ${during.map((e) => `${short(e.path)} at ${rel(e.start)} ms`).join(", ")}`);
+      throw new Error(`${vp}: while the first word's line was loading (${rel(line.start)}–${rel(line.end)} ms), the page started fetching ahead: ${during.map((e) => `${short(e.path)} at ${rel(e.start)} ms`).join(", ")}`);
     }
     const fetchesAfter = () => timeline.slice(timeline.indexOf(line) + 1).filter((e) => e.type === "fetch");
     if (!(await until(pg, () => fetchesAfter().length > 0, 10_000))) {
-      throw new Error(`${vp}: 10 s after the stalled line played, nothing more was fetched ahead — with nothing due, the wait above shows no closed gate (the step after it, the map's second line, has narration: was it fetched before? ${timeline.slice(mark2, mark6).map((e) => short(e.path)).join(", ")})`);
+      throw new Error(`${vp}: 10 s after the stalled line played, nothing more was fetched ahead — with nothing due, the wait above shows no closed gate (the words after it have narration: was it fetched before? ${timeline.slice(mark2, mark6).map((e) => short(e.path)).join(", ")})`);
     }
     const next = fetchesAfter()[0];
-    if ((await status.count()) > 0) throw new Error(`${vp}: the loading status is still there while the lesson map's line plays`);
+    if ((await status.count()) > 0) throw new Error(`${vp}: the loading status is still there while the first word's line plays`);
     console.log(
-      `  ahead 6/9: ${short(map1)} (fetch() failed) played from the network, “${text}” shown while it loaded (held back ${stalled} ms, ${rel(line.start)}–${rel(line.end)} ms); ` +
+      `  ahead 6/9: ${short(word1)} (fetch() failed) played from the network, “${text}” shown while it loaded (held back ${stalled} ms, ${rel(line.start)}–${rel(line.end)} ms); ` +
         `no fetch() meanwhile, the next one (${short(next.path)}) ${next.start - line.end} ms after it was answered`,
     );
 
@@ -3649,7 +3753,7 @@ async function composeShots(page, vp, index) {
     await assertComposeLayout(page, vp);
     await assertComposeFits(page, `${vp}: primer`);
     await shot("autoplay-pengantar-primer");
-    // Ayah 1: intro → the ayah → what the ayah brings → the imam says word 1 → its gloss line →
+    // Ayah 1: intro → the ayah → every word with its meaning → the warm-up → word 1's gloss line →
     // its composition (Biasa; toStep, paused: "Berikutnya ›" lands on its first frame)
     await setPace("Biasa");
     await page.goto(BASE + AYAH_1, { waitUntil: "networkidle" });
@@ -3695,7 +3799,8 @@ async function composeShots(page, vp, index) {
     if (!lastFrameLines.includes(joined.line ?? "")) joinedProblems.push(`the caption is line ${joined.line ?? "—"}, not a line said over the last frame (${lastFrameLines.join(", ")})`);
     // (a tile that changes shows the form it changes from first, then the form it becomes: the last)
     if (joined.tiles.length !== 1 || lastTile?.ar.at(-1) !== word1.ar) joinedProblems.push(`the last frame does not show the one word as the ayah writes it (tiles: ${JSON.stringify(joined.tiles.map((t) => t.ar))})`);
-    if (joined.tiles.some((t) => t.bg === FOREST)) joinedProblems.push(`a tile of the last frame is filled forest, as if the imam were reciting the joined word (${joined.tiles.map((t) => t.bg).join(", ")})`);
+    const fill = await fillOf(comp);
+    if (joined.tiles.some((t) => t.bg === fill)) joinedProblems.push(`a tile of the last frame is filled, as if the imam were reciting the joined word (${joined.tiles.map((t) => t.bg).join(", ")})`);
     if (joinedProblems.length) throw new Error(`${vp}: word 1's joined word — ${joinedProblems.join("; ")}`);
     await assertComposeFits(page, `${vp}: word 1 joined`);
     await shot("autoplay-ayah1-compose-5-joined");
@@ -3753,7 +3858,7 @@ async function composeShots(page, vp, index) {
     if (stop.step !== `w${lastWord}:compose` || stop.frame !== String(stopUnit.frames.length)) stopProblems.push(`the stage is on step "${stop.step}", frame ${stop.frame}, not on the last frame (${stopUnit.frames.length}) of w${lastWord}:compose`);
     if (stop.line !== stopLine) stopProblems.push(`the caption is line ${stop.line ?? "—"}, not the composition's last line (${stopLine}), which says the imam stops on this word`);
     if (stop.tiles.length !== 1 || stop.tiles[0].ar.at(-1) !== stopWord.ar) stopProblems.push(`the frame does not show the one word as the ayah writes it (tiles: ${JSON.stringify(stop.tiles.map((t) => t.ar))})`);
-    else if (stop.tiles[0].bg === "rgb(255, 255, 255)" || stop.tiles[0].bg === stop.tiles[0].fg) stopProblems.push(`the recited tile is ${stop.tiles[0].fg} on ${stop.tiles[0].bg}`);
+    else if (stop.tiles[0].bg !== fill || stop.tiles[0].bg === stop.tiles[0].fg) stopProblems.push(`the recited tile is ${stop.tiles[0].fg} on ${stop.tiles[0].bg}`);
     if (stopProblems.length) throw new Error(`${vp}: the ayah's last word recited once more — ${stopProblems.join("; ")}`);
     console.log(`  last word (${stopWord.translit}): recited after ${stopLine}, frame ${stop.frame} "recited", tile ${stop.tiles[0].fg} on ${stop.tiles[0].bg}`);
     await assertComposeFits(page, `${vp}: word ${lastWord} recited`);
@@ -3967,8 +4072,9 @@ async function exampleChecks(page, vp, index) {
       const fill = await comp.locator("[data-compose-layer] [data-compose-tile]").evaluateAll((els) =>
         els.map((el) => ({ bg: getComputedStyle(el).backgroundColor, fg: getComputedStyle(el.querySelector('[lang="ar"]') ?? el).color })),
       );
-      const filled = fill.find((t) => t.bg === FOREST);
-      if (!filled) fail(`while the bentuk dasar's recording plays, no tile is filled forest (tiles: ${fill.map((t) => t.bg).join(", ")})`);
+      const wanted = await fillOf(comp);
+      const filled = fill.find((t) => t.bg === wanted);
+      if (!filled) fail(`while the bentuk dasar's recording plays, no tile is filled ${wanted} (tiles: ${fill.map((t) => t.bg).join(", ")})`);
       // The filled tile's word must stay readable: the review found a filled tile's word in the
       // tile's own colour (2026-10-10; checked on the joined word's tile until plan L24 took its
       // recitation away).
@@ -4230,14 +4336,17 @@ async function quizVoiceCheck(page, vp, index) {
  * two (a huruf jar and the Name), its remembered place cleared, the narration answered in the
  * browser. Everything expected is read from content/quiz/al-fatihah.json, never typed:
  *   1. it is the exercise the lesson reaches FIRST, by "Berikutnya ›" from the start, on the step
- *      "ex:word-kind", and no word has been explained yet (no step "w1" was passed);
+ *      "ex:word-kind": after EVERY word was heard with its meaning ("w1:recite" … "wN:recite", in
+ *      order; the meaning first, owner 2026-12-30), and before any word is taken apart (no step
+ *      "w1" was passed);
  *   2. question 1 shows its word as ONE piece, the lesson's bytes, in the thick frame
- *      ([data-asked]), and three answers in the lessons' order, each with its Arabic term;
+ *      ([data-asked]), and three answers in the lessons' order, each with its Arabic term and,
+ *      under it, what it is in a few words ([data-kind-means], messages Exercise.kind_means_*);
  *   3. a wrong pick shows no explanation; the right pick shows the question's sentence
  *      (content/quiz `why`), the one the narrator says;
  *   4. the lesson goes on to the next question BY ITSELF, and a word of two parts shows both
  *      pieces, the one asked in the frame, in the ayah's reading order;
- *   5. "Lewati latihan" leaves it for the first word.
+ *   5. "Lewati latihan" leaves it for the words, now in their parts: "words_again", then "w1".
  * Shot at question 1 (and the viewport on the phone). Fails the job otherwise.
  * The `--surahs` pass runs the same check on Al-Ikhlas 3 (2026-10-19; { slug, ayah }): لَمْ, a word
  * of one part, opens it, and وَلَمْ is a word of two; read from content/quiz/al-ikhlas.json.
@@ -4250,6 +4359,8 @@ async function wordKindChecks(page, vp, index, { slug = "al-fatihah", ayah = 2 }
   const quiz = await read(`content/quiz/${slug}.json`);
   const warm = quiz.ayat.find((a) => a.ayah === ayah)?.exercises.find((e) => e.key === "word-kind");
   if (!warm) throw new Error(`content/quiz/${slug}.json: ayah ${ayah} has no warm-up (word-kind)`);
+  const words = (await read(`content/${slug}.json`)).ayat.find((a) => a.ayah === ayah).words.map((_, i) => `w${i + 1}:recite`);
+  const means = (await read("messages/id.json")).Exercise;
   const [q1] = warm.questions;
   const part = warm.questions.find((q) => q.of > 1);
   if (!part || q1.of !== 1) throw new Error(`the warm-up of ${where} no longer opens with a word of one part and has a word of two: pick another ayah for this check`);
@@ -4272,7 +4383,7 @@ async function wordKindChecks(page, vp, index, { slug = "al-fatihah", ayah = 2 }
     await page.evaluate(() => document.fonts.ready);
     await page.locator('[data-autoplay="start"]').click();
     await settleScroll(page);
-    // 1. The first exercise the lesson reaches, before any word.
+    // 1. The first exercise the lesson reaches, once every word has its meaning.
     const passed = [];
     for (let i = 0; i < 20 && !(await exercise.isVisible()); i++) {
       const at = await stage.getAttribute("data-step");
@@ -4285,7 +4396,8 @@ async function wordKindChecks(page, vp, index, { slug = "al-fatihah", ayah = 2 }
       throw new Error(`${vp}: the warm-up never came up from the start of ${where} (passed: ${passed.join(" → ")})`);
     });
     if ((await stage.getAttribute("data-step")) !== "ex:word-kind") throw new Error(`${vp}: the warm-up is on the step "${await stage.getAttribute("data-step")}", not "ex:word-kind"`);
-    if (passed.some((s) => /^w\d/.test(s))) throw new Error(`${vp}: the warm-up came after a word's step (passed: ${passed.join(" → ")}); it opens the lesson`);
+    const heard = passed.filter((s) => /^w\d/.test(s));
+    if (JSON.stringify(heard) !== JSON.stringify(words)) throw new Error(`${vp}: the warm-up came after the word steps ${heard.join(", ") || "(none)"} (passed: ${passed.join(" → ")}); expected every word with its meaning and no more: ${words.join(", ")}`);
     // 2. Question 1: one piece, the lesson's bytes, framed; three answers with their Arabic.
     const first = await pieces();
     if (JSON.stringify(first.map((p) => [p.part, p.asked, p.ar])) !== JSON.stringify([[1, true, q1.ar]])) {
@@ -4297,6 +4409,8 @@ async function wordKindChecks(page, vp, index, { slug = "al-fatihah", ayah = 2 }
     for (const [kind, text] of shown) {
       const ar = /\(([^()]+)\)/.exec(quiz.kinds[kind])?.[1];
       if (!ar || !text.includes(ar)) throw new Error(`${vp}: the answer "${kind}" does not show its Arabic term (${quiz.kinds[kind]}): “${text}”`);
+      const under = await option(kind).locator("[data-kind-means]").innerText({ timeout: 2_000 }).catch(() => null);
+      if (!under || under.trim() !== means[`kind_means_${kind}`]) throw new Error(`${vp}: under the answer "${kind}" stands “${under}”, not “${means[`kind_means_${kind}`]}”`);
     }
     await stage.screenshot({ path: `shots/${vp}-warm-up${tag}.png` });
     console.log(`shot ${vp}-warm-up${tag}`);
@@ -4332,11 +4446,15 @@ async function wordKindChecks(page, vp, index, { slug = "al-fatihah", ayah = 2 }
     if (reach.y < 0 || reach.y + reach.height > screenHeight) throw new Error(`${vp}: “Lanjut” stands at ${reach.y}..${reach.y + reach.height}px of a ${screenHeight}px screen`);
     if (vp === "phone") await page.screenshot({ path: `shots/${vp}-warm-up${tag}-settled-viewport.png` });
     // 4. On by itself, question by question, to the word of two parts (answered right each time).
+    // A press in the first moments of a question is taken for the second of a double press and does nothing
+    // (ExerciseShell.tsx, DOUBLE_PRESS_MS): answer after them, as somebody who has read it.
+    const read1s = () => page.waitForTimeout(1_000);
     for (const q of warm.questions.slice(1)) {
       const here = exercise.locator(`[data-kind-word="${q.word}"][data-kind-part="${q.part}"]`);
       if (!(await here.waitFor({ state: "attached", timeout: 60_000 }).then(() => true, () => false))) {
         throw new Error(`${vp}: 60 s after the answer the warm-up had not gone on to question ${q.n} (word ${q.word}, part ${q.part}) by itself`);
       }
+      await read1s();
       if (q.n === part.n) {
         const both = await pieces();
         const want = warm.questions.filter((x) => x.word === q.word).map((x) => [x.part, x.part === q.part, x.ar]);
@@ -4359,12 +4477,15 @@ async function wordKindChecks(page, vp, index, { slug = "al-fatihah", ayah = 2 }
       throw new Error(`${vp}: 3 s after “Lanjut” on question ${part.n} the warm-up had not gone on to question ${after.n}`);
     }
     await forwardSays("Lewati latihan", `on question ${after.n}, just opened`);
-    // 5. "Lewati latihan": on to the first word.
-    await next.click();
-    if (!(await until(page, async () => /^w1(?::|$)/.test((await stage.getAttribute("data-step")) ?? ""), 8_000))) {
-      throw new Error(`${vp}: "Lewati latihan" on the warm-up led to "${await stage.getAttribute("data-step")}", not to the first word`);
+    await read1s();
+    // 5. "Lewati latihan": on to the words in their parts.
+    for (const to of ["words_again", "w1"]) {
+      await next.click();
+      if (!(await until(page, async () => (await stage.getAttribute("data-step")) === to, 8_000))) {
+        throw new Error(`${vp}: after the warm-up “Lewati latihan” and “Berikutnya ›” led to "${await stage.getAttribute("data-step")}", not to "${to}"`);
+      }
     }
-    console.log(`  warm-up: first exercise of ${where} (${warm.questions.length} questions), before its first word; passed ${passed.join(" → ")}`);
+    console.log(`  warm-up: first exercise of ${where} (${warm.questions.length} questions), after the words' meanings; passed ${passed.join(" → ")}`);
   } catch (err) {
     await page.screenshot({ path: `shots/${vp}-warm-up${tag}-FAILED.png`, fullPage: true }).catch(() => {});
     console.error(`✗ ${vp}: the warm-up check on ${where} failed`);
@@ -4378,31 +4499,29 @@ async function wordKindChecks(page, vp, index, { slug = "al-fatihah", ayah = 2 }
 
 /**
  * The lesson map's cards (operator 2026-10-13: "at the beginning of the ayat, better to inform
- * what concept we will learn in this ayat, also explain maybe we skip some concept and will visit
- * later in next ayat … so at the beginning we inform what will be learnt, in the end recap what
- * we've learnt"; docs/belajar-plan.md L23 — and, with the basic curriculum, L26: "so the knowledge
- * is accummulating and repeated"; "but separate new vs already knows concept, this is what new,
- * this is what we've learnt so far"), on Al-Fatihah 1 and 2, each one's remembered place cleared,
- * the narration answered in the browser (narrationRoute). ONE GROUP AT A TIME, in step with the
- * narrator: each group of the opening is a step of the lesson with its lines (src/lib/autoplay/
- * lessonMap.ts MAP_LINES: one, or two since 2026-10-15 — every counted step named, one sentence per
- * line) and a card of its own.
+ * what concept we will learn in this ayat … in the end recap what we've learnt";
+ * docs/belajar-plan.md L23 — and, with the basic curriculum, L26: "so the knowledge is
+ * accummulating and repeated"; "but separate new vs already knows concept, this is what new, this
+ * is what we've learnt so far"; owner 2026-12-30: "new things after the words, no coming later
+ * list"), on Al-Fatihah 1 and 2, each one's remembered place cleared, the narration answered in the
+ * browser (narrationRoute). ONE GROUP AT A TIME, in step with the narrator: each group is a step of
+ * the lesson with its lines (src/lib/autoplay/lessonMap.ts MAP_LINES) and a card of its own.
  * What a card must show is read from content/map/al-fatihah.json and messages/id.json, never typed
  * here. Per ayah:
- *   1. THE OPENING comes right after the imam's ayah: from the step "recite" (reached by name,
- *      paused), each "Berikutnya ›" lands on the next of "map:new", "map:learnt", "map:later" (a
- *      group with nothing in it has no step: src/lib/autoplay/lessonMap.ts mapOpening), and the
- *      one after them on a step that is no map step, the card gone. On each, ONE card
- *      ([data-autoplay="lesson-map"][data-map=<group>]) is on the stage with exactly that group:
- *        new     "Baru di ayat ini": the steps the ayah's lesson teaches, in the file's order,
- *                each under the name the file gives.
+ *   1. EACH GROUP STANDS WHERE IT IS OF USE. From the imam's ayah (the step "recite", reached by
+ *      name, paused) "Berikutnya ›" goes through every word with its meaning ("w1:recite" …) and
+ *      then to "map:learnt", the step after it the warm-up ("ex:word-kind"); not in the first
+ *      lesson with an ayah (nothing learnt from an ayah yet: lessonMap.ts mapSteps), where the
+ *      words lead to the warm-up. "map:new" comes right after the last word was taken apart, and
+ *      the step after it is no map step, the card gone. No step and no card tells what a later
+ *      lesson teaches. On each, ONE card ([data-autoplay="lesson-map"][data-map=<group>]) is on the
+ *      stage with exactly that group:
  *        learnt  "Sudah kita pelajari (N hal)", N the whole list so far: under "Kita temui lagi di
  *                ayat ini (n):" the ones that come up again — up to MAP_HERE_FULL one per row,
  *                each with a repeat mark, more as one flowing line of their Latin names, each
  *                carrying its own comma —, then "Tidak ada di ayat ini (n)" for the others.
- *        later   "Nanti": the steps a later lesson teaches, each with its ayah ("di ayat 3"; up to
- *                MAP_LATER_FULL one per row, more as one flowing line) — and "Tingkat lanjut (N
- *                hal)" with the line that says they are not taught at this level.
+ *        new     "Baru di ayat ini": the steps the ayah's lesson teaches, in the file's order,
+ *                each under the name the file gives.
  *      "↺ Ulangi" plays the step: the caption is that step's first line (data-line
  *      "al-fatihah:N:map:<group>"; for "learnt" "…:map:again" since 2026-10-17) and says what the
  *      manifest shows for it.
@@ -4415,9 +4534,8 @@ async function wordKindChecks(page, vp, index, { slug = "al-fatihah", ayah = 2 }
  *      not scroll sideways, and the page does not either.
  *   4. A PHONE'S SMALL ROOM (CI 2026-10-13, base branch: at 390×844 the card has about 270px above
  *      the caption panel at the normal text size): below sm the names of the learnt steps that do
- *      NOT come up again and the names of the next-level topics take no box (display none — their
- *      counts stand for them), from sm up they are drawn; every other list is drawn on every
- *      screen. And on every screen: nothing on the card is a visually hidden 1px box with text in
+ *      NOT come up again take no box (display none — their count stands for them), from sm up they
+ *      are drawn; every other list is drawn on every screen. And on every screen: nothing on the card is a visually hidden 1px box with text in
  *      it (the line-break check measures such text, every word "into a 0px line"), and a count
  *      stands on its heading's row in one piece.
  * Whether the whole card is in view above the bottom panel is MEASURED and reported, not failed: a
@@ -4428,10 +4546,9 @@ async function wordKindChecks(page, vp, index, { slug = "al-fatihah", ayah = 2 }
  * read from content/map/al-ikhlas.json: the card's total is the same count, and the spoken total
  * the narrator gives unit by unit ("map:total:<k>", lessonMap.ts mapClosingLines) follows the card.
  */
-/** = src/lib/autoplay/lessonMap.ts MAP_HERE_FULL, MAP_LATER_FULL and MAP_ARABIC_GLOSS, the pattern
- *  of mapLatinName (lesson-map.test.ts checks they agree). */
+/** = src/lib/autoplay/lessonMap.ts MAP_HERE_FULL and MAP_ARABIC_GLOSS, the pattern of
+ *  mapLatinName (lesson-map.test.ts checks they agree). */
 const MAP_HERE_FULL = 3;
-const MAP_LATER_FULL = 2;
 const MAP_ARABIC_GLOSS = / \([^()]*[\u0600-\u06FF][^()]*\)/g;
 /**
  * THE REMINDER CARD (operator 2026-10-18: "in some ayat it's explain like this: it becomes na'at from
@@ -4512,6 +4629,7 @@ async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1
   const read = async (rel) => JSON.parse(await readFile(path.join(BELAJAR_DIR, rel), "utf8"));
   const msgs = (await read("messages/id.json")).Guided;
   const map = await read(`content/map/${slug}.json`);
+  const lesson = await read(`content/${slug}.json`);
   const lines = (await read(`content/narration/${slug}.json`)).lines ?? {};
   const title = surahTitle(slug);
   const served = [];
@@ -4529,13 +4647,6 @@ async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1
   /** A step's name as the captions show it (the file's), and as a flowing line lists it. */
   const nameOf = (id) => map.steps[id]?.name ?? fail(`content/map/${slug}.json lists the step "${id}" and does not name it`);
   const latin = (id) => nameOf(id).replace(MAP_ARABIC_GLOSS, "");
-  /** Where a postponed step is taught, as the card says it ("di ayat 3"; with its surah when that
-   *  is another one); nothing for a lesson that is no whole ayah. */
-  const whereOf = (id) => {
-    const m = /^([1-9][0-9]{0,2}):([1-9][0-9]{0,2})$/.exec(map.steps[id]?.lesson ?? "");
-    if (!m) return null;
-    return Number(m[1]) === map.surah ? fill(msgs.map_later_ayah, { n: Number(m[2]) }) : fill(msgs.map_later_surah, { surah: Number(m[1]), ayah: Number(m[2]) });
-  };
   const count = (n) => `(${fill(msgs.map_count, { n })})`;
   /** The three kinds of word as an ayah has them (operator 2026-10-18: "in that ayat (example ayat-3)
    *  we only have isim"): with fewer than three, the step met again here is named by the ones it has
@@ -4550,15 +4661,15 @@ async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1
     return fill(flowing ? msgs.map_kinds_flow : msgs.map_kinds_here, { step: flowing ? k.latin : k.name, kinds: listId(names) });
   };
   /** A name on a row of its own, and names as one flowing line (each but the last with its comma). */
-  const row = (id, { here = null, where = null, mark = false } = {}) => ({ id, text: [here === "true" ? hereName(id, false) : nameOf(id), where].filter(Boolean).join(" "), here, where, mark });
-  const flow = (ids, { here = null, where = () => null } = {}) =>
-    ids.map((id, i) => ({ id, text: `${[here === "true" ? hereName(id, true) : latin(id), where(id)].filter(Boolean).join(" ")}${i < ids.length - 1 ? "," : ""}`, here, where: null, mark: false }));
-  const none = () => [{ id: null, text: msgs.map_none, here: null, where: null, mark: false }];
-  const group = (g) => ({ count: null, subs: [], lists: [], note: null, total: null, ...g });
-  /** The opening groups an ayah's map has, in the order their steps are played (mapOpening). */
-  const openingOf = (entry) => ["new", ...(entry.learnt.length ? ["learnt"] : []), ...(entry.later.length || entry.lanjut.length ? ["later"] : [])];
-  /** What the card of `kind` ("new" | "learnt" | "later" | "learned") must show for `entry`, on a
-   *  screen below sm (`narrow`) or not. */
+  const row = (id, { here = null, mark = false } = {}) => ({ id, text: here === "true" ? hereName(id, false) : nameOf(id), here, mark });
+  const flow = (ids, { here = null } = {}) => ids.map((id, i) => ({ id, text: `${here === "true" ? hereName(id, true) : latin(id)}${i < ids.length - 1 ? "," : ""}`, here, mark: false }));
+  const none = () => [{ id: null, text: msgs.map_none, here: null, mark: false }];
+  const group = (g) => ({ count: null, subs: [], lists: [], total: null, ...g });
+  /** An ayah before this one had a lesson: what was learnt there is told before the warm-up
+   *  (mapSteps; lesson zero has no ayah). */
+  const hasLearnt = (entry) => entry.learnt.some((x) => /^[1-9][0-9]{0,2}:[1-9][0-9]{0,2}$/.test(map.steps[x.id]?.lesson ?? ""));
+  /** What the card of `kind` ("new" | "learnt" | "learned") must show for `entry`, on a screen
+   *  below sm (`narrow`) or not. */
   const expected = (entry, kind, narrow) => {
     kindsOf = entry.kinds ?? null;
     if (kind === "new") {
@@ -4580,46 +4691,6 @@ async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1
             ...(rest.length ? [{ kind: "flow", drawn: !narrow, items: flow(rest, { here: "false" }) }] : []),
           ],
         }),
-      ];
-    }
-    if (kind === "later") {
-      return [
-        ...(entry.later.length
-          ? [
-              group({
-                group: "later",
-                heading: msgs.map_later,
-                lists: [
-                  entry.later.length <= MAP_LATER_FULL
-                    ? { kind: "rows", drawn: true, items: entry.later.map((id) => row(id, { where: whereOf(id) })) }
-                    : { kind: "flow", drawn: true, items: flow(entry.later, { where: whereOf }) },
-                ],
-              }),
-            ]
-          : []),
-        ...(entry.lanjut.length
-          ? [
-              group({
-                group: "lanjut",
-                heading: msgs.map_lanjut,
-                count: count(entry.lanjut.length),
-                lists: [
-                  {
-                    kind: "names",
-                    drawn: !narrow,
-                    items: entry.lanjut.map((id) => ({
-                      id,
-                      text: map.lanjut[id]?.name ?? fail(`content/map/${slug}.json lists the next-level topic "${id}" and does not name it`),
-                      here: null,
-                      where: null,
-                      mark: false,
-                    })),
-                  },
-                ],
-                note: msgs.map_lanjut_note,
-              }),
-            ]
-          : []),
       ];
     }
     return [
@@ -4652,12 +4723,10 @@ async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1
                 id: li.getAttribute("data-map-item"),
                 text: text(li),
                 here: li.getAttribute("data-map-here"),
-                where: one(li, "[data-map-where]"),
                 mark: !!li.querySelector("svg"),
               })),
             };
           }),
-          note: one(g, "[data-map-note]"),
           total: one(g, "[data-map-total]"),
           group: g.getAttribute("data-map-group"),
           heading: text(g.querySelector("h3")),
@@ -4680,12 +4749,12 @@ async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1
       };
     });
   /** The same keys in the same order as `group` above gives them, so two cards compare as text. */
-  const shape = (groups) => JSON.stringify(groups.map((g) => ({ group: g.group, heading: g.heading, count: g.count, subs: g.subs, lists: g.lists, note: g.note, total: g.total })));
-  /** One card, checked and shot: `kind` "new" | "learnt" | "later" on its step "map:<kind>", or
-   *  "learned" on the step of that name. */
+  const shape = (groups) => JSON.stringify(groups.map((g) => ({ group: g.group, heading: g.heading, count: g.count, subs: g.subs, lists: g.lists, total: g.total })));
+  /** One card, checked and shot: `kind` "new" | "learnt" on its step "map:<kind>", or "learned" on
+   *  the step of that name. */
   const check = async (ayah, entry, kind) => {
     const step = kind === "learned" ? kind : `map:${kind}`;
-    const what = `${title} ${ayah}, ${kind === "learned" ? "the closing" : `the opening's “${kind}”`}`;
+    const what = `${title} ${ayah}, ${kind === "learned" ? "the closing" : `the map's “${kind}”`}`;
     const card = stage.locator(`[data-autoplay="lesson-map"][data-map="${kind}"]`);
     await card.first().waitFor({ state: "visible", timeout: 5_000 }).catch(() => fail(`${what}: on the step "${step}" no card shows`));
     if ((await anyCard.count()) !== 1) fail(`${what}: ${await anyCard.count()} lesson-map cards on the stage (one group at a time: one card)`);
@@ -4695,6 +4764,10 @@ async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1
     const id = `${slug}:${ayah}:${kind === "learnt" ? "map:again" : step}`;
     const line = lines[id];
     if (!line?.display) fail(`${what}: content/narration/${slug}.json has no line ${id}`);
+    // 0.4 s into a step the lesson glides to keep the ayah clear of the card and the panel (LessonStage.tsx). A
+    // click during that glide finds the button "not stable" and scrolls the page itself, which no learner's does.
+    await page.waitForTimeout(450);
+    await scrollStopped(page);
     await replay.click();
     const caption = page.locator(`[data-autoplay="caption"][data-line="${id}"]`);
     await caption.first().waitFor({ state: "attached", timeout: 10_000 }).catch(() => fail(`${what}: "↺ Ulangi" did not put the line ${id} on the caption`));
@@ -4702,7 +4775,9 @@ async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1
     if (!(await until(page, async () => (await caption.first().innerText()).replace(/\s+/g, " ").includes(head), 10_000))) {
       fail(`${what}: the caption “${(await caption.first().innerText()).replace(/\s+/g, " ").slice(0, 80)}” does not say “${head}”`);
     }
-    // Held there while it is measured (a step that ends would take its card with it).
+    // Held there while it is measured (a step that ends would take its card with it) — once the panel has glided
+    // to the line's height (200 ms): its button moves with it, and a click on a moving button scrolls the page.
+    await page.waitForTimeout(400);
     if ((await middle.getAttribute("data-mode").catch(() => null)) === "pause") await middle.click();
     await page.waitForTimeout(500);
     if ((await stage.getAttribute("data-step")) !== step) fail(`${what}: the lesson left the step "${step}" for "${await stage.getAttribute("data-step")}" while it was measured`);
@@ -4753,25 +4828,42 @@ async function lessonMapChecks(page, vp, index, { slug = "al-fatihah", ayat = [1
       await page.evaluate(() => document.fonts.ready);
       await page.locator('[data-autoplay="start"]').click();
       await settleScroll(page);
-      // 1. Right after the imam's ayah: one step, one card, per group.
-      await toStep(page, vp, "recite");
-      let before = "recite";
-      for (const g of openingOf(entry)) {
+      // 1. After every word's meaning what comes up again, then the warm-up; what is new after the
+      //    words in their parts. `passed`: every step of the lesson up to its closing.
+      const words = lesson.ayat.find((a) => a.ayah === ayah).words.map((_, i) => `w${i + 1}`);
+      const passed = [];
+      const walk = async (id) => {
+        const seen = await toStep(page, vp, id);
+        passed.push(...seen);
+        return seen;
+      };
+      const onward = async (from) => {
         await next.click();
-        if (!(await until(page, async () => (await stage.getAttribute("data-step")) === `map:${g}`, 5_000))) {
-          fail(`${title} ${ayah}: the step after "${before}" is "${await stage.getAttribute("data-step")}", not the lesson map's "map:${g}"`);
-        }
-        await check(ayah, entry, g);
-        before = `map:${g}`;
+        if (!(await until(page, async () => ((await stage.getAttribute("data-step")) ?? from) !== from, 5_000))) fail(`${title} ${ayah}: "Berikutnya ›" did not leave the step "${from}"`);
+        const at = await stage.getAttribute("data-step");
+        if (await anyCard.count()) fail(`${title} ${ayah}: on "${at}", after "${from}", ${await anyCard.count()} lesson-map card(s) are still on the stage`);
+        return at;
+      };
+      await walk("recite");
+      const learnt = hasLearnt(entry);
+      const heard = await walk(learnt ? "map:learnt" : "ex:word-kind");
+      const meanings = ["recite", ...words.map((w) => `${w}:recite`)];
+      if (JSON.stringify(heard) !== JSON.stringify(meanings)) fail(`${title} ${ayah}: from the imam's ayah to ${learnt ? "what was learnt" : "the warm-up"} the lesson went ${heard.join(" → ")}, expected ${meanings.join(" → ")}`);
+      if (learnt) {
+        await check(ayah, entry, "learnt");
+        const at = await onward("map:learnt");
+        if (at !== "ex:word-kind") fail(`${title} ${ayah}: the step after what was learnt is "${at}", not the warm-up`);
       }
-      await next.click();
-      if (!(await until(page, async () => ((await stage.getAttribute("data-step")) ?? before) !== before, 5_000))) fail(`${title} ${ayah}: "Berikutnya ›" did not leave the step "${before}"`);
-      const onward = await stage.getAttribute("data-step");
-      if (onward?.startsWith("map:") || onward === "learned" || (await anyCard.count())) {
-        fail(`${title} ${ayah}: after the opening's last group ("${before}") the lesson is on "${onward}" with ${await anyCard.count()} lesson-map card(s) on the stage, not on with the ayah`);
-      }
+      const apart = await walk("map:new");
+      const last = words.at(-1);
+      if (![last, `${last}:compose`].includes(apart.at(-1))) fail(`${title} ${ayah}: what is new comes after "${apart.at(-1)}", not right after the last word was taken apart (${last})`);
+      await check(ayah, entry, "new");
+      const at = await onward("map:new");
+      if (at?.startsWith("map:") || at === "learned") fail(`${title} ${ayah}: after what is new the lesson is on "${at}", not on with the ayah`);
       // 2. Right before the recap.
-      await toStep(page, vp, "learned");
+      await walk("learned");
+      const maps = passed.filter((x) => x.startsWith("map:") && x !== "map:learnt" && x !== "map:new");
+      if (maps.length) fail(`${title} ${ayah}: the lesson has the step(s) ${maps.join(", ")}: nothing is told of what a later lesson teaches`);
       await check(ayah, entry, "learned");
       await next.click();
       if (!(await until(page, async () => (await stage.getAttribute("data-step")) === "recap", 5_000))) {
@@ -4958,6 +5050,7 @@ const browser = await chromium.launch();
 try {
   for (const [vp, viewport, scale] of VIEWPORTS) {
     const ctx = await browser.newContext({ viewport, deviceScaleFactor: scale, locale: "id-ID" });
+    await ctx.addInitScript(nothingCutOff);
     // "Copy link" (shareShots) writes to the clipboard and the check reads it back.
     if (!WARIS_ONLY) await ctx.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(BASE).origin });
     const page = await ctx.newPage();
@@ -5027,9 +5120,9 @@ try {
     await kosakataVoiceChecks(page, vp);
     await kosakataPathChecks(page, vp);
     await visitCountChecks(page, vp);
-    await menuShots(page, vp);
-    await headerShots(page, vp);
-    await footerCheck(page, vp);
+    await frontShots(page, vp);
+    await frameShots(page, vp);
+    await endCheck(page, vp);
     await materialsShot(page, vp);
     await standaloneNextCheck(page, vp);
     await ayahDialogChecks(page, vp);

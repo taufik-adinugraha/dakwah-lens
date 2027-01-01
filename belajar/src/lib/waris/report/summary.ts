@@ -32,7 +32,7 @@ export function outcomeColumnLines(part: NonNullable<OutcomeView["fikih"]>, R: (
   return out;
 }
 
-/** "Anak laki-laki: 2/3 (dua pertiga)", "2 anak perempuan: 2/3 (dua pertiga); masing-masing 1/3", … */
+/** "Anak laki-laki: 2/3 (dua pertiga)", "2 anak perempuan: 2/3 (dua pertiga); masing-masing 1/3 (33,33 %)", … */
 export function compactRowLine(r: CompactRow, R: (m: Msg) => string): string {
   const who = r.open
     ? R(msg("laporan.ringkasan.kelompok_terbuka", { kerabat: r.label, jumlah: r.count }))
@@ -42,7 +42,7 @@ export function compactRowLine(r: CompactRow, R: (m: Msg) => string): string {
   if (!r.total) return R(msg("laporan.ringkasan.baris_ringkas", { kerabat: who, bagian: msg("laporan.ringkasan.tidak_mendapat") }));
   let bagian = `${r.total.figure} (${r.total.words})`;
   if (r.open) bagian += `, ${R(msg("laporan.ringkasan.dibagi_rata"))}`;
-  else if (r.perHead && r.count > 1) bagian += `; ${R(msg("laporan.ringkasan.masing", { bagian: r.perHead.figure }))}`;
+  else if (r.perHead && r.count > 1) bagian += `; ${R(msg("laporan.ringkasan.masing", { bagian: `${r.perHead.figure} (${r.perHead.percent} %)` }))}`;
   return R(msg("laporan.ringkasan.baris_ringkas", { kerabat: who, bagian }));
 }
 

@@ -1,15 +1,8 @@
 /**
- * Month-picker + pagination helpers used by /briefs and /flyers/mine.
+ * The month somebody chose on /flyers/public: `?month=YYYY-MM` in the address, or nothing.
  *
- * Filter & pagination state lives in URL search params:
- *   - `month` = "YYYY-MM" or "all" (default "all")
- *   - `page`  = positive integer (default 1)
- *
- * The page query selects distinct YYYY-MM values from the relevant
- * table (scoped to the current user) so the dropdown only shows months
- * that actually have content. WIB-anchored — a row created at
- * 2026-05-01 03:00 UTC (= 10:00 WIB on 2026-05-01) lands in May 2026,
- * matching the user's local-clock intuition.
+ * In Jakarta's time: a row made at 2026-04-30 23:00 UTC (06:00 on 1 May there) belongs to May, as the reader's
+ * own clock says.
  */
 
 import { localeAwareFormat } from "@/lib/date-id";
@@ -29,16 +22,6 @@ export function parseMonthParam(
   const month = Number(m[2]);
   if (year < 2020 || year > 2100 || month < 1 || month > 12) return null;
   return { year, month };
-}
-
-/** Parse `?page=N` into an integer ≥ 1. Bad input collapses to 1. */
-export function parsePageParam(
-  raw: string | string[] | undefined,
-): number {
-  const v = Array.isArray(raw) ? raw[0] : raw;
-  const n = Number(v);
-  if (!Number.isFinite(n) || n < 1) return 1;
-  return Math.min(1000, Math.floor(n));
 }
 
 /** Return `[startUtc, endExclusiveUtc)` for a (year, month) interpreted

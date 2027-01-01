@@ -59,7 +59,7 @@ export function AyahChip({ loc, label }: { loc: string; label: string }) {
       data-ayah-chip={loc}
       aria-haspopup="dialog"
       onClick={(e) => open?.(loc, e.currentTarget)}
-      className="chip-link min-h-12! cursor-pointer bg-white"
+      className="chip-link min-h-12! cursor-pointer"
     >
       {label}
     </button>
@@ -84,6 +84,8 @@ export function AyahChip({ loc, label }: { loc: string; label: string }) {
  *   "Tutup" button or a click beside the dialog closes it; the focus goes to "Tutup" and back to
  *   the chip. The dialog is drawn into <body> (a portal), so no card, disclosure or container
  *   query around the chips lays it out; it fits the screen at every text size and scrolls inside.
+ * - Drawn into <body> it stands on the sky, so it is a `white-card` of its own, and the page behind
+ *   it goes dark (never the ink colour there: on the sky that is white, a bright veil).
  */
 export function AyahDialogProvider({ names, children }: { names: Readonly<Record<string, string>>; children: ReactNode }) {
   const t = useTranslations("Ayah");
@@ -189,7 +191,7 @@ export function AyahDialogProvider({ names, children }: { names: Readonly<Record
       onClose={onClose}
       onPointerDown={onBackdropDown}
       onClick={onBackdrop}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(44rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-2xl border-[1.5px] border-forest-teal bg-white p-0 text-base text-ink shadow-2xl backdrop:bg-ink/55"
+      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(44rem,calc(100vw-2rem))] max-w-none overflow-hidden rounded-2xl white-card p-0 text-base text-ink backdrop:bg-[rgb(2_8_40/0.6)]"
     >
       <div className="flex max-h-[calc(100dvh-2rem)] min-w-0 flex-col">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-hairline px-4 py-3 sm:px-6">
@@ -223,7 +225,7 @@ export function AyahDialogProvider({ names, children }: { names: Readonly<Record
                     ))}
                   </ul>
                 )}
-                <figcaption className="mt-2 text-xs text-ink-soft">
+                <figcaption className="mt-2 text-sm text-ink-soft">
                   <MixedText text={`${ayah.translation.source_label} · ${ayah.translation.version}`} />
                 </figcaption>
               </figure>
@@ -279,7 +281,7 @@ export function AyahDialogProvider({ names, children }: { names: Readonly<Record
                 )}
               </p>
             </div>
-            <p className="mt-2 text-xs text-ink-soft">{t("recitation_credit")}</p>
+            <p className="mt-2 text-sm text-ink-soft">{t("recitation_credit")}</p>
           </div>
         )}
       </div>

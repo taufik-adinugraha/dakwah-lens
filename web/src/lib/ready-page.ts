@@ -33,7 +33,7 @@ const TRACKING = /^(utm_[a-z_]+|fbclid|gclid|igsh|igshid|ttclid|mibextid)$/;
  */
 const PAGES: RegExp[] = [
   /^$/,
-  /^\/(briefings|khutbah-kultum|media|media\/video|flyers\/public|discussions|kitab|doa|radar)$/,
+  /^\/(briefings|khutbah-kultum|media|media\/video|flyers\/public|discussions|cari|kitab|doa|radar)$/,
   /^\/(about|how-it-works|transparency|contact|privacy|terms)$/,
   /^\/briefings\/[a-z0-9-]+$/,
   /^\/d\/[a-z0-9-]+(\/[a-z0-9-]+)?$/,

@@ -102,7 +102,7 @@ const anchors = (html: string) => [...html.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>
 /** The lesson blocks of the page, in the order it draws them. */
 function lessonBlocks(html: string) {
   const at = [...html.matchAll(/<li data-lesson="([^"]+)" data-available="(true|false)"/g)];
-  const end = html.indexOf('<section class="mt-12" aria-labelledby="lanjut"');
+  const end = html.indexOf('<section class="mt-14" aria-labelledby="lanjut"');
   return at.map((m, k) => ({ id: m[1], available: m[2] === "true", html: html.slice(m.index, at[k + 1]?.index ?? (end < 0 ? html.length : end)) }));
 }
 /** One group of a lesson block (a <div data-group> holds no other div), or null. */
@@ -257,7 +257,7 @@ describe("a step with a Konsep page links to it; its Arabic is isolated as Mixed
     const html = await curriculum("id");
     // Nothing Arabic outside a bdi, anywhere on the page.
     expect(hasArabic(html.replace(/<bdi\b[^>]*>[\s\S]*?<\/bdi>/g, ""))).toBe(false);
-    const outline = html.slice(html.indexOf('<ol data-curriculum="units"'), html.indexOf('<section class="mt-12" aria-labelledby="lanjut"'));
+    const outline = html.slice(html.indexOf('<ol data-curriculum="units"'), html.indexOf('<section class="mt-14" aria-labelledby="lanjut"'));
     const bdis = [...outline.matchAll(/<bdi\b([^>]*)>([\s\S]*?)<\/bdi>/g)];
     for (const m of bdis) {
       expect(attrs(m[1]), m[2]).toMatchObject({ lang: "ar", dir: "rtl" });
@@ -267,7 +267,7 @@ describe("a step with a Konsep page links to it; its Arabic is isolated as Mixed
     expect(runs.length).toBeGreaterThan(10);
     expect(bdis.map((m) => text(m[2]))).toEqual(runs);
     // The next level's headwords: a bdi inside the right-to-left Arabic box (TermText Headword).
-    const next = html.slice(html.indexOf('<section class="mt-12" aria-labelledby="lanjut"'));
+    const next = html.slice(html.indexOf('<section class="mt-14" aria-labelledby="lanjut"'));
     expect(next.match(/<span lang="ar" dir="rtl" class="arabic-inline[^"]*"/g)?.length).toBeGreaterThan(0);
     // What a phone does not show must not be rendered at all: no visually hidden text here (the
     // line-break check measures a 1px box as a line).
@@ -300,9 +300,9 @@ describe("availability comes from the data: BELAJAR_SURAHS, the switch the track
           expect(links, b.id).toEqual([]);
           expect(into, b.id).toEqual([]);
           // Said in words, in a plain element with nothing to click or focus.
-          const pill = /<span data-lesson-status=""[^>]*>([\s\S]*?)<\/span>\s*<\/span>/.exec(b.html);
-          expect(text(pill?.[1] ?? ""), b.id).toBe(mark);
-          expect(pill![1], b.id).not.toMatch(/<(a|button|input|summary)\b|tabindex/);
+          const status = /<span data-lesson-status=""([^>]*)>([^<]*)<\/span>/.exec(b.html);
+          expect(text(status?.[2] ?? ""), b.id).toBe(mark);
+          expect(status![1], b.id).not.toMatch(/tabindex|role=/);
         }
       }
       // What CI's smoke script counts and looks for (scripts/ci/surahs-smoke.mjs).
@@ -376,7 +376,7 @@ describe("the closing: what is left for the next level", () => {
   it("lists the file's `lanjut` records once each, grouped by the library's kind, each a link to its Konsep page", async () => {
     for (const locale of ["id", "en"] as const) {
       const html = await curriculum(locale);
-      const next = html.slice(html.indexOf('<section class="mt-12" aria-labelledby="lanjut"'));
+      const next = html.slice(html.indexOf('<section class="mt-14" aria-labelledby="lanjut"'));
       const items = [...next.matchAll(/<li data-next-level-item="([^"]+)">([\s\S]*?)<\/li>/g)].map((m) => ({ id: m[1], links: anchors(m[2]) }));
       const kind = (cid: string) => LIBRARY.concepts.find((c) => c.id === cid)!.kind;
       expect(items.map((i) => i.id)).toEqual([...CURRICULUM.lanjut.filter((c) => kind(c) === "sharaf"), ...CURRICULUM.lanjut.filter((c) => kind(c) === "nahwu")]);
@@ -443,7 +443,8 @@ describe("metadata: as the track page does it", () => {
       // rest: lib/indexing.ts layoutRobots): the page sets none of its own.
       expect(meta.robots).toBeUndefined();
     }
-    expect(read("src/app/[locale]/layout.tsx")).toContain("robots: layoutRobots(locale)");
+    expect(read("src/lib/moduleMetadata.ts")).toContain("robots: layoutRobots(locale)");
+    expect(read("src/app/[locale]/layout.tsx")).toContain("return moduleMetadata(");
     // Its card is drawn by a route in the page's own folder, as the track's.
     expect(existsSync(join(BELAJAR, "src/app/[locale]/quran/kurikulum/og/route.ts"))).toBe(true);
     expect(read("src/app/[locale]/quran/kurikulum/og/route.ts")).toContain("cardResponse(curriculumCard(t))");
@@ -467,7 +468,11 @@ describe("the track page introduces the curriculum and links to it", () => {
       // a card of its own kind (data-coming-unit) that is no link either.
       const units = comingUnits();
       expect(units.map((u) => u.id)).toEqual(["ayat-kursi"]);
-      expect(visible(html).split(MSG[locale].Quran.coming_soon).length - 1).toBe(HIDDEN.length + units.length);
+      // They stand together under one heading with the same words, and each says it to a screen reader too.
+      const soon = MSG[locale].Quran.coming_soon;
+      expect([...html.matchAll(/<li data-coming-(?:soon|unit)="[^"]+"[^>]*>([\s\S]*?)<\/li>/g)].map((m) => visible(m[1]).split(soon).length - 1)).toEqual(Array(HIDDEN.length + units.length).fill(1));
+      expect(visible(html).split(soon).length - 1).toBe(HIDDEN.length + units.length + 1);
+      expect([...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].filter((m) => text(m[1]) === soon)).toHaveLength(1);
       expect([...html.matchAll(/data-coming-soon="([^"]+)"/g)].map((m) => m[1])).toEqual(SURAHS.filter((s) => HIDDEN.includes(s.slug)).map((s) => s.slug));
       expect([...html.matchAll(/data-coming-unit="([^"]+)"/g)].map((m) => m[1])).toEqual(units.map((u) => u.id));
       const tqu = createTranslator({ locale, messages: MSG[locale], namespace: "Quran" });

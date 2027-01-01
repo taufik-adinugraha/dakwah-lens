@@ -1,4 +1,4 @@
-import { ArrowRight, BookMarked, Clock, TriangleAlert } from "lucide-react";
+import { ArrowRight, BookMarked, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { MixedText } from "@/components/library/MixedText";
@@ -39,7 +39,7 @@ import { annotate, Scope } from "@/lib/terms";
  */
 export function RumusSheetView({ sheet }: { sheet: Sheet }) {
   return (
-    <ol data-rumus="units" className="mt-6 space-y-6">
+    <ol data-rumus="units" className="mt-8 space-y-10">
       {sheet.units.map((u, i) => (
         <li key={`${i}:${u.id}`}>
           <Unit unit={u} headingId={`rumus-unit-${i + 1}`} />
@@ -56,7 +56,7 @@ function Unit({ unit, headingId }: { unit: SheetUnit; headingId: string }) {
   // common noun, so it has a message (the curriculum page's own).
   const name = unit.surah ? unit.name : tc("intro_unit");
   return (
-    <section data-rumus-unit={unit.id} aria-labelledby={headingId} className="rounded-2xl border border-hairline bg-white p-5 sm:p-7">
+    <section data-rumus-unit={unit.id} aria-labelledby={headingId} className="border-t border-hairline pt-7">
       <h3 id={headingId} className="font-display text-2xl font-medium text-ink">
         <MixedText text={name} />
       </h3>
@@ -94,9 +94,8 @@ function Step({ step, unit }: { step: SheetStep; unit: string }) {
 
       {step.state === "locked" ? (
         <p className="mt-3">
-          <span data-rumus-status="" className="inline-flex items-center gap-2 rounded-full border-[1.5px] border-border-ui bg-paper-deep px-3 py-1 text-sm font-semibold text-ink">
-            <Clock aria-hidden className="h-4 w-4 shrink-0 text-ink-muted" />
-            <span className="whitespace-nowrap">{tc("unavailable")}</span>
+          <span data-rumus-status="" className="text-sm whitespace-nowrap text-ink-muted">
+            {tc("unavailable")}
           </span>
         </p>
       ) : null}
@@ -121,7 +120,7 @@ function Step({ step, unit }: { step: SheetStep; unit: string }) {
             </p>
           ) : null}
           {step.example && word ? (
-            <div data-rumus-example={step.example.loc} className="mt-4 rounded-xl bg-paper-deep px-4 py-3">
+            <div data-rumus-example={step.example.loc} className="mt-4">
               <p className="text-sm font-semibold text-ink-muted">{t("example")}</p>
               <p className="mt-1 flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 {/* "Contoh" right above it (a flex item: ar-clear gives it room for its marks). */}
@@ -132,7 +131,7 @@ function Step({ step, unit }: { step: SheetStep; unit: string }) {
                   <MixedText {...glossSlot((g) => `${word.translit} · ${g}`, word.gloss)} />
                 </span>
               </p>
-              <Link href={step.example.href} data-rumus-example-link="" className="mt-1 inline-flex min-h-12 items-center gap-1.5 text-base font-semibold text-forest">
+              <Link href={step.example.href} data-rumus-example-link="" className="mt-1 inline-flex min-h-12 items-center gap-1.5 text-base text-ink">
                 <span className="link-text">
                   <MixedText
                     text={t("example_open", { unit: step.example.unit, ayah: step.example.ayah, n: Number(step.example.loc.split(":")[2]) })}

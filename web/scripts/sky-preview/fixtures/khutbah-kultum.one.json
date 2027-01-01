@@ -1,0 +1,66 @@
+{
+ "page": "khutbah-kultum",
+ "path": "/khutbah-kultum",
+ "props": {
+  "scroll": "khutbah",
+  "week": {
+   "start": "2026-12-28",
+   "name": "28 Des – 3 Jan",
+   "now": true
+  },
+  "pinned": false,
+  "scripts": {
+   "khutbah": [],
+   "kultum": [
+    {
+     "slug": "aqidah-ibadah",
+     "theme": "aqidah-ibadah",
+     "name": "Aqidah & Ibadah",
+     "special": false,
+     "href": "/d/2026-12-18-aqidah-ibadah/kultum",
+     "title": "Perbarui Perahu, Lengkapi Bekal",
+     "steps": [],
+     "lead": "Pekan ini ada sebuah tulisan yang menyebut bulan Rajab sebagai gladi Ramadhan. Kalimat itu sederhana, tetapi mudah diingat: gladi, latihan sebelum hari yang sesungguhnya. Malam ini saya ingin mengajak kita bertanya…",
+     "words": 898,
+     "passages": [
+      {
+       "name": "QS. Al-Furqaan: 71",
+       "chapter": null,
+       "arabic": "وَمَن تَابَ وَعَمِلَ صَٰلِحًۭا فَإِنَّهُۥ يَتُوبُ إِلَى ٱللَّهِ مَتَابًۭا",
+       "translation": "Dan orang-orang yang bertaubat dan mengerjakan amal saleh, maka sesungguhnya dia bertaubat kepada Allah dengan taubat yang sebenar-benarnya."
+      },
+      {
+       "name": "Nashaihul Ibad",
+       "chapter": "باب الرباعي (1/3)",
+       "arabic": "يَا أَبَا ذَرٍّ، جَدِّدِ السَّفِينَةَ فَإِنَّ الْبَحْرَ عَمِيقٌ، وَخُذِ الزَّادَ كَامِلًا فَإِنَّ السَّفَرَ بَعِيدٌ، وَخَفِّفِ الْحَمْلَ فَإِنَّ الْعَقَبَةَ كَؤُودٌ، وَأَخْلِصِ الْعَمَلَ فَإِنَّ النَّاقِدَ بَصِيرٌ",
+       "translation": "Wahai Abu Dzar: perbaharui perahumu, sebab lautan sangat dalam. Ambillah bekal selengkap-lengkapnya, sebab perjalanan masih jauh. Ringankan muatanmu, sebab tanjakan yang akan dilalui sangat terjal. Ikhlaskan amalmu, sebab Yang Maha Menilai Mahateliti memandang."
+      }
+     ]
+    }
+   ]
+  },
+  "others": [
+   {
+    "start": "2026-12-21",
+    "name": "21–27 Des",
+    "now": false
+   }
+  ],
+  "shown": {
+   "asked": {
+    "kind": "khutbah",
+    "week": "2026-12-28",
+    "theme": null,
+    "query": ""
+   },
+   "shelf": null
+  },
+  "themes": [
+   {
+    "slug": "aqidah-ibadah",
+    "name": "Aqidah & Ibadah",
+    "special": false
+   }
+  ]
+ }
+}

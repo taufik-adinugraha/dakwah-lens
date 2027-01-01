@@ -25,8 +25,8 @@
  *     build found it heard as shown (content/compose `examples`, pipeline/compose.py: never an
  *     ayah's last word; a word that starts with hamzat washal mid-ayah is played with the word
  *     before it, "tabārakasmu", and says so). The joined word — "… becomes ismi (read by voice +
- *     visual)" — is the lesson's own word, which the imam recites when its step opens
- *     ("w${n}:recite"), before it is explained. A base frame without a voice of its own is listed
+ *     visual)" — is the lesson's own word, heard with its meaning ("w${n}:recite")
+ *     before any word is explained. A base frame without a voice of its own is listed
  *     with the build's reason (gaps).
  *
  * NO SECOND RECITATION OF THE LESSON'S OWN WORD (operator 2026-10-13: "when transation from word X
@@ -66,7 +66,7 @@ export const MAX_EXAMPLES_ZERO = 5;
 
 /** Why a `base` frame of a composition has no voice of its own (pipeline/compose.py UNVOICED). */
 export const UNVOICED_REASON = {
-  own: "the bentuk dasar is this very word, which the lesson recites when its step opens",
+  own: "the bentuk dasar is this very word, which the lesson recites with its meaning",
 } as const;
 
 /** One entry of content/compose/<slug>.json `examples[loc]` (src/content/compose-schema.ts). */
@@ -190,8 +190,8 @@ export function lessonExamples(src: ExampleSource): { examples: LessonExample[];
         const form = unit.forms[e.form];
         const step = `w${n}:compose`;
         if (!form) continue;
-        // The base form IS the lesson's own word (al-ḥamdu, na‘budu): the lesson recites it when
-        // its step opens, and a second recording right after would be a repeat (compose.py
+        // The base form IS the lesson's own word (al-ḥamdu, na‘budu): the lesson recites it with
+        // its meaning, and a second recording of it here would be a repeat (compose.py
         // `unvoiced: "own"`; listed as a rule without an example beat, with that reason).
         if (e.unvoiced === "own") {
           gaps.push({ step, rule: `bentuk dasar ${form.translit}`, why: UNVOICED_REASON.own });

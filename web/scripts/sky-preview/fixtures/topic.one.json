@@ -1,0 +1,148 @@
+{
+ "page": "topic",
+ "path": "/groups/sosial-keluarga?topic=928cd28f-3048-4219-baee-7309b758f4ba",
+ "props": {
+  "slug": "sosial-keluarga",
+  "theme": "Sosial & Keluarga",
+  "topics": [
+   {
+    "id": "928cd28f-3048-4219-baee-7309b758f4ba",
+    "name": "Sosial dan Keluarga",
+    "posts": 53,
+    "keywords": [
+     "hari ibu",
+     "keluarga",
+     "pemberdayaan perempuan",
+     "ibu tunggal",
+     "kesetaraan gender"
+    ],
+    "byWords": true
+   }
+  ],
+  "chosen": {
+   "id": "928cd28f-3048-4219-baee-7309b758f4ba",
+   "name": "Sosial dan Keluarga",
+   "posts": 53,
+   "keywords": [
+    "hari ibu",
+    "keluarga",
+    "pemberdayaan perempuan",
+    "ibu tunggal",
+    "kesetaraan gender"
+   ],
+   "byWords": true
+  },
+  "days": [
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-26",
+   "2026-12-27",
+   "2026-12-28"
+  ],
+  "growing": 2,
+  "layers": [
+   {
+    "platform": "mainstream",
+    "days": [
+     22,
+     11,
+     3,
+     4,
+     2,
+     1,
+     2
+    ]
+   },
+   {
+    "platform": "youtube",
+    "days": [
+     6,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "tone": [
+   13,
+   34,
+   3
+  ],
+  "briefing": {
+   "href": "/briefings/2026-12-24-sosial-keluarga",
+   "date": null
+  },
+  "posts": [
+   {
+    "id": "p4",
+    "title": "22 Rumah Tak Layak Huni di Kota Pekalongan Dapat Suntikan Bantuan Rp330 Juta",
+    "author": "Tribun Jateng",
+    "url": "https://jateng.tribunnews.com/pekalongan-kota/1277034/22-rumah-tak-layak-huni-di-kota-pekalongan-dapat-suntikan-bantuan-rp330-juta",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "positive"
+   },
+   {
+    "id": "p5",
+    "title": "Ketahuan Bawa Wanita Lain, ASN Diteriaki Maling oleh Istri di SPBU",
+    "author": "Tribun Sumut",
+    "url": "https://medan.tribunnews.com/asahan/1825548/ketahuan-bawa-wanita-lain-asn-diteriaki-maling-oleh-istri-di-spbu",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p6",
+    "title": "Mensos Beri 8 Arahan ke Kepsek Sekolah Rakyat, Tekankan Perlindungan Siswa",
+    "author": "Detik",
+    "url": "https://news.detik.com/berita/d-8817415/mensos-beri-8-arahan-ke-kepsek-sekolah-rakyat-tekankan-perlindungan-siswa",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "neutral"
+   },
+   {
+    "id": "p7",
+    "title": "BPN Nganjuk Cek Lokasi Rumah Warga yang Ditutup Tetangga, Pastikan Batas Tanah",
+    "author": "Tribun Surabaya",
+    "url": "https://surabaya.tribunnews.com/jawa-timur/1957999/bpn-nganjuk-cek-lokasi-rumah-warga-yang-ditutup-tetangga-pastikan-batas-tanah",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p8",
+    "title": "Densus 88 Polri: 1.524 Anak di 34 Provinsi Terpapar Konten Ekstremisme",
+    "author": "Tribunnews",
+    "url": "https://www.tribunnews.com/nasional/7930311/densus-88-polri-1524-anak-di-34-provinsi-terpapar-konten-ekstremisme",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p9",
+    "title": "Bocah SD di Kediri Meninggal, Diduga Jadi Korban Bullying",
+    "author": "CNN Indonesia",
+    "url": "https://www.cnnindonesia.com/nasional/20261228172558-12-1443775/bocah-sd-di-kediri-meninggal-diduga-jadi-korban-bullying",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   },
+   {
+    "id": "p10",
+    "title": "Densus 88: 1.524 Anak Terpapar Ekstremisme, 34 Indikasi Niat Kekerasan",
+    "author": "Detik",
+    "url": "https://news.detik.com/berita/d-8817191/densus-88-1-524-anak-terpapar-ekstremisme-34-indikasi-niat-kekerasan",
+    "platform": "mainstream",
+    "day": "28 Desember",
+    "tone": "negative"
+   }
+  ],
+  "more": false,
+  "next": 0
+ }
+}

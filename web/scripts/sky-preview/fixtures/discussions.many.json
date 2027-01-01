@@ -1,0 +1,316 @@
+{
+  "page": "discussions",
+  "path": "/discussions",
+  "props": {
+    "rooms": [
+      {
+        "slug": "2026-12-24-toleransi-lintas-iman",
+        "question": "Kalau toleransi cuma berarti tidak saling ganggu, apa bedanya dengan tidak saling peduli?",
+        "topic": "Toleransi & Lintas-Iman",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 1,
+        "lively": true,
+        "last": "28 Desember",
+        "closed": false
+      },
+      {
+        "slug": "2026-12-24-teknologi-ai",
+        "question": "Kalau mesin membuat semuanya lebih murah, siapa yang sebenarnya sedang membayar selisih harganya?",
+        "topic": "Teknologi & AI",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-24-sosial-keluarga",
+        "question": "Kalau hukuman dijatuhkan kepada satu orang, kenapa anaknya yang ikut berhenti sekolah?",
+        "topic": "Sosial & Keluarga",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-24-pendidikan-sdm",
+        "question": "Kalau kebijakan pendidikan dibuat untuk pelajar, kapan suara pelajar mulai ikut membentuk isinya?",
+        "topic": "Pendidikan & SDM",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-24-pemerintahan-kebijakan",
+        "question": "Kalau jabatan bisa membuat orang berhenti mendengar, siapa yang tugasnya mengingatkan dia?",
+        "topic": "Pemerintahan & Kebijakan",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 23,
+        "lively": true,
+        "last": "27 Desember",
+        "closed": false
+      },
+      {
+        "slug": "2026-12-24-pekerja-pertanian-rakyat",
+        "question": "Kalau uji kelayakan kendaraan melindungi penumpang, siapa yang menemani sopir yang kendaraannya sudah terlalu tua?",
+        "topic": "Pekerja & Pertanian Rakyat",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-24-patologi-sosial-digital",
+        "question": "Kalau semua orang disuruh cek fakta sendiri, siapa yang sebenarnya membayar harga sebuah kebohongan?",
+        "topic": "Patologi Sosial Digital",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-24-lingkungan-bencana",
+        "question": "Kalau musibah terjadi dengan izin Allah, apakah menyiapkan tas darurat berarti kurang percaya kepada-Nya?",
+        "topic": "Lingkungan & Bencana",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 6,
+        "lively": false,
+        "last": "24 Desember",
+        "closed": true
+      },
+      {
+        "slug": "2026-12-24-konflik-geopolitik",
+        "question": "Kalau keadilan memang untuk semua, siapa yang berani menagih hak orang lemah kepada yang kuat?",
+        "topic": "Konflik & Geopolitik",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-24-kesehatan-kehidupan",
+        "question": "Dalam urusan kesehatan, kapan kita butuh angka, dan kapan kita butuh mendengar cerita satu orang?",
+        "topic": "Kesehatan & Kehidupan",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-24-inspirasi-kisah-pribadi",
+        "question": "Kalau setiap kisah sukses punya awal dan akhir, ke mana perginya bagian tengahnya?",
+        "topic": "Inspirasi & Kisah Pribadi",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-24-hukum-keadilan",
+        "question": "Kalau semua dokumen sudah lengkap, kenapa uang masih bisa salah alamat?",
+        "topic": "Hukum & Keadilan",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-24-ekonomi-bisnis",
+        "question": "Kalau hemat pangkal kaya, kenapa ada orang yang sudah sangat hemat tetap hidup sempit?",
+        "topic": "Ekonomi & Bisnis",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-24-aqidah-ibadah",
+        "question": "Kalau masjid disebut pusat peradaban, siapa yang belum merasa disambut di pintunya?",
+        "topic": "Aqidah & Ibadah",
+        "week": "2026-12-24",
+        "weekName": "24 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-toleransi-lintas-iman",
+        "question": "Kalau toleransi cuma berarti tidak saling ganggu, apa bedanya dengan tidak saling peduli?",
+        "topic": "Toleransi & Lintas-Iman",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-teknologi-ai",
+        "question": "Kalau mesin membuat semuanya lebih murah, siapa yang sebenarnya sedang membayar selisih harganya?",
+        "topic": "Teknologi & AI",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-sosial-keluarga",
+        "question": "Kalau hukuman dijatuhkan kepada satu orang, kenapa anaknya yang ikut berhenti sekolah?",
+        "topic": "Sosial & Keluarga",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 112,
+        "lively": false,
+        "last": "18 Desember",
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-pendidikan-sdm",
+        "question": "Kalau kebijakan pendidikan dibuat untuk pelajar, kapan suara pelajar mulai ikut membentuk isinya?",
+        "topic": "Pendidikan & SDM",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-pemerintahan-kebijakan",
+        "question": "Kalau jabatan bisa membuat orang berhenti mendengar, siapa yang tugasnya mengingatkan dia?",
+        "topic": "Pemerintahan & Kebijakan",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-pekerja-pertanian-rakyat",
+        "question": "Kalau uji kelayakan kendaraan melindungi penumpang, siapa yang menemani sopir yang kendaraannya sudah terlalu tua?",
+        "topic": "Pekerja & Pertanian Rakyat",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-patologi-sosial-digital",
+        "question": "Kalau semua orang disuruh cek fakta sendiri, siapa yang sebenarnya membayar harga sebuah kebohongan?",
+        "topic": "Patologi Sosial Digital",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-lingkungan-bencana",
+        "question": "Kalau musibah terjadi dengan izin Allah, apakah menyiapkan tas darurat berarti kurang percaya kepada-Nya?",
+        "topic": "Lingkungan & Bencana",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-konflik-geopolitik",
+        "question": "Kalau keadilan memang untuk semua, siapa yang berani menagih hak orang lemah kepada yang kuat?",
+        "topic": "Konflik & Geopolitik",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-kesehatan-kehidupan",
+        "question": "Dalam urusan kesehatan, kapan kita butuh angka, dan kapan kita butuh mendengar cerita satu orang?",
+        "topic": "Kesehatan & Kehidupan",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-inspirasi-kisah-pribadi",
+        "question": "Kalau setiap kisah sukses punya awal dan akhir, ke mana perginya bagian tengahnya?",
+        "topic": "Inspirasi & Kisah Pribadi",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-hukum-keadilan",
+        "question": "Kalau semua dokumen sudah lengkap, kenapa uang masih bisa salah alamat?",
+        "topic": "Hukum & Keadilan",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-ekonomi-bisnis",
+        "question": "Kalau hemat pangkal kaya, kenapa ada orang yang sudah sangat hemat tetap hidup sempit?",
+        "topic": "Ekonomi & Bisnis",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      },
+      {
+        "slug": "2026-12-17-aqidah-ibadah",
+        "question": "Kalau masjid disebut pusat peradaban, siapa yang belum merasa disambut di pintunya?",
+        "topic": "Aqidah & Ibadah",
+        "week": "2026-12-17",
+        "weekName": "17 Desember 2026",
+        "comments": 0,
+        "lively": false,
+        "last": null,
+        "closed": false
+      }
+    ]
+  }
+}

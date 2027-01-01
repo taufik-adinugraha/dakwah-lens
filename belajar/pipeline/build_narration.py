@@ -786,6 +786,8 @@ SHARED_TEXT = {
     # True however the learner got here (straight to the last ayah, every exercise skipped):
     # no claim that every ayah was studied; "kapan saja" is said once, on the end card.
     "surah_done": "Pilihan berikutnya ada di layar.",
+    # Between the words' meanings (and the warm-up) and the words in their parts (2026-12-30).
+    "words_again": "Sekarang kita kembali ke kata pertama, dan melihat bagaimana setiap kata disusun.",
 }
 _REVEAL = "Jika masih ragu, klik Tunjukkan jawaban. Anda juga boleh mencoba lagi."
 # Only in the "Tunggu saya" pace: otherwise the next question comes by itself.
@@ -867,6 +869,18 @@ def named_once(why: str, loc: str) -> str:
     return re.sub(rf"^([Kk]ata ini), (?:yaitu )?\{{\{{!?{re.escape(loc)}\}}\}}, (?:yang )?artinya “[^”]*”, ", r"\1 ", why)
 
 
+# The three kinds of word, before the first warm-up (V.says_kinds): the definitions are the Kalimah
+# record's, as lesson zero says them.
+KINDS_LINE = ("Dalam bahasa Arab ada tiga jenis kata: isim, yaitu nama benda, orang, atau sifat, "
+              "fi'il, yaitu kata kerja, dan huruf, yaitu kata tugas.")
+
+
+def word_meaning(w: dict, i: int) -> str:
+    """A word by its place, itself (rule 26, operator 2026-10-17) and its meaning: "Itu kata
+    pertama, yaitu بِسْمِ (bismi), yang artinya “dengan nama”."."""
+    return f"Itu kata {ordinal(i)}, yaitu {V.named_markup(w['loc'], w['ar'], w['translit'])}, yang artinya “{V.fold(w['gloss'])}”."
+
+
 def ex_why(ex: dict, q: dict, a: dict, library: dict, san: Sanitiser, terms: Q.Terms, S: int,
            lesson: dict | None = None, compose: dict | None = None) -> str:
     """The ONE short line that explains a question's correct answer, said after "Benar." and after
@@ -905,8 +919,7 @@ def ex_why(ex: dict, q: dict, a: dict, library: dict, san: Sanitiser, terms: Q.T
     i = q["word"]
     w = a["words"][i - 1]
     if key == "tap-word":
-        # The word itself too (rule 26, operator 2026-10-17): "Itu kata pertama, yaitu بِسْمِ (bismi), …".
-        return f"Itu kata {ordinal(i)}, yaitu {V.named_markup(w['loc'], w['ar'], w['translit'])}, yang artinya “{V.fold(w['gloss'])}”."
+        return word_meaning(w, i)
     why = said_why(w, san, S, A, i, f"{a['loc']} ex:{key}:{q['n']}:why")
     if key == "label-role":
         # The role's head (before its brackets or its ";"): the why says the rest ("khabar
@@ -1149,6 +1162,9 @@ def surah_lines(lesson: dict, library: dict, san: Sanitiser, compose: dict | Non
         add("intro", f"Ayat {ordinal(A)} Surah {name}. Terjemahannya: “{V.fold(tr)}” Ayat ini terdiri "
                      f"dari {num_id(n_words)} kata, dan kita akan mempelajarinya satu per satu.")
         add("recite", f"Sekarang dengarkan imam membacakan ayat {ordinal(A)}.")
+        # The meaning first (owner 2026-12-30): every word, one after another, before any grammar.
+        for i, w in enumerate(a["words"], 1):
+            add(f"meaning:{i}", word_meaning(w, i))
         # The lesson map (plan L23, L26), for a surah that has one: what this ayah brings, before its
         # words — a step per group of its card, one sentence per line (validate_narration.map_opening_parts).
         mapped = LM.ayah_entry(lessonmap, A)
@@ -1170,6 +1186,8 @@ def surah_lines(lesson: dict, library: dict, san: Sanitiser, compose: dict | Non
             for ex in plan:
                 if (ex["key"] in V.OPENING_EXERCISES) != opening:
                     continue
+                if ex["key"] == Q.WARMUP and V.says_kinds(lesson, compose, a):
+                    add(V.KINDS_PART, san.prose(KINDS_LINE, S, A, strict=f"{base}:{V.KINDS_PART}"))
                 add(f"ex:{ex['key']}:intro", ex_intro(ex, terms))
                 for q in ex["questions"]:
                     add(f"ex:{ex['key']}:{q['n']}:why", ex_why(ex, q, a, library, san, terms, S, lesson, compose))

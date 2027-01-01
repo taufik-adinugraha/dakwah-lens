@@ -12,9 +12,8 @@
  * TRENDING_PLATFORMS). TikTok and Instagram have been paused since
  * 2026-06-08; Facebook has a scraper but no schedule.
  *
- * Readers: the landing page's platform figure, the notice on /radar and on
- * each paused platform's own Radar page. The wording lives in the messages
- * (Briefing.pipeline_pause_*, Landing.how_*, HowItWorks.ingest_status_note).
+ * Readers: the notice on /radar and on each paused platform's own Radar page. The wording lives in the messages
+ * (Briefing.pipeline_pause_*, HowItWorks.ingest_status_note).
  *
  * To resume a platform: move it to ACTIVE_SOCIAL_PLATFORMS here, restore its
  * schedule in celery_app.py, and update those messages.

@@ -1,0 +1,384 @@
+/* Semua video: standing inside a curved wall of covers. The place of each one is worked out by script.js; its title is on the
+   cover itself. Without scripts: a grid with the titles below (at the end). */
+
+:where([data-halaman="videos"]) {
+  /* --at: where the wall begins, --jd: the page's name above it, --sw: the width of a cover */
+  #awal {
+    --jd: clamp(34px, 6svh, 54px);
+    --at: calc(clamp(78px, 9.6svh, 104px) + var(--jd));
+    --sw: clamp(92px, min(11.4vw, (100svh - 288px - var(--jd))/3.98), 190px);
+  }
+  #awal > .gelar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--at) - var(--jd) - 4px);
+    font-size: calc(var(--jd) * 0.8);
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: var(--teduh);
+  }
+  .dinding {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--at);
+    height: calc(var(--sw) * 3.98);
+    perspective: var(--pd, 1100px);
+    perspective-origin: 50% 48%;
+    overflow: clip;
+    overflow-clip-margin: 60px;
+    overflow-x: clip;
+    touch-action: pan-y;
+    cursor: grab;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .dinding.tarik {
+    cursor: grabbing;
+  }
+  .dinding ul {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dinding li {
+    position: absolute;
+    left: calc(var(--sw) / -2);
+    top: calc(var(--sw) * -0.9);
+    width: var(--sw);
+    aspect-ratio: 5/9;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+  }
+  /* until the script has laid them: the first twelve load, nothing is seen */
+  .dinding:not(.tata) li:nth-child(n + 13) {
+    display: none;
+  }
+  .dinding ul {
+    transition: opacity 0.5s;
+  }
+  .dinding:not(.tata) ul {
+    opacity: 0;
+  }
+  .dinding .buka {
+    z-index: 9;
+  }
+  .dinding .buka a {
+    scale: 1.5;
+    transition-duration: 0.42s;
+  }
+  #awal > .arah {
+    top: calc(var(--at) + var(--sw) * 1.99 - 28px);
+  }
+  #lalu {
+    left: calc(var(--m) * 0.45);
+  }
+  #maju {
+    right: calc(var(--m) * 0.45);
+  }
+  .bawah-dinding {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--at) + var(--sw) * 3.98);
+    text-align: center;
+  }
+  /* five series: five pictures of one line, which goes on to the search field */
+  .seri {
+    position: relative;
+    height: 104px;
+    --ti: 66;
+  }
+  .bawah-dinding {
+    --teduh: 0 0 14px rgb(4 36 104/0.85), 0 0 4px rgb(4 36 104/0.7);
+  }
+  &[data-cahaya="sore"] .bawah-dinding,
+  &[data-cahaya="pagi"] .bawah-dinding {
+    --teduh: 0 0 14px rgb(60 24 104/0.8), 0 0 4px rgb(60 24 104/0.6);
+  }
+  .seri button {
+    position: absolute;
+    left: calc(var(--x) * 1px);
+    top: 0;
+    width: calc(var(--lk, 150) * 1px);
+    margin-left: calc(var(--lk, 150) * -0.5px);
+    height: 104px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    font-size: 16px;
+    line-height: 1.25;
+    font-weight: var(--wt);
+    color: #fff;
+    cursor: pointer;
+    padding-top: 75px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* on a laptop the lower sky is pale in the morning and by day: a thin shade falls from the line */
+  @media (min-width: 760px) {
+    .seri::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(var(--ti) * 1px);
+      height: 92px;
+      background: linear-gradient(rgb(var(--gelap) / 0.42), rgb(var(--gelap) / 0.32) 40%, transparent);
+      pointer-events: none;
+    }
+  }
+  /* each picture stands on a round button of glass with a golden rim, like the tools of one video */
+  .seri button::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 4px;
+    width: 66px;
+    height: 66px;
+    translate: -50% 0;
+    z-index: -1;
+    border-radius: 50%;
+    background:
+      radial-gradient(60% 34% at 50% 15%, rgb(255 255 255/0.62), transparent),
+      linear-gradient(180deg, rgb(96 158 255/0.72), rgb(20 66 168/0.82));
+    box-shadow:
+      inset 0 0 0 2px #ffc53d,
+      0 12px 18px -10px rgb(1 12 44/0.85);
+    transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .seri button:hover::before {
+    transform: scale(1.06);
+  }
+  .seri button[aria-pressed="true"]::before {
+    box-shadow:
+      inset 0 0 0 3.5px #ffc53d,
+      0 0 18px rgb(255 197 61/0.7);
+  }
+  .seri button[aria-pressed="true"] {
+    color: var(--h);
+    font-weight: var(--wk);
+  }
+  /* tapped again it lets go: the cross says so */
+  .seri button[aria-pressed="true"] span::after {
+    content: "\00a0✕";
+    font-size: 0.86em;
+    font-weight: 700;
+  }
+  .seri button:focus-visible {
+    outline: none;
+  }
+  .seri button:focus-visible span {
+    outline: 2.5px solid #fff;
+    outline-offset: 4px;
+  }
+  .lintas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .lintas path {
+    stroke: #dcecff;
+  }
+  .lintas .garis {
+    stroke-width: 2;
+    filter: drop-shadow(0 0 4px rgb(150 205 255/0.95));
+  }
+  .ikon path {
+    stroke-width: 2.1;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      stroke 0.25s;
+    filter: drop-shadow(0 0 5px rgb(150 205 255/0.95));
+  }
+  .ikon .tunjuk {
+    stroke: #fff;
+    transform: scale(1.13);
+  }
+  .ikon .pilih {
+    stroke: var(--h);
+    stroke-width: 2.5;
+    transform: scale(1.22);
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--h) 55%, transparent));
+  }
+  #cari {
+    position: absolute;
+    z-index: 2;
+    left: calc(var(--cx, 1000) * 1px);
+    width: calc(var(--cw, 260) * 1px);
+    top: 20px;
+  }
+  .garis-cari {
+    display: block;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    min-height: 0;
+    border: 0;
+  }
+  /* the words are white and the sky behind them can be nearly white too: a dark hollow under the line of light */
+  .garis-cari {
+    --gk: 8 20 74;
+    --gt: 0.62;
+  }
+  .garis-cari::before {
+    opacity: 1;
+  }
+  .garis-cari:not(:has(input:focus))::after {
+    background: rgb(234 244 255/0.86);
+    box-shadow: 0 0 9px rgb(234 244 255/0.55);
+  }
+  .garis-cari input {
+    width: 100%;
+    height: 46px;
+    padding: 0 6px 0 36px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10.500' cy='10.500' r='6.4'/%3E%3Cpath d='M15.300 15.300l5.200 5.200'/%3E%3C/svg%3E")
+      5px 50%/24px no-repeat;
+    border: 0;
+    color: #fff;
+    font: var(--wk) 18px/46px var(--huruf);
+    outline: 0;
+    text-shadow: var(--teduh);
+  }
+  .garis-cari input::placeholder {
+    color: rgb(255 255 255/0.76);
+  }
+  .kosong {
+    font-size: 18px;
+    position: absolute;
+    left: var(--m);
+    right: var(--m);
+    top: calc(var(--sw) * -2.1);
+  }
+  .jaga.tepi {
+    max-width: 44em;
+    margin: 0 auto;
+    padding: 0 min(var(--m), 66px);
+    text-align: center;
+  }
+  .jaga p + p {
+    margin-top: 1.1em;
+  }
+  .celah.tipis {
+    height: 24svh;
+  }
+  .darat-lagi {
+    height: 58svh;
+  }
+  @media (max-width: 759px) {
+    #awal {
+      --jd: 36px;
+      --at: calc(66px + var(--jd));
+      --sw: clamp(84px, min(33vw, (100svh - 326px - var(--jd))/3.98), 168px);
+    }
+    #awal > .arah {
+      display: none;
+    }
+    .bawah-dinding {
+      top: calc(var(--at) + var(--sw) * 3.98 + 4px);
+    }
+    .seri {
+      height: 98px;
+    }
+    .seri button {
+      height: 98px;
+      font-size: 14px;
+      line-height: 1.2;
+      align-items: flex-start;
+      padding-top: 64px;
+    }
+    .seri button::before {
+      top: 0;
+      width: 58px;
+      height: 58px;
+    }
+    .ikon path {
+      stroke-width: 1.75;
+    }
+    .ikon .pilih {
+      stroke-width: 2.1;
+    }
+    #cari {
+      position: relative;
+      left: auto;
+      width: auto;
+      top: 0;
+      margin: 10px 22px 0;
+    }
+    .garis-cari input {
+      height: 44px;
+    }
+    .seri button:last-of-type {
+      font-size: 13px;
+    }
+  }
+  .hampa {
+    display: grid;
+    place-content: center;
+    min-height: 78svh;
+    text-align: center;
+  }
+  .hampa .kosong {
+    position: static;
+  }
+
+  /* ---------- without scripts: a grid, the title below each cover ---------- */
+  &:not(.hidup) {
+    #awal {
+      --sw: 100%;
+      height: auto;
+      min-height: 0;
+      padding: 96px var(--m) 0;
+    }
+    #awal > .gelar {
+      position: static;
+      margin-bottom: 20px;
+    }
+    .dinding {
+      position: static;
+      height: auto;
+      perspective: none;
+      overflow: visible;
+      cursor: auto;
+      user-select: text;
+    }
+    .dinding ul {
+      position: static;
+      width: auto;
+      height: auto;
+      opacity: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 30px 22px;
+    }
+    .dinding :is(li, li:nth-child(n + 13)) {
+      display: block;
+      position: static;
+      aspect-ratio: auto;
+      width: auto;
+    }
+    .arah,
+    .bawah-dinding {
+      display: none;
+    }
+    .celah.tipis {
+      height: 60px;
+    }
+  }
+}

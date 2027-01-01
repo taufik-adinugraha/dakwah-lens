@@ -186,6 +186,226 @@
         }
       ]
     },
+    "an-nas:1:meaning:1": {
+      "text": "Itu kata pertama, yang artinya katakanlah.",
+      "display": "Itu kata pertama, yaitu قُلْ (qul), yang artinya “katakanlah”.",
+      "highlight": [
+        1
+      ],
+      "focus": "114:1:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/721e25af2c734fb1.mp3",
+        "ms": 2926,
+        "sha256": "52913f77d52161b7ca884d30a75355473882ed46ba0567a3e17e7abb0d88f3a5"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.16
+        },
+        {
+          "t": "kata",
+          "s": 0.208,
+          "e": 0.4
+        },
+        {
+          "t": "pertama, yaitu قُلْ (qul),",
+          "s": 0.448,
+          "e": 1.12
+        },
+        {
+          "t": "yang",
+          "s": 1.152,
+          "e": 1.28
+        },
+        {
+          "t": "artinya",
+          "s": 1.36,
+          "e": 1.84
+        },
+        {
+          "t": "katakanlah.",
+          "s": 1.936,
+          "e": 2.88
+        }
+      ]
+    },
+    "an-nas:1:meaning:2": {
+      "text": "Itu kata kedua, yaitu a'udzu, yang artinya aku berlindung.",
+      "display": "Itu kata kedua, yaitu أَعُوذُ (a‘ūżu), yang artinya “aku berlindung”.",
+      "highlight": [
+        2
+      ],
+      "focus": "114:1:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/62bd8673a4440ab0.mp3",
+        "ms": 5799,
+        "sha256": "be79fed8d6d3485af494b0ef2a1ce126766ea57f93cfc5d15706859abf07d5ef"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.56
+        },
+        {
+          "t": "kedua,",
+          "s": 0.62,
+          "e": 1.36
+        },
+        {
+          "t": "yaitu",
+          "s": 1.48,
+          "e": 2.0
+        },
+        {
+          "t": "أَعُوذُ (a‘ūżu),",
+          "s": 2.2,
+          "e": 3.04
+        },
+        {
+          "t": "yang",
+          "s": 3.152,
+          "e": 3.6
+        },
+        {
+          "t": "artinya",
+          "s": 3.66,
+          "e": 4.24
+        },
+        {
+          "t": "aku",
+          "s": 4.42,
+          "e": 4.96
+        },
+        {
+          "t": "berlindung.",
+          "s": 5.02,
+          "e": 5.76
+        }
+      ]
+    },
+    "an-nas:1:meaning:3": {
+      "text": "Itu kata ketiga, yaitu birabbi, yang artinya kepada Tuhan.",
+      "display": "Itu kata ketiga, yaitu بِرَبِّ (birabbi), yang artinya “kepada Tuhan”.",
+      "highlight": [
+        3
+      ],
+      "focus": "114:1:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/142ad7a5333623b2.mp3",
+        "ms": 4911,
+        "sha256": "a804cc18997f6641b1a3008550cfcc00c90facb2ece34d3ca70a9bc1ddacfa6a"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.56
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.62,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.4,
+          "e": 2.0
+        },
+        {
+          "t": "بِرَبِّ (birabbi),",
+          "s": 2.1,
+          "e": 3.28
+        },
+        {
+          "t": "yang",
+          "s": 3.312,
+          "e": 3.44
+        },
+        {
+          "t": "artinya",
+          "s": 3.5,
+          "e": 3.92
+        },
+        {
+          "t": "kepada",
+          "s": 3.977,
+          "e": 4.32
+        },
+        {
+          "t": "Tuhan.",
+          "s": 4.4,
+          "e": 4.88
+        }
+      ]
+    },
+    "an-nas:1:meaning:4": {
+      "text": "Itu kata keempat, yaitu an-nasi, yang artinya manusia.",
+      "display": "Itu kata keempat, yaitu ٱلنَّاسِ (an-nāsi), yang artinya “manusia”.",
+      "highlight": [
+        4
+      ],
+      "focus": "114:1:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/8afdbfd7ec9d3243.mp3",
+        "ms": 4362,
+        "sha256": "e13c84bddf34ab618455b62fa5fee27395c56ceb8c05a07367543a0c3b50576c"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "keempat,",
+          "s": 0.533,
+          "e": 1.12
+        },
+        {
+          "t": "yaitu",
+          "s": 1.16,
+          "e": 1.6
+        },
+        {
+          "t": "ٱلنَّاسِ (an-nāsi),",
+          "s": 1.733,
+          "e": 2.56
+        },
+        {
+          "t": "yang",
+          "s": 2.64,
+          "e": 2.96
+        },
+        {
+          "t": "artinya",
+          "s": 3.02,
+          "e": 3.44
+        },
+        {
+          "t": "manusia.",
+          "s": 3.533,
+          "e": 4.32
+        }
+      ]
+    },
     "an-nas:1:map:new": {
       "text": "Di ayat ini ada satu hal baru: فِعْل أَمْر.",
       "display": "Di ayat ini ada satu hal baru: fi’il amr (فِعْل أَمْر).",
@@ -5911,6 +6131,116 @@
         }
       ]
     },
+    "an-nas:2:meaning:1": {
+      "text": "Itu kata pertama, yaitu maliki, yang artinya Raja.",
+      "display": "Itu kata pertama, yaitu مَلِكِ (maliki), yang artinya “Raja”.",
+      "highlight": [
+        1
+      ],
+      "focus": "114:2:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/686ab2f1f638d85a.mp3",
+        "ms": 4362,
+        "sha256": "650d23f4caabc96368dedf8384c00b3452cfa38ccfb17daa3b6eecf68979763d"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "pertama,",
+          "s": 0.528,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.24,
+          "e": 1.68
+        },
+        {
+          "t": "مَلِكِ (maliki),",
+          "s": 1.82,
+          "e": 2.8
+        },
+        {
+          "t": "yang",
+          "s": 2.832,
+          "e": 2.96
+        },
+        {
+          "t": "artinya",
+          "s": 3.02,
+          "e": 3.44
+        },
+        {
+          "t": "Raja.",
+          "s": 3.64,
+          "e": 4.32
+        }
+      ]
+    },
+    "an-nas:2:meaning:2": {
+      "text": "Itu kata kedua, yaitu an-nasi, yang artinya manusia.",
+      "display": "Itu kata kedua, yaitu ٱلنَّاسِ (an-nāsi), yang artinya “manusia”.",
+      "highlight": [
+        2
+      ],
+      "focus": "114:2:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/399c7d07b71869f0.mp3",
+        "ms": 4833,
+        "sha256": "b400376fe55e696bf2a55abc96e26f871073524234f0a11a2cdb23afe7994b75"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "kedua,",
+          "s": 0.52,
+          "e": 0.96
+        },
+        {
+          "t": "yaitu",
+          "s": 1.08,
+          "e": 1.6
+        },
+        {
+          "t": "ٱلنَّاسِ (an-nāsi),",
+          "s": 1.733,
+          "e": 2.64
+        },
+        {
+          "t": "yang",
+          "s": 2.72,
+          "e": 3.04
+        },
+        {
+          "t": "artinya",
+          "s": 3.1,
+          "e": 3.6
+        },
+        {
+          "t": "manusia.",
+          "s": 3.72,
+          "e": 4.8
+        }
+      ]
+    },
     "an-nas:2:map:new": {
       "text": "Di ayat ini ada satu hal baru: بَدَل.",
       "display": "Di ayat ini ada satu hal baru: badal (بَدَل).",
@@ -9970,6 +10300,116 @@
           "t": "ketiga.",
           "s": 2.3,
           "e": 2.88
+        }
+      ]
+    },
+    "an-nas:3:meaning:1": {
+      "text": "Itu kata pertama, yaitu ilahi, yang artinya sembahan.",
+      "display": "Itu kata pertama, yaitu إِلَٰهِ (ilāhi), yang artinya “sembahan”.",
+      "highlight": [
+        1
+      ],
+      "focus": "114:3:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/2aa3e9c3cd9c960c.mp3",
+        "ms": 3788,
+        "sha256": "0125fa6544295a5bddc3bcedbfc396c39b2561611210c55fc7c3fb0001cba666"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "pertama,",
+          "s": 0.512,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.12,
+          "e": 1.52
+        },
+        {
+          "t": "إِلَٰهِ (ilāhi),",
+          "s": 1.6,
+          "e": 2.32
+        },
+        {
+          "t": "yang",
+          "s": 2.352,
+          "e": 2.48
+        },
+        {
+          "t": "artinya",
+          "s": 2.52,
+          "e": 2.96
+        },
+        {
+          "t": "sembahan.",
+          "s": 3.04,
+          "e": 3.76
+        }
+      ]
+    },
+    "an-nas:3:meaning:2": {
+      "text": "Itu kata kedua, yaitu an-nasi, yang artinya manusia.",
+      "display": "Itu kata kedua, yaitu ٱلنَّاسِ (an-nāsi), yang artinya “manusia”.",
+      "highlight": [
+        2
+      ],
+      "focus": "114:3:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/399c7d07b71869f0.mp3",
+        "ms": 4833,
+        "sha256": "b400376fe55e696bf2a55abc96e26f871073524234f0a11a2cdb23afe7994b75"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "kedua,",
+          "s": 0.52,
+          "e": 0.96
+        },
+        {
+          "t": "yaitu",
+          "s": 1.08,
+          "e": 1.6
+        },
+        {
+          "t": "ٱلنَّاسِ (an-nāsi),",
+          "s": 1.733,
+          "e": 2.64
+        },
+        {
+          "t": "yang",
+          "s": 2.72,
+          "e": 3.04
+        },
+        {
+          "t": "artinya",
+          "s": 3.1,
+          "e": 3.6
+        },
+        {
+          "t": "manusia.",
+          "s": 3.72,
+          "e": 4.8
         }
       ]
     },
@@ -14164,6 +14604,226 @@
           "t": "keempat.",
           "s": 2.293,
           "e": 2.8
+        }
+      ]
+    },
+    "an-nas:4:meaning:1": {
+      "text": "Itu kata pertama, yaitu min, yang artinya dari.",
+      "display": "Itu kata pertama, yaitu مِن (min), yang artinya “dari”.",
+      "highlight": [
+        1
+      ],
+      "focus": "114:4:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/7d8203b4aeef561f.mp3",
+        "ms": 4911,
+        "sha256": "c8fb8386317b44715274b7b8c0861bfc4f4060300d115a669a5244a86b7cd70d"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.4,
+          "e": 0.72
+        },
+        {
+          "t": "pertama,",
+          "s": 0.784,
+          "e": 1.44
+        },
+        {
+          "t": "yaitu",
+          "s": 1.6,
+          "e": 2.32
+        },
+        {
+          "t": "مِن (min),",
+          "s": 2.48,
+          "e": 3.2
+        },
+        {
+          "t": "yang",
+          "s": 3.248,
+          "e": 3.44
+        },
+        {
+          "t": "artinya",
+          "s": 3.52,
+          "e": 4.08
+        },
+        {
+          "t": "dari.",
+          "s": 4.224,
+          "e": 4.88
+        }
+      ]
+    },
+    "an-nas:4:meaning:2": {
+      "text": "Itu kata kedua, yaitu syarri, yang artinya kejahatan.",
+      "display": "Itu kata kedua, yaitu شَرِّ (syarri), yang artinya “kejahatan”.",
+      "highlight": [
+        2
+      ],
+      "focus": "114:4:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/8c94a117ae2a37ea.mp3",
+        "ms": 4127,
+        "sha256": "e0efe124f07434c6be370d5f4646700646d61653738474bcb94923643908bf79"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.56
+        },
+        {
+          "t": "kedua,",
+          "s": 0.62,
+          "e": 1.12
+        },
+        {
+          "t": "yaitu",
+          "s": 1.2,
+          "e": 1.6
+        },
+        {
+          "t": "شَرِّ (syarri),",
+          "s": 1.68,
+          "e": 2.24
+        },
+        {
+          "t": "yang",
+          "s": 2.32,
+          "e": 2.64
+        },
+        {
+          "t": "artinya",
+          "s": 2.68,
+          "e": 3.12
+        },
+        {
+          "t": "kejahatan.",
+          "s": 3.2,
+          "e": 4.08
+        }
+      ]
+    },
+    "an-nas:4:meaning:3": {
+      "text": "Itu kata ketiga, yaitu al-waswasi, yang artinya pembisik, setan.",
+      "display": "Itu kata ketiga, yaitu ٱلْوَسْوَاسِ (al-waswāsi), yang artinya “pembisik (setan)”.",
+      "highlight": [
+        3
+      ],
+      "focus": "114:4:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/92f80d3bf4799409.mp3",
+        "ms": 6269,
+        "sha256": "37d847db38337fe78f80d7877f966fd80ff9530e1d465bdb388bd8a2b5e45bd5"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.4
+        },
+        {
+          "t": "kata",
+          "s": 0.432,
+          "e": 0.56
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.62,
+          "e": 1.32
+        },
+        {
+          "t": "yaitu",
+          "s": 1.42,
+          "e": 1.92
+        },
+        {
+          "t": "ٱلْوَسْوَاسِ (al-waswāsi),",
+          "s": 2.027,
+          "e": 3.12
+        },
+        {
+          "t": "yang",
+          "s": 3.248,
+          "e": 3.76
+        },
+        {
+          "t": "artinya",
+          "s": 3.82,
+          "e": 4.32
+        },
+        {
+          "t": "pembisik,",
+          "s": 4.416,
+          "e": 5.6
+        },
+        {
+          "t": "setan.",
+          "s": 5.68,
+          "e": 6.24
+        }
+      ]
+    },
+    "an-nas:4:meaning:4": {
+      "text": "Itu kata keempat, yang artinya yang bersembunyi.",
+      "display": "Itu kata keempat, yaitu ٱلْخَنَّاسِ (al-khannāsi), yang artinya “yang bersembunyi”.",
+      "highlight": [
+        4
+      ],
+      "focus": "114:4:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/26cd891666e37c02.mp3",
+        "ms": 3318,
+        "sha256": "0929ce442aada1a3e28e72ddc6e74d5e480dbd2759842558f25d269dcd3f4325"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "keempat, yaitu ٱلْخَنَّاسِ (al-khannāsi),",
+          "s": 0.56,
+          "e": 1.2
+        },
+        {
+          "t": "yang",
+          "s": 1.232,
+          "e": 1.36
+        },
+        {
+          "t": "artinya",
+          "s": 1.42,
+          "e": 2.0
+        },
+        {
+          "t": "yang",
+          "s": 2.08,
+          "e": 2.4
+        },
+        {
+          "t": "bersembunyi.",
+          "s": 2.46,
+          "e": 3.28
         }
       ]
     },
@@ -19768,6 +20428,276 @@
           "t": "kelima.",
           "s": 2.2,
           "e": 2.72
+        }
+      ]
+    },
+    "an-nas:5:meaning:1": {
+      "text": "Itu kata pertama, yaitu alladzi, yang artinya yang.",
+      "display": "Itu kata pertama, yaitu ٱلَّذِى (allażī), yang artinya “yang”.",
+      "highlight": [
+        1
+      ],
+      "focus": "114:5:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/898598a76d95dea3.mp3",
+        "ms": 4049,
+        "sha256": "573880e3f8b5333e07800c1b6024710c14c782a182d4b0baa3f7ed39d4fa3649"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "pertama,",
+          "s": 0.528,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.24,
+          "e": 1.6
+        },
+        {
+          "t": "ٱلَّذِى (allażī),",
+          "s": 1.7,
+          "e": 2.72
+        },
+        {
+          "t": "yang",
+          "s": 2.752,
+          "e": 2.88
+        },
+        {
+          "t": "artinya",
+          "s": 2.94,
+          "e": 3.44
+        },
+        {
+          "t": "yang.",
+          "s": 3.536,
+          "e": 4.0
+        }
+      ]
+    },
+    "an-nas:5:meaning:2": {
+      "text": "Itu kata kedua, yaitu yuwaswisu, yang artinya membisikkan.",
+      "display": "Itu kata kedua, yaitu يُوَسْوِسُ (yuwaswisu), yang artinya “membisikkan”.",
+      "highlight": [
+        2
+      ],
+      "focus": "114:5:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/46411db7c3a36498.mp3",
+        "ms": 5251,
+        "sha256": "4c32f4291b8f4ea21be4c2fd3295818ab8b9a46c9a4a5604ea10bbd20f513db5"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.368,
+          "e": 0.56
+        },
+        {
+          "t": "kedua,",
+          "s": 0.62,
+          "e": 1.28
+        },
+        {
+          "t": "yaitu",
+          "s": 1.32,
+          "e": 1.76
+        },
+        {
+          "t": "يُوَسْوِسُ (yuwaswisu),",
+          "s": 1.947,
+          "e": 3.32
+        },
+        {
+          "t": "yang",
+          "s": 3.36,
+          "e": 3.52
+        },
+        {
+          "t": "artinya",
+          "s": 3.58,
+          "e": 4.08
+        },
+        {
+          "t": "membisikkan.",
+          "s": 4.176,
+          "e": 5.2
+        }
+      ]
+    },
+    "an-nas:5:meaning:3": {
+      "text": "Itu kata ketiga, yaitu fi, yang artinya ke dalam.",
+      "display": "Itu kata ketiga, yaitu فِى (fī), yang artinya “ke dalam”.",
+      "highlight": [
+        3
+      ],
+      "focus": "114:5:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/221c0310958835f4.mp3",
+        "ms": 4127,
+        "sha256": "0881d1accd0c0a4d0e0db03a8d021a73b0b9a6758cc5e7de2d8637f36a513ded"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.52,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.16,
+          "e": 1.6
+        },
+        {
+          "t": "فِى (fī),",
+          "s": 1.733,
+          "e": 2.08
+        },
+        {
+          "t": "yang",
+          "s": 2.16,
+          "e": 2.48
+        },
+        {
+          "t": "artinya",
+          "s": 2.54,
+          "e": 3.04
+        },
+        {
+          "t": "ke",
+          "s": 3.12,
+          "e": 3.28
+        },
+        {
+          "t": "dalam.",
+          "s": 3.36,
+          "e": 4.08
+        }
+      ]
+    },
+    "an-nas:5:meaning:4": {
+      "text": "Itu kata keempat, yang artinya dada.",
+      "display": "Itu kata keempat, yaitu صُدُورِ (ṣudūri), yang artinya “dada”.",
+      "highlight": [
+        4
+      ],
+      "focus": "114:5:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/50d3f7167274d8fc.mp3",
+        "ms": 2926,
+        "sha256": "e32364672553b7648d0c1e29ef75052a13a922b028c9f5e53d3d229a95d74772"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "keempat, yaitu صُدُورِ (ṣudūri),",
+          "s": 0.533,
+          "e": 1.04
+        },
+        {
+          "t": "yang",
+          "s": 1.152,
+          "e": 1.6
+        },
+        {
+          "t": "artinya",
+          "s": 1.66,
+          "e": 2.08
+        },
+        {
+          "t": "dada.",
+          "s": 2.24,
+          "e": 2.88
+        }
+      ]
+    },
+    "an-nas:5:meaning:5": {
+      "text": "Itu kata kelima, yaitu an-nasi, yang artinya manusia.",
+      "display": "Itu kata kelima, yaitu ٱلنَّاسِ (an-nāsi), yang artinya “manusia”.",
+      "highlight": [
+        5
+      ],
+      "focus": "114:5:5",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/dcc32445a8b5e5a4.mp3",
+        "ms": 3866,
+        "sha256": "f70879976fa0843590ffd4ea6c269c351963aee56121cca2e5327b61726a6fa2"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "kelima,",
+          "s": 0.54,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.08,
+          "e": 1.44
+        },
+        {
+          "t": "ٱلنَّاسِ (an-nāsi),",
+          "s": 1.52,
+          "e": 2.48
+        },
+        {
+          "t": "yang",
+          "s": 2.512,
+          "e": 2.64
+        },
+        {
+          "t": "artinya",
+          "s": 2.7,
+          "e": 3.12
+        },
+        {
+          "t": "manusia.",
+          "s": 3.187,
+          "e": 3.84
         }
       ]
     },
@@ -26600,6 +27530,181 @@
           "t": "keenam.",
           "s": 2.304,
           "e": 2.8
+        }
+      ]
+    },
+    "an-nas:6:meaning:1": {
+      "text": "Itu kata pertama, yaitu mina, yang artinya dari.",
+      "display": "Itu kata pertama, yaitu مِنَ (mina), yang artinya “dari”.",
+      "highlight": [
+        1
+      ],
+      "focus": "114:6:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/b7559d8b26ca5533.mp3",
+        "ms": 4441,
+        "sha256": "813d3638513315f2e3a581ed8437c497d24d69751af7930c48cd80639bb2b5a7"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "pertama,",
+          "s": 0.528,
+          "e": 1.44
+        },
+        {
+          "t": "yaitu",
+          "s": 1.48,
+          "e": 1.92
+        },
+        {
+          "t": "مِنَ (mina),",
+          "s": 2.04,
+          "e": 3.04
+        },
+        {
+          "t": "yang",
+          "s": 3.072,
+          "e": 3.2
+        },
+        {
+          "t": "artinya",
+          "s": 3.28,
+          "e": 3.84
+        },
+        {
+          "t": "dari.",
+          "s": 3.936,
+          "e": 4.4
+        }
+      ]
+    },
+    "an-nas:6:meaning:2": {
+      "text": "Itu kata kedua, yaitu al-jinnati, yang artinya, golongan, jin.",
+      "display": "Itu kata kedua, yaitu ٱلْجِنَّةِ (al-jinnati), yang artinya “(golongan) jin”.",
+      "highlight": [
+        2
+      ],
+      "focus": "114:6:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/234e18d3e77c12c1.mp3",
+        "ms": 5721,
+        "sha256": "7503dfce8db93217a29d4162497c7536877acb259ebe7cf5beca21223ae3195f"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "kedua,",
+          "s": 0.54,
+          "e": 1.16
+        },
+        {
+          "t": "yaitu",
+          "s": 1.22,
+          "e": 1.68
+        },
+        {
+          "t": "ٱلْجِنَّةِ (al-jinnati),",
+          "s": 1.84,
+          "e": 2.96
+        },
+        {
+          "t": "yang",
+          "s": 3.056,
+          "e": 3.44
+        },
+        {
+          "t": "artinya,",
+          "s": 3.5,
+          "e": 4.0
+        },
+        {
+          "t": "golongan,",
+          "s": 4.12,
+          "e": 5.2
+        },
+        {
+          "t": "jin.",
+          "s": 5.3,
+          "e": 5.68
+        }
+      ]
+    },
+    "an-nas:6:meaning:3": {
+      "text": "Itu kata ketiga, yaitu wa an-nasi, yang artinya dan manusia.",
+      "display": "Itu kata ketiga, yaitu وَٱلنَّاسِ (wa an-nāsi), yang artinya “dan manusia”.",
+      "highlight": [
+        3
+      ],
+      "focus": "114:6:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/an-nas/85a525062084e048.mp3",
+        "ms": 5642,
+        "sha256": "cd77694c60b39168ea9b70e28828fc78a3469b7208348b0d3084f8a9772362b1"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.54,
+          "e": 1.28
+        },
+        {
+          "t": "yaitu",
+          "s": 1.32,
+          "e": 1.76
+        },
+        {
+          "t": "وَٱلنَّاسِ (wa an-nāsi),",
+          "s": 2.0,
+          "e": 3.36
+        },
+        {
+          "t": "yang",
+          "s": 3.44,
+          "e": 3.76
+        },
+        {
+          "t": "artinya",
+          "s": 3.82,
+          "e": 4.32
+        },
+        {
+          "t": "dan",
+          "s": 4.46,
+          "e": 4.88
+        },
+        {
+          "t": "manusia.",
+          "s": 4.947,
+          "e": 5.6
         }
       ]
     },

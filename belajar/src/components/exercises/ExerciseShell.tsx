@@ -16,7 +16,7 @@ export type { ExerciseGuide, ExerciseKey, GuideInfo, GuidePart, GuideTarget } fr
 /*
  * Shared pieces of the five exercises (plan §4.7; senior-ux.md §3.7):
  * - state is NEVER shown by colour alone: an option's state is a 2px border
- *   (≥3:1) plus an icon plus words ("Jawaban benar" / "Pilihan Anda");
+ *   (≥3:1) plus an icon plus words ("Jawaban benar" / "Belum tepat");
  * - a wrong pick does not give the answer away ("Belum tepat — coba pilih
  *   yang lain."); after two misses "Tunjukkan jawaban" marks the right option
  *   and shows the rule;
@@ -140,7 +140,8 @@ export function ExerciseShell({
   return (
     <section
       aria-labelledby={headingId}
-      className="rounded-2xl border border-hairline bg-white p-5 sm:p-6"
+      // White paper in every light; in the lesson it is already on it. --side: QuizActions goes from edge to edge.
+      className={compact ? "[--side:0px]" : "rounded-2xl white-card px-(--side) py-5 [--side:1.25rem] sm:py-6 sm:[--side:1.5rem]"}
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className={compact ? "sr-only" : "min-w-0"}>
@@ -236,6 +237,9 @@ export function useStepFocus(step: number, preventScroll = false) {
 
 export type Resolution = "right" | "revealed" | null;
 
+/** Two presses closer than this are one double press. */
+const DOUBLE_PRESS_MS = 500;
+
 /**
  * One-answer-per-question flow shared by Dengar dan klik, Kenapa harakat,
  * Tebak peran and Bentuk kata. `answers[i]` is question i's right option.
@@ -262,8 +266,12 @@ export function useChoiceQuiz<T extends string | number>(
   const answer: T | undefined = answers[Math.min(i, total - 1)];
   const question = numbers?.[Math.min(i, total - 1)] ?? Math.min(i, total - 1) + 1;
 
+  // A double press on "Lanjut" must not answer the next question, whose options may stand there.
+  const movedAt = useRef(-DOUBLE_PRESS_MS);
+
   const choose = (opt: T) => {
     if (finished || resolved !== null || tried.includes(opt)) return;
+    if (performance.now() - movedAt.current < DOUBLE_PRESS_MS) return;
     if (opt === answer) {
       setResolved("right");
       if (tried.length === 0) setFirstTry((n) => n + 1);
@@ -282,6 +290,7 @@ export function useChoiceQuiz<T extends string | number>(
 
   const next = () => {
     if (resolved === null) return;
+    movedAt.current = performance.now();
     const n = i + 1;
     setI(n);
     setTried([]);
@@ -344,9 +353,9 @@ export function OptionMark({
   inverse = false,
 }: {
   state: "right" | "wrong";
-  /** Overrides the default "Jawaban benar" / "Pilihan Anda". */
+  /** Overrides the default "Jawaban benar" / "Belum tepat". */
   label?: string;
-  /** Paper text, for a mark on a forest fill. */
+  /** White text, for a mark on the green fill. */
   inverse?: boolean;
 }) {
   const t = useTranslations("Exercise");
@@ -363,15 +372,17 @@ export function OptionMark({
       ) : (
         <RotateCcw className="h-5 w-5 shrink-0" strokeWidth={2.5} aria-hidden />
       )}
-      {label ?? (state === "right" ? t("option_right") : t("option_yours"))}
+      {label ?? (state === "right" ? t("option_right") : t("option_wrong"))}
     </span>
   );
 }
 
 /**
  * A full-width answer option: 48px for text, 56px for Arabic, a 2px border
- * at rest (border-ui, ≥3:1) and in every state, so nothing shifts when it
- * changes. Taps on a settled question are ignored by the quiz, not disabled,
+ * at rest (≥3:1) and in every state, so nothing shifts when it changes. Its
+ * text is centred (owner 2026-12-29: "the text inside this kind of content
+ * better to be centered"); each child is as wide as its text, so a sentence
+ * longer than one line fills the option and is read from the left. Taps on a settled question are ignored by the quiz, not disabled,
  * so focus never drops out of the list.
  */
 export function OptionButton({
@@ -379,6 +390,7 @@ export function OptionButton({
   onClick,
   arabic = false,
   optionKey,
+  lit = false,
   children,
 }: {
   state: OptionState;
@@ -387,6 +399,8 @@ export function OptionButton({
   /** The option's key in the plan (content/quiz: the word it comes from, or a form label), as
    *  `data-option`: the CI exercise check picks a right and a wrong option by it. */
   optionKey?: string;
+  /** The narrator is naming this one right now: filled as the word he is saying on the caption (CaptionView). */
+  lit?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -394,12 +408,13 @@ export function OptionButton({
       type="button"
       onClick={onClick}
       data-option={optionKey}
+      data-lit={lit ? "" : undefined}
       className={clsx(
-        "flex w-full flex-col justify-center gap-1 rounded-xl border-2 px-4 py-2 text-base text-ink transition-colors",
-        arabic ? "min-h-14 items-center text-center" : "min-h-12 items-start text-left",
-        state === "right" && "border-forest bg-ok-bg",
+        "flex w-full flex-col items-center justify-center gap-1 rounded-xl border-2 px-4 py-2 text-base text-ink transition-colors",
+        arabic ? "min-h-14 text-center" : "min-h-12 text-left",
+        state === "right" && "border-good bg-ok-bg",
         state === "wrong" && "border-case-nasb bg-notice-bg",
-        state === "idle" && "border-border-ui bg-white hover:border-forest",
+        state === "idle" && (lit ? "border-forest bg-forest **:text-paper" : "tile hover:border-forest"),
       )}
     >
       {children}
@@ -487,7 +502,7 @@ export function Feedback({
  * "Tunjukkan jawaban" (after two misses) or "Lanjut"/"Selesai" (once the question is settled), in a
  * bar stuck to the bottom of the screen (operator 2026-11-04: the next step "always appear in the
  * bottom of the screen"), or just above the lesson's bar (--panel-h, set on the stage). Its side
- * gutters are ExerciseShell's p-5 sm:p-6. A sticky element cannot leave its parent: render it directly
+ * gutters are ExerciseShell's (--side). A sticky element cannot leave its parent: render it directly
  * in the block that holds the question. In guided mode "Lanjut" is the lesson bar's own control
  * (nextInBar), so only "Tunjukkan jawaban" comes here.
  */
@@ -514,7 +529,7 @@ export function QuizActions({
   if (resolved === null && !canReveal) return null;
   if (resolved !== null && nextInBar) return null;
   return (
-    <div className="sticky bottom-[var(--panel-h,0px)] z-10 -mx-5 mt-4 flex flex-wrap items-center gap-3 border-t border-hairline bg-white/95 px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:-mx-6 sm:px-6">
+    <div className="sticky bottom-[var(--panel-h,0px)] z-10 -mx-(--side) mt-4 flex flex-wrap items-center gap-3 bg-white/95 px-(--side) pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm">
       {resolved !== null ? (
         <button type="button" onClick={onNext} className="btn-primary w-full sm:w-auto">
           {last ? t("finish") : t("next")}

@@ -1,0 +1,53 @@
+{
+ "page": "deliverable",
+ "path": "/d/2026-12-24-sosial-keluarga/content",
+ "props": {
+  "part": "content",
+  "briefing": "2026-12-24-sosial-keluarga",
+  "theme": {
+   "slug": "sosial-keluarga",
+   "name": "Sosial & Keluarga"
+  },
+  "title": "Dia Nggak Ikut Salah, Guys",
+  "body": "**Hook:** \"Orang tuanya yang dipenjara, kenapa anaknya yang berhenti sekolah?\"\n\n**Body:** \"Guys, ada berita pekan ini: anak putus sekolah karena orang tuanya dipenjara. Kamu mungkin mikir, ya itu urusan keluarganya. Tapi coba cek QS. An-Nisaa: 36. Intinya, setelah nyembah Allah, kita disuruh berbuat baik. Ke siapa? Orang tua, kerabat, orang miskin, tetangga dekat, tetangga jauh, sampai teman sejawat. Panjang banget daftarnya. Dan nggak ada catatan 'kecuali yang keluarganya lagi bermasalah'. Jadi, please, jangan panggil dia pakai kasus orang tuanya. Dia punya nama.\"\n\n**CTA:** \"Hari ini, chat satu teman yang lama nggak masuk. Tulis aja: besok berangkat bareng, yuk?\"",
+  "opening": "Hook: \"Orang tuanya yang dipenjara, kenapa anaknya yang berhenti sekolah?\"",
+  "date": "Kamis, 24 Desember 2026",
+  "url": "https://dakwah-lens.id/id/d/2026-12-24-sosial-keluarga/content",
+  "pdf": "/api/d/2026-12-24-sosial-keluarga/content/pdf?lang=id",
+  "pieces": [
+   {
+    "part": "khutbah",
+    "title": "Rumah yang Berat, Dipikul Bersama"
+   },
+   {
+    "part": "kultum",
+    "title": "Jangan Menebak Isi Rumah Orang"
+   },
+   {
+    "part": "kajian",
+    "title": "Mendampingi Anak, Menyapa Rumah Sebelah"
+   },
+   {
+    "part": "kisah",
+    "title": "Satu Anak untukku, Satu untukmu"
+   },
+   {
+    "part": "home",
+    "title": "Lihat Bareng, Cerita Bareng, Bantu Bareng"
+   },
+   {
+    "part": "content",
+    "title": "Dia Nggak Ikut Salah, Guys"
+   },
+   {
+    "part": "genz",
+    "title": "Siapa Ikut Menanggung Hukuman Itu?"
+   },
+   {
+    "part": "action",
+    "title": "Berangkat Bareng, Rumah Jadi Ringan"
+   }
+  ],
+  "flyers": true
+ }
+}

@@ -10,43 +10,52 @@ import type { CardText } from "./text";
 /**
  * Draws a share card (Open Graph / Twitter image, 1200×630 PNG) for the hub, the Qur'an track
  * and every lesson: the Dakwah-Lens logo and wordmark, the card's words (lib/og/text.ts — Latin
- * only: satori cannot shape Arabic) and the module's address. Colours are the module's tokens
- * (globals.css): paper, ink, forest, with the forest-tint wash of the pages' glow.
+ * only: satori cannot shape Arabic) and the module's address. A card is one picture for everyone,
+ * so it is always day: the day's sky, white words, the green of a meaning and the yellow of the
+ * main button (frame.css, light.css and globals.css; satori reads no stylesheet, so the values are written
+ * here and og.test.ts holds them equal).
  *
- * Fonts are files in the repo, assets/og/ (Inter Regular, Fraunces Medium: the site's body and
- * display faces, static instances as Google Fonts serves them, SIL OFL 1.1, licence beside
- * them). With its own fonts, satori never fetches one: next/og's default face has no ḥ ṣ ṭ ḍ,
- * and a missing glyph makes it download a fallback from Google at render time.
+ * Fonts are files in the repo, assets/og/ (the module's own faces, src/app/fonts: Marcellus and
+ * Nunito Sans Regular as Google Fonts serves them, and Nunito Sans's digits for titles, whose
+ * order below is the order a letter is looked up in; SIL OFL 1.1, licences beside them). With its
+ * own fonts, satori never fetches one: next/og's default face has no ḥ ṣ ṭ ḍ, and a missing glyph
+ * makes it download a fallback from Google at render time.
  *
  * Read from process.cwd(), the app root both in `next build` (where every card is drawn: the
  * og routes are force-static, dynamicParams false) and in the standalone server (the Dockerfile
  * copies assets/ next to public/, in case a card is ever drawn at request time).
  */
-const PAPER = "#fbfaf6";
-const INK = "#1b1a17";
-const INK_MUTED = "#4a4840";
-const INK_SOFT = "#5f5d55";
-const FOREST = "#0e5a3c";
-const FOREST_TINT = "#eef3ef";
+export const CARD_COLOURS = {
+  "--dalam-1": "#09367f",
+  "--dalam-2": "#0c459f",
+  "--sky-ink-muted": "#deebff",
+  "--sky-ink-soft": "#c4dcfb",
+  "--color-ink": "#ffffff",
+  "--color-good": "#a6fbdf",
+  "--color-forest": "#ffce45",
+} as const;
+const C = CARD_COLOURS;
+const TITLE = "Digits, Marcellus, Nunito Sans";
 
-type Assets = { inter: Buffer; fraunces: Buffer; logo: string };
+type Assets = { body: Buffer; title: Buffer; digits: Buffer; logo: string };
 let assets: Promise<Assets> | null = null;
 
 function loadAssets(): Promise<Assets> {
   assets ??= (async () => {
     const root = process.cwd();
-    const [inter, fraunces, logo] = await Promise.all([
-      readFile(join(root, "assets/og/Inter-Regular.ttf")),
-      readFile(join(root, "assets/og/Fraunces-Medium.ttf")),
+    const [body, title, digits, logo] = await Promise.all([
+      readFile(join(root, "assets/og/NunitoSans-Regular.ttf")),
+      readFile(join(root, "assets/og/Marcellus-Regular.ttf")),
+      readFile(join(root, "assets/og/NunitoSans-Digits.ttf")),
       readFile(join(root, "public/dakwah-lens-logo-short-removebg.png")),
     ]);
-    return { inter, fraunces, logo: `data:image/png;base64,${logo.toString("base64")}` };
+    return { body, title, digits, logo: `data:image/png;base64,${logo.toString("base64")}` };
   })();
   return assets;
 }
 
 export async function cardResponse(card: CardText): Promise<ImageResponse> {
-  const { inter, fraunces, logo } = await loadAssets();
+  const { body, title, digits, logo } = await loadAssets();
   // Long lines step down a size so the longest ayah (Al-Fatihah 7) still fits the card.
   const translitSize = (card.translit?.length ?? 0) > 48 ? 30 : 36;
   const bodySize = card.body.length > 110 ? 28 : 32;
@@ -59,34 +68,34 @@ export async function cardResponse(card: CardText): Promise<ImageResponse> {
           display: "flex",
           flexDirection: "column",
           padding: "52px 72px 40px",
-          backgroundColor: PAPER,
-          backgroundImage: `linear-gradient(135deg, ${FOREST_TINT} 0%, ${PAPER} 62%)`,
-          borderBottom: `14px solid ${FOREST}`,
-          color: INK,
-          fontFamily: "Inter",
+          backgroundColor: C["--dalam-2"],
+          backgroundImage: `linear-gradient(172deg, ${C["--dalam-1"]}, ${C["--dalam-2"]})`,
+          borderBottom: `14px solid ${C["--color-forest"]}`,
+          color: C["--color-ink"],
+          fontFamily: "Nunito Sans",
         }}
       >
         <div style={{ display: "flex", alignItems: "center" }}>
           {/* eslint-disable-next-line @next/next/no-img-element -- satori draws a plain <img>, not next/image */}
           <img src={logo} width={92} height={91} alt="" />
           <div style={{ display: "flex", flexDirection: "column", marginLeft: 22 }}>
-            <div style={{ fontFamily: "Fraunces", fontSize: 38, lineHeight: 1.1, color: FOREST }}>Dakwah-Lens</div>
-            <div style={{ fontSize: 26, lineHeight: 1.3, marginTop: 4, color: INK_MUTED }}>{card.eyebrow}</div>
+            <div style={{ fontFamily: TITLE, fontSize: 38, lineHeight: 1.1 }}>Dakwah-Lens</div>
+            <div style={{ fontSize: 26, lineHeight: 1.3, marginTop: 4, color: C["--sky-ink-muted"] }}>{card.eyebrow}</div>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, justifyContent: "center" }}>
-          <div style={{ fontFamily: "Fraunces", fontSize: 66, lineHeight: 1.12 }}>{card.title}</div>
+          <div style={{ fontFamily: TITLE, fontSize: 66, lineHeight: 1.12 }}>{card.title}</div>
           {card.translit ? (
-            <div style={{ fontSize: translitSize, lineHeight: 1.3, marginTop: 18, color: FOREST }}>{card.translit}</div>
+            <div style={{ fontSize: translitSize, lineHeight: 1.3, marginTop: 18, color: C["--color-good"] }}>{card.translit}</div>
           ) : null}
-          <div style={{ fontSize: bodySize, lineHeight: 1.4, marginTop: 18, color: card.translit ? INK : INK_MUTED }}>
+          <div style={{ fontSize: bodySize, lineHeight: 1.4, marginTop: 18, color: card.translit ? C["--color-ink"] : C["--sky-ink-muted"] }}>
             {card.body}
           </div>
           {card.source ? (
-            <div style={{ fontSize: 20, lineHeight: 1.3, marginTop: 10, color: INK_SOFT }}>{card.source}</div>
+            <div style={{ fontSize: 20, lineHeight: 1.3, marginTop: 10, color: C["--sky-ink-soft"] }}>{card.source}</div>
           ) : null}
         </div>
-        <div style={{ display: "flex", justifyContent: "flex-end", fontSize: 22, color: INK_SOFT }}>
+        <div style={{ display: "flex", justifyContent: "flex-end", fontSize: 22, color: C["--sky-ink-soft"] }}>
           <div>dakwah-lens.id/belajar</div>
         </div>
       </div>
@@ -94,8 +103,9 @@ export async function cardResponse(card: CardText): Promise<ImageResponse> {
     {
       ...OG_SIZE,
       fonts: [
-        { name: "Inter", data: inter, weight: 400, style: "normal" },
-        { name: "Fraunces", data: fraunces, weight: 500, style: "normal" },
+        { name: "Nunito Sans", data: body, weight: 400, style: "normal" },
+        { name: "Marcellus", data: title, weight: 400, style: "normal" },
+        { name: "Digits", data: digits, weight: 400, style: "normal" },
       ],
       headers: { "cache-control": "public, max-age=86400" },
     },

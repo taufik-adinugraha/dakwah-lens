@@ -1,3 +1,4 @@
+import { BrandMark } from "./decor";
 import type { FlyerLayoutComponent } from "./types";
 
 /**
@@ -98,12 +99,7 @@ export const PosterQuestionA4: FlyerLayoutComponent = ({
 
         {/* Top meta strip — brand + date, edge-aligned. */}
         <header className="relative z-10 flex w-full items-center justify-between">
-          <span
-            className="text-[12px] font-bold uppercase tracking-[0.22em]"
-            style={{ color: "rgba(255,255,255,0.85)" }}
-          >
-            {brand}
-          </span>
+          <BrandMark logo={assets.logo} brand={brand} color={palette.accentDeep} size={58} />
           <span
             className="rounded-full bg-white/15 px-3 py-1 text-[10.5px] font-bold uppercase tracking-[0.18em] text-white backdrop-blur-sm"
             style={{ border: "1px solid rgba(255,255,255,0.25)" }}

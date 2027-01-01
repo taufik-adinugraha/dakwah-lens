@@ -193,9 +193,9 @@ function TapWordRound({
                   onClick={() => q.choose(asTarget(w))}
                   className={clsx(
                     "flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl border-2 px-4 py-1 transition-colors",
-                    state === "right" && "border-forest bg-forest text-paper",
+                    state === "right" && "border-good bg-good text-paper",
                     state === "wrong" && "border-case-nasb bg-paper-deep text-ink",
-                    state === "idle" && "border-border-ui bg-paper-deep text-ink hover:border-forest",
+                    state === "idle" && "tile text-ink hover:border-forest",
                   )}
                 >
                   <span lang="ar" className="quran ar-clear text-ar-md">

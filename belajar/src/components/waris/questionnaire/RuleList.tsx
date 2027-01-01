@@ -3,6 +3,9 @@
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { useTranslations } from "next-intl";
 
+import { openTanwin } from "@/lib/openTanwin";
+import { keepPauses } from "@/sky/arabic";
+
 import type { DalilView, RulePack, RuleView } from "./rulePack";
 
 /**
@@ -17,7 +20,7 @@ export function RuleList({ ids, pack, withDalil }: { ids: readonly string[]; pac
   return (
     <ul className="space-y-4">
       {rules.map((r) => (
-        <li key={r.id} className="rounded-2xl border border-hairline bg-white p-4 sm:p-5">
+        <li key={r.id} className="rounded-2xl white-card p-4 sm:p-5">
           <RuleItem rule={r} pack={pack} withDalil={withDalil} />
         </li>
       ))}
@@ -77,7 +80,7 @@ function DalilBlock({ d }: { d: DalilView }) {
     <figure className="rounded-xl bg-paper-deep p-4 break-inside-avoid">
       {d.heading ? (
         <p lang="ar" dir="rtl" className="arabic-inline text-ar-sm font-semibold text-ink">
-          {d.heading}
+          {openTanwin(d.heading)}
         </p>
       ) : null}
       {d.arabic ? (
@@ -86,7 +89,7 @@ function DalilBlock({ d }: { d: DalilView }) {
           dir="rtl"
           className={d.arabic.script === "quran" ? "quran text-ar-sm text-ink sm:text-ar-md" : "arabic-inline text-ar-sm text-ink"}
         >
-          {d.arabic.text}
+          {keepPauses(openTanwin(d.arabic.text))}
         </blockquote>
       ) : null}
       {d.meaning ? (

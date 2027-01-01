@@ -1,0 +1,217 @@
+{
+ "page": "room",
+ "path": "/m/2026-12-24-teknologi-ai",
+ "props": {
+  "room": "2026-12-24-teknologi-ai",
+  "theme": {
+   "slug": "teknologi-ai",
+   "name": "Teknologi & AI"
+  },
+  "question": "Kalau mesin membuat semuanya lebih murah, siapa yang sebenarnya sedang membayar selisih harganya?",
+  "article": "##### \"Murah untuk Siapa, Mahal bagi Siapa\"\n\nSeorang ekonom pekan ini menilai kecerdasan buatan boros energi dan memicu pemutusan hubungan kerja. Pada pekan yang sama, sebuah lembaga pelatihan di Bandung memperkuat SDM agar siap menghadapi era disrupsi, dan dalam sebuah festival film, pelajar mengangkat isu ketergantungan pada AI. Tiga kabar itu tidak berasal dari satu cerita. Dibaca berdampingan, ketiganya memancing pertanyaan tentang kata \"efisien\" yang jarang berdiri sendirian. Ada tagihan yang menyertainya, dan pertanyaannya adalah ke alamat mana tagihan itu dikirim. Tugas yang selesai dalam satu menit terasa gratis bagi orang yang menekan tombol. Gratis di satu ujung belum tentu gratis di ujung lainnya, dan biaya yang tidak terlihat tetaplah biaya. Empat cara pandang berikut mencoba menelusuri ke mana tagihan itu pergi, masing-masing dengan kekuatan dan celahnya sendiri, tanpa berpura-pura bahwa salah satunya sudah cukup.\n\nLensa pertama, dari ekonomi. Argumen yang akrab berbunyi begini: teknologi memang menghilangkan sebagian pekerjaan, lalu melahirkan pekerjaan lain, sehingga masyarakat secara keseluruhan menjadi lebih makmur. Implikasinya, kehilangan pekerjaan dibaca sebagai fase peralihan yang perlu dilewati. Celah lensa ini ada pada kata \"secara keseluruhan\". Orang yang kehilangan pekerjaan tidak hidup secara keseluruhan; ia hidup di satu rumah, dengan satu tagihan listrik. Jika keuntungan dan kerugian jatuh pada orang yang berbeda, apakah penjumlahan keduanya masih pantas disebut kemajuan?\n\nLensa kedua, dari ekologi. Layar tampak bersih karena mesin yang menghidupkannya berada di tempat lain. Bila penilaian sang ekonom tentang borosnya energi diikuti, setiap jawaban instan ikut memakai sesuatu yang dimiliki bersama. Implikasinya, kebiasaan digital tidak sepenuhnya urusan pribadi. Celahnya, lensa ini mudah berubah menjadi rasa bersalah perorangan, padahal pemakaian energi juga ditentukan oleh cara sebuah layanan dirancang. Sampai di mana tanggung jawab seorang pengguna, dan di mana tanggung jawab perancang dimulai?\n\nLensa ketiga, dari psikologi belajar. Isu yang diangkat para pelajar menyentuh hal yang lebih halus: apa yang terjadi pada kemampuan yang jarang dipakai? Kesulitan menyusun paragraf pertama barangkali bagian dari proses berpikir itu sendiri, dan orang yang selalu melewatinya bisa kehilangan latihan. Celahnya, kekhawatiran serupa bisa diarahkan kepada hampir semua alat bantu, dari kalkulator sampai mesin pencari. Bantuan tidak selalu melemahkan. Lalu bagaimana membedakan alat yang memperluas pikiran dari alat yang menggantikannya?\n\nLensa keempat, dari etika Islam. Konsep *amanah* dan *istikhlaf* menempatkan kemampuan sebagai titipan, sehingga pertanyaan \"bisa atau tidak\" selalu diikuti pertanyaan \"untuk apa dan bagi siapa\". QS. Al-Qasas: 77 memuat arah yang serupa: mencari akhirat melalui apa yang dianugerahkan, tidak melupakan bagian dunia, berbuat baik, dan tidak membuat kerusakan di bumi. Sementara itu QS. An-Nahl: 90 menyebut adil bersama *ihsan*; dalam bacaan etis, membagi beban secara adil dan kemudian memberi lebih dari itu. Celahnya, prinsip setinggi ini tidak otomatis menghasilkan kebijakan. Adil dalam urusan upah, energi, dan pendidikan tetap membutuhkan data, perdebatan, dan keahlian. Apakah etika cukup kuat memengaruhi keputusan yang selama ini diambil dengan lembar hitung?\n\nPada skala kampus, keempat lensa itu bisa turun menjadi percobaan kecil. Di kos, waktu yang dihemat oleh mesin dapat dicatat selama sepekan, lalu dibandingkan dengan cara waktu itu akhirnya dipakai. Di kelas, paragraf pertama sebuah tugas dapat ditulis tangan lebih dahulu, dan bagian yang dibantu mesin dicantumkan terbuka sesuai aturan dosen. Di laboratorium, pilihan alat dapat memasukkan pertanyaan tentang pemakaian daya di samping kecepatan. Di organisasi, panitia yang biasa meminta desain kepada mesin dapat menyisihkan satu pekerjaan untuk teman yang sedang mencari penghasilan. Di tempat magang, usulan otomatisasi dapat disertai satu paragraf tentang orang yang pekerjaannya berubah karenanya. Tidak satu pun dari langkah itu menyelesaikan persoalan besar. Nilainya ada pada kebiasaan melihat tagihan yang semula tersembunyi, dan kebiasaan semacam itu biasanya lebih awet daripada kemarahan sesaat.\n\nBarangkali tidak ada lensa yang menang. Ekonomi melihat jumlah dan bisa kehilangan wajah. Ekologi melihat sumber daya dan bisa kehilangan keadilan bagi perorangan. Psikologi melihat pikiran dan bisa mencurigai semua alat. Etika melihat arah dan bisa kekurangan rincian. Yang tersisa adalah kewaspadaan terhadap kata \"murah\", sebab setiap kali harga turun di satu tempat, masih terbuka pertanyaan di tempat mana harga itu sedang naik.",
+  "qa": [
+   {
+    "question": "Bukannya ini masalah sistem? Kenapa mahasiswa yang disuruh menghitung jejak pemakaian AI?",
+    "answer": "Keberatan itu banyak benarnya. Rancangan layanan, kebijakan perusahaan, dan aturan ketenagakerjaan jauh lebih menentukan daripada kebiasaan seorang mahasiswa. Percobaan kecil di kampus memang tidak menggantikan perubahan sistem. Fungsinya lain: melatih mata untuk melihat biaya yang tersembunyi. Lulusan yang terbiasa bertanya \"siapa yang menanggung\" akan membawa pertanyaan itu ketika kelak ikut merancang sistem. Tanpa kebiasaan itu, sistem baru cenderung mengulang kebutaan yang lama."
+   },
+   {
+    "question": "Teknologi dari dulu juga menghilangkan pekerjaan. Apa bedanya sekarang?",
+    "answer": "Bisa jadi memang tidak berbeda, dan pandangan seorang ekonom belum tentu disepakati ekonom lain. Tetapi seandainya polanya sama, pelajaran lamanya juga tetap berlaku: peralihan cenderung lebih ringan bagi mereka yang punya tabungan, jaringan, dan waktu belajar. Persoalan etisnya tidak bergantung pada kebaruan mesin. Ia bergantung pada seberapa serius masyarakat menemani orang yang berada di sisi yang kalah selama peralihan berlangsung."
+   },
+   {
+    "question": "Kenapa Islam harus dibawa ke soal algoritma dan listrik?",
+    "answer": "Agama memang tidak menyediakan rumus daya mesin, dan memaksakannya ke sana justru merendahkan keduanya. Yang disumbangkan etika Islam adalah pertanyaan tentang tujuan dan titipan: kemampuan ini dipakai untuk siapa, dan siapa yang dirugikan. Pertanyaan semacam itu juga diajukan oleh tradisi etika lain, sehingga percakapannya bisa dilakukan bersama. Nilai tambahnya, bagi seorang Muslim, pertanyaan itu tidak berhenti ketika tidak ada lembaga yang mengawasi."
+   },
+   {
+    "question": "Kalau semua orang pakai AI dan aku tidak, bukannya aku yang kalah?",
+    "answer": "Kekhawatiran itu masuk akal, apalagi di lingkungan yang menilai dari kecepatan. Menolak semua alat juga bukan satu-satunya pilihan yang tersedia. Perbedaannya terletak pada bagian yang diserahkan. Menyerahkan pekerjaan mengetik berbeda dari menyerahkan pekerjaan memahami. Orang yang memahami bidangnya dapat memeriksa hasil mesin, sedangkan orang yang tidak memahaminya hanya dapat berharap hasil itu benar. Dalam jangka panjang, kemampuan memeriksa itulah yang sulit digantikan."
+   },
+   {
+    "question": "Bukankah semua ini cuma moralisme yang dibungkus istilah akademis?",
+    "answer": "Risiko itu nyata, terutama bila berujung pada menyalahkan orang yang sekadar ingin tugasnya selesai. Moralisme biasanya sudah tahu siapa yang salah sebelum percakapan dimulai. Pertanyaan tentang biaya tersembunyi bekerja sebaliknya, karena jawabannya bisa mengejutkan penanyanya sendiri. Bisa saja hasil pencatatan sepekan menunjukkan bahwa mesin benar-benar memberi waktu untuk belajar lebih dalam. Bila begitu, temuan itu layak diakui dengan jujur."
+   }
+  ],
+  "opening": "Seorang ekonom pekan ini menilai kecerdasan buatan boros energi dan memicu pemutusan hubungan kerja. Pada pekan yang sama, sebuah lembaga pelatihan di Bandung memperkuat SDM agar siap menghadapi era disrupsi, dan dalam sebuah festival film, pelajar…",
+  "date": "24 Desember 2026",
+  "url": "https://dakwah-lens.id/id/m/2026-12-24-teknologi-ai",
+  "pdf": "/api/m/2026-12-24-teknologi-ai/pdf?lang=id",
+  "qr": [
+   33,
+   "3fd324c7f82576aa0dd719cd76e92af0bb7447f55d8282a8a0ff55555fc01c00201461f752548c29da58d8ffe838f028e77437bfd723bccaed93813946466f1aeebe87489106ecce255a5db1a8a8b653314d3776dea523714845a8ff23aa1d454108269d73661fe00f61889ff7b3f5720866e637745bdff1ba50a95f5d4676eee095669e9fdf5127d"
+  ],
+  "discussion": {
+   "token": "contoh",
+   "muted": true,
+   "moderator": false,
+   "more": false,
+   "items": [
+    {
+     "id": "c0",
+     "displayName": "Contoh Adi",
+     "body": "Contoh komentar yang setuju, lalu menambah satu cerita dari kampusnya.",
+     "createdAt": "2026-12-28T08:00:00.000Z",
+     "pinned": true,
+     "editedAt": null,
+     "replyCount": 2,
+     "replies": [
+      {
+       "id": "r1",
+       "displayName": "Dakwah-Lens",
+       "body": "Contoh balasan dari admin.",
+       "createdAt": "2026-12-28T09:00:00.000Z"
+      },
+      {
+       "id": "r2",
+       "displayName": "Contoh Rani",
+       "body": "Contoh balasan dari pembaca lain.",
+       "createdAt": "2026-12-28T09:30:00.000Z"
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "displayName": "Contoh Rani",
+     "body": "Contoh komentar yang ragu. Dia bertanya balik, dan pertanyaannya lebih panjang sehingga kita bisa melihat bagaimana tulisan dua atau tiga baris jatuh di layar yang sempit.",
+     "createdAt": "2026-12-28T03:00:00.000Z",
+     "pinned": false,
+     "editedAt": null,
+     "replyCount": 0,
+     "replies": []
+    }
+   ]
+  },
+  "others": [
+   {
+    "room": "2026-12-24-sosial-keluarga",
+    "question": "Kalau hukuman dijatuhkan kepada satu orang, kenapa anaknya yang ikut berhenti sekolah?",
+    "theme": {
+     "slug": "sosial-keluarga",
+     "name": "Sosial & Keluarga"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-toleransi-lintas-iman",
+    "question": "Kalau toleransi cuma berarti tidak saling ganggu, apa bedanya dengan tidak saling peduli?",
+    "theme": {
+     "slug": "toleransi-lintas-iman",
+     "name": "Toleransi & Lintas-Iman"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-pendidikan-sdm",
+    "question": "Kalau kebijakan pendidikan dibuat untuk pelajar, kapan suara pelajar mulai ikut membentuk isinya?",
+    "theme": {
+     "slug": "pendidikan-sdm",
+     "name": "Pendidikan & SDM"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-pemerintahan-kebijakan",
+    "question": "Kalau jabatan bisa membuat orang berhenti mendengar, siapa yang tugasnya mengingatkan dia?",
+    "theme": {
+     "slug": "pemerintahan-kebijakan",
+     "name": "Pemerintahan & Kebijakan"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-pekerja-pertanian-rakyat",
+    "question": "Kalau uji kelayakan kendaraan melindungi penumpang, siapa yang menemani sopir yang kendaraannya sudah terlalu tua?",
+    "theme": {
+     "slug": "pekerja-pertanian-rakyat",
+     "name": "Pekerja & Pertanian Rakyat"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-patologi-sosial-digital",
+    "question": "Kalau semua orang disuruh cek fakta sendiri, siapa yang sebenarnya membayar harga sebuah kebohongan?",
+    "theme": {
+     "slug": "patologi-sosial-digital",
+     "name": "Patologi Sosial Digital"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-lingkungan-bencana",
+    "question": "Kalau musibah terjadi dengan izin Allah, apakah menyiapkan tas darurat berarti kurang percaya kepada-Nya?",
+    "theme": {
+     "slug": "lingkungan-bencana",
+     "name": "Lingkungan & Bencana"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-konflik-geopolitik",
+    "question": "Kalau keadilan memang untuk semua, siapa yang berani menagih hak orang lemah kepada yang kuat?",
+    "theme": {
+     "slug": "konflik-geopolitik",
+     "name": "Konflik & Geopolitik"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-kesehatan-kehidupan",
+    "question": "Dalam urusan kesehatan, kapan kita butuh angka, dan kapan kita butuh mendengar cerita satu orang?",
+    "theme": {
+     "slug": "kesehatan-kehidupan",
+     "name": "Kesehatan & Kehidupan"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-inspirasi-kisah-pribadi",
+    "question": "Kalau setiap kisah sukses punya awal dan akhir, ke mana perginya bagian tengahnya?",
+    "theme": {
+     "slug": "inspirasi-kisah-pribadi",
+     "name": "Inspirasi & Kisah Pribadi"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-hukum-keadilan",
+    "question": "Kalau semua dokumen sudah lengkap, kenapa uang masih bisa salah alamat?",
+    "theme": {
+     "slug": "hukum-keadilan",
+     "name": "Hukum & Keadilan"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-ekonomi-bisnis",
+    "question": "Kalau hemat pangkal kaya, kenapa ada orang yang sudah sangat hemat tetap hidup sempit?",
+    "theme": {
+     "slug": "ekonomi-bisnis",
+     "name": "Ekonomi & Bisnis"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   },
+   {
+    "room": "2026-12-24-aqidah-ibadah",
+    "question": "Kalau masjid disebut pusat peradaban, siapa yang belum merasa disambut di pintunya?",
+    "theme": {
+     "slug": "aqidah-ibadah",
+     "name": "Aqidah & Ibadah"
+    },
+    "date": "24 Desember",
+    "comments": 0
+   }
+  ],
+  "older": true
+ }
+}

@@ -37,10 +37,9 @@ describe("main-site links (lib/mainSite.ts)", () => {
       const m = ns(locale, "MainSite");
       for (const id of Object.keys(BRIDGES)) expect(m[`${id}_label`], `${locale} MainSite.${id}_label`).toBeTruthy();
       expect(m.materials_heading).toBeTruthy();
-      expect(ns(locale, "Footer").part_of).toBeTruthy();
+      expect(ns(locale, "Front").bridge).toBeTruthy();
     }
-    expect(ns("id", "Footer").part_of).toBe("Bagian dari Dakwah-Lens");
-    expect(ns("en", "Footer").part_of).toBe("Part of Dakwah-Lens");
+    expect(ns("id", "Front").bridge).toBe("Khutbah, kultum, dan Pustaka Kitab");
     expect(ns("id", "MainSite").surah_end_label).toBe("Baca Tafsir Pekan Ini di Dakwah-Lens");
     // The footer's AI label is untouched.
     expect(ns("id", "Footer").disclaimer).toMatch(/^Dibantu AI, bukan fatwa otoritatif\./);
@@ -115,11 +114,11 @@ describe("sharing (lib/share.ts)", () => {
 
 describe("brand in the header and footer", () => {
   it("marks what CI checks and screenshots", () => {
-    const layout = read("src/app/[locale]/layout.tsx");
-    expect(layout).toContain('data-brand=""');
-    expect(layout).toContain('src="/belajar/dakwah-lens-logo-short-removebg.png"');
-    expect(layout).toContain('alt="Dakwah-Lens"');
-    expect(layout).toContain('data-main-site="footer"');
+    const header = read("src/components/frame/SiteHeader.tsx");
+    // The emblem alone, without the name beside it (owner 2027-01-01), leads to the site's home page, not to the hub (owner 2026-12-29).
+    expect(header).toMatch(/<SkyLink className="nama" href="\/" data-brand="">\s*<img src="\/belajar\/langit\/emblem-kecil\.webp"[^>]*alt="Dakwah-Lens" \/>\s*<\/SkyLink>/);
+    expect(existsSync(join(BELAJAR, "public/langit/emblem-kecil.webp"))).toBe(true);
+    expect(read("src/components/frame/PageEnd.tsx")).toContain('data-main-site="footer"');
     expect(read("src/components/autoplay/SurahEndCard.tsx")).toContain('<MainSiteBridge id="surah_end"');
     expect(read("src/components/MainSiteBridge.tsx")).toContain("data-main-site={id}");
     const share = read("src/components/ShareButton.tsx");

@@ -2,6 +2,7 @@ import "server-only";
 import { NextResponse } from "next/server";
 
 import { getBrowser } from "@/lib/flyer/render/browser";
+import { TEXT_SHEET } from "@/lib/pdf-page";
 import {
   DELIVERABLE_HEADING_PATTERNS,
   getBriefingBySlug,
@@ -69,19 +70,7 @@ export async function GET(
       waitUntil: "networkidle0",
       timeout: 25_000,
     });
-    pdf = Buffer.from(
-      await page.pdf({
-        format: "A4",
-        printBackground: true,
-        preferCSSPageSize: false,
-        margin: {
-          top: "12mm",
-          right: "12mm",
-          bottom: "14mm",
-          left: "12mm",
-        },
-      }),
-    );
+    pdf = Buffer.from(await page.pdf(TEXT_SHEET));
   } finally {
     await page.close();
   }

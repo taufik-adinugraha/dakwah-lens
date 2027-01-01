@@ -199,7 +199,7 @@ export function continueToAyah(router: ReturnType<typeof useRouter>, slug: strin
  *   does not sound within EXAMPLE_LOAD_LIMIT_MS, is reported as recite_error
  *   and the machine moves on; "Memuat suara narator…" shows meanwhile. The
  *   next word's or example's recording along the lesson's path (this step's,
- *   else the next step's: a word's step opens with its word) is fetched ahead
+ *   else the next step's: a word's meaning opens with its word) is fetched ahead
  *   on the example player (warm.ts exampleToWarm: only while the lesson runs,
  *   never with Save-Data); the narration look-ahead lists lines only.
  * - Remembers the step per ayah; hands off to the next ayah; Media Session
@@ -278,6 +278,8 @@ export function useAutoplay(seq: AutoplaySequence, source: RecitationSource, tit
   /** When the learner last started a recording of their own, and its
    *  element (to know whether it is still playing). */
   const foreignAtRef = useRef(0);
+  /** When "Berikutnya ›" was last pressed. */
+  const forwardAtRef = useRef(-500);
   const foreignRef = useRef<HTMLAudioElement | null>(null);
 
   const player = useSegmentPlayer(source, {
@@ -911,8 +913,13 @@ export function useAutoplay(seq: AutoplaySequence, source: RecitationSource, tit
     },
     /** "Berikutnya ›", which is "Lewati latihan" on an open exercise and "Lanjut" once its question
      *  is settled. `jump`: on a step with frames it moves by frame, also while "Tunggu saya" holds
-     *  a caption (where Lanjut, above, moves by caption). */
+     *  a caption (where Lanjut, above, moves by caption). The second press of a double press never
+     *  skips the exercise that the first one opened (pak_hasan, 2026-12-30). */
     forward() {
+      const now = performance.now();
+      const double = now - forwardAtRef.current < 500;
+      if (double && view.showSkip && !view.questionNext) return;
+      forwardAtRef.current = now;
       tapped();
       dispatch(view.questionNext ? { type: "exercise_next" } : view.showSkip ? { type: "skip" } : { type: "next", jump: true });
     },

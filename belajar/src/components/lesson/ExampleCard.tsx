@@ -57,7 +57,7 @@ export function ExampleCard({
       data-example={id}
       data-example-state={state}
       data-clip={example.key}
-      className="mx-auto flex max-w-xl flex-wrap-reverse items-center gap-x-4 gap-y-1 rounded-2xl border-[1.5px] border-forest bg-forest-tint px-4 py-2 sm:flex-col sm:flex-nowrap sm:py-3 sm:text-center"
+      className="mx-auto flex max-w-xl flex-wrap-reverse items-center gap-x-4 gap-y-1 rounded-2xl bg-forest-tint px-4 py-2 sm:flex-col sm:flex-nowrap sm:py-3 sm:text-center"
     >
       <div className="flex-[1_1_min-content] sm:contents">
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-semibold text-forest sm:order-1 sm:justify-center">
@@ -79,7 +79,8 @@ export function ExampleCard({
           // "akhirnya kasrah (كَسْرَة) · bunyi i": the term never leaves its Arabic nor the dot after
           // it, so a narrow column (Sangat besar on a phone) breaks only before "akhirnya"'s term
           // or before the sound — never a line that starts with "·" (line breaks, 2026-10-10).
-          <p data-example-ending={example.ending ?? undefined} className="text-base text-pretty text-ink sm:order-5">
+          // Plain wrapping: with "pretty" an older Chromium (131) keeps the term on a line it is too wide for.
+          <p data-example-ending={example.ending ?? undefined} className="text-base text-wrap text-ink sm:order-5">
             {t("example_ending")}{" "}
             <span className="whitespace-nowrap">
               <MixedText text={mark.display} />

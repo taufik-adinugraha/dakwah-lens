@@ -1,0 +1,362 @@
+/* Masuk: a gate of light at the foot of the sky; its leaves stand open and the form is inside the light. The quiet scenes
+   (a lost password, a new link) are styles/sepi.css. */
+@keyframes login-kiri {
+  from {
+    transform: perspective(900px) rotateY(86deg);
+  }
+}
+@keyframes login-kanan {
+  from {
+    transform: perspective(900px) rotateY(-86deg);
+  }
+}
+:where([data-halaman="login"]) {
+  /* As long as the gate, which reaches down past the ground of the first screen (script.js). */
+  #awal.ambang {
+    height: auto;
+    min-height: max(100svh, 800px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 80px);
+    padding: clamp(82px, 11svh, 112px) min(var(--m), 66px) 0;
+    align-items: end;
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+  .ambang #judul {
+    font-size: clamp(32px, 4vw, 58px);
+    line-height: 1.18;
+    text-shadow: var(--teduh);
+  }
+  .ambang + .jeda {
+    height: 20svh;
+  }
+  .kiri-m {
+    align-self: center;
+    padding-bottom: 20svh;
+  }
+  .satu-guna svg {
+    display: block;
+    width: min(470px, 100%);
+    height: auto;
+    margin-top: 22px;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .satu-guna path {
+    stroke: #e2efff;
+    stroke-width: 3.2;
+    filter: drop-shadow(0 0 6px rgb(150 205 255/0.95));
+  }
+  .satu-guna .pita-l,
+  .satu-guna .pita-k {
+    stroke: var(--h);
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--h) 55%, transparent));
+  }
+  .satu-guna .pita-k {
+    fill: rgb(255 210 87/0.35);
+  }
+  .satu-guna p {
+    margin-top: 22px;
+    max-width: 23em;
+    font: var(--wj) clamp(21px, 1.9vw, 27px)/1.4 var(--judul);
+    text-shadow: var(--teduh);
+    text-wrap: pretty;
+  }
+  .gratis {
+    margin-top: 16px;
+    font-size: 18px;
+    text-shadow: var(--teduh);
+  }
+  .gerbang {
+    position: relative;
+    justify-self: center;
+    width: min(430px, 100%);
+  }
+  .gerbang::before {
+    content: "";
+    position: absolute;
+    inset: -24% -46% -6%;
+    background: radial-gradient(closest-side, rgb(255 226 150/0.62), rgb(255 200 104/0.2) 52%, transparent);
+    pointer-events: none;
+    opacity: calc(0.8 + 0.2 * var(--isi, 0));
+    scale: calc(1 + 0.22 * var(--isi, 0));
+    transition:
+      scale 1s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 1s;
+  }
+  .kusen {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    pointer-events: none;
+    stroke-linejoin: round;
+  }
+  .kusen path {
+    stroke: #f3dca5;
+    stroke-width: 15;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 14px rgb(255 214 120/0.8));
+  }
+  .kusen .dalam-k {
+    stroke: #9a6423;
+    stroke-width: 2;
+    filter: none;
+  }
+  .daun {
+    position: absolute;
+    top: 19%;
+    bottom: 0;
+    width: 27%;
+    height: 81%;
+    pointer-events: none;
+  }
+  .daun.kiri {
+    right: calc(100% - 4px);
+    transform-origin: 100% 50%;
+    transform: perspective(900px) rotateY(24deg);
+    animation: login-kiri 1.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .daun.kanan {
+    left: calc(100% - 4px);
+    transform-origin: 0 50%;
+    transform: perspective(900px) rotateY(-24deg);
+    animation: login-kanan 1.5s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .kayu {
+    fill: #7a4719;
+    stroke: #d9a55a;
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+  }
+  .ukir path {
+    fill: none;
+    stroke: var(--h2);
+    stroke-width: 1.5;
+    opacity: 0.85;
+  }
+  .pintu {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 610px;
+    padding: clamp(112px, 16%, 150px) 15% 40px;
+    color: #2b1708;
+    text-align: center;
+  }
+  &[data-lapang][data-ruang] .pintu h2 {
+    font-size: 34px;
+    color: #5a2f05;
+  }
+  .google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 50px;
+    margin-top: 20px;
+    border: 1px solid #747775;
+    border-radius: 4px;
+    background: #fff;
+    color: #1f1f1f;
+    font:
+      500 16px/1.25 Roboto,
+      Arial,
+      sans-serif;
+    letter-spacing: 0.25px;
+    cursor: pointer;
+  }
+  .google:hover {
+    background: #f7f9fc;
+    box-shadow:
+      0 1px 2px rgb(60 64 67/0.3),
+      0 1px 3px 1px rgb(60 64 67/0.15);
+  }
+  .google svg {
+    width: 20px;
+    height: 20px;
+  }
+  .atau {
+    margin-top: 16px;
+    font-size: 16px;
+    color: #66451c;
+  }
+  .isian {
+    position: relative;
+    margin-top: 4px;
+    text-align: left;
+    border-bottom: 1.5px solid rgb(122 72 16/0.6);
+  }
+  .isian label {
+    display: block;
+    font-size: 16px;
+    color: #66400f;
+    padding-top: 8px;
+  }
+  .isian small {
+    font-size: 14.5px;
+  }
+  .isian input {
+    width: 100%;
+    height: 44px;
+    border: 0;
+    background: none;
+    outline: none;
+    color: #1f1206;
+    font-size: 19px;
+    padding: 0 4px;
+    -webkit-appearance: none;
+    appearance: none;
+    border-radius: 0;
+  }
+  .isian:focus-within {
+    border-color: #0d3f95;
+    box-shadow: 0 1.5px 0 #0d3f95;
+  }
+  .pintu .salah {
+    min-height: 24px;
+    margin-top: 8px;
+    color: #9b1c10;
+    font-weight: 700;
+    font-size: 15.5px;
+    text-align: left;
+  }
+  .pintu .tombol {
+    margin-top: 4px;
+    width: 100%;
+  }
+  /* What a form says besides its fields: why one is here, the conditions of an account, the other ways in. */
+  .pengantar {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+  .pintu form {
+    display: flex;
+    flex-direction: column;
+  }
+  .salah button {
+    min-height: 32px;
+    color: #0d3f95;
+    font: inherit;
+    text-align: left;
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+  .setuju {
+    margin-top: 12px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    color: #4a2a08;
+    text-wrap: balance;
+  }
+  .setuju a {
+    color: inherit;
+    text-decoration: underline 1px;
+    text-underline-offset: 0.2em;
+  }
+  .ganti {
+    margin-top: 8px;
+    color: #4a2a08;
+    font-size: 16px;
+  }
+  .dua-lupa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  :is(.ganti, .dua-lupa) a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #4a2a08;
+    font-size: 16px;
+    font-weight: var(--wk);
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.25em;
+  }
+  .pintu :is(a, .google, .salah button):focus-visible {
+    outline: 2.5px solid #0d3f95;
+    outline-offset: 2px;
+  }
+  /* From the link in the verification mail: the open envelope takes the place of the drawing. */
+  .sudah {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .pintu > .salah {
+    margin: 10px 0 14px;
+    text-align: center;
+    text-wrap: balance;
+  }
+  @media (max-width: 999px) {
+    #awal.ambang {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+    /* Google sent the reader back: the gate with the reason stands on the first screen, and not what an account is for */
+    .ditolak .kiri-m {
+      display: none;
+    }
+    .ambang + .jeda {
+      height: 6svh;
+    }
+    .kiri-m {
+      padding-bottom: 0;
+      text-align: center;
+    }
+    .satu-guna svg {
+      margin-inline: auto;
+      width: min(330px, 86%);
+    }
+    .satu-guna p {
+      margin-inline: auto;
+    }
+    .sudah {
+      align-items: center;
+    }
+  }
+  @media (max-width: 759px) {
+    /* a strip of the evening between the gate and the mosque of the foot */
+    .ambang + .jeda {
+      height: 22svh;
+    }
+    .gerbang {
+      width: min(330px, 82vw);
+    }
+    .daun {
+      width: 15%;
+    }
+    .pintu {
+      padding-inline: 13%;
+      min-height: 590px;
+    }
+    .satu-guna p {
+      font-size: 21px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .daun {
+      animation: none !important;
+    }
+  }
+  @media (max-width: 389px) {
+    .google {
+      font-size: 14px;
+      gap: 9px;
+      letter-spacing: 0.1px;
+      white-space: nowrap;
+      padding: 0 8px;
+    }
+  }
+}

@@ -409,7 +409,7 @@ describe("every page of the app is classified (a new page would be indexable by 
   // listed in the sitemap (lib/sitemap-paths.ts candidates), or kept out (a tag of its own, or the
   // proxy's header: lib/indexing.ts noindexReason). The route list is written out, never derived.
   const LISTED = [
-    "[locale]/page.tsx",
+    "(front)/[locale]/page.tsx",
     "[locale]/quran/page.tsx",
     "[locale]/quran/[surah]/page.tsx",
     "[locale]/quran/[surah]/[ayah]/page.tsx",

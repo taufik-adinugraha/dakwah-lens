@@ -18,9 +18,12 @@ const BELAJAR = fileURLToPath(new URL("../../../", import.meta.url));
 const read = (rel: string) => readFileSync(join(BELAJAR, rel), "utf8");
 
 const css = read("src/app/globals.css");
+// The words are read on a white card (globals.css `white-card`, whose colours are `on-white`), so its values are the ones that count; the
+// same pair on the sky is measured in src/lib/light.test.ts.
+const card = /@utility on-white \{([\s\S]*?)\n\}/.exec(css)?.[1] ?? "";
 const token = (name: string) => {
-  const hex = new RegExp(`--color-${name}:\\s*(#[0-9a-fA-F]{6});`).exec(css)?.[1];
-  if (!hex) throw new Error(`--color-${name} is not a six-digit hex in globals.css`);
+  const hex = new RegExp(`--color-${name}:\\s*(#[0-9a-fA-F]{6});`).exec(card)?.[1];
+  if (!hex) throw new Error(`--color-${name} is not a six-digit hex on the white card`);
   return hex;
 };
 
@@ -44,14 +47,14 @@ describe("word-mark: the marked word can be told from the text beside it", () =>
     expect(contrast(mark, tint)).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("keeps its distance from the ink: more than the forest green did, and 3:1 (1.4.1)", () => {
-    const forest = contrast(token("forest"), token("ink"));
-    expect(forest).toBeLessThan(2.2); // the figure behind the complaint
+  it("keeps its distance from the ink: more than the green did, and 3:1 (1.4.1)", () => {
+    const green = contrast(token("good"), token("ink"));
+    expect(green).toBeLessThan(2.2); // the figure behind the complaint
     expect(contrast(mark, token("ink"))).toBeGreaterThanOrEqual(3);
   });
 
   it("is not a colour the module already gives a meaning", () => {
-    for (const taken of ["forest", "ok-bg", "notice", "notice-bg"]) {
+    for (const taken of ["good", "ok-bg", "notice", "notice-bg"]) {
       expect(mark.toLowerCase()).not.toBe(token(taken).toLowerCase());
       expect(tint.toLowerCase()).not.toBe(token(taken).toLowerCase());
     }

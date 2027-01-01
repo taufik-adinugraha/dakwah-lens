@@ -361,11 +361,32 @@ describe("what the mushaf line marks, and the word card", () => {
 
   it("a step shown paused (browsing with ‹ / ›) is about what its first line is about", () => {
     const st = at("intro");
-    const paused = run(seq, st, { type: "pause" }, { type: "next" }, { type: "next" }, { type: "next" });
-    expect(paused.phase).toBe("paused");
-    expect(seq.steps[paused.idx].id).toBe("w1");
-    expect(paused.caption).toBe("step");
-    expect(stageMarks(seq, paused)).toEqual({ marked: [1], focus: 1 });
+    // The first word with its meaning, the second's, and the line that goes back to the first word.
+    let paused = run(seq, st, { type: "pause" }, { type: "next" });
+    for (const [id, word] of [["w1:recite", 1], ["w2:recite", 2], ["w3:recite", 3], ["w4:recite", 4], ["words_again", 1], ["w1", 1]] as const) {
+      paused = run(seq, paused, { type: "next" });
+      expect([paused.phase, seq.steps[paused.idx].id, paused.caption]).toEqual(["paused", id, "step"]);
+      expect(stageMarks(seq, paused), id).toEqual({ marked: [word], focus: word });
+    }
+  });
+
+  it("a word is marked and on its card while it is heard, and while its meaning is said; the line back to the first word marks that word (owner 2026-12-30)", () => {
+    const seen: [string, string, number[], number | null][] = [];
+    let s = at("w1:recite");
+    for (let k = 0; k < 60 && seq.steps[s.idx].id !== "w1"; k++) {
+      const m = stageMarks(seq, s);
+      const kind = s.activity?.kind;
+      if (kind === "recite" || kind === "narrate" || kind === "read") seen.push([seq.steps[s.idx].id, kind === "recite" ? "word" : "line", m.marked, m.focus]);
+      s = run(seq, s, seq.steps[s.idx].kind === "exercise" ? { type: "skip" } : endOf(s));
+    }
+    const words = surah.ayat[0].words.length;
+    expect(seen).toEqual([
+      ...Array.from({ length: words }, (_, i) => i + 1).flatMap((n) => [
+        [`w${n}:recite`, "word", [n], n],
+        [`w${n}:recite`, "line", [n], n],
+      ]),
+      ["words_again", "line", [1], 1],
+    ]);
   });
 
   it("marks nothing during an exercise or a shared line, and keeps the explained word's card", () => {

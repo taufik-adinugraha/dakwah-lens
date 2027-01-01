@@ -281,7 +281,7 @@ const end = (a: Activity): AutoplayEvent =>
   a.kind === "narrate" ? { type: "narration_end", token: a.token } : a.kind === "recite" ? { type: "recite_end", token: a.token } : { type: "timer", token: a.token };
 
 describe("the autoplay sequence with compositions", () => {
-  it("after the imam's ayah, per word: recite, explain, compose — the primer is lesson zero's", () => {
+  it("after the imam's ayah: every word with its meaning, then per word explain and compose — the primer is lesson zero's", () => {
     const seq = seq1(manifest);
     // The harakat primer stood right after the imam's ayah until 2026-10-13; lesson zero plays
     // it now, right after its own opening line, and no ayah's lesson does.
@@ -296,19 +296,20 @@ describe("the autoplay sequence with compositions", () => {
     const own = { ...raw, primer: { ...raw.primer!, lesson: undefined } };
     expect(composeInputFor(own, ayah1)?.primer?.frames).toBe(raw.primer!.frames.length);
     expect(composeInputFor(own, zeroAyah(1))).toBeNull();
-    expect(seq.steps.slice(0, 14).map((s) => s.id)).toEqual([
+    expect(seq.steps.slice(0, 15).map((s) => s.id)).toEqual([
       "intro",
       "recite",
       "w1:recite",
+      "w2:recite",
+      "w3:recite",
+      "w4:recite",
+      "words_again",
       "w1",
       "w1:compose",
-      "w2:recite",
       "w2",
       "w2:compose",
-      "w3:recite",
       "w3",
       "w3:compose",
-      "w4:recite",
       "w4",
       "w4:compose",
     ]);
@@ -316,7 +317,7 @@ describe("the autoplay sequence with compositions", () => {
     expect(c.kind).toBe("compose");
     // No recitation of its own (operator 2026-10-13, plan L24: "when transation from word X to
     // X+1, i think we dont need to recite the X, just directly to X+1"; until then the step ended
-    // with the imam reciting word 1 again): the word is recited by its opening step alone, and
+    // with the imam reciting word 1 again): the word is recited by the step of its meaning alone, and
     // the step's own caption is its first line's, no longer "Kata ke-1: bismi. Dengarkan imam …".
     // Only the ayah's LAST word is recited once more, by its composition (its last frame is the
     // stop frame, "imam berhenti di sini": no next word follows it).
@@ -350,8 +351,8 @@ describe("the autoplay sequence with compositions", () => {
 
   // Until 2026-10-13 the step went on, after its lines, to the imam reciting the joined word over
   // the last frame (a "recited" look: the tile filled). Plan L24 took that recitation away: the
-  // last line is said over the last frame, the joined word, and the next thing heard is the imam
-  // saying the NEXT word.
+  // last line is said over the last frame, the joined word, and the lesson goes on with the next
+  // word's line (the next word itself was heard with its meaning, owner 2026-12-30).
   it("the stage shows each line's frame; the last line is said over the joined word, and the imam does not recite it again", () => {
     for (const pace of ["biasa", "pelan", "tunggu"] as const) {
       const seq = seq1(manifest);
@@ -382,8 +383,8 @@ describe("the autoplay sequence with compositions", () => {
       // Nothing but the narrator and his pauses: no recitation inside the step (this sequence
       // has no example beats; with them, the bentuk dasar's clip is the only one — examples.test.ts).
       expect([...new Set(played)].sort(), pace).toEqual(["narrate", "wait"]);
-      // … and straight on to word 2, said by the imam.
-      expect([seq.steps[s.idx].id, s.activity?.kind === "recite" && s.activity.target === "word" ? s.activity.word : null], pace).toEqual(["w2:recite", 2]);
+      // … and straight on to word 2.
+      expect([seq.steps[s.idx].id, s.activity?.kind === "narrate" ? s.activity.line : null], pace).toEqual(["w2", "al-fatihah:1:w2"]);
     }
   });
 

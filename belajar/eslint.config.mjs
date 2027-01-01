@@ -95,6 +95,17 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   ...warisGuard,
+  // The front page and its sky: their pictures are ready-made small webp files that engine and css place, so
+  // next/image has nothing to add.
+  { files: ["src/sky/**", "src/components/front/**"], rules: { "@next/next/no-img-element": "off" } },
+  // Copied from the main site (scripts/sky-sync.mjs), whose eslint.config.mjs has the same exception.
+  {
+    files: ["src/sky/**/*.js"],
+    rules: {
+      "@typescript-eslint/no-unused-expressions": "off",
+      "@typescript-eslint/no-unused-vars": ["warn", { args: "none", caughtErrors: "none" }],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

@@ -1,0 +1,526 @@
+{
+ "page": "briefings",
+ "path": "/briefings",
+ "props": {
+  "published": "Kamis, 24 Desember 2026",
+  "thisWeek": true,
+  "listedDays": 10,
+  "themes": [
+   {
+    "slug": "sosial-keluarga",
+    "name": "Keluarga",
+    "group": "Sosial & Keluarga",
+    "href": "/briefings/2026-12-24-sosial-keluarga",
+    "posts": 175,
+    "tone": [
+     25.7,
+     35.4,
+     38.9
+    ],
+    "threads": "Rumah yang memikul beban, dan tangan-tangan yang ikut meringankan, dari pasangan sendiri, kerabat, tetangga, sampai lembaga.",
+    "pieces": [
+     {
+      "part": "khutbah",
+      "href": "/d/2026-12-24-sosial-keluarga/khutbah",
+      "title": "Rumah yang Berat, Dipikul Bersama",
+      "opening": "Dengan ayat ini di dalam hati, marilah kita menengok beberapa kabar yang sampai kepada kita pekan ini. Kabar-kabar ini terjadi di tempat yang berbeda dan tidak saling menyebabkan. Kita tidak sedang merangkainya menjadi satu cerita."
+     },
+     {
+      "part": "kultum",
+      "href": "/d/2026-12-24-sosial-keluarga/kultum",
+      "title": "Jangan Menebak Isi Rumah Orang",
+      "opening": "Pekan ini beberapa kabar tentang keluarga sampai kepada kita, dan beberapa di antaranya punya kesamaan yang menarik: judulnya menyisakan hal yang tidak disebutkan, entah sebabnya, entah peristiwanya."
+     },
+     {
+      "part": "kajian",
+      "href": "/d/2026-12-24-sosial-keluarga/kajian",
+      "title": "Mendampingi Anak, Menyapa Rumah Sebelah",
+      "opening": "Sebelum mulai, kita angkat tangan dulu, ya. Siapa yang tahu nama guru kelas anaknya? Alhamdulillah. Siapa yang tahu nama game yang dimainkan anaknya semalam? Mungkin ada yang mulai menunduk."
+     },
+     {
+      "part": "kisah",
+      "href": "/d/2026-12-24-sosial-keluarga/kisah",
+      "title": "Satu Anak untukku, Satu untukmu",
+      "opening": "Quraisy sedang ditimpa kesulitan yang berat. Ibnu Hisyam membawakan kisah ini dalam Sirah-nya, dari Ibnu Ishaq, dari Abdullah bin Abi Najih, dari Mujahid bin Jabr."
+     },
+     {
+      "part": "content",
+      "href": "/d/2026-12-24-sosial-keluarga/content",
+      "title": "Dia Nggak Ikut Salah, Guys",
+      "opening": "\"Orang tuanya yang dipenjara, kenapa anaknya yang berhenti sekolah?\""
+     },
+     {
+      "part": "home",
+      "href": "/d/2026-12-24-sosial-keluarga/home",
+      "title": "Lihat Bareng, Cerita Bareng, Bantu Bareng",
+      "opening": "Empat percakapan pendek, masing-masing 5 sampai 8 menit, yang bisa dibagi ke empat hari berbeda."
+     },
+     {
+      "part": "genz",
+      "href": "/d/2026-12-24-sosial-keluarga/genz",
+      "title": "Siapa Ikut Menanggung Hukuman Itu?",
+      "opening": "\"Kalau hukuman dijatuhkan kepada satu orang, kenapa anaknya yang ikut berhenti sekolah?\""
+     },
+     {
+      "part": "action",
+      "href": "/d/2026-12-24-sosial-keluarga/action",
+      "title": "Berangkat Bareng, Rumah Jadi Ringan",
+      "opening": "Membentuk \"Rombongan Jalan Pagi\" ke sekolah untuk 8-12 anak satu RT."
+     },
+     {
+      "part": "flyer",
+      "href": "/flyers/public?topic=Sosial%20%26%20Keluarga",
+      "title": "Bertakwalah dan Peliharalah Hubungan Silaturrahim",
+      "opening": "Dalam ayat ini takwa disebut dua kali, dan hubungan keluarga disebut tepat di sampingnya. Yang bisa kita ambil: kabar takwa kita ikut terbaca dari cara kita menjaga kerabat."
+     }
+    ]
+   },
+   {
+    "slug": "pendidikan-sdm",
+    "name": "Pendidikan",
+    "group": "Pendidikan & SDM",
+    "href": "/briefings/2026-12-24-pendidikan-sdm",
+    "posts": 335,
+    "tone": [
+     44.8,
+     46.6,
+     8.7
+    ],
+    "threads": "Tempat belajar yang layak dan aman. Anak muda yang diajak berkarya sekaligus minta didengar.",
+    "pieces": [
+     {
+      "part": "khutbah",
+      "href": "/d/2026-12-24-pendidikan-sdm/khutbah",
+      "title": "Menjaga Tempat Anak-Anak Kita Belajar",
+      "opening": "Ada beberapa kabar pekan ini yang patut kita bawa ke dalam renungan. Dari Pemalang, Jawa Tengah, diberitakan sebuah sekolah dasar sudah setahun rusak dan belum diperbaiki. Siswa-siswanya belajar di masjid."
+     },
+     {
+      "part": "kultum",
+      "href": "/d/2026-12-24-pendidikan-sdm/kultum",
+      "title": "Berguru kepada yang Tidak Terkenal",
+      "opening": "Siapa namanya? Coba kita ingat sebentar. Nama lengkapnya, bukan hanya panggilannya. Kalau ternyata kita harus berpikir lama, kita tidak sendirian."
+     },
+     {
+      "part": "kajian",
+      "href": "/d/2026-12-24-pendidikan-sdm/kajian",
+      "title": "Bicara Pelan, Diulang, lalu Mendengar",
+      "opening": "Sebelum mulai, saya mau bertanya. Kalau kita menyuruh anak mandi, biasanya berapa kali kita bilang? Sekali cukup? Kalau ada yang sekali cukup, tolong setelah kajian ini bagi resepnya."
+     },
+     {
+      "part": "kisah",
+      "href": "/d/2026-12-24-pendidikan-sdm/kisah",
+      "title": "Lelaki Berkepang Dua yang Bertanya",
+      "opening": "Seekor unta berlutut di depan pintu masjid. Penunggangnya turun, mengikat hewan itu, lalu masuk. Namanya Dhimam bin Tsa'labah."
+     },
+     {
+      "part": "content",
+      "href": "/d/2026-12-24-pendidikan-sdm/content",
+      "title": "Skill Naik, Akhlak Ikut Naik Nggak?",
+      "opening": "Sekolah lagi ngembangin belajar pakai AI. Akhlak kita ikut di-update nggak?"
+     },
+     {
+      "part": "home",
+      "href": "/d/2026-12-24-pendidikan-sdm/home",
+      "title": "Berani Cerita, Berani Berpendapat, Tetap Jujur",
+      "opening": "Menanamkan tiga kebiasaan: bercerita ketika ada yang membuat tidak nyaman, menyampaikan pendapat dengan santun, dan jujur ketika dibantu teknologi. Setiap percakapan berlangsung sekitar sepuluh menit."
+     },
+     {
+      "part": "genz",
+      "href": "/d/2026-12-24-pendidikan-sdm/genz",
+      "title": "Siapa yang Berhak Ikut Bicara?",
+      "opening": "\"Kalau kebijakan pendidikan dibuat untuk pelajar, kapan suara pelajar mulai ikut membentuk isinya?\""
+     },
+     {
+      "part": "action",
+      "href": "/d/2026-12-24-pendidikan-sdm/action",
+      "title": "Satu Tempat Belajar, Satu RT Menjaga",
+      "opening": "Regu Rapi TPQ: anak merawat buku Iqra dan rak kelasnya sendiri setiap Ahad pagi."
+     },
+     {
+      "part": "flyer",
+      "href": "/flyers/public?topic=Pendidikan%20%26%20SDM",
+      "title": "Takut Allah dan Akhlak Baik",
+      "opening": "Rasulullah ﷺ menyebut dua hal yang mengantarkan ke surga: rasa takut kepada Allah dan akhlak yang baik. Yang pertama tinggal di dalam hati, dan yang bisa kita ambil, ia paling teruji ketika tidak ada orang yang melihat."
+     }
+    ]
+   },
+   {
+    "slug": "pemerintahan-kebijakan",
+    "name": "Pemerintahan",
+    "group": "Pemerintahan & Kebijakan",
+    "href": "/briefings/2026-12-24-pemerintahan-kebijakan",
+    "posts": 2594,
+    "tone": [
+     12.7,
+     68.3,
+     19
+    ],
+    "threads": "Jabatan tanpa kesombongan, dan layanan yang bersih dari pungutan serta mendahulukan yang lemah.",
+    "pieces": [
+     {
+      "part": "khutbah",
+      "href": "/d/2026-12-24-pemerintahan-kebijakan/khutbah",
+      "title": "Jabatan Itu Titipan, Jangan Sombong",
+      "opening": "Dari berita pekan ini kita ketahui, seorang bupati di Magelang melantik empat puluh sembilan kepala desa. Hari pelantikan biasanya hari yang gembira. Tetapi di hari seperti itu, sang bupati memilih untuk mengingatkan bahaya kekuasaan."
+     },
+     {
+      "part": "kultum",
+      "href": "/d/2026-12-24-pemerintahan-kebijakan/kultum",
+      "title": "Lembut Memimpin, Lapang Menerima Nasihat",
+      "opening": "Pekan ini seorang bupati melantik puluhan kepala desa, dan pesan yang ia titipkan pendek saja: jangan sombong. Saya membayangkan pesan itu tidak berhenti di acara pelantikan."
+     },
+     {
+      "part": "kajian",
+      "href": "/d/2026-12-24-pemerintahan-kebijakan/kajian",
+      "title": "Ibu Memimpin Rumah Tanpa Tinggi Hati",
+      "opening": "Pekan ini kita mendengar seorang bupati berpesan kepada kepala desa yang baru dilantiknya: jangan sombong. Kita ibu-ibu mungkin tidak dilantik dengan upacara."
+     },
+     {
+      "part": "kisah",
+      "href": "/d/2026-12-24-pemerintahan-kebijakan/kisah",
+      "title": "Sepotong Roti dan Seekor Keledai",
+      "opening": "Sebuah surat dibacakan di al-Mada'in. Yang membacanya seorang laki-laki yang baru tiba di atas keledai, dengan sepotong roti di tangannya."
+     },
+     {
+      "part": "content",
+      "href": "/d/2026-12-24-pemerintahan-kebijakan/content",
+      "title": "Baru Jadi Admin, Sudah Sok Kuasa?",
+      "opening": "\"Baru dilantik, langsung dipesani: jangan sombong.\""
+     },
+     {
+      "part": "home",
+      "href": "/d/2026-12-24-pemerintahan-kebijakan/home",
+      "title": "Jadi Ketua, Tetap Mau Mendengar",
+      "opening": "Menanamkan bahwa orang yang dipercaya memimpin tidak boleh sombong, perlu mendengar pendapat orang lain, dan menjaga ucapan serta jarinya."
+     },
+     {
+      "part": "genz",
+      "href": "/d/2026-12-24-pemerintahan-kebijakan/genz",
+      "title": "Siapa yang Mengingatkan Pemegang Jabatan?",
+      "opening": "\"Kalau jabatan bisa membuat orang berhenti mendengar, siapa yang tugasnya mengingatkan dia?\""
+     },
+     {
+      "part": "action",
+      "href": "/d/2026-12-24-pemerintahan-kebijakan/action",
+      "title": "Dahulukan Lansia dan Penyandang Disabilitas",
+      "opening": "Patroli jalan ramah tongkat dan kursi roda."
+     },
+     {
+      "part": "flyer",
+      "href": "/flyers/public?topic=Pemerintahan%20%26%20Kebijakan",
+      "title": "Segala Urusan Kembali kepada Allah",
+      "opening": "Ayat ini menggambarkan orang-orang yang diteguhkan kedudukannya: mereka mendirikan shalat, menunaikan zakat, mengajak kepada yang baik, dan mencegah yang mungkar."
+     }
+    ]
+   },
+   {
+    "slug": "teknologi-ai",
+    "name": "Teknologi",
+    "group": "Teknologi & AI",
+    "href": "/briefings/2026-12-24-teknologi-ai",
+    "posts": 112,
+    "tone": [
+     8,
+     78.6,
+     13.4
+    ],
+    "threads": "Pagar pada alat tetap membutuhkan pagar di dalam diri, dan kemudahan teknologi perlu ditemani kepedulian kepada sesama.",
+    "pieces": [
+     {
+      "part": "khutbah",
+      "href": "/d/2026-12-24-teknologi-ai/khutbah",
+      "title": "Pagar di Layar, Pagar di Hati",
+      "opening": "Kita perlu mengingat dua gerak itu hari ini, sebab beberapa berita pekan ini berbicara tentang batas. Yang dibatasi adalah benda yang mungkin sekarang ada di saku kita masing-masing, yaitu layar."
+     },
+     {
+      "part": "kultum",
+      "href": "/d/2026-12-24-teknologi-ai/kultum",
+      "title": "Dari Ingin Dilihat Menjadi Melihat",
+      "opening": "Di antara berita pekan ini ada satu yang rasanya dekat sekali dengan kita. Seorang musisi menyoroti fenomena berburu validasi di media sosial."
+     },
+     {
+      "part": "kajian",
+      "href": "/d/2026-12-24-teknologi-ai/kajian",
+      "title": "Sebelum Layar Anak, Layar Kita Dulu",
+      "opening": "Sebelum mulai, coba kita jujur-jujuran sebentar. Siapa yang tadi malam bilang, \"Lima menit lagi ya, Ibu cuma lihat resep,\" lalu sadar-sadar sudah menonton orang membersihkan karpet selama setengah jam?"
+     },
+     {
+      "part": "kisah",
+      "href": "/d/2026-12-24-teknologi-ai/kisah",
+      "title": "Surat yang Dicegat di Raudhah Khakh",
+      "opening": "Tiga orang sahabat menerima satu perintah. Mereka adalah Ali, az-Zubair, dan al-Miqdad radhiyallahu 'anhum. Yang harus mereka bawa pulang adalah sepucuk surat."
+     },
+     {
+      "part": "content",
+      "href": "/d/2026-12-24-teknologi-ai/content",
+      "title": "Kalau AI Kerjakan Semua, Kita Apa?",
+      "opening": "Kalau AI ngerjain semuanya, kamu ngerjain apa?"
+     },
+     {
+      "part": "home",
+      "href": "/d/2026-12-24-teknologi-ai/home",
+      "title": "Membuat Kesepakatan Layar Bersama Anak",
+      "opening": "Menanamkan bahwa kesepakatan adalah janji yang dijaga, termasuk kesepakatan tentang waktu layar. Sesi dibagi menjadi empat percakapan pendek, masing-masing sekitar sepuluh menit, yang dijalankan pada hari berbeda dalam satu pekan."
+     },
+     {
+      "part": "genz",
+      "href": "/d/2026-12-24-teknologi-ai/genz",
+      "title": "Murah untuk Siapa, Mahal bagi Siapa",
+      "opening": "\"Kalau mesin membuat semuanya lebih murah, siapa yang sebenarnya sedang membayar selisih harganya?\""
+     },
+     {
+      "part": "action",
+      "href": "/d/2026-12-24-teknologi-ai/action",
+      "title": "Satu Jam Parkir Layar di RT",
+      "opening": "Lapak main tanpa layar di halaman masjid, satu jam setiap Ahad sore."
+     },
+     {
+      "part": "flyer",
+      "href": "/flyers/public?topic=Teknologi%20%26%20AI",
+      "title": "Menahan Diri Memang Lebih Berat",
+      "opening": "Agama punya dua belahan: meninggalkan yang dilarang dan mengerjakan ketaatan, dan yang pertama itu jauh lebih berat. Mata dan jari kita adalah nikmat dari Allah, sekaligus amanah yang dititipkan."
+     }
+    ]
+   },
+   {
+    "slug": "toleransi-lintas-iman",
+    "name": "Toleransi",
+    "group": "Toleransi & Lintas-Iman",
+    "href": "/briefings/2026-12-24-toleransi-lintas-iman",
+    "posts": 46,
+    "tone": [
+     78.3,
+     17.4,
+     4.3
+    ],
+    "threads": "Perjumpaan lewat hal sehari-hari, dan kerja bersama untuk kebaikan umum.",
+    "pieces": [
+     {
+      "part": "khutbah",
+      "href": "/d/2026-12-24-toleransi-lintas-iman/khutbah",
+      "title": "Berbuat Baik Tanpa Melepas Pegangan Iman",
+      "opening": "Kita berada di hari-hari terakhir tahun 2026. Di penghujung tahun, orang biasanya menengok ke belakang."
+     },
+     {
+      "part": "kultum",
+      "href": "/d/2026-12-24-toleransi-lintas-iman/kultum",
+      "title": "Adil Dulu, Baru Bisa Bekerja Sama",
+      "opening": "Pekan ini kita mendengar ada refleksi akhir tahun yang mengusung tema \"Dari Toleransi Menuju Kolaborasi\", untuk Banjarbaru yang harmoni."
+     },
+     {
+      "part": "kajian",
+      "href": "/d/2026-12-24-toleransi-lintas-iman/kajian",
+      "title": "Sepiring Kue, Sehelai Sarung, Satu Gang",
+      "opening": "Saya mau mulai dengan pertanyaan ringan. Siapa yang hafal nama kucing tetangga, tapi lupa nama yang punya kucing? Tidak apa-apa, kita sama-sama begitu. Yang lewat setiap hari di depan pagar malah jarang kita ajak bicara."
+     },
+     {
+      "part": "kisah",
+      "href": "/d/2026-12-24-toleransi-lintas-iman/kisah",
+      "title": "Sorban Tanda Aman untuk Shafwan",
+      "opening": "Shafwan bin Umayyah tidak mau kembali. Bukan karena tidak diajak. Ia takut dibunuh."
+     },
+     {
+      "part": "content",
+      "href": "/d/2026-12-24-toleransi-lintas-iman/content",
+      "title": "Toleransi Bukan Cuma Diam-Diaman",
+      "opening": "\"Toleransi itu cuma nggak saling ganggu? Kayaknya kurang, deh.\""
+     },
+     {
+      "part": "home",
+      "href": "/d/2026-12-24-toleransi-lintas-iman/home",
+      "title": "Kenal Dulu, Baru Bisa Bantu",
+      "opening": "Menanamkan bahwa perbedaan adalah alasan untuk saling mengenal, bahwa mengenal dilanjutkan dengan membantu, dan bahwa keyakinan serta ibadah keluarga tetap terjaga."
+     },
+     {
+      "part": "genz",
+      "href": "/d/2026-12-24-toleransi-lintas-iman/genz",
+      "title": "Setelah Toleransi, Kolaborasi untuk Apa?",
+      "opening": "\"Kalau toleransi cuma berarti tidak saling ganggu, apa bedanya dengan tidak saling peduli?\""
+     },
+     {
+      "part": "action",
+      "href": "/d/2026-12-24-toleransi-lintas-iman/action",
+      "title": "Pinjam Alat, Bagi Kerja, Rawat Cerita",
+      "opening": "Peta Nama Gang: anak-anak menggambar gang dan melengkapi nama tetangga satu per satu."
+     },
+     {
+      "part": "flyer",
+      "href": "/flyers/public?topic=Toleransi%20%26%20Lintas-Iman",
+      "title": "Pegang Tali yang Amat Kuat",
+      "opening": "Tidak ada paksaan dalam agama, dan jalan yang benar sudah jelas. Orang yang ingkar kepada Thaghut dan beriman kepada Allah digambarkan berpegang pada tali yang tidak akan putus."
+     }
+    ]
+   }
+  ],
+  "start": {
+   "khutbah": 0,
+   "kultum": 0,
+   "kisah": 0
+  },
+  "occasions": [],
+  "others": [
+   {
+    "slug": "hukum-keadilan",
+    "name": "Hukum",
+    "group": "Hukum & Keadilan",
+    "href": "/briefings/2026-12-18-hukum-keadilan",
+    "date": "18 Des"
+   },
+   {
+    "slug": "ekonomi-bisnis",
+    "name": "Ekonomi",
+    "group": "Ekonomi & Bisnis",
+    "href": "/briefings/2026-12-18-ekonomi-bisnis",
+    "date": "18 Des"
+   },
+   {
+    "slug": "aqidah-ibadah",
+    "name": "Aqidah",
+    "group": "Aqidah & Ibadah",
+    "href": "/briefings/2026-12-18-aqidah-ibadah",
+    "date": "18 Des"
+   },
+   {
+    "slug": "kesehatan-kehidupan",
+    "name": "Kesehatan",
+    "group": "Kesehatan & Kehidupan",
+    "href": "/briefings/2026-12-18-kesehatan-kehidupan",
+    "date": "18 Des"
+   },
+   {
+    "slug": "lingkungan-bencana",
+    "name": "Lingkungan",
+    "group": "Lingkungan & Bencana",
+    "href": "/briefings/2026-12-18-lingkungan-bencana",
+    "date": "18 Des"
+   },
+   {
+    "slug": "patologi-sosial-digital",
+    "name": "Patologi Sosial",
+    "group": "Patologi Sosial Digital",
+    "href": "/briefings/2026-12-18-patologi-sosial-digital",
+    "date": "18 Des"
+   },
+   {
+    "slug": "pekerja-pertanian-rakyat",
+    "name": "Pekerja",
+    "group": "Pekerja & Pertanian Rakyat",
+    "href": "/briefings/2026-12-18-pekerja-pertanian-rakyat",
+    "date": "18 Des"
+   },
+   {
+    "slug": "konflik-geopolitik",
+    "name": "Geopolitik",
+    "group": "Konflik & Geopolitik",
+    "href": "/briefings/2026-12-18-konflik-geopolitik",
+    "date": "18 Des"
+   },
+   {
+    "slug": "inspirasi-kisah-pribadi",
+    "name": "Inspirasi",
+    "group": "Inspirasi & Kisah Pribadi",
+    "href": "/briefings/2026-12-18-inspirasi-kisah-pribadi",
+    "date": "18 Des"
+   }
+  ],
+  "fiqh": {
+   "href": "/briefings/2026-12-24-fiqh-pekan-ini",
+   "articles": [
+    {
+     "title": "Banyaknya Memabukkan, Sedikitnya Haram",
+     "href": "/d/2026-12-24-fiqh-pekan-ini/artikel-1",
+     "name": "Minuman oplosan",
+     "question": "Kalau cuma seteguk dan tidak sampai mabuk, bagaimana?",
+     "teaser": "Bulugh al-Maram 1439 memuat sabda Nabi ﷺ, \"Apa yang banyaknya memabukkan, maka sedikitnya haram.\"",
+     "verse": null,
+     "drawing": "gelas"
+    },
+    {
+     "title": "Memahami Dam Tamattu' Sebelum Memilih Tempatnya",
+     "href": "/d/2026-12-24-fiqh-pekan-ini/artikel-2",
+     "name": "Tempat penyembelihan dam",
+     "question": "Kenapa jamaah tamattu' menyembelih, padahal tidak melanggar apa-apa?",
+     "teaser": "Ibnu Katsir menerangkan bahwa hadyu dalam ayat ini berlaku bagi orang yang menyambung 'umrahnya dengan haji.",
+     "verse": null,
+     "drawing": "kabah"
+    },
+    {
+     "title": "Satu Kalimat Benar, Lebih dari Seratus Kedustaan",
+     "href": "/d/2026-12-24-fiqh-pekan-ini/artikel-3",
+     "name": "Dukun dan ramalan nasib",
+     "question": "Saya cuma iseng baca zodiak, tidak percaya sungguhan. Bagaimana?",
+     "teaser": "Sahih Muslim 2230 berbicara tentang orang yang mendatangi peramal lalu bertanya tentang sesuatu.",
+     "verse": null,
+     "drawing": "ramal"
+    },
+    {
+     "title": "Jibril Terus Berwasiat tentang Tetangga",
+     "href": "/d/2026-12-24-fiqh-pekan-ini/artikel-4",
+     "name": "Akses jalan antar tetangga",
+     "question": "Batas tanah saya dan tetangga tidak jelas. Mulai dari mana?",
+     "teaser": null,
+     "verse": null,
+     "drawing": "duarumah"
+    }
+   ]
+  },
+  "tafsir": {
+   "href": "/briefings/2026-12-24-tafsir-pekan-ini",
+   "articles": [
+    {
+     "title": "Kesusahan Seorang Ibu yang Allah Sebutkan",
+     "href": "/d/2026-12-24-tafsir-pekan-ini/tafsir-1",
+     "name": "Al-Ahqaf",
+     "question": "Ibu saya sudah meninggal. Apakah ayat ini masih untuk saya?",
+     "teaser": "Ath-Thabari memaknai pesan ini sebagai bakti kepada kedua orang tua semasa hidup dan sesudah mereka wafat, jadi pintunya tidak tertutup bersama kepergian ibu.",
+     "verse": null,
+     "drawing": "hati"
+    },
+    {
+     "title": "Allah Mencintai Mereka yang Berlaku Adil",
+     "href": "/d/2026-12-24-tafsir-pekan-ini/tafsir-2",
+     "name": "Al-Mumtahana",
+     "question": "Apa beda berbuat baik dan berlaku adil dalam ayat ini?",
+     "teaser": "Ibn Katsir memaknai yang pertama sebagai berlaku lembut dan yang kedua sebagai berlaku adil.",
+     "verse": null,
+     "drawing": "timbangan"
+    },
+    {
+     "title": "Seekor Nyamuk dan Dua Cara Mendengar",
+     "href": "/d/2026-12-24-tafsir-pekan-ini/tafsir-3",
+     "name": "Al-Baqara",
+     "question": "Mengapa Allah memakai nyamuk sebagai perumpamaan?",
+     "teaser": "Ath-Thabari menjelaskan bahwa nyamuk disebut karena ia makhluk yang paling lemah, sehingga jelas bahwa Allah tidak segan membuat perumpamaan dari yang kecil hingga yang besar.",
+     "verse": null,
+     "drawing": "nyamuk"
+    },
+    {
+     "title": "Kemudahan yang Disebut Bersama Kesulitan",
+     "href": "/d/2026-12-24-tafsir-pekan-ini/tafsir-4",
+     "name": "Ash-Sharh",
+     "question": "Terjemahan menulis \"sesudah\", sedangkan kata Arabnya ma'a, \"bersama\". Bagaimana memahaminya?",
+     "teaser": "Ibn Katsir dan Ath-Thabari menjelaskan ayat ini dengan makna bersama kesulitan.",
+     "verse": {
+      "cite": "QS. Ash-Sharh: 5",
+      "arabic": "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا",
+      "translation": "Karena sesungguhnya sesudah kesulitan itu ada kemudahan,"
+     },
+     "drawing": "cerah"
+    }
+   ]
+  },
+  "week": {
+   "total": 20018,
+   "topics": [
+    549,
+    474,
+    463,
+    453,
+    430,
+    278,
+    217
+   ],
+   "top": "Perayaan Natal 2026"
+  }
+ }
+}

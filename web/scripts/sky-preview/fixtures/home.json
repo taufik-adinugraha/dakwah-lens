@@ -1,0 +1,69 @@
+{
+  "page": "home",
+  "path": "/",
+  "props": {
+    "videos": [
+      {
+        "title": "Mencium Hajar Aswad, 100 Riyal?",
+        "href": "/media/video/Q8yAZcLrMw8",
+        "small": "https://i.ytimg.com/vi/Q8yAZcLrMw8/sddefault.jpg",
+        "large": "https://i.ytimg.com/vi/Q8yAZcLrMw8/hq720.jpg",
+        "wide": false
+      },
+      {
+        "title": "Tiap Pekan, Ada Dua Hari Pintu Surga Dibuka",
+        "href": "/media/video/p1grif4xLwk",
+        "small": "https://i.ytimg.com/vi/p1grif4xLwk/sddefault.jpg",
+        "large": "https://i.ytimg.com/vi/p1grif4xLwk/hq720.jpg",
+        "wide": false
+      },
+      {
+        "title": "Para Paman Nabi: Bisakah Nabi Memberi Hidayah?",
+        "href": "/media/video/IdojE6VOaMk",
+        "small": "https://i.ytimg.com/vi/IdojE6VOaMk/sddefault.jpg",
+        "large": "https://i.ytimg.com/vi/IdojE6VOaMk/hq720.jpg",
+        "wide": false
+      }
+    ],
+    "khutbah": [
+      {
+        "title": "Rumah yang Berat, Dipikul Bersama",
+        "href": "/d/2026-12-24-sosial-keluarga/khutbah",
+        "theme": "Sosial & Keluarga",
+        "briefing": "/d/2026-12-24-sosial-keluarga",
+        "slug": "sosial-keluarga"
+      },
+      {
+        "title": "Berbuat Baik Tanpa Melepas Pegangan Iman",
+        "href": "/d/2026-12-24-toleransi-lintas-iman/khutbah",
+        "theme": "Toleransi & Lintas-Iman",
+        "briefing": "/d/2026-12-24-toleransi-lintas-iman",
+        "slug": "toleransi-lintas-iman"
+      },
+      {
+        "title": "Pagar di Layar, Pagar di Hati",
+        "href": "/d/2026-12-24-teknologi-ai/khutbah",
+        "theme": "Teknologi & AI",
+        "briefing": "/d/2026-12-24-teknologi-ai",
+        "slug": "teknologi-ai"
+      },
+      {
+        "title": "Menjaga Tempat Anak-Anak Kita Belajar",
+        "href": "/d/2026-12-24-pendidikan-sdm/khutbah",
+        "theme": "Pendidikan & SDM",
+        "briefing": "/d/2026-12-24-pendidikan-sdm",
+        "slug": "pendidikan-sdm"
+      },
+      {
+        "title": "Jabatan Itu Titipan, Jangan Sombong",
+        "href": "/d/2026-12-24-pemerintahan-kebijakan/khutbah",
+        "theme": "Pemerintahan & Kebijakan",
+        "briefing": "/d/2026-12-24-pemerintahan-kebijakan",
+        "slug": "pemerintahan-kebijakan"
+      }
+    ],
+    "thisWeek": true,
+    "kitabCount": 19,
+    "donationsOpen": false
+  }
+}

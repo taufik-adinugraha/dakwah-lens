@@ -22,7 +22,9 @@
  *
  * The feed holds a channel's latest 15 uploads, so a video that is not in
  * CURATED leaves the site when 15 newer ones are up: add each new video here
- * within about two weeks. Older curated videos are listed after the feed.
+ * within about two weeks, and what is said in it, with its sources, to
+ * video-texts.json (lib/video-texts.ts). Older curated videos are listed after
+ * the feed.
  * While the feed holds fewer than 15 it is the whole channel, and a curated
  * video missing from it was taken down and is not shown.
  *
@@ -34,6 +36,8 @@ import { type Series, type VideoCard, YOUTUBE_ID } from "@/lib/video";
 export type MediaVideo = VideoCard & {
   /** One or two sentences: what the video explains. */
   blurb: string;
+  /** What the video's page on YouTube says of it, for one CURATED does not describe (lib/video-texts.ts). */
+  description?: string;
 };
 
 /** The Dakwah-Lens channel, youtube.com/@dakwahlens. */
@@ -65,6 +69,66 @@ const MAKKAH = { id: "makkah", name: "Makkah" };
 const MADINAH = { id: "madinah", name: "Madinah" };
 
 export const CURATED: MediaVideo[] = [
+  {
+    youtubeId: "MmVI5xcTPMM",
+    title: "Ribuan Orang Datang ke Pesta Membawa Sapu",
+    blurb:
+      "Di malam tahun baru, ribuan orang datang ke pesta membawa sapu. Begitu pestanya selesai, jalanannya jadi urusan mereka. Siapa yang tahu nama penyapunya?",
+    series: "kabar",
+    published: "2026-12-31T23:42:59+00:00",
+    shape: "vertical",
+  },
+  {
+    youtubeId: "5sKV6YYKRcU",
+    title: "Bukan Otak yang Memulai Detak Jantungmu",
+    blurb:
+      "Jantungmu menyalakan detaknya sendiri, dari sekelompok sel kecil di serambi kanan. Sel-sel itu memercikkan listrik, yang menyebar dari atas ke bawah.",
+    series: "nikmat",
+    published: "2026-12-30T22:46:38+00:00",
+    topics: ["tubuh"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "OHUJG2CH2Yc",
+    title: "Unta yang Memilih Tempat Masjid",
+    blurb:
+      "Unta Rasulullah ﷺ berlutut di lahan milik dua anak yatim, dan di situlah Masjid Nabawi dibangun. Benarkah unta itu yang memilih tempatnya? Dan tanah anak yatim itu, diberikan, atau dibeli?",
+    series: "sirah",
+    published: "2026-12-30T01:46:12+00:00",
+    place: MADINAH,
+    topics: ["hijrah", "masjid"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "YD8Al1i8h0M",
+    title: "Pegunungan Tinggi Punya Akar yang Lebih Dalam dari Puncaknya",
+    blurb:
+      "Pegunungan tinggi punya akar, yang jauh lebih dalam daripada tinggi puncaknya. Kok bisa? Dan kenapa Indonesia punya begitu banyak gunung api?",
+    series: "tahukah",
+    published: "2026-12-28T22:31:02+00:00",
+    topics: ["bumi"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "Q8yAZcLrMw8",
+    title: "Mencium Hajar Aswad, 100 Riyal?",
+    blurb:
+      "Mau mencium Hajar Aswad, kok ada calo? Tarifnya sampai 100 riyal. Videonya viral akhir Desember 2026, dan pria di video itu, yang diduga calo, sudah ditangkap petugas keamanan Arab Saudi.",
+    series: "kabar",
+    published: "2026-12-27T22:43:41+00:00",
+    place: MAKKAH,
+    topics: ["kabah"],
+    shape: "vertical",
+  },
+  {
+    youtubeId: "p1grif4xLwk",
+    title: "Tiap Pekan, Ada Dua Hari Pintu Surga Dibuka",
+    blurb:
+      "Senin, yang sering kita anggap awal pekan, namanya dari angka dua. Selasa tiga, Rabu empat, Kamis lima. Lalu, hari apa yang pertama? Dan dari mana pekan tujuh hari?",
+    series: "tahukah",
+    published: "2026-12-26T22:29:41+00:00",
+    shape: "vertical",
+  },
   {
     youtubeId: "IdojE6VOaMk",
     title: "Para Paman Nabi: Bisakah Nabi Memberi Hidayah?",
@@ -465,6 +529,7 @@ export function fromFeed(e: FeedEntry): MediaVideo {
     youtubeId: e.youtubeId,
     title: bar > 0 ? e.title.slice(0, bar).trim() : e.title.replace(TITLE_PREFIX, ""),
     blurb: firstParagraph(e.description),
+    ...(e.description ? { description: e.description } : {}),
     series: series ?? "kabar",
     ...(label && !series ? { about: label } : {}),
     published: e.published,
@@ -541,13 +606,4 @@ export async function newestVideos(n: number, waitMs = 1_500): Promise<MediaVide
   });
   const feed = feedVideos().catch(() => []);
   return (await Promise.race([feed, late]).finally(() => clearTimeout(timer))).slice(0, n);
-}
-
-/** The list for the browser: without the blurbs, which only a video's own page shows. */
-export function videoCards(videos: MediaVideo[]): VideoCard[] {
-  return videos.map((v) => {
-    const card: VideoCard & { blurb?: string } = { ...v };
-    delete card.blurb;
-    return card;
-  });
 }

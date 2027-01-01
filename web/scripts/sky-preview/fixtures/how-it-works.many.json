@@ -1,0 +1,49 @@
+{
+  "page": "how-it-works",
+  "path": "/how-it-works",
+  "props": {
+    "river": {
+      "news": 10810,
+      "youtube": 6315,
+      "outside": 6404,
+      "edition": [
+        {
+          "slug": "aqidah-ibadah",
+          "name": "Aqidah & Ibadah",
+          "posts": 1041,
+          "href": "/briefings/2026-12-24-aqidah-ibadah"
+        },
+        {
+          "slug": "pemerintahan-kebijakan",
+          "name": "Pemerintahan & Kebijakan",
+          "posts": 2181,
+          "href": "/briefings/2026-12-24-pemerintahan-kebijakan"
+        },
+        {
+          "slug": "hukum-keadilan",
+          "name": "Hukum & Keadilan",
+          "posts": 2470,
+          "href": "/briefings/2026-12-24-hukum-keadilan"
+        },
+        {
+          "slug": "ekonomi-bisnis",
+          "name": "Ekonomi & Bisnis",
+          "posts": 1326,
+          "href": "/briefings/2026-12-24-ekonomi-bisnis"
+        },
+        {
+          "slug": "konflik-geopolitik",
+          "name": "Konflik & Geopolitik",
+          "posts": 1105,
+          "href": "/briefings/2026-12-24-konflik-geopolitik"
+        },
+        {
+          "slug": "lingkungan-bencana",
+          "name": "Lingkungan & Bencana",
+          "posts": 1002,
+          "href": "/briefings/2026-12-24-lingkungan-bencana"
+        }
+      ]
+    }
+  }
+}

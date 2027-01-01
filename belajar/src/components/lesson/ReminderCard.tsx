@@ -36,7 +36,7 @@ export function ReminderCard({ cards }: { cards: readonly ReminderAyah[] }) {
       data-autoplay="reminder"
       data-reminder-ayat={cards.map((c) => c.ayah).join(" ")}
       aria-label={t("reminder_label")}
-      className="mx-auto max-w-xl space-y-2 rounded-2xl border-[1.5px] border-forest bg-forest-tint px-4 py-2 sm:space-y-3 sm:py-3"
+      className="mx-auto max-w-xl space-y-2 rounded-2xl bg-forest-tint px-4 py-2 sm:space-y-3 sm:py-3"
     >
       {cards.map((c) => (
         <div key={c.ayah} data-reminder-ayah={c.ayah} className="min-w-0">

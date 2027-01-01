@@ -25,7 +25,7 @@ export function StepCard({ taught, labels }: { taught: Taught; labels: { more: s
   const title = mk ? titleParts(mk.title, sc, TERMS) : { tokens: [{ kind: "text" as const, text: taught.title }], head: [] };
   const summary = mk ? annotate(mk.summary, sc, TERMS) : [{ kind: "text" as const, text: taught.summary }];
   return (
-    <article data-step-card={taught.step} className="flex h-full flex-col rounded-2xl border border-hairline bg-white p-3 @3xs:p-5">
+    <article data-step-card={taught.step} className="piece flex h-full flex-col">
       <h3 className="font-display text-xl font-medium text-ink">
         <TermText tokens={title.tokens} emphasis="meaning" />
       </h3>

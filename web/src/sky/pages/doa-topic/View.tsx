@@ -1,0 +1,138 @@
+import { useFormatter, useTranslations } from "next-intl";
+
+import { ArabicText } from "@/sky/ArabicText";
+import type { Lantern } from "@/sky/pages/doa/topics";
+import {
+  ReadingHead,
+  ReadingMarks,
+  Sheet,
+  SheetEnd,
+  useReadingWords,
+  type ReadingData,
+} from "@/sky/reading/ReadingParts";
+import { SkyLink } from "@/sky/SkyLink";
+
+import "@/sky/reading/baca.css";
+import { DoaTopicScript } from "./DoaTopicScript";
+import { openings } from "./openings";
+
+export type DoaTopicProps = {
+  topic: Lantern;
+  duas: {
+    /** Its place on the page; after it those it had when each of its books stood there by itself. */
+    anchors: string[];
+    arabic: string;
+    latin?: string;
+    meaning: string;
+    /** Every place it stands in; `citation` as the kitab page looks it up. */
+    sources: { name: string; citation: string }[];
+  }[];
+  /** All topics, in their order. */
+  topics: Lantern[];
+  url: string;
+};
+
+const Lamp = ({ slug, className }: { slug: string; className?: string }) => (
+  <img className={className} src={`/langit/lentera-${slug}.webp`} width={258} height={420} alt="" />
+);
+
+export function DoaTopicView({ topic, duas, topics, url }: DoaTopicProps) {
+  const t = useTranslations("Doa");
+  const r = useTranslations("Reading");
+  const format = useFormatter();
+  const next = topics[(topics.findIndex(({ slug }) => slug === topic.slug) + 1) % topics.length];
+  const others = topics.filter(({ slug }) => slug !== topic.slug && slug !== next.slug);
+  const heads = openings(duas.map((d) => d.meaning));
+  const data: { reading: ReadingData } = {
+    reading: {
+      ref: `doa/${topic.slug}`,
+      url,
+      title: topic.name,
+      saved: { name: topic.name, payload: { section: t("kind"), theme: topic.short, text: duas[0]?.meaning ?? "" } },
+      words: useReadingWords(),
+    },
+  };
+
+  return (
+    <>
+      <ReadingHead
+        picture={<Lamp className="benda-baca" slug={topic.slug} />}
+        kind={<SkyLink href="/doa">{t("title")}</SkyLink>}
+        date={t("count", { n: duas.length })}
+        title={topic.name}
+        parts={topic.parts}
+        print
+      />
+      <Sheet contents={[]} end={<SheetEnd>{t("note")}</SheetEnd>}>
+        <ol className="naskah doa-b" id="naskah">
+          {duas.map((d, i) => (
+            <li key={d.anchors[0]} className="doa-d" id={d.anchors[0]}>
+              {/* an old link to the same prayer from another book comes out here */}
+              {d.anchors.slice(1).map((id) => (
+                <span key={id} id={id} />
+              ))}
+              <h2 className="untuk-d" data-tambahan="">
+                {i + 1}. {heads[i]}
+              </h2>
+              <ArabicText>{d.arabic}</ArabicText>
+              {d.latin && <p className="latin">{d.latin}</p>}
+              <p className="arti">“{d.meaning}”</p>
+              <div className="alat-d">
+                <p className="sumber">
+                  {format.list(
+                    d.sources.map(({ name, citation }) => (
+                      <SkyLink key={name} className="ke-dalil" href={`/kitab?q=${encodeURIComponent(citation)}`} rel="nofollow">
+                        {name}
+                      </SkyLink>
+                    )),
+                  )}
+                </p>
+                <div className="tombol-d perlu-skrip" data-tambahan="">
+                  <button
+                    type="button"
+                    className="taut salin-d"
+                    data-tersalin={r("copied")}
+                    data-gagal={r("not_copied")}
+                  >
+                    {r("copy")}
+                  </button>
+                  <button
+                    type="button"
+                    className="taut bagi-d"
+                    data-tersalin={r("copied")}
+                    data-gagal={r("not_copied")}
+                  >
+                    {r("share")}
+                  </button>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Sheet>
+      <section className="lanjut-b" aria-labelledby="h-lanjut">
+        <h2 id="h-lanjut">{t("next")}</h2>
+        <SkyLink className="utama-l" href={`/doa/${next.slug}`}>
+          {next.name}
+        </SkyLink>
+        <ul className="lain-l lentera-l" aria-label={t("others")}>
+          {others.map((o) => (
+            <li key={o.slug}>
+              <SkyLink href={`/doa/${o.slug}`}>
+                <Lamp slug={o.slug} />
+                {o.short}
+              </SkyLink>
+            </li>
+          ))}
+        </ul>
+        <p className="semua-l">
+          <SkyLink className="tombol" href="/doa#cari">
+            {t("to_search")}
+          </SkyLink>
+        </p>
+      </section>
+      <ReadingMarks />
+      <DoaTopicScript data={data} />
+    </>
+  );
+}

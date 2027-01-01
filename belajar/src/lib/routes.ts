@@ -26,7 +26,19 @@ const QURAN = "quran";
  */
 export const SURAH_SLUGS = ["al-fatihah", "al-ikhlas", "al-falaq", "an-nas"] as const;
 
-/** The hub: /belajar/{locale} */
+/**
+ * How many ayat each has, for src/proxy.ts, which must not import the content: /quran/al-fatihah/8 is no page.
+ * src/lib/routes.test.ts holds it equal to the content.
+ */
+export const SURAH_AYAT: Readonly<Record<(typeof SURAH_SLUGS)[number], number>> = {
+  "al-fatihah": 7,
+  "al-ikhlas": 4,
+  "al-falaq": 5,
+  "an-nas": 6,
+};
+
+/** The hub, the front page: /belajar/{locale}. It has a root layout of its own (app/(front)), so every link to
+ *  it carries prefetch={false}: a lesson must not fetch the sky's styles and fonts beforehand. */
 export const hubHref = () => "/";
 
 /** The Qur'an track's landing page (surah list). */

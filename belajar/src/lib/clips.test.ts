@@ -546,7 +546,10 @@ describe("the clip player's logic (one Audio element per page)", () => {
     // the loading line says whose sound loads: a word's (Quran.com) or the narrator's — never "narator" for a Quran.com word
     expect(button).toContain('tg(qc ? "loading_word" : "loading_narration")');
     expect(button).toContain('title={qc ? t("source_qc") : clip.source === "elevenlabs" ? t("source_ai") : undefined}');
-    expect(read("src/app/globals.css")).toMatch(/@utility btn-listen \{[^}]*min-height: 3rem;/);
+    // a ball with its word beside it (btn-ball), at least 48px each way
+    const css = read("src/app/globals.css");
+    expect(css).toMatch(/@utility btn-listen \{\s*@apply btn-ball;/);
+    expect(css).toMatch(/@utility btn-ball \{[^}]*min-height: 3rem;\s*min-width: 3rem;/);
     for (const loc of ["id", "en"] as const) {
       const c = MSG[loc].Clip;
       expect(Object.keys(c)).toEqual(Object.keys(MSG.id.Clip));

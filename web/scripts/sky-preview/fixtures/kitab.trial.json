@@ -1,0 +1,396 @@
+{
+ "page": "kitab",
+ "path": "/kitab",
+ "props": {
+  "query": "sabar menghadapi ujian",
+  "here": "/kitab?q=sabar+menghadapi+ujian",
+  "shelf": [
+   {
+    "corpus": "quran",
+    "count": 6236,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.96,
+    "on": true
+   },
+   {
+    "corpus": "bukhari",
+    "count": 7554,
+    "language": "en",
+    "leather": "#57297a",
+    "thick": 0.98,
+    "on": true
+   },
+   {
+    "corpus": "muslim",
+    "count": 7218,
+    "language": "id",
+    "leather": "#3f4d17",
+    "thick": 0.98,
+    "on": true
+   },
+   {
+    "corpus": "riyad",
+    "count": 1896,
+    "language": "en",
+    "leather": "#7d1f2d",
+    "thick": 0.81,
+    "on": true
+   },
+   {
+    "corpus": "bulugh",
+    "count": 1767,
+    "language": "en",
+    "leather": "#80420f",
+    "thick": 0.8,
+    "on": true
+   },
+   {
+    "corpus": "tafsir",
+    "count": 11843,
+    "language": "en",
+    "leather": "#6d1b52",
+    "thick": 1.04,
+    "on": true
+   },
+   {
+    "corpus": "bn",
+    "count": 2529,
+    "language": "ar",
+    "leather": "#17407f",
+    "thick": 0.85,
+    "on": true
+   },
+   {
+    "corpus": "umm",
+    "count": 1332,
+    "language": "ar",
+    "leather": "#0c5b6d",
+    "thick": 0.77,
+    "on": true
+   },
+   {
+    "corpus": "fs",
+    "count": 866,
+    "language": "ar",
+    "leather": "#7d1f2d",
+    "thick": 0.71,
+    "on": true
+   },
+   {
+    "corpus": "hs",
+    "count": 747,
+    "language": "ar",
+    "leather": "#80420f",
+    "thick": 0.69,
+    "on": true
+   },
+   {
+    "corpus": "sirah",
+    "count": 228,
+    "language": "ar",
+    "leather": "#6d1b52",
+    "thick": 0.55,
+    "on": true
+   },
+   {
+    "corpus": "fqarib",
+    "count": 183,
+    "language": "id",
+    "leather": "#17407f",
+    "thick": 0.52,
+    "on": true
+   },
+   {
+    "corpus": "fmuin",
+    "count": 112,
+    "language": "ar",
+    "leather": "#0c5b6d",
+    "thick": 0.46,
+    "on": true
+   },
+   {
+    "corpus": "adab",
+    "count": 97,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.44,
+    "on": true
+   },
+   {
+    "corpus": "syamail",
+    "count": 74,
+    "language": "id",
+    "leather": "#57297a",
+    "thick": 0.41,
+    "on": true
+   },
+   {
+    "corpus": "nashaih",
+    "count": 34,
+    "language": "id",
+    "leather": "#3f4d17",
+    "thick": 0.31,
+    "on": true
+   },
+   {
+    "corpus": "bidayat",
+    "count": 28,
+    "language": "id",
+    "leather": "#17407f",
+    "thick": 0.28,
+    "on": true
+   },
+   {
+    "corpus": "aqidah",
+    "count": 12,
+    "language": "id",
+    "leather": "#0c5b6d",
+    "thick": 0.18,
+    "on": true
+   },
+   {
+    "corpus": "ts3",
+    "count": 3,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.01,
+    "on": true
+   }
+  ],
+  "answer": {
+   "state": "ok",
+   "passages": [
+    {
+     "key": "bukhari-1017",
+     "corpus": "bukhari",
+     "citation": "Sahih al-Bukhari 1302",
+     "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ، حَدَّثَنَا غُنْدَرٌ، حَدَّثَنَا شُعْبَةُ، عَنْ ثَابِتٍ، قَالَ سَمِعْتُ أَنَسًا ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى ‏\"‏‏.‏",
+     "translation": "Narrated Anas:The Prophet (ﷺ) said, \"The real patience is at the first stroke of a calamity",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+al-Bukhari+1302",
+     "saved": false
+    },
+    {
+     "key": "bukhari-1020",
+     "corpus": "bukhari",
+     "citation": "Sahih al-Bukhari 5644",
+     "arabic": "حَدَّثَنَا إِبْرَاهِيمُ بْنُ الْمُنْذِرِ، قَالَ حَدَّثَنِي مُحَمَّدُ بْنُ فُلَيْحٍ، قَالَ حَدَّثَنِي أَبِي، عَنْ هِلاَلِ بْنِ عَلِيٍّ، مِنْ بَنِي عَامِرِ بْنِ لُؤَىٍّ عَنْ عَطَاءِ بْنِ يَسَارٍ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ مَثَلُ الْمُؤْمِنِ كَمَثَلِ الْخَامَةِ مِنَ الزَّرْعِ مِنْ حَيْثُ أَتَتْهَا الرِّيحُ كَفَأَتْهَا، فَإِذَا اعْتَدَلَتْ تَكَفَّأُ بِالْبَلاَءِ، وَالْفَاجِرُ كَالأَرْزَةِ صَمَّاءَ مُعْتَدِلَةً حَتَّى يَقْصِمَهَا اللَّهُ إِذَا شَاءَ ‏\"‏‏.‏",
+     "translation": "Narrated Abu Huraira:Allah's Messenger (ﷺ) said, \"The example of a believer is that of a fresh tender plant; from whatever direction the wind comes, it bends it, but when the wind becomes quiet, it becomes straight again. Similarly, a believer is afflicted with calamities (but he remains patient till Allah removes his difficulties.) And an impious wicked person is like a pine tree which keeps hard and straight till Allah cuts (breaks) it down when He wishes.\" (See Hadith No. 558, Vol)",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+al-Bukhari+5644",
+     "saved": false
+    },
+    {
+     "key": "muslim-1007",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 926a",
+     "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ الْعَبْدِيُّ، حَدَّثَنَا مُحَمَّدٌ، - يَعْنِي ابْنَ جَعْفَرٍ - حَدَّثَنَا شُعْبَةُ، عَنْ ثَابِتٍ، قَالَ سَمِعْتُ أَنَسَ بْنَ مَالِكٍ، يَقُولُ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى ‏\"‏ ‏.‏",
+     "translation": "Telah menceritakan kepada kami Muhammad bin Basysyar al-'Abdi, telah menceritakan kepada kami Muhammad — yaitu Ibnu Ja'far — telah menceritakan kepada kami Syu'bah, dari Tsabit, ia berkata: aku mendengar Anas bin Malik berkata: Rasulullah ﷺ bersabda, \"Kesabaran (yang sejati) adalah pada saat goncangan (musibah) pertama.\"",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+926a",
+     "saved": false
+    },
+    {
+     "key": "muslim-1021",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 1377a",
+     "arabic": "حَدَّثَنِي زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا عُثْمَانُ بْنُ عُمَرَ، أَخْبَرَنَا عِيسَى بْنُ حَفْصِ بْنِ عَاصِمٍ، حَدَّثَنَا نَافِعٌ، عَنِ ابْنِ عُمَرَ، قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏ \"‏ مَنْ صَبَرَ عَلَى لأْوَائِهَا كُنْتُ لَهُ شَفِيعًا أَوْ شَهِيدًا يَوْمَ الْقِيَامَةِ ‏\"‏ ‏.‏",
+     "translation": "Telah menceritakan kepadaku Zuhair bin Harb, telah menceritakan kepada kami 'Utsman bin 'Umar, telah mengabarkan kepada kami 'Isa bin Hafsh bin 'Ashim, telah menceritakan kepada kami Nafi', dari Ibnu 'Umar, ia berkata: Aku mendengar Rasulullah ﷺ bersabda: \"Siapa yang sabar atas kesempitannya, aku menjadi pemberi syafaat atau saksi baginya pada hari Kiamat.\"",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+1377a",
+     "saved": false
+    },
+    {
+     "key": "muslim-1022",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 1378c",
+     "arabic": "وَحَدَّثَنَا يُوسُفُ بْنُ عِيسَى، حَدَّثَنَا الْفَضْلُ بْنُ مُوسَى، أَخْبَرَنَا هِشَامُ بْنُ عُرْوَةَ، عَنْ صَالِحِ بْنِ أَبِي صَالِحٍ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ لاَ يَصْبِرُ أَحَدٌ عَلَى لأْوَاءِ الْمَدِينَةِ ‏\"‏ ‏.‏ بِمِثْلِهِ ‏.‏",
+     "translation": "Dan telah menceritakan kepada kami Yusuf bin 'Isa, telah menceritakan kepada kami al-Fadhl bin Musa, telah mengabarkan kepada kami Hisyam bin 'Urwah, dari Shalih bin Abi Shalih, dari ayahnya, dari Abu Hurairah, ia berkata: Rasulullah ﷺ bersabda: \"Tidaklah seseorang bersabar atas kesempitan Madinah...\" semisalnya. (Matan: lihat riwayat 3347)",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+1378c",
+     "saved": false
+    },
+    {
+     "key": "muslim-1023",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 1377c",
+     "arabic": "وَحَدَّثَنَا ابْنُ رَافِعٍ، حَدَّثَنَا ابْنُ أَبِي فُدَيْكٍ، أَخْبَرَنَا الضَّحَّاكُ، عَنْ قَطَنٍ الْخُزَاعِيِّ، عَنْ يُحَنِّسَ، مَوْلَى مُصْعَبٍ عَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ، قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏ \"‏ مَنْ صَبَرَ عَلَى لأْوَائِهَا وَشِدَّتِهَا كُنْتُ لَهُ شَهِيدًا أَوْ شَفِيعًا يَوْمَ الْقِيَامَةِ ‏\"‏ ‏.‏ يَعْنِي الْمَدِينَةَ ‏.‏",
+     "translation": "Dan telah menceritakan kepada kami Ibnu Rafi', telah menceritakan kepada kami Ibnu Abi Fudaik, telah mengabarkan kepada kami adh-Dhahhak, dari Qathan al-Khuza'i, dari Yuhannis maula Mush'ab, dari 'Abdullah bin 'Umar, ia berkata: Aku mendengar Rasulullah ﷺ bersabda: \"Siapa yang sabar atas kesempitan dan kepayahannya, aku menjadi saksi atau pemberi syafaat baginya pada hari Kiamat.\" Yakni Madinah.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+1377c",
+     "saved": false
+    },
+    {
+     "key": "muslim-1024",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 1378a",
+     "arabic": "وَحَدَّثَنَا يَحْيَى بْنُ أَيُّوبَ، وَقُتَيْبَةُ، وَابْنُ، حُجْرٍ جَمِيعًا عَنْ إِسْمَاعِيلَ بْنِ جَعْفَرٍ، عَنِ الْعَلاَءِ بْنِ عَبْدِ الرَّحْمَنِ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ لاَ يَصْبِرُ عَلَى لأْوَاءِ الْمَدِينَةِ وَشِدَّتِهَا أَحَدٌ مِنْ أُمَّتِي إِلاَّ كُنْتُ لَهُ شَفِيعًا يَوْمَ الْقِيَامَةِ أَوْ شَهِيدًا ‏\"‏ ‏.‏",
+     "translation": "Dan telah menceritakan kepada kami Yahya bin Ayyub, Qutaibah, dan Ibnu Hujr, semuanya dari Isma'il bin Ja'far, dari al-'Ala' bin 'Abdurrahman, dari ayahnya, dari Abu Hurairah, bahwa Rasulullah ﷺ bersabda: \"Tidaklah seseorang dari umatku sabar atas kesempitan Madinah dan kepayahannya, kecuali aku menjadi pemberi syafaat atau saksi baginya pada hari Kiamat.\"",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+1378a",
+     "saved": false
+    },
+    {
+     "key": "bulugh-1026",
+     "corpus": "bulugh",
+     "citation": "Bulugh al-Maram 1724",
+     "arabic": "وَعَنْ أَبِي هُرَيْرَةَ ‏- رضى الله عنه ‏- قَالَ: قَالَ رَسُولُ اَللَّهِ ‏- صلى الله عليه وسلم ‏-{ اَلْمُؤْمِنُ اَلْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اَللَّهِ مِنْ اَلْمُؤْمِنِ اَلضَّعِيفِ, وَفِي كُلٍّ خَيْرٌ, اِحْرِصْ عَلَى مَا يَنْفَعُكَ, وَاسْتَعِنْ بِاَللَّهِ, وَلَا تَعْجَزْ, وَإِنْ أَصَابَكَ شَيْءٌ فَلَا تَقُلْ: لَوْ أَنِّي فَعَلْتُ كَانَ كَذَا وَكَذَا, وَلَكِنْ قُلْ: قَدَّرَ اَللَّهُ وَمَا شَاءَ فَعَلَ; فَإِنَّ لَوْ تَفْتَحُ عَمَلَ اَلشَّيْطَانِ }  أَخْرَجَهُ مُسْلِمٌ .‏  1‏ .‏‏1 ‏- صحيح.‏ رواه مسلم (2664)‏.‏",
+     "translation": "Abu Hurairah (RAA) narrated that the Messenger of Allah (ﷺ) said:\n“A believer who is strong (and healthy) is better and dearer to Allah than the weak believer, but there is goodness in both of them. Be keen on what benefits you and seek help from Allah, and do not give up. If anything afflicts you do not say, ‘If I had done such and such things, such and such would have happened.’ But say, ‘Allah decrees and what He wills He does,’ for (the utterance) ‘If I had’ provides an opening for the deeds of the devil.” Related by Muslim.",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Bulugh+al-Maram+1724",
+     "saved": false
+    },
+    {
+     "key": "nashaih-1039",
+     "corpus": "nashaih",
+     "citation": "Nashaihul Ibad — Bab Khumasi, bagian 2",
+     "arabic": "وعن سفيان الثوري أنه قال: اختار الفقراء خمسا واختار الأغنياء خمسا: اختار الفقراء راحة النفس، وفراغة القلب، وعبودية الرب، وخفة الحساب، والدرجة العليا، واختار الأغنياء تعب النفس، وشغل القلب، وعبودية الدنيا، وشدة الحساب، والدرجة السفلى.\nوعن عبد الله الأنطاكي (رحمه الله): خمسة هن من دواء القلب: مجالسة الصالحين، وقراءة القرآن، وخلاء البطن، وقيام الليل، والتضرع عند الصباح.\nوعن جمهور العلماء أن الفكرة على خمسة أوجه: فكرة فى آيات الله يتولد منها التوحيد واليقين، وفكرة فى آلاء الله يتولد منها المحبة، وفكرة فى وعد الله تعالى يتولد منها الرغبة، وفكرة فى وعيد الله يتولد منها الهيبة، وفكرة فى تقصير نفسه عن الطاعة مع إحسان الله إليه يتولد منها الحياء.\nوعن بعض الحكماء [قولهم]: بين يدي التقوى خمس عقبات من جاوزها نال التقوى، أولها: اختيار الشدة على النعمة، وثانيها: اختيار الجهد على الراحة، وثالثها: اختيار الذل على العز، ورابعها: اختيار السكوت على الفضول، وخامسها: اختيار الموت على الحياة.\nوعن النبي عليه السلام: النجوى يحصن الأسرار، الصدقة تحصن الأموال، والإخلاص يحصن الأعمال، والصدق يحصن الأقوال، …",
+     "translation": "### Sufyan ats-Tsauri — Lima Pilihan Fakir, Lima Pilihan Kaya\n\n\"Orang-orang fakir memilih lima, orang-orang kaya memilih lima:\n\n**Pilihan kaum fakir:** istirahat jiwa, kelapangan hati, ibadah kepada Rabb, ringannya hisab, derajat tinggi.\n\n**Pilihan kaum kaya:** kepenatan jiwa, kesibukan hati, perbudakan kepada dunia, beratnya hisab, derajat rendah.\"\n\n### 'Abdullah al-Antaki — Lima Obat Hati\n\n\"Lima obat hati: **majelis orang-orang saleh, membaca al-Qur'an, kosongnya perut, qiyamul lail, dan tadharru' (merendah) di waktu subuh**.\"\n\n### Para Ulama — Lima Aspek Tafakur\n\n\"Tafakur ada lima sisi:\n1. **Tafakur pada ayat-ayat (kauniyah) Allah** → lahir tauhid dan yakin.\n2. **Tafakur pada nikmat-nikmat Allah** → lahir mahabbah.\n3. **Tafakur pada janji Allah** → lahir raghbah (keinginan).\n4. **Tafakur pada ancaman Allah** → lahir haibah (rasa takut hormat).\n5. **Tafakur pada kekurangan diri dalam ketaatan padahal Allah berbuat ihsan padanya** → lahir haya' (malu).\"\n\n### Hukama — Lima Tanjakan menuju Takwa\n\n\"Di hadapan takwa ada lima tanjakan, siapa melewatinya mencapai takwa:\n1. **Memilih kesempitan di atas kenikmatan.**\n2. **Memilih kepayahan di atas kenyamanan.**\n3. **Memilih kehinaan di atas kemuliaan.**\n4. **Memilih diam di atas berlebih bicara.**\n5. **Memilih kematian di atas kehidupan (yang penuh maksiat).**\"\n\n### Sabda Nabi ﷺ — Lima Pelindung\n\n…",
+     "language": "id",
+     "grade": null,
+     "more": true,
+     "address": "/kitab?buka=nashaih-1039",
+     "saved": false
+    }
+   ],
+   "low": false,
+   "asked": "words",
+   "bulugh": false
+  },
+  "doa": {
+   "total": 194,
+   "topics": [
+    {
+     "slug": "perlindungan",
+     "name": "Doa Perlindungan",
+     "short": "Perlindungan",
+     "lead": "memohon perlindungan Allah dari keburukan",
+     "count": 65
+    },
+    {
+     "slug": "ampunan",
+     "name": "Doa Minta Ampunan",
+     "short": "Ampunan",
+     "lead": "memohon ampunan Allah atas dosa",
+     "count": 51
+    },
+    {
+     "slug": "tobat",
+     "name": "Doa Taubat",
+     "short": "Taubat",
+     "lead": "kembali kepada Allah setelah berbuat dosa",
+     "count": 40
+    },
+    {
+     "slug": "hidayah",
+     "name": "Doa Minta Hidayah",
+     "short": "Hidayah",
+     "lead": "memohon petunjuk dan keteguhan di jalan yang lurus",
+     "count": 20
+    },
+    {
+     "slug": "syukur",
+     "name": "Doa Syukur",
+     "short": "Syukur",
+     "lead": "mensyukuri nikmat yang Allah berikan",
+     "count": 19
+    },
+    {
+     "slug": "wafat-kubur",
+     "name": "Doa untuk Orang Meninggal",
+     "short": "Yang wafat",
+     "lead": "mendoakan yang telah wafat",
+     "count": 18
+    },
+    {
+     "slug": "waktu-sulit",
+     "name": "Doa Saat Susah",
+     "short": "Saat susah",
+     "lead": "memohon jalan keluar saat hidup terasa berat",
+     "count": 17
+    },
+    {
+     "slug": "rezeki",
+     "name": "Doa Minta Rezeki",
+     "short": "Rezeki",
+     "lead": "memohon rezeki yang halal dan berkah",
+     "count": 17
+    },
+    {
+     "slug": "fitnah",
+     "name": "Doa Terhindar dari Fitnah",
+     "short": "Fitnah",
+     "lead": "memohon dijauhkan dari fitnah dan ujian",
+     "count": 13
+    },
+    {
+     "slug": "sakit-syifa",
+     "name": "Doa untuk Orang Sakit",
+     "short": "Orang sakit",
+     "lead": "memohon kesembuhan bagi yang sakit",
+     "count": 12
+    },
+    {
+     "slug": "pagi-petang",
+     "name": "Dzikir Pagi dan Petang",
+     "short": "Pagi & petang",
+     "lead": "dibaca di pagi dan sore hari",
+     "count": 11
+    },
+    {
+     "slug": "sabar",
+     "name": "Doa Minta Kesabaran",
+     "short": "Sabar",
+     "lead": "memohon kesabaran dalam menghadapi ujian",
+     "count": 9
+    },
+    {
+     "slug": "safar",
+     "name": "Doa Safar dan Naik Kendaraan",
+     "short": "Bepergian",
+     "lead": "dibaca ketika bepergian",
+     "count": 9
+    },
+    {
+     "slug": "keluarga-anak",
+     "name": "Doa untuk Anak dan Keluarga",
+     "short": "Anak & keluarga",
+     "lead": "mendoakan keluarga dan keturunan",
+     "count": 6
+    },
+    {
+     "slug": "ilmu",
+     "name": "Doa Menuntut Ilmu",
+     "short": "Ilmu",
+     "lead": "memohon ilmu yang bermanfaat",
+     "count": 6
+    },
+    {
+     "slug": "hutang",
+     "name": "Doa Lunas Hutang",
+     "short": "Hutang",
+     "lead": "memohon dilunaskan dari beban hutang",
+     "count": 4
+    }
+   ]
+  },
+  "signedIn": false
+ }
+}

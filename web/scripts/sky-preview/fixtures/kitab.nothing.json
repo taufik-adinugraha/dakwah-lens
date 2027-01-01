@@ -1,0 +1,287 @@
+{
+ "page": "kitab",
+ "path": "/kitab",
+ "props": {
+  "query": "xyzabc",
+  "here": "/kitab?q=xyzabc&kitab=quran,bukhari",
+  "shelf": [
+   {
+    "corpus": "quran",
+    "count": 6236,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.96,
+    "on": true
+   },
+   {
+    "corpus": "bukhari",
+    "count": 7554,
+    "language": "en",
+    "leather": "#57297a",
+    "thick": 0.98,
+    "on": true
+   },
+   {
+    "corpus": "muslim",
+    "count": 7218,
+    "language": "id",
+    "leather": "#3f4d17",
+    "thick": 0.98,
+    "on": false
+   },
+   {
+    "corpus": "riyad",
+    "count": 1896,
+    "language": "en",
+    "leather": "#7d1f2d",
+    "thick": 0.81,
+    "on": false
+   },
+   {
+    "corpus": "bulugh",
+    "count": 1767,
+    "language": "en",
+    "leather": "#80420f",
+    "thick": 0.8,
+    "on": false
+   },
+   {
+    "corpus": "tafsir",
+    "count": 11843,
+    "language": "en",
+    "leather": "#6d1b52",
+    "thick": 1.04,
+    "on": false
+   },
+   {
+    "corpus": "bn",
+    "count": 2529,
+    "language": "ar",
+    "leather": "#17407f",
+    "thick": 0.85,
+    "on": false
+   },
+   {
+    "corpus": "umm",
+    "count": 1332,
+    "language": "ar",
+    "leather": "#0c5b6d",
+    "thick": 0.77,
+    "on": false
+   },
+   {
+    "corpus": "fs",
+    "count": 866,
+    "language": "ar",
+    "leather": "#7d1f2d",
+    "thick": 0.71,
+    "on": false
+   },
+   {
+    "corpus": "hs",
+    "count": 747,
+    "language": "ar",
+    "leather": "#80420f",
+    "thick": 0.69,
+    "on": false
+   },
+   {
+    "corpus": "sirah",
+    "count": 228,
+    "language": "ar",
+    "leather": "#6d1b52",
+    "thick": 0.55,
+    "on": false
+   },
+   {
+    "corpus": "fqarib",
+    "count": 183,
+    "language": "id",
+    "leather": "#17407f",
+    "thick": 0.52,
+    "on": false
+   },
+   {
+    "corpus": "fmuin",
+    "count": 112,
+    "language": "ar",
+    "leather": "#0c5b6d",
+    "thick": 0.46,
+    "on": false
+   },
+   {
+    "corpus": "adab",
+    "count": 97,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.44,
+    "on": false
+   },
+   {
+    "corpus": "syamail",
+    "count": 74,
+    "language": "id",
+    "leather": "#57297a",
+    "thick": 0.41,
+    "on": false
+   },
+   {
+    "corpus": "nashaih",
+    "count": 34,
+    "language": "id",
+    "leather": "#3f4d17",
+    "thick": 0.31,
+    "on": false
+   },
+   {
+    "corpus": "bidayat",
+    "count": 28,
+    "language": "id",
+    "leather": "#17407f",
+    "thick": 0.28,
+    "on": false
+   },
+   {
+    "corpus": "aqidah",
+    "count": 12,
+    "language": "id",
+    "leather": "#0c5b6d",
+    "thick": 0.18,
+    "on": false
+   },
+   {
+    "corpus": "ts3",
+    "count": 3,
+    "language": "id",
+    "leather": "#0b5a45",
+    "thick": 0.01,
+    "on": false
+   }
+  ],
+  "answer": {
+   "state": "ok",
+   "passages": [],
+   "low": false,
+   "asked": "words",
+   "bulugh": false
+  },
+  "doa": {
+   "total": 194,
+   "topics": [
+    {
+     "slug": "perlindungan",
+     "name": "Doa Perlindungan",
+     "short": "Perlindungan",
+     "lead": "memohon perlindungan Allah dari keburukan",
+     "count": 65
+    },
+    {
+     "slug": "ampunan",
+     "name": "Doa Minta Ampunan",
+     "short": "Ampunan",
+     "lead": "memohon ampunan Allah atas dosa",
+     "count": 51
+    },
+    {
+     "slug": "tobat",
+     "name": "Doa Taubat",
+     "short": "Taubat",
+     "lead": "kembali kepada Allah setelah berbuat dosa",
+     "count": 40
+    },
+    {
+     "slug": "hidayah",
+     "name": "Doa Minta Hidayah",
+     "short": "Hidayah",
+     "lead": "memohon petunjuk dan keteguhan di jalan yang lurus",
+     "count": 20
+    },
+    {
+     "slug": "syukur",
+     "name": "Doa Syukur",
+     "short": "Syukur",
+     "lead": "mensyukuri nikmat yang Allah berikan",
+     "count": 19
+    },
+    {
+     "slug": "wafat-kubur",
+     "name": "Doa untuk Orang Meninggal",
+     "short": "Yang wafat",
+     "lead": "mendoakan yang telah wafat",
+     "count": 18
+    },
+    {
+     "slug": "waktu-sulit",
+     "name": "Doa Saat Susah",
+     "short": "Saat susah",
+     "lead": "memohon jalan keluar saat hidup terasa berat",
+     "count": 17
+    },
+    {
+     "slug": "rezeki",
+     "name": "Doa Minta Rezeki",
+     "short": "Rezeki",
+     "lead": "memohon rezeki yang halal dan berkah",
+     "count": 17
+    },
+    {
+     "slug": "fitnah",
+     "name": "Doa Terhindar dari Fitnah",
+     "short": "Fitnah",
+     "lead": "memohon dijauhkan dari fitnah dan ujian",
+     "count": 13
+    },
+    {
+     "slug": "sakit-syifa",
+     "name": "Doa untuk Orang Sakit",
+     "short": "Orang sakit",
+     "lead": "memohon kesembuhan bagi yang sakit",
+     "count": 12
+    },
+    {
+     "slug": "pagi-petang",
+     "name": "Dzikir Pagi dan Petang",
+     "short": "Pagi & petang",
+     "lead": "dibaca di pagi dan sore hari",
+     "count": 11
+    },
+    {
+     "slug": "sabar",
+     "name": "Doa Minta Kesabaran",
+     "short": "Sabar",
+     "lead": "memohon kesabaran dalam menghadapi ujian",
+     "count": 9
+    },
+    {
+     "slug": "safar",
+     "name": "Doa Safar dan Naik Kendaraan",
+     "short": "Bepergian",
+     "lead": "dibaca ketika bepergian",
+     "count": 9
+    },
+    {
+     "slug": "keluarga-anak",
+     "name": "Doa untuk Anak dan Keluarga",
+     "short": "Anak & keluarga",
+     "lead": "mendoakan keluarga dan keturunan",
+     "count": 6
+    },
+    {
+     "slug": "ilmu",
+     "name": "Doa Menuntut Ilmu",
+     "short": "Ilmu",
+     "lead": "memohon ilmu yang bermanfaat",
+     "count": 6
+    },
+    {
+     "slug": "hutang",
+     "name": "Doa Lunas Hutang",
+     "short": "Hutang",
+     "lead": "memohon dilunaskan dari beban hutang",
+     "count": 4
+    }
+   ]
+  },
+  "signedIn": false
+ }
+}

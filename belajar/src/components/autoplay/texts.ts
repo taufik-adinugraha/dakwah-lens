@@ -16,7 +16,7 @@
  * promises a human review (plan L11). Pure: the page builds the sequence on
  * the server, and stage.test.ts runs the engine's checks with these sets.
  */
-import { ID_TEXTS, mapLaterWhere, type AutoplayTexts, type MapKindsSaid, type MapLaterName } from "@/lib/autoplay";
+import { ID_TEXTS, type AutoplayTexts, type MapKindsSaid } from "@/lib/autoplay";
 
 const things = (n: number) => (n === 1 ? "thing" : "things");
 
@@ -24,21 +24,6 @@ const things = (n: number) => (n === 1 ? "thing" : "things");
  *  its Indonesian "dan"). */
 const listEn = (names: readonly string[]) =>
   names.length <= 2 ? names.join(" and ") : `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}`;
-
-/** The reassurance's word for what was put aside (the Indonesian yang satu ini / keduanya /
- *  ketiganya / semuanya). */
-const pronounEn = (n: number) => (n === 1 ? "this one" : n === 2 ? "both of them" : n === 3 ? "all three" : "all of them");
-
-/** The postponed steps, every one named, with where they are taught (ID_TEXTS' rule). */
-function laterEn(later: readonly MapLaterName[]): string {
-  const n = later.length;
-  const lead = `${n} more ${n === 1 ? "thing is" : "things are"} in this ayah`;
-  const where = mapLaterWhere(later);
-  const names = listEn(later.map((x) => x.name));
-  if (where === null) return `${lead}, namely ${names}, but we only cover ${n === 1 ? "it" : "them"} later.`;
-  if (where !== "each") return `${lead}, namely ${names}, but we only cover ${n === 1 ? "it" : "them"} in ayah ${where}.`;
-  return `${lead}, but we only cover them later: ${listEn(later.map((x) => `${x.name} in ayah ${x.ayah}`))}.`;
-}
 
 /** After a list of the steps met here, when the ayah has fewer than all three kinds of word (the
  *  Indonesian "Dari tiga jenis kata itu, di ayat ini hanya ada …"; operator 2026-10-18). */
@@ -65,7 +50,7 @@ const ID: AutoplayTexts = {
 const EN: AutoplayTexts = {
   intro: ({ surah, ayah, total }) => `${surah}, ayah ${ayah} of ${total}. Listen, and watch the screen.`,
   recite: "Listen to the imam recite this ayah. The word being recited is marked.",
-  wordIntro: ({ n, translit }) => `Word ${n}: ${translit}. Listen to it.`,
+  wordMeans: ({ n, translit, gloss }) => `That was word ${n}, ${translit}, which means “${gloss}”.`,
   meaning: ({ n, gloss }) => `Word ${n} means “${gloss}”.`,
   structure: (summary) => `How this ayah's sentence is built: ${summary}`,
   structureItems: (item) => `Now how its sentence is built. ${item}`,
@@ -112,8 +97,7 @@ const EN: AutoplayTexts = {
     },
   },
   // The Indonesian templates (ID_TEXTS; pipeline/build_narration.py map_new … map_total) in
-  // English: every counted step named, in teaching order, by its Latin name; a next-level topic
-  // counted, never named; the reassurance after what is put aside (operator 2026-10-15).
+  // English: every counted step named, in teaching order, by its Latin name (operator 2026-10-15).
   lessonMap: {
     new: ({ new: fresh }) =>
       fresh.length ? `This ayah has ${fresh.length} new ${things(fresh.length)} to learn: ${listEn(fresh)}.` : "This ayah has nothing new.",
@@ -123,18 +107,6 @@ const EN: AutoplayTexts = {
         : again.length === 1
           ? `Of what we have learnt, the one we meet again in this ayah is ${again[0]}.${kindsEn(kinds)}`
           : `Of what we have learnt, the ones we meet again in this ayah are ${listEn(again)}.${kindsEn(kinds)}`,
-    later: ({ later, lanjut }) =>
-      [
-        later.length ? laterEn(later) : "",
-        lanjut ? `${later.length ? "There" : "In this ayah there"} ${lanjut === 1 ? "is" : "are"}${later.length ? " also" : ""} ${lanjut} advanced ${lanjut === 1 ? "topic" : "topics"}, which the basic level does not cover.` : "",
-      ]
-        .filter(Boolean)
-        .join(" "),
-    focus: ({ later, lanjut, new: fresh, again, kinds }) =>
-      [
-        later ? `You do not need to memorise ${pronounEn(later)} now${lanjut ? ", nor think about the advanced topics" : ""}.` : `You do not need to think about ${pronounEn(lanjut)} now.`,
-        fresh.length ? `Let us focus on ${listEn(fresh)} first.` : again.length ? `Let us focus on going over ${listEn(again)} first.${kindsEn(kinds)}` : "Let us focus on this ayah first.",
-      ].join(" "),
   },
   learned: ({ new: fresh, again, kinds }) =>
     fresh.length
@@ -170,6 +142,7 @@ const EN: AutoplayTexts = {
     reminder: "Take your time, there is no hurry.",
     skip_offer: "To continue without this practice, click “Skip practice”.",
     surah_done: "Your next choices are on the screen.",
+    words_again: "Now we go back to the first word, and see how each word is put together.",
   },
   guide: {
     mushafLine: "The ayah being recited",

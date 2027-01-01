@@ -191,6 +191,226 @@
         }
       ]
     },
+    "al-ikhlas:1:meaning:1": {
+      "text": "Itu kata pertama, yang artinya katakanlah.",
+      "display": "Itu kata pertama, yaitu قُلْ (qul), yang artinya “katakanlah”.",
+      "highlight": [
+        1
+      ],
+      "focus": "112:1:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/721e25af2c734fb1.mp3",
+        "ms": 2926,
+        "sha256": "52913f77d52161b7ca884d30a75355473882ed46ba0567a3e17e7abb0d88f3a5"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.16
+        },
+        {
+          "t": "kata",
+          "s": 0.208,
+          "e": 0.4
+        },
+        {
+          "t": "pertama, yaitu قُلْ (qul),",
+          "s": 0.448,
+          "e": 1.12
+        },
+        {
+          "t": "yang",
+          "s": 1.152,
+          "e": 1.28
+        },
+        {
+          "t": "artinya",
+          "s": 1.36,
+          "e": 1.84
+        },
+        {
+          "t": "katakanlah.",
+          "s": 1.936,
+          "e": 2.88
+        }
+      ]
+    },
+    "al-ikhlas:1:meaning:2": {
+      "text": "Itu kata kedua, yaitu huwa, yang artinya Dialah.",
+      "display": "Itu kata kedua, yaitu هُوَ (huwa), yang artinya “Dialah”.",
+      "highlight": [
+        2
+      ],
+      "focus": "112:1:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/9f4743ec16caac2f.mp3",
+        "ms": 4127,
+        "sha256": "d80f4e74c713b5d2364557cc7e673e81863191fb699f9f320b664f484a3badcd"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.16
+        },
+        {
+          "t": "kata",
+          "s": 0.208,
+          "e": 0.4
+        },
+        {
+          "t": "kedua,",
+          "s": 0.46,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.08,
+          "e": 1.52
+        },
+        {
+          "t": "هُوَ (huwa),",
+          "s": 1.653,
+          "e": 2.24
+        },
+        {
+          "t": "yang",
+          "s": 2.304,
+          "e": 2.56
+        },
+        {
+          "t": "artinya",
+          "s": 2.62,
+          "e": 3.12
+        },
+        {
+          "t": "Dialah.",
+          "s": 3.264,
+          "e": 4.08
+        }
+      ]
+    },
+    "al-ikhlas:1:meaning:3": {
+      "text": "Itu kata ketiga, yaitu Allohu, yang artinya Alloh.",
+      "display": "Itu kata ketiga, yaitu ٱللَّهُ (Allāhu), yang artinya “Allah”.",
+      "highlight": [
+        3
+      ],
+      "focus": "112:1:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/577ece43ae75579b.mp3",
+        "ms": 4598,
+        "sha256": "8ef4ff86b8789ae30c6f314181ffc4248dce1855096fd002d74ad1a576ea98c4"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.56
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.62,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.24,
+          "e": 1.68
+        },
+        {
+          "t": "ٱللَّهُ (Allāhu),",
+          "s": 1.893,
+          "e": 2.92
+        },
+        {
+          "t": "yang",
+          "s": 2.96,
+          "e": 3.12
+        },
+        {
+          "t": "artinya",
+          "s": 3.18,
+          "e": 3.68
+        },
+        {
+          "t": "Allah.",
+          "s": 3.867,
+          "e": 4.56
+        }
+      ]
+    },
+    "al-ikhlas:1:meaning:4": {
+      "text": "Itu kata keempat, yaitu ahadun, yang artinya Yang Maha Esa.",
+      "display": "Itu kata keempat, yaitu أَحَدٌ (aḥadun), yang artinya “Yang Maha Esa”.",
+      "highlight": [
+        4
+      ],
+      "focus": "112:1:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/52a29267b9ba0d0c.mp3",
+        "ms": 5407,
+        "sha256": "53f002b733bf7ab1fa046e9f281b717cc9c50c4767e56bd7d1ea9e439242928a"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.16
+        },
+        {
+          "t": "kata",
+          "s": 0.224,
+          "e": 0.48
+        },
+        {
+          "t": "keempat,",
+          "s": 0.533,
+          "e": 1.08
+        },
+        {
+          "t": "yaitu",
+          "s": 1.1,
+          "e": 1.44
+        },
+        {
+          "t": "أَحَدٌ (aḥadun),",
+          "s": 1.6,
+          "e": 2.48
+        },
+        {
+          "t": "yang",
+          "s": 2.592,
+          "e": 3.04
+        },
+        {
+          "t": "artinya",
+          "s": 3.12,
+          "e": 3.68
+        },
+        {
+          "t": "Yang",
+          "s": 3.808,
+          "e": 4.32
+        },
+        {
+          "t": "Maha",
+          "s": 4.4,
+          "e": 4.8
+        },
+        {
+          "t": "Esa.",
+          "s": 4.92,
+          "e": 5.36
+        }
+      ]
+    },
     "al-ikhlas:1:map:new": {
       "text": "Di ayat ini tidak ada hal baru.",
       "display": "Di ayat ini tidak ada hal baru.",
@@ -4930,6 +5150,121 @@
         }
       ]
     },
+    "al-ikhlas:2:meaning:1": {
+      "text": "Itu kata pertama, yaitu Allohu, yang artinya Alloh.",
+      "display": "Itu kata pertama, yaitu ٱللَّهُ (Allāhu), yang artinya “Allah”.",
+      "highlight": [
+        1
+      ],
+      "focus": "112:2:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/d32b6c03dc63a4af.mp3",
+        "ms": 5068,
+        "sha256": "a79c85fd77907d4bce3ba5b9cf85e9a0542e2e2b1e01a40364533ffe04f0a1c4"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.28
+        },
+        {
+          "t": "kata",
+          "s": 0.304,
+          "e": 0.4
+        },
+        {
+          "t": "pertama,",
+          "s": 0.464,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.24,
+          "e": 1.76
+        },
+        {
+          "t": "ٱللَّهُ (Allāhu),",
+          "s": 1.947,
+          "e": 2.8
+        },
+        {
+          "t": "yang",
+          "s": 2.88,
+          "e": 3.2
+        },
+        {
+          "t": "artinya",
+          "s": 3.28,
+          "e": 3.84
+        },
+        {
+          "t": "Allah.",
+          "s": 4.08,
+          "e": 5.04
+        }
+      ]
+    },
+    "al-ikhlas:2:meaning:2": {
+      "text": "Itu kata kedua, yang artinya tempat meminta segala sesuatu.",
+      "display": "Itu kata kedua, yaitu ٱلصَّمَدُ (aṣ-ṣamadu), yang artinya “tempat meminta segala sesuatu”.",
+      "highlight": [
+        2
+      ],
+      "focus": "112:2:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/56de925839e04723.mp3",
+        "ms": 4676,
+        "sha256": "e66a277dd7ee34f40d6c03220e1def5b491e17def6da5202383375a4282d31a1"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "kedua, yaitu ٱلصَّمَدُ (aṣ-ṣamadu),",
+          "s": 0.54,
+          "e": 0.96
+        },
+        {
+          "t": "yang",
+          "s": 1.088,
+          "e": 1.6
+        },
+        {
+          "t": "artinya",
+          "s": 1.66,
+          "e": 2.16
+        },
+        {
+          "t": "tempat",
+          "s": 2.256,
+          "e": 2.8
+        },
+        {
+          "t": "meminta",
+          "s": 2.86,
+          "e": 3.36
+        },
+        {
+          "t": "segala",
+          "s": 3.44,
+          "e": 3.92
+        },
+        {
+          "t": "sesuatu.",
+          "s": 3.98,
+          "e": 4.64
+        }
+      ]
+    },
     "al-ikhlas:2:map:new": {
       "text": "Di ayat ini tidak ada hal baru.",
       "display": "Di ayat ini tidak ada hal baru.",
@@ -8965,6 +9300,236 @@
           "t": "ketiga.",
           "s": 2.3,
           "e": 2.88
+        }
+      ]
+    },
+    "al-ikhlas:3:meaning:1": {
+      "text": "Itu kata pertama, yaitu lam, yang artinya tidak.",
+      "display": "Itu kata pertama, yaitu لَمْ (lam), yang artinya “tidak”.",
+      "highlight": [
+        1
+      ],
+      "focus": "112:3:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/bc0f9db059bd2e52.mp3",
+        "ms": 4284,
+        "sha256": "8d0ed22722a7d4254046503d14dce89bdaebcf651823976d1a8d1c20c2e7c150"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.288,
+          "e": 0.48
+        },
+        {
+          "t": "pertama,",
+          "s": 0.544,
+          "e": 1.12
+        },
+        {
+          "t": "yaitu",
+          "s": 1.28,
+          "e": 1.84
+        },
+        {
+          "t": "لَمْ (lam),",
+          "s": 1.94,
+          "e": 2.64
+        },
+        {
+          "t": "yang",
+          "s": 2.672,
+          "e": 2.8
+        },
+        {
+          "t": "artinya",
+          "s": 2.88,
+          "e": 3.44
+        },
+        {
+          "t": "tidak.",
+          "s": 3.547,
+          "e": 4.24
+        }
+      ]
+    },
+    "al-ikhlas:3:meaning:2": {
+      "text": "Itu kata kedua, yaitu yalid, yang artinya beranak.",
+      "display": "Itu kata kedua, yaitu يَلِدْ (yalid), yang artinya “beranak”.",
+      "highlight": [
+        2
+      ],
+      "focus": "112:3:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/84c38a6976cc9686.mp3",
+        "ms": 3788,
+        "sha256": "000dd6118c6cfbcdaa3c3865f9aa5f2b8a1a23de80c955a87006c56a470b47d7"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.24
+        },
+        {
+          "t": "kata",
+          "s": 0.272,
+          "e": 0.4
+        },
+        {
+          "t": "kedua,",
+          "s": 0.46,
+          "e": 0.96
+        },
+        {
+          "t": "yaitu",
+          "s": 1.04,
+          "e": 1.52
+        },
+        {
+          "t": "يَلِدْ (yalid),",
+          "s": 1.64,
+          "e": 2.16
+        },
+        {
+          "t": "yang",
+          "s": 2.24,
+          "e": 2.56
+        },
+        {
+          "t": "artinya",
+          "s": 2.62,
+          "e": 3.04
+        },
+        {
+          "t": "beranak.",
+          "s": 3.12,
+          "e": 3.76
+        }
+      ]
+    },
+    "al-ikhlas:3:meaning:3": {
+      "text": "Itu kata ketiga, yaitu wa lam, yang artinya dan tidak pula.",
+      "display": "Itu kata ketiga, yaitu وَلَمْ (wa lam), yang artinya “dan tidak pula”.",
+      "highlight": [
+        3
+      ],
+      "focus": "112:3:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/bf9aeeedcb6292f4.mp3",
+        "ms": 4754,
+        "sha256": "032d9e663f4f035956d6d13dde1a814d132dcba309ebb08ff1408a98a9881c21"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.52,
+          "e": 1.08
+        },
+        {
+          "t": "yaitu",
+          "s": 1.14,
+          "e": 1.6
+        },
+        {
+          "t": "وَلَمْ (wa lam),",
+          "s": 1.707,
+          "e": 2.4
+        },
+        {
+          "t": "yang",
+          "s": 2.48,
+          "e": 2.8
+        },
+        {
+          "t": "artinya",
+          "s": 2.88,
+          "e": 3.36
+        },
+        {
+          "t": "dan",
+          "s": 3.48,
+          "e": 3.84
+        },
+        {
+          "t": "tidak",
+          "s": 3.907,
+          "e": 4.24
+        },
+        {
+          "t": "pula.",
+          "s": 4.32,
+          "e": 4.72
+        }
+      ]
+    },
+    "al-ikhlas:3:meaning:4": {
+      "text": "Itu kata keempat, yaitu yulad, yang artinya diperanakkan.",
+      "display": "Itu kata keempat, yaitu يُولَدْ (yūlad), yang artinya “diperanakkan”.",
+      "highlight": [
+        4
+      ],
+      "focus": "112:3:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/1b1e5703b1c44841.mp3",
+        "ms": 4441,
+        "sha256": "1e34bb7b86469efedae69341e4899543753c900465ddd53b87cc93ccd6c379c0"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.4
+        },
+        {
+          "t": "kata",
+          "s": 0.432,
+          "e": 0.56
+        },
+        {
+          "t": "keempat,",
+          "s": 0.613,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.24,
+          "e": 1.68
+        },
+        {
+          "t": "يُولَدْ (yūlad),",
+          "s": 1.8,
+          "e": 2.56
+        },
+        {
+          "t": "yang",
+          "s": 2.592,
+          "e": 2.72
+        },
+        {
+          "t": "artinya",
+          "s": 2.78,
+          "e": 3.28
+        },
+        {
+          "t": "diperanakkan.",
+          "s": 3.36,
+          "e": 4.4
         }
       ]
     },
@@ -13989,6 +14554,286 @@
           "t": "keempat.",
           "s": 2.293,
           "e": 2.8
+        }
+      ]
+    },
+    "al-ikhlas:4:meaning:1": {
+      "text": "Itu kata pertama, yaitu wa lam, yang artinya dan tidak.",
+      "display": "Itu kata pertama, yaitu وَلَمْ (wa lam), yang artinya “dan tidak”.",
+      "highlight": [
+        1
+      ],
+      "focus": "112:4:1",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/1832faf486285e36.mp3",
+        "ms": 4519,
+        "sha256": "94c15a7cdf1c41be9c88938f6428c123e783f0549c20985a46b698be808fccce"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "pertama,",
+          "s": 0.528,
+          "e": 1.36
+        },
+        {
+          "t": "yaitu",
+          "s": 1.44,
+          "e": 1.84
+        },
+        {
+          "t": "وَلَمْ (wa lam),",
+          "s": 2.0,
+          "e": 2.84
+        },
+        {
+          "t": "yang",
+          "s": 2.88,
+          "e": 3.04
+        },
+        {
+          "t": "artinya",
+          "s": 3.08,
+          "e": 3.52
+        },
+        {
+          "t": "dan",
+          "s": 3.62,
+          "e": 3.92
+        },
+        {
+          "t": "tidak.",
+          "s": 4.013,
+          "e": 4.48
+        }
+      ]
+    },
+    "al-ikhlas:4:meaning:2": {
+      "text": "Itu kata kedua, yaitu yakun, yang artinya ada.",
+      "display": "Itu kata kedua, yaitu يَكُن (yakun), yang artinya “ada”.",
+      "highlight": [
+        2
+      ],
+      "focus": "112:4:2",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/063050cadf945a68.mp3",
+        "ms": 4049,
+        "sha256": "a94b8c748ca40f4f68ce0bb7523b8d1a8cdd3341679a2f2f595b4c55775e2a93"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.368,
+          "e": 0.56
+        },
+        {
+          "t": "kedua,",
+          "s": 0.64,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.24,
+          "e": 1.68
+        },
+        {
+          "t": "يَكُن (yakun),",
+          "s": 1.82,
+          "e": 2.48
+        },
+        {
+          "t": "yang",
+          "s": 2.544,
+          "e": 2.8
+        },
+        {
+          "t": "artinya",
+          "s": 2.86,
+          "e": 3.36
+        },
+        {
+          "t": "ada.",
+          "s": 3.5,
+          "e": 4.0
+        }
+      ]
+    },
+    "al-ikhlas:4:meaning:3": {
+      "text": "Itu kata ketiga, yaitu lahu, yang artinya bagi-Nya.",
+      "display": "Itu kata ketiga, yaitu لَّهُۥ (lahū), yang artinya “bagi-Nya”.",
+      "highlight": [
+        3
+      ],
+      "focus": "112:4:3",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/cdf9f0387e5a1a51.mp3",
+        "ms": 4598,
+        "sha256": "c4ddfda269dcdd3a05d5b84d7bbbd4121a6fdeedaec3798617af5df0cc9cc206"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "ketiga,",
+          "s": 0.54,
+          "e": 1.16
+        },
+        {
+          "t": "yaitu",
+          "s": 1.22,
+          "e": 1.68
+        },
+        {
+          "t": "لَّهُۥ (lahū),",
+          "s": 1.813,
+          "e": 2.48
+        },
+        {
+          "t": "yang",
+          "s": 2.592,
+          "e": 3.04
+        },
+        {
+          "t": "artinya",
+          "s": 3.1,
+          "e": 3.6
+        },
+        {
+          "t": "bagi-Nya.",
+          "s": 3.712,
+          "e": 4.56
+        }
+      ]
+    },
+    "al-ikhlas:4:meaning:4": {
+      "text": "Itu kata keempat, yaitu kufuwan, yang artinya setara.",
+      "display": "Itu kata keempat, yaitu كُفُوًا (kufuwan), yang artinya “setara”.",
+      "highlight": [
+        4
+      ],
+      "focus": "112:4:4",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/6924940ef5c07a7c.mp3",
+        "ms": 4362,
+        "sha256": "757299c4969004f4184aa958a0a8a744355d00660a28196e4b5df2c03444ec58"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.16
+        },
+        {
+          "t": "kata",
+          "s": 0.208,
+          "e": 0.4
+        },
+        {
+          "t": "keempat,",
+          "s": 0.453,
+          "e": 1.04
+        },
+        {
+          "t": "yaitu",
+          "s": 1.08,
+          "e": 1.44
+        },
+        {
+          "t": "كُفُوًا (kufuwan),",
+          "s": 1.56,
+          "e": 2.56
+        },
+        {
+          "t": "yang",
+          "s": 2.64,
+          "e": 2.96
+        },
+        {
+          "t": "artinya",
+          "s": 3.02,
+          "e": 3.52
+        },
+        {
+          "t": "setara.",
+          "s": 3.62,
+          "e": 4.32
+        }
+      ]
+    },
+    "al-ikhlas:4:meaning:5": {
+      "text": "Itu kata kelima, yaitu ahadun, yang artinya sesuatu.",
+      "display": "Itu kata kelima, yaitu أَحَدٌۢ (aḥadun), yang artinya “sesuatu”.",
+      "highlight": [
+        5
+      ],
+      "focus": "112:4:5",
+      "audio": {
+        "url": "/belajar/media/narration/kang-nandar/al-ikhlas/936eacbc53bbcd13.mp3",
+        "ms": 4519,
+        "sha256": "db3e7c9152af7b9d585a73b57af5681f5dbe506e2ae0f97a5ad49ad9fbc8aa34"
+      },
+      "tokens": [
+        {
+          "t": "Itu",
+          "s": 0.0,
+          "e": 0.32
+        },
+        {
+          "t": "kata",
+          "s": 0.352,
+          "e": 0.48
+        },
+        {
+          "t": "kelima,",
+          "s": 0.52,
+          "e": 1.2
+        },
+        {
+          "t": "yaitu",
+          "s": 1.24,
+          "e": 1.6
+        },
+        {
+          "t": "أَحَدٌۢ (aḥadun),",
+          "s": 1.787,
+          "e": 2.56
+        },
+        {
+          "t": "yang",
+          "s": 2.64,
+          "e": 2.96
+        },
+        {
+          "t": "artinya",
+          "s": 3.02,
+          "e": 3.52
+        },
+        {
+          "t": "sesuatu.",
+          "s": 3.64,
+          "e": 4.48
         }
       ]
     },

@@ -109,7 +109,7 @@ export function ExitPage({
                 const q = questionText(k);
                 if (!q) return null;
                 return (
-                  <li key={k} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-hairline bg-white px-4 py-3">
+                  <li key={k} className="flex flex-wrap items-center justify-between gap-3 rounded-xl white-card px-4 py-3">
                     <span className="min-w-0 flex-1 text-base text-ink">{q}</span>
                     {onUbahKey ? (
                       <button type="button" className="btn-secondary print:hidden" onClick={() => onUbahKey(k)} aria-label={te("ubah_label", { pertanyaan: q })}>
@@ -172,7 +172,7 @@ export function ExitPage({
         </div>
       ) : null}
 
-      {print && answers ? <AnswerPrintout rows={answers} code={code} printedOn={printedOn} /> : null}
+      {print && answers ? <AnswerPrintout rows={answers} vars={vars} code={code} printedOn={printedOn} /> : null}
     </section>
   );
 }

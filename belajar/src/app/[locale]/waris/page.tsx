@@ -3,6 +3,7 @@ import { ArrowRight, Calculator, ChevronDown, ShieldCheck } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { LetterSize } from "@/components/frame/LetterSize";
 import { AiChip } from "@/components/waris/report/AiChip";
 import { Link } from "@/i18n/navigation";
 import { hubHref, warisHref } from "@/lib/routes";
@@ -34,8 +35,11 @@ export default async function WarisTrackPage({ params }: PageProps<"/[locale]/wa
   const tb = await getTranslations("Breadcrumb");
 
   return (
-    <div className="waris mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
-      <Breadcrumb label={tb("label")} items={[{ label: tb("hub"), href: hubHref() }, { label: t("breadcrumb") }]} />
+    <div className="waris kolom-h pt-[calc(var(--atas)+8px)]">
+      <div className="flex items-start justify-between gap-4">
+        <Breadcrumb label={tb("label")} items={[{ label: tb("hub"), href: hubHref() }, { label: t("breadcrumb") }]} />
+        <LetterSize />
+      </div>
 
       <section className="mt-4 max-w-2xl">
         <AiChip label={t("chip")} />
@@ -43,8 +47,25 @@ export default async function WarisTrackPage({ params }: PageProps<"/[locale]/wa
         <p className="mt-4 max-w-prose text-pretty text-lg text-ink-muted">{t("intro")}</p>
       </section>
 
+      {/* The one door, with its button on the first screen: what comes below explains it. */}
+      <section className="mt-6" aria-labelledby="hitung">
+        <h2 id="hitung" className="sr-only">
+          {t("door_title")}
+        </h2>
+        <div className="max-w-2xl rounded-2xl white-card p-5 sm:p-8">
+          <Calculator className="h-7 w-7 text-forest" aria-hidden />
+          <p className="mt-3 font-display text-2xl font-medium text-ink">{t("door_title")}</p>
+          <Link href={warisHref.hitung()} className="btn-primary mt-4 w-full sm:w-auto">
+            {t("door_cta")}
+            <ArrowRight className="h-5 w-5" aria-hidden />
+          </Link>
+          <p className="mt-5 text-pretty text-base text-ink-muted">{t("door_body")}</p>
+          <p className="mt-2 text-pretty text-base text-ink-muted">{t("door_privacy")}</p>
+        </div>
+      </section>
+
       {/* Mandatory label (AGENTS.md): visible, never collapsed. */}
-      <p className="mt-6 flex max-w-2xl items-start gap-2 rounded-xl border-[1.5px] border-notice bg-notice-bg px-4 py-3 text-base font-medium text-ink">
+      <p className="mt-8 flex max-w-2xl items-start gap-2 rounded-xl border-[1.5px] border-notice bg-notice-bg px-4 py-3 text-base font-medium text-ink">
         <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-notice" aria-hidden />
         <span>{t("disclaimer")}</span>
       </p>
@@ -54,7 +75,7 @@ export default async function WarisTrackPage({ params }: PageProps<"/[locale]/wa
           {t("method_heading")}
         </h2>
         <p className="mt-2 font-display text-xl font-medium text-ink">{t("label")}</p>
-        <details className="mt-3 rounded-xl border border-hairline bg-white px-4">
+        <details className="mt-3 rounded-xl white-card px-4">
           <summary className="disclosure-row text-ink">
             {t("label_more")}
             <ChevronDown className="chev h-5 w-5 shrink-0" aria-hidden />
@@ -64,22 +85,6 @@ export default async function WarisTrackPage({ params }: PageProps<"/[locale]/wa
             <p className="text-pretty text-ink-muted">{t("label_scope")}</p>
           </div>
         </details>
-      </section>
-
-      <section className="mt-10" aria-labelledby="hitung">
-        <h2 id="hitung" className="sr-only">
-          {t("door_title")}
-        </h2>
-        <div className="max-w-2xl rounded-2xl border border-hairline bg-white p-5 shadow-sm sm:p-8">
-          <Calculator className="h-7 w-7 text-forest" aria-hidden />
-          <p className="mt-3 font-display text-2xl font-medium text-ink">{t("door_title")}</p>
-          <p className="mt-2 text-pretty text-base text-ink-muted">{t("door_body")}</p>
-          <p className="mt-2 text-pretty text-base text-ink-muted">{t("door_privacy")}</p>
-          <Link href={warisHref.hitung()} className="btn-primary mt-6 w-full sm:w-auto">
-            {t("door_cta")}
-            <ArrowRight className="h-5 w-5" aria-hidden />
-          </Link>
-        </div>
       </section>
     </div>
   );

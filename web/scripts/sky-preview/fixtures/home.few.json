@@ -1,0 +1,34 @@
+{
+  "page": "home",
+  "path": "/",
+  "props": {
+    "videos": [
+      {
+        "title": "Tahukah Kamu: Mengapa Kaum Quraisy yang Memusuhi Nabi Tetap Menitipkan Harta kepadanya?",
+        "href": "/media/video/Q8yAZcLrMw8",
+        "small": "https://i.ytimg.com/vi/Q8yAZcLrMw8/sddefault.jpg",
+        "large": "https://i.ytimg.com/vi/Q8yAZcLrMw8/hq720.jpg",
+        "wide": true
+      }
+    ],
+    "khutbah": [
+      {
+        "title": "Ketika Harga Naik dan Hati Ikut Sempit: Menjaga Keluarga dengan Amanah, Sabar, dan Saling Menolong",
+        "href": "/d/2026-12-24-sosial-keluarga/khutbah",
+        "theme": "Sosial & Keluarga",
+        "briefing": "/d/2026-12-24-sosial-keluarga",
+        "slug": "sosial-keluarga"
+      },
+      {
+        "title": "Berbuat Baik Tanpa Melepas Pegangan Iman",
+        "href": "/d/2026-12-24-toleransi-lintas-iman/khutbah",
+        "theme": "Tema yang Belum Punya Gambar",
+        "briefing": "/d/2026-12-24-toleransi-lintas-iman",
+        "slug": "tema-yang-belum-punya-gambar"
+      }
+    ],
+    "thisWeek": false,
+    "kitabCount": 19,
+    "donationsOpen": true
+  }
+}

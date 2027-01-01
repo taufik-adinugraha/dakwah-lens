@@ -115,15 +115,19 @@ describe("the shipped content holds what a public module must", () => {
 describe("every page carries the AI-assisted label and the 'bukan fatwa' line", () => {
   const messages = { id: json("messages/id.json"), en: json("messages/en.json") } as Record<"id" | "en", Record<string, Record<string, string>>>;
 
-  it("is the layout's footer, on every page, in both languages", () => {
+  it("is at the end of the frame, on every page, in both languages", () => {
     expect(messages.id.Footer.disclaimer).toMatch(/^Dibantu AI, bukan fatwa otoritatif\./);
     expect(messages.en.Footer.disclaimer).toMatch(/^AI-assisted, not an authoritative fatwa\./);
     const layout = read("src/app/[locale]/layout.tsx");
-    expect(layout).toContain("<FooterDisclaimer");
-    expect(layout).toContain('tf("disclaimer")');
-    // Not inside a condition: the footer is drawn for every child of the layout.
-    expect(layout).toMatch(/<footer className="mt-16[^>]*>/);
-    expect(layout.indexOf("<FooterDisclaimer")).toBeGreaterThan(layout.indexOf("<footer"));
+    // Not inside a condition: the frame is drawn around every child of the layout, the page's end after every
+    // page, and the label is the first thing in it, open to the eye (frame.test.ts reads it as it is drawn).
+    expect(layout).toMatch(/<NextIntlClientProvider messages=\{clientMessages\}>\s*<SiteFrame [^\n]*>\{children\}<\/SiteFrame>/);
+    expect(read("src/components/frame/SiteFrame.tsx")).toMatch(/<\/main>\s*<PageEnd \/>/);
+    const end = read("src/components/frame/PageEnd.tsx");
+    expect(end).toMatch(/data-page-end="">\s*<p className="jaga">\s*<FooterDisclaimer module=\{t\("disclaimer"\)\}/);
+    expect(end).toContain('const t = useTranslations("Footer");');
+    // The front page has a frame and an end of its own, with the same label.
+    expect(read("src/components/front/FrontPage.tsx")).toContain('{tf("disclaimer")}');
   });
 
   it("says in the track's own words that it is AI-assisted learning material, not a fatwa", () => {

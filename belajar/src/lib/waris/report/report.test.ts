@@ -91,6 +91,23 @@ describe("plan-anchored numbers", () => {
     expect([wife?.fikih.total?.figure, wife?.court.total?.figure]).toEqual(["1/4", "1/6"]);
   });
 
+  it("the line of the base number names the number after tashih, wherever the engine has one", () => {
+    const seen = new Set<string>();
+    for (const c of PLAN_CASES) {
+      const m = buildReport(c.input, rules, dalil);
+      for (const id of ["fikih", "court"] as const) {
+        const table = m.ringkasan?.columns[id].table;
+        if (!table) continue;
+        const line = renderMsg(table.caption);
+        if (table.tashih) expect(line, c.id).toMatch(new RegExp(`${table.tashih.menjadi} setelah tashih$`));
+        else expect(line, c.id).not.toContain("tashih");
+        seen.add(line);
+      }
+    }
+    // wife, son and daughter: 1/8, 7/12 and 7/24
+    expect([...seen]).toContain("Asal masalah 8, menjadi 24 setelah tashih");
+  });
+
   it("case 11 (non-Muslim daughter): the as-if illustration leads with the after-debts share; each son 7/20", () => {
     const m = buildReport(caseInput("kasus-11"), rules, dalil);
     expect(m.ringkasan?.columns.court.basis).toBe("setelah_utang");

@@ -1,0 +1,465 @@
+/* What every page of Belajar has around and under it: the site's sky, header and foot (src/sky/styles, copies of
+   the main site's), the head of a page, the sheet one reads on, the end of a page. In the layer `components`:
+   above the sky's own rules, below Tailwind's utilities. */
+
+/* The sky's rules ask for their fonts under other names; these are the same files (src/app/fonts). */
+:root {
+  --f-teks: var(--font-nunito);
+  --f-angka: var(--font-digits);
+  --f-judul: var(--font-marcellus);
+  --f-judul-luas: var(--font-marcellus-ext);
+  --f-arab: var(--font-amiri);
+}
+/* THE SHEET, in the light of the hour: the colours of the site's reading pages (web/src/sky/reading/baca.css;
+   frame.test.ts holds them equal), with the green of Belajar for titles. --jj: from the sheet to the sky, how it
+   melts. --dalam: the deep sky from top to bottom, as the engine paints it. */
+:root {
+  --lembar: #f4f8fc;
+  --b-tinta: #1b2944;
+  --b-redup: #4c5b78;
+  --b-h: #14532d;
+  --b-garis: rgb(27 41 68/0.2);
+  --jj: var(--lembar) 0, var(--lembar) 7%, #deeef4 24%, #a9dbee 42%, #62b6ea 62%, #2f86dc 82%, #1a63c6 100%;
+  --kl: #1a63c6;
+  --dalam-1: #09367f;
+  --dalam-2: #0c459f;
+}
+[data-cahaya="pagi"] {
+  --lembar: #fcf6f3;
+  --b-tinta: #2a2342;
+  --b-redup: #5f5577;
+  --b-garis: rgb(42 35 66/0.2);
+  --jj:
+    var(--lembar) 0, #fbf5f3 7%, #f7f2f3 14%, #eeebf3 21%, #e0e0f2 29%, #cdd0f0 36%, #b7beeb 43%, #a0aae4 50%,
+    #8b96db 57%, #7884d1 64%, #6975c7 71%, #5e6ac0 79%, #5863bb 86%, #5560b8 93%, #5560b8 100%;
+  --kl: #5560b8;
+  --dalam-1: #333a8c;
+  --dalam-2: #3e4da5;
+}
+[data-cahaya="sore"] {
+  --lembar: #faefe3;
+  --b-tinta: #301d33;
+  --b-redup: #69505f;
+  --b-garis: rgb(48 29 51/0.22);
+  --jj:
+    var(--lembar) 0, #f9eee3 7%, #f5eae2 14%, #ece2e1 21%, #dcd3dd 29%, #c8c0d8 36%, #b1a9cf 43%, #9891c4 50%,
+    #8179b7 57%, #6c64a9 64%, #5c529d 71%, #504593 79%, #493d8d 86%, #463a8a 93%, #46398a 100%;
+  --kl: #46398a;
+  --dalam-1: #1f1950;
+  --dalam-2: #232468;
+}
+[data-cahaya="malam"] {
+  --lembar: #0b1330;
+  --b-tinta: #d3dcee;
+  --b-redup: #a0b0d2;
+  --b-h: #aef08f;
+  --b-garis: rgb(190 206 240/0.24);
+  --jj: var(--lembar) 0, #0f1a42 40%, #121e4d 100%;
+  --kl: #121e4d;
+  --dalam-1: #070a20;
+  --dalam-2: #0a0e30;
+}
+/* The site's own words keep their size (px); a page grows with the reader's letters (rem). */
+:is(.atas, .kaki-lapang, .lompat) {
+  font: var(--wt) 16.5px/1.65 var(--huruf);
+  letter-spacing: 0.002em;
+}
+
+/* THE SKY behind the page before (and without) its script: deep from top to bottom, as the engine then paints
+   it (components/frame/frame.js). The engine's canvas lies over it. */
+html::before {
+  background: linear-gradient(var(--dalam-1), var(--dalam-2));
+}
+html[data-ruang]:not(.siap) body,
+html.tanpa-gl[data-ruang] body {
+  background: none;
+}
+
+/* ---------- the head of a page, in the sky ---------- */
+/* The column a page's own blocks stand in (`kolom-h`), and the height the header's words take: nothing that has
+   to be seen stands higher than --tepi. */
+:root {
+  --kolom: 64rem;
+  --tepi: 62px;
+}
+@media (min-width: 900px) {
+  :root {
+    --tepi: 72px;
+  }
+}
+/* so low that the header leaves while one scrolls down */
+@media (max-height: 36rem) and (orientation: landscape) {
+  :root {
+    --tepi: 8px;
+  }
+}
+.kepala-h,
+.kolom-h {
+  width: min(var(--kolom), 100% - 2 * var(--m));
+  margin-inline: auto;
+}
+.kepala-h {
+  padding-top: calc(var(--atas) + 8px);
+  text-shadow: var(--teduh);
+}
+.asal-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+/* no page above it and nothing to say beside: "A A" at the end of the title's line */
+.tanpa-asal .asal-h {
+  float: right;
+  margin-left: 16px;
+}
+/* the dot stands before what follows; on a line of its own the paragraph's edge cuts it off */
+.asal-h p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 24px;
+  min-width: 0;
+  margin-left: -8px;
+  padding-left: 8px;
+  clip-path: inset(-8px -8px -8px 0);
+}
+.asal-h a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: var(--wk);
+  color: var(--h);
+  text-decoration: underline 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: 0.3em;
+}
+.asal-h a:hover {
+  text-decoration-thickness: 2px;
+}
+.asal-h a + span {
+  position: relative;
+}
+.asal-h a + span::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: calc(0.7em - 2px);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+}
+.kepala-h .gelar {
+  margin-top: 4px;
+  font-size: clamp(1.75rem, 1.35rem + 1.9vw, 2.6rem);
+  line-height: 1.2;
+}
+/* "A A": they don't grow with the letters */
+.dua-a {
+  flex: none;
+  display: inline-flex;
+  align-items: baseline;
+  margin-right: -8px;
+}
+.dua-a button {
+  width: 42px;
+  height: 44px;
+  font: 400 19px/44px var(--judul);
+}
+.dua-a .besarkan {
+  font-size: 28px;
+}
+.dua-a [aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* the site's own link in the sky, a dot of light with its name; here it grows with the letters */
+.taut {
+  min-height: 3rem;
+  font-size: 1rem;
+}
+
+/* ---------- a lesson as a star (components/Star.tsx), as on the front page ---------- */
+.bintang {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  color: #fff;
+  text-shadow: none;
+}
+.bintang > * {
+  grid-area: 1/1;
+}
+.bintang svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 7px rgb(150 205 255/0.8));
+}
+.bintang path {
+  fill: rgb(20 66 160/0.72);
+  stroke: #e4f1ff;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: fill 0.3s;
+}
+.bintang .arabic-inline {
+  font-size: 1.5rem;
+  line-height: 1;
+  translate: 0 -1px;
+}
+a:is(:hover, :focus-visible) > .bintang path {
+  fill: var(--belajar);
+}
+a:is(:hover, :focus-visible) > .bintang {
+  color: #10260a;
+}
+.untai .bintang {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+/* the thread they hang on, from one star down to the next */
+.untai-turun > li {
+  position: relative;
+}
+.untai-turun > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(1.625rem - 1px);
+  top: 3.4rem;
+  bottom: 0.15rem;
+  width: 1.8px;
+  background: #dcecff;
+  box-shadow: 0 0 4px rgb(150 205 255/0.95);
+  opacity: 0.55;
+}
+
+/* ---------- the sheet one reads on ---------- */
+.lembar {
+  --kabut: 104px;
+  position: relative;
+  margin-top: var(--kabut);
+  margin-bottom: var(--kabut);
+  padding-block: 2px 28px;
+  background: var(--lembar);
+}
+/* it melts into the sky above it and below it */
+.lembar::before,
+.lembar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: var(--kabut);
+  background: linear-gradient(0deg, var(--jj));
+  -webkit-mask: linear-gradient(0deg, #000 40%, transparent);
+  mask: linear-gradient(0deg, #000 40%, transparent);
+  pointer-events: none;
+}
+.lembar::after {
+  bottom: auto;
+  top: 100%;
+  background: linear-gradient(180deg, var(--jj));
+  -webkit-mask: linear-gradient(#000 40%, transparent);
+  mask: linear-gradient(#000 40%, transparent);
+}
+.lembar-isi,
+.lembar-luas {
+  position: relative;
+  width: min(44rem, 100% - 2 * var(--m));
+  margin-inline: auto;
+}
+.lembar-luas {
+  width: min(64rem, 100% - 2 * var(--m));
+}
+@media (min-width: 760px) {
+  .lembar {
+    --kabut: 132px;
+  }
+}
+@media (min-width: 760px) and (max-height: 719px) {
+  .lembar {
+    --kabut: 84px;
+  }
+}
+/* the header, and a phone's bottom bar, over the sheet (frame.js): they take its ink */
+.di-lembar .atas {
+  --tinta-atas: var(--b-tinta);
+  --h: var(--b-h);
+}
+.di-lembar .atas::before {
+  height: 92px;
+  background: linear-gradient(var(--lembar) 74%, transparent);
+}
+@media (max-width: 899px) {
+  .di-lembar .atas .bagian {
+    --h: var(--belajar);
+  }
+  .lembar-bawah.lembar-bawah .atas .bagian {
+    --h: var(--b-h);
+    color: var(--b-tinta);
+  }
+  .lembar-bawah.lembar-bawah .bagian::before {
+    top: 0;
+    background: var(--lembar);
+    border-top: 1px solid var(--b-garis);
+  }
+}
+
+/* ---------- how far the course has come (kosakata/PathMap.tsx) ----------
+   A glass tube, to scale: what a passed level fills is green. */
+.tabung {
+  overflow: hidden;
+  border-radius: 99px;
+  background: linear-gradient(rgb(255 255 255/0.3), rgb(255 255 255/0.08) 38%, rgb(255 255 255/0.05) 62%, rgb(255 255 255/0.22));
+  box-shadow:
+    inset 0 0 0 1.5px rgb(228 241 255/0.72),
+    0 8px 22px -10px rgb(2 8 40/0.6);
+}
+.tabung > * + * {
+  box-shadow: inset 1.5px 0 rgb(228 241 255/0.6);
+}
+.tabung > [data-full] {
+  color: #08301f;
+  background: linear-gradient(#d8fff0, var(--color-good) 45%, #58dcae);
+}
+
+/* what a page says for a moment (library/ClipButton.tsx): above a phone's bottom bar */
+.kabar-bawah {
+  bottom: 1rem;
+}
+@media (max-width: 899px) {
+  html:not(:has([data-lower-edge])) .kabar-bawah {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
+/* A short page (a notice, the head of a test) has the whole window, so that its words stand in the sky and not
+   on the land at the page's foot. */
+#isi {
+  min-height: calc(100svh - 84px);
+}
+
+/* ---------- the end of a page ---------- */
+.ujung {
+  padding: 40px var(--m) 24svh;
+  text-align: center;
+  text-shadow: var(--teduh);
+}
+.ujung .jaga {
+  max-width: 40rem;
+  margin-inline: auto;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.ujung .pintu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 34px;
+  margin-top: 14px;
+}
+
+/* ---------- previous and next ----------
+   They stay at the lower edge of the screen while the page runs on below them, above the five names on a phone, and come
+   to rest at their own place. */
+.ikut-bawah {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  background: var(--lembar);
+}
+@media (max-width: 899px) {
+  .ikut-bawah {
+    bottom: calc(58px + env(safe-area-inset-bottom));
+    transition: bottom 0.32s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .turun .ikut-bawah {
+    bottom: 0;
+  }
+}
+
+/* ---------- while a lesson or a test runs ----------
+   Its own controls have the lower edge (`data-lower-edge`), so the five names leave it; the header stays: it is
+   the way out. */
+@media (max-width: 899px) {
+  html:has([data-lower-edge]) .atas .bagian {
+    display: none;
+  }
+}
+@media (orientation: portrait), (min-height: 36.01rem) {
+  html:has([data-lower-edge]).turun .atas :is(.nama, .alat, .balik, .bagian span, .bumi-kecil) {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  html:has([data-lower-edge]).turun .atas::before {
+    opacity: 1;
+  }
+}
+/* On a screen this low the lesson has all of it: the header stands at the head of the page, and comes for the
+   keyboard. */
+@media (orientation: landscape) and (max-height: 36rem) {
+  html:has([data-lower-edge]).lewat .atas:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  html:has([data-lower-edge]).lewat .atas:not(:focus-within) * {
+    pointer-events: none;
+  }
+  html:has([data-lower-edge]) .atas:focus-within::before {
+    height: var(--atas);
+  }
+}
+html:has([data-lower-edge]) {
+  scroll-padding: var(--tepi) 0 0;
+}
+/* the sky behind the header's words ends with them: under it is the paper */
+html:has([data-lower-edge]) .atas::before {
+  height: var(--tepi);
+  background: linear-gradient(var(--l-atas) 86%, transparent);
+}
+html:has([data-lower-edge]) .arah.ke-atas {
+  display: none;
+}
+
+/* Paper has the page alone: no header, no foot, no sky, and dark letters. */
+@media print {
+  .atas,
+  .lompat,
+  #panggung,
+  .kaki-lapang,
+  .ke-atas,
+  .dua-a {
+    display: none;
+  }
+  .lembar::before,
+  .lembar::after {
+    display: none;
+  }
+  .lembar {
+    margin-block: 0;
+  }
+  .kepala-h {
+    padding-top: 0;
+  }
+  #isi {
+    min-height: 0;
+  }
+  .ujung {
+    padding: 24px 0 0;
+    text-align: left;
+  }
+  html::before {
+    display: none;
+  }
+}

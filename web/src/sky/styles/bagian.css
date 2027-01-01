@@ -1,0 +1,414 @@
+/* Parts used by several pages (engine/bagian.js): the text on a paper scroll, the line with drawings, the winding line,
+   the evidences in the book (with buku.css before this one). Import it in the page that uses them. */
+/* the text on a scroll */
+.tulisan {
+  position: relative;
+  z-index: 1;
+  padding: clamp(52px, 7vw, 74px) clamp(22px, 7%, 54px);
+  font-size: 18px;
+  line-height: 1.66;
+  color: #2b1708;
+}
+.tulisan p + p,
+.tulisan h3 + p {
+  margin-top: 0.8em;
+}
+.tulisan h3 {
+  font: var(--wj) 27px/1.25 var(--judul);
+  color: #6b3a06;
+}
+.tulisan p + h3 {
+  margin-top: 1.4em;
+}
+.tulisan strong {
+  font-weight: 760;
+}
+/* the sign that a page goes on below its first screen (Below.tsx) */
+.ke-bawah {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  /* at the foot of the window, also when the first part is taller */
+  top: calc(100svh - 72px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--m));
+  min-height: 56px;
+  margin-inline: auto;
+  font-size: 17px;
+  line-height: 1.35;
+  color: #fff;
+  text-decoration: none;
+  text-shadow: var(--teduh);
+}
+.ke-bawah .arah {
+  position: static;
+  flex: none;
+  animation: ke-bawah 1.5s ease-in-out infinite alternate;
+}
+.ke-bawah:hover span:not(.arah) {
+  text-decoration: underline 1.5px;
+  text-underline-offset: 0.2em;
+}
+.ke-bawah:focus-visible {
+  outline: 2.5px solid #fff;
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+@keyframes ke-bawah {
+  to {
+    translate: 0 7px;
+  }
+}
+@media (max-width: 899px) {
+  /* above the bar at the bottom */
+  .ke-bawah {
+    top: calc(100svh - var(--buka, 0px) - 136px - env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ke-bawah .arah {
+    animation: none;
+  }
+}
+/* six things on one line */
+.enam {
+  position: relative;
+  height: calc(var(--te, 150) * 1px);
+  margin-top: 26px;
+}
+.enam .lintas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lintas path {
+  stroke: #dcecff;
+}
+.lintas .garis {
+  stroke-width: 2;
+  filter: drop-shadow(0 0 4px rgb(150 205 255/0.95));
+}
+.ikon path {
+  stroke-width: 2.1;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    stroke 0.25s;
+  filter: drop-shadow(0 0 5px rgb(150 205 255/0.95));
+}
+.ikon .tunjuk {
+  stroke: #fff;
+  transform: scale(1.12);
+}
+.ikon .pilih {
+  stroke: var(--h);
+  stroke-width: 2.5;
+  transform: scale(1.22);
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--h) 55%, transparent));
+}
+.pilih-enam li {
+  position: absolute;
+  left: calc(var(--x) * 1px);
+  top: calc(var(--y) * 1px);
+  z-index: 2;
+}
+.pilih-enam :is(button, li > span) {
+  position: absolute;
+  left: calc(var(--lk) * -0.5px);
+  width: calc(var(--lk) * 1px);
+  bottom: -62px;
+  height: 140px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 89px;
+  font-size: 16px;
+  line-height: 1.25;
+  color: var(--tinta);
+  text-shadow: var(--teduh);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pilih-enam [aria-pressed="true"] {
+  font-weight: var(--wk);
+  color: var(--h);
+}
+.pilih-enam button:focus-visible {
+  outline: none;
+}
+.pilih-enam button:focus-visible span {
+  outline: 2.5px solid #fff;
+  outline-offset: 3px;
+}
+/* the book of evidences */
+.dalil {
+  --bw: min(1000px, 100vw - 2 * var(--m) - 132px, 150svh);
+  --lb: 40px;
+}
+.dalil.baca {
+  --bh: max(clamp(330px, 50svh, 460px), var(--perlu, 0px));
+}
+.dalil.baca .buku {
+  margin-top: 34px;
+}
+.dalil .isi .ruj {
+  white-space: pre-line;
+  font-size: clamp(23px, 2vw, 29px);
+}
+.dalil .hal.kanan .isi {
+  justify-content: center;
+  text-align: left;
+}
+.dalil .hal.kanan .isi:not(.arab) p {
+  font-size: 19px;
+  line-height: 1.55;
+  color: #5b3d17;
+}
+.dalil .no {
+  position: absolute;
+  right: 26px;
+  bottom: 16px;
+  font: var(--wj) 19px/1 var(--judul);
+  color: #5b3d17;
+}
+.hidup .sumber-dalil {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+html:not(.hidup) .dalil .buku {
+  display: none;
+}
+.sumber-dalil {
+  max-width: 680px;
+  margin: 24px auto;
+  padding: 0 min(var(--m), 66px);
+  text-align: left;
+}
+.gulung .rol {
+  cursor: pointer;
+}
+.isi .arti .catat {
+  margin-top: 0.7em;
+  font-size: 16px;
+}
+.tulisan ul {
+  margin-top: 0.8em;
+}
+.tulisan li {
+  position: relative;
+  padding-left: 24px;
+  margin-top: 0.6em;
+}
+.tulisan li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9a6420;
+}
+.tulisan h4 {
+  margin-top: 1.1em;
+  font-weight: 760;
+  font-size: 1.02em;
+}
+.tulisan ul + p,
+.tulisan ul + h4,
+.tulisan h4 + p {
+  margin-top: 0.8em;
+}
+.tulisan ul + h3 {
+  margin-top: 1.4em;
+}
+.tulisan a {
+  color: #7a3d00;
+  font-weight: 700;
+}
+.tulisan code {
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.tulisan .ar {
+  font-family: var(--ar);
+  font-size: 1.6em;
+  line-height: 2;
+  text-align: center;
+}
+.tulisan blockquote {
+  margin-top: 0.6em;
+}
+/* the winding line */
+.kelok {
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 0px;
+}
+.kelok > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.kelok .dasar {
+  stroke: #cfe4ff;
+  stroke-width: 1.6;
+  opacity: 0.36;
+}
+.kelok .nyala {
+  stroke: color-mix(in srgb, var(--h) 45%, #fff);
+  stroke-width: 2.6;
+  filter: drop-shadow(0 0 5px rgb(150 205 255/0.95));
+}
+.kelok .kepala circle {
+  fill: #fff;
+}
+.kelok .kepala .pijar {
+  fill: url(#pijar-kelok);
+}
+.kelok li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(176px, 27svh, 250px);
+  padding: 0 9vw 20px calc(var(--li, 300) * 1px);
+  text-align: left;
+  font-size: 18px;
+  line-height: 1.45;
+  text-shadow: var(--teduh);
+}
+.kelok li.kanan {
+  padding: 0 calc(var(--li, 300) * 1px) 20px 9vw;
+  text-align: right;
+  align-items: flex-end;
+}
+.kelok li b {
+  display: block;
+  color: var(--h);
+  font: var(--wj) clamp(31px, 3.9vw, 56px)/1.16 var(--judul);
+}
+.kelok li span {
+  max-width: 25em;
+  text-wrap: balance;
+}
+@media (max-width: 759px) {
+  .dalil {
+    --bw: calc(100vw - 2 * var(--m) - 6px);
+  }
+  .dalil .hal.kanan .isi {
+    padding-top: 0;
+    padding-bottom: 44px;
+  }
+  .dalil .hal.kanan .isi:not(.arab) p {
+    font-size: 16.5px;
+  }
+  .dalil.baca .buku {
+    margin-bottom: 92px;
+  }
+  .tulisan {
+    font-size: 17px;
+  }
+  .pilih-enam :is(button, li > span) {
+    font-size: 15px;
+    bottom: -60px;
+    height: 130px;
+    padding-top: 80px;
+  }
+  .kelok li {
+    min-height: 196px;
+    padding-right: 46px;
+    font-size: 16px;
+  }
+  .kelok li.kanan {
+    padding-left: 46px;
+  }
+  .kelok li b {
+    font-size: 28px;
+  }
+}
+/* without scripts nobody places the drawings: the same things stand as plain lists, and every scroll lies open */
+html:not(.hidup) :is(.buka-gulung, .enam > svg, .kelok > svg) {
+  display: none;
+}
+html:not(.hidup) .enam {
+  height: auto;
+}
+html:not(.hidup) .pilih-enam {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 48px;
+  padding: 0 var(--m);
+}
+html:not(.hidup) .pilih-enam :is(li, button, li > span) {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 0;
+}
+html:not(.hidup) .kelok li {
+  align-items: center;
+  min-height: 0;
+  padding: 18px var(--m);
+  text-align: center;
+}
+/* real logos in a white star: a bright ground without a box, in their official colours */
+.bintang-logo {
+  display: inline-grid;
+  grid-auto-flow: column;
+  place-items: center;
+  gap: 5px;
+  width: 74px;
+  height: 74px;
+  background: radial-gradient(
+    circle,
+    #fff 0 47%,
+    rgb(255 255 255/0.62) 55%,
+    rgb(255 255 255/0.16) 66%,
+    transparent 71%
+  );
+  transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.bintang-logo .lg-asli {
+  width: 35px;
+  height: 35px;
+  display: block;
+}
+.dua-logo {
+  width: 96px;
+  height: 96px;
+}
+.dua-logo .lg-asli {
+  width: 27px;
+  height: 27px;
+}
+.huruf-alat {
+  display: inline-grid;
+  place-items: center;
+  min-height: 52px;
+  font: var(--wj) 21px/1.15 var(--judul);
+  text-wrap: balance;
+}

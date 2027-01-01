@@ -19,7 +19,16 @@ type Notice = "gagal" | "terhapus" | null;
  * "Mulai dari awal", so keyboard and screen-reader users keep their place.
  * The saved copy is the same QState-without-cursor as the tab's draft: it can never hold k6.
  */
-export function SavePanel({ answers, onUlang }: { answers: Answers; onUlang: () => void }) {
+export function SavePanel({
+  answers,
+  onSaved,
+  onUlang,
+}: {
+  /** With what stands on the open screen, also before "Lanjut". */
+  answers: Answers;
+  onSaved: () => void;
+  onUlang: () => void;
+}) {
   const t = useTranslations("Q");
   const saved = useSyncExternalStore(subscribeSaved, readSaved, serverSaved);
   const [notice, setNotice] = useState<Notice>(null);
@@ -38,7 +47,7 @@ export function SavePanel({ answers, onUlang }: { answers: Answers; onUlang: () 
   const same = saved !== null && saved === serialize(answers);
 
   return (
-    <section aria-labelledby="waris-save-heading" className="rounded-2xl border border-hairline bg-white p-4 sm:p-5 print:hidden">
+    <section aria-labelledby="waris-save-heading" className="rounded-2xl white-card p-4 sm:p-5 print:hidden">
       <h2 id="waris-save-heading" className="text-lg font-semibold text-ink">
         {t("ui.jawaban_judul")}
       </h2>
@@ -61,7 +70,10 @@ export function SavePanel({ answers, onUlang }: { answers: Answers; onUlang: () 
           <button
             type="button"
             className="btn-secondary w-full sm:w-auto"
-            onClick={() => setNotice(saveOnDevice(answers) ? null : "gagal")}
+            onClick={() => {
+              onSaved();
+              setNotice(saveOnDevice(answers) ? null : "gagal");
+            }}
           >
             <Save className="h-5 w-5" aria-hidden />
             {saved !== null ? t("ui.simpan_perbarui") : t("ui.simpan")}

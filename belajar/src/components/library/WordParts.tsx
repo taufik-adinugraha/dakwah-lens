@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight, Plus } from "lucide-react";
+import clsx from "clsx";
 import { Fragment, type ReactNode } from "react";
 
 import { clipKey } from "@/lib/clips";
@@ -43,7 +44,7 @@ export type WordPartsLabels = {
 export function WordParts({ data, labels }: { data: PreparedParts; labels: WordPartsLabels }) {
   const wordClip = wordVoice(data.word.ar);
   return (
-    <figure className="rounded-2xl border-[1.5px] border-teal-line bg-paper p-4 sm:p-6">
+    <figure className="py-3">
       <div role="group" aria-label={labels.parts} className="flex flex-col items-center gap-2">
         <div dir="rtl" className="flex flex-col items-center gap-2 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3">
           {data.tiles.map((t, i) => (
@@ -90,15 +91,10 @@ export function WordParts({ data, labels }: { data: PreparedParts; labels: WordP
         </div>
       ))}
 
-      <ol className="mt-5 max-w-prose space-y-2 text-pretty text-base text-ink">
+      <ol className="mt-5 max-w-prose list-decimal space-y-2 pl-6 text-pretty text-base text-ink">
         {data.steps.map((s, i) => (
-          <li key={i} className="flex gap-3">
-            <span aria-hidden className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest-tint text-sm font-semibold text-forest">
-              {i + 1}
-            </span>
-            <span>
-              <TermText tokens={s} emphasis />
-            </span>
+          <li key={i} className="pl-1">
+            <TermText tokens={s} emphasis />
           </li>
         ))}
       </ol>
@@ -139,9 +135,7 @@ function Tile({
   return (
     <div
       dir="ltr"
-      className={`flex min-w-[6.5rem] max-w-full flex-col items-center rounded-xl bg-white px-4 py-2 text-center ${
-        result ? "stage-card" : "border-[1.5px] border-teal-line"
-      }`}
+      className={clsx("tile flex min-w-[6.5rem] max-w-full flex-col items-center rounded-2xl px-4 text-center", result ? "py-3" : "py-2")}
     >
       {/* The tile's border above the word, its transliteration under it: room for the marks
           (ar-clear, globals.css; operator 2026-10-17). */}

@@ -1,0 +1,20 @@
+{
+  "page": "search",
+  "path": "/cari",
+  "props": {
+    "query": "asdfgh",
+    "only": null,
+    "answer": {
+      "state": "nothing",
+      "groups": [],
+      "meant": null,
+      "missing": null,
+      "kitabFirst": false,
+      "partial": false
+    },
+    "video": {
+      "youtubeId": "IdojE6VOaMk",
+      "shape": "vertical"
+    }
+  }
+}

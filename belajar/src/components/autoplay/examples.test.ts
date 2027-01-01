@@ -174,7 +174,7 @@ describe("which examples a lesson plays (src/lib/autoplay/examples.ts)", () => {
       "concept:majrur:ex → 1:1:1",
       "concept:huruf-jar:ex → 1:1:1",
     ]);
-    // al-ḥamdu's base form IS the word: the lesson recites it when the step opens, so no beat.
+    // al-ḥamdu's base form IS the word: the lesson recites it with its meaning, so no beat.
     expect(rows[2]).toEqual([
       "w2:compose → 1:2:2#allahu",
       "w3:compose → 1:2:3#rabbu",
@@ -263,7 +263,7 @@ describe("which examples a lesson plays (src/lib/autoplay/examples.ts)", () => {
   // The one exception (coordinator's decision, the same day): the ayah's LAST word is recited once
   // more after the last line of its composition — the line that says the imam stops on it and
   // what is not heard there; no next word follows it.
-  it("the lesson's own word is recited once, when its step opens: no composition but that of the ayah's last word ends with it, and no beat repeats it after its own line", () => {
+  it("the lesson's own word is recited once, with its meaning: no composition but that of the ayah's last word ends with it, and no beat repeats it after its own line", () => {
     const stops: string[] = [];
     for (const l of every) {
       const n = l.ayah.words.length;
@@ -273,7 +273,7 @@ describe("which examples a lesson plays (src/lib/autoplay/examples.ts)", () => {
       const unit = composeFor(l.slug)?.words[l.ayah.words[n - 1].loc];
       const stop = !!unit && unit.frames[unit.frames.length - 1].note === STOP_NOTE;
       if (stop) stops.push(`${l.seq.lessonKey}:w${n}`);
-      // One step recites each word, its opening step — with compositions or without.
+      // One step recites each word, the one that says what it means — with compositions or without.
       expect(l.seq.steps.filter((st) => st.recite?.target === "word").map((st) => st.id), l.seq.lessonKey).toEqual([...l.ayah.words.map((_, i) => `w${i + 1}:recite`), ...(stop ? [`w${n}:compose`] : [])]);
       for (const st of l.seq.steps) {
         const where = `${l.seq.lessonKey} ${st.id}`;
@@ -285,8 +285,8 @@ describe("which examples a lesson plays (src/lib/autoplay/examples.ts)", () => {
     }
     // Al-Ikhlas, composed since 2026-10-19: Al-Ikhlas 1 teaches nothing new (its three concepts are
     // next-level since 2026-10-13), so its only beats are its compositions' — none: each of its two
-    // base frames shows the word itself (Allāhu, aḥadun), which the lesson recites when the word's step
-    // opens (a gap with its reason, as al-ḥamdu's in Al-Fatihah 2). Al-Ikhlas 3 teaches the lam that
+    // base frames shows the word itself (Allāhu, aḥadun), which the lesson recites with the
+    // word's meaning (a gap with its reason, as al-ḥamdu's in Al-Fatihah 2). Al-Ikhlas 3 teaches the lam that
     // negates and jazms, then majzum: one beat each, the lesson's own words — and, once the narrator's
     // recordings of its two bentuk dasar exist (yalidu, yūladu: no reciter says them; recorded
     // 2026-10-19), the compositions of words 2 and 4 play them before the concept lines.
@@ -543,8 +543,8 @@ describe("every beat has its Arabic and a recording, and says what is heard (che
       forget(l, "w1:base:2");
     }, /w1:compose: base frame\(s\) 2 have neither a recording of the bentuk dasar nor a reason/],
     // Plan L24 (2026-10-13): this fault used to be the opposite one, "a word whose harakah its line
-    // explains, with neither its recitation nor a reason". A word is now recited once, when its
-    // step opens: a beat that recites it again after its own line is the fault.
+    // explains, with neither its recitation nor a reason". A word is now recited once, with its
+    // meaning: a beat that recites it again after its own line is the fault.
     ["a word's own line followed by a beat that recites the word again (the explain step, composed or not)", -1, (l) => void (step(l, "w2").examples = [beat(l, "concept:fiil-amr:1")]), /w2: a explain step has example beats/],
     ["a base example played before its base frame's line", 1, (l) => void (beat(l, "w1:base:2").after = 0), /does not come after the last line of its base frame/],
     ["a base example on a frame that is not a base frame", 1, (l) => {
@@ -837,8 +837,8 @@ describe("the lesson's own word is recited once, and its step does not wait for 
     }
     expect({ line: ends.line, imam: ends.imam }).toEqual({ line: 22, imam: 7 });
     // None of the 22 closes on a bentuk dasar's recording: the forms that were once the last frame
-    // (al-ḥamdu 1:2:1, na‘budu 1:5:2) ARE the word itself, which the lesson recited when the step
-    // opened, so they have no beat and the step ends with its last line.
+    // (al-ḥamdu 1:2:1, na‘budu 1:5:2) ARE the word itself, which the lesson recited with its
+    // meaning, so they have no beat and the step ends with its last line.
     expect(ends.tail).toEqual([]);
     // Which last lines wait for a render is the manifest's to say: each has no audio there.
     const lines = narrationFor("al-fatihah")?.lines ?? {};
@@ -853,7 +853,7 @@ describe("the lesson's own word is recited once, and its step does not wait for 
     }
   });
 
-  it("caption-only (the English pages: no surah's own lines are voiced in English): the first hearing keeps its caption's reading time", () => {
+  it("caption-only (the English pages: no surah's own lines are voiced in English): no word waits either — what it means comes right after it, with its own reading time (2026-12-30)", () => {
     // Al-Ikhlas, An-Nas and Al-Falaq have a voice since 2026-10-20/21 (their Indonesian pages are
     // narrated like Al-Fatihah's); only the English pages of every surah stay caption-only.
     const captionOnly = ["al-fatihah", "al-ikhlas", "an-nas", "al-falaq"].flatMap((slug) => surah(slug).ayat.map((a) => lessonOf(surah(slug), a, "en")));
@@ -861,27 +861,18 @@ describe("the lesson's own word is recited once, and its step does not wait for 
     // The Mu'awwidzat's shared lines have a voice all the same: what decides is the word's own line.
     expect(every.filter((l) => l.slug !== "al-fatihah").every((l) => l.seq.hasAudio)).toBe(true);
     for (const l of captionOnly) {
-      for (const pace of ["biasa", "pelan"] as const) {
-        const seen = new Set<number>();
-        for (const r of recited(l.seq, pace)) {
-          if (r.what.endsWith("=ayah")) continue;
-          // An ayah's last word once more after its composition (Al-Fatihah in English): no new
-          // caption appears — the line that says the imam stops on it stays, and was just read
-          // for its reading time — so nothing more is waited for.
-          if (l.seq.steps[r.idx].kind === "compose") {
-            expect([r.what, r.minMs], `${l.seq.lessonKey} ${pace}`).toEqual([r.what, 0]);
-            continue;
-          }
-          const first = !seen.has(r.idx);
-          seen.add(r.idx);
-          const caption = l.seq.steps[r.idx].caption;
-          // (the second hearing of "Pelan" never had a hold)
-          expect([r.what, r.minMs], `${l.seq.lessonKey} ${pace}`).toEqual([r.what, first ? captionMs(caption, pace) : 0]);
-          if (first) expect(r.minMs, r.what).toBeGreaterThanOrEqual(pace === "pelan" ? 6000 : 5000);
-        }
+      for (const pace of PACES) {
+        for (const r of recited(l.seq, pace)) if (!r.what.endsWith("=ayah")) expect([r.what, r.minMs], `${l.seq.lessonKey} ${pace}`).toEqual([r.what, 0]);
+        if (pace === "tunggu") continue; // waits for Lanjut, whatever the line's length
+        const states = run(l.seq, started(l.seq, pace));
+        l.seq.steps.forEach((st, idx) => {
+          if (st.kind !== "recite_word") return;
+          const read = states.find((x) => x.idx === idx && x.activity?.kind === "read");
+          const ms = captionMs(st.cues[0].parts[0], pace);
+          expect(read?.activity, `${l.seq.lessonKey} ${pace} ${st.id}`).toMatchObject({ kind: "read", ms });
+          expect(ms, st.id).toBeGreaterThanOrEqual(pace === "pelan" ? 6000 : 5000);
+        });
       }
-      // "Tunggu saya" waits for Lanjut instead, as before.
-      for (const r of recited(l.seq, "tunggu")) expect(r.minMs, `${l.seq.lessonKey} tunggu ${r.what}`).toBe(0);
     }
   });
 });
@@ -997,7 +988,7 @@ describe("how the lesson plays an example beat (machine.ts)", () => {
     const s = atBeat(l.seq, "concept:huruf-jar:1");
     expect(s.idx).toBe(idx);
     const saved = positionToSave(l.seq, s);
-    expect(saved).toBe(JSON.stringify({ v: 1, step: "concept:huruf-jar:ex" }));
+    expect(saved).toBe(JSON.stringify({ v: 2, step: "concept:huruf-jar:ex" }));
     expect(restoreIndex(l.seq, saved ?? null)).toBe(idx);
     // "Lanjutkan dari langkah N": the resume line, then the example.
     const resumed = started(l.seq, "biasa", idx);
@@ -1117,19 +1108,21 @@ describe("what the stage shows during a beat (caption.ts)", () => {
     expect([gap.activity?.kind, stageFrame(l.seq, gap)?.frame, stageExample(l.seq, gap)?.beat.id]).toEqual(["wait", 2, "w1:base:2"]);
     const resumed = reduceAutoplay(l.seq, reduceAutoplay(l.seq, s, { type: "pause" }), { type: "resume" });
     expect(stageFrame(l.seq, resumed)?.frame).toBe(2);
-    // The joined word is no longer recited at the end of the step (plan L24; until 2026-10-13 the
-    // next recitation of a word was word 1 again, over the last frame, "recited"): the step ends
-    // on its last frame with its last line, and the next word the imam says is word 2.
+    // The joined word is not recited at the end of the step (plan L24; until 2026-10-13 the next
+    // recitation of a word was word 1 again, over the last frame, "recited"): the step ends on its
+    // last frame with its last line. Nor is the next word: each was heard with its meaning, before
+    // the first was taken apart (2026-12-30). The next is the ayah's last, where the imam stops.
     const rest = run(l.seq, next, (x) => x.activity?.kind === "recite" && x.activity.target === "word" && x.activity.example === undefined);
     const opening = rest[rest.length - 1];
-    expect([l.seq.steps[opening.idx].id, opening.activity?.kind === "recite" && opening.activity.target === "word" ? opening.activity.word : null]).toEqual(["w2:recite", 2]);
+    const lastWord = l.ayah.words.length;
+    expect([l.seq.steps[opening.idx].id, opening.activity?.kind === "recite" && opening.activity.target === "word" ? opening.activity.word : null]).toEqual([`w${lastWord}:compose`, lastWord]);
     const ending = rest.filter((x) => x.idx === s.idx).at(-1);
     expect([ending?.activity?.kind, ending && stageFrame(l.seq, ending)?.frame, ending && stageFrame(l.seq, ending)?.recited, ending && stageExample(l.seq, ending)]).toEqual(["wait", 5, false, null]);
   });
 
   // Until 2026-10-13 this test was "a word's own recitation after its line (a word without a
   // composition): the word card stays" — the beat "w2:word". Plan L24 took that second recitation
-  // away: the line is followed by the next word's opening step.
+  // away: the line is followed by the next word's.
   it("a word without a composition (UNCOMPOSED: Al-Falaq 1's words with no file behind the slug; the real Al-Falaq 1 until 2026-10-20, An-Nas 1 until the same day and Al-Ikhlas 1 until 2026-10-19, when they were composed): after its line the lesson goes straight to the next word — no beat, nothing recited in between", () => {
     const l = lessonOf(UNCOMPOSED, UNCOMPOSED.ayat[0]);
     const idx = l.seq.steps.findIndex((x) => x.id === "w2");
@@ -1140,7 +1133,7 @@ describe("what the stage shows during a beat (caption.ts)", () => {
     expect(here.some((x) => x.activity?.kind === "recite")).toBe(false);
     expect(here.every((x) => stageExample(l.seq, x) === null)).toBe(true);
     const next = states[states.length - 1];
-    expect([l.seq.steps[next.idx].id, next.activity?.kind, stageMarks(l.seq, next)]).toEqual(["w3:recite", "recite", { marked: [3], focus: 3 }]);
+    expect([l.seq.steps[next.idx].id, next.activity?.kind === "recite", stageMarks(l.seq, next)]).toEqual(["w3", false, { marked: [3], focus: 3 }]);
   });
 });
 

@@ -1,0 +1,2282 @@
+{
+ "page": "radar",
+ "path": "/radar",
+ "props": {
+  "platforms": [
+   {
+    "key": "mainstream",
+    "count": 10810,
+    "tone": [
+     2094,
+     6964,
+     1752
+    ],
+    "topTopic": "Perayaan Natal 2026"
+   },
+   {
+    "key": "youtube",
+    "count": 9208,
+    "tone": [
+     712,
+     3955,
+     1648
+    ],
+    "topTopic": "Kematian Bos Showroom di Depok dan Tuntutan Autopsi Ulang"
+   }
+  ],
+  "paused": [
+   "tiktok",
+   "x",
+   "instagram",
+   "facebook"
+  ],
+  "total": 20018,
+  "from": "2026-12-22",
+  "to": "2026-12-29",
+  "unlabelled": 2893,
+  "topics": [
+   {
+    "name": "Perayaan Natal 2026",
+    "full": "Perayaan Natal 2026: Misa, Gereja, Pengamanan, dan Toleransi",
+    "count": 549,
+    "sources": 81,
+    "keywords": [
+     "natal",
+     "misa natal",
+     "sterilisasi gereja",
+     "pesan natal",
+     "ibadah natal",
+     "malam natal",
+     "katedral",
+     "gegana"
+    ],
+    "posts": [
+     {
+      "title": "Umat Islam Pilih Sikap Terhadap Perayaan Natal Agar Aqidah Terjaga",
+      "author": "Tribun Aceh",
+      "url": "https://aceh.tribunnews.com/opini/1060924/umat-islam-pilih-sikap-terhadap-perayaan-natal-agar-aqidah-terjaga",
+      "tone": "neutral",
+      "match": 80
+     },
+     {
+      "title": "Saat Misa Natal dan Sholat Jumat Berjalan Berdampingan di Jantung Ibu Kota",
+      "author": "Republika",
+      "url": "https://visual.republika.co.id/berita/tqluii375/saat-misa-natal-dan-sholat-jumat-berjalan-berdampingan-di-jantung-ibu-kota",
+      "tone": "positive",
+      "match": 70
+     },
+     {
+      "title": "Natal di Manado: Jemaat Pulang Ibadah, Anggota GP Ansor Bantu Atur Lalu Lintas",
+      "author": "Tribun Manado",
+      "url": "https://manado.tribunnews.com/manado/1905101/natal-di-manado-jemaat-pulang-ibadah-anggota-gp-ansor-bantu-atur-lalu-lintas",
+      "tone": "positive",
+      "match": 70
+     },
+     {
+      "title": "Natal di Kota Kelahiran Yesus Berubah Muram: Ribuan Peziarah 'Menghilang', Hotel Terpaksa Tutup",
+      "author": "Tribunnews",
+      "url": "https://www.tribunnews.com/internasional/7929172/natal-di-kota-kelahiran-yesus-berubah-muram-ribuan-peziarah-menghilang-hotel-terpaksa-tutup",
+      "tone": "negative",
+      "match": 70
+     }
+    ],
+    "outlets": [
+     {
+      "name": "RRI",
+      "count": 59
+     },
+     {
+      "name": "Pos Kupang",
+      "count": 44
+     },
+     {
+      "name": "Tribun Manado",
+      "count": 35
+     }
+    ],
+    "counts": [
+     477,
+     72
+    ],
+    "tone": [
+     [
+      93,
+      365,
+      19
+     ],
+     [
+      4,
+      66,
+      2
+     ]
+    ],
+    "days": [
+     [
+      19,
+      38,
+      157,
+      183,
+      40,
+      40
+     ],
+     [
+      18,
+      4,
+      39,
+      11,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "Lingkungan, Cuaca, dan Bencana",
+    "full": "Lingkungan, Cuaca, dan Bencana",
+    "count": 474,
+    "sources": 127,
+    "keywords": [
+     "banjir",
+     "longsor",
+     "bencana",
+     "BMKG",
+     "cuaca ekstrem",
+     "hujan lebat",
+     "gelombang tinggi",
+     "banjir rob"
+    ],
+    "posts": [
+     {
+      "title": "Dari Kesadaran ke Jihad Ekologis",
+      "author": "Republika",
+      "url": "https://opini.republika.co.id/berita/tqldvf483/dari-kesadaran-ke-jihad-ekologis",
+      "tone": "negative",
+      "match": 80
+     },
+     {
+      "title": "Menggugat Langit, Melupakan Hulu",
+      "author": "Republika",
+      "url": "https://opini.republika.co.id/berita/tqlmnz393/menggugat-langit-melupakan-hulu",
+      "tone": "negative",
+      "match": 65
+     },
+     {
+      "title": "Kubah dan Atap Masjid di Brebes Ambruk saat Salat Jumat, Korban: Kepala Saya Tembus Plafon",
+      "author": "Tribunnews",
+      "url": "https://www.tribunnews.com/regional/7929742/kubah-dan-atap-masjid-di-brebes-ambruk-saat-salat-jumat-korban-kepala-saya-tembus-plafon",
+      "tone": "negative",
+      "match": 60
+     },
+     {
+      "title": "FOTO: Petani Lima Puluh Kota Berjibaku Amankan Hasil Tani dari Banjir",
+      "author": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/nasional/20261222181227-22-1441978/foto-petani-lima-puluh-kota-berjibaku-amankan-hasil-tani-dari-banjir",
+      "tone": "negative",
+      "match": 60
+     },
+     {
+      "title": "Hampir 3 Juta Hektare Karhutla, Pemerintah Adalah Sumber Bencana‼️",
+      "author": "Indonesia Baru",
+      "url": "https://www.youtube.com/watch?v=8O69TnsWMQU",
+      "tone": "negative",
+      "match": 60
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Tribun Manado",
+      "count": 38
+     },
+     {
+      "name": "Banjarmasin Post",
+      "count": 26
+     },
+     {
+      "name": "Tribun Kaltim",
+      "count": 26
+     }
+    ],
+    "counts": [
+     352,
+     122
+    ],
+    "tone": [
+     [
+      60,
+      168,
+      124
+     ],
+     [
+      24,
+      29,
+      69
+     ]
+    ],
+    "days": [
+     [
+      32,
+      42,
+      46,
+      84,
+      56,
+      92
+     ],
+     [
+      4,
+      21,
+      55,
+      3,
+      6,
+      33
+     ]
+    ]
+   },
+   {
+    "name": "Hukum dan Kriminalitas",
+    "full": "Hukum dan Kriminalitas",
+    "count": 463,
+    "sources": 109,
+    "keywords": [
+     "tersangka",
+     "narkoba",
+     "korupsi",
+     "kejagung",
+     "KPK",
+     "kapolri",
+     "polda metro jaya",
+     "divonis"
+    ],
+    "posts": [
+     {
+      "title": "Ayah di Gununghalu yang Cabuli Anak Kandungnya Kini Ditahan",
+      "author": "Republika",
+      "url": "https://rejabar.republika.co.id/berita/tqlo1p484/ayah-di-gununghalu-yang-cabuli-anak-kandungnya-kini-ditahan",
+      "tone": "positive",
+      "match": 88
+     },
+     {
+      "title": "MOTIF Ayah di Deli Serdang Tega Aniaya Anaknya Pakai Batu Bata, Tes Urine Positif Narkoba",
+      "author": "Tribun Sumut",
+      "url": "https://medan.tribunnews.com/news/1825434/motif-ayah-di-deli-serdang-tega-aniaya-anaknya-pakai-batu-bata-tes-urine-positif-narkoba",
+      "tone": "positive",
+      "match": 85
+     },
+     {
+      "title": "KPK Tetapkan Eks Menag Gus Yaqut Sebagai Tersangka Korupsi Kuota Haji!",
+      "author": "CNBC Indonesia",
+      "url": "https://www.cnbcindonesia.com/news/20261226050154-4-797264/kpk-tetapkan-eks-menag-gus-yaqut-sebagai-tersangka-korupsi-kuota-haji",
+      "tone": "positive",
+      "match": 80
+     },
+     {
+      "title": "KPK: Korupsi Kuota Haji Rugikan Jemaah dan Cederai Keadilan Masyarakat",
+      "author": "Detik",
+      "url": "https://news.detik.com/berita/d-8810043/kpk-korupsi-kuota-haji-rugikan-jemaah-dan-cederai-keadilan-masyarakat",
+      "tone": "negative",
+      "match": 80
+     },
+     {
+      "title": "KPK Telaah Aliran Duit Percepatan Haji di Putusan Yaqut",
+      "author": "Detik",
+      "url": "https://news.detik.com/berita/d-8810037/kpk-telaah-aliran-duit-percepatan-haji-di-putusan-yaqut",
+      "tone": "positive",
+      "match": 80
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Detik",
+      "count": 45
+     },
+     {
+      "name": "Tribun Sumut",
+      "count": 41
+     },
+     {
+      "name": "CNN Indonesia",
+      "count": 28
+     }
+    ],
+    "counts": [
+     342,
+     121
+    ],
+    "tone": [
+     [
+      175,
+      89,
+      78
+     ],
+     [
+      39,
+      53,
+      29
+     ]
+    ],
+    "days": [
+     [
+      53,
+      48,
+      57,
+      50,
+      51,
+      83
+     ],
+     [
+      22,
+      42,
+      27,
+      25,
+      2,
+      3
+     ]
+    ]
+   },
+   {
+    "name": "Arus Mudik dan Pengamanan Libur Nataru 2026/2027",
+    "full": "Arus Mudik dan Pengamanan Libur Nataru 2026/2027",
+    "count": 453,
+    "sources": 68,
+    "keywords": [
+     "libur nataru",
+     "nataru",
+     "contraflow",
+     "one way",
+     "operasi lilin",
+     "arus balik",
+     "jasa marga",
+     "pos pengamanan"
+    ],
+    "posts": [
+     {
+      "title": "Masjid As-Salam Beroperasi 24 Jam demi Pelintas Nataru, Siapkan Tempat Rehat hingga Kopi Hangat",
+      "author": "Republika",
+      "url": "https://khazanah.republika.co.id/berita/tqllsw483/masjid-assalam-beroperasi-24-jam-demi-pelintas-nataru-siapkan-tempat-rehat-hingga-kopi-hangat",
+      "tone": "positive",
+      "match": 65
+     },
+     {
+      "title": "Komdigi Dorong Orangtua Atur Penggunaan Gawai Anak Selama Liburan",
+      "author": "Liputan6",
+      "url": "https://berita.liputan6.com/peristiwa/read/8360148/komdigi-dorong-orangtua-atur-penggunaan-gawai-anak-selama-liburan",
+      "tone": "neutral",
+      "match": 55
+     },
+     {
+      "title": "Libur Nataru 2026-2027, Sopir Travel di Terminal Mallengkeri Makassar Menjerit",
+      "author": "Tribun Timur",
+      "url": "https://makassar.tribunnews.com/makassar/1861761/libur-nataru-2026-2027-sopir-travel-di-terminal-mallengkeri-makassar-menjerit",
+      "tone": "negative",
+      "match": 55
+     },
+     {
+      "title": "Libur Nataru, Masjid Agung Rahayu Wonogiri Jadi Persinggahan Pemudik | LPP RRI",
+      "author": "RRI",
+      "url": "https://www.rri.co.id/nataru/3012540/libur-nataru-masjid-agung-rahayu-wonogiri-jadi-persinggahan-pemudik",
+      "tone": "positive",
+      "match": 45
+     },
+     {
+      "title": "DPR Minta Pemerintah Kendalikan Harga Pangan jelang Nataru | LPP RRI",
+      "author": "RRI",
+      "url": "https://www.rri.co.id/nataru/3011081/dpr-minta-pemerintah-kendalikan-harga-pangan-jelang-nataru",
+      "tone": "negative",
+      "match": 45
+     }
+    ],
+    "outlets": [
+     {
+      "name": "RRI",
+      "count": 43
+     },
+     {
+      "name": "Tribun Sumut",
+      "count": 26
+     },
+     {
+      "name": "Antara",
+      "count": 25
+     }
+    ],
+    "counts": [
+     377,
+     76
+    ],
+    "tone": [
+     [
+      34,
+      332,
+      11
+     ],
+     [
+      6,
+      66,
+      4
+     ]
+    ],
+    "days": [
+     [
+      34,
+      56,
+      76,
+      62,
+      52,
+      97
+     ],
+     [
+      11,
+      17,
+      40,
+      1,
+      2,
+      5
+     ]
+    ]
+   },
+   {
+    "name": "Pemerintahan dan Kebijakan",
+    "full": "Pemerintahan dan Kebijakan",
+    "count": 430,
+    "sources": 84,
+    "keywords": [
+     "kabinet",
+     "presiden prabowo",
+     "pemprov",
+     "pemkab",
+     "pemkot",
+     "APBD",
+     "wali kota",
+     "gubernur"
+    ],
+    "posts": [
+     {
+      "title": "Tanah Blang Padang Kembali: Kemenangan Sejarah, Keadilan, dan Amanah untuk Rakyat Aceh",
+      "author": "Tribun Aceh",
+      "url": "https://aceh.tribunnews.com/opini/1060922/tanah-blang-padang-kembali-kemenangan-sejarah-keadilan-dan-amanah-untuk-rakyat-aceh",
+      "tone": "positive",
+      "match": 70
+     },
+     {
+      "title": "SAKSI KATA - Nasruddin, Kisah Mantan Keuchik di Nagan Raya Selamat dari Tsunami",
+      "author": "Serambinews",
+      "url": "https://www.youtube.com/watch?v=yQgv6Rrlf9o",
+      "tone": "positive",
+      "match": 65
+     },
+     {
+      "title": "Tentang Aqidah Birokrasi: Birokrasi BerAKHLAK atau Akhlak Birokrasi?",
+      "author": "Tribun Timur",
+      "url": "https://makassar.tribunnews.com/opini/1862038/tentang-aqidah-birokrasi-birokrasi-berakhlak-atau-akhlak-birokrasi",
+      "tone": "negative",
+      "match": 60
+     },
+     {
+      "title": "KSP dengarkan Aspirasi, Warga Sukabumi Sampaikan Beragam Aduan",
+      "author": "Republika",
+      "url": "https://rejabar.republika.co.id/berita/tqotjc456/ksp-dengarkan-aspirasi-warga-sukabumi-sampaikan-beragam-aduan",
+      "tone": "negative",
+      "match": 60
+     },
+     {
+      "title": "Gus Miftah sampaikan pesan Prabowo: Indonesia rumah bagi semua",
+      "author": "Antara",
+      "url": "https://www.antaranews.com/berita/5938313/gus-miftah-sampaikan-pesan-prabowo-indonesia-rumah-bagi-semua",
+      "tone": "positive",
+      "match": 60
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Detik",
+      "count": 38
+     },
+     {
+      "name": "CNBC Indonesia",
+      "count": 36
+     },
+     {
+      "name": "Antara",
+      "count": 22
+     }
+    ],
+    "counts": [
+     348,
+     82
+    ],
+    "tone": [
+     [
+      85,
+      241,
+      22
+     ],
+     [
+      21,
+      52,
+      9
+     ]
+    ],
+    "days": [
+     [
+      57,
+      72,
+      61,
+      40,
+      64,
+      54
+     ],
+     [
+      11,
+      50,
+      8,
+      2,
+      7,
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Ekonomi dan Bisnis",
+    "full": "Ekonomi dan Bisnis",
+    "count": 278,
+    "sources": 97,
+    "keywords": [
+     "harga emas",
+     "emas antam",
+     "harga cabai",
+     "bawang merah",
+     "BBM subsidi",
+     "migas",
+     "daya beli",
+     "rupiah"
+    ],
+    "posts": [
+     {
+      "title": "UMKM Tertekan, Warung Tutup Cicilan Tetap Berjalan",
+      "author": "Tribun Jogja",
+      "url": "https://jogja.tribunnews.com/diy/1231236/umkm-tertekan-warung-tutup-cicilan-tetap-berjalan",
+      "tone": "negative",
+      "match": 70
+     },
+     {
+      "title": "Peternak Ayam di Maros Sulsel Kewalahan, Biaya Pakan Naik tapi Harga Telur Merosot",
+      "author": "Tribun Timur",
+      "url": "https://makassar.tribunnews.com/maros/1862030/peternak-ayam-di-maros-sulsel-kewalahan-biaya-pakan-naik-tapi-harga-telur-merosot",
+      "tone": "negative",
+      "match": 65
+     },
+     {
+      "title": "Manggis Melimpah, Harga Di Tingkat Petani Tabanan Bali Terpuruk Hingga Rp3.000 Per Kg",
+      "author": "Tribun Bali",
+      "url": "https://bali.tribunnews.com/tabanan/612040/manggis-melimpah-harga-di-tingkat-petani-tabanan-bali-terpuruk-hingga-rp3000-per-kg",
+      "tone": "negative",
+      "match": 65
+     },
+     {
+      "title": "Wakaf Produktif Mulai Merambah Layanan Kesehatan dan Infrastruktur Kendaraan Listrik di Bandung Raya",
+      "author": "Tribun Jabar",
+      "url": "https://jabar.tribunnews.com/kabupaten-bandung/1193581/wakaf-produktif-mulai-merambah-layanan-kesehatan-dan-infrastruktur-kendaraan-listrik-di-bandung-raya",
+      "tone": "positive",
+      "match": 65
+     },
+     {
+      "title": "Harga Tepung Tapioka Naik 3 Kali Lipat, Pelaku UMKM Kerupuk Mojokerto Terpaksa Liburkan Karyawan",
+      "author": "Tribun Surabaya",
+      "url": "https://surabaya.tribunnews.com/jawa-timur/1957662/harga-tepung-tapioka-naik-3-kali-lipat-pelaku-umkm-kerupuk-mojokerto-terpaksa-liburkan-karyawan",
+      "tone": "negative",
+      "match": 65
+     }
+    ],
+    "outlets": [
+     {
+      "name": "CNBC Indonesia",
+      "count": 42
+     },
+     {
+      "name": "Republika",
+      "count": 19
+     },
+     {
+      "name": "RRI",
+      "count": 13
+     }
+    ],
+    "counts": [
+     192,
+     86
+    ],
+    "tone": [
+     [
+      51,
+      99,
+      42
+     ],
+     [
+      1,
+      66,
+      19
+     ]
+    ],
+    "days": [
+     [
+      21,
+      42,
+      30,
+      25,
+      24,
+      50
+     ],
+     [
+      22,
+      17,
+      17,
+      15,
+      8,
+      7
+     ]
+    ]
+   },
+   {
+    "name": "Konser BTS Arirang di GBK dan Penipuan Tiket",
+    "full": "Konser BTS Arirang di GBK dan Penipuan Tiket",
+    "count": 217,
+    "sources": 91,
+    "keywords": [
+     "konser BTS",
+     "arirang",
+     "tiket BTS",
+     "BTS world tour",
+     "penipuan tiket",
+     "army bomb",
+     "tiket konser BTS",
+     "jastip tiket"
+    ],
+    "posts": [
+     {
+      "title": "Penipuan Jastip Tiket BTS Capai Kerugian Rp 2,38 Miliar, 197 Orang Jadi Korbannya",
+      "author": "Tribun Sumut",
+      "url": "https://medan.tribunnews.com/news/1825431/penipuan-jastip-tiket-bts-capai-kerugian-rp-238-miliar-197-orang-jadi-korbannya",
+      "tone": "negative",
+      "match": 60
+     },
+     {
+      "title": "118 Orang Jadi Korban Penipuan Tiket Konser BTS Jakarta, Kerugian Rp 1,52 M",
+      "author": "Detik",
+      "url": "https://news.detik.com/berita/d-8815584/118-orang-jadi-korban-penipuan-tiket-konser-bts-jakarta-kerugian-rp-1-52-m",
+      "tone": "negative",
+      "match": 60
+     },
+     {
+      "title": "Polisi Terima 14 Laporan Kasus Dugaan Penipuan Tiket Konser BTS",
+      "author": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/nasional/20261227125135-12-1443323/polisi-terima-14-laporan-kasus-dugaan-penipuan-tiket-konser-bts",
+      "tone": "negative",
+      "match": 60
+     },
+     {
+      "title": "Korban Penipuan Tiket BTS Capai 118 Orang, Total Kerugian Rp1,52 M",
+      "author": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/nasional/20261227153102-12-1443350/korban-penipuan-tiket-bts-capai-118-orang-total-kerugian-rp152-m",
+      "tone": "negative",
+      "match": 55
+     },
+     {
+      "title": "Wanita Penipu Tiket Konser BTS Raup Rp 858 Juta, Duitnya untuk DP Rumah",
+      "author": "Detik",
+      "url": "https://news.detik.com/berita/d-8815591/wanita-penipu-tiket-konser-bts-raup-rp-858-juta-duitnya-untuk-dp-rumah",
+      "tone": "positive",
+      "match": 55
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Detik",
+      "count": 19
+     },
+     {
+      "name": "Republika",
+      "count": 18
+     },
+     {
+      "name": "Tribunnews",
+      "count": 18
+     }
+    ],
+    "counts": [
+     132,
+     85
+    ],
+    "tone": [
+     [
+      17,
+      98,
+      17
+     ],
+     [
+      31,
+      11,
+      43
+     ]
+    ],
+    "days": [
+     [
+      1,
+      2,
+      1,
+      17,
+      53,
+      58
+     ],
+     [
+      0,
+      6,
+      10,
+      23,
+      36,
+      10
+     ]
+    ]
+   },
+   {
+    "name": "Kematian Bos Showroom di Depok dan Tuntutan Autopsi Ulang",
+    "full": "Kematian Bos Showroom di Depok dan Tuntutan Autopsi Ulang",
+    "count": 215,
+    "sources": 90,
+    "keywords": [
+     "bos showroom",
+     "pengusaha showroom",
+     "autopsi ulang",
+     "otopsi ulang",
+     "prarekonstruksi",
+     "pra-rekonstruksi",
+     "puslabfor",
+     "glock 26"
+    ],
+    "posts": [
+     {
+      "title": "Sisa Utang Rp70 Ribu Berujung Maut, Dhani Tewas Dianiaya Pasutri Rentenir, Ayahnya Ikut Kena Bacok",
+      "author": "Banjarmasin Post",
+      "url": "https://banjarmasin.tribunnews.com/news/1388932/sisa-utang-rp70-ribu-berujung-maut-dhani-tewas-dianiaya-pasutri-rentenir-ayahnya-ikut-kena-bacok",
+      "tone": "negative",
+      "match": 80
+     },
+     {
+      "title": "Warisan Tanah Ayah Berujung Maut, Kisah Bakhtiar Petani Aceh Timur Tertembak di Lahan PT Bumi Flora",
+      "author": "Tribun Aceh",
+      "url": "https://aceh.tribunnews.com/nanggroe/1060901/warisan-tanah-ayah-berujung-maut-kisah-bakhtiar-petani-aceh-timur-tertembak-di-lahan-pt-bumi-flora",
+      "tone": "negative",
+      "match": 80
+     },
+     {
+      "title": "Niat Cari Untung dari Bisnis HP, Warga Banyumas Malah Rugi Rp485 Juta, Ini Modusnya",
+      "author": "Tribun Jateng",
+      "url": "https://jateng.tribunnews.com/banyumas/1276859/niat-cari-untung-dari-bisnis-hp-warga-banyumas-malah-rugi-rp485-juta-ini-modusnya",
+      "tone": "negative",
+      "match": 65
+     },
+     {
+      "title": "Soal Hasil Labfor Enji Baskoro dalam Kasus Kematian Steven",
+      "author": "Detik Hot",
+      "url": "https://hot.detik.com/celeb/d-8815151/soal-hasil-labfor-enji-baskoro-dalam-kasus-kematian-steven",
+      "tone": "negative",
+      "match": 60
+     },
+     {
+      "title": "Dua Nyawa Melayang, Bagian Terkecil 250 Ribu",
+      "author": "Helfa Channel",
+      "url": "https://www.youtube.com/watch?v=a-tl3aBL3to",
+      "tone": "negative",
+      "match": 60
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Detik",
+      "count": 17
+     },
+     {
+      "name": "Tribunnews",
+      "count": 14
+     },
+     {
+      "name": "CNN Indonesia",
+      "count": 14
+     }
+    ],
+    "counts": [
+     69,
+     146
+    ],
+    "tone": [
+     [
+      4,
+      37,
+      28
+     ],
+     [
+      6,
+      113,
+      27
+     ]
+    ],
+    "days": [
+     [
+      7,
+      24,
+      9,
+      6,
+      13,
+      10
+     ],
+     [
+      16,
+      64,
+      27,
+      21,
+      14,
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Peringatan 22 Tahun Tsunami Aceh",
+    "full": "Peringatan 22 Tahun Tsunami Aceh",
+    "count": 195,
+    "sources": 116,
+    "keywords": [
+     "tsunami aceh",
+     "smong",
+     "simeulue",
+     "ulee lheue",
+     "kuburan massal",
+     "22 tahun tsunami",
+     "panglima laot",
+     "tsunami 2004"
+    ],
+    "posts": [
+     {
+      "title": "22 Tahun Tsunami Aceh, Refleksi Musibah Untuk Merawat Iman dan Perdamaian",
+      "author": "Puja TV Official",
+      "url": "https://www.youtube.com/watch?v=nnEC-QmfSro",
+      "tone": "neutral",
+      "match": 80
+     },
+     {
+      "title": "Abi Muhammad Sufi Paloh Gadeng | Tausiah Mengenang 22 Tahun Tsunami Aceh",
+      "author": "Zulfikri ID",
+      "url": "https://www.youtube.com/watch?v=sXPv0k2ymt0",
+      "tone": "neutral",
+      "match": 80
+     },
+     {
+      "title": "22 Tahun Tsunami Aceh: Merawat Alam sebagai Wujud Syariat yang Hidup",
+      "author": "Tribun Aceh",
+      "url": "https://aceh.tribunnews.com/opini/1060595/22-tahun-tsunami-aceh-merawat-alam-sebagai-wujud-syariat-yang-hidup",
+      "tone": "neutral",
+      "match": 80
+     },
+     {
+      "title": "Warga Lambaro Skep Larut dalam Doa Mengenang 22 Tahun Tragedi Tsunami Aceh",
+      "author": "Tribun Aceh",
+      "url": "https://aceh.tribunnews.com/nanggroe/1061061/warga-lambaro-skep-larut-dalam-doa-mengenang-22-tahun-tragedi-tsunami-aceh",
+      "tone": "neutral",
+      "match": 75
+     },
+     {
+      "title": "VIDEO Ketua MPU Aceh Ajak Masyarakat Jadikan 22 Tahun Tsunami Aceh Momentum Muhasabah",
+      "author": "Tribun Aceh",
+      "url": "https://aceh.tribunnews.com/video/1061040/video-ketua-mpu-aceh-ajak-masyarakat-jadikan-22-tahun-tsunami-aceh-momentum-muhasabah",
+      "tone": "neutral",
+      "match": 75
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Tribun Aceh",
+      "count": 37
+     },
+     {
+      "name": "Serambinews",
+      "count": 8
+     },
+     {
+      "name": "Tribun Manado",
+      "count": 7
+     }
+    ],
+    "counts": [
+     67,
+     128
+    ],
+    "tone": [
+     [
+      15,
+      40,
+      12
+     ],
+     [
+      24,
+      87,
+      17
+     ]
+    ],
+    "days": [
+     [
+      2,
+      6,
+      7,
+      11,
+      23,
+      18
+     ],
+     [
+      2,
+      10,
+      18,
+      36,
+      60,
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Longsor Wisata Pandan View Mandeh Pesisir Selatan",
+    "full": "Longsor Wisata Pandan View Mandeh Pesisir Selatan",
+    "count": 173,
+    "sources": 114,
+    "keywords": [
+     "pandan view",
+     "mandeh",
+     "pesisir selatan",
+     "koto xi tarusan",
+     "pessel",
+     "tertimbun longsor"
+    ],
+    "posts": [
+     {
+      "title": "25 Kendaraan Tertimbun Longsor Pandan View Mandeh, Syukur Nol Korban Jiwa!",
+      "author": "Berbagi aja",
+      "url": "https://www.youtube.com/watch?v=2uJq-KjSVik",
+      "tone": "positive",
+      "match": 50
+     },
+     {
+      "title": "LONGSOR PANDAN VIEW PANTAI MANDEH #indonesiaupdate #pandanview #pantaimandeh #sumbarupdate #longsor",
+      "author": "Indonesia Update 24",
+      "url": "https://www.youtube.com/watch?v=uKXzWNlf0zc",
+      "tone": "positive",
+      "match": 50
+     },
+     {
+      "title": "26 Kendaraan Terjebak Longsor di Pandan View Mandeh, BPBD Pesisir Selatan Tunggu Alat Berat",
+      "author": "Tribun Sumbar",
+      "url": "https://padang.tribunnews.com/sumatera-barat/182086/26-kendaraan-terjebak-longsor-di-pandan-view-mandeh-bpbd-pesisir-selatan-tunggu-alat-berat",
+      "tone": "negative",
+      "match": 50
+     },
+     {
+      "title": "Penampakan Mobil Tertimbun Longsor di Kawasan Pandan View Sumbar",
+      "author": "CNBC Indonesia",
+      "url": "https://www.cnbcindonesia.com/news/20261226141042-7-797325/penampakan-mobil-tertimbun-longsor-di-kawasan-pandan-view-sumbar",
+      "tone": "negative",
+      "match": 50
+     },
+     {
+      "title": "5.166 KK Terdampak Banjir dan Longsor di Pesisir Selatan, Puluhan Rumah Rusak",
+      "author": "Tribun Sumbar",
+      "url": "https://padang.tribunnews.com/sumatera-barat/181993/5166-kk-terdampak-banjir-dan-longsor-di-pesisir-selatan-puluhan-rumah-rusak",
+      "tone": "negative",
+      "match": 50
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Tribun Sumbar",
+      "count": 22
+     },
+     {
+      "name": "ANAK MANDEH CHANNEL",
+      "count": 7
+     },
+     {
+      "name": "Republika",
+      "count": 6
+     }
+    ],
+    "counts": [
+     55,
+     118
+    ],
+    "tone": [
+     [
+      8,
+      6,
+      41
+     ],
+     [
+      17,
+      12,
+      89
+     ]
+    ],
+    "days": [
+     [
+      1,
+      6,
+      4,
+      12,
+      16,
+      16
+     ],
+     [
+      0,
+      5,
+      0,
+      26,
+      79,
+      8
+     ]
+    ]
+   },
+   {
+    "name": "Sidang Tertutup Kasus Kematian Siswi SMAN 7 Malang di PN Surabaya",
+    "full": "Sidang Tertutup Kasus Kematian Siswi SMAN 7 Malang di PN Surabaya",
+    "count": 157,
+    "sources": 71,
+    "keywords": [
+     "sidang tertutup",
+     "PN surabaya",
+     "jampidum",
+     "dakwaan jaksa",
+     "pembunuhan berencana",
+     "anak berhadapan dengan hukum",
+     "kasus silva",
+     "sidang silva"
+    ],
+    "posts": [
+     {
+      "title": "Setujui Proses Autopsi, Ibu Korban Dugaan Perundungan SDN Tajem Segera Datangi Mapolresta Sleman",
+      "author": "Tribun Jogja",
+      "url": "https://jogja.tribunnews.com/diy/1231428/setujui-proses-autopsi-ibu-korban-dugaan-perundungan-sdn-tajem-segera-datangi-mapolresta-sleman",
+      "tone": "negative",
+      "match": 85
+     },
+     {
+      "title": "Dugaan Perundungan dan Kematian Siswa SD Negeri Tajem Naik Penyidikan, Polisi Jadwalkan Ekshumasi",
+      "author": "Tribun Jogja",
+      "url": "https://jogja.tribunnews.com/diy/1231343/dugaan-perundungan-dan-kematian-siswa-sd-negeri-tajem-naik-penyidikan-polisi-jadwalkan-ekshumasi",
+      "tone": "negative",
+      "match": 85
+     },
+     {
+      "title": "Keluarga Berjuang Cari Keadilan, Dugaan Pelecehan Siswa SMA di Bali Dibahas DPRD dan Pemprov",
+      "author": "Tribun Bali",
+      "url": "https://bali.tribunnews.com/bali/611861/keluarga-berjuang-cari-keadilan-dugaan-pelecehan-siswa-sma-di-bali-dibahas-dprd-dan-pemprov",
+      "tone": "negative",
+      "match": 85
+     },
+     {
+      "title": "Pelajar Korban Meninggal Usai Minum Miras Oplosan di Maros Dikenal Anak Baik",
+      "author": "Tribun Timur",
+      "url": "https://makassar.tribunnews.com/maros/1861745/pelajar-korban-meninggal-usai-minum-miras-oplosan-di-maros-dikenal-anak-baik",
+      "tone": "negative",
+      "match": 85
+     },
+     {
+      "title": "Sempat Keberatan, Ibu Korban Dugaan Perundungan SDN Tajem Akhirnya Setujui Proses Autopsi",
+      "author": "Tribun Jogja",
+      "url": "https://jogja.tribunnews.com/diy/1231346/sempat-keberatan-ibu-korban-dugaan-perundungan-sdn-tajem-akhirnya-setujui-proses-autopsi",
+      "tone": "negative",
+      "match": 80
+     }
+    ],
+    "outlets": [
+     {
+      "name": "CNN Indonesia",
+      "count": 12
+     },
+     {
+      "name": "Tribun Surabaya",
+      "count": 10
+     },
+     {
+      "name": "Tribunnews",
+      "count": 9
+     }
+    ],
+    "counts": [
+     51,
+     106
+    ],
+    "tone": [
+     [
+      7,
+      14,
+      30
+     ],
+     [
+      4,
+      42,
+      60
+     ]
+    ],
+    "days": [
+     [
+      9,
+      16,
+      11,
+      6,
+      4,
+      5
+     ],
+     [
+      31,
+      53,
+      15,
+      7,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "Olahraga",
+    "full": "Olahraga: Super League Pekan 17 dan Klasemen Paruh Musim",
+    "count": 129,
+    "sources": 17,
+    "keywords": [
+     "super league",
+     "persib",
+     "psim",
+     "dewa united",
+     "bali united",
+     "PSS sleman",
+     "persebaya",
+     "borneo FC"
+    ],
+    "posts": [
+     {
+      "title": "NO PLAYER IS BIGGER THAN PERSIB, Tak Ada Pemain yang Lebih Besar dari Persib",
+      "author": "Tribun Jabar",
+      "url": "https://jabar.tribunnews.com/superball/1193595/no-player-is-bigger-than-persib-tak-ada-pemain-yang-lebih-besar-dari-persib",
+      "tone": "neutral",
+      "match": 10
+     },
+     {
+      "title": "Liga TopSkor Pertama Kali Digelar di Gresik Buka Peluang Pemain U-10 Hingga U-16 ke Level Nasional",
+      "author": "Tribun Surabaya",
+      "url": "https://surabaya.tribunnews.com/sport/1957694/liga-topskor-pertama-kali-digelar-di-gresik-buka-peluang-pemain-u-10-hingga-u-16-ke-level-nasional",
+      "tone": "neutral",
+      "match": 8
+     },
+     {
+      "title": "Festival Bijeeh Muda Cup I 2026 Berakhir, 58 Klub Bersaing, Ini Daftar Juara",
+      "author": "Tribun Aceh",
+      "url": "https://aceh.tribunnews.com/nanggroe/1061140/festival-bijeeh-muda-cup-i-2026-berakhir-58-klub-bersaing-ini-daftar-juara",
+      "tone": "positive",
+      "match": 5
+     },
+     {
+      "title": "Soebex Mania Gelar Pameran Memorabilia Persipasi, Bangkitkan Gairah Sepak Bola Bekasi",
+      "author": "Wartakota",
+      "url": "https://wartakota.tribunnews.com/bekasi/911113/soebex-mania-gelar-pameran-memorabilia-persipasi-bangkitkan-gairah-sepak-bola-bekasi",
+      "tone": "neutral",
+      "match": 5
+     },
+     {
+      "title": "Pernah Hattrick Juara Umum, Tenis Meja Buleleng Bidik Prestasi Serupa di Porprov Bali 2027",
+      "author": "Tribun Bali",
+      "url": "https://bali.tribunnews.com/buleleng/612038/pernah-hattrick-juara-umum-tenis-meja-buleleng-bidik-prestasi-serupa-di-porprov-bali-2027",
+      "tone": "neutral",
+      "match": 5
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Tribun Jabar",
+      "count": 20
+     },
+     {
+      "name": "Republika",
+      "count": 17
+     },
+     {
+      "name": "Tribunnews",
+      "count": 16
+     }
+    ],
+    "counts": [
+     128,
+     1
+    ],
+    "tone": [
+     [
+      6,
+      116,
+      6
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    "days": [
+     [
+      16,
+      11,
+      5,
+      16,
+      38,
+      42
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "Konflik Iran, Israel, dan AS",
+    "full": "Konflik Iran, Israel, dan AS: Hormuz serta Ketegangan Kuba",
+    "count": 114,
+    "sources": 35,
+    "keywords": [
+     "eisenkot",
+     "netanyahu",
+     "selat hormuz",
+     "hormuz",
+     "IRGC",
+     "tel aviv",
+     "kapal perang AS",
+     "shin bet"
+    ],
+    "posts": [
+     {
+      "title": "IRGC: Peziarah Iran tewas dalam serangan drone AS di Irak",
+      "author": "Antara",
+      "url": "https://www.antaranews.com/berita/5934443/irgc-peziarah-iran-tewas-dalam-serangan-drone-as-di-irak",
+      "tone": "negative",
+      "match": 65
+     },
+     {
+      "title": "Eks Kepala Mossad Israel Ungkap Rincian Operasi Pager dan Eksekusi Ismail Haniyeh di Teheran",
+      "author": "Republika",
+      "url": "https://news.republika.co.id/berita/tqn85v320/eks-kepala-mossad-israel-ungkap-rincian-operasi-pager-dan-eksekusi-ismail-haniyeh-di-teheran",
+      "tone": "negative",
+      "match": 60
+     },
+     {
+      "title": "Siaga Satu! Kuba Bersiap Hadapi AS dengan Kerahkan Sniper dan Peluncur Roket",
+      "author": "Kompas.com",
+      "url": "https://www.youtube.com/watch?v=fTLJugU17q4",
+      "tone": "negative",
+      "match": 55
+     },
+     {
+      "title": "Update Perang Timur Tengah: Iran Ancam Usir Pasukan AS dari Hormuz, Eropa Ikut Jebol Blokade Israel",
+      "author": "Tribun Video",
+      "url": "https://www.youtube.com/watch?v=FgI9-KTTKUQ",
+      "tone": "negative",
+      "match": 55
+     },
+     {
+      "title": "Deng Ical Kawal Penanganan 9 ABK WNI Korban Serangan Drone",
+      "author": "Tribun Timur",
+      "url": "https://makassar.tribunnews.com/sulsel/1862033/deng-ical-kawal-penanganan-9-abk-wni-korban-serangan-drone",
+      "tone": "negative",
+      "match": 50
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Kompas.com",
+      "count": 19
+     },
+     {
+      "name": "Tribun Video",
+      "count": 10
+     },
+     {
+      "name": "Republika",
+      "count": 9
+     }
+    ],
+    "counts": [
+     32,
+     82
+    ],
+    "tone": [
+     [
+      0,
+      6,
+      26
+     ],
+     [
+      0,
+      35,
+      47
+     ]
+    ],
+    "days": [
+     [
+      2,
+      5,
+      1,
+      2,
+      13,
+      9
+     ],
+     [
+      11,
+      25,
+      11,
+      20,
+      11,
+      4
+     ]
+    ]
+   },
+   {
+    "name": "Kesehatan",
+    "full": "Kesehatan",
+    "count": 100,
+    "sources": 39,
+    "keywords": [
+     "demam berdarah",
+     "DBD",
+     "rumah sakit",
+     "puskesmas",
+     "autoimun",
+     "kanker",
+     "prediabetes",
+     "euthanasia"
+    ],
+    "posts": [
+     {
+      "title": "Korban Selamat Miras Oplosan di Maros Sempat Muntah dan Sesak Napas, Keluarga Ungkap Kronologi",
+      "author": "Tribun Timur",
+      "url": "https://makassar.tribunnews.com/maros/1861743/korban-selamat-miras-oplosan-di-maros-sempat-muntah-dan-sesak-napas-keluarga-ungkap-kronologi",
+      "tone": "negative",
+      "match": 85
+     },
+     {
+      "title": "Kisah di Balik Permohonan Suntik Mati Tiga Warga Batam",
+      "author": "Republika",
+      "url": "https://analisis.republika.co.id/berita/tqlz7g393/kisah-di-balik-permohonan-suntik-mati-tiga-warga-batam",
+      "tone": "negative",
+      "match": 80
+     },
+     {
+      "title": "Lelah Hidup Miskin, Tiga Warga Batam Ajukan Suntik Mati Ke Pengadilan",
+      "author": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/nasional/20261223191223-12-1442469/lelah-hidup-miskin-tiga-warga-batam-ajukan-suntik-mati-ke-pengadilan",
+      "tone": "negative",
+      "match": 80
+     },
+     {
+      "title": "PBB Laporkan Perempuan Hamil di Yaman Terpaksa Melahirkan tanpa Bantuan Medis | LPP RRI",
+      "author": "RRI",
+      "url": "https://www.rri.co.id/internasional/3012114/pbb-laporkan-perempuan-hamil-di-yaman-terpaksa-melahirkan-tanpa-bantuan-medis",
+      "tone": "negative",
+      "match": 75
+     },
+     {
+      "title": "Tiga Orang di Bolmut Meninggal Setelah Konsumsi Miras Oplosan, Ini Tanggapan Akademisi FKM Unsrat",
+      "author": "Tribun Manado",
+      "url": "https://manado.tribunnews.com/sulawesi-utara/1904907/tiga-orang-di-bolmut-meninggal-setelah-konsumsi-miras-oplosan-ini-tanggapan-akademisi-fkm-unsrat",
+      "tone": "negative",
+      "match": 75
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Tribunnews",
+      "count": 15
+     },
+     {
+      "name": "Antara",
+      "count": 7
+     },
+     {
+      "name": "Banjarmasin Post",
+      "count": 7
+     }
+    ],
+    "counts": [
+     79,
+     21
+    ],
+    "tone": [
+     [
+      17,
+      37,
+      25
+     ],
+     [
+      2,
+      18,
+      1
+     ]
+    ],
+    "days": [
+     [
+      8,
+      19,
+      13,
+      16,
+      12,
+      11
+     ],
+     [
+      2,
+      12,
+      6,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Sosial dan Keluarga",
+    "full": "Sosial dan Keluarga",
+    "count": 80,
+    "sources": 49,
+    "keywords": [
+     "hari ibu",
+     "keluarga",
+     "pemberdayaan perempuan",
+     "ibu tunggal",
+     "kesetaraan gender",
+     "kongres perempuan",
+     "anak yatim",
+     "disabilitas"
+    ],
+    "posts": [
+     {
+      "title": "Ibu, Madrasah Pertama dan Pilar Peradaban Bangsa",
+      "author": "Tribun Kaltim",
+      "url": "https://kaltim.tribunnews.com/opini/1179030/ibu-madrasah-pertama-dan-pilar-peradaban-bangsa",
+      "tone": "positive",
+      "match": 80
+     },
+     {
+      "title": "Psikolog Ungkap Dampak Pelecehan Pada Anak, Keluarga Diminta Jangan Abaikan Perubahan Perilaku",
+      "author": "Tribun Bali",
+      "url": "https://bali.tribunnews.com/bali/611872/psikolog-ungkap-dampak-pelecehan-pada-anak-keluarga-diminta-jangan-abaikan-perubahan-perilaku",
+      "tone": "neutral",
+      "match": 70
+     },
+     {
+      "title": "Jangan Hanya Dikasihani, Sukirman Dorong Penyandang Disabilitas Tunjukkan Potensi",
+      "author": "Tribun Jateng",
+      "url": "https://jateng.tribunnews.com/kajen-setara/1276648/jangan-hanya-dikasihani-sukirman-dorong-penyandang-disabilitas-tunjukkan-potensi",
+      "tone": "positive",
+      "match": 70
+     },
+     {
+      "title": "30 Tahun Menyapu Jalanan Makassar, Yuliana Rawat 6 Anak Seorang Diri Dapat Hadiah dari Wagub Sulsel",
+      "author": "Tribun Timur",
+      "url": "https://makassar.tribunnews.com/sulsel/1861756/30-tahun-menyapu-jalanan-makassar-yuliana-rawat-6-anak-seorang-diri-dapat-hadiah-dari-wagub-sulsel",
+      "tone": "positive",
+      "match": 70
+     },
+     {
+      "title": "Refleksi Hari Ibu 2026, Dosen UMMAH: Pendidikan Karakter Anak Berawal dari Komunikasi Ibu di Rumah",
+      "author": "Tribun Aceh",
+      "url": "https://aceh.tribunnews.com/nanggroe/1060583/refleksi-hari-ibu-2026-dosen-ummah-pendidikan-karakter-anak-berawal-dari-komunikasi-ibu-di-rumah",
+      "tone": "neutral",
+      "match": 65
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Tribun Aceh",
+      "count": 6
+     },
+     {
+      "name": "Tribunnews",
+      "count": 4
+     },
+     {
+      "name": "Tribun Jogja",
+      "count": 4
+     }
+    ],
+    "counts": [
+     49,
+     31
+    ],
+    "tone": [
+     [
+      17,
+      31,
+      1
+     ],
+     [
+      4,
+      24,
+      3
+     ]
+    ],
+    "days": [
+     [
+      20,
+      13,
+      5,
+      5,
+      2,
+      4
+     ],
+     [
+      19,
+      11,
+      0,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "name": "Pekerja dan Pertanian Rakyat",
+    "full": "Pekerja dan Pertanian Rakyat",
+    "count": 76,
+    "sources": 20,
+    "keywords": [
+     "petani",
+     "nelayan",
+     "buruh",
+     "ketenagakerjaan",
+     "PHK",
+     "pesangon",
+     "upah",
+     "alsintan"
+    ],
+    "posts": [
+     {
+      "title": "KSP Turun ke Sukabumi, Aduan Sertipikat Tanah hingga Pekerja 27 Tahun Tak Digaji di Riyadh Disorot",
+      "author": "Tribun Jabar",
+      "url": "https://jabar.tribunnews.com/jabar-region/1193664/ksp-turun-ke-sukabumi-aduan-sertipikat-tanah-hingga-pekerja-27-tahun-tak-digaji-di-riyadh-disorot",
+      "tone": "negative",
+      "match": 75
+     },
+     {
+      "title": "VIDEO SAKSI KATA - Bakhtiar dan Tanah Sang Ayah, Perjuangan Petani Bumi Flora yang Berujung Maut",
+      "author": "Tribun Aceh",
+      "url": "https://aceh.tribunnews.com/video/1060978/video-saksi-kata-bakhtiar-dan-tanah-sang-ayah-perjuangan-petani-bumi-flora-yang-berujung-maut",
+      "tone": "negative",
+      "match": 75
+     },
+     {
+      "title": "Tanah Blang Padang Kembali ke Masjid Raya, Petani Aceh Timur Minta Tanah Rakyat Juga Dipulihkan",
+      "author": "Tribun Aceh",
+      "url": "https://aceh.tribunnews.com/nanggroe/1061002/tanah-blang-padang-kembali-ke-masjid-raya-petani-aceh-timur-minta-tanah-rakyat-juga-dipulihkan",
+      "tone": "neutral",
+      "match": 70
+     },
+     {
+      "title": "Jebakan Lowongan Kerja untuk Merekrut WNI Jadi Tentara Rusia",
+      "author": "Tempodotco",
+      "url": "https://www.youtube.com/watch?v=xZifRVbv8uo",
+      "tone": "negative",
+      "match": 70
+     },
+     {
+      "title": "Lawan Rentenir dan Pinjol Ilegal, Dua LKM Di Kabupaten Pekalongan Jadi Percontohan Nasional",
+      "author": "Tribun Jateng",
+      "url": "https://jateng.tribunnews.com/jawa-tengah/1276554/lawan-rentenir-dan-pinjol-ilegal-dua-lkm-di-kabupaten-pekalongan-jadi-percontohan-nasional",
+      "tone": "positive",
+      "match": 70
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Tribun Jateng",
+      "count": 8
+     },
+     {
+      "name": "Tribun Aceh",
+      "count": 7
+     },
+     {
+      "name": "Antara",
+      "count": 6
+     }
+    ],
+    "counts": [
+     71,
+     5
+    ],
+    "tone": [
+     [
+      26,
+      26,
+      19
+     ],
+     [
+      1,
+      3,
+      1
+     ]
+    ],
+    "days": [
+     [
+      10,
+      12,
+      6,
+      17,
+      9,
+      17
+     ],
+     [
+      0,
+      4,
+      1,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "Konflik dan Geopolitik",
+    "full": "Konflik dan Geopolitik",
+    "count": 65,
+    "sources": 24,
+    "keywords": [
+     "israel",
+     "ukraina",
+     "gaza",
+     "lebanon",
+     "houthi",
+     "trump",
+     "gencatan senjata",
+     "zaporizhzhia"
+    ],
+    "posts": [
+     {
+      "title": "Gaza Berduka, Korban Tewas akibat Perang Israel Tembus 74.956 Jiwa Meski Gencatan Senjata Berlaku",
+      "author": "Tribunnews",
+      "url": "https://www.tribunnews.com/internasional/7929165/gaza-berduka-korban-tewas-akibat-perang-israel-tembus-74956-jiwa-meski-gencatan-senjata-berlaku",
+      "tone": "negative",
+      "match": 88
+     },
+     {
+      "title": "Kemhan Lepas 25 Nakes TNI ke Floating Hospital UEA untuk Misi di Gaza",
+      "author": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/nasional/20261225151846-20-1442922/kemhan-lepas-25-nakes-tni-ke-floating-hospital-uea-untuk-misi-di-gaza",
+      "tone": "positive",
+      "match": 80
+     },
+     {
+      "title": "\"Neraka\" di Perbatasan, 2 Negara Muslim Asia Terjebak Perang Berdarah",
+      "author": "CNBC Indonesia",
+      "url": "https://www.cnbcindonesia.com/news/20261227114003-4-797486/neraka-di-perbatasan-2-negara-muslim-asia-terjebak-perang-berdarah",
+      "tone": "negative",
+      "match": 70
+     },
+     {
+      "title": "Satu Juta Warga Kota Taiz, Yaman, Terjebak Pertempuran dan Krisis Pasokan | LPP RRI",
+      "author": "RRI",
+      "url": "https://www.rri.co.id/internasional/3006728/satu-juta-warga-kota-taiz-yaman-terjebak-pertempuran-dan-krisis-pasokan",
+      "tone": "negative",
+      "match": 70
+     },
+     {
+      "title": "Israel Langgar Gencatan Senjata, Serang Lebanon Incar Bilal Abu Issa",
+      "author": "Republika",
+      "url": "https://news.republika.co.id/berita/tqoo44377/israel-langgar-gencatan-senjata-serang-lebanon-incar-bilal-abu-issa",
+      "tone": "negative",
+      "match": 65
+     }
+    ],
+    "outlets": [
+     {
+      "name": "CNBC Indonesia",
+      "count": 11
+     },
+     {
+      "name": "Antara",
+      "count": 9
+     },
+     {
+      "name": "Tribunnews",
+      "count": 8
+     }
+    ],
+    "counts": [
+     41,
+     24
+    ],
+    "tone": [
+     [
+      2,
+      20,
+      19
+     ],
+     [
+      0,
+      15,
+      9
+     ]
+    ],
+    "days": [
+     [
+      1,
+      5,
+      7,
+      14,
+      7,
+      7
+     ],
+     [
+      1,
+      5,
+      11,
+      6,
+      1,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "Kehidupan Beragama dan Toleransi",
+    "full": "Kehidupan Beragama dan Toleransi",
+    "count": 64,
+    "sources": 23,
+    "keywords": [
+     "masjid",
+     "pesantren",
+     "pondok pesantren",
+     "umrah",
+     "MTQ",
+     "ibadah",
+     "tausiah",
+     "zikir"
+    ],
+    "posts": [
+     {
+      "title": "Pertanyaan-Pertanyaan yang akan Ditanyakan Kelak Hari Kiamat Sebagaimana Diungkap Alquran",
+      "author": "Republika",
+      "url": "https://khazanah.republika.co.id/berita/tqmvaj320/pertanyaanpertanyaan-yang-akan-ditanyakan-kelak-hari-kiamat-sebagaimana-diungkap-alquran",
+      "tone": "neutral",
+      "match": 92
+     },
+     {
+      "title": "Satu Kalimat Singkat yang Bobotnya Mengalahkan Tujuh Lapis Langit dan Bumi",
+      "author": "Republika",
+      "url": "https://khazanah.republika.co.id/berita/tqjzd7320/satu-kalimat-singkat-yang-bobotnya-mengalahkan-tujuh-lapis-langit-dan-bumi",
+      "tone": "neutral",
+      "match": 90
+     },
+     {
+      "title": "Mengapa Meninggalkan Maksiat Lebih Utama daripada Memperbanyak Ibadah?",
+      "author": "Republika",
+      "url": "https://khazanah.republika.co.id/berita/tqjykw320/mengapa-meninggalkan-maksiat-lebih-utama-daripada-memperbanyak-ibadah",
+      "tone": "neutral",
+      "match": 90
+     },
+     {
+      "title": "Sedemikian Berhati-hatinya Generasi Islam Awal Supaya Terhindar dari Huru-hara Berdarah",
+      "author": "Republika",
+      "url": "https://khazanah.republika.co.id/berita/tqjv9d320/sedemikian-berhatihatinya-generasi-islam-awal-supaya-terhindar-dari-huruhara-berdarah",
+      "tone": "neutral",
+      "match": 90
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Republika",
+      "count": 16
+     },
+     {
+      "name": "Tribun Aceh",
+      "count": 6
+     },
+     {
+      "name": "Rumah Fiqih",
+      "count": 4
+     }
+    ],
+    "counts": [
+     53,
+     11
+    ],
+    "tone": [
+     [
+      14,
+      32,
+      7
+     ],
+     [
+      0,
+      9,
+      2
+     ]
+    ],
+    "days": [
+     [
+      2,
+      4,
+      11,
+      5,
+      13,
+      18
+     ],
+     [
+      0,
+      4,
+      2,
+      3,
+      0,
+      2
+     ]
+    ]
+   },
+   {
+    "name": "Teknologi dan Siber",
+    "full": "Teknologi dan Siber",
+    "count": 60,
+    "sources": 34,
+    "keywords": [
+     "teknologi",
+     "digital",
+     "aplikasi",
+     "siber",
+     "kecerdasan buatan",
+     "kementerian komunikasi",
+     "judol",
+     "judi online"
+    ],
+    "posts": [
+     {
+      "title": "Digitalisasi Belum Merata, Ketimpangan UMKM Terlihat pada 2026 | LPP RRI",
+      "author": "RRI",
+      "url": "https://www.rri.co.id/umkm/3010981/digitalisasi-belum-merata-ketimpangan-umkm-terlihat-pada-2026",
+      "tone": "negative",
+      "match": 40
+     },
+     {
+      "title": "Hacker Serang Laman DPMPTSP Jabar, Situs Disusupi Konten Judi Online",
+      "author": "Tribun Jabar",
+      "url": "https://jabar.tribunnews.com/news/1193614/hacker-serang-laman-dpmptsp-jabar-situs-disusupi-konten-judi-online",
+      "tone": "negative",
+      "match": 40
+     },
+     {
+      "title": "Cara Kemkomdigi Deteksi Jaringan Promosi Judi Online",
+      "author": "Liputan6",
+      "url": "https://www.liputan6.com/tekno/read/8360316/cara-kemkomdigi-deteksi-jaringan-promosi-judi-online",
+      "tone": "neutral",
+      "match": 40
+     },
+     {
+      "title": "Paus Leo Peringatkan Risiko AI, Dunia Diminta Utamakan Kemanusiaan | LPP RRI",
+      "author": "RRI",
+      "url": "https://www.rri.co.id/nataru/3009449/paus-leo-peringatkan-risiko-ai-dunia-diminta-utamakan-kemanusiaan",
+      "tone": "neutral",
+      "match": 40
+     },
+     {
+      "title": "Lagi-lagi Dibobol! Pabrik PT MTI di KIK Kendal Jadi Sasaran Komplotan Pencuri Kabel yang Berbeda",
+      "author": "Tribun Jateng",
+      "url": "https://jateng.tribunnews.com/jawa-tengah/1276749/lagi-lagi-dibobol-pabrik-pt-mti-di-kik-kendal-jadi-sasaran-komplotan-pencuri-kabel-yang-berbeda",
+      "tone": "positive",
+      "match": 35
+     }
+    ],
+    "outlets": [
+     {
+      "name": "RRI",
+      "count": 6
+     },
+     {
+      "name": "Liputan6",
+      "count": 5
+     },
+     {
+      "name": "Kompas.com",
+      "count": 4
+     }
+    ],
+    "counts": [
+     36,
+     24
+    ],
+    "tone": [
+     [
+      4,
+      25,
+      7
+     ],
+     [
+      0,
+      11,
+      13
+     ]
+    ],
+    "days": [
+     [
+      1,
+      7,
+      7,
+      5,
+      12,
+      4
+     ],
+     [
+      1,
+      8,
+      7,
+      4,
+      4,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "Pendidikan dan SDM",
+    "full": "Pendidikan dan SDM",
+    "count": 55,
+    "sources": 17,
+    "keywords": [
+     "sekolah",
+     "mahasiswa",
+     "tenaga pendidik",
+     "kunci jawaban",
+     "kurikulum",
+     "perguruan tinggi",
+     "kampus",
+     "universitas"
+    ],
+    "posts": [
+     {
+      "title": "Akal Bulus Bu Guru SD Pakai Identitas Puluhan Wali Murid untuk Pinjol, Minta Data KTP Dalih Bantuan",
+      "author": "Banjarmasin Post",
+      "url": "https://banjarmasin.tribunnews.com/news/1388838/akal-bulus-bu-guru-sd-pakai-identitas-puluhan-wali-murid-untuk-pinjol-minta-data-ktp-dalih-bantuan",
+      "tone": "negative",
+      "match": 80
+     },
+     {
+      "title": "Gus Ipul Ingatkan Tenaga Kependidikan Sekolah Rakyat Jember: Jangan Ada Pelecehan dan Perundungan",
+      "author": "Tribun Surabaya",
+      "url": "https://surabaya.tribunnews.com/jawa-timur/1957898/gus-ipul-ingatkan-tenaga-kependidikan-sekolah-rakyat-jember-jangan-ada-pelecehan-dan-perundungan",
+      "tone": "neutral",
+      "match": 70
+     },
+     {
+      "title": "Mensos Dorong Tenaga Kependidikan Sekolah Rakyat Jadi Kompas Moral Siswa",
+      "author": "Detik",
+      "url": "https://news.detik.com/berita/d-8814858/mensos-dorong-tenaga-kependidikan-sekolah-rakyat-jadi-kompas-moral-siswa",
+      "tone": "neutral",
+      "match": 60
+     },
+     {
+      "title": "Kemensos Berhentikan Sementara 13 Tenaga Pendidik SRT 1 Banyuwangi Usai Siswa Meninggal",
+      "author": "Tribun Surabaya",
+      "url": "https://surabaya.tribunnews.com/jawa-timur/1957847/kemensos-berhentikan-sementara-13-tenaga-pendidik-srt-1-banyuwangi-usai-siswa-meninggal",
+      "tone": "negative",
+      "match": 60
+     },
+     {
+      "title": "Mitra Pengemudi Gojek Rintis Yayasan Pendidikan, Dampingi 100 Anak di Bekasi dan Tomang",
+      "author": "Republika",
+      "url": "https://news.republika.co.id/berita/tql88s370/mitra-pengemudi-gojek-rintis-yayasan-pendidikan-dampingi-100-anak-di-bekasi-dan-tomang",
+      "tone": "positive",
+      "match": 60
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Pos Kupang",
+      "count": 9
+     },
+     {
+      "name": "Tribunnews",
+      "count": 8
+     },
+     {
+      "name": "Republika",
+      "count": 8
+     }
+    ],
+    "counts": [
+     54,
+     1
+    ],
+    "tone": [
+     [
+      9,
+      40,
+      5
+     ],
+     [
+      0,
+      1,
+      0
+     ]
+    ],
+    "days": [
+     [
+      5,
+      17,
+      2,
+      11,
+      9,
+      10
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "name": "Politik, Partai, dan Pemilu",
+    "full": "Politik, Partai, dan Pemilu",
+    "count": 47,
+    "sources": 23,
+    "keywords": [
+     "partai",
+     "pemilu",
+     "fraksi",
+     "capres",
+     "golkar",
+     "PDIP",
+     "ambang batas",
+     "revisi UU pemilu"
+    ],
+    "posts": [
+     {
+      "title": "Prabowo Minta UU Tak Berpihak ke Rakyat Ditinjau, PKB Soroti Aturan Pinjol",
+      "author": "Tribunnews",
+      "url": "https://www.tribunnews.com/nasional/7928764/prabowo-minta-uu-tak-berpihak-ke-rakyat-ditinjau-pkb-soroti-aturan-pinjol",
+      "tone": "negative",
+      "match": 70
+     },
+     {
+      "title": "Kadernya Terseret OTT Kejagung Korupsi Dinkes Kaltim, Golkar Kaltim Minta Maaf dan Janji Berbenah",
+      "author": "Tribun Kaltim",
+      "url": "https://kaltim.tribunnews.com/tribun-etam/1179328/kadernya-terseret-ott-kejagung-korupsi-dinkes-kaltim-golkar-kaltim-minta-maaf-dan-janji-berbenah",
+      "tone": "positive",
+      "match": 60
+     },
+     {
+      "title": "SBY Ingatkan Raih Kekuasaan Harus Sah, Halal, Tak Mengakali Konstitusi",
+      "author": "CNN Indonesia",
+      "url": "https://www.cnnindonesia.com/nasional/20261226195756-32-1443208/sby-ingatkan-raih-kekuasaan-harus-sah-halal-tak-mengakali-konstitusi",
+      "tone": "neutral",
+      "match": 55
+     },
+     {
+      "title": "SBY Ingatkan Calon Pemimpin Jangan Raih Kekuasaan dengan Mengakali Konstitusi",
+      "author": "Sindonews",
+      "url": "https://nasional.sindonews.com/read/1787539/12/sby-ingatkan-calon-pemimpin-jangan-raih-kekuasaan-dengan-mengakali-konstitusi-1798294364",
+      "tone": "neutral",
+      "match": 50
+     },
+     {
+      "title": "Nasib Mirza Kholik Anggota DPRD Pekalongan Dikeroyok Hingga Cacat, PPP Jateng Gelar Ratas",
+      "author": "Tribun Jateng",
+      "url": "https://jateng.tribunnews.com/jawa-tengah/1276918/nasib-mirza-kholik-anggota-dprd-pekalongan-dikeroyok-hingga-cacat-ppp-jateng-gelar-ratas",
+      "tone": "negative",
+      "match": 45
+     }
+    ],
+    "outlets": [
+     {
+      "name": "Tribun Timur",
+      "count": 5
+     },
+     {
+      "name": "Sindonews",
+      "count": 5
+     },
+     {
+      "name": "Tribun Aceh",
+      "count": 4
+     }
+    ],
+    "counts": [
+     42,
+     5
+    ],
+    "tone": [
+     [
+      4,
+      28,
+      10
+     ],
+     [
+      0,
+      1,
+      4
+     ]
+    ],
+    "days": [
+     [
+      4,
+      7,
+      11,
+      3,
+      10,
+      7
+     ],
+     [
+      0,
+      3,
+      1,
+      1,
+      0,
+      0
+     ]
+    ]
+   }
+  ],
+  "days": [
+   "2026-12-22",
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25",
+   "2026-12-26",
+   "2026-12-27"
+  ],
+  "themes": [
+   {
+    "name": "Hukum & Keadilan",
+    "slug": "hukum-keadilan",
+    "counts": [
+     1310,
+     1664
+    ],
+    "briefed": false
+   },
+   {
+    "name": "Lingkungan & Bencana",
+    "slug": "lingkungan-bencana",
+    "counts": [
+     1470,
+     894
+    ],
+    "briefed": false
+   },
+   {
+    "name": "Pemerintahan & Kebijakan",
+    "slug": "pemerintahan-kebijakan",
+    "counts": [
+     1318,
+     863
+    ],
+    "briefed": true
+   },
+   {
+    "name": "Ekonomi & Bisnis",
+    "slug": "ekonomi-bisnis",
+    "counts": [
+     619,
+     302
+    ],
+    "briefed": false
+   },
+   {
+    "name": "Konflik & Geopolitik",
+    "slug": "konflik-geopolitik",
+    "counts": [
+     236,
+     369
+    ],
+    "briefed": false
+   },
+   {
+    "name": "Kesehatan & Kehidupan",
+    "slug": "kesehatan-kehidupan",
+    "counts": [
+     202,
+     114
+    ],
+    "briefed": false
+   },
+   {
+    "name": "Aqidah & Ibadah",
+    "slug": "aqidah-ibadah",
+    "counts": [
+     94,
+     169
+    ],
+    "briefed": false
+   },
+   {
+    "name": "Pekerja & Pertanian Rakyat",
+    "slug": "pekerja-pertanian-rakyat",
+    "counts": [
+     205,
+     35
+    ],
+    "briefed": false
+   },
+   {
+    "name": "Pendidikan & SDM",
+    "slug": "pendidikan-sdm",
+    "counts": [
+     200,
+     20
+    ],
+    "briefed": true
+   },
+   {
+    "name": "Sosial & Keluarga",
+    "slug": "sosial-keluarga",
+    "counts": [
+     157,
+     22
+    ],
+    "briefed": true
+   },
+   {
+    "name": "Toleransi & Lintas-Iman",
+    "slug": "toleransi-lintas-iman",
+    "counts": [
+     124,
+     11
+    ],
+    "briefed": true
+   },
+   {
+    "name": "Inspirasi & Kisah Pribadi",
+    "slug": "inspirasi-kisah-pribadi",
+    "counts": [
+     74,
+     60
+    ],
+    "briefed": false
+   },
+   {
+    "name": "Teknologi & AI",
+    "slug": "teknologi-ai",
+    "counts": [
+     74,
+     55
+    ],
+    "briefed": true
+   },
+   {
+    "name": "Patologi Sosial Digital",
+    "slug": "patologi-sosial-digital",
+    "counts": [
+     52,
+     8
+    ],
+    "briefed": false
+   }
+  ],
+  "outside": 9297
+ }
+}

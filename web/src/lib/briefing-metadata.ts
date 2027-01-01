@@ -3,7 +3,7 @@ import "server-only";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 
-import { getBriefingBySlug, type DELIVERABLE_HEADING_PATTERNS } from "@/lib/briefing-data";
+import { briefingSlug, getBriefingBySlug, type DELIVERABLE_HEADING_PATTERNS } from "@/lib/briefing-data";
 import { isBriefingListed } from "@/lib/briefing-listing";
 import { localeAwareFormat } from "@/lib/date-id";
 import { clipWords, leadParagraph, openingSentences } from "@/lib/khutbah-kultum";
@@ -22,7 +22,9 @@ type Part = keyof typeof DELIVERABLE_HEADING_PATTERNS;
  */
 export function briefingDescription(markdown: string): string | null {
   for (const heading of ["(?:Tema Utama|Main Themes)", "(?:Ringkasan Eksekutif|Executive Summary)"]) {
-    const section = new RegExp(`^##\\s+${heading}[^\\n]*\\n([\\s\\S]*?)(?=^##\\s|(?![\\s\\S]))`, "im").exec(markdown)?.[1];
+    const section = new RegExp(`^##\\s+${heading}[^\\n]*\\n([\\s\\S]*?)(?=^##\\s|(?![\\s\\S]))`, "im").exec(
+      markdown,
+    )?.[1];
     const lead = section && leadParagraph(section, { max: 5000 });
     if (lead) return clipWords(openingSentences(lead, 200), 300);
   }
@@ -45,13 +47,15 @@ export async function partLine(locale: string, part: Part, publishedAt: Date): P
 
 /**
  * Metadata of a briefing at `/d/{slug}` and at `/briefings/{slug}`, the page the
- * app itself links to. Both name `/d/{slug}` as the one address (canonical).
+ * app itself links to. Both name `/d/{slug}` as the one address (canonical), with
+ * the briefing's date in it, also when `address` is only a theme ("its newest one").
  * With `part`: the same page opened at one part of it.
  */
-export async function briefingMetadata(locale: string, slug: string, part?: Part): Promise<Metadata> {
+export async function briefingMetadata(locale: string, address: string, part?: Part): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: "Briefing" });
-  const row = await getBriefingBySlug(slug);
+  const row = await getBriefingBySlug(address);
   if (!row) return { title: t("brief_not_found_title") };
+  const slug = briefingSlug(row.generatedAt, row.themeGroup, row.occasionSlug);
 
   // Group labels ("Teknologi & AI") are readable Indonesian: used as they are.
   const title = t("brief_page_title", {

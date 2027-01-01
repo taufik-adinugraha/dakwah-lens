@@ -1,0 +1,404 @@
+/* The book whose pages turn (engine/bagian.js, buku; also Kitab & Doa). Import it in the page that has one.
+   The page gives the sizes: --bw width, --bh height. */
+.buku {
+  position: relative;
+  width: var(--bw);
+  height: var(--bh);
+  margin: clamp(16px, 2.6svh, 28px) auto 0;
+  perspective: 2300px;
+  perspective-origin: 50% 20%;
+  touch-action: pan-y;
+  text-align: left;
+}
+.kulit {
+  position: absolute;
+  inset: -9px -13px -15px;
+  border-radius: 13px 13px 15px 15px;
+  background:
+    linear-gradient(
+      90deg,
+      rgb(255 255 255/0.3),
+      transparent 2.2%,
+      transparent 47%,
+      rgb(0 0 0/0.42) 49.4%,
+      rgb(255 255 255/0.2) 50%,
+      rgb(0 0 0/0.42) 50.6%,
+      transparent 53%,
+      transparent 97.4%,
+      rgb(0 0 0/0.4)
+    ),
+    linear-gradient(#2a62c4, #153c8a 60%, #0c2660);
+  box-shadow:
+    inset 0 1.5px 1px rgb(255 255 255/0.6),
+    inset 0 -3px 5px rgb(2 10 50/0.6),
+    0 44px 46px -26px rgb(2 10 40/0.72),
+    0 16px 22px -14px rgb(2 10 40/0.5);
+}
+.terbuka {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  --kt: #fdf6e6;
+}
+[data-cahaya="pagi"] :is(.terbuka, :where(.buku) .lembar) {
+  --kt: #fcf0db;
+}
+[data-cahaya="sore"] :is(.terbuka, :where(.buku) .lembar) {
+  --kt: #f9e7ca;
+}
+[data-cahaya="malam"] :is(.terbuka, :where(.buku) .lembar) {
+  --kt: #eadfc5;
+}
+:where(.buku) .lembar {
+  --kt: #fdf6e6;
+}
+.hal,
+:where(.buku) .lembar > div {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #2a1a08;
+  background: var(--kt);
+}
+.hal.kiri {
+  grid-column: 1;
+  grid-row: 1;
+}
+.hal.kanan {
+  grid-column: 2;
+  grid-row: 1;
+}
+/* the pages bend: dark in the fold, bright on the back of the paper, their edges in a stack */
+.hal::before,
+:where(.buku) .lembar > div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.hal.kiri::before,
+.sisi-kiri::before {
+  background: linear-gradient(
+    270deg,
+    rgb(74 44 10/0.5),
+    rgb(74 44 10/0.2) 4%,
+    rgb(74 44 10/0.05) 13%,
+    rgb(255 255 255/0.42) 34%,
+    transparent 62%,
+    rgb(92 60 20/0.13) 97%,
+    rgb(92 60 20/0.3)
+  );
+}
+.hal.kanan::before,
+.sisi-kanan::before {
+  background: linear-gradient(
+    90deg,
+    rgb(74 44 10/0.5),
+    rgb(74 44 10/0.2) 4%,
+    rgb(74 44 10/0.05) 13%,
+    rgb(255 255 255/0.42) 34%,
+    transparent 62%,
+    rgb(92 60 20/0.13) 97%,
+    rgb(92 60 20/0.3)
+  );
+}
+.hal.kiri,
+.sisi-kiri {
+  border-radius: 8px 46% 40% 8px/8px 13px 9px 8px;
+  box-shadow:
+    -2px 2px 0 -0.5px #d8c6a0,
+    -4px 4px 0 -1px #f3e6cb,
+    -6px 6px 0 -1.5px #c9b58c;
+}
+.hal.kanan,
+.sisi-kanan {
+  border-radius: 46% 8px 8px 40%/13px 8px 8px 9px;
+  box-shadow:
+    2px 2px 0 -0.5px #d8c6a0,
+    4px 4px 0 -1px #f3e6cb,
+    6px 6px 0 -1.5px #c9b58c;
+}
+.isi {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 26px 9% 20px;
+  display: flex;
+  flex-direction: column;
+}
+.isi.arab {
+  justify-content: safe center;
+  align-items: stretch;
+}
+.isi .ar {
+  color: #1d1206;
+  font-size: calc(var(--f, 34) * 1px);
+  line-height: 1.95;
+  text-align: center;
+  text-wrap: balance;
+}
+.isi .ar.sanad {
+  font-size: calc(var(--f, 34) * 0.62px);
+  line-height: 1.8;
+  color: #5b3d17;
+  margin-bottom: 0.3em;
+}
+.isi .ruj {
+  font-family: var(--judul);
+  font-weight: var(--wj);
+  font-size: clamp(20px, 1.75vw, 25px);
+  line-height: 1.3;
+  color: #6b3a06;
+  text-wrap: balance;
+}
+.isi .ruj .ar2 {
+  font-family: var(--ar);
+  font-size: 1.02em;
+  line-height: 1.7;
+}
+.isi .ruj small {
+  font-family: var(--huruf);
+  font-size: 14.5px;
+  color: #5b3d17;
+}
+.isi .arti {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  padding: 8px 0;
+}
+.isi .arti p {
+  font-size: calc(var(--f, 20) * 1px);
+  line-height: 1.52;
+  font-weight: 460;
+  text-wrap: pretty;
+}
+.isi .arti p.sanad {
+  font-size: calc(var(--f, 20) * 0.86px);
+  color: #5b3d17;
+  margin-bottom: 0.35em;
+}
+.isi .arti b {
+  font-weight: 800;
+}
+/* the leaf that turns */
+@property --gelap {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+:where(.buku) .lembar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 4;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+:where(.buku) .lembar[hidden] {
+  display: none;
+}
+:where(.buku) .lembar > div {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+:where(.buku) .lembar .punggungnya {
+  transform: rotateY(180deg);
+}
+:where(.buku) .lembar.dari-kiri {
+  left: 0;
+  transform-origin: 100% 50%;
+}
+:where(.buku) .lembar.dari-kanan {
+  left: 50%;
+  transform-origin: 0 50%;
+}
+:where(.buku) .lembar > div::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgb(50 28 4);
+  opacity: var(--gelap, 0);
+}
+/* the metal arrows left and right of the book */
+.buku .arah {
+  /* the middle of the book at its usual height: a page that needs more room makes it longer below, and the arrow stays
+     where the finger is */
+  top: var(--tengah, clamp(165px, 25svh, 230px));
+  margin-top: -28px;
+  z-index: 6;
+}
+/* the way along a book that is longer than the screen: its two arrows go with the reader. At the top they stand where
+   they stand in every book */
+.lintasan {
+  position: absolute;
+  inset: calc(var(--tengah, clamp(165px, 25svh, 230px)) - 28px) -74px 0;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+.buku .lintasan .arah {
+  position: sticky;
+  inset: auto;
+  top: calc(50svh - 28px);
+  margin: 0;
+  pointer-events: auto;
+}
+.buku .lintasan .arah[disabled] {
+  pointer-events: none;
+}
+.buku .arah.kiri {
+  left: -74px;
+}
+.buku .arah.kanan {
+  right: -74px;
+}
+.buku .arah[hidden] {
+  display: none;
+}
+@media (max-width: 759px) {
+  /* one page only, like a book folded back */
+  .kulit {
+    inset: -7px -8px -11px -8px;
+    background:
+      linear-gradient(270deg, rgb(255 255 255/0.26), transparent 4%, transparent 96%, rgb(0 0 0/0.4)),
+      linear-gradient(#2a62c4, #153c8a 60%, #0c2660);
+  }
+  .terbuka {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--kt);
+    border-radius: 8px;
+    box-shadow:
+      -2px 2px 0 -0.5px #d8c6a0,
+      -4px 4px 0 -1px #f3e6cb;
+  }
+  .hal,
+  .hal.kiri,
+  .hal.kanan {
+    background: none !important;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .hal::before {
+    display: none;
+  }
+  .terbuka::before,
+  :where(.buku) .lembar .satu::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      270deg,
+      rgb(74 44 10/0.42),
+      rgb(74 44 10/0.14) 5%,
+      transparent 16% 72%,
+      rgb(92 60 20/0.24)
+    );
+  }
+  .baca .buku {
+    height: auto;
+    min-height: var(--bh);
+    display: flex;
+  }
+  .baca .terbuka {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+  .baca .hal {
+    flex: none;
+  }
+  .baca .hal.kiri {
+    flex: 1 0 auto;
+    display: flex;
+  }
+  .isi.arab {
+    padding: 18px 22px 6px;
+    height: auto;
+  }
+  .baca .isi.artinya {
+    height: auto;
+    width: 100%;
+  }
+  .baca .isi .arti {
+    flex: 1 0 auto;
+  }
+  .isi.artinya {
+    padding: 0 20px 6px 18px;
+  }
+  .isi .arti {
+    padding: 4px 0;
+  }
+  .isi .ruj {
+    font-size: 19px;
+    text-align: center;
+  }
+  .isi .arti {
+    justify-content: flex-start;
+  }
+  :where(.buku) .lembar {
+    width: 100%;
+  }
+  :where(.buku) .lembar.dari-kiri,
+  :where(.buku) .lembar.dari-kanan {
+    left: 0;
+    transform-origin: 100% 50%;
+  }
+  :where(.buku) .lembar .satu {
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+  }
+  :where(.buku) .lembar .punggungnya {
+    display: none;
+  }
+  .buku .arah {
+    top: auto;
+    bottom: -66px;
+    margin: 0;
+  }
+  .buku .arah.kiri {
+    left: 4px;
+  }
+  .buku .arah.kanan {
+    right: 4px;
+  }
+  /* on a phone they wait below the book; over its words they stand on a small round piece of the book's own leather */
+  .lintasan {
+    inset: 0 4px -66px;
+    align-items: flex-end;
+  }
+  .buku .lintasan .arah {
+    top: auto;
+    bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+  .buku .lintasan .arah::before {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, #2a62c4, #153c8a 62%, #0c2660);
+    box-shadow: 0 3px 9px rgb(2 10 40/0.42);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .melayang .lintasan .arah::before {
+    opacity: 1;
+  }
+}

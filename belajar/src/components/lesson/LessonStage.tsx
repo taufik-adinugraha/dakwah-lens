@@ -16,11 +16,11 @@ import {
   X,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 
-import { captionCue } from "@/components/autoplay/caption";
+import { captionCue, kindSaid } from "@/components/autoplay/caption";
 import { CaptionView } from "@/components/autoplay/CaptionView";
-import { revealBy, useCaptionWindow, wordsInSight } from "@/components/autoplay/captionWindow";
+import { clearAyah, clearExercise, type Line, useCaptionWindow, wordsInSight } from "@/components/autoplay/captionWindow";
 import { EXERCISE_TITLE_KEY, GuidedExercise, type StageExerciseData } from "@/components/autoplay/GuidedExercise";
 import { type Offscreen, Spotlight } from "@/components/autoplay/Spotlight";
 import { SurahEndCard } from "@/components/autoplay/SurahEndCard";
@@ -37,6 +37,7 @@ import type { CurriculumLead } from "@/lib/autoplay/curriculum";
 import { glossSlot } from "@/lib/emphasis";
 import { PACES } from "@/lib/lessonSteps";
 import { ayahHref } from "@/lib/routes";
+import { topEdge } from "@/lib/topEdge";
 
 import { MushafLine, type PlayerWord } from "./AyahPlayer";
 import { ExampleCard, type ExampleCardState } from "./ExampleCard";
@@ -57,7 +58,7 @@ export function WordListenButton({ index, label, detail }: { index: number; labe
     <button
       type="button"
       onClick={() => window.dispatchEvent(new CustomEvent<number>(PLAY_WORD_EVENT, { detail: index }))}
-      className="chip-link shrink-0"
+      className="btn-listen"
     >
       <Play aria-hidden className="h-5 w-5" />
       {label}
@@ -109,6 +110,9 @@ function BarSpotLabel({ label, align = "center" }: { label: string; align?: "cen
 const BAR_RING = "ring-4 ring-forest ring-offset-4 ring-offset-white";
 /** The pause / continue button's icon: whole or not drawn, never squeezed (the button's comment). */
 const MIDDLE_ICON = "hidden h-5 w-5 shrink-0 @[8.5rem]:block";
+/** ‹ Sebelumnya and Berikutnya › in one row at every text size: their arrows only where both halves have 9.5rem. */
+const MOVE = "text-[0.82rem]! px-1! @[19.5rem]:text-base! max-sm:@[19.5rem]:px-3!";
+const MOVE_ICON = "hidden h-5 w-5 shrink-0 @[19.5rem]:block";
 
 /** The loading mark (operator 2026-10-11, narration rule 19): a turning ring, or with reduced
  *  motion a still dot (senior-ux §3.8). Never the only cue: the words beside it say what loads. */
@@ -149,8 +153,9 @@ function LoadingMark({ className }: { className?: string }) {
  * - The words a line is about are always in sight (owner 2026-12-28): the caption is a
  *   window of four lines that goes along with the voice (two with the phone on its
  *   side; captionWindow.ts), and where a marked word would still stand under the card or the
- *   panel, the page moves just as far as that word needs. The only move the lesson makes on
- *   its own, and only while the ayah is on the screen.
+ *   panel, the page moves just as far as that word needs, and only while the ayah is on the
+ *   screen. In an exercise the same holds for the question's answers and, once it is settled,
+ *   its explanation (visitors' list of 2026-12-30). The lesson makes no other move on its own.
  * - The bottom panel is sticky at the bottom of the viewport while the
  *   stage is on screen (a familiar media player with subtitles): the
  *   karaoke caption (an exercise's prompt stays above the exercise
@@ -206,8 +211,8 @@ function LoadingMark({ className }: { className?: string }) {
  * and it is HEARD, the mushaf line lighting it; in a word's composition, when
  * the bentuk dasar is ringed, that base form is heard (its tile filled
  * meanwhile) — "ismu (read by voice + show visual) … becomes ismi (read by
- * voice + visual)": the joined word is the lesson's own, heard when its step
- * opens and not again at the end, except an ayah's last word, after the line
+ * voice + visual)": the joined word is the lesson's own, heard with its
+ * meaning and not again at the end, except an ayah's last word, after the line
  * that says the recitation stops on it (operator 2026-10-13, plan L24). EVERY
  * WORD HEARD ON ITS OWN — these, a word's opening step, Dengar dan klik's
  * word, a word the learner clicks — is the narrator Kang Nandar's recording of
@@ -225,11 +230,12 @@ function LoadingMark({ className }: { className?: string }) {
  * what we've learnt before"; plan L23 — and, with the basic curriculum, "but
  * separate new vs already knows concept, this is what new, this is what we've
  * learnt so far"; plan L26; src/lib/autoplay/lessonMap.ts): in a surah that has
- * one, the steps after the imam's recitation say what the ayah brings, ONE
- * GROUP AT A TIME — "map:new" (what is new), "map:learnt" (everything learnt so
- * far, what comes up again here marked) and "map:later" (what is taught later,
- * and the next-level topics) — and the step before the recap ("learned") what
- * it taught, with the running total. While one of them is on, its card sits in
+ * one, ONE GROUP AT A TIME, each where it is of use (owner 2026-12-30: the
+ * meaning first, new things after the words, nothing about later lessons) —
+ * "map:learnt" (everything learnt so far, what comes up again here marked)
+ * after the words' meanings, before the warm-up; "map:new" (what is new) after
+ * the words in their parts, before it is taught — and the step before the
+ * recap ("learned") what it taught, with the running total. While one of them is on, its card sits in
  * the word card's slot (LessonMapCard) and shows that step's group alone: new
  * and already-learnt are never on screen together. The narrator names a few of
  * a long group, the card lists every one. No word of the mushaf line is marked
@@ -274,7 +280,7 @@ export function LessonStage({
   examples?: Readonly<Record<string, StageExample>>;
   /** The marks an example can name with its sound (content/compose `marks`), if the surah has them. */
   marks?: ComposeFile["marks"] | null;
-  /** This ayah's lesson map (content/map: what is new, learnt so far, taught later, next-level), if the surah has one. */
+  /** This ayah's lesson map (content/map: what is learnt so far, what is new), if the surah has one. */
   lessonMap?: LessonMapInput | null;
   /** Lesson zero's slides, by step id ("concept:<id>:lead"): the cards each shows (content/curriculum.json). */
   leads?: Readonly<Record<string, CurriculumLead>>;
@@ -311,6 +317,8 @@ export function LessonStage({
   const cardSlotRef = useRef<HTMLDivElement>(null);
   /** The previous step was an exercise (to catch focus it leaves behind). */
   const wasExerciseRef = useRef(false);
+  /** The tallest the lesson has been at this width and text size, and that width and size (below). */
+  const keptRef = useRef({ at: "", height: 0 });
   /** The learner just clicked "Mulai" / "Lanjutkan dari langkah N". */
   const startClickRef = useRef(false);
 
@@ -349,7 +357,7 @@ export function LessonStage({
   const beatState: ExampleCardState | null = beat ? (beat.failed ? "failed" : beat.reciting ? "reciting" : "shown") : null;
   const beatDrawing = beat ? examples[beat.beat.id] : undefined;
   // The lesson map's card (plan L23, L26), in the word card's slot: the one group of the step that
-  // is on — "map:new" / "map:learnt" / "map:later", or the closing.
+  // is on — "map:learnt" / "map:new", or the closing.
   const mapGroup: LessonMapCardGroup | null =
     live && lessonMap ? (step.kind === "learned" ? "learned" : step.kind === "map" ? (MAP_GROUPS.find((g) => step.id === `map:${g}`) ?? null) : null) : null;
   // One item of the sentence structure (operator 2026-10-13): the words it is about, in the word
@@ -368,7 +376,10 @@ export function LessonStage({
   const exerciseSteps = seq.steps.filter((s) => s.kind === "exercise");
   const exerciseN = exerciseSteps.findIndex((s) => s.id === step.id) + 1;
   const pace = started ? state.pace : ap.pace;
-  const pct = Math.round(((view.index + 1) / view.total) * 100);
+  // A step with frames (lesson zero's harakat, a word's composition) fills its part of the line frame by frame, so
+  // that every "Berikutnya" is seen on it (visitors' list of 2026-12-30, A20).
+  const partDone = ap.frame && step.frames ? Math.min(1, ap.frame.frame / step.frames) : 1;
+  const pct = Math.round(((view.index + partDone) / view.total) * 100);
   const settingsId = `${uid}-settings`;
   // The step and the narration line on screen, named on the stage and the
   // caption (data-step, data-line): the CI checks reach a step by what it
@@ -434,43 +445,89 @@ export function LessonStage({
     </>
   );
 
-  // The words this line is about, clear of the card and the panel: while the imam recites, the word he is at (a
-  // long ayah is taller than the room). After the card and the panel have glided to their places (200 ms), and
-  // not when the learner has scrolled the ayah away; an exercise that scrolled there itself gives it back.
+  // The ayah clear of the card and the panel; of one that is taller than the room the words this line is about,
+  // and while the imam recites, the word he is at (captionWindow.ts, clearAyah). After the card and the panel have
+  // glided to their places (200 ms), and not when the learner has scrolled the ayah away; an exercise that
+  // scrolled there itself gives it back.
   const recited = live && !spec ? p.activeWord : null;
   const wordsKey = live ? wordsInSight(recited, marked).join(",") : "";
   const afterExercise = useRef(false);
   useEffect(() => {
     if (isExerciseStep) afterExercise.current = true;
-    if (!wordsKey) return;
+    if (!live || isExerciseStep) return;
     const timer = window.setTimeout(() => {
       const line = wordsRef.current?.getBoundingClientRect();
       const bar = barRef.current;
       if (!line || !bar) return;
-      const card = cardSlotRef.current?.firstElementChild?.getBoundingClientRect();
+      const slot = cardSlotRef.current;
+      const card = !!slot?.firstElementChild;
+      // Where the card's slot rests on the panel, not where it is now: with the page still down at the answers of the
+      // exercise before, the card stands in the text, above the screen, and comes back with the words.
       const room = {
-        top: Math.max(0, document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) + 8,
-        bottom: Math.min(bar.getBoundingClientRect().top, card?.top ?? Infinity) - 8,
+        top: topEdge() + 8,
+        bottom: bar.getBoundingClientRect().top - (card ? slot.offsetHeight + 8 : 0) - 8,
       };
       const away = line.bottom <= room.top || line.top >= window.innerHeight;
       if (away && !afterExercise.current) return;
       afterExercise.current = false;
       const boxes = wordsKey.split(",").flatMap((n) => {
-        const r = wordsRef.current?.querySelector(`[data-word="${n}"]`)?.getBoundingClientRect();
+        const r = n ? wordsRef.current?.querySelector(`[data-word="${n}"]`)?.getBoundingClientRect() : null;
         return r ? [r] : [];
       });
-      if (boxes.length === 0) return;
-      const by = revealBy({ top: Math.min(...boxes.map((r) => r.top)), bottom: Math.max(...boxes.map((r) => r.bottom)) }, room);
+      const about = boxes.length ? { top: Math.min(...boxes.map((r) => r.top)), bottom: Math.max(...boxes.map((r) => r.bottom)) } : null;
+      const by = clearAyah(line, about, room, card);
       if (Math.abs(by) < 2) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       window.scrollBy({ top: by, behavior: reduce ? "auto" : "smooth" });
     }, recited === null ? 400 : 0);
     return () => window.clearTimeout(timer);
-  }, [wordsKey, recited, isExerciseStep, lineOnScreen, barHeight]);
+  }, [live, step.id, wordsKey, recited, isExerciseStep, lineOnScreen, barHeight]);
+
+  // An exercise's question and its answers clear of the panel (visitors' list of 2026-12-30, A2, A4), with the
+  // prompt above them where there is room; once the question is settled, its explanation too. As little as it takes,
+  // whenever the exercise is laid out anew (a question, a verdict, another text size), and not while the learner
+  // reads something else: the settings, or the material under the lesson.
+  const settled = view.questionNext;
+  useEffect(() => {
+    const area = areaRef.current;
+    const exercise = area?.querySelector('[data-autoplay="exercise"]');
+    if (!isExerciseStep || settingsOpen || !area || !exercise) return;
+    let timer = 0;
+    const seen = new ResizeObserver(() => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const bar = barRef.current?.getBoundingClientRect();
+        const stage = area.getBoundingClientRect();
+        if (!bar || stage.bottom <= 0 || stage.top >= window.innerHeight) return;
+        const boxes = (what: string) => [...exercise.querySelectorAll(what)].map((el) => el.getBoundingClientRect()).filter((r) => r.height > 0);
+        // "Tunjukkan jawaban" lies on the panel, over the answers.
+        const reveal = boxes('[data-guide$=":reveal"]').map((r) => r.top - 12);
+        const room: Line = {
+          top: topEdge() + 8,
+          bottom: Math.min(bar.top, ...reveal) - 8,
+        };
+        const answers = boxes('[data-guide^="exercise:"]:not([data-guide$=":reveal"])');
+        const verdict = settled ? boxes('[role="status"]') : [];
+        const last = verdict.length ? verdict : answers;
+        if (!last.length) return;
+        const bottom = Math.max(...last.map((r) => r.bottom));
+        const tops = [captionRef.current, exercise, ...(verdict.length ? [exercise.querySelector('[data-guide$=":options"]')] : [])].flatMap((el) => (el ? [el.getBoundingClientRect().top] : []));
+        const by = clearExercise([...tops, Math.min(...last.map((r) => r.top))].map((top) => ({ top, bottom })), room);
+        if (Math.abs(by) < 2) return;
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollBy({ top: by, behavior: reduce ? "auto" : "smooth" });
+      }, 60);
+    });
+    seen.observe(exercise);
+    return () => {
+      seen.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, [isExerciseStep, step.id, ap.replays, settled, settingsOpen, barHeight]);
 
   // Right after that click (and only then: when its first line is heard or
   // shown, the playing stage appears), bring the stage up when the
-  // learner could not see the words and the word card above the bottom
+  // learner could not see all of it, the words and the word card above the bottom
   // panel: on a phone the "Mulai" button sits low on the stage, and the
   // panel (caption + controls) would cover the card. Measured where the card's slot sits in the flow,
   // under the words: its sticky offset (below) would always place it above
@@ -482,10 +539,12 @@ export function LessonStage({
     const words = wordsRef.current;
     const slot = cardSlotRef.current;
     const bar = barRef.current;
-    if (!stage || !words || !slot || !bar) return;
-    const slotBottom = words.getBoundingClientRect().bottom + parseFloat(getComputedStyle(slot).marginTop) + slot.offsetHeight;
+    if (!stage || !bar) return;
+    // (lesson zero has no ayah: only its stage has to be in view)
+    const slotBottom = words && slot ? words.getBoundingClientRect().bottom + parseFloat(getComputedStyle(slot).marginTop) + slot.offsetHeight : 0;
     const covered = slotBottom > bar.getBoundingClientRect().top + 1;
-    if (stage.getBoundingClientRect().top >= 0 && !covered) return;
+    const at = stage.getBoundingClientRect();
+    if (at.top >= 0 && at.bottom <= window.innerHeight + 1 && !covered) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     stage.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
   }, [started]);
@@ -511,7 +570,9 @@ export function LessonStage({
   // region: nothing while the imam recites or the narration speaks, nor
   // "Benar." (the exercise's status box says that). In the bottom panel it
   // keeps three lines' height, so the panel's edge does not jump per line, and
-  // a longer line goes by in a window of whole lines (useCaptionWindow).
+  // a longer line goes by in a window of whole lines (useCaptionWindow). Above an
+  // exercise the window is two lines (with Arabic in both, 2.4em each) and its height never changes: the answers
+  // stand under it, and the explanation after an answer must not push them away.
   const caption = (
     <p
       ref={captionRef}
@@ -519,10 +580,10 @@ export function LessonStage({
       data-autoplay="caption"
       data-line={lineOnScreen ?? undefined}
       className={clsx(
-        "mx-auto max-w-prose text-pretty text-xl text-ink",
+        "mx-auto max-w-prose overflow-y-auto px-0.5 text-pretty text-xl text-ink [scrollbar-width:none] motion-safe:scroll-smooth",
         spec
-          ? "mt-2 min-h-[3em]"
-          : "min-h-[4.2em] overflow-y-auto px-0.5 [--caption-lines:4] [scrollbar-width:none] motion-safe:scroll-smooth low:min-h-[3em] low:[--caption-lines:2]",
+          ? "mt-2 h-[4.9em] min-h-[4.9em] [--caption-lines:2]"
+          : "min-h-[4.2em] [--caption-lines:4] low:min-h-[3em] low:[--caption-lines:2]",
       )}
     >
       <span className="block">
@@ -530,7 +591,40 @@ export function LessonStage({
       </span>
     </p>
   );
-  useCaptionWindow(captionRef, ap.caption, state.activity, live && !spec);
+  useCaptionWindow(captionRef, ap.caption, state.activity, live);
+
+  // The buttons stay where they are from step to step (visitors' list of 2026-12-30, A3). The panel rests on the
+  // bottom of the screen, or on the end of a stage that ends above it, and that end used to come and go with the
+  // length of every line. So while the lesson plays the stage is as tall as the screen under the header, or more, and never
+  // gets shorter than it has been; where it must grow with its end on the screen, the page goes along and the
+  // buttons stay under the finger. After every render, before it is painted: the caption has its height by then.
+  useLayoutEffect(() => {
+    const [stage, area, bar] = [stageRef.current, areaRef.current, barRef.current];
+    if (!stage || !area) return;
+    area.style.minHeight = "";
+    if (!live || !bar) return void (keptRef.current = { at: "", height: 0 });
+    const kept = keptRef.current;
+    const at = `${stage.offsetWidth}/${getComputedStyle(document.documentElement).fontSize}`;
+    const before = kept.at === at ? kept.height : 0;
+    const height = Math.max(before, area.offsetHeight + bar.offsetHeight);
+    keptRef.current = { at, height };
+    area.style.minHeight = `${height - bar.offsetHeight}px`;
+    const grew = before ? height - before : 0;
+    if (grew > 0 && !isExerciseStep && stage.getBoundingClientRect().bottom - grew < window.innerHeight) window.scrollBy({ top: grew, behavior: "instant" });
+  });
+
+  // A step without a card (the imam's recitation, a word of welcome) has the words in the middle of the paper, near
+  // to what is said, instead of an empty field under them; they glide there and back.
+  const wordsTop = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const line = wordsRef.current;
+    const before = wordsTop.current;
+    const top = live && line ? line.offsetTop : null;
+    wordsTop.current = top;
+    if (!line || top === null || before === null || Math.abs(before - top) < 2) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    line.animate([{ translate: `0 ${before - top}px` }, { translate: "0 0" }], { duration: 260, easing: "ease-out" });
+  });
 
   // Notices: in the bottom panel while it shows (where the learner's eyes
   // and the controls that answer them are), else under the stage.
@@ -585,7 +679,7 @@ export function LessonStage({
     <div
       data-guide="word-card"
       data-autoplay="word-card"
-      className="mx-auto flex max-w-xl flex-wrap-reverse items-center gap-x-4 gap-y-1 rounded-2xl border-[1.5px] border-forest bg-forest-tint px-4 py-2 sm:flex-col sm:flex-nowrap sm:py-3 sm:text-center low:flex-row low:py-0 low:text-start"
+      className="mx-auto flex max-w-xl flex-wrap-reverse items-center gap-x-4 gap-y-1 rounded-2xl bg-forest-tint px-4 py-2 sm:flex-col sm:flex-nowrap sm:py-3 sm:text-center low:flex-row low:py-0 low:text-start"
     >
       <div className="flex-[1_1_min-content] sm:contents low:block">
         <p className="text-base font-semibold text-forest sm:order-1">{t("word_n", { n: focusWord.index })}</p>
@@ -646,7 +740,7 @@ export function LessonStage({
       // What the page fetches ahead for this lesson (src/lib/media-prefetch.ts), for the CI check
       // that every file of it is asked for before "Mulai" (screenshots.mjs warmupChecks).
       data-media-plan={media?.ayah.join(" ") || undefined}
-      className="stage-card scroll-mt-2 overflow-x-clip"
+      className={clsx("stage-card overflow-x-clip", live && "flex min-h-[calc(100svh-var(--tepi))] flex-col max-sm:rounded-b-none sm:min-h-[min(46rem,100svh-var(--tepi))]")}
     >
       <h2 id={`${uid}-guided`} className="sr-only">
         {t("title")}
@@ -675,7 +769,7 @@ export function LessonStage({
             aria-expanded={settingsOpen}
             aria-controls={settingsId}
             onClick={() => setSettingsOpen((o) => !o)}
-            className="btn-secondary ml-auto px-4! sm:px-5!"
+            className="btn-nav -mr-3 ml-auto"
           >
             <Settings aria-hidden className="h-5 w-5" />
             {t("settings_button")}
@@ -696,7 +790,7 @@ export function LessonStage({
           role="region"
           aria-label={t("settings")}
           hidden={!settingsOpen}
-          className="mt-4 rounded-2xl border border-hairline bg-paper px-4 py-5 sm:px-6"
+          className="mt-2 border-y border-hairline pt-5 pb-7"
         >
           <p className="flex items-center gap-2 text-lg font-semibold text-ink">
             <Settings aria-hidden className="h-5 w-5 shrink-0 text-forest" />
@@ -716,7 +810,7 @@ export function LessonStage({
                       key={v}
                       className={clsx(
                         "flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl px-4 py-2",
-                        on ? "border-2 border-forest bg-forest-tint" : "border-[1.5px] border-border-ui bg-white hover:border-forest",
+                        on ? "border-2 border-forest bg-forest-tint" : "tile border-[1.5px] hover:border-forest",
                       )}
                     >
                       <input
@@ -768,7 +862,7 @@ export function LessonStage({
           </div>
 
           <div className="mt-6">
-            <TextSizeOptions showLegend />
+            <TextSizeOptions />
           </div>
 
           <button type="button" onClick={closeSettings} className="btn-secondary mt-6">
@@ -778,10 +872,10 @@ export function LessonStage({
         </div>
       </div>
 
-      <section ref={areaRef} aria-labelledby={`${uid}-guided`} className="relative isolate px-4 pt-3 pb-6 sm:px-7">
+      <section ref={areaRef} aria-labelledby={`${uid}-guided`} className={clsx("relative isolate grow px-4 pt-3 pb-6 sm:px-7", live && !spec && "flex flex-col")}>
         {/* No mushaf line in lesson zero: it has no ayah (zero.ts), so no word to show or click. */}
         {showMushaf && words.length > 0 && (
-          <div ref={wordsRef} className="mt-2">
+          <div ref={wordsRef} className="mt-2 has-[+_:empty]:my-auto">
             <MushafLine
               ayah={ayah}
               words={words}
@@ -794,6 +888,13 @@ export function LessonStage({
               onTap={(i) => actions.playWord(i)}
             />
           </div>
+        )}
+
+        {/* Its place then belongs to the lesson's name while there is no card to show. */}
+        {live && words.length === 0 && (
+          <p aria-hidden className="my-auto hidden px-4 text-center font-display text-3xl text-balance text-ink has-[+_:empty]:block">
+            {title}
+          </p>
         )}
 
         {/* Before "Mulai": the translation. While the lesson plays: the
@@ -820,11 +921,11 @@ export function LessonStage({
             glides to its new place (motion-safe). Clicks pass through its
             empty part to the words. */}
         {!started ? (
-          <div className="mx-auto mt-5 max-w-prose">{translation}</div>
+          <div className="mx-auto mt-5 max-w-prose text-center text-balance">{translation}</div>
         ) : live && !spec ? (
           <div
             ref={cardSlotRef}
-            className="pointer-events-none sticky bottom-[calc(var(--panel-h,0px)+0.5rem)] z-10 mt-4 min-h-36 *:pointer-events-auto motion-safe:transition-[bottom] motion-safe:duration-200 sm:min-h-56 low:mt-2 low:min-h-24"
+            className="pointer-events-none sticky bottom-[calc(var(--panel-h,0px)+0.5rem)] z-10 mt-4 min-h-36 empty:mt-0! empty:min-h-0! *:pointer-events-auto motion-safe:transition-[bottom] motion-safe:duration-200 sm:min-h-56 low:mt-2 low:min-h-24"
           >
             {reminderCards.length ? (
               // A word's own line that cites the earlier word keeps the word card above the reminder
@@ -864,7 +965,7 @@ export function LessonStage({
         ) : null}
 
         {!started ? (
-          <div className="mt-6 flex flex-col items-center border-t border-hairline pt-6 text-center">
+          <div className="mt-7 flex flex-col items-center text-center">
             {/* A remembered place makes "Lanjutkan dari langkah N" the big
                 button: a habitual click on the primary one keeps the place. */}
             <div className="flex w-full flex-wrap justify-center gap-3">
@@ -964,6 +1065,7 @@ export function LessonStage({
                   data={exercise}
                   // Dengar dan klik plays each word's recording by the narrator (operator 2026-10-14).
                   tapWords={words.map((w) => ({ ...w, voice: seq.wordVoices[w.index - 1] ?? null }))}
+                  naming={state.activity?.kind === "narrate" ? kindSaid(lineOnScreen, ap.caption, exercise.quiz.kinds) : null}
                   guided={guided}
                 />
               </div>
@@ -1000,8 +1102,8 @@ export function LessonStage({
           sound takes a while to start, 2026-10-11), the caption (not
           during an exercise: its prompt stays above it), then the controls.
           Three colours by role (operator, 2026-10-11): play / pause / resume
-          forest (btn-primary), the replay amber (btn-replay), Sebelumnya and
-          Berikutnya one warm grey and the same size (btn-nav). Phones: two
+          the action colour (btn-primary), the replay amber (btn-replay),
+          Sebelumnya and Berikutnya their word and an arrow, and the same size (btn-nav). Phones: two
           rows — the main control and "↺ Ulangi" (3 : 2), then ‹ Sebelumnya ·
           Berikutnya › in equal halves. From sm the row wrappers dissolve
           (display: contents) into one 4-column grid, the order utilities
@@ -1011,7 +1113,8 @@ export function LessonStage({
         <div
           ref={barRef}
           data-autoplay="panel"
-          className="sticky bottom-0 z-20 rounded-b-2xl border-t border-hairline bg-white/95 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] low:pt-2 low:pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_28px_-14px_rgb(14_90_60/0.35)] backdrop-blur-sm sm:px-7"
+          data-lower-edge=""
+          className="sticky bottom-0 z-20 bg-white/95 sm:rounded-b-2xl px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] low:pt-2 low:pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_28px_-14px_rgb(2_8_40/0.3)] backdrop-blur-sm sm:px-7"
         >
           {notices}
           {loadingStatus}
@@ -1029,7 +1132,7 @@ export function LessonStage({
           <div
             role="group"
             aria-label={t("controls_label")}
-            className="flex flex-col gap-3 sm:grid sm:grid-cols-[1fr_1.15fr_1.3fr_1fr] sm:items-center"
+            className="@container flex flex-col gap-3 sm:grid sm:grid-cols-[1fr_1.15fr_1.3fr_1fr] sm:items-center"
           >
             {/* Phones, row 1: play / pause 3 : replay 2 (the replay a little wider than its word
                 needs, operator 2026-10-11). From sm the row dissolves into the 4-column grid. */}
@@ -1081,10 +1184,11 @@ export function LessonStage({
               </button>
             </div>
             {/* Row 2: ‹ Sebelumnya and Berikutnya › (or "Lewati latihan"), one colour for moving
-                between steps and always the same size (operator 2026-10-11): side by side while
-                each gets 9.5rem (the "‹ Sebelumnya" label at any text size), else stacked, each
-                full width (Sangat besar on a phone: the halves were 112px for a 132px label). */}
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] items-center gap-2 sm:contents">
+                between steps and always the same size (operator 2026-10-11): always side by side,
+                so the panel never grows a third row over the words being taught. While a half has
+                less than 9.5rem (Sangat besar on a phone: 112px for a 132px label) the label stands
+                without its arrow, a little smaller. */}
+            <div className="grid grid-cols-2 items-stretch gap-2 sm:contents">
               <button
                 type="button"
                 data-autoplay="prev"
@@ -1094,9 +1198,9 @@ export function LessonStage({
                   if (view.hasPrev) actions.prev();
                 }}
                 aria-disabled={!view.hasPrev}
-                className="btn-nav w-full sm:order-1 sm:px-5!"
+                className={clsx("btn-nav w-full sm:order-1 sm:px-5!", MOVE)}
               >
-                <ChevronLeft aria-hidden className="h-5 w-5" />
+                <ChevronLeft aria-hidden className={MOVE_ICON} />
                 {t("prev")}
               </button>
               <div className="relative min-w-0 sm:order-4">
@@ -1111,7 +1215,8 @@ export function LessonStage({
                     // ‹ Sebelumnya and this button — "Lewati latihan" too, a
                     // label the voice says in full — in two equal halves of
                     // one row at the normal text size.
-                    "btn-nav w-full sm:px-5!",
+                    "btn-nav h-full w-full sm:h-auto sm:px-5!",
+                    MOVE,
                     view.showSkip && "min-h-14! font-semibold low:min-h-12!",
                     forwardGuide && BAR_RING,
                   )}
@@ -1122,7 +1227,7 @@ export function LessonStage({
                   {view.questionNext ? (
                     <>
                       {t("next_wait")}
-                      <ChevronRight aria-hidden className="h-5 w-5" />
+                      <ChevronRight aria-hidden className={MOVE_ICON} />
                     </>
                   ) : view.showSkip ? (
                     <>
@@ -1132,7 +1237,7 @@ export function LessonStage({
                   ) : (
                     <>
                       {t("next")}
-                      <ChevronRight aria-hidden className="h-5 w-5" />
+                      <ChevronRight aria-hidden className={MOVE_ICON} />
                     </>
                   )}
                 </button>

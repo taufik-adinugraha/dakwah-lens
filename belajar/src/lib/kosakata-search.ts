@@ -149,8 +149,9 @@ function latinPlace(glosses: readonly string[], translit: string, asked: { typed
   if (word >= 0) return word === 0 ? 5 : 6;
   if (others.some((f) => has(f) >= 0)) return 7;
   if (typed.length < 3) return null;
-  // kitabun, salamu: the ending the list leaves out
-  if (forms.some((f) => translit.startsWith(f) || (f.replace(/[aiu]n?$/, "") === translit && translit.length > 2))) return 8;
+  // kitabun, salamu: the ending the list leaves out. A form of one or two letters starts hundreds of words and
+  // is nobody's word any more: "qqqq" is written "k" (latinForm), and must find nothing.
+  if (forms.some((f) => (f.length > 2 && translit.startsWith(f)) || (f.replace(/[aiu]n?$/, "") === translit && translit.length > 2))) return 8;
   if (glosses.some((g) => g.includes(typed) && wordsOf(g).includes(` ${typed}`))) return 9;
   return glosses.some((g) => g.includes(typed)) || forms.some((f) => f.length > 2 && translit.includes(f)) ? 10 : null;
 }

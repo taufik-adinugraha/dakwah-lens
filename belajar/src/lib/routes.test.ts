@@ -13,6 +13,7 @@ import {
   lexemeHref,
   quranHref,
   rumusHref,
+  SURAH_AYAT,
   SURAH_SLUGS,
   surahHref,
   warisHref,
@@ -60,6 +61,10 @@ describe("route helpers (plan L9: hub + /quran track)", () => {
   it("lists exactly the loaded surahs, in the same (mushaf) order", () => {
     expect([...SURAH_SLUGS]).toEqual(SURAHS.map((s) => s.slug));
     expect(SURAH_SLUGS).toEqual(["al-fatihah", "al-ikhlas", "al-falaq", "an-nas"]);
+  });
+
+  it("knows how many ayat each surah has, as the content does", () => {
+    expect(SURAH_AYAT).toEqual(Object.fromEntries(SURAHS.map((s) => [s.slug, s.ayat.length])));
   });
 
   it("builds Al-Mu'awwidzat lesson URLs and word anchors like Al-Fatihah's", () => {

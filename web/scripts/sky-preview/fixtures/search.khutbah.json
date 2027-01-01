@@ -1,0 +1,228 @@
+{
+  "page": "search",
+  "path": "/cari",
+  "props": {
+    "query": "khutbah jujru",
+    "only": null,
+    "answer": {
+      "state": "found",
+      "groups": [
+        {
+          "group": "bahan",
+          "total": 77,
+          "lines": [
+            {
+              "kind": "khutbah",
+              "object": "ekonomi-bisnis",
+              "href": "/d/2026-12-24-ekonomi-bisnis/khutbah",
+              "title": [
+                [
+                  "Nafkah Menurut Kemampuan, Hati Tetap Lapang",
+                  false
+                ]
+              ],
+              "detail": "Ekonomi & Bisnis, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Kita hanya mengakui dengan ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  ": barangkali di antara saudara kita, bahkan di antara kita yang duduk di sini, ada yang berdiri lebih lama di depan lapak, menghitung",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "patologi-sosial-digital",
+              "href": "/d/2026-12-24-patologi-sosial-digital/khutbah",
+              "title": [
+                [
+                  "Di Antara Janji Allah dan Tipuan",
+                  false
+                ]
+              ],
+              "detail": "Patologi Sosial Digital, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Yang pertama kali dibutuhkan orang yang ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  " adalah rasa aman, supaya kejujurannya tidak menjadi yang terakhir. ",
+                  false
+                ],
+                [
+                  "Kejujuran",
+                  true
+                ],
+                [
+                  " juga berlaku untuk jari kita. Tautan yang",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "pekerja-pertanian-rakyat",
+              "href": "/d/2026-12-24-pekerja-pertanian-rakyat/khutbah",
+              "title": [
+                [
+                  "Tetap Menanam di Tengah Ketidakpastian",
+                  false
+                ]
+              ],
+              "detail": "Pekerja & Pertanian Rakyat, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Orang lebih mudah ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  " ketika keadaannya lapang. ",
+                  false
+                ],
+                [
+                  "Kejujuran",
+                  true
+                ],
+                [
+                  " diuji justru ketika hujan sudah telanjur turun dan barang sudah telanjur basah. Pada saat itulah kita memilih:",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "pemerintahan-kebijakan",
+              "href": "/d/2026-12-24-pemerintahan-kebijakan/khutbah",
+              "title": [
+                [
+                  "Jabatan Itu Titipan, Jangan Sombong",
+                  false
+                ]
+              ],
+              "detail": "Pemerintahan & Kebijakan, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "… ",
+                  false
+                ],
+                [
+                  "diri di depan orang, melainkan mengingat dengan ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ],
+                [
+                  ": ini titipan, dan pemiliknya sedang menunggu. Hadirin rahimakumullah, Ibnu Jama'ah rahimahullah menempatkan",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "group": "belajar",
+          "total": 3,
+          "lines": [
+            {
+              "kind": "word",
+              "href": "/belajar/id/kosakata/kata/189",
+              "title": [
+                [
+                  "orang yang ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ]
+              ],
+              "detail": "ṣādiq",
+              "arabic": "صَادِق",
+              "why": null
+            },
+            {
+              "kind": "word",
+              "href": "/belajar/id/kosakata/kata/1322",
+              "title": [
+                [
+                  "orang yang sangat ",
+                  false
+                ],
+                [
+                  "jujur",
+                  true
+                ]
+              ],
+              "detail": "ṣiddīq",
+              "arabic": "صِدِّيق",
+              "why": null
+            },
+            {
+              "kind": "word",
+              "href": "/belajar/id/kosakata/kata/657",
+              "title": [
+                [
+                  "kejujuran",
+                  true
+                ],
+                [
+                  "; kebenaran",
+                  false
+                ]
+              ],
+              "detail": "ṣidq",
+              "arabic": "صِدْق",
+              "why": null
+            }
+          ]
+        }
+      ],
+      "meant": "khutbah jujur",
+      "missing": null,
+      "kitabFirst": false,
+      "partial": false
+    },
+    "video": {
+      "youtubeId": "IdojE6VOaMk",
+      "shape": "vertical"
+    }
+  }
+}

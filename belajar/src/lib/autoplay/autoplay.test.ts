@@ -60,9 +60,9 @@ const quizOf = (slug: string, n: number) => quizAyahOf(input.quiz?.[slug], n);
 const taught = (ayah: Parameters<typeof taughtIn>[2]) => taughtIn(input.curriculum as CurriculumFile, input.concepts, ayah);
 
 /** The exercises of an ayah as these tests play them: what FOLLOWS its explanations. The warm-up
- *  that opens a lesson (types.ts OPENING_EXERCISES, operator 2026-10-13) is left out here — this
- *  file pins the machine on the steps of a lesson by their place (the first word right after
- *  the imam's ayah, the first exercise "Dengar dan klik") — and has its own file, with the real
+ *  (types.ts OPENING_EXERCISES, operator 2026-10-13) is left out here — this file pins the
+ *  machine on the steps of a lesson by their place (the first word right after the imam's ayah,
+ *  the first exercise "Dengar dan klik") — and has its own file, with the real
  *  sequences: src/components/autoplay/warm-up.test.ts. runAutoplayChecks (below) drives every
  *  lesson WITH its warm-up. */
 const exercisesAfter = (slug: string, n: number) => availableExercises(quizOf(slug, n)).filter((k) => !OPENING_EXERCISES.includes(k));
@@ -143,25 +143,28 @@ describe("autoplay sequence", () => {
     expect(input.surahs.map((s) => s.slug)).toEqual(["al-fatihah", "al-ikhlas", "al-falaq", "an-nas"]);
   });
 
-  it("plays intro, the ayah, each word (recite + explain), new concepts, structure, exercises, recap, next", () => {
+  it("plays intro, the ayah, what every word means, each word in its parts, new concepts, structure, exercises, recap, next", () => {
     const seq = seqFor("al-fatihah", 2);
     const kinds = seq.steps.map((s) => s.kind);
-    expect(kinds.slice(0, 10)).toEqual([
+    // The meaning first (owner 2026-12-30): all four words, one after another, then back to the first.
+    expect(kinds.slice(0, 11)).toEqual([
       "intro",
       "recite_ayah",
       "recite_word",
-      "explain",
       "recite_word",
-      "explain",
       "recite_word",
-      "explain",
       "recite_word",
+      "words_again",
+      "explain",
+      "explain",
+      "explain",
       "explain",
     ]);
+    expect(seq.steps.slice(2, 7).map((s) => s.lines)).toEqual([...[1, 2, 3, 4].map((n) => [`al-fatihah:2:meaning:${n}`]), ["shared:words_again"]]);
     // The lesson page's order: the new concepts, then the structure that uses them. Which ones
     // is the curriculum's (plan L26): a whole record, a step's own text (marfu', a part of the
     // i'rab record), a whole record — and no line for syibhul jumlah, a next-level record.
-    expect(kinds.slice(10, 14)).toEqual(["concept", "concept", "concept", "structure"]);
+    expect(kinds.slice(11, 15)).toEqual(["concept", "concept", "concept", "structure"]);
     expect(seq.steps.filter((s) => s.kind === "concept").map((s) => s.id)).toEqual([
       "concept:jumlah-ismiyyah",
       "concept:marfu",
@@ -280,10 +283,13 @@ describe("autoplay machine", () => {
     expect(r.s.activity).toMatchObject({ kind: "wait", ms: settleAfterReciteMs("biasa") });
     r.send(end(r.s.activity!));
     expect(r.s.idx).toBe(2);
-    // Caption-only: the word's caption is all the learner has, so it keeps its reading time.
-    expect(r.s.activity).toMatchObject({ kind: "recite", target: "word", word: 1, minMs: readMs(seq.steps[2].caption, "biasa") });
+    // The word, then what it means: its line has a reading time of its own, so the word has none.
+    expect(r.s.activity).toMatchObject({ kind: "recite", target: "word", word: 1, minMs: 0 });
     expect(viewAutoplay(seq, r.s).focusWord).toBe(1);
-    expect(viewAutoplay(seq, r.s).guides.map((g) => g.target)).toEqual(["mushaf-word:1"]);
+    expect(viewAutoplay(seq, r.s).guides.map((g) => g.target)).toEqual(["word-card", "mushaf-word:1"]);
+    r.send(end(r.s.activity!));
+    r.send(end(r.s.activity!));
+    expect(r.s.activity).toMatchObject({ kind: "read", ms: readMs(seq.steps[2].cues[0].parts[0], "biasa") });
   });
 
   it("with audio: narration, a settle pause, then the imam — never at the same time", () => {
@@ -304,7 +310,7 @@ describe("autoplay machine", () => {
       "recite", // word 1
     ]);
     expect(r.log[6]).toMatchObject({ kind: "recite", target: "ayah", minMs: 0 });
-    // The word too: the narrator explains it next, so it does not wait for its caption (plan L24).
+    // The word too: its line comes right after it, so it does not wait for its caption (plan L24).
     expect(r.log[8]).toMatchObject({ kind: "recite", target: "word", word: 1, minMs: 0 });
     // One activity at a time, by construction; a late end of a cancelled clip changes nothing.
     const before = r.s;
@@ -497,21 +503,21 @@ describe("autoplay machine", () => {
 
 // "Why there is rather long pause when reciting verses word by word? loading issue?" — "when
 // transation from word X to X+1, i think we dont need to recite the X, just directly to X+1"
-// (operator 2026-10-13, plan L24). No loading: every recitation of a word was held for the reading
-// time of the caption under it (6.9 s at Biasa for "Kata ke-1: bismi. Dengarkan imam
-// membacanya.", 10.3 s at Pelan), a rule from before the narration had a voice.
-describe("a word's opening step: as long as the imam's word when the narrator explains it next (operator 2026-10-13)", () => {
+// (operator 2026-10-13, plan L24): a recitation of a word waits for no caption. And the meaning
+// first (owner 2026-12-30): the word, then the one line that says what it means.
+describe("a word with its meaning: as long as the word, then its line", () => {
   const plain = seqFor("al-fatihah", 2);
   const audio = withAudio(plain);
   const narrated = seqFor("al-fatihah", 2, audio);
   const W1 = 2; // intro, recite, w1:recite
+  const LINE = "al-fatihah:2:meaning:1";
   const caption = plain.steps[W1].caption;
 
-  it("the sequence: each word recited by one step, its opening one; its caption names the word", () => {
-    expect(plain.steps[W1]).toMatchObject({ id: "w1:recite", kind: "recite_word", cues: [], recite: { target: "word", word: 1 } });
+  it("the sequence: each word recited by one step, the one that says what it means", () => {
+    expect(plain.steps[W1]).toMatchObject({ id: "w1:recite", kind: "recite_word", lines: [LINE], recite: { target: "word", word: 1 } });
+    expect(plain.steps[W1].cues[0]).toMatchObject({ line: LINE, highlight: [1], focus: 1 });
     const word1 = input.surahs.find((s) => s.slug === "al-fatihah")?.ayat[1].words[0];
-    // (until 2026-10-14 "Dengarkan imam membacanya.": the word is the narrator's recording now)
-    expect(caption).toBe(`Kata ke-1: ${word1?.translit}. Dengarkan kata ini.`);
+    expect(caption).toBe(`Itu kata ke-1, yaitu ${word1?.translit}, yang artinya “${word1?.gloss}”.`);
     for (const seq of [plain, narrated]) {
       expect(seq.steps.filter((s) => s.recite?.target === "word").map((s) => s.id)).toEqual(["w1:recite", "w2:recite", "w3:recite", "w4:recite"]);
       // An explain step neither recites nor carries a beat that would (until 2026-10-13: "w1:word").
@@ -519,7 +525,7 @@ describe("a word's opening step: as long as the imam's word when the narrator ex
     }
   });
 
-  it("the engine's own check refuses a step that recites a word again (checks.ts sequenceProblems)", () => {
+  it("the engine's own check refuses a step that recites a word again, and a meaning in the wrong place (checks.ts sequenceProblems)", () => {
     const ayah = input.surahs.find((s) => s.slug === "al-fatihah")?.ayat[1];
     if (!ayah) throw new Error("no Al-Fatihah 2");
     const ctx = { ayah, last: false, exercises: exercisesAfter("al-fatihah", 2), introduced: taught(ayah), compose: null };
@@ -530,8 +536,24 @@ describe("a word's opening step: as long as the imam's word when the narrator ex
     if (!w1) throw new Error("no step w1");
     w1.recite = { target: "word", word: 1 };
     expect(sequenceProblems(again, ctx)).toEqual([
-      "w1: a explain step ends with the imam reciting word 1 (a word is recited once, when its step opens; only the ayah's last word again, after the line that says he stops on it)",
+      "w1: a explain step ends with the imam reciting word 1 (a word is recited once, with its meaning; only the ayah's last word again, after the line that says he stops on it)",
     ]);
+    // The order of until 2026-12-30: each word heard right before it is taken apart.
+    const old = structuredClone(plain);
+    const at = (id: string) => old.steps.findIndex((s) => s.id === id);
+    old.steps.splice(at("w2") - 1, 0, ...old.steps.splice(at("w2:recite"), 1));
+    expect(sequenceProblems(old, ctx).join("\n")).toContain("the words with their meanings are not the steps right after the imam's ayah (and the primer), one per word in order");
+    // A meaning that lights another word, and one that is not said.
+    const lit = structuredClone(plain);
+    lit.steps[W1].cues[0].highlight = [2];
+    expect(sequenceProblems(lit, ctx).join("\n")).toContain("w1:recite: a word is followed by its one line (al-fatihah:2:meaning:1), which says what it means and lights that word");
+    const mute = structuredClone(plain);
+    Object.assign(mute.steps[W1], { cues: [], lines: [] });
+    expect(sequenceProblems(mute, ctx).join("\n")).toContain("w1:recite: a word is followed by its one line");
+    // Without the line that leads back to the first word.
+    const cold = structuredClone(plain);
+    cold.steps.splice(cold.steps.findIndex((s) => s.kind === "words_again"), 1);
+    expect(sequenceProblems(cold, ctx).join("\n")).toContain("the words are not taken apart after the one line that goes back to the first word (shared:words_again)");
     // A named word's markup on screen (operator 2026-10-17: the word is shown, never its reference).
     const marked = structuredClone(plain);
     const cue = marked.steps.find((s) => s.id === "w1")?.cues[0];
@@ -541,20 +563,21 @@ describe("a word's opening step: as long as the imam's word when the narrator ex
     expect(sequenceProblems(marked, ctx)).toEqual([`${cue.line}: the caption shows a named word's markup`]);
   });
 
-  it("narrated, Biasa: the imam's word, the pause after him, the narrator — no reading time", () => {
+  it("narrated, Biasa: the word, the pause after it, what it means, the next word — no reading time", () => {
     const r = runner(narrated, "biasa");
     r.send({ type: "start", from: W1, reason: "continue" });
     expect(r.s.activity).toMatchObject({ kind: "recite", target: "word", word: 1, minMs: 0 });
-    // Its caption is still on screen while he says it.
-    expect(viewAutoplay(narrated, r.s).caption).toEqual({ parts: [caption], part: 0, line: null });
+    // Its line is on screen already while the word is heard.
+    expect(viewAutoplay(narrated, r.s).caption).toEqual({ parts: narrated.steps[W1].cues[0].parts, part: 0, line: null });
     r.send(end(r.s.activity!));
     expect(r.s.activity).toMatchObject({ kind: "wait", ms: settleAfterReciteMs("biasa") });
     r.send(end(r.s.activity!));
-    expect(r.s.idx).toBe(W1 + 1);
-    expect(r.s.activity).toMatchObject({ kind: "narrate", line: "al-fatihah:2:w1" });
+    expect([r.s.idx, r.s.activity]).toMatchObject([W1, { kind: "narrate", line: LINE }]);
+    r.until((s) => s.idx > W1);
+    expect([r.s.idx, r.s.activity]).toMatchObject([W1 + 1, { kind: "recite", target: "word", word: 2, minMs: 0 }]);
   });
 
-  it("narrated, Pelan: both hearings and the gap between them, neither held for the caption", () => {
+  it("narrated, Pelan: both hearings and the gap between them, then the line", () => {
     const r = runner(narrated, "pelan");
     r.send({ type: "start", from: W1, reason: "continue" });
     expect(r.s.activity).toMatchObject({ kind: "recite", target: "word", word: 1, minMs: 0 });
@@ -565,10 +588,10 @@ describe("a word's opening step: as long as the imam's word when the narrator ex
     r.send(end(r.s.activity!));
     expect(r.s.activity).toMatchObject({ kind: "wait", ms: settleAfterReciteMs("pelan") });
     r.send(end(r.s.activity!));
-    expect(r.s.activity).toMatchObject({ kind: "narrate", line: "al-fatihah:2:w1" });
+    expect(r.s.activity).toMatchObject({ kind: "narrate", line: LINE });
   });
 
-  it("“Tunggu saya” is as it was, narrated or not: the word, then Lanjut", () => {
+  it("“Tunggu saya”, narrated or not: the word, its line, then Lanjut", () => {
     for (const seq of [narrated, plain]) {
       const r = runner(seq, "tunggu");
       r.send({ type: "start", from: W1, reason: "continue" });
@@ -576,50 +599,50 @@ describe("a word's opening step: as long as the imam's word when the narrator ex
       r.send(end(r.s.activity!));
       expect(r.s.activity).toMatchObject({ kind: "wait", ms: settleAfterReciteMs("tunggu") });
       r.send(end(r.s.activity!));
+      if (seq === narrated) expect(r.s.activity).toMatchObject({ kind: "narrate", line: LINE });
+      for (let i = 0; i < 5 && r.s.activity; i++) r.send(end(r.s.activity));
       expect([r.s.phase, r.s.idx, viewAutoplay(seq, r.s).showLanjut]).toEqual(["ready", W1, true]);
+      expect(viewAutoplay(seq, r.s).caption.line).toBe(LINE);
       r.send({ type: "next" });
       expect(r.s.idx).toBe(W1 + 1);
     }
   });
 
-  it("caption-only keeps the reading hold (Biasa and Pelan): the caption is all the learner has", () => {
+  /** What follows word n's recitation and its pause. */
+  const after = (seq: AutoplaySequence, n: number, pace: Pace = "biasa") => {
+    const r = runner(seq, pace);
+    r.send({ type: "start", from: seq.steps.findIndex((x) => x.id === `w${n}:recite`), reason: "continue" });
+    r.until((s) => s.activity?.kind !== "recite" && s.activity?.kind !== "wait");
+    return r.s.activity;
+  };
+
+  it("caption-only: the line is on screen for its reading time (Biasa and Pelan), and the lesson goes on", () => {
     for (const pace of ["biasa", "pelan"] as const) {
-      const r = runner(plain, pace);
-      r.send({ type: "start", from: W1, reason: "continue" });
-      expect(r.s.activity).toMatchObject({ kind: "recite", target: "word", word: 1, minMs: readMs(caption, pace) });
+      expect(after(plain, 1, pace)).toMatchObject({ kind: "read", ms: readMs(caption, pace) });
       expect(readMs(caption, pace)).toBeGreaterThanOrEqual(pace === "pelan" ? 6000 : 5000);
     }
   });
 
-  it("decided by the word's own line, not by the sequence: shared lines with a voice do not make a caption-only lesson narrated", () => {
-    // The Mu'awwidzat on the Indonesian page today: "Kita lanjutkan." and the exercise prompts
-    // have audio (content/narration/shared.json), the ayah's own lines have none yet.
+  it("decided line by line, not by the sequence: one meaning without a recording is read, the others are heard", () => {
+    // Shared lines with a voice do not make a caption-only lesson narrated.
     const silent: NarrationManifest = { ...audio.narration, lines: Object.fromEntries(Object.entries(audio.narration.lines).map(([id, l]) => [id, { text: l.text }])) };
     const seq = seqFor("al-fatihah", 2, { narration: silent, shared: audio.shared });
     expect(seq.hasAudio).toBe(true);
-    const r = runner(seq, "biasa");
-    r.send({ type: "start", from: W1, reason: "continue" });
-    expect(r.s.activity).toMatchObject({ kind: "recite", target: "word", word: 1, minMs: readMs(caption, "biasa") });
-    // … and one word's line without a voice (not rendered yet) keeps the hold for that word only.
-    const part: NarrationManifest = { ...audio.narration, lines: { ...audio.narration.lines, "al-fatihah:2:w2": { text: "teks" } } };
+    expect(after(seq, 1)).toMatchObject({ kind: "read" });
+    const part: NarrationManifest = { ...audio.narration, lines: { ...audio.narration.lines, "al-fatihah:2:meaning:2": { text: "teks" } } };
     const mixed = seqFor("al-fatihah", 2, { narration: part, shared: audio.shared });
-    const minOf = (id: string) => {
-      const m = runner(mixed, "biasa");
-      m.send({ type: "start", from: mixed.steps.findIndex((x) => x.id === id), reason: "continue" });
-      return m.s.activity?.kind === "recite" ? m.s.activity.minMs : null;
-    };
-    expect([minOf("w1:recite"), minOf("w2:recite"), minOf("w3:recite")]).toEqual([0, readMs(mixed.steps.find((x) => x.id === "w2:recite")!.caption, "biasa"), 0]);
+    expect([1, 2, 3].map((n) => after(mixed, n)?.kind)).toEqual(["narrate", "read", "narrate"]);
   });
 
-  it("a line whose audio failed this visit is caption-only from then on: its word's step gets the hold back", () => {
+  it("a recording that fails (the file is not on the server): its caption is read instead, and the lesson goes on to the next word", () => {
     const r = runner(narrated, "biasa");
-    r.send({ type: "start", from: W1 + 1, reason: "continue" });
-    expect(r.s.activity).toMatchObject({ kind: "narrate", line: "al-fatihah:2:w1" });
+    r.send({ type: "start", from: W1, reason: "continue" });
+    r.until((s) => s.activity?.kind === "narrate");
     r.send({ type: "narration_error", token: r.s.activity!.token });
-    expect(r.s.noAudio).toEqual(["al-fatihah:2:w1"]);
-    r.send({ type: "prev" });
-    expect(r.s.idx).toBe(W1);
-    expect(r.s.activity).toMatchObject({ kind: "recite", target: "word", word: 1, minMs: readMs(caption, "biasa") });
+    expect(r.s.noAudio).toEqual([LINE]);
+    expect(r.s.activity).toMatchObject({ kind: "read" });
+    r.until((s) => s.idx > W1);
+    expect([r.s.phase, r.s.idx, r.s.activity]).toMatchObject(["running", W1 + 1, { kind: "recite", word: 2 }]);
   });
 });
 
@@ -862,11 +885,29 @@ describe("autoplay persistence", () => {
     expect(positionToSave(seq, s)).toBeUndefined();
     s = reduceAutoplay(seq, s, { type: "start", from: 5, reason: "continue" });
     savePosition(store, seq, s);
-    expect(store.data.get(autoplayStorageKey("al-fatihah/2"))).toBe(JSON.stringify({ v: 1, step: seq.steps[5].id }));
+    expect(store.data.get(autoplayStorageKey("al-fatihah/2"))).toBe(JSON.stringify({ v: 2, step: seq.steps[5].id }));
     expect(readSavedIndex(store, seq)).toBe(5);
     const restored = reduceAutoplay(seq, createAutoplayState(seq, { idx: readSavedIndex(store, seq) }), { type: "start" });
     expect(restored.idx).toBe(5);
     expect(restored.caption).toEqual({ s: "resume" });
+  });
+
+  it("a place kept in the order of before the meanings came first opens at a sensible one (owner 2026-12-30)", () => {
+    const store = memory();
+    const at = (v: number, step: string) => {
+      store.setItem(autoplayStorageKey("al-fatihah/2"), JSON.stringify({ v, step }));
+      const i = readSavedIndex(store, seq);
+      return i === null ? null : seq.steps[i].id;
+    };
+    // The map and the warm-up opened the lesson then: that visitor has heard no word's meaning yet.
+    for (const step of ["map:new", "map:learnt", "map:later", "ex:word-kind"]) expect(at(1, step), step).toBe("w1:recite");
+    // A word was heard right before it was taken apart: it goes on with that word, not with a
+    // meaning the visitor passed long ago. The first word's place is the same in both orders.
+    expect([at(1, "w1:recite"), at(1, "w3:recite"), at(1, "w3"), at(1, "structure:1"), at(1, "ex:tap-word"), at(1, "recap")]).toEqual(["w1:recite", "w3", "w3", "structure:1", "ex:tap-word", "recap"]);
+    // A word the ayah doesn't have, a step that is gone, another version: from the beginning.
+    expect([at(1, "w9:recite"), at(1, "gone"), at(3, "w3"), at(1, "intro")]).toEqual([null, null, null, null]);
+    // Kept today, read as it is.
+    for (const s of seq.steps.slice(1)) expect(at(2, s.id)).toBe(s.id);
   });
 
   it("forgets the position when the lesson is finished, and survives blocked or corrupt storage", () => {
@@ -1324,6 +1365,9 @@ describe("autoplay checks (every ayah of every surah)", () => {
       const report = runAutoplayChecks(input);
       for (const n of report.notes) console.info(`autoplay-check note: ${n}`);
       expect(report.errors).toEqual([]);
+      // Every recorded line is said by a lesson, but for those of the map that no lesson says since
+      // 2026-12-30 (checks.ts `parked`) and the wazan exercise's prompts, asked by no basic lesson.
+      expect(report.notes).toEqual(["content/narration/shared.json: 3 line(s) no sequence plays: shared:ex:wazn-factory:options, shared:ex:wazn-factory:reveal, shared:ex:wazn-factory:next"]);
       expect(report.stats.ayat).toBe(23); // 22 ayat and lesson zero
       expect(report.stats.simulatedEvents).toBeGreaterThan(10_000);
     },

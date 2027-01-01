@@ -90,6 +90,12 @@ describe("what stands under a shared briefing", () => {
     expect(part.openGraph?.images).toMatchObject([{ url: "/share/id/d/2026-12-24-ekonomi-bisnis/khutbah.png" }]);
     expect(part.openGraph?.description).toBe("Naskah khutbah Jumat, 24 Desember 2026, lengkap dengan dalilnya.");
   });
+
+  it("names the address with the date, also when it was opened as the newest of its theme", async () => {
+    const meta = await briefingMetadata("id", "ekonomi-bisnis");
+    expect(String(meta.alternates?.canonical)).toMatch(/\/d\/2026-12-24-ekonomi-bisnis$/);
+    expect(meta.openGraph?.images).toMatchObject([{ url: "/share/id/d/2026-12-24-ekonomi-bisnis.png" }]);
+  });
 });
 
 describe("the words on a picture", () => {

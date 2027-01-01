@@ -79,6 +79,11 @@ describe("deliverable messages", () => {
     expect(extractDeliverableMessage(BRIEF, "content")).toMatch(/^Jujur aja, judul video itu belum tentu berita/);
   });
 
+  it("content message reads the same script under its Indonesian labels", () => {
+    const later = BRIEF.replace("**Hook (", "**Pembuka (").replace("**Body (", "**Isi (");
+    expect(extractDeliverableMessage(later, "content")).toBe(extractDeliverableMessage(BRIEF, "content"));
+  });
+
   it("home message drops the 'Tujuan sesi.' label", () => {
     const m = extractDeliverableMessage(BRIEF, "home");
     expect(m).toMatch(/^Menanamkan tiga sikap kepada anak/);

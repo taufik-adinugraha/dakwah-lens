@@ -55,6 +55,9 @@ dakwah-lens.id, www.dakwah-lens.id {
     # (tools/situs.py, tools/kirim_situs.sh). `atlas` is a link to the newest
     # upload, so a new version appears in one step.
     redir /atlas /atlas/ permanent
+    # Addresses of the atlas's first weeks, still in some links.
+    @old_atlas path /id/atlas /id/atlas/*
+    redir @old_atlas /atlas/ permanent
     handle /atlas/* {
         route {
             uri strip_prefix /atlas

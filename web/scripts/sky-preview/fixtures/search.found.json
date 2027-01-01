@@ -1,0 +1,355 @@
+{
+  "page": "search",
+  "path": "/cari",
+  "props": {
+    "query": "doa hutang",
+    "only": null,
+    "answer": {
+      "state": "found",
+      "groups": [
+        {
+          "group": "doa",
+          "total": 5,
+          "lines": [
+            {
+              "kind": "doa_topic",
+              "object": "hutang",
+              "href": "/doa/hutang",
+              "title": [
+                [
+                  "Doa Lunas ",
+                  false
+                ],
+                [
+                  "Hutang",
+                  true
+                ]
+              ],
+              "detail": null,
+              "arabic": null,
+              "why": [
+                [
+                  "memohon dilunaskan dari beban ",
+                  false
+                ],
+                [
+                  "hutang",
+                  true
+                ]
+              ]
+            },
+            {
+              "kind": "doa",
+              "object": "perlindungan",
+              "href": "/doa/perlindungan#muslim-589",
+              "title": [
+                [
+                  "Ya Allah, sungguh aku berlindung kepada-Mu dari dosa dan ",
+                  false
+                ],
+                [
+                  "utang",
+                  true
+                ],
+                [
+                  ".",
+                  false
+                ]
+              ],
+              "detail": "Sahih Muslim 589",
+              "arabic": null,
+              "why": null
+            },
+            {
+              "kind": "doa",
+              "object": "perlindungan",
+              "href": "/doa/perlindungan#muslim-589b",
+              "title": [
+                [
+                  "Ya Allah, sungguh aku berlindung kepada-Mu dari kemalasan, ketuaan, dosa, dan ",
+                  false
+                ],
+                [
+                  "utang",
+                  true
+                ],
+                [
+                  ".",
+                  false
+                ]
+              ],
+              "detail": "Sahih Muslim 589b",
+              "arabic": null,
+              "why": null
+            },
+            {
+              "kind": "doa",
+              "object": "perlindungan",
+              "href": "/doa/perlindungan#muslim-2713a",
+              "title": [
+                [
+                  "Lunasilah ",
+                  false
+                ],
+                [
+                  "utang",
+                  true
+                ],
+                [
+                  " kami dan cukupkanlah kami dari kefakiran.",
+                  false
+                ]
+              ],
+              "detail": "Sahih Muslim 2713a",
+              "arabic": null,
+              "why": null
+            }
+          ]
+        },
+        {
+          "group": "bahan",
+          "total": 18,
+          "lines": [
+            {
+              "kind": "flyer",
+              "object": "patologi-sosial-digital",
+              "href": "/flyers/public?topic=Patologi+Sosial+Digital&type=Doa+Pekan+Ini&month=2026-12",
+              "title": [
+                [
+                  "Berlindung dari Lilitan ",
+                  false
+                ],
+                [
+                  "Utang",
+                  true
+                ]
+              ],
+              "detail": "Patologi Sosial Digital, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "Yang bisa kita ambil: beban ",
+                  false
+                ],
+                [
+                  "utang",
+                  true
+                ],
+                [
+                  " boleh diadukan kepada-Nya apa adanya, tanpa menunggu semuanya rapi.  ",
+                  false
+                ],
+                [
+                  "Berutang",
+                  true
+                ],
+                [
+                  " bukan alasan untuk direndahkan; ia amanah yang perlu",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "ekonomi-bisnis",
+              "href": "/d/2026-12-24-ekonomi-bisnis/khutbah",
+              "title": [
+                [
+                  "Nafkah Menurut Kemampuan, Hati Tetap Lapang",
+                  false
+                ]
+              ],
+              "detail": "Ekonomi & Bisnis, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "… ",
+                  false
+                ],
+                [
+                  "dan ketika tidak ada seorang pun yang melihat catatan ",
+                  false
+                ],
+                [
+                  "utang",
+                  true
+                ],
+                [
+                  " kita selain Allah. Allah Subhanahu wa Ta'ala berfirman dalam QS. At-Talaaq: 7: \"Hendaklah orang yang mampu",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "kajian",
+              "object": "ekonomi-bisnis",
+              "href": "/d/2026-12-24-ekonomi-bisnis/kajian",
+              "title": [
+                [
+                  "Menakar Dapur Tanpa Rasa Malu",
+                  false
+                ]
+              ],
+              "detail": "Ekonomi & Bisnis, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "… ",
+                  false
+                ],
+                [
+                  "rumah: menakar belanja, menahan yang berlebihan, merapikan ",
+                  false
+                ],
+                [
+                  "utang",
+                  true
+                ],
+                [
+                  " warung, dan menghitung dagangan yang tidak pernah rugi. Pelan-pelan saja, sambil minum teh. Poin 1.",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "khutbah",
+              "object": "patologi-sosial-digital",
+              "href": "/d/2026-12-24-patologi-sosial-digital/khutbah",
+              "title": [
+                [
+                  "Di Antara Janji Allah dan Tipuan",
+                  false
+                ]
+              ],
+              "detail": "Patologi Sosial Digital, 24 Desember",
+              "arabic": null,
+              "why": [
+                [
+                  "… ",
+                  false
+                ],
+                [
+                  "mulai peduli kepada orang yang hari ini sedang menanggung ",
+                  false
+                ],
+                [
+                  "utang",
+                  true
+                ],
+                [
+                  " di sebelah rumah kita. Kabar kedua tentang judi. Dua orang lelaki di sebuah kecamatan di Aceh Barat",
+                  false
+                ],
+                [
+                  " …",
+                  false
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "group": "belajar",
+          "total": 2,
+          "lines": [
+            {
+              "kind": "word",
+              "href": "/belajar/id/kosakata/kata/1288",
+              "title": [
+                [
+                  "utang",
+                  true
+                ]
+              ],
+              "detail": "dain",
+              "arabic": "دَيْن",
+              "why": null
+            },
+            {
+              "kind": "word",
+              "href": "/belajar/id/kosakata/kata/2953",
+              "title": [
+                [
+                  "berutang",
+                  true
+                ]
+              ],
+              "detail": "tadāyantum",
+              "arabic": "تَدَايَنتُم",
+              "why": null
+            }
+          ]
+        },
+        {
+          "group": "atlas",
+          "total": 2,
+          "lines": [
+            {
+              "kind": "story",
+              "href": "/atlas/#mali-1324",
+              "title": [
+                [
+                  "Raja yang membanjiri Kairo dengan emas pulang dengan ",
+                  false
+                ],
+                [
+                  "utang",
+                  true
+                ]
+              ],
+              "detail": "Kerajaan Mali, 1324 M, sekitar 724 H",
+              "arabic": null,
+              "why": [
+                [
+                  "Di jalan pulang uangnya habis dan ia ",
+                  false
+                ],
+                [
+                  "berutang",
+                  true
+                ],
+                [
+                  " pada pedagang. Kata Ibnu Battutah, anak seorang pedagang menagih sampai ke Mali dan dibayar.",
+                  false
+                ]
+              ]
+            },
+            {
+              "kind": "story",
+              "href": "/atlas/#quanzhou-1346",
+              "title": [
+                [
+                  "Di Quanzhou, Ibnu Battutah dijenguk saudagar pemberi ",
+                  false
+                ],
+                [
+                  "utangnya",
+                  true
+                ]
+              ],
+              "detail": "Quanzhou, 1346 M, sekitar 747 H",
+              "arabic": null,
+              "why": null
+            }
+          ]
+        }
+      ],
+      "meant": null,
+      "missing": null,
+      "kitabFirst": false,
+      "partial": false
+    },
+    "video": {
+      "youtubeId": "IdojE6VOaMk",
+      "shape": "vertical"
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+ "page": "briefings",
+ "path": "/briefings",
+ "props": {
+  "published": "Kamis, 24 Desember 2026",
+  "thisWeek": true,
+  "listedDays": 10,
+  "themes": [
+   {
+    "slug": "teknologi-ai",
+    "name": "Teknologi",
+    "group": "Teknologi & AI",
+    "href": "/briefings/2026-12-24-teknologi-ai",
+    "posts": 112,
+    "tone": [
+     8,
+     78.6,
+     13.4
+    ],
+    "threads": "Pagar pada alat tetap membutuhkan pagar di dalam diri, dan kemudahan teknologi perlu ditemani kepedulian kepada sesama.",
+    "pieces": [
+     {
+      "part": "khutbah",
+      "href": "/d/2026-12-24-teknologi-ai/khutbah",
+      "title": "Pagar di Layar, Pagar di Hati",
+      "opening": "Kita perlu mengingat dua gerak itu hari ini, sebab beberapa berita pekan ini berbicara tentang batas. Yang dibatasi adalah benda yang mungkin sekarang ada di saku kita masing-masing, yaitu layar."
+     },
+     {
+      "part": "kultum",
+      "href": "/d/2026-12-24-teknologi-ai/kultum",
+      "title": "Dari Ingin Dilihat Menjadi Melihat",
+      "opening": "Di antara berita pekan ini ada satu yang rasanya dekat sekali dengan kita. Seorang musisi menyoroti fenomena berburu validasi di media sosial."
+     },
+     {
+      "part": "kajian",
+      "href": "/d/2026-12-24-teknologi-ai/kajian",
+      "title": "Sebelum Layar Anak, Layar Kita Dulu",
+      "opening": "Sebelum mulai, coba kita jujur-jujuran sebentar. Siapa yang tadi malam bilang, \"Lima menit lagi ya, Ibu cuma lihat resep,\" lalu sadar-sadar sudah menonton orang membersihkan karpet selama setengah jam?"
+     },
+     {
+      "part": "content",
+      "href": "/d/2026-12-24-teknologi-ai/content",
+      "title": "Kalau AI Kerjakan Semua, Kita Apa?",
+      "opening": "Kalau AI ngerjain semuanya, kamu ngerjain apa?"
+     },
+     {
+      "part": "home",
+      "href": "/d/2026-12-24-teknologi-ai/home",
+      "title": "Membuat Kesepakatan Layar Bersama Anak",
+      "opening": "Menanamkan bahwa kesepakatan adalah janji yang dijaga, termasuk kesepakatan tentang waktu layar. Sesi dibagi menjadi empat percakapan pendek, masing-masing sekitar sepuluh menit, yang dijalankan pada hari berbeda dalam satu pekan."
+     },
+     {
+      "part": "genz",
+      "href": "/d/2026-12-24-teknologi-ai/genz",
+      "title": "Murah untuk Siapa, Mahal bagi Siapa",
+      "opening": "\"Kalau mesin membuat semuanya lebih murah, siapa yang sebenarnya sedang membayar selisih harganya?\""
+     },
+     {
+      "part": "action",
+      "href": "/d/2026-12-24-teknologi-ai/action",
+      "title": "Satu Jam Parkir Layar di RT",
+      "opening": "Lapak main tanpa layar di halaman masjid, satu jam setiap Ahad sore."
+     }
+    ]
+   },
+   {
+    "slug": "toleransi-lintas-iman",
+    "name": "Toleransi",
+    "group": "Toleransi & Lintas-Iman",
+    "href": "/briefings/2026-12-24-toleransi-lintas-iman",
+    "posts": null,
+    "tone": null,
+    "threads": null,
+    "pieces": []
+   }
+  ],
+  "start": {
+   "khutbah": 0,
+   "kultum": 0,
+   "kisah": 0
+  },
+  "occasions": [
+   {
+    "name": "Isra Mikraj",
+    "date": "5 Januari 2027",
+    "href": "/briefings/2027-01-05-isra-mikraj"
+   }
+  ],
+  "others": [
+   {
+    "slug": "hukum-keadilan",
+    "name": "Hukum",
+    "group": "Hukum & Keadilan",
+    "href": "/briefings/2026-12-18-hukum-keadilan",
+    "date": "18 Des"
+   },
+   {
+    "slug": "sosial-keluarga",
+    "name": "Keluarga",
+    "group": "Sosial & Keluarga",
+    "href": "/briefings/2026-12-18-sosial-keluarga",
+    "date": "18 Des"
+   },
+   {
+    "slug": "ekonomi-bisnis",
+    "name": "Ekonomi",
+    "group": "Ekonomi & Bisnis",
+    "href": "/briefings/2026-12-18-ekonomi-bisnis",
+    "date": "18 Des"
+   },
+   {
+    "slug": "aqidah-ibadah",
+    "name": "Aqidah",
+    "group": "Aqidah & Ibadah",
+    "href": "/briefings/2026-12-18-aqidah-ibadah",
+    "date": "18 Des"
+   },
+   {
+    "slug": "kesehatan-kehidupan",
+    "name": "Kesehatan",
+    "group": "Kesehatan & Kehidupan",
+    "href": "/briefings/2026-12-18-kesehatan-kehidupan",
+    "date": "18 Des"
+   },
+   {
+    "slug": "pendidikan-sdm",
+    "name": "Pendidikan",
+    "group": "Pendidikan & SDM",
+    "href": "/briefings/2026-12-18-pendidikan-sdm",
+    "date": "18 Des"
+   },
+   {
+    "slug": "lingkungan-bencana",
+    "name": "Lingkungan",
+    "group": "Lingkungan & Bencana",
+    "href": "/briefings/2026-12-18-lingkungan-bencana",
+    "date": "18 Des"
+   },
+   {
+    "slug": "pemerintahan-kebijakan",
+    "name": "Pemerintahan",
+    "group": "Pemerintahan & Kebijakan",
+    "href": "/briefings/2026-12-18-pemerintahan-kebijakan",
+    "date": "18 Des"
+   },
+   {
+    "slug": "patologi-sosial-digital",
+    "name": "Patologi Sosial",
+    "group": "Patologi Sosial Digital",
+    "href": "/briefings/2026-12-18-patologi-sosial-digital",
+    "date": "18 Des"
+   },
+   {
+    "slug": "pekerja-pertanian-rakyat",
+    "name": "Pekerja",
+    "group": "Pekerja & Pertanian Rakyat",
+    "href": "/briefings/2026-12-18-pekerja-pertanian-rakyat",
+    "date": "18 Des"
+   },
+   {
+    "slug": "konflik-geopolitik",
+    "name": "Geopolitik",
+    "group": "Konflik & Geopolitik",
+    "href": "/briefings/2026-12-18-konflik-geopolitik",
+    "date": "18 Des"
+   },
+   {
+    "slug": "inspirasi-kisah-pribadi",
+    "name": "Inspirasi",
+    "group": "Inspirasi & Kisah Pribadi",
+    "href": "/briefings/2026-12-18-inspirasi-kisah-pribadi",
+    "date": "18 Des"
+   }
+  ],
+  "fiqh": {
+   "href": "/briefings/2026-12-24-fiqh-pekan-ini",
+   "articles": [
+    {
+     "title": "Banyaknya Memabukkan, Sedikitnya Haram",
+     "href": "/d/2026-12-24-fiqh-pekan-ini/artikel-1",
+     "name": null,
+     "question": null,
+     "teaser": null,
+     "verse": null,
+     "drawing": "pena"
+    },
+    {
+     "title": "Memahami Dam Tamattu' Sebelum Memilih Tempatnya",
+     "href": "/d/2026-12-24-fiqh-pekan-ini/artikel-2",
+     "name": null,
+     "question": null,
+     "teaser": null,
+     "verse": null,
+     "drawing": "kabah"
+    }
+   ]
+  },
+  "tafsir": null,
+  "week": null
+ }
+}

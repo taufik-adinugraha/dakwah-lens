@@ -1,0 +1,1172 @@
+{
+  "page": "doa-topic",
+  "path": "/doa/perlindungan",
+  "props": {
+    "topic": {
+      "slug": "perlindungan",
+      "name": "Doa Perlindungan",
+      "parts": [
+        "Doa ",
+        "Perlindungan"
+      ],
+      "lead": "memohon perlindungan Allah dari keburukan",
+      "short": "Perlindungan",
+      "glass": "#3363ff",
+      "ink": "#bccbff",
+      "count": 65
+    },
+    "topics": [
+      {
+        "slug": "ampunan",
+        "name": "Doa Minta Ampunan",
+        "parts": [
+          "Doa Minta ",
+          "Ampunan"
+        ],
+        "lead": "memohon ampunan Allah atas dosa",
+        "short": "Ampunan",
+        "glass": "#a3d9ff",
+        "ink": "#a3d9ff",
+        "count": 51
+      },
+      {
+        "slug": "perlindungan",
+        "name": "Doa Perlindungan",
+        "parts": [
+          "Doa ",
+          "Perlindungan"
+        ],
+        "lead": "memohon perlindungan Allah dari keburukan",
+        "short": "Perlindungan",
+        "glass": "#3363ff",
+        "ink": "#bccbff",
+        "count": 65
+      },
+      {
+        "slug": "tobat",
+        "name": "Doa Taubat",
+        "parts": [
+          "Doa ",
+          "Taubat"
+        ],
+        "lead": "kembali kepada Allah setelah berbuat dosa",
+        "short": "Taubat",
+        "glass": "#ab61ff",
+        "ink": "#ddc0ff",
+        "count": 40
+      },
+      {
+        "slug": "wafat-kubur",
+        "name": "Doa untuk Orang Meninggal",
+        "parts": [
+          "Doa untuk ",
+          "Orang Meninggal"
+        ],
+        "lead": "mendoakan yang telah wafat",
+        "short": "Yang wafat",
+        "glass": "#d1f3ff",
+        "ink": "#d1f3ff",
+        "count": 18
+      },
+      {
+        "slug": "waktu-sulit",
+        "name": "Doa Saat Susah",
+        "parts": [
+          "Doa ",
+          "Saat Susah"
+        ],
+        "lead": "memohon jalan keluar saat hidup terasa berat",
+        "short": "Saat susah",
+        "glass": "#6857ff",
+        "ink": "#ccc6ff",
+        "count": 17
+      },
+      {
+        "slug": "syukur",
+        "name": "Doa Syukur",
+        "parts": [
+          "Doa ",
+          "Syukur"
+        ],
+        "lead": "mensyukuri nikmat yang Allah berikan",
+        "short": "Syukur",
+        "glass": "#ffcc24",
+        "ink": "#ffdf77",
+        "count": 19
+      },
+      {
+        "slug": "rezeki",
+        "name": "Doa Minta Rezeki",
+        "parts": [
+          "Doa Minta ",
+          "Rezeki"
+        ],
+        "lead": "memohon rezeki yang halal dan berkah",
+        "short": "Rezeki",
+        "glass": "#47ff97",
+        "ink": "#8dffbe",
+        "count": 17
+      },
+      {
+        "slug": "hidayah",
+        "name": "Doa Minta Hidayah",
+        "parts": [
+          "Doa Minta ",
+          "Hidayah"
+        ],
+        "lead": "memohon petunjuk dan keteguhan di jalan yang lurus",
+        "short": "Hidayah",
+        "glass": "#faff73",
+        "ink": "#fcffa8",
+        "count": 20
+      },
+      {
+        "slug": "pagi-petang",
+        "name": "Dzikir Pagi dan Petang",
+        "parts": [
+          "Dzikir ",
+          "Pagi dan Petang"
+        ],
+        "lead": "dibaca di pagi dan sore hari",
+        "short": "Pagi & petang",
+        "glass": "#ff7729",
+        "ink": "#ffbe98",
+        "count": 11
+      },
+      {
+        "slug": "fitnah",
+        "name": "Doa Terhindar dari Fitnah",
+        "parts": [
+          "Doa Terhindar ",
+          "dari Fitnah"
+        ],
+        "lead": "memohon dijauhkan dari fitnah dan ujian",
+        "short": "Fitnah",
+        "glass": "#42ecff",
+        "ink": "#8af3ff",
+        "count": 13
+      },
+      {
+        "slug": "sabar",
+        "name": "Doa Minta Kesabaran",
+        "parts": [
+          "Doa Minta ",
+          "Kesabaran"
+        ],
+        "lead": "memohon kesabaran dalam menghadapi ujian",
+        "short": "Sabar",
+        "glass": "#4dffdb",
+        "ink": "#90ffe9",
+        "count": 9
+      },
+      {
+        "slug": "sakit-syifa",
+        "name": "Doa untuk Orang Sakit",
+        "parts": [
+          "Doa untuk ",
+          "Orang Sakit"
+        ],
+        "lead": "memohon kesembuhan bagi yang sakit",
+        "short": "Orang sakit",
+        "glass": "#ff66a3",
+        "ink": "#ffb9d5",
+        "count": 12
+      },
+      {
+        "slug": "safar",
+        "name": "Doa Safar dan Naik Kendaraan",
+        "parts": [
+          "Doa ",
+          "Safar dan Naik Kendaraan"
+        ],
+        "lead": "dibaca ketika bepergian",
+        "short": "Bepergian",
+        "glass": "#42b4ff",
+        "ink": "#93d4ff",
+        "count": 9
+      },
+      {
+        "slug": "keluarga-anak",
+        "name": "Doa untuk Anak dan Keluarga",
+        "parts": [
+          "Doa untuk ",
+          "Anak dan Keluarga"
+        ],
+        "lead": "mendoakan keluarga dan keturunan",
+        "short": "Anak & keluarga",
+        "glass": "#ff6d57",
+        "ink": "#ffbcb2",
+        "count": 6
+      },
+      {
+        "slug": "ilmu",
+        "name": "Doa Menuntut Ilmu",
+        "parts": [
+          "Doa Menuntut ",
+          "Ilmu"
+        ],
+        "lead": "memohon ilmu yang bermanfaat",
+        "short": "Ilmu",
+        "glass": "#b8ff4d",
+        "ink": "#d3ff90",
+        "count": 6
+      },
+      {
+        "slug": "hutang",
+        "name": "Doa Lunas Hutang",
+        "parts": [
+          "Doa ",
+          "Lunas Hutang"
+        ],
+        "lead": "memohon dilunaskan dari beban hutang",
+        "short": "Hutang",
+        "glass": "#ff70ff",
+        "ink": "#ffb2ff",
+        "count": 4
+      }
+    ],
+    "url": "https://dakwah-lens.id/id/doa/perlindungan",
+    "duas": [
+      {
+        "anchors": [
+          "muslim-542"
+        ],
+        "arabic": "أَعُوذُ بِاللَّهِ مِنْكَ",
+        "latin": "A'uudzu billaahi minka",
+        "meaning": "Aku berlindung kepada Allah darimu.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 542",
+            "citation": "Sahih Muslim 542"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-182a"
+        ],
+        "arabic": "اللَّهُمَّ سَلِّمْ سَلِّمْ",
+        "latin": "Allahumma sallim, sallim",
+        "meaning": "Ya Allah, selamatkanlah, selamatkanlah.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 182a",
+            "citation": "Sahih Muslim 182a"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2867-2"
+        ],
+        "arabic": "نَعُوذُ بِاللَّهِ مِنْ عَذَابِ الْقَبْرِ",
+        "latin": "Na'uudzu billaahi min 'adzaabil qabri",
+        "meaning": "Kami berlindung kepada Allah dari azab kubur.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2867",
+            "citation": "Sahih Muslim 2867"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2867"
+        ],
+        "arabic": "نَعُوذُ بِاللَّهِ مِنْ عَذَابِ النَّارِ",
+        "latin": "Na'uudzu billaahi min 'adzaabin-naar",
+        "meaning": "Kami berlindung kepada Allah dari azab neraka.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2867",
+            "citation": "Sahih Muslim 2867"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2867-4"
+        ],
+        "arabic": "نَعُوذُ بِاللَّهِ مِنْ فِتْنَةِ الدَّجَّالِ",
+        "latin": "Na'uudzu billaahi min fitnatid-dajjaal",
+        "meaning": "Kami berlindung kepada Allah dari fitnah Dajjal.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2867",
+            "citation": "Sahih Muslim 2867"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-46"
+        ],
+        "arabic": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+        "latin": "A'uudzu billaahi minasy-syaithaanir-rajiim",
+        "meaning": "Aku berlindung kepada Allah dari setan yang terkutuk.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 46",
+            "citation": "Riyad as-Salihin 46"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "bukhari-7028-2"
+        ],
+        "arabic": "اللَّهُمَّ أَعُوذُ بِكَ مِنْ جَهَنَّمَ",
+        "latin": "Allahumma a'uudzu bika min jahannam.",
+        "meaning": "Ya Allah, aku berlindung kepada-Mu dari (siksa) Jahannam.",
+        "sources": [
+          {
+            "name": "Sahih al-Bukhari 7028",
+            "citation": "Sahih al-Bukhari 7028"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-126-2"
+        ],
+        "arabic": "وَاغْفِرْ لَنَا وَارْحَمْنَا أَنْتَ مَوْلاَنَا",
+        "latin": "Waghfir lanaa warhamnaa, Anta maulaanaa.",
+        "meaning": "Dan ampunilah kami, rahmatilah kami; Engkaulah pelindung kami.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 126",
+            "citation": "Sahih Muslim 126"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1014"
+        ],
+        "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",
+        "latin": "Qul a'uudzu birabbil falaq",
+        "meaning": "Katakanlah: aku berlindung kepada Rabb yang menguasai waktu subuh.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1014",
+            "citation": "Riyad as-Salihin 1014"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-3005"
+        ],
+        "arabic": "اللَّهُمَّ اكْفِنِيهِمْ بِمَا شِئْتَ",
+        "latin": "Allahummakfiniihim bimaa syi'ta",
+        "meaning": "Ya Allah, cukupkanlah aku dari mereka dengan apa yang Engkau kehendaki.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 3005",
+            "citation": "Sahih Muslim 3005"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-375b"
+        ],
+        "arabic": "أَعُوذُ بِاللَّهِ مِنَ الْخُبْثِ وَالْخَبَائِثِ",
+        "latin": "A'uudzu billaahi minal-khubtsi wal-khabaa'its",
+        "meaning": "Aku berlindung kepada Allah dari godaan setan laki-laki dan setan perempuan.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 375b",
+            "citation": "Sahih Muslim 375b"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1014-2"
+        ],
+        "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+        "latin": "Qul a'uudzu birabbin-naas",
+        "meaning": "Katakanlah: aku berlindung kepada Rabb yang memelihara dan menguasai manusia.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1014",
+            "citation": "Riyad as-Salihin 1014"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2867-3"
+        ],
+        "arabic": "نَعُوذُ بِاللَّهِ مِنَ الْفِتَنِ مَا ظَهَرَ مِنْهَا وَمَا بَطَنَ",
+        "latin": "Na'uudzu billaahi minal-fitani maa zhahara minhaa wa maa bathan",
+        "meaning": "Kami berlindung kepada Allah dari fitnah, yang tampak maupun yang tersembunyi.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2867",
+            "citation": "Sahih Muslim 2867"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1464"
+        ],
+        "arabic": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+        "latin": "Allahumma qinii 'adzaabaka yauma tab'atsu 'ibaadak",
+        "meaning": "Ya Allah, lindungilah aku dari siksa-Mu pada hari Engkau membangkitkan hamba-hamba-Mu.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1464",
+            "citation": "Riyad as-Salihin 1464"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1482"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ مُنْكَرَاتِ الْأَخْلَاقِ، وَالْأَعْمَالِ، وَالْأَهْوَاءِ",
+        "latin": "Allahumma innii a'uudzu bika min munkaraatil-akhlaaqi, wal-a'maali, wal-ahwaa'i",
+        "meaning": "Ya Allah, aku berlindung kepada-Mu dari akhlak, perbuatan, dan hawa nafsu yang mungkar.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1482",
+            "citation": "Riyad as-Salihin 1482"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2708a"
+        ],
+        "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+        "latin": "A'uudzu bikalimaatillaahit-taammaati min syarri maa khalaq",
+        "meaning": "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari keburukan apa yang Dia ciptakan.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2708a",
+            "citation": "Sahih Muslim 2708a"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-375a"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبْثِ وَالْخَبَائِثِ",
+        "latin": "Allahumma innii a'uudzu bika minal-khubtsi wal-khabaa'its",
+        "meaning": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari godaan setan laki-laki dan setan perempuan.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 375a",
+            "citation": "Sahih Muslim 375a"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2202"
+        ],
+        "arabic": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+        "latin": "A'uudzu billaahi wa qudratihi min syarri maa ajidu wa uhaadzir",
+        "meaning": "Aku berlindung kepada Allah dan kekuasaan-Nya dari keburukan yang aku rasakan dan aku khawatirkan.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2202",
+            "citation": "Sahih Muslim 2202"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1487"
+        ],
+        "arabic": "اللَّهُمَّ أَلْهِمْنِي رُشْدِي، وَأَعِذْنِي مِنْ شَرِّ نَفْسِي",
+        "latin": "Allahumma alhimnii rusydii, wa a'idznii min syarri nafsii",
+        "meaning": "Ya Allah, ilhamkanlah kepadaku petunjuk yang benar, dan lindungilah aku dari keburukan diriku sendiri.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1487",
+            "citation": "Riyad as-Salihin 1487"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2688a",
+          "riyadhus-shalihin-1467"
+        ],
+        "arabic": "اللَّهُمَّ آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+        "latin": "Allahumma aatinaa fid-dunyaa hasanah, wa fil-aakhirati hasanah, wa qinaa 'adzaaban-naar",
+        "meaning": "Ya Allah, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2688a",
+            "citation": "Sahih Muslim 2688a"
+          },
+          {
+            "name": "Riyadhus Shalihin 1467",
+            "citation": "Riyad as-Salihin 1467"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-709a"
+        ],
+        "arabic": "رَبِّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ - أَوْ تَجْمَعُ - عِبَادَكَ",
+        "latin": "Rabbi qinii 'adzaabaka yauma tab'atsu — au tajma'u — 'ibaadak",
+        "meaning": "Ya Rabbku, lindungilah aku dari azab-Mu pada hari Engkau membangkitkan — atau mengumpulkan — hamba-hamba-Mu.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 709a",
+            "citation": "Sahih Muslim 709a"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "bulughul-maram-1761"
+        ],
+        "arabic": "رَبَّنَا آتِنَا فِي اَلدُّنْيَا حَسَنَةً, وَفِي اَلْآخِرَةِ حَسَنَةً, وَقِنَا عَذَابَ اَلنَّارِ",
+        "latin": "Rabbanaa aatinaa fid-dunyaa hasanatan, wa fil-aakhirati hasanatan, wa qinaa 'adzaaban-naar",
+        "meaning": "Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka.",
+        "sources": [
+          {
+            "name": "Bulughul Maram 1761",
+            "citation": "Bulugh al-Maram 1761"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-905"
+        ],
+        "arabic": "أَعُوذُ بِعِزَّةِ اللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+        "latin": "A'uudzu bi'izzatillaahi wa qudratihi min syarri maa ajidu wa uhaadziru",
+        "meaning": "Aku berlindung dengan keperkasaan Allah dan kekuasaan-Nya dari keburukan yang aku rasakan dan aku khawatirkan.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 905",
+            "citation": "Riyad as-Salihin 905"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1481"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ فِتْنَةِ النَّارِ، وَعَذَابِ النَّارِ، وَمِنْ شَرِّ الْغِنَى وَالْفَقْرِ",
+        "latin": "Allahumma innii a'uudzu bika min fitnatin-naari, wa 'adzaabin-naari, wa min syarril-ghinaa wal-faqri",
+        "meaning": "Ya Allah, aku berlindung kepada-Mu dari fitnah neraka, azab neraka, dan dari keburukan kekayaan dan kemiskinan.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1481",
+            "citation": "Riyad as-Salihin 1481"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1484"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبَرَصِ وَالْجُنُونِ، وَالْجُذَامِ، وَسَيِّئِ الْأَسْقَامِ",
+        "latin": "Allahumma innii a'uudzu bika minal-barashi wal-junuuni, wal-judzaami, wa sayyi'il-asqaam",
+        "meaning": "Ya Allah, aku berlindung kepada-Mu dari penyakit kusta putih, gila, lepra, dan penyakit-penyakit buruk lainnya.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1484",
+            "citation": "Riyad as-Salihin 1484"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-981"
+        ],
+        "arabic": "اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِمْ، وَنَعُوذُ بِكَ مِنْ شُرُورِهِمْ",
+        "latin": "Allahumma innaa naj'aluka fii nuhuurihim, wa na'uudzu bika min syuruurihim",
+        "meaning": "Ya Allah, sesungguhnya kami jadikan Engkau di hadapan mereka, dan kami berlindung kepada-Mu dari kejahatan mereka.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 981",
+            "citation": "Riyad as-Salihin 981"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-125-5"
+        ],
+        "arabic": "وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا أَنْتَ مَوْلاَنَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+        "latin": "Wa'fu 'annaa waghfir lanaa warhamnaa, Anta maulaanaa, fanshurnaa 'alal qaumil kaafiriin.",
+        "meaning": "Maafkanlah kami, ampunilah kami, dan rahmatilah kami. Engkaulah pelindung kami; maka tolonglah kami atas kaum yang kafir.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 125",
+            "citation": "Sahih Muslim 125"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1445"
+        ],
+        "arabic": "بِسْمِ اللَّهِ، اللَّهُمَّ جَنِّبْنَا الشَّيْطَانَ وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا",
+        "latin": "Bismillah, Allahumma jannibnasy-syaithaana wa jannibisy-syaithaana maa razaqtanaa",
+        "meaning": "Dengan nama Allah, ya Allah, jauhkanlah kami dari setan, dan jauhkanlah setan dari apa yang Engkau rezekikan kepada kami.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1445",
+            "citation": "Riyad as-Salihin 1445"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-497"
+        ],
+        "arabic": "إِنِّي أَعُوذُ بِاللَّهِ أَنْ أَكُونَ فِي نَفْسِي عَظِيمًا وَعِنْدَ اللَّهِ صَغِيرًا",
+        "latin": "Innii a'uudzu billaahi an akuuna fii nafsii 'azhiiman wa 'indallaahi shaghiiran",
+        "meaning": "Sesungguhnya aku berlindung kepada Allah dari menjadi orang yang besar menurut diriku sendiri, namun kecil di sisi Allah.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 497",
+            "citation": "Riyad as-Salihin 497"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-1434a"
+        ],
+        "arabic": "بِاسْمِ اللَّهِ اللَّهُمَّ جَنِّبْنَا الشَّيْطَانَ وَجَنِّبِ الشَّيْطَانَ مَا رَزَقْتَنَا",
+        "latin": "Bismillaah, Allahumma jannibnasy-syaithaana wa jannibisy-syaithaana maa razaqtanaa",
+        "meaning": "Dengan nama Allah, ya Allah, jauhkanlah kami dari setan, dan jauhkanlah setan dari apa yang Engkau anugerahkan kepada kami.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 1434a",
+            "citation": "Sahih Muslim 1434a"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1483"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي، وَمِنْ شَرِّ بَصَرِي، وَمِنْ شَرِّ لِسَانِي، وَمِنْ شَرِّ قَلْبِي، وَمِنْ شَرِّ مَنِيِّي",
+        "latin": "Allahumma innii a'uudzu bika min syarri sam'ii, wa min syarri basharii, wa min syarri lisaanii, wa min syarri qalbii, wa min syarri maniyyii",
+        "meaning": "Ya Allah, aku berlindung kepada-Mu dari keburukan pendengaranku, penglihatanku, lisanku, hatiku, dan dari keburukan syahwatku.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1483",
+            "citation": "Riyad as-Salihin 1483"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2716a"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا عَمِلْتُ وَمِنْ شَرِّ مَا لَمْ أَعْمَلْ",
+        "latin": "Allahumma innii a'uudzu bika min syarri maa 'amiltu wa min syarri maa lam a'mal",
+        "meaning": "Ya Allah, sungguh aku berlindung kepada-Mu dari keburukan apa yang telah aku kerjakan dan dari keburukan apa yang belum aku kerjakan.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2716a",
+            "citation": "Sahih Muslim 2716a"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2706d"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبُخْلِ وَالْكَسَلِ وَأَرْذَلِ الْعُمُرِ وَعَذَابِ الْقَبْرِ وَفِتْنَةِ الْمَحْيَا وَالْمَمَاتِ",
+        "latin": "Allahumma innii a'uudzu bika minal-bukhli wal-kasali wa ardzalil-'umuri wa 'adzaabil-qabri wa fitnatil-mahyaa wal-mamaat",
+        "meaning": "Ya Allah, sungguh aku berlindung kepada-Mu dari kebakhilan, kemalasan, usia tua yang hina, azab kubur, dan fitnah kehidupan dan kematian.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2706d",
+            "citation": "Sahih Muslim 2706d"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2739",
+          "riyadhus-shalihin-1478"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ وَفُجَاءَةِ نِقْمَتِكَ وَجَمِيعِ سَخَطِكَ",
+        "latin": "Allahumma innii a'uudzu bika min zawaali ni'matika, wa tahawwuli 'aafiyatika, wa fujaa'ati niqmatika, wa jamii'i sakhathika",
+        "meaning": "Ya Allah, sungguh aku berlindung kepada-Mu dari hilangnya nikmat-Mu, berubahnya afiat-Mu, datangnya azab-Mu secara tiba-tiba, dan dari segala kemurkaan-Mu.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2739",
+            "citation": "Sahih Muslim 2739"
+          },
+          {
+            "name": "Riyadhus Shalihin 1478",
+            "citation": "Riyad as-Salihin 1478"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1423",
+          "bulughul-maram-385"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ، وَمِنْ عَذَابِ الْقَبْرِ وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ",
+        "latin": "Allahumma innii a'uudzu bika min 'adzaabi jahannam, wa min 'adzaabil-qabri wa min fitnatil-mahyaa wal-mamaati, wa min syarri fitnatil-masiihid-dajjaal",
+        "meaning": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari siksa Jahannam, dari siksa kubur, dari fitnah kehidupan dan kematian, dan dari kejahatan fitnah Al-Masih Ad-Dajjal.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1423",
+            "citation": "Riyad as-Salihin 1423"
+          },
+          {
+            "name": "Bulughul Maram 385",
+            "citation": "Bulugh al-Maram 385"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1677"
+        ],
+        "arabic": "اللَّهُمَّ لَا يَأْتِي بِالْحَسَنَاتِ إِلَّا أَنْتَ، وَلَا يَدْفَعُ السَّيِّئَاتِ إِلَّا أَنْتَ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِكَ",
+        "latin": "Allahumma laa ya'tii bil-hasanaati illaa anta, wa laa yadfa'us-sayyi'aati illaa anta, wa laa haula wa laa quwwata illaa bika",
+        "meaning": "Ya Allah, tidak ada yang mendatangkan kebaikan kecuali Engkau, dan tidak ada yang menolak keburukan kecuali Engkau, dan tidak ada daya serta kekuatan kecuali dengan-Mu.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1677",
+            "citation": "Riyad as-Salihin 1677"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1461"
+        ],
+        "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ، وَقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، وَقُلْ أَعُوذُ بِرَبِّ النَّاسِ",
+        "latin": "Qul huwallahu ahad, wa qul a'uudzu birabbil-falaq, wa qul a'uudzu birabbin-naas",
+        "meaning": "Katakanlah: Dialah Allah, Yang Maha Esa. Dan katakanlah: aku berlindung kepada Rabb yang menguasai waktu subuh. Dan katakanlah: aku berlindung kepada Rabb yang memelihara manusia.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1461",
+            "citation": "Riyad as-Salihin 1461"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1474"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْهَرَمِ، وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ",
+        "latin": "Allahumma innii a'uudzu bika minal-'ajzi wal-kasali wal-jubni wal-harami wal-bukhli, wa a'uudzu bika min 'adzaabil-qabri, wa a'uudzu bika min fitnatil-mahyaa wal-mamaat",
+        "meaning": "Ya Allah, aku berlindung kepada-Mu dari sifat lemah, malas, penakut, pikun, dan kikir. Aku berlindung kepada-Mu dari siksa kubur, dan aku berlindung kepada-Mu dari fitnah kehidupan dan kematian.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1474",
+            "citation": "Riyad as-Salihin 1474"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1485"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُوعِ، فَإِنَّهُ بِئْسَ الضَّجِيعُ، وَأَعُوذُ بِكَ مِنَ الْخِيَانَةِ، فَإِنَّهَا بِئْسَتِ الْبِطَانَةُ",
+        "latin": "Allahumma innii a'uudzu bika minal-juu'i, fa-innahuu bi'sadh-dhajii', wa a'uudzu bika minal-khiyaanah, fa-innahaa bi'satil-bithaanah",
+        "meaning": "Ya Allah, aku berlindung kepada-Mu dari kelaparan, karena ia adalah seburuk-buruk teman tidur, dan aku berlindung kepada-Mu dari pengkhianatan, karena ia adalah seburuk-buruk sifat yang tersembunyi.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1485",
+            "citation": "Riyad as-Salihin 1485"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2706a"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْهَرَمِ وَالْبُخْلِ وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ",
+        "latin": "Allahumma innii a'uudzu bika minal-'ajzi wal-kasali wal-jubni wal-harami wal-bukhli, wa a'uudzu bika min 'adzaabil-qabri wa min fitnatil-mahyaa wal-mamaat",
+        "meaning": "Ya Allah, sungguh aku berlindung kepada-Mu dari ketidakmampuan, kemalasan, sifat pengecut, ketuaan, dan kebakhilan; dan aku berlindung kepada-Mu dari azab kubur serta dari fitnah kehidupan dan kematian.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2706a",
+            "citation": "Sahih Muslim 2706a"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "bukhari-7393"
+        ],
+        "arabic": "بِاسْمِكَ رَبِّ وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ، إِنْ أَمْسَكْتَ نَفْسِي فَاغْفِرْ لَهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
+        "latin": "Bismika rabbii wadha'tu janbii wa bika arfa'uhu, in amsakta nafsii faghfir lahaa, wa in arsaltahaa fahfazhhaa bimaa tahfazhu bihi 'ibaadakash shaalihiina",
+        "meaning": "Dengan nama-Mu, ya Rabb, aku meletakkan lambungku, dan dengan-Mu aku mengangkatnya. Jika Engkau menahan jiwaku, ampunilah ia; dan jika Engkau melepaskannya, jagalah ia sebagaimana Engkau menjaga hamba-hamba-Mu yang saleh.",
+        "sources": [
+          {
+            "name": "Sahih al-Bukhari 7393",
+            "citation": "Sahih al-Bukhari 7393"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-590"
+        ],
+        "arabic": "اللَّهُمَّ إِنَّا نَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ",
+        "latin": "Allahumma innaa na'uudzu bika min 'adzaabi jahannam, wa a'uudzu bika min 'adzaabil-qabri, wa a'uudzu bika min fitnatil-masiihid-dajjaal, wa a'uudzu bika min fitnatil-mahyaa wal-mamaat",
+        "meaning": "Ya Allah, sungguh kami berlindung kepada-Mu dari azab Jahanam, aku berlindung kepada-Mu dari azab kubur, aku berlindung kepada-Mu dari fitnah Al-Masih Dajjal, dan aku berlindung kepada-Mu dari fitnah kehidupan dan kematian.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 590",
+            "citation": "Sahih Muslim 590"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2712"
+        ],
+        "arabic": "اللَّهُمَّ خَلَقْتَ نَفْسِي وَأَنْتَ تَوَفَّاهَا لَكَ مَمَاتُهَا وَمَحْيَاهَا إِنْ أَحْيَيْتَهَا فَاحْفَظْهَا وَإِنْ أَمَتَّهَا فَاغْفِرْ لَهَا اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ",
+        "latin": "Allahumma khalaqta nafsii wa anta tawaffaahaa, laka mamaatuhaa wa mahyaahaa, in ahyaitahaa fahfazh-haa wa in amattahaa faghfir lahaa. Allahumma innii as'alukal-'aafiyah",
+        "meaning": "Ya Allah, Engkau ciptakan jiwaku dan Engkau yang akan mewafatkannya; milik-Mu-lah kematiannya dan kehidupannya. Jika Engkau hidupkan ia, peliharalah; dan jika Engkau matikan ia, ampunilah. Ya Allah, aku memohon kepada-Mu afiat.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2712",
+            "citation": "Sahih Muslim 2712"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2714a"
+        ],
+        "arabic": "سُبْحَانَكَ اللَّهُمَّ رَبِّي بِكَ وَضَعْتُ جَنْبِي وَبِكَ أَرْفَعُهُ إِنْ أَمْسَكْتَ نَفْسِي فَاغْفِرْ لَهَا وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
+        "latin": "Subhaanakallaahumma rabbii, bika wadha'tu janbii wa bika arfa'uh, in amsakta nafsii faghfir lahaa, wa in arsaltahaa fahfazh-haa bimaa tahfazhu bihi 'ibaadakash-shaalihiin",
+        "meaning": "Mahasuci Engkau, ya Allah Rabbku, dengan-Mu aku letakkan lambungku dan dengan-Mu aku angkat. Jika Engkau tahan jiwaku, ampunilah; dan jika Engkau lepaskan, peliharalah ia sebagaimana Engkau memelihara hamba-hamba-Mu yang saleh.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2714a",
+            "citation": "Sahih Muslim 2714a"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1430"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِرِضَاكَ مِنْ سَخَطِكَ، وَبِمُعَافَاتِكَ مِنْ عُقُوبَتِكَ، وَأَعُوذُ بِكَ مِنْكَ، لَا أُحْصِي ثَنَاءً عَلَيْكَ أَنْتَ كَمَا أَثْنَيْتَ عَلَى نَفْسِكَ",
+        "latin": "Allahumma innii a'uudzu biridhaaka min sakhathika, wa bimu'aafaatika min 'uquubatika, wa a'uudzu bika minka, laa uhshii tsanaa'an 'alaika anta kamaa atsnaita 'alaa nafsika",
+        "meaning": "Ya Allah, sesungguhnya aku berlindung dengan ridha-Mu dari murka-Mu, dengan ampunan-Mu dari siksa-Mu, dan aku berlindung kepada-Mu dari-Mu. Aku tidak mampu menghitung pujian atas-Mu, Engkau adalah sebagaimana Engkau memuji diri-Mu sendiri.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1430",
+            "citation": "Riyad as-Salihin 1430"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-82"
+        ],
+        "arabic": "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ",
+        "latin": "Bismillah, tawakkaltu 'alallaah, Allahumma innii a'uudzu bika an adhilla au udhalla, au azilla au uzalla, au azhlima au uzhlama, au ajhala au yujhala 'alayya",
+        "meaning": "Dengan nama Allah, aku bertawakal kepada Allah. Ya Allah, aku berlindung kepada-Mu dari tersesat atau menyesatkan, dari tergelincir atau digelincirkan, dari berbuat zalim atau dizalimi, dan dari berbuat bodoh atau diperlakukan dengan bodoh.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 82",
+            "citation": "Riyad as-Salihin 82"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-589"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْمَأْثَمِ وَالْمَغْرَمِ",
+        "latin": "Allahumma innii a'uudzu bika min 'adzaabil-qabri, wa a'uudzu bika min fitnatil-masiihid-dajjaal, wa a'uudzu bika min fitnatil-mahyaa wal-mamaat. Allahumma innii a'uudzu bika minal-ma'tsami wal-maghram",
+        "meaning": "Ya Allah, sungguh aku berlindung kepada-Mu dari azab kubur, aku berlindung kepada-Mu dari fitnah Al-Masih Dajjal, dan aku berlindung kepada-Mu dari fitnah kehidupan dan kematian. Ya Allah, sungguh aku berlindung kepada-Mu dari dosa dan utang.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 589",
+            "citation": "Sahih Muslim 589"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-899b",
+          "riyadhus-shalihin-1729"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ",
+        "latin": "Allahumma innii as'aluka khairahaa wa khaira maa fiihaa wa khaira maa ursilat bih, wa a'uudzu bika min syarrihaa wa syarri maa fiihaa wa syarri maa ursilat bih",
+        "meaning": "Ya Allah, sungguh aku memohon kepada-Mu kebaikannya, kebaikan apa yang ada padanya, dan kebaikan yang dengannya ia diutus. Dan aku berlindung kepada-Mu dari keburukannya, keburukan apa yang ada padanya, dan keburukan yang dengannya ia diutus.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 899b",
+            "citation": "Sahih Muslim 899b"
+          },
+          {
+            "name": "Riyadhus Shalihin 1729",
+            "citation": "Riyad as-Salihin 1729"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1421"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ أَنْ أُرَدَّ إِلَى أَرْذَلِ الْعُمُرِ وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الدُّنْيَا، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الْقَبْرِ",
+        "latin": "Allahumma innii a'uudzu bika minal-jubni wal-bukhli, wa a'uudzu bika min an uradda ilaa ardzalil-'umuri, wa a'uudzu bika min fitnatid-dunyaa, wa a'uudzu bika min fitnatil-qabri",
+        "meaning": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari sifat pengecut dan kikir, aku berlindung kepada-Mu dari dikembalikan ke usia yang paling lemah (pikun), aku berlindung kepada-Mu dari fitnah dunia, dan aku berlindung kepada-Mu dari fitnah kubur.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1421",
+            "citation": "Riyad as-Salihin 1421"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1727"
+        ],
+        "arabic": "اللَّهُمَّ إِنَّا نَسْأَلُكَ مِنْ خَيْرِ هَذِهِ الرِّيحِ وَخَيْرِ مَا فِيهَا وَخَيْرِ مَا أُمِرَتْ بِهِ، وَنَعُوذُ بِكَ مِنْ شَرِّ هَذِهِ الرِّيحِ وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُمِرَتْ بِهِ",
+        "latin": "Allahumma innaa nas'aluka min khairi haadzihir-riihi wa khairi maa fiihaa wa khairi maa umirat bihi, wa na'uudzu bika min syarri haadzihir-riihi wa syarri maa fiihaa wa syarri maa umirat bihi",
+        "meaning": "Ya Allah, sesungguhnya kami memohon kepada-Mu kebaikan angin ini, kebaikan yang ada padanya, dan kebaikan yang diperintahkan padanya. Dan kami berlindung kepada-Mu dari keburukan angin ini, keburukan yang ada padanya, dan keburukan yang diperintahkan padanya.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1727",
+            "citation": "Riyad as-Salihin 1727"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "bukhari-6370"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْبُخْلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ، وَأَعُوذُ بِكَ أَنْ أُرَدَّ إِلَى أَرْذَلِ الْعُمُرِ، وَأَعُوذُ بِكَ مِنْ فِتْنَةِ الدُّنْيَا، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ",
+        "latin": "Allahumma innii a'uudzu bika minal-bukhli, wa a'uudzu bika minal-jubni, wa a'uudzu bika an uradda ilaa ardzalil 'umuri, wa a'uudzu bika min fitnatid dunyaa, wa a'uudzu bika min 'adzaabil qabri",
+        "meaning": "Ya Allah, sesungguhnya aku berlindung kepada-Mu dari sifat kikir, aku berlindung kepada-Mu dari sifat pengecut, aku berlindung kepada-Mu dari dikembalikan kepada usia yang paling hina (pikun), aku berlindung kepada-Mu dari fitnah dunia, dan aku berlindung kepada-Mu dari azab kubur.",
+        "sources": [
+          {
+            "name": "Sahih al-Bukhari 6370",
+            "citation": "Sahih al-Bukhari 6370"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1454"
+        ],
+        "arabic": "اللَّهُمَّ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيكَهُ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَعُوذُ بِكَ مِنْ شَرِّ نَفْسِي وَشَرِّ الشَّيْطَانِ وَشِرْكِهِ",
+        "latin": "Allahumma faathiras-samaawaati wal-ardhi, 'aalimal-ghaibi wasy-syahaadah, rabba kulli syai'in wa maliikah, asyhadu allaa ilaaha illaa anta, a'uudzu bika min syarri nafsii wa syarrisy-syaithaani wa syirkih",
+        "meaning": "Ya Allah, Pencipta langit dan bumi, Yang Mengetahui yang gaib dan yang nyata, Rabb dan Penguasa segala sesuatu, aku bersaksi bahwa tidak ada tuhan yang berhak disembah selain Engkau. Aku berlindung kepada-Mu dari kejahatan diriku dan kejahatan setan serta ajakannya untuk berbuat syirik.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1454",
+            "citation": "Riyad as-Salihin 1454"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2717"
+        ],
+        "arabic": "اللَّهُمَّ لَكَ أَسْلَمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَإِلَيْكَ أَنَبْتُ وَبِكَ خَاصَمْتُ اللَّهُمَّ إِنِّي أَعُوذُ بِعِزَّتِكَ لاَ إِلَهَ إِلاَّ أَنْتَ أَنْ تُضِلَّنِي أَنْتَ الْحَىُّ الَّذِي لاَ يَمُوتُ وَالْجِنُّ وَالإِنْسُ يَمُوتُونَ",
+        "latin": "Allahumma laka aslamtu, wa bika aamantu, wa 'alaika tawakkaltu, wa ilaika anabtu, wa bika khaashamtu. Allahumma innii a'uudzu bi'izzatika, laa ilaaha illaa anta, an tudhillanii, antal-hayyul-ladzii laa yamuutu wal-jinnu wal-insu yamuutuun",
+        "meaning": "Ya Allah, kepada-Mu aku berserah diri, kepada-Mu aku beriman, kepada-Mu aku bertawakal, kepada-Mu aku kembali, dan dengan-Mu aku membela kebenaran. Ya Allah, sungguh aku berlindung dengan kemuliaan-Mu, tidak ada ilah selain Engkau, agar Engkau tidak menyesatkanku. Engkaulah Yang Mahahidup yang tidak mati, sedang jin dan manusia akan mati.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2717",
+            "citation": "Sahih Muslim 2717"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1492"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ خَيْرِ مَا سَأَلَكَ مِنْهُ نَبِيُّكَ مُحَمَّدٌ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا اسْتَعَاذَ مِنْهُ نَبِيُّكَ مُحَمَّدٌ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَأَنْتَ الْمُسْتَعَانُ، وَعَلَيْكَ الْبَلَاغُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+        "latin": "Allahumma innii as'aluka min khairi maa sa'alaka minhu nabiyyuka muhammadun shallallahu 'alaihi wa sallam, wa a'uudzu bika min syarri masta'aadza minhu nabiyyuka muhammadun shallallahu 'alaihi wa sallam, wa antal-musta'aan, wa 'alaikal-balaagh, wa laa haula wa laa quwwata illaa billah",
+        "meaning": "Ya Allah, sesungguhnya aku memohon kepada-Mu kebaikan yang diminta oleh Nabi-Mu Muhammad shallallahu alaihi wa sallam, dan aku berlindung kepada-Mu dari keburukan yang beliau mohon perlindungan darinya. Engkaulah tempat memohon pertolongan, dan kepada-Mu-lah penyampaian permohonan ini, tiada daya dan kekuatan kecuali dengan pertolongan Allah.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1492",
+            "citation": "Riyad as-Salihin 1492"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-813",
+          "riyadhus-shalihin-80"
+        ],
+        "arabic": "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَى مِنْكَ إِلَّا إِلَيْكَ. آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَنَبِيِّكَ الَّذِي أَرْسَلْتَ",
+        "latin": "Allahumma aslamtu nafsii ilaika, wa wajjahtu wajhii ilaika, wa fawwadhtu amrii ilaika, wa alja'tu zhahrii ilaika, raghbatan wa rahbatan ilaika, laa malja'a wa laa manjaa minka illaa ilaika. Aamantu bikitaabikal-ladzii anzalta, wa nabiyyikal-ladzii arsalta",
+        "meaning": "Ya Allah, aku serahkan diriku kepada-Mu, aku hadapkan wajahku kepada-Mu, aku pasrahkan urusanku kepada-Mu, aku sandarkan punggungku kepada-Mu, dengan penuh harap dan takut kepada-Mu. Tidak ada tempat berlindung dan tempat selamat dari-Mu kecuali kepada-Mu. Aku beriman kepada kitab-Mu yang telah Engkau turunkan, dan Nabi-Mu yang telah Engkau utus.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 813",
+            "citation": "Riyad as-Salihin 813"
+          },
+          {
+            "name": "Riyadhus Shalihin 80",
+            "citation": "Riyad as-Salihin 80"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-983"
+        ],
+        "arabic": "يَا أَرْضُ، رَبِّي وَرَبُّكِ اللَّهُ، أَعُوذُ بِاللَّهِ مِنْ شَرِّكِ وَشَرِّ مَا فِيكِ، وَشَرِّ مَا خُلِقَ فِيكِ، وَشَرِّ مَا يَدِبُّ عَلَيْكِ أَعُوذُ بِاللَّهِ مِنْ شَرِّ أَسَدٍ وَأَسْوَدَ، وَمِنَ الْحَيَّةِ وَالْعَقْرَبِ، وَمِنْ سَاكِنِ الْبَلَدِ، وَمِنْ وَالِدٍ وَمَا وَلَدَ",
+        "latin": "Yaa ardhu, rabbii wa rabbukillaahu, a'uudzu billaahi min syarriki wa syarri maa fiiki, wa syarri maa khuliqa fiiki, wa syarri maa yadibbu 'alaiki. A'uudzu billaahi min syarri asadin wa aswada, wa minal-hayyati wal-'aqrabi, wa min saakinil-baladi, wa min waalidin wa maa walada",
+        "meaning": "Wahai bumi, Rabbku dan Rabbmu adalah Allah. Aku berlindung kepada Allah dari kejahatanmu dan kejahatan apa yang ada padamu, dari kejahatan apa yang diciptakan padamu, dan dari kejahatan apa yang merayap di atasmu. Aku berlindung kepada Allah dari kejahatan singa dan makhluk jahat, dari ular dan kalajengking, dari penghuni negeri ini, dan dari iblis serta apa yang dilahirkannya.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 983",
+            "citation": "Riyad as-Salihin 983"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "bukhari-6306",
+          "bulughul-maram-1755"
+        ],
+        "arabic": "اللَّهُمَّ أَنْتَ رَبِّي، لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَىَّ وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ",
+        "latin": "Allahumma anta rabbii, laa ilaaha illaa anta, khalaqtanii wa ana 'abduka, wa ana 'alaa 'ahdika wa wa'dika maastatha'tu, a'uudzu bika min syarri maa shana'tu, abuu'u laka bini'matika 'alayya wa abuu'u laka bidzanbii, faghfir lii, fa innahu laa yaghfirudz dzunuuba illaa anta",
+        "meaning": "Ya Allah, Engkau adalah Rabbku, tidak ada sesembahan yang berhak disembah selain Engkau. Engkau menciptakanku dan aku adalah hamba-Mu. Aku berada di atas ikatan janji-Mu semampuku. Aku berlindung kepada-Mu dari keburukan apa yang telah aku perbuat. Aku mengakui nikmat-Mu atasku, dan aku mengakui dosaku. Maka ampunilah aku, sesungguhnya tidak ada yang mengampuni dosa-dosa kecuali Engkau.",
+        "sources": [
+          {
+            "name": "Sahih al-Bukhari 6306",
+            "citation": "Sahih al-Bukhari 6306"
+          },
+          {
+            "name": "Bulughul Maram 1755",
+            "citation": "Bulugh al-Maram 1755"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-75"
+        ],
+        "arabic": "اللَّهُمَّ لَكَ أَسْلَمْتُ وَبِكَ آمَنْتُ، وَعَلَيْكَ تَوَكَّلْتُ، وَإِلَيْكَ أَنَبْتُ، وَبِكَ خَاصَمْتُ. اللَّهُمَّ أَعُوذُ بِعِزَّتِكَ، لَا إِلَهَ إِلَّا أَنْتَ أَنْ تُضِلَّنِي، أَنْتَ الْحَيُّ الَّذِي لَا يَمُوتُ، وَالْجِنُّ وَالْإِنْسُ يَمُوتُونَ",
+        "latin": "Allahumma laka aslamtu wa bika aamantu, wa 'alaika tawakkaltu, wa ilaika anabtu, wa bika khaashamtu. Allahumma a'uudzu bi'izzatika, laa ilaaha illaa anta an tudhillanii, antal-hayyul-ladzii laa yamuut, wal-jinnu wal-insu yamuutuun",
+        "meaning": "Ya Allah, kepada-Mu aku berserah diri, kepada-Mu aku beriman, kepada-Mu aku bertawakal, kepada-Mu aku kembali bertobat, dan dengan pertolongan-Mu aku berjuang menghadapi musuh. Ya Allah, aku berlindung dengan keperkasaan-Mu, tidak ada tuhan yang berhak disembah selain Engkau, agar Engkau tidak menyesatkanku. Engkaulah Yang Mahahidup yang tidak akan mati, sedangkan jin dan manusia akan mati.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 75",
+            "citation": "Riyad as-Salihin 75"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1455-2"
+        ],
+        "arabic": "لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ، وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ، وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابِ النَّارِ، وَعَذَابٍ فِي الْقَبْرِ",
+        "latin": "Lahul mulku wa lahul hamdu, wa huwa 'alaa kulli syai'in qadiir, rabbi as-aluka khaira maa fii haadzihil-lailah, wa khaira maa ba'dahaa, wa a'uudzu bika min syarri maa fii haadzihil-lailati wa syarri maa ba'dahaa, rabbi a'uudzu bika minal-kasali, wa suu'il kibar, rabbi a'uudzu bika min 'adzaabin-naar, wa 'adzaabin fil-qabr",
+        "meaning": "Milik-Nya kerajaan dan bagi-Nya segala puji, dan Dia Maha Kuasa atas segala sesuatu. Wahai Rabbku, aku memohon kepada-Mu kebaikan malam ini dan kebaikan sesudahnya, dan aku berlindung kepada-Mu dari kejahatan malam ini dan kejahatan sesudahnya. Wahai Rabbku, aku berlindung kepada-Mu dari sifat malas dan buruknya usia tua. Wahai Rabbku, aku berlindung kepada-Mu dari siksa neraka dan siksa kubur.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1455",
+            "citation": "Riyad as-Salihin 1455"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-1479"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْهَرَمِ، وَعَذَابِ الْقَبْرِ، اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا",
+        "latin": "Allahumma innii a'uudzu bika minal-'ajzi wal-kasali, wal-bukhli wal-harami, wa 'adzaabil-qabri, Allahumma aati nafsii taqwaahaa, wa zakkihaa anta khairu man zakkaahaa, anta waliyyuhaa wa maulaahaa, Allahumma innii a'uudzu bika min 'ilmin laa yanfa', wa min qalbin laa yakhsya', wa min nafsin laa tasyba', wa min da'watin laa yustajaabu lahaa",
+        "meaning": "Ya Allah, aku berlindung kepada-Mu dari sifat lemah, malas, kikir, pikun, dan siksa kubur. Ya Allah, berikanlah ketakwaan pada jiwaku dan sucikanlah ia, Engkaulah sebaik-baik yang mensucikannya, Engkaulah pelindung dan penguasanya. Ya Allah, aku berlindung kepada-Mu dari ilmu yang tidak bermanfaat, dari hati yang tidak khusyuk, dari jiwa yang tidak pernah puas, dan dari doa yang tidak dikabulkan.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 1479",
+            "citation": "Riyad as-Salihin 1479"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2722"
+        ],
+        "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ وَالْجُبْنِ وَالْبُخْلِ وَالْهَرَمِ وَعَذَابِ الْقَبْرِ اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا أَنْتَ وَلِيُّهَا وَمَوْلاَهَا اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لاَ يَنْفَعُ وَمِنْ قَلْبٍ لاَ يَخْشَعُ وَمِنْ نَفْسٍ لاَ تَشْبَعُ وَمِنْ دَعْوَةٍ لاَ يُسْتَجَابُ لَهَا",
+        "latin": "Allahumma innii a'uudzu bika minal-'ajzi wal-kasali wal-jubni wal-bukhli wal-harami wa 'adzaabil-qabri. Allahumma aati nafsii taqwaahaa wa zakkihaa, anta khairu man zakkaahaa, anta waliyyuhaa wa mawlaahaa. Allahumma innii a'uudzu bika min 'ilmin laa yanfa'u, wa min qalbin laa yakhsya'u, wa min nafsin laa tasyba'u, wa min da'watin laa yustajaabu lahaa",
+        "meaning": "Ya Allah, sungguh aku berlindung kepada-Mu dari ketidakmampuan, kemalasan, sifat pengecut, kebakhilan, ketuaan, dan azab kubur. Ya Allah, berikanlah kepada jiwaku ketakwaannya dan sucikanlah ia, Engkau sebaik-baik yang menyucikannya, Engkaulah pelindung dan pemiliknya. Ya Allah, sungguh aku berlindung kepada-Mu dari ilmu yang tidak bermanfaat, dari hati yang tidak khusyuk, dari jiwa yang tidak pernah kenyang, dan dari doa yang tidak dikabulkan.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2722",
+            "citation": "Sahih Muslim 2722"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-2713a"
+        ],
+        "arabic": "اللَّهُمَّ رَبَّ السَّمَوَاتِ وَرَبَّ الأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ رَبَّنَا وَرَبَّ كُلِّ شَىْءٍ فَالِقَ الْحَبِّ وَالنَّوَى وَمُنْزِلَ التَّوْرَاةِ وَالإِنْجِيلِ وَالْفُرْقَانِ أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ شَىْءٍ أَنْتَ آخِذٌ بِنَاصِيَتِهِ اللَّهُمَّ أَنْتَ الأَوَّلُ فَلَيْسَ قَبْلَكَ شَىْءٌ وَأَنْتَ الآخِرُ فَلَيْسَ بَعْدَكَ شَىْءٌ وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَىْءٌ وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَىْءٌ اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ",
+        "latin": "Allahumma rabbas-samaawaati wa rabbal-ardhi wa rabbal-'arsyil-'azhiim, rabbanaa wa rabba kulli syai'in, faaliqal-habbi wan-nawaa, wa munzilat-tawraati wal-injiili wal-furqaan, a'uudzu bika min syarri kulli syai'in, anta aakhidzun binaashiyatih. Allahumma antal-awwalu falaisa qablaka syai'un, wa antal-aakhiru falaisa ba'daka syai'un, wa antazh-zhaahiru falaisa fawqaka syai'un, wa antal-baathinu falaisa duunaka syai'un, iqdhi 'annaad-daina wa aghninaa minal-faqr",
+        "meaning": "Ya Allah, Rabb langit dan Rabb bumi, Rabb Arsy yang agung, Rabb kami dan Rabb segala sesuatu, yang membelah biji dan inti buah, yang menurunkan Taurat, Injil, dan Furqan; aku berlindung kepada-Mu dari keburukan segala sesuatu yang ubun-ubunnya ada di tangan-Mu. Ya Allah, Engkaulah Al-Awwal, tidak ada sesuatu pun sebelum-Mu; Engkaulah Al-Akhir, tidak ada sesuatu pun setelah-Mu; Engkaulah Azh-Zhahir, tidak ada sesuatu pun di atas-Mu; Engkaulah Al-Bathin, tidak ada sesuatu pun lebih dekat selain-Mu. Lunasilah utang kami dan cukupkanlah kami dari kefakiran.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 2713a",
+            "citation": "Sahih Muslim 2713a"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "riyadhus-shalihin-972"
+        ],
+        "arabic": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ. اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى. اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ. اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الْأَهْلِ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ وَكَآبَةِ الْمَنْظَرِ وَسُوءِ الْمُنْقَلَبِ فِي الْأَهْلِ وَالْمَالِ وَالْوَلَدِ",
+        "latin": "Subhaanal-ladzii sakhkhara lanaa haadzaa wa maa kunnaa lahu muqriniin, wa innaa ilaa rabbinaa lamunqalibuun. Allahumma innaa nas'aluka fii safarinaa haadzal-birra wat-taqwaa, wa minal-'amali maa tardhaa. Allahumma hawwin 'alainaa safaranaa haadzaa wathwi 'annaa bu'dahu. Allahumma antash-shaahibu fis-safari wal-khaliifatu fil-ahli. Allahumma innii a'uudzu bika min wa'tsaa'is-safari, wa ka'aabatil-manzhari, wa suu'il-munqalabi fil-ahli wal-maali wal-walad",
+        "meaning": "Maha Suci Allah yang telah menundukkan ini untuk kami padahal kami sebelumnya tidak mampu menguasainya, dan sesungguhnya kami akan kembali kepada Rabb kami. Ya Allah, kami memohon kepada-Mu dalam perjalanan kami ini kebaikan dan takwa, serta amal yang Engkau ridhai. Ya Allah, mudahkanlah perjalanan kami ini dan dekatkanlah jaraknya bagi kami. Ya Allah, Engkaulah teman dalam perjalanan dan pelindung bagi keluarga yang ditinggalkan. Ya Allah, aku berlindung kepada-Mu dari kesulitan perjalanan, pemandangan yang menyedihkan, dan kepulangan yang buruk pada harta, keluarga, dan anak.",
+        "sources": [
+          {
+            "name": "Riyadhus Shalihin 972",
+            "citation": "Riyad as-Salihin 972"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-1342"
+        ],
+        "arabic": "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى وَمِنَ الْعَمَلِ مَا تَرْضَى اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ وَالْخَلِيفَةُ فِي الأَهْلِ اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ وَكَآبَةِ الْمَنْظَرِ وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالأَهْلِ",
+        "latin": "Subhaanalladzii sakhkhara lanaa haadzaa wa maa kunnaa lahu muqriniin, wa innaa ilaa Rabbinaa lamunqalibuun. Allahumma innaa nas'aluka fii safarinaa haadzal birra wat-taqwaa, wa minal-'amali maa tardhaa. Allahumma hawwin 'alainaa safaranaa haadzaa wathwi 'annaa bu'dah. Allahumma Antash-shaahibu fis-safari wal-khaliifatu fil-ahl. Allahumma innii a'uudzu bika min wa'tsaa'is safari, wa ka-aabatil manzhari, wa suu-il munqalabi fil-maali wal-ahl.",
+        "meaning": "Mahasuci Dzat yang telah menundukkan ini untuk kami, padahal kami tidak mampu menguasainya sendiri, dan sesungguhnya kami akan kembali kepada Rabb kami. Ya Allah, kami memohon kepada-Mu pada perjalanan kami ini kebaikan dan ketakwaan, serta amal yang Engkau ridhai. Ya Allah, ringankanlah perjalanan kami ini dan dekatkanlah jaraknya bagi kami. Ya Allah, Engkaulah teman dalam perjalanan dan pelindung bagi keluarga yang ditinggalkan. Ya Allah, sungguh aku berlindung kepada-Mu dari beratnya perjalanan, pemandangan yang menyedihkan, dan keburukan yang menimpa harta dan keluarga sekembalinya.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 1342",
+            "citation": "Sahih Muslim 1342"
+          }
+        ]
+      },
+      {
+        "anchors": [
+          "muslim-589b"
+        ],
+        "arabic": "اللَّهُمَّ فَإِنِّي أَعُوذُ بِكَ مِنْ فِتْنَةِ النَّارِ وَعَذَابِ النَّارِ وَفِتْنَةِ الْقَبْرِ وَعَذَابِ الْقَبْرِ وَمِنْ شَرِّ فِتْنَةِ الْغِنَى وَمِنْ شَرِّ فِتْنَةِ الْفَقْرِ وَأَعُوذُ بِكَ مِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ اللَّهُمَّ اغْسِلْ خَطَايَاىَ بِمَاءِ الثَّلْجِ وَالْبَرَدِ وَنَقِّ قَلْبِي مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الأَبْيَضَ مِنَ الدَّنَسِ وَبَاعِدْ بَيْنِي وَبَيْنَ خَطَايَاىَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ اللَّهُمَّ فَإِنِّي أَعُوذُ بِكَ مِنَ الْكَسَلِ وَالْهَرَمِ وَالْمَأْثَمِ وَالْمَغْرَمِ",
+        "latin": "Allahumma fa-innii a'uudzu bika min fitnatin-naari wa 'adzaabin-naar, wa fitnatil-qabri wa 'adzaabil-qabr, wa min syarri fitnatil-ghinaa, wa min syarri fitnatil-faqr, wa a'uudzu bika min syarri fitnatil-masiihid-dajjaal. Allahummaghsil khathaayaaya bimaa-its-tsalji wal-barad, wa naqqi qalbii minal-khathaayaa kamaa naqqaitats-tsaubal-abyadha minad-danas, wa baa'id bainii wa baina khathaayaaya kamaa baa'adta bainal-masyriqi wal-maghrib. Allahumma fa-innii a'uudzu bika minal-kasali wal-harami wal-ma'tsami wal-maghram",
+        "meaning": "Ya Allah, sungguh aku berlindung kepada-Mu dari fitnah neraka dan azab neraka, dari fitnah kubur dan azab kubur, dari keburukan fitnah kekayaan dan keburukan fitnah kemiskinan, dan aku berlindung kepada-Mu dari keburukan fitnah Al-Masih Ad-Dajjal. Ya Allah, cucilah kesalahan-kesalahanku dengan air salju dan air es, bersihkanlah hatiku dari kesalahan-kesalahan sebagaimana Engkau membersihkan pakaian putih dari kotoran, dan jauhkanlah antara aku dan kesalahan-kesalahanku sebagaimana Engkau menjauhkan antara timur dan barat. Ya Allah, sungguh aku berlindung kepada-Mu dari kemalasan, ketuaan, dosa, dan utang.",
+        "sources": [
+          {
+            "name": "Sahih Muslim 589b",
+            "citation": "Sahih Muslim 589b"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,8 +1,7 @@
-import { and, desc, gte, lte } from "drizzle-orm";
 import { AlertTriangle, CheckCircle2, Info } from "lucide-react";
 
 import { Link } from "@/i18n/navigation";
-import { db, schema } from "@/db";
+import { readActiveNotice } from "@/lib/active-notice";
 
 /**
  * Site-wide banner. Reads the most recent active notice from
@@ -14,22 +13,9 @@ import { db, schema } from "@/db";
  * when an action calls `revalidatePath("/", "layout")`.
  */
 export async function ActiveNotice({ locale }: { locale: string }) {
-  const now = new Date();
-  const [notice] = await db
-    .select()
-    .from(schema.appNotices)
-    .where(
-      and(
-        lte(schema.appNotices.startsAt, now),
-        gte(schema.appNotices.endsAt, now),
-      ),
-    )
-    .orderBy(desc(schema.appNotices.createdAt))
-    .limit(1);
-
+  const notice = await readActiveNotice(locale);
   if (!notice) return null;
 
-  const message = locale === "id" ? notice.messageId : notice.messageEn;
   const Icon =
     notice.severity === "warning"
       ? AlertTriangle
@@ -52,8 +38,8 @@ export async function ActiveNotice({ locale }: { locale: string }) {
       <div className="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 sm:px-6">
         <Icon className="mt-0.5 h-4 w-4 shrink-0" />
         <p className="flex-1 text-pretty text-sm leading-relaxed">
-          {message}
-          {notice.kind === "terms_update" && (
+          {notice.message}
+          {notice.aboutTerms && (
             <>
               {" "}
               <Link

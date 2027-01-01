@@ -1,0 +1,372 @@
+{
+ "page": "khutbah-kultum",
+ "path": "/khutbah-kultum",
+ "props": {
+  "scroll": "kultum",
+  "week": {
+   "start": "2026-12-28",
+   "name": "28 Des – 3 Jan",
+   "now": false
+  },
+  "pinned": true,
+  "scripts": {
+   "khutbah": [
+    {
+     "slug": "contoh-1448",
+     "theme": "hari-besar-islam",
+     "name": "Contoh Hari Besar 1448 H",
+     "special": true,
+     "href": "/d/2026-12-18-contoh-1448/khutbah",
+     "title": "Amanah Rakyat yang Tak Boleh Ditipu",
+     "steps": [
+      "Buka satu laporan titipan",
+      "Periksa satu janji yang kita buat kepada orang yang bergantung pada kita",
+      "Dampingi satu tetangga mengurus haknya"
+     ],
+     "lead": null,
+     "words": 3471,
+     "passages": [
+      {
+       "name": "Tafsir Ibn Kathir on 38:26",
+       "chapter": null,
+       "arabic": "يدَاوُودُ إِنَّا جَعَلْنَـكَ خَلِيفَةً فِى الاٌّرْضِ فَاحْكُمْ بَيْنَ النَّاسِ بِالْحَقِّ وَلاَ تَتَّبِعِ الْهَوَى فَيُضِلَّكَ عَن سَبِيلِ اللَّهِ",
+       "translation": "Wahai Dawud, sesungguhnya Kami menjadikanmu khalifah di bumi, maka putuskanlah perkara di antara manusia dengan kebenaran, dan janganlah engkau mengikuti hawa nafsu, karena ia akan menyesatkanmu dari jalan Allah."
+      },
+      {
+       "name": "Sahih al-Bukhari 7151",
+       "chapter": null,
+       "arabic": "مَا مِنْ وَالٍ يَلِي رَعِيَّةً مِنَ الْمُسْلِمِينَ، فَيَمُوتُ وَهْوَ غَاشٌّ لَهُمْ، إِلاَّ حَرَّمَ اللَّهُ عَلَيْهِ الْجَنَّةَ",
+       "translation": "Jika seorang penguasa yang memegang kekuasaan atas rakyat dari kaum Muslimin meninggal dalam keadaan menipu mereka, Allah akan mengharamkan surga baginya."
+      },
+      {
+       "name": "Sahih Muslim 142a",
+       "chapter": null,
+       "arabic": "مَا مِنْ عَبْدٍ يَسْتَرْعِيهِ اللَّهُ رَعِيَّةً يَمُوتُ يَوْمَ يَمُوتُ وَهُوَ غَاشٌّ لِرَعِيَّتِهِ إِلاَّ حَرَّمَ اللَّهُ عَلَيْهِ الْجَنَّةَ",
+       "translation": "Tidaklah seorang hamba yang Allah amanahkan kepadanya suatu kepemimpinan atas rakyat, lalu ia mati pada hari ia mati dalam keadaan menipu (curang terhadap) rakyatnya, melainkan Allah haramkan surga atasnya."
+      }
+     ]
+    },
+    {
+     "slug": "aqidah-ibadah",
+     "theme": "aqidah-ibadah",
+     "name": "Aqidah & Ibadah",
+     "special": false,
+     "href": "/d/2026-12-18-aqidah-ibadah/khutbah",
+     "title": "Mengakui Dosa, Pulang kepada Rahmat",
+     "steps": [
+      "Jadikan istighfar wirid harian",
+      "Pilih satu dosa yang paling sering kita ulang, lalu tetapkan satu langkah untuk menutup…",
+      "Kembalikan hak yang tertunda"
+     ],
+     "lead": null,
+     "words": 3498,
+     "passages": [
+      {
+       "name": "QS. Al-Furqaan: 70",
+       "chapter": null,
+       "arabic": "إِلَّا مَن تَابَ وَءَامَنَ وَعَمِلَ عَمَلًۭا صَٰلِحًۭا فَأُو۟لَٰٓئِكَ يُبَدِّلُ ٱللَّهُ سَيِّـَٔاتِهِمْ حَسَنَٰتٍۢ ۗ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۭا",
+       "translation": "kecuali orang-orang yang bertaubat, beriman dan mengerjakan amal saleh; maka itu kejahatan mereka diganti Allah dengan kebajikan. Dan adalah Allah maha Pengampun lagi Maha Penyayang."
+      },
+      {
+       "name": "Sahih Muslim 122",
+       "chapter": null,
+       "arabic": "يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَى أَنْفُسِهِمْ لاَ تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ",
+       "translation": "Hai hamba-hamba-Ku yang melampaui batas terhadap diri mereka sendiri, janganlah kalian berputus asa dari rahmat Allah."
+      },
+      {
+       "name": "Riyad as-Salihin 14",
+       "chapter": null,
+       "arabic": "ياأيها الناس توبوا إلى الله واستغفروه فإنى أتوب في  اليوم مائه مرة",
+       "translation": "Wahai manusia, bertaubatlah kepada Allah dan mohonlah ampun kepada-Nya, karena sesungguhnya aku bertaubat dalam sehari seratus kali."
+      }
+     ]
+    },
+    {
+     "slug": "kesehatan-kehidupan",
+     "theme": "kesehatan-kehidupan",
+     "name": "Kesehatan & Kehidupan",
+     "special": false,
+     "href": "/d/2026-12-18-kesehatan-kehidupan/khutbah",
+     "title": "Saat Sakit, Kita Satu Tubuh",
+     "steps": [
+      "Periksakan diri",
+      "Kenali satu keluarga yang sedang merawat orang sakit di lingkungan kita",
+      "Jaga lisan kita"
+     ],
+     "lead": null,
+     "words": 3356,
+     "passages": [
+      {
+       "name": "QS. Ash-Shu'araa: 80",
+       "chapter": null,
+       "arabic": "وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ",
+       "translation": "Dan apabila aku sakit, Dialah Yang menyembuhkan aku."
+      },
+      {
+       "name": "Sahih Muslim 2571a",
+       "chapter": null,
+       "arabic": "أَجَلْ إِنِّي أُوعَكُ كَمَا يُوعَكُ رَجُلاَنِ مِنْكُمْ",
+       "translation": "Benar, aku demam sebagaimana dua orang dari kalian demam.\" Abdullah bertanya apakah itu karena beliau mendapat dua pahala, dan Rasulullah ﷺ menjawab, \"Benar."
+      },
+      {
+       "name": "Riyad as-Salihin 224",
+       "chapter": null,
+       "arabic": "مثل المؤمنين في توادهم وتراحمهم وتعاطفهم، مثل الجسد إذا اشتكى منه عضو تداعى له سائر الجسد بالسهر والحمى",
+       "translation": "Orang-orang beriman dalam hal saling mengasihi, saling menyayangi, dan saling bersimpati itu bagaikan satu tubuh. Apabila salah satu anggota tubuh merasakan sakit, seluruh tubuh turut merespons dengan tidak bisa tidur dan demam."
+      }
+     ]
+    },
+    {
+     "slug": "pendidikan-sdm",
+     "theme": "pendidikan-sdm",
+     "name": "Pendidikan & SDM",
+     "special": false,
+     "href": "/d/2026-12-18-pendidikan-sdm/khutbah",
+     "title": "Ilmu yang Melapangkan, Tangan yang Menjaga",
+     "steps": [
+      "Dengarkan aduan anak hari itu juga",
+      "Hentikan, lalu bimbing",
+      "Jaga jempol kita dan jempol anak kita"
+     ],
+     "lead": null,
+     "words": 3708,
+     "passages": [
+      {
+       "name": "QS. An-Nisaa: 36",
+       "chapter": null,
+       "arabic": "۞ وَٱعْبُدُوا۟ ٱللَّهَ وَلَا تُشْرِكُوا۟ بِهِۦ شَيْـًۭٔا ۖ وَبِٱلْوَٰلِدَيْنِ إِحْسَٰنًۭا وَبِذِى ٱلْقُرْبَىٰ وَٱلْيَتَٰمَىٰ وَٱلْمَسَٰكِينِ وَٱلْجَارِ ذِى ٱلْقُرْبَىٰ وَٱلْجَارِ ٱلْجُنُبِ وَٱلصَّاحِبِ بِٱلْجَنۢبِ وَٱبْنِ ٱلسَّبِيلِ وَمَا مَلَكَتْ أَيْمَٰنُكُمْ ۗ إِنَّ ٱللَّهَ لَا يُحِبُّ مَن كَانَ مُخْتَالًۭا فَخُورًا",
+       "translation": "Sembahlah Allah dan janganlah kamu mempersekutukan-Nya dengan sesuatupun. Dan berbuat baiklah kepada dua orang ibu-bapa, karib-kerabat, anak-anak yatim, orang-orang miskin, tetangga yang dekat dan tetangga yang jauh, dan teman sejawat, ibnu sabil dan hamba sahayamu. Sesungguhnya Allah tidak menyukai orang-orang yang sombong dan membangga-banggakan diri."
+      },
+      {
+       "name": "Bidayatul Hidayah",
+       "chapter": "آداب اليدين / آداب الرجلين",
+       "arabic": "وأما اليدان: فاحفظهما عن أن تضرب بهما مسلما، أو تتناول بهما مالا حراما",
+       "translation": "Adapun kedua tangan, maka jagalah keduanya dari memukul seorang Muslim, dan dari mengambil harta yang haram."
+      },
+      {
+       "name": "Adab al-'Alim wa al-Muta'allim",
+       "chapter": "الباب الثاني في أدب العالم في نفسه ومراعاة طالبه ودرسه / العاشر",
+       "arabic": "ومن أدوية احتقار الناس تدبر قوله تعالى: {لا يَسْخَرْ قَوْمٌ مِنْ قَوْمٍ عَسَى أَنْ يَكُونُوا خَيْراً مِنْهُمْ} الآية [الحجرات: ١١]",
+       "translation": "Termasuk obat penyakit meremehkan manusia adalah mentadabburi firman Allah Ta'ala: 'Janganlah satu kaum mengolok-olok kaum yang lain, boleh jadi mereka (yang diolok-olok) lebih baik daripada mereka (yang mengolok)…' sampai akhir ayat."
+      }
+     ]
+    },
+    {
+     "slug": "lingkungan-bencana",
+     "theme": "lingkungan-bencana",
+     "name": "Lingkungan & Bencana",
+     "special": false,
+     "href": "/d/2026-12-18-lingkungan-bencana/khutbah",
+     "title": "Ketika Kabar Berlalu, Kepedulian Jangan Ikut Pergi",
+     "steps": [
+      "Ingat kembali korban musibah yang sudah tidak diberitakan",
+      "Periksa cara kita memberi",
+      "Periksa apa yang mengalir dari rumah kita"
+     ],
+     "lead": null,
+     "words": 3495,
+     "passages": [
+      {
+       "name": "QS. Al-Baqara: 195",
+       "chapter": null,
+       "arabic": "وَأَنفِقُوا۟ فِى سَبِيلِ ٱللَّهِ وَلَا تُلْقُوا۟ بِأَيْدِيكُمْ إِلَى ٱلتَّهْلُكَةِ ۛ وَأَحْسِنُوٓا۟ ۛ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُحْسِنِينَ",
+       "translation": "Dan belanjakanlah (harta bendamu) di jalan Allah, dan janganlah kamu menjatuhkan dirimu sendiri ke dalam kebinasaan, dan berbuat baiklah, karena sesungguhnya Allah menyukai orang-orang yang berbuat baik."
+      },
+      {
+       "name": "QS. Al-Baqara: 262",
+       "chapter": null,
+       "arabic": "ٱلَّذِينَ يُنفِقُونَ أَمْوَٰلَهُمْ فِى سَبِيلِ ٱللَّهِ ثُمَّ لَا يُتْبِعُونَ مَآ أَنفَقُوا۟ مَنًّۭا وَلَآ أَذًۭى ۙ لَّهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ وَلَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ",
+       "translation": "Orang-orang yang menafkahkan hartanya di jalan Allah, kemudian mereka tidak mengiringi apa yang dinafkahkannya itu dengan menyebut-nyebut pemberiannya dan dengan tidak menyakiti (perasaan si penerima), mereka memperoleh pahala di sisi Tuhan mereka. Tidak ada kekhawatiran terhadap mereka dan tidak (pula) mereka bersedih hati."
+      },
+      {
+       "name": "Bulugh al-Maram 1388",
+       "chapter": null,
+       "arabic": "قَضَى رَسُولُ اَللَّهِ ‏- صلى الله عليه وسلم ‏-أَنَّ حِفْظَ اَلْحَوَائِطِ بِالنَّهَارِ عَلَى أَهْلِهَا, وَأَنْ حِفْظَ اَلْمَاشِيَةِ بِاللَّيْلِ عَلَى أَهْلِهَا, وَأَنَّ عَلَى أَهْلِ اَلْمَاشِيَةِ مَا أَصَابَتْ مَاشِيَتُهُمْ بِاللَّيْلِ",
+       "translation": "Rasulullah ﷺ memutuskan bahwa menjaga kebun pada siang hari adalah tanggung jawab pemiliknya, dan menjaga hewan ternak pada malam hari adalah tanggung jawab pemiliknya; dan bahwa pemilik ternak menanggung kerusakan yang ditimbulkan ternaknya pada malam hari (yakni mengganti harta orang lain yang dirusaknya)."
+      }
+     ]
+    }
+   ],
+   "kultum": [
+    {
+     "slug": "contoh-1448",
+     "theme": "hari-besar-islam",
+     "name": "Contoh Hari Besar 1448 H",
+     "special": true,
+     "href": "/d/2026-12-18-contoh-1448/kultum",
+     "title": "Jauhi Kata Dusta di Setiap Amanah",
+     "steps": [],
+     "lead": "Pekan ini ada tiga kata yang terdengar dari pemimpin negeri kepada para elite desa: jangan tipu rakyat. Kalimat itu pendek. Tapi malam ini saya ingin mengajak kita membawanya pulang, bukan ke balai desa, melainkan ke…",
+     "words": 932,
+     "passages": [
+      {
+       "name": "QS. Al-Hajj: 30",
+       "chapter": null,
+       "arabic": "ذَٰلِكَ وَمَن يُعَظِّمْ حُرُمَٰتِ ٱللَّهِ فَهُوَ خَيْرٌۭ لَّهُۥ عِندَ رَبِّهِۦ ۗ وَأُحِلَّتْ لَكُمُ ٱلْأَنْعَٰمُ إِلَّا مَا يُتْلَىٰ عَلَيْكُمْ ۖ فَٱجْتَنِبُوا۟ ٱلرِّجْسَ مِنَ ٱلْأَوْثَٰنِ وَٱجْتَنِبُوا۟ قَوْلَ ٱلزُّورِ",
+       "translation": "Demikianlah (perintah Allah). Dan barangsiapa mengagungkan apa-apa yang terhormat di sisi Allah maka itu adalah lebih baik baginya di sisi Tuhannya. Dan telah dihalalkan bagi kamu semua binatang ternak, terkecuali yang diterangkan kepadamu keharamannya, maka jauhilah olehmu berhala-berhala yang najis itu dan jauhilah perkataan-perkataan dusta."
+      },
+      {
+       "name": "Bidayatul Hidayah",
+       "chapter": "الأول الكذب / الثاني الخلف في الوعد / الثالث الغيبة",
+       "arabic": "فاحفظ منه لسانك في الجد والهزل، ولا تعود لسانك الكذب هزلا فيتداعى إلى الجد، والكذب من أمهات الكبائر، ثم إنك إذا عرفت بذلك سقطت عدالتك والثقة بقولك، وتزدريك الأعين وتحتقرك.",
+       "translation": "Jagalah lisanmu dari dusta, baik dalam keadaan serius maupun bergurau. Janganlah engkau biasakan lisanmu berdusta dalam gurauan, sebab ia akan menyeretmu kepada dusta yang sungguh-sungguh. Dusta termasuk induk dari dosa-dosa besar (ummahat al-kaba'ir). Apabila engkau dikenal sebagai pendusta, gugurlah 'adalah-mu (kredibilitasmu) dan hilanglah kepercayaan orang terhadap perkataanmu, mata-mata pun memandangmu rendah dan menghinakanmu."
+      }
+     ]
+    },
+    {
+     "slug": "aqidah-ibadah",
+     "theme": "aqidah-ibadah",
+     "name": "Aqidah & Ibadah",
+     "special": false,
+     "href": "/d/2026-12-18-aqidah-ibadah/kultum",
+     "title": "Perbarui Perahu, Lengkapi Bekal",
+     "steps": [],
+     "lead": "Pekan ini ada sebuah tulisan yang menyebut bulan Rajab sebagai gladi Ramadhan. Kalimat itu sederhana, tetapi mudah diingat: gladi, latihan sebelum hari yang sesungguhnya. Malam ini saya ingin mengajak kita bertanya…",
+     "words": 898,
+     "passages": [
+      {
+       "name": "QS. Al-Furqaan: 71",
+       "chapter": null,
+       "arabic": "وَمَن تَابَ وَعَمِلَ صَٰلِحًۭا فَإِنَّهُۥ يَتُوبُ إِلَى ٱللَّهِ مَتَابًۭا",
+       "translation": "Dan orang-orang yang bertaubat dan mengerjakan amal saleh, maka sesungguhnya dia bertaubat kepada Allah dengan taubat yang sebenar-benarnya."
+      },
+      {
+       "name": "Nashaihul Ibad",
+       "chapter": "باب الرباعي (1/3)",
+       "arabic": "يَا أَبَا ذَرٍّ، جَدِّدِ السَّفِينَةَ فَإِنَّ الْبَحْرَ عَمِيقٌ، وَخُذِ الزَّادَ كَامِلًا فَإِنَّ السَّفَرَ بَعِيدٌ، وَخَفِّفِ الْحَمْلَ فَإِنَّ الْعَقَبَةَ كَؤُودٌ، وَأَخْلِصِ الْعَمَلَ فَإِنَّ النَّاقِدَ بَصِيرٌ",
+       "translation": "Wahai Abu Dzar: perbaharui perahumu, sebab lautan sangat dalam. Ambillah bekal selengkap-lengkapnya, sebab perjalanan masih jauh. Ringankan muatanmu, sebab tanjakan yang akan dilalui sangat terjal. Ikhlaskan amalmu, sebab Yang Maha Menilai Mahateliti memandang."
+      }
+     ]
+    },
+    {
+     "slug": "kesehatan-kehidupan",
+     "theme": "kesehatan-kehidupan",
+     "name": "Kesehatan & Kehidupan",
+     "special": false,
+     "href": "/d/2026-12-18-kesehatan-kehidupan/kultum",
+     "title": "Lelah yang Tidak Pernah Dikeluhkan",
+     "steps": [],
+     "lead": "Pekan ini sampai kepada kita sebuah sorotan dari Jawa Barat: beban perempuan ternyata bukan cuma urusan rumah tangga, dan kesehatan mental ikut diangkat. Kalimat itu pendek, tetapi rasanya dekat sekali dengan rumah…",
+     "words": 930,
+     "passages": [
+      {
+       "name": "QS. Yunus: 57",
+       "chapter": null,
+       "arabic": "يَٰٓأَيُّهَا ٱلنَّاسُ قَدْ جَآءَتْكُم مَّوْعِظَةٌۭ مِّن رَّبِّكُمْ وَشِفَآءٌۭ لِّمَا فِى ٱلصُّدُورِ وَهُدًۭى وَرَحْمَةٌۭ لِّلْمُؤْمِنِينَ",
+       "translation": "Hai manusia, sesungguhnya telah datang kepadamu pelajaran dari Tuhanmu dan penyembuh bagi penyakit-penyakit (yang berada) dalam dada dan petunjuk serta rahmat bagi orang-orang yang beriman."
+      },
+      {
+       "name": "Sahih Muslim 2573",
+       "chapter": null,
+       "arabic": "مَا يُصِيبُ الْمُؤْمِنَ مِنْ وَصَبٍ وَلاَ نَصَبٍ وَلاَ سَقَمٍ وَلاَ حَزَنٍ حَتَّى الْهَمِّ يُهَمُّهُ إِلاَّ كُفِّرَ بِهِ مِنْ سَيِّئَاتِهِ",
+       "translation": "Tidaklah seorang mukmin ditimpa keletihan, kelelahan, sakit, kesedihan, bahkan kekhawatiran yang mengganggunya, melainkan diampuni dengannya dari keburukan-keburukannya."
+      }
+     ]
+    },
+    {
+     "slug": "pendidikan-sdm",
+     "theme": "pendidikan-sdm",
+     "name": "Pendidikan & SDM",
+     "special": false,
+     "href": "/d/2026-12-18-pendidikan-sdm/kultum",
+     "title": "Cakap Digital, Tumbuh dalam Ibadah",
+     "steps": [],
+     "lead": "Pekan ini ada satu kata yang muncul berulang dari dunia pendidikan kita: digital. Di Tegal, dalam pelantikan pengurus IPNU dan IPPNU, muncul pesan agar kader adaptif terhadap transformasi digital. Sebuah universitas…",
+     "words": 933,
+     "passages": [
+      {
+       "name": "Sahih al-Bukhari 1423",
+       "chapter": null,
+       "arabic": "سَبْعَةٌ يُظِلُّهُمُ اللَّهُ تَعَالَى فِي ظِلِّهِ يَوْمَ لاَ ظِلَّ إِلاَّ ظِلُّهُ إِمَامٌ عَدْلٌ، وَشَابٌّ نَشَأَ فِي عِبَادَةِ اللَّهِ، وَرَجُلٌ قَلْبُهُ مُعَلَّقٌ فِي الْمَسَاجِدِ",
+       "translation": "Tujuh golongan akan dinaungi Allah Ta'ala dalam naungan-Nya pada hari ketika tidak ada naungan kecuali naungan-Nya: pemimpin yang adil, pemuda yang tumbuh dalam ibadah kepada Allah, dan seseorang yang hatinya terpaut pada masjid…"
+      },
+      {
+       "name": "Nashaihul Ibad",
+       "chapter": "باب الثنائي (5/8)",
+       "arabic": "(مَنْ تَرَكَ الذُّنُوبَ رَقَّ قَلْبُهُ، وَمَنْ تَرَكَ الْحَرَامَ وَأَكَلَ الْحَلَالَ صَفَتْ فِكْرَتُهُ)",
+       "translation": "Barangsiapa meninggalkan dosa-dosa, lembutlah hatinya. Dan barangsiapa meninggalkan yang haram dan memakan yang halal, jernihlah pikirannya."
+      }
+     ]
+    },
+    {
+     "slug": "lingkungan-bencana",
+     "theme": "lingkungan-bencana",
+     "name": "Lingkungan & Bencana",
+     "special": false,
+     "href": "/d/2026-12-18-lingkungan-bencana/kultum",
+     "title": "Menanam Sedekah yang Tak Pernah Tidur",
+     "steps": [],
+     "lead": "Pekan ini ada kabar dari Luwu bahwa hamparan sawah di sana terancam rusak, dan ada kabar lain tentang hutan mangrove yang menumbuhkan ekonomi pesisir. Dua kabar itu, yang satu cemas dan yang satu penuh harapan, membawa…",
+     "words": 949,
+     "passages": [
+      {
+       "name": "Sahih Muslim 1553a",
+       "chapter": null,
+       "arabic": "مَا مِنْ مُسْلِمٍ يَغْرِسُ غَرْسًا أَوْ يَزْرَعُ زَرْعًا فَيَأْكُلُ مِنْهُ طَيْرٌ أَوْ إِنْسَانٌ أَوْ بَهِيمَةٌ إِلاَّ كَانَ لَهُ بِهِ صَدَقَةٌ",
+       "translation": "Tidaklah seorang muslim menanam tanaman atau menanam tumbuhan, lalu burung, manusia, atau hewan memakan darinya, kecuali itu menjadi sedekah baginya."
+      },
+      {
+       "name": "Riyad as-Salihin 25",
+       "chapter": null,
+       "arabic": "والصلاة نور، والصدقة برهان، والصبر ضياء",
+       "translation": "Shalat adalah cahaya, sedekah adalah bukti, dan sabar adalah sinar."
+      }
+     ]
+    }
+   ]
+  },
+  "others": [
+   {
+    "start": "2027-01-04",
+    "name": "4–10 Jan",
+    "now": true
+   },
+   {
+    "start": "2026-12-21",
+    "name": "21–27 Des",
+    "now": false
+   },
+   {
+    "start": "2026-12-14",
+    "name": "14–20 Des",
+    "now": false
+   }
+  ],
+  "shown": {
+   "asked": {
+    "kind": "kultum",
+    "week": "2026-12-28",
+    "theme": null,
+    "query": ""
+   },
+   "shelf": null
+  },
+  "themes": [
+   {
+    "slug": "contoh-1448",
+    "name": "Contoh Hari Besar 1448 H",
+    "special": true
+   },
+   {
+    "slug": "aqidah-ibadah",
+    "name": "Aqidah & Ibadah",
+    "special": false
+   },
+   {
+    "slug": "kesehatan-kehidupan",
+    "name": "Kesehatan & Kehidupan",
+    "special": false
+   },
+   {
+    "slug": "pendidikan-sdm",
+    "name": "Pendidikan & SDM",
+    "special": false
+   },
+   {
+    "slug": "lingkungan-bencana",
+    "name": "Lingkungan & Bencana",
+    "special": false
+   }
+  ]
+ }
+}

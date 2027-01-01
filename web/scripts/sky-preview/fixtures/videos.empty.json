@@ -1,0 +1,7 @@
+{
+ "page": "videos",
+ "path": "/media/video",
+ "props": {
+  "videos": []
+ }
+}

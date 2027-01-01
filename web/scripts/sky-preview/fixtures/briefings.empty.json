@@ -1,0 +1,119 @@
+{
+ "page": "briefings",
+ "path": "/briefings",
+ "props": {
+  "published": null,
+  "thisWeek": false,
+  "listedDays": 10,
+  "themes": [],
+  "start": {
+   "khutbah": 0,
+   "kultum": 0,
+   "kisah": 0
+  },
+  "occasions": [],
+  "others": [
+   {
+    "slug": "hukum-keadilan",
+    "name": "Hukum",
+    "group": "Hukum & Keadilan",
+    "href": "/briefings/2026-12-18-hukum-keadilan",
+    "date": "18 Des"
+   },
+   {
+    "slug": "sosial-keluarga",
+    "name": "Keluarga",
+    "group": "Sosial & Keluarga",
+    "href": "/briefings/2026-12-18-sosial-keluarga",
+    "date": "18 Des"
+   },
+   {
+    "slug": "ekonomi-bisnis",
+    "name": "Ekonomi",
+    "group": "Ekonomi & Bisnis",
+    "href": "/briefings/2026-12-18-ekonomi-bisnis",
+    "date": "18 Des"
+   },
+   {
+    "slug": "aqidah-ibadah",
+    "name": "Aqidah",
+    "group": "Aqidah & Ibadah",
+    "href": "/briefings/2026-12-18-aqidah-ibadah",
+    "date": "18 Des"
+   },
+   {
+    "slug": "kesehatan-kehidupan",
+    "name": "Kesehatan",
+    "group": "Kesehatan & Kehidupan",
+    "href": "/briefings/2026-12-18-kesehatan-kehidupan",
+    "date": "18 Des"
+   },
+   {
+    "slug": "pendidikan-sdm",
+    "name": "Pendidikan",
+    "group": "Pendidikan & SDM",
+    "href": "/briefings/2026-12-18-pendidikan-sdm",
+    "date": "18 Des"
+   },
+   {
+    "slug": "lingkungan-bencana",
+    "name": "Lingkungan",
+    "group": "Lingkungan & Bencana",
+    "href": "/briefings/2026-12-18-lingkungan-bencana",
+    "date": "18 Des"
+   },
+   {
+    "slug": "pemerintahan-kebijakan",
+    "name": "Pemerintahan",
+    "group": "Pemerintahan & Kebijakan",
+    "href": "/briefings/2026-12-18-pemerintahan-kebijakan",
+    "date": "18 Des"
+   },
+   {
+    "slug": "patologi-sosial-digital",
+    "name": "Patologi Sosial",
+    "group": "Patologi Sosial Digital",
+    "href": "/briefings/2026-12-18-patologi-sosial-digital",
+    "date": "18 Des"
+   },
+   {
+    "slug": "teknologi-ai",
+    "name": "Teknologi",
+    "group": "Teknologi & AI",
+    "href": "/briefings/2026-12-18-teknologi-ai",
+    "date": "18 Des"
+   },
+   {
+    "slug": "pekerja-pertanian-rakyat",
+    "name": "Pekerja",
+    "group": "Pekerja & Pertanian Rakyat",
+    "href": "/briefings/2026-12-18-pekerja-pertanian-rakyat",
+    "date": "18 Des"
+   },
+   {
+    "slug": "konflik-geopolitik",
+    "name": "Geopolitik",
+    "group": "Konflik & Geopolitik",
+    "href": "/briefings/2026-12-18-konflik-geopolitik",
+    "date": "18 Des"
+   },
+   {
+    "slug": "inspirasi-kisah-pribadi",
+    "name": "Inspirasi",
+    "group": "Inspirasi & Kisah Pribadi",
+    "href": "/briefings/2026-12-18-inspirasi-kisah-pribadi",
+    "date": "18 Des"
+   },
+   {
+    "slug": "toleransi-lintas-iman",
+    "name": "Toleransi",
+    "group": "Toleransi & Lintas-Iman",
+    "href": "/briefings/2026-12-18-toleransi-lintas-iman",
+    "date": "18 Des"
+   }
+  ],
+  "fiqh": null,
+  "tafsir": null,
+  "week": null
+ }
+}

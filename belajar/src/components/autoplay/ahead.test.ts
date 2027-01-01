@@ -666,7 +666,10 @@ describe("the narration listed ahead, across steps (operator 2026-10-12, lookahe
       const start = reduceAutoplay(seq, createAutoplayState(seq), { type: "start", reason: "fresh" });
       const ahead = lookaheadAudio(seq, start, { steps: 3, maxBytes: Infinity });
       // Every step line the look-ahead lists right after "Mulai", failed in turn.
-      const lineOf = new Map(seq.steps.flatMap((st) => st.cues.flatMap((c) => c.audio.map((f) => [f.url, c.line] as const))));
+      // By the first line that plays a file: what a word means and the explanation of its question in
+      // Dengar dan klik are one sentence, so one recording.
+      const lineOf = new Map<string, string>();
+      for (const c of seq.steps.flatMap((st) => st.cues)) for (const f of c.audio) if (!lineOf.has(f.url)) lineOf.set(f.url, c.line);
       for (const line of [...new Set(ahead.map((u) => lineOf.get(u)).filter((l): l is string => !!l))]) {
         const failed: AutoplayState = { ...start, noAudio: [...start.noAudio, line] };
         const list = lookaheadAudio(seq, failed, { steps: 3, maxBytes: Infinity });
@@ -740,7 +743,7 @@ describe("the narration listed ahead, across steps (operator 2026-10-12, lookahe
 
   it("at an exercise: what it says by itself ahead of it; while it waits, nothing of its feedback, the steps after it", () => {
     for (const { ayah, seq } of fatihah) {
-      // The first exercise whose introduction is rendered (the warm-up that opens the lesson,
+      // The first exercise whose introduction is rendered (the warm-up, the lesson's first,
       // 2026-10-13, is caption-only until its lines are; then it is the one found here).
       const exIdx = seq.steps.findIndex((st) => st.exercise && st.exercise.lead.some((c) => st.cues[c].audio.length > 0));
       expect(exIdx, `al-fatihah ${ayah}`).toBeGreaterThan(0);
@@ -1244,8 +1247,9 @@ describe("the lesson played with the page's prefetcher (ahead.ts aheadUpdate + p
         });
       }
       expect(checked).toBeGreaterThan(500);
-      // Not vacuous: most jumps have a recording ahead (a bentuk dasar's, the next word's).
-      expect(warmed).toBeGreaterThan(checked / 2);
+      // Not vacuous: many jumps have a recording ahead (a bentuk dasar's; the next word is heard with
+      // the meanings, no longer after a composition, since 2026-12-30).
+      expect(warmed).toBeGreaterThan(checked * 0.4);
     },
     WALK_TIMEOUT_MS,
   );

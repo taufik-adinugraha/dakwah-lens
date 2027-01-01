@@ -1,0 +1,18 @@
+{
+  "page": "how-it-works",
+  "path": "/how-it-works",
+  "props": {
+    "river": {
+      "news": 10810,
+      "youtube": 6315,
+      "outside": 6404,
+      "edition": [
+        { "slug": "sosial-keluarga", "name": "Sosial & Keluarga", "posts": 179, "href": "/briefings/2026-12-31-sosial-keluarga" },
+        { "slug": "pendidikan-sdm", "name": "Pendidikan & SDM", "posts": 220, "href": "/briefings/2026-12-31-pendidikan-sdm" },
+        { "slug": "pemerintahan-kebijakan", "name": "Pemerintahan & Kebijakan", "posts": 2181, "href": "/briefings/2026-12-31-pemerintahan-kebijakan" },
+        { "slug": "toleransi-lintas-iman", "name": "Toleransi & Lintas-Iman", "posts": 135, "href": "/briefings/2026-12-31-toleransi-lintas-iman" },
+        { "slug": "teknologi-ai", "name": "Teknologi & AI", "posts": 129, "href": "/briefings/2026-12-31-teknologi-ai" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,177 @@
+import { Fragment, type CSSProperties } from "react";
+import { useLocale, useTranslations } from "next-intl";
+
+import { ACTIVITY_FROM } from "@/lib/activity";
+import { localeAwareFormat } from "@/lib/date-id";
+import { DONATIONS_OPEN } from "@/lib/donations";
+
+import { SkyLink } from "../SkyLink";
+import { FOOT_LINKS, MOSQUE, WIDE, type FootLink } from "./footer-lines";
+import { LanguageChoice } from "./LanguageChoice";
+import { SocialLogos } from "./SocialLogos";
+
+/**
+ * The foot of every page: one line of light that draws the eight links and the small mosque. On a phone
+ * it is a road that one walks along by scrolling (engine/kaki_jalan.js); without scripts, with reduced
+ * motion and on paper the same links stand as a plain list. Somebody who is signed in finds their account
+ * where the others find "Masuk".
+ */
+export function Footer({ now, signedIn = false }: { now: number; signedIn?: boolean }) {
+  const t = useTranslations("Sky");
+  const tFooter = useTranslations("Footer");
+  const locale = useLocale();
+  // The privacy page promises two weeks' notice before a change in what we collect. It stands beside
+  // the privacy link and not above the page (owner, 26 December 2026).
+  const privacyChanges =
+    now < ACTIVITY_FROM &&
+    tFooter("privacy_changes", {
+      date: localeAwareFormat(new Date(ACTIVITY_FROM), locale, {
+        timeZone: "Asia/Jakarta",
+        day: "numeric",
+        month: "long",
+      }),
+    });
+
+  const links = FOOT_LINKS.map((link) => {
+    const account = signedIn && link.key === "login";
+    return {
+      link: account ? { ...link, href: "/dashboard" } : link,
+      name: t(account ? "account" : `foot.${link.key}`),
+      note: link.href === "/privacy" ? privacyChanges : (false as const),
+    };
+  });
+
+  return (
+    <footer className="kaki-lapang" data-zone="footer">
+      <div className="tapak">
+        <Mosque />
+        <nav className="denyut jalan" aria-label={t("other_pages")}>
+          <WideLine />
+          <img src="/langit/emblem.webp" width={284} height={284} alt="" loading="lazy" />
+          {links.map(({ link, name, note }) => (
+            <RoadLink key={link.key} link={link} note={note}>
+              {name}
+            </RoadLink>
+          ))}
+        </nav>
+        <div className="penutup">
+          <p className="moto" data-k={t.markup("tagline", { b: (words) => words })}>
+            {t.rich("tagline", { b: (words) => <b>{words}</b> })}
+          </p>
+          <p className="gratis">
+            {t("free")}
+            {/* While there is no account number, nothing on the site asks for a donation. */}
+            {DONATIONS_OPEN && (
+              <>
+                {" "}
+                <SkyLink className="dukung" href="/#donate">
+                  {t("donate")}
+                </SkyLink>
+              </>
+            )}
+          </p>
+          {/* At the end of the road on a phone, where the drawings have passed by: their eight names, standing still together. */}
+          <p className="nama-kaki">
+            {links.map(({ link, name }) => (
+              <Fragment key={link.key}>
+                <SkyLink href={link.href}>{name}</SkyLink>{" "}
+              </Fragment>
+            ))}
+          </p>
+          <SocialLogos className="bawah" />
+          <LanguageChoice />
+          <p className="hak">© {new Date(now).getFullYear()} Sukses &amp; Berkah Group</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function RoadLink({ link, note, children }: { link: FootLink; note: string | false; children: string }) {
+  const { href, x, t, j, l, r, road } = link;
+  return (
+    <SkyLink href={href} style={{ "--x": x, "--t": t } as CSSProperties}>
+      <i />
+      <svg className="ih" data-j={j} data-l={l} data-r={r} aria-hidden="true">
+        <path id={`ih${j}`} d={road} />
+        <use href={`#ih${j}`} />
+        <use href={`#ih${j}`} />
+      </svg>
+      <span>
+        {children}
+        {note && <small>{note}</small>}
+      </span>
+    </SkyLink>
+  );
+}
+
+/** The end of the road on a phone. */
+function Mosque() {
+  return (
+    <div className="kj" aria-hidden="true">
+      <canvas />
+      <div className="rumah">
+        <svg viewBox="-118 -164 236 164" fill="none" strokeLinejoin="round" strokeLinecap="round">
+          <defs>
+            <linearGradient id="kjg" gradientUnits="userSpaceOnUse" x1="-420" y1="0" x2="420" y2="0">
+              <stop offset="0" className="w1" stopOpacity="0" />
+              <stop offset=".34" className="w1" />
+              <stop offset=".5" className="w2" />
+              <stop offset=".66" className="w3" />
+              <stop offset="1" className="w3" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path className="isi" d={MOSQUE.inside} />
+          <path id="kjr" d={MOSQUE.line} />
+          <use className="h1" href="#kjr" />
+          <use className="h2" href="#kjr" />
+          <use className="jauh" href="#kjr" />
+          <use className="dekat" href="#kjr" />
+        </svg>
+        <img src="/langit/emblem.webp" width={284} height={284} alt="" loading="lazy" />
+      </div>
+    </div>
+  );
+}
+
+/** The line across a computer's screen, with the pulse that runs along it. */
+function WideLine() {
+  return (
+    <svg
+      className="lebar"
+      viewBox="0 0 1440 300"
+      aria-hidden="true"
+      fill="none"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+    >
+      <defs>
+        <linearGradient id="gklebar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0">
+          <stop offset="0" className="w1" />
+          <stop offset=".5" className="w2" />
+          <stop offset="1" className="w3" />
+        </linearGradient>
+        <radialGradient id="gklebarr">
+          <stop offset="0" className="s1" />
+          <stop offset="1" className="s0" />
+        </radialGradient>
+      </defs>
+      <ellipse className="napas" cx="720" cy="190" rx="300" ry="190" fill="url(#gklebarr)" />
+      <path className="isi" d={WIDE.inside} />
+      <path id="gklebarp" d={WIDE.line} pathLength={1000} />
+      <g stroke="url(#gklebar)">
+        <use href="#gklebarp" strokeWidth="11" opacity=".10" />
+        <use href="#gklebarp" strokeWidth="5.5" opacity=".24" />
+        <use href="#gklebarp" strokeWidth="2" />
+      </g>
+      {FOOT_LINKS.map((link, i) => (
+        <path key={link.href} className={`ik ik${i + 1}`} d={link.wide} />
+      ))}
+      <g className="nyut">
+        <use href="#gklebarp" strokeWidth="9" strokeDasharray="46 954" opacity=".35" />
+        <use href="#gklebarp" strokeWidth="4" strokeDasharray="30 970" opacity=".75" />
+        <use href="#gklebarp" strokeWidth="2.6" strokeDasharray="14 986" />
+      </g>
+    </svg>
+  );
+}

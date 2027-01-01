@@ -2,7 +2,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createElement, Fragment } from "react";
 import { describe, expect, it } from "vitest";
 
-import { Article } from "@/app/[locale]/m/[id]/Article";
 import { isArabicParagraph, wrapInlineArabic } from "./inline-arabic";
 
 const html = (text: string) => renderToStaticMarkup(createElement(Fragment, null, wrapInlineArabic(text)));
@@ -40,19 +39,9 @@ describe("wrapInlineArabic", () => {
   });
 });
 
-describe("Article", () => {
-  const palette = { bgLight: "", bgMid: "", bgDeep: "", accent: "", accentDeep: "", soft: "", quoteBg: "", quoteBorder: "" };
-  const page = (article: string) =>
-    renderToStaticMarkup(createElement(Article, { article, qa: [], palette, qaLabel: "" }));
-
-  it("sets an Arabic paragraph as one right-to-left block", () => {
-    const out = page(`Beliau bersabda:\n\n${HADITH}\n\n"Seorang Muslim adalah saudara bagi Muslim lainnya."`);
-    const block = out.match(/<p dir="rtl"[^>]*>(.*?)<\/p>/);
-    expect(block?.[1]).toBe(HADITH);
-    expect(out).not.toContain("<bdi");
-  });
-
-  it("keeps Indonesian prose left to right", () => {
+describe("isArabicParagraph", () => {
+  it("tells a passage of its own from prose that quotes one", () => {
+    expect(isArabicParagraph(HADITH)).toBe(true);
     expect(isArabicParagraph(`Dalam hadits itu Rasulullah ﷺ bersabda, ${HADITH.slice(0, 40)}, lalu beliau menunjuk ke dada beliau tiga kali di depan para sahabat.`)).toBe(false);
   });
 });

@@ -1,0 +1,22 @@
+{
+ "page": "topic",
+ "path": "/groups/teknologi-ai",
+ "props": {
+  "slug": "teknologi-ai",
+  "theme": "Teknologi & AI",
+  "topics": [],
+  "chosen": null,
+  "days": [],
+  "growing": 0,
+  "layers": [],
+  "tone": [
+   0,
+   0,
+   0
+  ],
+  "briefing": null,
+  "posts": [],
+  "more": false,
+  "next": 0
+ }
+}

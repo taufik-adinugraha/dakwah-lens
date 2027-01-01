@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 
 import { Breadcrumb } from "@/components/Breadcrumb";
+import { LetterSize } from "@/components/frame/LetterSize";
 import { projectReportContent } from "@/components/waris/report/content";
 import { WarisReport } from "@/components/waris/report/WarisReport";
 import type { ReportDalilRecord, ReportRules } from "@/lib/waris/report";
@@ -45,12 +46,13 @@ export default async function WarisLaporanPage({ params }: PageProps<"/[locale]/
   );
 
   return (
-    <div className="waris mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-10">
-      <div data-print="hide">
+    <div className="waris kolom-h pt-[calc(var(--atas)+8px)]">
+      <div data-print="hide" className="flex items-start justify-between gap-4">
         <Breadcrumb
           label={tb("label")}
           items={[{ label: tb("hub"), href: hubHref() }, { label: tt("breadcrumb"), href: warisHref.track() }, { label: t("breadcrumb") }]}
         />
+        <LetterSize />
       </div>
       {/* The report is Indonesian only in v1 (plan D11): English chrome around Indonesian content. */}
       {locale !== "id" ? (

@@ -175,9 +175,9 @@ export function ClipPageStatus() {
   const { line } = clipView(player.state, player.state.key ?? "", player.notice);
   const text = line === "failed" ? t("failed") : line === "slow" ? ta("loading_slow") : line === "loading" ? tg("loading_word") : null;
   return (
-    <div role="status" aria-live="polite" data-clip-status="" className="pointer-events-none fixed inset-x-4 bottom-4 z-20 flex justify-center">
+    <div role="status" aria-live="polite" data-clip-status="" className="kabar-bawah pointer-events-none fixed inset-x-4 z-20 flex justify-center">
       {text ? (
-        <p className="flex max-w-md items-start gap-2 rounded-2xl border border-hairline bg-white px-4 py-3 text-base text-ink shadow-md">
+        <p className="flex max-w-md items-start gap-2 rounded-2xl white-card px-4 py-3 text-base text-ink">
           {line !== "failed" && <LoadingMark className="mt-0.5 text-forest" />}
           <span className="min-w-0 text-pretty">{text}</span>
         </p>

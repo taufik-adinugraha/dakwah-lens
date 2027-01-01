@@ -1,0 +1,1048 @@
+/* The front page of Belajar: three things in the sky, the one chosen comes to the middle. The sky itself, the header and the foot are the site's (src/sky/). Lesson pages have a style of their own and load nothing of this. */
+
+@keyframes terbit {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(var(--s) * var(--dari, 0.14))) scale(0.5);
+  }
+  14% {
+    opacity: 1;
+  }
+  66% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translateY(calc(var(--s) * var(--naik, -0.27))) scale(1.04);
+  }
+}
+@keyframes naik {
+  35% {
+    transform: translateY(-0.13em) scale(1.12);
+  }
+}
+@keyframes denyut-kata {
+  to {
+    scale: 1.16;
+    text-shadow: 0 0 34px rgb(255 214 110/1);
+  }
+}
+@keyframes kerlip {
+  from {
+    opacity: 0.42;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* until the sky runs, and without a script: deep where the first words stand (src/sky/styles/ruang.css has its light band there) */
+html[data-halaman="belajar"][data-ruang]:not(.siap) body {
+  background: linear-gradient(
+    transparent 0,
+    rgb(18 53 111/0.72) 38svh,
+    #12356f 86svh,
+    #0a1c4c 180svh,
+    #060f30 60%,
+    #12356f calc(100% - 90svh),
+    #0a2350
+  );
+}
+:where([data-halaman="belajar"]) {
+  /* the reader's own text size (src/hooks/useTextSize.ts, the same steps as in the lessons) */
+  & {
+    --hb: 1;
+    --redup: 0.85;
+  }
+  &[data-text-size="besar"] {
+    --hb: 1.125;
+  }
+  &[data-text-size="sangat-besar"] {
+    --hb: 1.265;
+  }
+  &[data-cahaya="pagi"] {
+    --redup: 0.76;
+  }
+  &[data-cahaya="sore"] {
+    --redup: 0.92;
+  }
+  &[data-cahaya="malam"] {
+    --redup: 0.74;
+  }
+  main :is(.kecil, .tombol, .taut) {
+    font-size: calc(16px * var(--hb));
+  }
+  /* the light round the book is wider than a phone */
+  #awal {
+    overflow-x: clip;
+  }
+  .tiga-benda {
+    --s: min(330px, 38svh);
+    --cy: calc(84px + var(--s) * 0.5 + 7.5svh);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .benda-b {
+    position: absolute;
+    left: 50%;
+    top: var(--cy);
+    width: var(--s);
+    height: var(--s);
+    margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.95s cubic-bezier(0.45, 0.05, 0.15, 1);
+    -webkit-tap-highlight-color: transparent;
+    z-index: 2;
+  }
+  .benda-b .apung {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template: 100%/100%;
+    place-items: center;
+    transition:
+      scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      filter 0.5s;
+  }
+  .benda-b img,
+  .benda-b .toples {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .benda-b[data-k="quran"] img {
+    height: auto;
+    width: 112%;
+    max-width: none;
+  }
+  .benda-b .toples {
+    height: 94%;
+  }
+  .benda-b[data-p="0"] {
+    z-index: 3;
+  }
+  .benda-b[data-p="-1"] {
+    transform: translate(max(-33vw, -500px), 4svh) scale(0.5);
+  }
+  .benda-b[data-p="1"] {
+    transform: translate(min(33vw, 500px), 4svh) scale(0.5);
+  }
+  .benda-b b {
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    translate: -50% 14px;
+    font-size: 32px;
+    line-height: 1.3;
+    font-weight: var(--wt);
+    white-space: nowrap;
+    text-shadow: var(--teduh);
+    transition: opacity 0.35s;
+  }
+  .benda-b[data-p="0"] b {
+    opacity: 0;
+  }
+  .benda-b:not([data-p="0"]):is(:hover, :focus-visible) .apung {
+    scale: 1.12;
+  }
+  .benda-b:focus-visible {
+    outline: none;
+  }
+  .benda-b:focus-visible b {
+    outline: 5px solid #fff;
+    outline-offset: 8px;
+  }
+  .benda-b::before {
+    content: "";
+    position: absolute;
+    inset: -34%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 255 255/0.36), rgb(214 236 255/0.13) 42%, transparent 68%);
+    opacity: 0;
+    transition: opacity 0.8s;
+    pointer-events: none;
+  }
+  .benda-b[data-p="0"]::before {
+    opacity: 1;
+  }
+  &[data-cahaya="malam"] .benda-b::before {
+    background: radial-gradient(circle, rgb(150 186 255/0.3), rgb(140 178 255/0.1) 42%, transparent 68%);
+  }
+  /* the words that rise from the mushaf, the blocks and the jar, one after the other from the right */
+  .terbit {
+    position: absolute;
+    left: 50%;
+    top: 9%;
+    width: 0;
+    height: 0;
+    z-index: 4;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  [data-p="0"] .terbit {
+    opacity: 1;
+  }
+  .terbit i {
+    position: absolute;
+    left: calc(var(--s) * (0.42 - var(--n) * 0.28));
+    top: 0;
+    translate: -50% 0;
+    font-family: var(--ar);
+    font-style: normal;
+    font-size: clamp(24px, 3.9svh, 36px);
+    line-height: 1.6;
+    white-space: nowrap;
+    color: #fff;
+    text-shadow:
+      0 0 18px rgb(255 232 160/0.95),
+      0 2px 8px rgb(4 20 70/0.7);
+    opacity: 0;
+    animation: terbit 8s calc(var(--n) * 0.9s) ease-in-out infinite;
+  }
+  .benda-b[data-k="kata"] .terbit {
+    top: -3%;
+  }
+  .benda-b[data-k="tata"] .terbit {
+    top: 14%;
+    --dari: 0.1;
+    --naik: -0.16;
+  }
+  .benda-b[data-k="tata"] .terbit i {
+    left: calc(var(--s) * (0.5 - var(--n) * 1));
+  }
+  .benda-b[data-k="quran"] .terbit {
+    top: -3%;
+    --dari: 0.015;
+  }
+  .akar-huruf i {
+    font-family: var(--ar);
+    font-style: normal;
+    font-size: clamp(30px, 5svh, 44px);
+    line-height: 1.5;
+    color: var(--h);
+    text-shadow: 0 0 4px rgb(4 26 40/0.6);
+  }
+  .papar {
+    position: absolute;
+    left: var(--m);
+    right: var(--m);
+    top: calc(84px + 7.5svh + min(330px, 38svh) + 34px);
+    text-align: center;
+    z-index: 5;
+    transition: opacity 0.2s;
+  }
+  .papar.ganti {
+    opacity: 0;
+  }
+  .papar .gelar {
+    text-shadow: var(--teduh);
+  }
+  .papar p {
+    margin-top: 18px;
+  }
+  .celah.tipis {
+    height: 20svh;
+  }
+  section .gelar {
+    text-shadow: var(--teduh);
+  }
+  /* the seven ayat: one line of stars from right to left */
+  .fatihah,
+  .kosakata,
+  .kursi {
+    text-align: center;
+  }
+  .gugus {
+    position: relative;
+    height: calc(var(--gh, 190) * 1px);
+    margin-top: 26px;
+  }
+  .gugus ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .garis-bintang {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+  .garis-bintang path {
+    stroke: #dcecff;
+    stroke-width: 1.8;
+    filter: drop-shadow(0 0 4px rgb(150 205 255/0.95));
+  }
+  .garis-bintang .lari {
+    stroke: #fff;
+    stroke-width: 3.4;
+    stroke-dasharray: 40 2000;
+    stroke-dashoffset: 40;
+    opacity: 0;
+  }
+  .gugus li {
+    position: absolute;
+    left: calc(var(--x, 0) * 1px);
+    top: calc(var(--y, 0) * 1px);
+  }
+  .gugus a {
+    position: absolute;
+    left: -30px;
+    top: -30px;
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    color: #fff;
+    text-decoration: none;
+    transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .gugus a > * {
+    grid-area: 1/1;
+  }
+  .gugus svg {
+    width: 52px;
+    height: 52px;
+    overflow: visible;
+  }
+  .gugus a path {
+    fill: rgb(20 66 160/0.72);
+    stroke: #e4f1ff;
+    stroke-width: 2;
+    stroke-linejoin: round;
+    transition:
+      fill 0.3s,
+      stroke 0.3s;
+  }
+  .gugus a svg {
+    filter: drop-shadow(0 0 7px rgb(150 205 255/0.8));
+  }
+  .gugus a .ar {
+    font-size: 25px;
+    line-height: 1;
+    text-align: center;
+    translate: 0 -1px;
+    color: #fff;
+  }
+  .gugus a:is(:hover, :focus-visible) {
+    scale: 1.14;
+  }
+  .gugus a:focus-visible {
+    outline: 2.5px solid #fff;
+    outline-offset: 3px;
+    border-radius: 50%;
+  }
+  .gugus [aria-pressed="true"] {
+    scale: 1.34;
+  }
+  .gugus a[aria-pressed="true"]:hover {
+    scale: 1.38;
+  }
+  .gugus [aria-pressed="true"] path {
+    fill: var(--h);
+    stroke: #fff;
+  }
+  .gugus [aria-pressed="true"] svg {
+    filter: drop-shadow(0 0 10px rgb(255 190 60/0.95)) drop-shadow(0 0 26px rgb(255 180 50/0.6));
+  }
+  .gugus [aria-pressed="true"] .ar {
+    color: #2a1500;
+  }
+  .gugus .selesai path {
+    fill: #b98200;
+  }
+  /* as high as the longest ayah needs, so what comes below stays where it is when another one is chosen */
+  .tempat-ayat {
+    min-height: min(470px, 60svh);
+  }
+  .ayat-besar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: opacity 0.2s;
+  }
+  .ayat-besar.ganti {
+    opacity: 0;
+  }
+  .ayat-besar .ar {
+    font-size: 62px;
+    line-height: 1.95;
+    text-align: center;
+    color: #fff;
+    text-shadow:
+      0 0 26px rgb(190 224 255/0.55),
+      0 2px 10px rgb(4 18 66/0.5);
+    max-width: 19em;
+    margin: 0;
+  }
+  .ayat-besar .terj {
+    margin: 8px auto 24px;
+    max-width: 36em;
+    font-size: calc(18.5px * var(--hb));
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  /* vocabulary: ten words, and the jar that fills while the line beside it is pulled */
+  .sepuluh {
+    display: flex;
+    justify-content: center;
+    gap: clamp(4px, 1.3vw, 22px);
+    margin: 34px auto 0;
+    padding: 0 var(--m);
+    list-style: none;
+  }
+  .sepuluh li {
+    translate: 0 calc((var(--n) - 4.5) * (var(--n) - 4.5) * 1.5px);
+  }
+  .sepuluh li:nth-child(even) {
+    animation: apung 6.6s calc(var(--n) * -1.1s) ease-in-out infinite alternate;
+  }
+  .sepuluh li {
+    --ay: 0px;
+  }
+  .sepuluh button {
+    min-width: 64px;
+    min-height: 96px;
+    padding: 0 6px;
+    color: var(--tinta);
+    cursor: pointer;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sepuluh .ar {
+    display: block;
+    font-size: 42px;
+    line-height: 1.5;
+    text-align: center;
+    text-shadow:
+      0 0 18px rgb(190 224 255/0.7),
+      0 2px 8px rgb(4 18 66/0.5);
+    transition:
+      color 0.3s,
+      text-shadow 0.3s,
+      scale 0.3s;
+  }
+  .sepuluh .arti {
+    display: block;
+    /* room for the kasra under the word above (إِنّ) */
+    margin-top: 6px;
+    font-size: calc(16px * var(--hb));
+    line-height: 1.3;
+    font-weight: var(--wk);
+    color: var(--h);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .sepuluh button:is(:hover, :focus-visible) .ar {
+    scale: 1.12;
+  }
+  .sepuluh button:focus-visible {
+    outline: 2.5px solid #fff;
+    outline-offset: 2px;
+  }
+  .sepuluh .kenal .ar {
+    color: var(--h);
+    text-shadow: 0 0 4px rgb(4 26 40/0.5);
+  }
+  .sepuluh .kenal .arti {
+    opacity: 1;
+  }
+  .sepuluh .main .ar {
+    animation: denyut-kata 0.7s ease-in-out infinite alternate;
+  }
+  .kenal-n {
+    min-height: 3.7em;
+    margin: 10px 0 0;
+    font-size: calc(17px * var(--hb));
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .kenal-n b {
+    display: block;
+    line-height: 1.2;
+    font-family: var(--judul);
+    font-weight: var(--wj);
+    font-size: 1.7em;
+    color: var(--h);
+  }
+  .isi-toples {
+    display: grid;
+    grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(24px, 4vw, 64px);
+    max-width: 1180px;
+    margin: 8px auto 0;
+  }
+  .isi-toples .bidang {
+    margin-top: 44px;
+  }
+  .t-besar text {
+    transition:
+      opacity 0.35s,
+      translate 0.55s cubic-bezier(0.3, 0.9, 0.4, 1);
+  }
+  .t-besar .di-luar {
+    opacity: 0;
+    animation: none !important;
+    translate: 0 -46px;
+  }
+  #s-kata {
+    margin-top: 14px;
+  }
+  .toples {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .kata-t text {
+    font-family: var(--ar);
+    fill: var(--h);
+    animation: kerlip 4.4s var(--d) ease-in-out infinite alternate;
+  }
+  .kata-t text:nth-child(3n) {
+    fill: #fff;
+  }
+  .toples .bintik circle {
+    animation: kerlip 3.6s var(--d) ease-in-out infinite alternate;
+  }
+  .mulai-kata {
+    margin-top: 24px;
+  }
+
+  /* one Arabic word with its meaning: not known yet it is dimmer, with a line below that asks for a click */
+  .tk {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    color: inherit;
+  }
+  .tk .ar {
+    display: block;
+  }
+  .tk .arti {
+    display: block;
+    line-height: 1.3;
+    font-weight: var(--wk);
+    letter-spacing: 0;
+    white-space: nowrap;
+    text-align: center;
+  }
+  button.tk {
+    min-width: 46px;
+  }
+  .tk.baru .ar {
+    animation: naik 0.55s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  /* Ayat Kursi */
+  .kursi .gelar {
+    max-width: 19em;
+    margin-inline: auto;
+  }
+  .kursi > .kecil {
+    margin-top: 20px;
+  }
+  .ayat-kursi {
+    --ap: 29px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    column-gap: clamp(8px, 1vw, 16px);
+    /* the marks over a line stay clear of the meanings under the line before it */
+    row-gap: 8px;
+    margin: 30px auto 0;
+    max-width: 1060px;
+  }
+  .ayat-kursi .ar {
+    font-size: clamp(30px, 3.6vw, 50px);
+    line-height: 1.62;
+    text-align: center;
+    opacity: 0.8;
+    transition:
+      color 0.3s,
+      opacity 0.3s,
+      text-shadow 0.3s;
+  }
+  .ayat-kursi span.tk {
+    padding-bottom: var(--ap);
+  }
+  button.tk {
+    color: var(--tinta);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button.tk .arti {
+    min-height: 26px;
+    font-size: calc(15.5px * var(--hb));
+    color: transparent;
+    border-top: 2.5px solid rgb(255 224 138/0.95);
+    align-self: stretch;
+    padding-top: 1px;
+    transition: color 0.2s;
+  }
+  button.tk:is(:hover, :focus-visible) .ar {
+    opacity: 1;
+    color: var(--h);
+  }
+  button.tk:focus-visible {
+    outline: 2.5px solid #fff;
+    outline-offset: 2px;
+  }
+  .tk.kenal .ar {
+    opacity: 1;
+    color: var(--h);
+    -webkit-text-stroke: 0;
+    filter: none !important;
+    text-shadow: 0 0 4px rgb(4 26 40/0.5);
+  }
+  .tk.kenal .arti {
+    color: var(--h);
+    border-top-color: transparent;
+  }
+  .kursi details {
+    max-width: 44em;
+    margin: 2px auto 0;
+  }
+  .kursi .terj {
+    margin-top: 8px;
+    font-size: calc(17px * var(--hb));
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  /* the tree: one leaf for every concept */
+  .tata-b {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    align-items: center;
+    gap: 3vw;
+    padding: 0 var(--m);
+    /* the roots reach a few pixels past the page's edge */
+    overflow-x: clip;
+  }
+  .pohon {
+    order: 2;
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    aspect-ratio: 600/600;
+    justify-self: end;
+  }
+  .cabang {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke-linecap: round;
+  }
+  .cabang path {
+    stroke: #d3e6ff;
+    stroke-width: calc(var(--w, 2) * var(--tb, 1) * 1px);
+    vector-effect: non-scaling-stroke;
+  }
+  .cabang .serat {
+    stroke: #d9e9ff;
+    stroke-width: calc(1.7px * var(--tb, 1));
+    opacity: 0.72;
+  }
+  .cabang .akar {
+    stroke-width: 2.6px;
+    stroke: var(--h);
+    opacity: 0.9;
+  }
+  .cabang {
+    filter: drop-shadow(0 0 7px rgb(140 198 255/0.7));
+  }
+  .daun {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .daun li {
+    position: absolute;
+  }
+  .daun a {
+    position: absolute;
+    left: -24px;
+    top: -24px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .daun svg {
+    width: clamp(38px, 4vw, 54px);
+    overflow: visible;
+    rotate: var(--s);
+    transition: scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .daun path {
+    fill: url(#t-daun);
+    stroke: rgb(20 60 150/0.5);
+    stroke-width: 0.8;
+  }
+  .daun .sharaf path {
+    fill: url(#t-daun2);
+  }
+  .daun .urat {
+    fill: none !important;
+    stroke: rgb(16 60 140/0.45);
+    stroke-width: 1.2;
+  }
+  .daun a:is(:hover, :focus-visible) svg {
+    scale: 1.28;
+  }
+  .daun a:focus-visible {
+    outline: 2.5px solid #fff;
+  }
+  .daun .sudah path {
+    fill: url(#t-daun3);
+  }
+  .daun [aria-current] svg {
+    scale: 1.5;
+    filter: drop-shadow(0 0 9px rgb(255 190 60/1));
+  }
+  .daun [aria-current] path {
+    fill: url(#t-daun3);
+  }
+  .daun li:has([aria-current]) {
+    z-index: 2;
+  }
+  .akar-huruf {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 89%;
+    margin: 0;
+    height: 0;
+    direction: ltr;
+  }
+  .akar-huruf i {
+    position: absolute;
+    translate: -50% 0;
+    top: 0;
+  }
+  .akar-huruf i:nth-child(1) {
+    left: 64.4%;
+  }
+  .akar-huruf i:nth-child(2) {
+    left: 50%;
+  }
+  .akar-huruf i:nth-child(3) {
+    left: 35.6%;
+  }
+  .kata-pohon .gelar {
+    min-height: 2.48em;
+    display: flex;
+    align-items: flex-end;
+    text-wrap: balance;
+  }
+  .kata-pohon .sub {
+    min-height: 3em;
+    margin: 12px 0 22px;
+    font-size: calc(18px * var(--hb));
+    line-height: 1.5;
+  }
+  .warna-daun {
+    margin-top: 44px;
+    font-size: calc(16.5px * var(--hb));
+    line-height: 1.3;
+  }
+  .warna-daun a {
+    display: inline-flex;
+    gap: 34px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .warna-daun b {
+    display: block;
+    font-family: var(--judul);
+    font-weight: var(--wj);
+    font-size: 38px;
+    line-height: 1.1;
+  }
+  .warna-daun .sharaf b {
+    color: #8ff0c4;
+  }
+  .jaga {
+    max-width: 40em;
+    margin: 0 auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .darat-lagi {
+    height: 58svh;
+  }
+  /* a line that opens a text (<details>) */
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .buka {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    font-weight: var(--wk);
+    font-size: calc(16px * var(--hb));
+    text-decoration: underline 2.4px;
+    text-underline-offset: 0.26em;
+  }
+  .buka::after {
+    content: "";
+    width: 0.62em;
+    height: 0.62em;
+    margin: 0 0.1em 0.18em 0.5em;
+    border: solid currentColor;
+    border-width: 0 0.16em 0.16em 0;
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+  details[open] > .buka::after {
+    transform: translateY(0.24em) rotate(225deg);
+  }
+  .buka:hover {
+    text-decoration-thickness: 4.6px;
+  }
+  /* below a part: what else there is of it */
+  .lain {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2px 34px;
+    margin-top: 18px;
+  }
+  /* the last part: what the page rests on, and the doors that are no lesson */
+  .akhir-b {
+    padding-top: 16svh;
+    text-align: center;
+  }
+  .pintu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2px 34px;
+    margin-top: 22px;
+  }
+  /* its note stands under it, so it isn't taken for a door of its own */
+  .pintu .waris {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .bagi > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .bagi [role="status"]:empty {
+    display: none;
+  }
+  .huruf {
+    justify-content: center;
+    margin-top: 14px;
+  }
+  .huruf > button {
+    text-decoration: none;
+  }
+  .huruf > :nth-child(2) {
+    font-size: 20px;
+  }
+  .huruf > :nth-child(3) {
+    font-size: 24px;
+  }
+  /* without a script: the stars and the meanings stand there by themselves, and what only a script can do is gone */
+  &:not(.hidup) {
+    .gugus {
+      height: auto;
+    }
+    .garis-bintang,
+    .kenal-n,
+    #s-kata,
+    .huruf,
+    [data-share-copy] {
+      display: none;
+    }
+    .gugus ol {
+      display: flex;
+      flex-wrap: wrap;
+      direction: rtl;
+      justify-content: center;
+      gap: 18px 14px;
+    }
+    .gugus :is(li, a) {
+      position: static;
+    }
+    .arti {
+      opacity: 1;
+      color: var(--h);
+    }
+    .isi-toples {
+      align-items: center;
+    }
+  }
+  &.hidup .tanpa-skrip {
+    display: none;
+  }
+  .tanpa-skrip {
+    width: max-content;
+    margin: 0 auto;
+    text-align: left;
+    line-height: 2;
+  }
+  @media (max-width: 899px) {
+    .tata-b {
+      grid-template-columns: minmax(0, 1fr);
+      text-align: center;
+    }
+    .pohon {
+      order: 0;
+      justify-self: center;
+      max-width: 620px;
+    }
+    .kata-pohon .gelar {
+      justify-content: center;
+    }
+    .warna-daun {
+      margin-top: 30px;
+    }
+  }
+  @media (max-width: 759px) {
+    .tiga-benda {
+      --s: min(62vw, 30svh);
+      --cy: calc(166px + max(0px, (100svh - 640px) * 0.12) + var(--s) * 0.5);
+    }
+    .benda-b[data-p="-1"] {
+      transform: translate(-25vw, calc(108px - var(--cy))) scale(0.27);
+    }
+    .benda-b[data-p="1"] {
+      transform: translate(25vw, calc(108px - var(--cy))) scale(0.27);
+    }
+    .benda-b b {
+      font-size: 54px;
+      translate: -50% 6px;
+    }
+    .papar {
+      top: calc(166px + max(0px, (100svh - 640px) * 0.12) + min(62vw, 30svh) + 26px);
+    }
+    .papar p {
+      margin-top: 14px;
+    }
+    .terbit i {
+      font-size: 25px;
+    }
+    /* the words end their way below the names of the other two */
+    .benda-b:not([data-k="tata"]) .terbit {
+      --naik: -0.14;
+    }
+    .gugus {
+      margin-top: 18px;
+    }
+    .gugus svg {
+      width: 46px;
+      height: 46px;
+    }
+    .tempat-ayat {
+      min-height: min(520px, 62svh);
+    }
+    .ayat-besar .terj {
+      font-size: calc(17px * var(--hb));
+      margin-bottom: 18px;
+    }
+    .sepuluh {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px 0;
+      padding: 0 10px;
+    }
+    .sepuluh li,
+    .sepuluh li:nth-child(even) {
+      translate: 0 calc((var(--n) - 2) * 0px);
+    }
+    .sepuluh button {
+      min-width: 0;
+      width: 100%;
+      min-height: 84px;
+      padding: 0;
+    }
+    .sepuluh .ar {
+      font-size: 35px;
+    }
+    .sepuluh .arti {
+      font-size: calc(14px * var(--hb));
+    }
+    .isi-toples {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      justify-items: center;
+    }
+    .t-besar {
+      width: min(46vw, 190px);
+    }
+    #g-kata {
+      width: 100%;
+    }
+    #s-kata .saklar label {
+      padding-inline: clamp(5px, 2.3vw, 9px);
+    }
+    .benda-b[data-k="kata"] .terbit {
+      top: 7%;
+      --naik: -0.1;
+    }
+    .pohon {
+      aspect-ratio: 600/740;
+      width: calc(100% + 16px);
+      margin-inline: -8px;
+      --tb: 0.7;
+    }
+    .kata-pohon .gelar {
+      margin-top: 38px;
+    }
+    .warna-daun b {
+      font-size: 31px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .benda-b {
+      transition: none;
+    }
+    .terbit i {
+      animation: none;
+      opacity: 1;
+    }
+    /* they rest above the open pages, and above the lid */
+    .benda-b:not([data-k="tata"]) .terbit i {
+      transform: translateY(calc(var(--s) * -0.1));
+    }
+    .sepuluh li,
+    .toples :is(circle, text) {
+      animation: none !important;
+    }
+  }
+  /* phone: open sky below the header (src/sky/styles/ruang.css) */
+  #awal {
+    --turun: 1.65;
+    --pas: 530px;
+  }
+}

@@ -1,0 +1,9 @@
+/* Every sky page has these, from the layout (src/app/[locale]/(sky)/layout.tsx), in this order. What only
+ * some pages use (buku.css, bagian.css …) and the css of a page itself are imported by the page. */
+@import "./dasar.css";
+@import "./lapang.css";
+@import "./ruang.css";
+@import "./warna.css";
+@import "./kaki.css";
+@import "./kaki_jalan.css";
+@import "./chrome.css";

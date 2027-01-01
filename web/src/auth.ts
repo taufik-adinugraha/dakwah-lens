@@ -1,4 +1,4 @@
-import NextAuth, { CredentialsSignin, type DefaultSession } from "next-auth";
+import NextAuth, { type DefaultSession } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import Google from "next-auth/providers/google";
 import { DrizzleAdapter } from "@auth/drizzle-adapter";
@@ -6,6 +6,7 @@ import { compare } from "bcrypt-ts";
 import { eq } from "drizzle-orm";
 
 import { db, schema } from "@/db";
+import { SignInRefused } from "@/lib/sign-in-refusal";
 
 /* ─────────────────────────────────────────────────────────────
  * Module augmentation — surface our custom fields to user code.
@@ -98,12 +99,12 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         // security tradeoff (account enumeration) is mitigated by the
         // rate limit on signinAction (5 per IP per 5 min).
         if (!user) {
-          throw new CredentialsSignin("email_not_registered");
+          throw new SignInRefused("email_not_registered");
         }
         // Existing user but no passwordHash → they signed up via Google
         // and never set a password. Send them to the Google button.
         if (!user.passwordHash) {
-          throw new CredentialsSignin("oauth_only_account");
+          throw new SignInRefused("oauth_only_account");
         }
 
         const ok = await compare(password, user.passwordHash);
@@ -113,13 +114,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         // email before they can sign in; OAuth providers (Google) handle
         // this themselves and arrive with `emailVerified` already set.
         if (!user.emailVerified) {
-          // CredentialsSignin error surfaces as "invalid credentials" in
-          // the UI; the login form separately reads `?unverified=…` to
-          // render a more accurate "check your email" message when the
-          // signinAction reroutes there.
-          throw new CredentialsSignin("email_unverified");
+          // The sign-in page says so and offers a new link (Doors.tsx).
+          throw new SignInRefused("email_unverified");
         }
-        if (isShutOut(user.status)) throw new CredentialsSignin("account_blocked");
+        if (isShutOut(user.status)) throw new SignInRefused("account_blocked");
 
         return {
           id: user.id,

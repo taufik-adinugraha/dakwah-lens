@@ -1,0 +1,1196 @@
+{
+  "page": "flyers",
+  "path": "/flyers/public",
+  "props": {
+    "month": null,
+    "months": [
+      {
+        "key": "2026-12",
+        "name": "Desember 2026"
+      }
+    ],
+    "flyers": [
+      {
+        "name": "Pegang Tali yang Amat Kuat",
+        "kind": "Khutbah",
+        "topic": "Toleransi & Lintas-Iman",
+        "theme": "toleransi-lintas-iman",
+        "day": "24 Desember 2026",
+        "text": [
+          "Tidak ada paksaan dalam agama, dan jalan yang benar sudah jelas. Orang yang ingkar kepada Thaghut dan beriman kepada Allah digambarkan berpegang pada tali yang tidak akan putus. Yang bisa kita ambil: orang yang pegangannya kokoh bisa tenang, tanpa meninggikan suara atau merendahkan orang lain. Malam ini, periksa cara kita berbicara tentang agama di rumah dan di layar, apakah mengajak dengan jernih atau menekan. Perbaiki satu kalimat yang biasa kita ucapkan, lalu eratkan pegangan kita sendiri lewat satu ibadah yang selama ini sering tertunda.",
+          "QS. Al-Baqara: 256"
+        ],
+        "full": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-toleransi-lintas-iman-general-a.png"
+      },
+      {
+        "name": "Allah Tidak Melarang Berbuat Baik",
+        "kind": "Aksi Sosial",
+        "topic": "Toleransi & Lintas-Iman",
+        "theme": "toleransi-lintas-iman",
+        "day": "24 Desember 2026",
+        "text": [
+          "Kepada orang yang hidup damai bersama kita, meski berbeda keyakinan, kebaikan dan keadilan tidak dilarang; Allah menyukai orang yang berlaku adil. Keyakinan dan ibadah tetap terjaga, sementara urusan sehari-hari bisa kita bereskan bersama. Selokan yang mampet, tetangga yang sakit, dan warga yang kehilangan pekerjaan tidak perlu menunggu program besar. Mulailah dari satu gang, bersama siapa saja yang mau turun tangan. Pekan ini, tanyakan satu kebutuhan tetangga yang jarang kita sapa, lalu ajak dua orang untuk menyelesaikannya.",
+          "QS. Al-Mumtahana: 8"
+        ],
+        "full": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-toleransi-lintas-iman-general-b.png"
+      },
+      {
+        "name": "Memberi Makan Disebut Lebih Dulu",
+        "kind": "Hook Konten",
+        "topic": "Toleransi & Lintas-Iman",
+        "theme": "toleransi-lintas-iman",
+        "day": "24 Desember 2026",
+        "text": [
+          "Feed kita penuh konten makanan, dari yang pedasnya kebangetan sampai yang antreannya panjang. Menariknya, waktu Rasulullah ﷺ ditanya tentang Islam yang paling baik, memberi makan beliau sebut lebih dulu, lalu mengucapkan salam. Jadi makanan bukan cuma buat difoto, tapi juga bisa jadi jalan buat berbuat baik. Nggak perlu katering, satu porsi lebih dari dapur sendiri sudah cukup buat mulai. Hari ini, sisihkan satu porsi yang layak, antar langsung ke orang yang membutuhkannya, dan biarkan kameranya istirahat sebentar.",
+          "Sahih Muslim 39"
+        ],
+        "full": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=genz-a&lang=id",
+        "small": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=genz-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-toleransi-lintas-iman-genz-a.png"
+      },
+      {
+        "name": "Pakaian Takwa Itulah yang Terbaik",
+        "kind": "Refleksi Gen Z",
+        "topic": "Toleransi & Lintas-Iman",
+        "theme": "toleransi-lintas-iman",
+        "day": "24 Desember 2026",
+        "text": [
+          "Pernah ganti baju tiga kali sebelum berangkat, cuma karena takut dinilai orang? Pakaian yang indah itu karunia Allah, jadi merawat penampilan bukan hal yang buruk. Tapi ada satu pakaian yang disebut paling baik, yaitu takwa, dan ia nggak kelihatan di foto mana pun. Yang bisa kamu ambil: jangan ukur orang dari kain yang ia pakai, entah sarung, hoodie, atau seragam kerja. Hari ini, sapa satu orang yang gayanya beda banget dari kamu, tanya kabarnya, dan dengarkan jawabannya sampai selesai.",
+          "QS. Al-A'raaf: 26"
+        ],
+        "full": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-toleransi-lintas-iman-genz-b.png"
+      },
+      {
+        "name": "Berlindung dari Akhlak yang Mungkar",
+        "kind": "Ajakan Sunnah",
+        "topic": "Toleransi & Lintas-Iman",
+        "theme": "toleransi-lintas-iman",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ مُنْكَرَاتِ الْأَخْلَاقِ، وَالْأَعْمَالِ، وَالْأَهْوَاءِ",
+          "\"Ya Allah, aku berlindung kepada-Mu dari akhlak, perbuatan, dan hawa nafsu yang mungkar.\"",
+          "(Riyad as-Salihin 1482)",
+          "Doa pendek ini memohon perlindungan dari tiga hal: akhlak, perbuatan, dan hawa nafsu yang mungkar. Yang diminta adalah penjagaan atas diri sendiri, bukan kemenangan atas orang lain. Ketika kita berselisih dengan keluarga atau tetangga, sikap kita sendirilah yang paling dulu bisa kita perbaiki. Pekan ini, hafalkan doanya sepotong demi sepotong sampai lidah kita terbiasa. Lalu pilih satu akhlak yang ingin kita benahi, dan mintalah maaf kepada satu orang yang pernah merasakan akibatnya."
+        ],
+        "full": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-toleransi-lintas-iman-sunnah-a.png"
+      },
+      {
+        "name": "Jaga Pendengaran, Lisan, dan Hatiku",
+        "kind": "Doa Pekan Ini",
+        "topic": "Toleransi & Lintas-Iman",
+        "theme": "toleransi-lintas-iman",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ سَمْعِي، وَمِنْ شَرِّ بَصَرِي، وَمِنْ شَرِّ لِسَانِي، وَمِنْ شَرِّ قَلْبِي، وَمِنْ شَرِّ مَنِيِّي",
+          "\"Ya Allah, aku berlindung kepada-Mu dari keburukan pendengaranku, penglihatanku, lisanku, hatiku, dan dari keburukan syahwatku.\"",
+          "(Riyad as-Salihin 1483)",
+          "Banyak gesekan antarmanusia masuk lewat pintu yang sama: telinga yang menerima cerita buruk, mata yang mencari cela, lisan yang menambahi, dan hati yang menyimpan curiga. Doa ini memohon perlindungan Allah dari keburukan semua pintu itu, termasuk dari syahwat kita sendiri. Jadikan ia wirid pekan ini. Setelah membacanya, tanyakan pada diri sendiri pintu mana yang paling sering terbuka. Lalu tahan satu komentar tentang orang yang berbeda dari kita, dan gantilah dengan satu kalimat yang baik."
+        ],
+        "full": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-toleransi-lintas-iman/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-toleransi-lintas-iman-sunnah-b.png"
+      },
+      {
+        "name": "Jaga Kedua Tangan, Jaga Titipan",
+        "kind": "Aksi Sosial",
+        "topic": "Teknologi & AI",
+        "theme": "teknologi-ai",
+        "day": "24 Desember 2026",
+        "text": [
+          "Kedua tangan kita perlu dijaga dari mengkhianati amanah dan titipan, juga dari menulis apa yang tidak boleh diucapkan, karena pena adalah salah satu dari dua lisan. Yang bisa kita ambil: ketika membantu orang yang lebih tua memakai aplikasi, kita sedang dititipi akun, kata sandi, dan kode miliknya. Pekan ini, tawarkan bantuan kepada satu kerabat atau tetangga lansia. Biarkan ia mengetik sendiri kata sandinya, jangan simpan kodenya, dan jangan ceritakan apa yang kita lihat di layarnya.",
+          "Bidayatul Hidayah — آداب اليدين / آداب الرجلين"
+        ],
+        "full": "/api/briefings/2026-12-24-teknologi-ai/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-teknologi-ai/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-teknologi-ai-general-b.png"
+      },
+      {
+        "name": "Ucapkan Kata Baik kepada Manusia",
+        "kind": "Hook Konten",
+        "topic": "Teknologi & AI",
+        "theme": "teknologi-ai",
+        "day": "24 Desember 2026",
+        "text": [
+          "Satu komentar selesai ditulis dalam beberapa detik, tapi bisa tinggal lama di hati orang. Mengucapkan kata yang baik kepada manusia disebut berdampingan dengan shalat dan zakat, jadi cara kita bicara jelas bukan urusan receh. Dulu itu bagian dari janji yang diambil dari Bani Israil, dan sekarang jadi pengingat buat kita sendiri supaya nggak ikut berpaling. Kolom komentar dan balasan chat juga tempat mempraktikkannya. Hari ini, sebelum menekan kirim, baca ulang sekali, lalu ganti satu kata yang tajam dengan yang ramah.",
+          "QS. Al-Baqara: 83"
+        ],
+        "full": "/api/briefings/2026-12-24-teknologi-ai/flyer?variant=genz-a&lang=id",
+        "small": "/api/briefings/2026-12-24-teknologi-ai/flyer?variant=genz-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-teknologi-ai-genz-a.png"
+      },
+      {
+        "name": "Bangun Tidur, Ingat Allah Dulu",
+        "kind": "Refleksi Gen Z",
+        "topic": "Teknologi & AI",
+        "theme": "teknologi-ai",
+        "day": "24 Desember 2026",
+        "text": [
+          "Yang pertama mengalir di hati dan lisan saat bangun tidur hendaknya dzikir kepada Allah, dan bangunnya diusahakan sebelum fajar. Kadang yang terjadi justru sebaliknya: mata belum terbuka penuh, tangan sudah mencari layar. Kamu nggak perlu merasa gagal, karena kebiasaan memang diubah pelan-pelan. Malam ini, taruh ponsel agak jauh dari bantal. Besok, begitu mata terbuka, ucapkan alhamdulillah dengan sadar, ambil wudhu, tunaikan Subuh, baru buka notifikasi yang masih setia menunggu kamu.",
+          "Bidayatul Hidayah — فصل في آداب الاستيقاظ من النوم"
+        ],
+        "full": "/api/briefings/2026-12-24-teknologi-ai/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-teknologi-ai/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-teknologi-ai-genz-b.png"
+      },
+      {
+        "name": "Memohon Ampun dan Bertobat kepada-Nya",
+        "kind": "Ajakan Sunnah",
+        "topic": "Teknologi & AI",
+        "theme": "teknologi-ai",
+        "day": "24 Desember 2026",
+        "text": [
+          "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+          "\"Maha Suci Allah dan segala puji bagi-Nya, aku memohon ampun kepada Allah dan bertobat kepada-Nya.\"",
+          "(Riyad as-Salihin 114)",
+          "Dzikir ini pendek dan lengkap: menyucikan Allah, memuji-Nya, lalu memohon ampun dan bertobat kepada-Nya. Yang bisa kita ambil, lisan dan jari yang ringan berkomentar sepanjang hari juga bisa kita ajak ringan meminta ampun. Kita tidak perlu menunggu merasa suci untuk kembali kepada Allah; mulailah dengan kalimat pendek yang tulus. Jadikan dzikir ini wirid yang menemani hari-hari kita. Hari ini, ucapkan pelan-pelan, lalu sebut dalam hati satu kebiasaan yang ingin kita tinggalkan."
+        ],
+        "full": "/api/briefings/2026-12-24-teknologi-ai/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-teknologi-ai/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-teknologi-ai-sunnah-a.png"
+      },
+      {
+        "name": "Tunjukilah Kami Jalan yang Lurus",
+        "kind": "Doa Pekan Ini",
+        "topic": "Teknologi & AI",
+        "theme": "teknologi-ai",
+        "day": "24 Desember 2026",
+        "text": [
+          "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلاَ الضَّالِّينَ",
+          "\"Tunjukilah kami jalan yang lurus, jalan orang-orang yang telah Engkau beri nikmat, bukan jalan mereka yang dimurkai dan bukan pula jalan mereka yang sesat.\"",
+          "(Sahih Muslim 395a)",
+          "Doa ini adalah ayat Al-Fatihah yang dikutip dalam sebuah hadits, dan kita membacanya di setiap rakaat shalat. Isinya memohon jalan yang lurus, jalan orang-orang yang telah Allah beri nikmat. Yang bisa kita ambil: layar bisa memberi banyak jawaban dalam sekejap, tetapi petunjuk tetap kita minta kepada Allah. Hari ini, bacalah doa ini pelan-pelan di dalam shalat sambil meresapi artinya. Lalu, sebelum mencari jawaban di layar untuk satu urusan penting, mohonlah petunjuk kepada-Nya lebih dahulu."
+        ],
+        "full": "/api/briefings/2026-12-24-teknologi-ai/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-teknologi-ai/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-teknologi-ai-sunnah-b.png"
+      },
+      {
+        "name": "Bertakwalah dan Peliharalah Hubungan Silaturrahim",
+        "kind": "Khutbah",
+        "topic": "Sosial & Keluarga",
+        "theme": "sosial-keluarga",
+        "day": "24 Desember 2026",
+        "text": [
+          "Dalam ayat ini takwa disebut dua kali, dan hubungan keluarga disebut tepat di sampingnya. Yang bisa kita ambil: kabar takwa kita ikut terbaca dari cara kita menjaga kerabat. Ada saudara yang lama tidak disapa karena selisih kecil, ada pula yang diam karena malu mengaku sedang berat. Allah menjaga dan mengawasi kita, jadi sapaan yang tidak dilihat siapa pun tetap ada artinya. Malam ini, hubungi satu kerabat yang lama sunyi, tanyakan kabarnya, dan jangan memulainya dengan sindiran.",
+          "QS. An-Nisaa: 1"
+        ],
+        "full": "/api/briefings/2026-12-24-sosial-keluarga/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-sosial-keluarga/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-sosial-keluarga-general-a.png"
+      },
+      {
+        "name": "Dekat atau Jauh, Tetap Tetangga",
+        "kind": "Aksi Sosial",
+        "topic": "Sosial & Keluarga",
+        "theme": "sosial-keluarga",
+        "day": "24 Desember 2026",
+        "text": [
+          "Sesudah perintah menyembah Allah, datang perintah berbuat baik kepada ibu bapak, kerabat, anak yatim, orang miskin, tetangga dekat, dan tetangga jauh. Jarak rumah bukan alasan untuk tidak peduli. Di sekitar kita mungkin ada keluarga yang baru pindah, atau rumah yang tanggungannya sedang banyak tetapi tidak bercerita. Menolong mereka tidak perlu menunggu program besar, cukup satu orang yang mau mengetuk pintu. Pekan ini, ajak satu tetangga mengantar makanan ke rumah yang belum pernah kita kunjungi.",
+          "QS. An-Nisaa: 36"
+        ],
+        "full": "/api/briefings/2026-12-24-sosial-keluarga/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-sosial-keluarga/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-sosial-keluarga-general-b.png"
+      },
+      {
+        "name": "Jangan Saling Mengorek Rahasia",
+        "kind": "Hook Konten",
+        "topic": "Sosial & Keluarga",
+        "theme": "sosial-keluarga",
+        "day": "24 Desember 2026",
+        "text": [
+          "Baru baca judulnya, kepala kita udah nulis tiga episode: kenapa mereka pisah, kenapa dia pindah, siapa yang salah. Prasangka disebut ucapan yang paling dusta, dan larangan mengorek rahasia datang tepat sesudahnya. Rasa penasaran kita jarang menolong siapa pun, sedangkan yang dibicarakan sedang menjalani hari yang berat. Kalau ada orang yang terancam bahaya, laporkan, karena itu menolong dan bukan mengorek. Hari ini, hapus satu komentar tebakan kita, lalu ganti dengan doa untuk orangnya.",
+          "Sahih Muslim 2563a"
+        ],
+        "full": "/api/briefings/2026-12-24-sosial-keluarga/flyer?variant=genz-a&lang=id",
+        "small": "/api/briefings/2026-12-24-sosial-keluarga/flyer?variant=genz-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-sosial-keluarga-genz-a.png"
+      },
+      {
+        "name": "Lelaki, Perempuan, Satu Janji Ampunan",
+        "kind": "Refleksi Gen Z",
+        "topic": "Sosial & Keluarga",
+        "theme": "sosial-keluarga",
+        "day": "24 Desember 2026",
+        "text": [
+          "Ayat ini menyebut laki-laki dan perempuan berdampingan, berulang-ulang: yang benar, yang sabar, yang bersedekah, sampai yang banyak menyebut nama Allah. Ujungnya satu, ampunan dan pahala yang besar untuk mereka semua. Yang bisa diambil: nilai kamu nggak diukur dari gender, keadaan rumah, atau omongan orang soal keluargamu. Isinya hal-hal yang bisa dilatih pelan-pelan, bahkan di hari yang berantakan. Pilih satu kata dari ayat ini, misalnya benar, lalu praktikkan sekali hari ini lewat satu ucapan yang jujur.",
+          "QS. Al-Ahzaab: 35"
+        ],
+        "full": "/api/briefings/2026-12-24-sosial-keluarga/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-sosial-keluarga/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-sosial-keluarga-genz-b.png"
+      },
+      {
+        "name": "Allah Tempatku Berlindung dari Setan",
+        "kind": "Ajakan Sunnah",
+        "topic": "Sosial & Keluarga",
+        "theme": "sosial-keluarga",
+        "day": "24 Desember 2026",
+        "text": [
+          "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+          "\"Aku berlindung kepada Allah dari setan yang terkutuk.\"",
+          "(Riyad as-Salihin 46)",
+          "Kalimatnya pendek, dan isinya satu: memohon perlindungan kepada Allah dari setan yang terkutuk. Di rumah, nada bicara bisa naik karena hal kecil, seperti piring yang belum dicuci atau pesan yang tidak dibalas. Yang bisa kita coba: sebelum membalas dengan suara tinggi, berhenti sejenak dan baca kalimat ini dengan hati yang hadir. Jeda sependek itu memberi kita waktu memilih kata yang lebih lembut. Hari ini, ajarkan kalimat ini kepada seisi rumah, lalu saling ingatkan dengan senyum."
+        ],
+        "full": "/api/briefings/2026-12-24-sosial-keluarga/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-sosial-keluarga/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-sosial-keluarga-sunnah-a.png"
+      },
+      {
+        "name": "Berkahilah Harta dan Anaknya",
+        "kind": "Doa Pekan Ini",
+        "topic": "Sosial & Keluarga",
+        "theme": "sosial-keluarga",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ أَكْثِرْ مَالَهُ وَوَلَدَهُ وَبَارِكْ لَهُ فِيهِ",
+          "\"Ya Allah, perbanyaklah hartanya dan anaknya, dan berkahilah ia padanya.\"",
+          "(Sahih Muslim 660a)",
+          "Doa ini dipanjatkan untuk orang lain: hartanya, anaknya, lalu berkah atas semuanya. Sesudah meminta banyak, doa ini meminta berkah, jadi jumlah bukan satu-satunya harapan. Yang bisa kita ambil: mendoakan seseorang melatih kita ikut senang atas kebaikan yang ia terima, tanpa iri dan tanpa membandingkan. Kita bisa membacanya untuk anak, kerabat, atau sahabat yang ingin kita dukung, dan hasilnya kita serahkan kepada Allah. Malam ini, sebut satu nama dengan tulus, baca doa ini untuknya, lalu kirim pesan menanyakan kabarnya."
+        ],
+        "full": "/api/briefings/2026-12-24-sosial-keluarga/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-sosial-keluarga/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-sosial-keluarga-sunnah-b.png"
+      },
+      {
+        "name": "Takut Allah dan Akhlak Baik",
+        "kind": "Khutbah",
+        "topic": "Pendidikan & SDM",
+        "theme": "pendidikan-sdm",
+        "day": "24 Desember 2026",
+        "text": [
+          "Rasulullah ﷺ menyebut dua hal yang mengantarkan ke surga: rasa takut kepada Allah dan akhlak yang baik. Yang pertama tinggal di dalam hati, dan yang bisa kita ambil, ia paling teruji ketika tidak ada orang yang melihat. Kita tetap jujur walau tidak diperiksa, dan tetap menepati janji walau tidak ditagih. Yang kedua tampak pada cara kita memperlakukan orang di rumah, di jalan, dan di tempat kerja. Malam ini, kerjakan satu kebaikan yang cukup Allah saja yang tahu, lalu besok tunaikan satu janji yang sempat kita tunda.",
+          "Bulugh al-Maram 1731"
+        ],
+        "full": "/api/briefings/2026-12-24-pendidikan-sdm/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-pendidikan-sdm/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pendidikan-sdm-general-a.png"
+      },
+      {
+        "name": "Beriman dan Memberi Manfaat",
+        "kind": "Aksi Sosial",
+        "topic": "Pendidikan & SDM",
+        "theme": "pendidikan-sdm",
+        "day": "24 Desember 2026",
+        "text": [
+          "Kitab Nashaihul Ibad memuat pesan tentang dua perkara yang tidak ada yang lebih utama darinya: iman kepada Allah dan memberi manfaat kepada kaum muslimin. Manfaat itu bisa lewat ucapan, kedudukan, harta, atau tenaga, sehingga hampir setiap orang punya jalan untuk ikut menolong. Yang pandai menjelaskan bisa menemani anak tetangga belajar, dan yang punya kenalan bisa menyampaikan kebutuhan orang lain. Yang dompetnya sedang tipis masih bisa menyumbang tenaga. Pekan ini, pilih satu dari empat jalan itu, lalu ringankan satu urusan orang di dekat rumah kita.",
+          "Nashaihul Ibad — باب الثنائي (1/8)"
+        ],
+        "full": "/api/briefings/2026-12-24-pendidikan-sdm/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-pendidikan-sdm/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pendidikan-sdm-general-b.png"
+      },
+      {
+        "name": "Gali Tambang Diri, Pahami Agama",
+        "kind": "Hook Konten",
+        "topic": "Pendidikan & SDM",
+        "theme": "pendidikan-sdm",
+        "day": "24 Desember 2026",
+        "text": [
+          "Nggak ada emas yang keluar dari tanah langsung jadi cincin. Manusia juga diibaratkan barang tambang: bahannya sudah ada, dan yang terbaik tetap jadi yang terbaik ketika ia memahami agama. Kadang yang kita urus baru tampilannya, sementara isinya belum sempat digali. Padahal bakat secerah apa pun butuh arah, supaya dipakai untuk hal yang benar. Hari ini, pilih satu hal tentang agama yang belum kita pahami, lalu pelajari lima belas menit dari guru atau buku yang tepercaya.",
+          "Riyad as-Salihin 1540"
+        ],
+        "full": "/api/briefings/2026-12-24-pendidikan-sdm/flyer?variant=genz-a&lang=id",
+        "small": "/api/briefings/2026-12-24-pendidikan-sdm/flyer?variant=genz-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pendidikan-sdm-genz-a.png"
+      },
+      {
+        "name": "Yang Terbaik, Paling Baik Akhlaknya",
+        "kind": "Refleksi Gen Z",
+        "topic": "Pendidikan & SDM",
+        "theme": "pendidikan-sdm",
+        "day": "24 Desember 2026",
+        "text": [
+          "Banyak cara buat kelihatan jadi yang terbaik: ranking, sertifikat, followers, atau nama kampus yang bikin orang kagum. Semua itu boleh dikejar, tapi ada ukuran yang nggak muncul di rapor. Di antara orang terbaik adalah yang akhlaknya paling baik, dan itu bisa kamu latih hari ini tanpa nunggu pengumuman. Kelihatannya dari cara kamu bicara ke teman yang lagi salah, atau ke ibu kantin yang lagi capek. Malam ini, kirim satu pesan maaf atau terima kasih yang selama ini kamu tunda.",
+          "Sahih Muslim 2321a"
+        ],
+        "full": "/api/briefings/2026-12-24-pendidikan-sdm/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-pendidikan-sdm/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pendidikan-sdm-genz-b.png"
+      },
+      {
+        "name": "Doakan Dia Teguh, Mendapat Petunjuk",
+        "kind": "Ajakan Sunnah",
+        "topic": "Pendidikan & SDM",
+        "theme": "pendidikan-sdm",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ ثَبِّتْهُ وَاجْعَلْهُ هَادِيًا مَهْدِيًّا",
+          "\"Ya Allah, teguhkanlah dia dan jadikanlah dia pemberi petunjuk yang mendapat petunjuk.\"",
+          "(Sahih al-Bukhari 6089)",
+          "Doa ini dipanjatkan untuk orang lain, dan bentuk Arabnya untuk seorang laki-laki. Isinya dua permintaan yang indah: keteguhan, lalu petunjuk yang membuat seseorang bisa menunjukkan jalan kepada yang lain. Yang bisa kita ambil, doa ini cocok untuk guru yang mengajar anak-anak kita, untuk anak yang sedang belajar, dan untuk teman yang hatinya sedang goyah. Mendoakan seperti ini ringan, tanpa biaya, dan orangnya tidak perlu tahu. Pilih satu nama hari ini, hafalkan doanya, lalu bacakan untuknya; untuk perempuan, tanyakan lafaznya kepada guru ngaji."
+        ],
+        "full": "/api/briefings/2026-12-24-pendidikan-sdm/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-pendidikan-sdm/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pendidikan-sdm-sunnah-a.png"
+      },
+      {
+        "name": "Rahmatilah Aku dan Berilah Petunjuk",
+        "kind": "Doa Pekan Ini",
+        "topic": "Pendidikan & SDM",
+        "theme": "pendidikan-sdm",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ ارْحَمْنِي وَارْزُقْنِي ، وَعَافِنِي ، وَاهْدِنِي",
+          "\"Ya Allah, rahmatilah aku, berilah aku rezeki, berilah aku kesehatan, dan berilah aku petunjuk.\"",
+          "(Bulugh al-Maram 347)",
+          "Empat permintaan berkumpul dalam satu doa pendek: rahmat, rezeki, kesehatan, dan petunjuk. Yang bisa kita ambil, kita meminta kasih sayang Allah dan bekal hidup, sekaligus petunjuk untuk memakainya dengan benar. Orang yang sedang belajar memerlukannya, begitu juga orang tua yang membiayai sekolah dan guru yang mengajar setiap hari. Karena kalimatnya ringkas, doa ini mudah dihafal bersama anak di rumah. Hafalkan hari ini, jadikan wirid, lalu ajarkan kepada satu orang yang sedang menempuh ujian atau mencari jalan."
+        ],
+        "full": "/api/briefings/2026-12-24-pendidikan-sdm/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-pendidikan-sdm/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pendidikan-sdm-sunnah-b.png"
+      },
+      {
+        "name": "Segala Urusan Kembali kepada Allah",
+        "kind": "Khutbah",
+        "topic": "Pemerintahan & Kebijakan",
+        "theme": "pemerintahan-kebijakan",
+        "day": "24 Desember 2026",
+        "text": [
+          "Ayat ini menggambarkan orang-orang yang diteguhkan kedudukannya: mereka mendirikan shalat, menunaikan zakat, mengajak kepada yang baik, dan mencegah yang mungkar. Yang bisa kita ambil: kedudukan bukan mahkota untuk dibanggakan, melainkan ruang untuk diisi dengan ibadah dan kebaikan bagi orang lain. Jabatan, gelar, dan nama di papan pengurus pada akhirnya kembali kepada Allah, maka tidak ada yang perlu disombongkan. Malam ini, tuliskan satu kedudukan yang kita pegang, lalu tuliskan satu orang yang seharusnya merasakan manfaatnya.",
+          "QS. Al-Hajj: 41"
+        ],
+        "full": "/api/briefings/2026-12-24-pemerintahan-kebijakan/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-pemerintahan-kebijakan/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pemerintahan-kebijakan-general-a.png"
+      },
+      {
+        "name": "Bertanggung Jawab atas yang Dipimpin",
+        "kind": "Aksi Sosial",
+        "topic": "Pemerintahan & Kebijakan",
+        "theme": "pemerintahan-kebijakan",
+        "day": "24 Desember 2026",
+        "text": [
+          "Hadits ini menyebut pemimpin masyarakat, suami, istri, sampai hamba sahaya dalam satu daftar: semuanya pemimpin, semuanya bertanggung jawab. Yang bisa kita ambil: mengurus orang tidak menunggu jabatan besar, karena bendahara arisan dan kakak tertua pun memegang amanah. Tanggung jawab itu paling dinanti oleh mereka yang sulit bersuara, seperti orang tua yang sudah lansia atau anggota keluarga penyandang disabilitas. Pekan ini, pilih satu orang yang kita urus, tanyakan apa yang ia perlukan, lalu kerjakan pilihannya tanpa mengharap imbalan.",
+          "Sahih Muslim 1829a"
+        ],
+        "full": "/api/briefings/2026-12-24-pemerintahan-kebijakan/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-pemerintahan-kebijakan/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pemerintahan-kebijakan-general-b.png"
+      },
+      {
+        "name": "Sampaikan Amanat kepada yang Berhak",
+        "kind": "Refleksi Gen Z",
+        "topic": "Pemerintahan & Kebijakan",
+        "theme": "pemerintahan-kebijakan",
+        "day": "24 Desember 2026",
+        "text": [
+          "Ayat ini menyuruh amanat sampai kepada yang berhak, dan keputusan di antara manusia diambil dengan adil. Yang bisa kamu ambil: posisi di organisasi, panitia, atau tim proyek itu titipan, bukan hadiah buat teman terdekat. Kadang nggak enak menolak teman sendiri, tapi orang yang siap dan mampu juga berhak dipertimbangkan. Adil memang nggak selalu bikin kamu disukai, tapi bikin orang percaya. Kalau pekan ini kamu harus memilih orang untuk satu tugas, tulis dulu syaratnya, baru sebut namanya.",
+          "QS. An-Nisaa: 58"
+        ],
+        "full": "/api/briefings/2026-12-24-pemerintahan-kebijakan/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-pemerintahan-kebijakan/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pemerintahan-kebijakan-genz-b.png"
+      },
+      {
+        "name": "Mahatinggi Keagungan-Mu, Ya Allah",
+        "kind": "Ajakan Sunnah",
+        "topic": "Pemerintahan & Kebijakan",
+        "theme": "pemerintahan-kebijakan",
+        "day": "24 Desember 2026",
+        "text": [
+          "سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ تَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلاَ إِلَهَ غَيْرُكَ",
+          "\"Mahasuci Engkau, ya Allah, dan dengan memuji-Mu; Mahaberkah nama-Mu, Mahatinggi keagungan-Mu, dan tiada tuhan selain Engkau.\"",
+          "(Sahih Muslim 399c)",
+          "Doa ini menyebut Allah Mahasuci, nama-Nya Mahaberkah, keagungan-Nya Mahatinggi, dan tiada tuhan selain Dia. Yang bisa kita ambil: bila hanya Allah yang Mahatinggi, tidak ada jabatan, gelar, atau pujian yang membuat kita lebih tinggi daripada orang lain. Inilah salah satu doa iftitah, yang dibaca di awal shalat. Mari hidupkan sunnah ini dengan membacanya perlahan sambil meresapi artinya. Malam ini, pelajari arti setiap ungkapannya, lalu ajak satu anggota keluarga menghafalkannya bersama sampai lancar dibaca dalam shalat."
+        ],
+        "full": "/api/briefings/2026-12-24-pemerintahan-kebijakan/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-pemerintahan-kebijakan/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pemerintahan-kebijakan-sunnah-a.png"
+      },
+      {
+        "name": "Cukupkanlah Aku dengan Karunia-Mu",
+        "kind": "Doa Pekan Ini",
+        "topic": "Pemerintahan & Kebijakan",
+        "theme": "pemerintahan-kebijakan",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+          "\"Ya Allah, cukupkanlah aku dengan yang halal sehingga aku terhindar dari yang haram, dan cukupkanlah aku dengan karunia-Mu sehingga aku tidak butuh kepada selain-Mu.\"",
+          "(Riyad as-Salihin 1486)",
+          "Doa ini memohon dua kecukupan: cukup dengan yang halal sehingga terhindar dari yang haram, dan cukup dengan karunia Allah sehingga tidak butuh kepada selain-Nya. Yang bisa kita ambil: siapa pun yang mengurus uang, barang, atau izin milik orang banyak memerlukan hati yang sudah merasa cukup. Hati seperti itu lebih mudah menolak amplop dan jalan pintas. Hafalkan doa ini beserta artinya, jadikan wirid harian, lalu rapikan satu catatan uang titipan yang masih kita pegang."
+        ],
+        "full": "/api/briefings/2026-12-24-pemerintahan-kebijakan/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-pemerintahan-kebijakan/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pemerintahan-kebijakan-sunnah-b.png"
+      },
+      {
+        "name": "Sisa dari Allah Lebih Baik",
+        "kind": "Khutbah",
+        "topic": "Pekerja & Pertanian Rakyat",
+        "theme": "pekerja-pertanian-rakyat",
+        "day": "24 Desember 2026",
+        "text": [
+          "Ini ucapan Nabi Syu'aib kepada kaumnya: sisa keuntungan dari Allah lebih baik bagi orang yang beriman, dan ia bukan penjaga atas diri mereka. Yang bisa kita ambil: untung yang jujur mungkin terlihat lebih kecil, karena hak pembeli, hak rekan, dan hak pekerja sudah ditunaikan lebih dulu, tetapi sisa itulah yang bersih dan menenangkan. Tidak selalu ada orang yang mengawasi cara kita mencari nafkah, dan di situlah iman bekerja. Malam ini, periksa satu pemasukan terakhir, lalu kembalikan bagian yang ternyata bukan hak kita.",
+          "QS. Hud: 86"
+        ],
+        "full": "/api/briefings/2026-12-24-pekerja-pertanian-rakyat/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-pekerja-pertanian-rakyat/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pekerja-pertanian-rakyat-general-a.png"
+      },
+      {
+        "name": "Tunaikan Haknya Saat Memetik Hasil",
+        "kind": "Aksi Sosial",
+        "topic": "Pekerja & Pertanian Rakyat",
+        "theme": "pekerja-pertanian-rakyat",
+        "day": "24 Desember 2026",
+        "text": [
+          "Kebun, kurma, zaitun, dan delima adalah ciptaan Allah, dan kita disuruh makan darinya, menunaikan haknya, dan dilarang berlebihan. Waktunya pun disebut: pada hari memetik hasilnya. Yang bisa kita ambil: berbagi terasa paling ringan saat hasil baru sampai di tangan, sebelum habis oleh kebutuhan lain. Itu bisa dimulai dari pohon di halaman, panen kecil di pekarangan, atau upah yang baru diterima. Pekan ini, ajak dua tetangga menyisihkan sebagian hasil untuk satu keluarga yang membutuhkan.",
+          "QS. Al-An'aam: 141"
+        ],
+        "full": "/api/briefings/2026-12-24-pekerja-pertanian-rakyat/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-pekerja-pertanian-rakyat/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pekerja-pertanian-rakyat-general-b.png"
+      },
+      {
+        "name": "Perlihatkan Kekurangan Barang Daganganmu",
+        "kind": "Refleksi Gen Z",
+        "topic": "Pekerja & Pertanian Rakyat",
+        "theme": "pekerja-pertanian-rakyat",
+        "day": "24 Desember 2026",
+        "text": [
+          "Makanan dalam hadits ini basah karena hujan, lalu Rasulullah ﷺ bertanya mengapa bagian itu tidak ditaruh di atas supaya orang melihatnya. Yang bisa kita ambil: barang yang kurang sempurna bukan aib, menyembunyikan kekurangannya dari pembeli yang jadi masalah. Sekarang bentuknya bisa foto produk yang terlalu dipoles, baret barang bekas yang tidak disebut, atau keahlian di CV yang belum kamu kuasai. Jujur mungkin bikin pembeli mundur, tapi hatimu tenang. Malam ini, buka satu unggahan jualanmu, lalu tulis kekurangannya dengan jelas.",
+          "Bulugh al-Maram 934"
+        ],
+        "full": "/api/briefings/2026-12-24-pekerja-pertanian-rakyat/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-pekerja-pertanian-rakyat/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pekerja-pertanian-rakyat-genz-b.png"
+      },
+      {
+        "name": "Gantilah untukku yang Lebih Baik",
+        "kind": "Ajakan Sunnah",
+        "topic": "Pekerja & Pertanian Rakyat",
+        "theme": "pekerja-pertanian-rakyat",
+        "day": "24 Desember 2026",
+        "text": [
+          "إِنَّا لِلَّهِ وَإِنَّا إِلَيْهِ رَاجِعُونَ اللَّهُمَّ أْجُرْنِي فِي مُصِيبَتِي وَأَخْلِفْ لِي خَيْرًا مِنْهَا",
+          "\"Sesungguhnya kami milik Allah dan kepada-Nya kami kembali. Ya Allah, berilah aku pahala atas musibahku ini dan gantilah untukku yang lebih baik darinya.\"",
+          "(HR. Muslim)",
+          "Kehilangan bisa datang lewat panen yang rusak, pekerjaan yang terhenti, atau orang tercinta yang pergi. Doa ini dimulai dengan mengingat bahwa kita milik Allah dan kepada-Nya kita kembali, lalu memohon dua hal: pahala atas musibah itu dan pengganti yang lebih baik. Yang bisa kita ambil: bersedih itu wajar, dan memohon kepada Allah berjalan bersama usaha mencari pertolongan. Hafalkan doanya pekan ini, lalu datangi satu orang yang sedang kehilangan dan bantu satu keperluannya.",
+          "Sahih Muslim 918a"
+        ],
+        "full": "/api/briefings/2026-12-24-pekerja-pertanian-rakyat/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-pekerja-pertanian-rakyat/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pekerja-pertanian-rakyat-sunnah-a.png"
+      },
+      {
+        "name": "Ampunilah Aku, Berilah Aku Rezeki",
+        "kind": "Doa Pekan Ini",
+        "topic": "Pekerja & Pertanian Rakyat",
+        "theme": "pekerja-pertanian-rakyat",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاهْدِنِي وَارْزُقْنِي",
+          "\"Ya Allah, ampunilah aku, sayangilah aku, berilah aku petunjuk, dan berilah aku rezeki.\"",
+          "(HR. Muslim)",
+          "Empat permintaan bertemu dalam satu doa pendek: ampunan, kasih sayang, petunjuk, dan rezeki. Yang bisa kita ambil: mencari nafkah bukan hanya soal tenaga dan peluang, sebab kita juga butuh dibimbing saat memilih dan dimaafkan saat keliru. Karena pendek, doa ini mudah dihafal dan bisa dibaca di sela kerja, di sawah, di bengkel, atau di perjalanan. Hafalkan hari ini, lalu ingat satu keputusan tentang nafkah yang sedang kita timbang, dan mintalah petunjuk Allah sebelum melangkah.",
+          "Sahih Muslim 2696"
+        ],
+        "full": "/api/briefings/2026-12-24-pekerja-pertanian-rakyat/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-pekerja-pertanian-rakyat/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-pekerja-pertanian-rakyat-sunnah-b.png"
+      },
+      {
+        "name": "Jangan Diperdayakan Kehidupan Dunia",
+        "kind": "Khutbah",
+        "topic": "Patologi Sosial Digital",
+        "theme": "patologi-sosial-digital",
+        "day": "24 Desember 2026",
+        "text": [
+          "Ayat ini menaruh kepastian di depan: janji Allah itu benar, barulah kita diingatkan agar tidak terpedaya oleh dunia dan tipu daya setan. Yang bisa kita ambil: tawaran yang menipu sering tampak dekat, mudah, dan mendesak, sedangkan yang benar tidak takut ditimbang. Ketika uang cepat atau kemenangan instan terasa seperti satu-satunya jalan, berhentilah sejenak. Malam ini, tulis satu tawaran yang sedang menggoda hati, lalu bicarakan dengan orang yang kita percaya sebelum menjawabnya.",
+          "QS. Faatir: 5"
+        ],
+        "full": "/api/briefings/2026-12-24-patologi-sosial-digital/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-patologi-sosial-digital/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-patologi-sosial-digital-general-a.png"
+      },
+      {
+        "name": "Judi Menyemai Permusuhan, Maka Berhentilah",
+        "kind": "Aksi Sosial",
+        "topic": "Patologi Sosial Digital",
+        "theme": "patologi-sosial-digital",
+        "day": "24 Desember 2026",
+        "text": [
+          "Ayat ini menyebut maksud setan lewat khamar dan judi: menimbulkan permusuhan dan kebencian, lalu menghalangi kita dari mengingat Allah dan dari shalat. Yang bisa kita ambil: menolong seseorang berhenti berarti ikut memulihkan persaudaraan dan shalatnya, bukan sekadar menghitung kerugiannya. Lingkungan yang hangat memudahkan orang menjauh dari taruhan, karena ia punya tempat lain untuk dituju. Pekan ini, ajak satu saudara atau tetangga shalat bersama, lalu lanjutkan dengan makan bersama tanpa mengungkit masa lalu siapa pun.",
+          "QS. Al-Maaida: 91"
+        ],
+        "full": "/api/briefings/2026-12-24-patologi-sosial-digital/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-patologi-sosial-digital/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-patologi-sosial-digital-general-b.png"
+      },
+      {
+        "name": "Kebenaran Itu Menuntun ke Surga",
+        "kind": "Hook Konten",
+        "topic": "Patologi Sosial Digital",
+        "theme": "patologi-sosial-digital",
+        "day": "24 Desember 2026",
+        "text": [
+          "Kebenaran yang terus dipegang menuntun ke kebaikan, dan kebaikan menuntun ke surga; kebohongan pun menuntun, tetapi ke arah sebaliknya. Di layar, godaannya halus: judul yang dilebihkan, gambar buatan mesin yang disodorkan seolah nyata, atau nama lembaga yang dipinjam supaya orang percaya. Yang bisa kita ambil: setiap unggahan ikut membentuk kita, pelan-pelan, menjadi orang yang jujur atau sebaliknya. Hari ini, buka satu unggahan lama, periksa kebenarannya, lalu ralat bagian yang keliru.",
+          "Bulugh al-Maram 1717"
+        ],
+        "full": "/api/briefings/2026-12-24-patologi-sosial-digital/flyer?variant=genz-a&lang=id",
+        "small": "/api/briefings/2026-12-24-patologi-sosial-digital/flyer?variant=genz-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-patologi-sosial-digital-genz-a.png"
+      },
+      {
+        "name": "Takut Miskin? Karunia Allah Luas",
+        "kind": "Refleksi Gen Z",
+        "topic": "Patologi Sosial Digital",
+        "theme": "patologi-sosial-digital",
+        "day": "24 Desember 2026",
+        "text": [
+          "Dua janji berdampingan dalam ayat ini: setan menakut-nakuti dengan kemiskinan dan menyuruh berbuat jahat, sedangkan Allah menjanjikan ampunan dan karunia. Yang bisa kita ambil: takut kekurangan atau tertinggal dari teman sebaya itu manusiawi, tetapi jangan biarkan rasa takut memilihkan jalan pintas untukmu, atau membuat tanganmu enggan berbagi. Jalan yang halal kadang terasa pelan, dan itu tidak apa-apa. Malam ini, sebut satu kecemasanmu soal uang dalam doa, pilih satu langkah halal untuk besok, lalu sisihkan sedikit untuk orang lain.",
+          "QS. Al-Baqara: 268"
+        ],
+        "full": "/api/briefings/2026-12-24-patologi-sosial-digital/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-patologi-sosial-digital/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-patologi-sosial-digital-genz-b.png"
+      },
+      {
+        "name": "Memohon Keselamatan dan Ampunan Allah",
+        "kind": "Ajakan Sunnah",
+        "topic": "Patologi Sosial Digital",
+        "theme": "patologi-sosial-digital",
+        "day": "24 Desember 2026",
+        "text": [
+          "أَسْأَلُ اللَّهَ مُعَافَاتَهُ وَمَغْفِرَتَهُ",
+          "\"Aku memohon kepada Allah keselamatan dan ampunan-Nya.\"",
+          "(HR. Muslim 821a)",
+          "Doa ini memohon dua hal sekaligus kepada Allah: keselamatan dan ampunan. Yang bisa kita ambil: keduanya memang kita perlukan bersamaan, dijaga dari langkah yang keliru, dan diampuni atas langkah yang telanjur salah. Siapa pun yang sedang berusaha meninggalkan kebiasaan buruk boleh mulai meminta hari ini, tanpa menunggu hidupnya rapi. Kalimatnya pendek dan bisa dijadikan wirid. Hari ini, bacalah doa ini perlahan, ingat satu kebiasaan yang ingin kita tinggalkan, lalu ambil satu langkah kecil untuk menjauhinya.",
+          "Sahih Muslim 821a"
+        ],
+        "full": "/api/briefings/2026-12-24-patologi-sosial-digital/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-patologi-sosial-digital/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-patologi-sosial-digital-sunnah-a.png"
+      },
+      {
+        "name": "Berlindung dari Lilitan Utang",
+        "kind": "Doa Pekan Ini",
+        "topic": "Patologi Sosial Digital",
+        "theme": "patologi-sosial-digital",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكَسَلِ وَالْهَرَمِ، وَالْمَأْثَمِ وَالْمَغْرَمِ",
+          "\"Ya Allah, aku berlindung kepada-Mu dari kemalasan dan usia tua yang pikun, dari segala dosa dan lilitan utang.\"",
+          "(HR. Bukhari 6368)",
+          "Doa ini membawa dosa dan lilitan utang ke hadapan Allah dalam satu permohonan. Yang bisa kita ambil: beban utang boleh diadukan kepada-Nya apa adanya, tanpa menunggu semuanya rapi. Berutang bukan alasan untuk direndahkan; ia amanah yang perlu ditemani doa dan ikhtiar. Jadikan doa ini wirid pribadi, lalu iringi dengan satu langkah nyata. Hari ini, catat satu kewajiban yang paling dekat waktunya dan ceritakan kepada orang yang bisa membantu kita mengaturnya.",
+          "Sahih al-Bukhari 6368"
+        ],
+        "full": "/api/briefings/2026-12-24-patologi-sosial-digital/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-patologi-sosial-digital/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-patologi-sosial-digital-sunnah-b.png"
+      },
+      {
+        "name": "Allah Memberi Petunjuk kepada Hati",
+        "kind": "Khutbah",
+        "topic": "Lingkungan & Bencana",
+        "theme": "lingkungan-bencana",
+        "day": "24 Desember 2026",
+        "text": [
+          "Tidak ada musibah yang terjadi di luar izin Allah, dan bagi orang yang beriman ada satu janji: hatinya diberi petunjuk. Yang bisa kita ambil: ketika sesuatu yang kita sayangi hilang, arah hati perlu dijaga lebih dulu, karena dari sanalah langkah berikutnya dimulai. Kita boleh menangis, boleh bercerita, dan tidak perlu menebak itu salah siapa. Hati juga dirawat pada hari yang tenang, lewat shalat dan zikir. Malam ini, sebut satu kehilangan yang masih terasa berat, lalu mintalah petunjuk kepada-Nya.",
+          "QS. At-Taghaabun: 11"
+        ],
+        "full": "/api/briefings/2026-12-24-lingkungan-bencana/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-lingkungan-bencana/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-lingkungan-bencana-general-a.png"
+      },
+      {
+        "name": "Sabar, Shalat, Lalu Berbagi Rezeki",
+        "kind": "Aksi Sosial",
+        "topic": "Lingkungan & Bencana",
+        "theme": "lingkungan-bencana",
+        "day": "24 Desember 2026",
+        "text": [
+          "Ayat ini merangkai empat hal: hati yang gemetar ketika nama Allah disebut, sabar atas apa yang menimpa, shalat yang didirikan, dan rezeki yang dinafkahkan. Yang bisa kita ambil: orang yang bersabar tidak harus berhenti memberi, sebab di ayat yang sama sabar dan berbagi disebut berdampingan. Berbagi pun tidak perlu menunggu banyak, karena yang disebut di sini adalah sebagian dari rezeki. Pekan ini, sisihkan satu bagian dari rezeki kita, lalu antarkan sendiri kepada satu keluarga yang sedang kesulitan.",
+          "QS. Al-Hajj: 35"
+        ],
+        "full": "/api/briefings/2026-12-24-lingkungan-bencana/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-lingkungan-bencana/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-lingkungan-bencana-general-b.png"
+      },
+      {
+        "name": "Kita Dijadikan Khalifah di Bumi",
+        "kind": "Hook Konten",
+        "topic": "Lingkungan & Bencana",
+        "theme": "lingkungan-bencana",
+        "day": "24 Desember 2026",
+        "text": [
+          "Kata khalifah sering terdengar seperti jabatan besar, padahal ayat ini menyebutnya untuk manusia, untuk kita semua. Di ayat yang sama, Allah mengingatkan siapa yang menjawab doa orang terdesak dan mengangkat kesusahannya. Bagi kita, pesannya: kalau doa kita pernah dijawab, ada bumi yang perlu ikut kita rawat. Skalanya nggak harus hutan atau laut, bisa dari sampah, asap, dan air buangan di sekitar rumah. Hari ini, pilih satu sudut yang kotor, bersihkan, lalu ajak satu teman melakukan hal yang sama.",
+          "QS. An-Naml: 62"
+        ],
+        "full": "/api/briefings/2026-12-24-lingkungan-bencana/flyer?variant=genz-a&lang=id",
+        "small": "/api/briefings/2026-12-24-lingkungan-bencana/flyer?variant=genz-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-lingkungan-bencana-genz-a.png"
+      },
+      {
+        "name": "Sudah Lega, Jangan Berhenti Berdoa",
+        "kind": "Refleksi Gen Z",
+        "topic": "Lingkungan & Bencana",
+        "theme": "lingkungan-bencana",
+        "day": "24 Desember 2026",
+        "text": [
+          "Waktu panik menunggu hasil ujian atau kabar dari rumah sakit, doa bisa keluar sambil rebahan, duduk, atau berdiri. Begitu kabarnya baik, doanya ikut selesai, seolah kita nggak pernah meminta. Yang ditegur ayat ini adalah lupanya, bukan orang yang sedang susah dan butuh pertolongan. Pelajaran untuk kita: rasa lega juga waktu yang pas untuk kembali kepada Allah, meski hanya untuk berterima kasih. Malam ini, ingat satu doa lamamu yang sudah dijawab, lalu ucapkan alhamdulillah pelan-pelan.",
+          "QS. Yunus: 12"
+        ],
+        "full": "/api/briefings/2026-12-24-lingkungan-bencana/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-lingkungan-bencana/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-lingkungan-bencana-genz-b.png"
+      },
+      {
+        "name": "Angin Kencang, Mohonlah Kebaikannya",
+        "kind": "Ajakan Sunnah",
+        "topic": "Lingkungan & Bencana",
+        "theme": "lingkungan-bencana",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَهَا وَخَيْرَ مَا فِيهَا وَخَيْرَ مَا أُرْسِلَتْ بِهِ وَأَعُوذُ بِكَ مِنْ شَرِّهَا وَشَرِّ مَا فِيهَا وَشَرِّ مَا أُرْسِلَتْ بِهِ",
+          "\"Ya Allah, sungguh aku memohon kepada-Mu kebaikannya, kebaikan apa yang ada padanya, dan kebaikan apa yang dengannya ia diutus; dan aku berlindung kepada-Mu dari keburukannya, keburukan apa yang ada padanya, dan keburukan apa yang dengannya ia diutus.\"",
+          "(HR. Muslim)",
+          "Ketika angin bertiup kencang, Nabi ﷺ berdoa dengan doa ini. Isinya dua permintaan: kebaikan angin itu, dan perlindungan dari keburukannya. Yang bisa kita ambil: rasa takut pada cuaca tidak perlu ditertawakan, cukup dibawa kepada Allah, lalu disusul langkah menjaga keluarga. Ajak juga anak yang terbangun karena bunyi angin untuk membacanya bersama. Pekan ini, hafalkan bersama keluarga; ketika angin datang, bacalah dan jauhi pohon yang rapuh, lalu setelah angin reda, tengok tetangga yang tinggal sendirian.",
+          "Sahih Muslim 899b"
+        ],
+        "full": "/api/briefings/2026-12-24-lingkungan-bencana/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-lingkungan-bencana/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-lingkungan-bencana-sunnah-a.png"
+      },
+      {
+        "name": "Kezaliman Itu Kegelapan Hari Kiamat",
+        "kind": "Khutbah",
+        "topic": "Konflik & Geopolitik",
+        "theme": "konflik-geopolitik",
+        "day": "24 Desember 2026",
+        "text": [
+          "Kezaliman jarang terasa gelap ketika sedang dikerjakan. Ia bisa tampak seperti keuntungan: patok yang digeser sedikit, upah yang ditunda, atau barang titipan yang lama tidak dikembalikan. Padahal yang sedang ditumpuk pelakunya adalah kegelapan demi kegelapan pada hari Kiamat. Kita boleh sedih melihat hak orang dirampas di tempat yang jauh, dan membela mereka bisa kita mulai dengan memeriksa tangan sendiri. Malam ini, tulis satu hak orang lain yang masih tertahan pada kita, lalu kembalikan sebelum pekan berganti.",
+          "Sahih Muslim 2579"
+        ],
+        "full": "/api/briefings/2026-12-24-konflik-geopolitik/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-konflik-geopolitik/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-konflik-geopolitik-general-a.png"
+      },
+      {
+        "name": "Tegakkan Hak Orang yang Lemah",
+        "kind": "Aksi Sosial",
+        "topic": "Konflik & Geopolitik",
+        "theme": "konflik-geopolitik",
+        "day": "24 Desember 2026",
+        "text": [
+          "Kesucian sebuah umat ikut diukur dari nasib orang yang paling lemah di dalamnya. Ada pekerja yang sungkan menanyakan upahnya, ada lansia yang bingung membaca surat, dan ada anak yatim yang tidak tahu simpanan ayahnya. Mereka membutuhkan orang lain yang melihat, mengerti, dan mau bicara dengan sopan kepada pihak yang lebih kuat. Orang itu tidak harus pejabat; tetangga sebelah rumah pun bisa. Pekan ini, temani satu orang di lingkungan kita mengurus haknya sampai benar-benar ia terima.",
+          "Bulugh al-Maram 1587"
+        ],
+        "full": "/api/briefings/2026-12-24-konflik-geopolitik/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-konflik-geopolitik/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-konflik-geopolitik-general-b.png"
+      },
+      {
+        "name": "Yang Tak Menyayangi, Tak Disayangi",
+        "kind": "Hook Konten",
+        "topic": "Konflik & Geopolitik",
+        "theme": "konflik-geopolitik",
+        "day": "24 Desember 2026",
+        "text": [
+          "Kabar duka lewat di layar, jempol berhenti sebentar, lalu lanjut lagi. Lama-lama hati jadi biasa saja, padahal yang lewat barusan adalah manusia, punya nama dan punya orang yang menunggunya pulang. Kita semua ingin disayangi Allah, maka cara kita memperlakukan manusia perlu ikut dirawat, termasuk kepada yang jauh dan yang beda dengan kita. Rasa sayang itu butuh gerakan, sekecil apa pun. Hari ini, setiap kali ada kabar duka lewat, berhenti sepuluh detik, doakan mereka, lalu bantu satu orang yang bisa kita jangkau.",
+          "Riyad as-Salihin 227"
+        ],
+        "full": "/api/briefings/2026-12-24-konflik-geopolitik/flyer?variant=genz-a&lang=id",
+        "small": "/api/briefings/2026-12-24-konflik-geopolitik/flyer?variant=genz-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-konflik-geopolitik-genz-a.png"
+      },
+      {
+        "name": "Satu Rahmat Menggerakkan Semua Sayang",
+        "kind": "Refleksi Gen Z",
+        "topic": "Konflik & Geopolitik",
+        "theme": "konflik-geopolitik",
+        "day": "24 Desember 2026",
+        "text": [
+          "Kalau dunia terasa makin dingin, coba perhatikan hal kecil: induk kucing yang menjaga anaknya, teman yang nungguin kamu pulang, orang asing yang bantu dorong motor. Semua itu berasal dari satu rahmat yang Allah turunkan ke bumi, dan sembilan puluh sembilan lainnya Dia simpan untuk hari kiamat. Jadi kebaikan belum habis, dan sebagian darinya lagi ada di tangan kamu. Kamu nggak harus menyelamatkan seluruh dunia malam ini. Pilih satu orang yang lagi sendirian, sapa dia duluan, dan dengarkan ceritanya sampai selesai.",
+          "Sahih Muslim 2752c"
+        ],
+        "full": "/api/briefings/2026-12-24-konflik-geopolitik/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-konflik-geopolitik/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-konflik-geopolitik-genz-b.png"
+      },
+      {
+        "name": "Lapar, Seburuk-buruk Teman Tidur",
+        "kind": "Ajakan Sunnah",
+        "topic": "Konflik & Geopolitik",
+        "theme": "konflik-geopolitik",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْجُوعِ، فَإِنَّهُ بِئْسَ الضَّجِيعُ، وَأَعُوذُ بِكَ مِنَ الْخِيَانَةِ، فَإِنَّهَا بِئْسَتِ الْبِطَانَةُ",
+          "\"Ya Allah, aku berlindung kepada-Mu dari kelaparan, karena ia adalah seburuk-buruk teman tidur, dan aku berlindung kepada-Mu dari pengkhianatan, karena ia adalah seburuk-buruk sifat yang tersembunyi.\"",
+          "(Riyad as-Salihin 1485)",
+          "Doa ini menyebut lapar sebagai teman tidur yang paling buruk, lalu menyebut khianat sebagai sifat tersembunyi yang paling buruk. Orang yang meminta dijauhkan dari lapar semoga lebih mudah teringat kepada mereka yang malam ini tidur dengan perut kosong. Orang yang meminta dijauhkan dari khianat semoga lebih hati-hati memegang titipan. Mari hafalkan doanya sedikit demi sedikit bersama keluarga. Setelah itu, sisihkan satu porsi makanan untuk tetangga yang membutuhkan, dan sampaikan setiap titipan secara utuh kepada pemiliknya."
+        ],
+        "full": "/api/briefings/2026-12-24-konflik-geopolitik/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-konflik-geopolitik/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-konflik-geopolitik-sunnah-a.png"
+      },
+      {
+        "name": "Jangan Hilangkan Nikmat-Mu, Ya Allah",
+        "kind": "Doa Pekan Ini",
+        "topic": "Konflik & Geopolitik",
+        "theme": "konflik-geopolitik",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ وَفُجَاءَةِ نِقْمَتِكَ وَجَمِيعِ سَخَطِكَ",
+          "\"Ya Allah, sungguh aku berlindung kepada-Mu dari hilangnya nikmat-Mu, berubahnya afiat-Mu, datangnya azab-Mu secara tiba-tiba, dan dari segala kemurkaan-Mu.\"",
+          "(Sahih Muslim 2739)",
+          "Badan yang sehat, tidur yang pulas, keluarga yang rukun, dan malam yang tenang sering baru terasa mahal setelah hilang. Doa ini mengajak kita memohon penjagaannya selagi masih ada, dengan hati yang sadar bahwa semuanya milik Allah. Orang di sekitar kita juga ingin merasakan nikmat yang kita mohonkan penjagaannya. Jadikan doa ini wirid. Setelah membacanya, sebutkan tiga nikmat yang ada di rumah hari ini, lalu bagikan salah satunya kepada orang yang sedang kekurangan."
+        ],
+        "full": "/api/briefings/2026-12-24-konflik-geopolitik/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-konflik-geopolitik/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-konflik-geopolitik-sunnah-b.png"
+      },
+      {
+        "name": "Setiap Penyakit Diturunkan Penyembuhnya",
+        "kind": "Khutbah",
+        "topic": "Kesehatan & Kehidupan",
+        "theme": "kesehatan-kehidupan",
+        "day": "24 Desember 2026",
+        "text": [
+          "Penyakit dan penyembuhnya sama-sama diturunkan oleh Allah. Yang bisa kita ambil dari hadits ini, sakit bukan alasan untuk berputus asa, dan mencari pengobatan adalah ikhtiar yang pantas dijalani dengan hati tenang. Kapan sembuhnya, Allah yang menentukan, sedangkan bagian kita adalah melangkah dan berdoa. Sering kali langkah itu tertahan oleh rasa takut, rasa malu, atau kalimat \"nanti saja\". Pekan ini, pilih satu keluhan yang sudah lama tertunda, datangi tenaga kesehatan, dan berangkatlah sambil berdoa.",
+          "Sahih al-Bukhari 5678"
+        ],
+        "full": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-kesehatan-kehidupan-general-a.png"
+      },
+      {
+        "name": "Allah Menolong Hamba yang Menolong",
+        "kind": "Aksi Sosial",
+        "topic": "Kesehatan & Kehidupan",
+        "theme": "kesehatan-kehidupan",
+        "day": "24 Desember 2026",
+        "text": [
+          "Siapa yang melapangkan satu kesusahan seorang mukmin, Allah melapangkan satu kesusahannya pada hari Kiamat. Cukup satu, jadi kita tidak perlu menunggu sanggup menyelesaikan semuanya. Ketika seorang tetangga dirawat, keluarganya repot oleh hal-hal kecil yang jarang terlihat: makan yang terlewat, anak yang belum dijemput, rumah yang kosong. Urusan sekecil itu bisa dimudahkan oleh siapa saja yang tinggal di dekatnya. Pekan ini, ajak dua tetangga bergiliran mengirim makanan matang untuk satu keluarga yang sedang menunggui orang sakit.",
+          "Sahih Muslim 2699a"
+        ],
+        "full": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-kesehatan-kehidupan-general-b.png"
+      },
+      {
+        "name": "Tolak Kejahatan dengan Kebaikan",
+        "kind": "Hook Konten",
+        "topic": "Kesehatan & Kehidupan",
+        "theme": "kesehatan-kehidupan",
+        "day": "24 Desember 2026",
+        "text": [
+          "Ada orang-orang yang dijanjikan tempat kesudahan yang baik, dan salah satu cirinya bikin mikir: kejahatan mereka tolak dengan kebaikan. Sabarnya pun karena mencari ridha Allah. Praktiknya susah banget waktu ada yang bercandain badan kita, atau penyakit orang yang kita sayang. Jempol udah siap balas lebih pedas, padahal menang debat nggak bikin siapa pun sembuh. Malam ini, kalau ketemu komentar jahat soal sakitnya orang, balas dengan satu doa atau kalimat yang baik.",
+          "QS. Ar-Ra'd: 22"
+        ],
+        "full": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=genz-a&lang=id",
+        "small": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=genz-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-kesehatan-kehidupan-genz-a.png"
+      },
+      {
+        "name": "Cari Akhirat, Lalu Berbuat Baiklah",
+        "kind": "Refleksi Gen Z",
+        "topic": "Kesehatan & Kehidupan",
+        "theme": "kesehatan-kehidupan",
+        "day": "24 Desember 2026",
+        "text": [
+          "Waktu, tenaga, dan badan yang masih kuat adalah anugerah Allah yang bisa kamu pakai untuk mencari akhirat. Ayat ini juga mengingatkan agar bagianmu di dunia tidak dilupakan. Yang bisa kita ambil, istirahat yang cukup dan badan yang dirawat termasuk bagian itu, jadi kamu nggak harus habis-habisan demi terlihat sibuk. Allah sudah berbuat baik kepadamu, dan kebaikan itu bisa kamu teruskan pelan-pelan. Malam ini tidur lebih awal, lalu besok pakai tenagamu untuk menolong satu orang.",
+          "QS. Al-Qasas: 77"
+        ],
+        "full": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-kesehatan-kehidupan-genz-b.png"
+      },
+      {
+        "name": "Berlindung dari yang Aku Khawatirkan",
+        "kind": "Ajakan Sunnah",
+        "topic": "Kesehatan & Kehidupan",
+        "theme": "kesehatan-kehidupan",
+        "day": "24 Desember 2026",
+        "text": [
+          "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+          "\"Aku berlindung kepada Allah dan kuasa-Nya dari kejahatan apa yang aku rasakan dan yang aku khawatirkan.\"",
+          "(Sahih Muslim 2202)",
+          "Rasulullah ﷺ mengajarkan doa ini kepada seorang sahabat yang mengadukan sakit di tubuhnya: letakkan tangan di tempat yang sakit, ucapkan bismillah tiga kali, lalu baca doa ini tujuh kali. Yang bisa kita ambil, mengadu saat sakit itu boleh, dan doanya menyebut rasa sakit sekaligus rasa khawatir yang menyertainya. Sunnah ini berjalan seiring dengan berobat kepada tenaga kesehatan. Hafalkan pekan ini, amalkan ketika badan terasa sakit, dan ajarkan kepada satu anggota keluarga di rumah."
+        ],
+        "full": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-kesehatan-kehidupan-sunnah-a.png"
+      },
+      {
+        "name": "Berilah Kami Kebaikan, Ya Allah",
+        "kind": "Doa Pekan Ini",
+        "topic": "Kesehatan & Kehidupan",
+        "theme": "kesehatan-kehidupan",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+          "\"Ya Allah, berilah kami di dunia kebaikan dan di akhirat kebaikan, dan lindungi kami dari azab neraka.\"",
+          "(Sahih Muslim 2688a)",
+          "Rasulullah ﷺ mengajarkan doa ini ketika menjenguk seorang muslim yang badannya sudah sangat lemah. Isinya lengkap: kebaikan di dunia, kebaikan di akhirat, dan perlindungan dari azab neraka. Yang bisa kita ambil, kesehatan dan ketenangan termasuk kebaikan dunia yang boleh kita minta, tanpa melupakan bekal akhirat. Kalimatnya pendek, sehingga mudah dibaca oleh yang sakit maupun yang menjaganya. Jadikan doa ini wirid pribadi, dan pekan ini bacakan untuk satu orang sakit yang kita kenal."
+        ],
+        "full": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-kesehatan-kehidupan/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-kesehatan-kehidupan-sunnah-b.png"
+      },
+      {
+        "name": "Mintalah Petunjuk, Niscaya Allah Beri",
+        "kind": "Khutbah",
+        "topic": "Inspirasi & Kisah Pribadi",
+        "theme": "inspirasi-kisah-pribadi",
+        "day": "24 Desember 2026",
+        "text": [
+          "Dalam hadits qudsi ini, Allah memanggil hamba-hamba-Nya: semua sesat kecuali yang Dia beri petunjuk, maka mintalah petunjuk kepada-Nya. Yang sering terjadi, kita baru meminta setelah semua rencana sendiri habis dicoba. Panggilan ini berlaku bagi setiap hamba, termasuk yang jalannya sedang berbelok atau harus mulai lagi dari awal. Pilih satu urusan yang sedang membingungkan kita, entah pekerjaan, keluarga, atau kebiasaan yang ingin ditinggalkan. Malam ini, sebutkan urusan itu dalam doa dengan kalimat sendiri, lalu kerjakan satu langkah halal yang sudah jelas di depan mata.",
+          "Sahih Muslim 2577a"
+        ],
+        "full": "/api/briefings/2026-12-24-inspirasi-kisah-pribadi/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-inspirasi-kisah-pribadi/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-inspirasi-kisah-pribadi-general-a.png"
+      },
+      {
+        "name": "Sedekah Jangan Diiringi yang Menyakitkan",
+        "kind": "Aksi Sosial",
+        "topic": "Inspirasi & Kisah Pribadi",
+        "theme": "inspirasi-kisah-pribadi",
+        "day": "24 Desember 2026",
+        "text": [
+          "Perkataan yang baik dan maaf lebih bernilai daripada pemberian yang disusul ucapan menyakitkan. Di sekitar kita, bantuan kadang datang bersama sindiran, foto tanpa izin, atau cerita yang disebar ke grup. Padahal penerimanya punya perasaan, keahlian, dan nama yang pantas disebut dengan hormat. Mulailah dari gang sendiri, bersama dua atau tiga tetangga, tanpa menunggu program siapa pun. Pekan ini, antar satu bantuan atau beli satu barang buatan tetangga, ucapkan kalimat yang baik, lalu simpan ceritanya untuk diri sendiri.",
+          "QS. Al-Baqara: 263"
+        ],
+        "full": "/api/briefings/2026-12-24-inspirasi-kisah-pribadi/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-inspirasi-kisah-pribadi/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-inspirasi-kisah-pribadi-general-b.png"
+      },
+      {
+        "name": "Berangkat Pagi, Pulang Bisa Bersedekah",
+        "kind": "Hook Konten",
+        "topic": "Inspirasi & Kisah Pribadi",
+        "theme": "inspirasi-kisah-pribadi",
+        "day": "24 Desember 2026",
+        "text": [
+          "Gambarannya sederhana banget: berangkat pagi, cari kayu bakar, pikul sendiri, lalu hasilnya cukup buat diri dan bisa buat sedekah. Nggak ada jabatan keren di situ, tapi Rasulullah ﷺ menyebutnya lebih baik daripada meminta-minta. Jadi, jangan gengsi sama kerjaan halal yang kita jalani sekarang, meski nggak pernah masuk feed siapa pun. Kalau lagi susah dan perlu dibantu, itu juga nggak bikin kita hina. Hari ini, sisihkan sedikit hasil kerja kita, mulai dari orang yang jadi tanggungan kita.",
+          "Sahih Muslim 1042a"
+        ],
+        "full": "/api/briefings/2026-12-24-inspirasi-kisah-pribadi/flyer?variant=genz-a&lang=id",
+        "small": "/api/briefings/2026-12-24-inspirasi-kisah-pribadi/flyer?variant=genz-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-inspirasi-kisah-pribadi-genz-a.png"
+      },
+      {
+        "name": "Tidak Ada Pemberian Melebihi Sabar",
+        "kind": "Refleksi Gen Z",
+        "topic": "Inspirasi & Kisah Pribadi",
+        "theme": "inspirasi-kisah-pribadi",
+        "day": "24 Desember 2026",
+        "text": [
+          "Capek nunggu hasil yang belum kelihatan itu nyata, dan kamu nggak lebay karena merasakannya. Kabar baiknya, kata Rasulullah ﷺ, siapa yang bersabar akan Allah jadikan sabar. Yang bisa kamu ambil: kamu nggak harus kuat dulu buat mulai, dan sabar bukan berarti memendam sendiri atau menolak ditolong. Bertahan hari ini sudah termasuk pemberian yang luas, walau belum ada yang bisa dipamerkan. Sekarang, kerjakan satu hal kecil yang lama kamu tunda, lalu cerita ke satu orang yang kamu percaya.",
+          "Sahih Muslim 1053a"
+        ],
+        "full": "/api/briefings/2026-12-24-inspirasi-kisah-pribadi/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-inspirasi-kisah-pribadi/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-inspirasi-kisah-pribadi-genz-b.png"
+      },
+      {
+        "name": "Ampuni yang Terang dan Tersembunyi",
+        "kind": "Ajakan Sunnah",
+        "topic": "Inspirasi & Kisah Pribadi",
+        "theme": "inspirasi-kisah-pribadi",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ دِقَّهُ وَجِلَّهُ وَأَوَّلَهُ وَآخِرَهُ وَعَلاَنِيَتَهُ وَسِرَّهُ",
+          "\"Ya Allah, ampunilah seluruh dosaku, yang kecil dan yang besar, yang awal dan yang akhir, yang terang-terangan dan yang tersembunyi.\"",
+          "(Sahih Muslim 483)",
+          "Doa ini meminta ampunan untuk seluruh dosa: kecil dan besar, awal dan akhir, terang-terangan dan tersembunyi. Ada salah yang diketahui orang, dan ada yang hanya kita dan Allah yang tahu. Keduanya dibawa ke tempat yang sama, dalam satu kalimat pendek yang mudah dihafal. Memohon ampun bisa dikerjakan siapa pun, tanpa biaya dan tanpa perlu dilihat orang. Pekan ini, jadikan ia wirid, lalu datangi satu orang yang pernah kita salahi dan mintalah maaf kepadanya."
+        ],
+        "full": "/api/briefings/2026-12-24-inspirasi-kisah-pribadi/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-inspirasi-kisah-pribadi/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-inspirasi-kisah-pribadi-sunnah-a.png"
+      },
+      {
+        "name": "Bila Kami Lupa atau Bersalah",
+        "kind": "Doa Pekan Ini",
+        "topic": "Inspirasi & Kisah Pribadi",
+        "theme": "inspirasi-kisah-pribadi",
+        "day": "24 Desember 2026",
+        "text": [
+          "رَبَّنَا لاَ تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا",
+          "\"Ya Rabb kami, janganlah Engkau hukum kami jika kami lupa atau bersalah.\"",
+          "(Sahih Muslim 125)",
+          "Lupa dan salah dialami setiap orang, dan doa ini mengajak kita mengakuinya di hadapan Allah. Ada yang terlewat karena lupa, ada yang keliru karena tergesa, dan keduanya bisa kita bawa kepada-Nya apa adanya. Yang bisa kita ambil: orang yang memohon keringanan dari Allah pantas meringankan orang lain yang khilaf. Jadikan doa ini wirid di sela kesibukan. Pekan ini, setiap selesai membacanya, maafkan satu kelupaan kecil orang di rumah dan berhentilah mengungkitnya."
+        ],
+        "full": "/api/briefings/2026-12-24-inspirasi-kisah-pribadi/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-inspirasi-kisah-pribadi/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-inspirasi-kisah-pribadi-sunnah-b.png"
+      },
+      {
+        "name": "Beri Kerabat, Jauhi Permusuhan",
+        "kind": "Khutbah",
+        "topic": "Hukum & Keadilan",
+        "theme": "hukum-keadilan",
+        "day": "24 Desember 2026",
+        "text": [
+          "Adil, kebajikan, dan memberi kepada kerabat disebut berurutan dalam ayat ini, lalu permusuhan dilarang. Pesan itu mengena di rumah sendiri, tempat urusan utang atau peninggalan orang tua sering ditunda sampai saudara enggan saling menyapa. Adil memastikan setiap orang mendapat haknya, sedangkan kebajikan membuat kita rela melunak lebih dulu. Urusan yang terus ditunda jarang menjadi lebih ringan. Hari ini, hubungi satu saudara, lalu sepakati tanggal untuk duduk bersama dengan penengah yang dipercaya semua pihak.",
+          "QS. An-Nahl: 90"
+        ],
+        "full": "/api/briefings/2026-12-24-hukum-keadilan/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-hukum-keadilan/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-hukum-keadilan-general-a.png"
+      },
+      {
+        "name": "Bantu Saudaramu, Allah Memenuhi Kebutuhanmu",
+        "kind": "Aksi Sosial",
+        "topic": "Hukum & Keadilan",
+        "theme": "hukum-keadilan",
+        "day": "24 Desember 2026",
+        "text": [
+          "Seorang Muslim adalah saudara bagi Muslim lainnya, dan siapa yang memenuhi kebutuhan saudaranya, Allah akan memenuhi kebutuhannya. Yang bisa kita ambil dari hadits ini, menolong dimulai dari mengetahui apa yang sebenarnya dibutuhkan orang itu. Ada yang memerlukan uang, ada yang memerlukan teman saat berobat, ada pula yang hanya perlu ditemani mengurus surat. Satu pertanyaan yang tulus membuat bantuan kita lebih tepat. Hari ini, temui satu orang yang sedang kesulitan, tanyakan kebutuhannya, lalu penuhi satu hal yang sanggup kita kerjakan.",
+          "Sahih al-Bukhari 6951"
+        ],
+        "full": "/api/briefings/2026-12-24-hukum-keadilan/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-hukum-keadilan/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-hukum-keadilan-general-b.png"
+      },
+      {
+        "name": "Menghina Saudara Itu Perbuatan Jahat",
+        "kind": "Hook Konten",
+        "topic": "Hukum & Keadilan",
+        "theme": "hukum-keadilan",
+        "day": "24 Desember 2026",
+        "text": [
+          "Kehormatan seorang Muslim disebut suci dalam hadits ini, dan menghina saudara Muslim saja sudah cukup membuat seseorang dianggap berbuat jahat. Di unggahan dan kolom komentar, hinaan mudah lewat sebagai candaan, padahal kehormatan seseorang sedang diturunkan di depan orang banyak. Yang bisa kita ambil, mengkritik isi dan merendahkan orangnya adalah dua hal yang berbeda. Sebelum mengirim, baca ulang seolah nama kita sendiri yang tertulis di sana. Malam ini, buka komentar lama kita, lalu hapus satu yang merendahkan orang.",
+          "Riyad as-Salihin 234"
+        ],
+        "full": "/api/briefings/2026-12-24-hukum-keadilan/flyer?variant=genz-a&lang=id",
+        "small": "/api/briefings/2026-12-24-hukum-keadilan/flyer?variant=genz-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-hukum-keadilan-genz-a.png"
+      },
+      {
+        "name": "Tidak Suka, Tetap Berlaku Adil",
+        "kind": "Refleksi Gen Z",
+        "topic": "Hukum & Keadilan",
+        "theme": "hukum-keadilan",
+        "day": "24 Desember 2026",
+        "text": [
+          "Ada orang yang bikin kamu kesal hanya dengan melihat namanya muncul di layar, dan itu manusiawi. Yang bisa kita ambil dari ayat ini: jangan sampai rasa tidak suka, kepada siapa pun, mendorongmu berlaku tidak adil. Ujiannya sering kecil, misalnya saat dia benar tapi kamu enggan mengakuinya, atau saat ada kabar buruk tentangnya dan kamu ingin langsung percaya. Adil itu lebih dekat kepada takwa, juga ketika tidak ada yang melihatnya. Hari ini, akui satu hal baik dari teman yang sering bikin kamu kesal.",
+          "QS. Al-Maaida: 8"
+        ],
+        "full": "/api/briefings/2026-12-24-hukum-keadilan/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-hukum-keadilan/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-hukum-keadilan-genz-b.png"
+      },
+      {
+        "name": "Bantulah Aku Berzikir dan Bersyukur",
+        "kind": "Ajakan Sunnah",
+        "topic": "Hukum & Keadilan",
+        "theme": "hukum-keadilan",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ",
+          "\"Ya Allah, bantulah aku untuk berzikir kepada-Mu, bersyukur kepada-Mu, dan beribadah kepada-Mu dengan baik.\"",
+          "(Riyad as-Salihin 384)",
+          "Doa ini meminta pertolongan untuk tiga hal: mengingat Allah, bersyukur kepada-Nya, dan beribadah dengan baik. Dengan memohonnya, kita mengaku bahwa hati kita mudah lupa dan ibadah pun mudah menjadi sekadar gerakan. Semoga hati yang sering mengingat Allah juga lebih mudah ingat pada janji yang belum ditepati dan titipan yang belum dikembalikan. Hafalkan doa ini dengan satu anggota keluarga, jadikan wirid bersama, lalu sebutkan satu nikmat hari ini yang hampir terlewat kita syukuri."
+        ],
+        "full": "/api/briefings/2026-12-24-hukum-keadilan/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-hukum-keadilan/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-hukum-keadilan-sunnah-a.png"
+      },
+      {
+        "name": "Lindungi Aku dari Perbuatanku Sendiri",
+        "kind": "Doa Pekan Ini",
+        "topic": "Hukum & Keadilan",
+        "theme": "hukum-keadilan",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا عَمِلْتُ وَمِنْ شَرِّ مَا لَمْ أَعْمَلْ",
+          "\"Ya Allah, sungguh aku berlindung kepada-Mu dari keburukan apa yang telah aku kerjakan dan dari keburukan apa yang belum aku kerjakan.\"",
+          "(Sahih Muslim 2716a)",
+          "Kita terbiasa meminta dilindungi dari kejahatan orang lain. Doa ini mengajak kita menoleh ke arah sebaliknya, yaitu keburukan dari perbuatan kita sendiri, yang sudah terjadi maupun yang belum. Mungkin ada kata yang telanjur melukai, titipan yang belum kembali, atau godaan yang datang ketika tidak seorang pun melihat. Bacalah doa ini pelan-pelan, lalu pilih satu kesalahan kepada orang lain yang masih bisa kita perbaiki, dan temui orangnya dengan jujur dan rendah hati."
+        ],
+        "full": "/api/briefings/2026-12-24-hukum-keadilan/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-hukum-keadilan/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-hukum-keadilan-sunnah-b.png"
+      },
+      {
+        "name": "Sesudah Sempit, Allah Beri Kelapangan",
+        "kind": "Khutbah",
+        "topic": "Ekonomi & Bisnis",
+        "theme": "ekonomi-bisnis",
+        "day": "24 Desember 2026",
+        "text": [
+          "Nafkah ditakar menurut kemampuan, dan orang yang sedang sempit pun tetap disebut sebagai pemberi nafkah. Maka sepiring lauk sederhana dari uang yang ada hari ini sudah bernilai, tanpa perlu dibandingkan dengan meja makan orang lain. Rasa bersalah karena belum bisa memberi lebih boleh kita letakkan, sebab Allah tidak membebani kita melebihi apa yang Ia berikan. Malam ini, duduklah bersama keluarga, hitung uang yang ada dengan jujur, lalu susun belanja yang sanggup ditanggung bersama sambil menanti kelapangan yang Allah janjikan.",
+          "QS. At-Talaaq: 7"
+        ],
+        "full": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-ekonomi-bisnis-general-a.png"
+      },
+      {
+        "name": "Infakkan Harta di Jalan Allah",
+        "kind": "Aksi Sosial",
+        "topic": "Ekonomi & Bisnis",
+        "theme": "ekonomi-bisnis",
+        "day": "24 Desember 2026",
+        "text": [
+          "Ayat ini memerintahkan kita membelanjakan harta di jalan Allah, lalu menyambungnya dengan pesan: berbuat baiklah. Yang bisa kita ambil, langkah pertamanya boleh sedekat pagar rumah: tetangga yang berasnya menipis, atau penjual kecil yang dagangannya sedang sepi. Kita tidak menunggu kaya untuk mulai, dan tidak perlu mengumumkannya ketika sudah memberi, karena Allah menyukai orang-orang yang berbuat baik. Hari ini, pilih satu tetangga terdekat, tanyakan kebutuhannya dengan santun, lalu penuhi sebagian menurut kemampuan kita, sendiri atau bersama dua tiga warga lain.",
+          "QS. Al-Baqara: 195"
+        ],
+        "full": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-ekonomi-bisnis-general-b.png"
+      },
+      {
+        "name": "Makan, Minum, Sedekah, Tanpa Sombong",
+        "kind": "Hook Konten",
+        "topic": "Ekonomi & Bisnis",
+        "theme": "ekonomi-bisnis",
+        "day": "24 Desember 2026",
+        "text": [
+          "Siapa bilang hidup baik berarti tidak boleh jajan enak? Di hadits ini, makan, minum, dan berpakaian disebut lebih dulu, lalu sedekah ikut di barisan yang sama. Yang perlu direm cuma dua, yaitu berlebihan dan sombong. Jadi kopi favorit boleh tetap ada, asal tidak dipesan sampai terbuang, dan baju bagus boleh dipakai, asal tidak untuk merasa lebih tinggi daripada orang lain. Hari ini, habiskan apa yang kita pesan, lalu traktir satu orang tanpa perlu mengunggahnya ke mana-mana.",
+          "Bulugh al-Maram 1651"
+        ],
+        "full": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=genz-a&lang=id",
+        "small": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=genz-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-ekonomi-bisnis-genz-a.png"
+      },
+      {
+        "name": "Dimakan, Dipakai, atau Diteruskan?",
+        "kind": "Refleksi Gen Z",
+        "topic": "Ekonomi & Bisnis",
+        "theme": "ekonomi-bisnis",
+        "day": "24 Desember 2026",
+        "text": [
+          "Coba lihat barang yang paling kamu banggakan hari ini. Makanan akan habis, baju akan usang, dan gadget akan kalah oleh model berikutnya. Dari semua yang kita sebut \"hartaku\", yang benar-benar kita teruskan sebagai bekal akhirat adalah yang sempat kita sedekahkan. Ini bukan ajakan berhenti menikmati hidup, cuma ajakan supaya ada yang kamu kirim lebih dulu. Malam ini, pilih satu barang yang masih layak pakai atau sedikit uang jajanmu, lalu teruskan ke orang yang membutuhkannya.",
+          "Sahih Muslim 2958a"
+        ],
+        "full": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-ekonomi-bisnis-genz-b.png"
+      },
+      {
+        "name": "Setiap Tasbih Adalah Sedekah",
+        "kind": "Ajakan Sunnah",
+        "topic": "Ekonomi & Bisnis",
+        "theme": "ekonomi-bisnis",
+        "day": "24 Desember 2026",
+        "text": [
+          "كُلُّ تَسْبِيحَةٍ صَدَقَةٌ وَكُلُّ تَحْمِيدَةٍ صَدَقَةٌ وَكُلُّ تَهْلِيلَةٍ صَدَقَةٌ وَكُلُّ تَكْبِيرَةٍ صَدَقَةٌ",
+          "\"Setiap tasbih adalah sedekah, setiap tahmid adalah sedekah, setiap tahlil adalah sedekah, setiap takbir adalah sedekah.\"",
+          "(Sahih Muslim 720)",
+          "Ada sedekah yang tidak mengurangi isi dompet sedikit pun, dan kita bisa mengucapkannya di sela pekerjaan. Hadits yang sama menyebut dua rakaat Dhuha mencukupi sedekah bagi setiap persendian kita pada pagi itu. Sunnah ini terbuka untuk yang lapang dan untuk yang sedang sempit, dan bagi yang mampu ia berjalan beriringan dengan sedekah harta. Besok pagi, sisihkan beberapa menit di rumah, di toko, atau di kantor, kerjakan dua rakaat Dhuha, lalu basahi lisan dengan tasbih sambil kembali bekerja."
+        ],
+        "full": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-ekonomi-bisnis-sunnah-a.png"
+      },
+      {
+        "name": "Saat Kaya, Saat Miskin, Berlindunglah",
+        "kind": "Doa Pekan Ini",
+        "topic": "Ekonomi & Bisnis",
+        "theme": "ekonomi-bisnis",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ فِتْنَةِ النَّارِ وَعَذَابِ النَّارِ، وَفِتْنَةِ الْقَبْرِ وَعَذَابِ الْقَبْرِ، وَشَرِّ فِتْنَةِ الْغِنَى، وَشَرِّ فِتْنَةِ الْفَقْرِ",
+          "\"Ya Allah, aku berlindung kepada-Mu dari fitnah neraka dan azab neraka, dari fitnah kubur dan azab kubur, dari buruknya ujian kekayaan, dan dari buruknya ujian kemiskinan.\"",
+          "(Sahih al-Bukhari 6377)",
+          "Nabi ﷺ biasa berdoa dengan kalimat ini, dan di dalamnya kekayaan serta kemiskinan sama-sama disebut sebagai ujian. Yang lapang bisa tergoda lupa diri, dan yang sempit bisa tergoda putus asa. Karena itu kita memohon perlindungan untuk dua keadaan sekaligus, sebab tidak seorang pun tahu di mana ia berada esok hari. Hafalkan doa ini, jadikan wirid, lalu doakan juga satu orang yang sedang kesulitan dengan menyebut namanya, dan tanyakan kabarnya hari ini juga."
+        ],
+        "full": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-ekonomi-bisnis/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-ekonomi-bisnis-sunnah-b.png"
+      },
+      {
+        "name": "Kebaikan Menghapus Perbuatan yang Buruk",
+        "kind": "Khutbah",
+        "topic": "Aqidah & Ibadah",
+        "theme": "aqidah-ibadah",
+        "day": "24 Desember 2026",
+        "text": [
+          "Ada hari ketika kita salah bicara, lalu menyimpan rasa bersalah itu sampai malam tanpa berbuat apa-apa. Ayat ini menyebut shalat lebih dulu, lalu memberi kabar bahwa perbuatan baik menghapuskan yang buruk. Yang bisa kita ambil: sesudah terpeleset, jangan berlama-lama di tempat jatuhnya. Kalau yang tersakiti adalah orang lain, kebaikan itu dimulai dengan minta maaf dan mengembalikan haknya. Malam ini, pilih satu kesalahan hari ini, lalu susul dengan shalat yang tenang dan satu kebaikan nyata.",
+          "QS. Hud: 114"
+        ],
+        "full": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=general-a&lang=id",
+        "small": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=general-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-aqidah-ibadah-general-a.png"
+      },
+      {
+        "name": "Makmurkan Masjid, Tetap Dirikan Shalat",
+        "kind": "Aksi Sosial",
+        "topic": "Aqidah & Ibadah",
+        "theme": "aqidah-ibadah",
+        "day": "24 Desember 2026",
+        "text": [
+          "Masjid menjadi makmur oleh manusia: oleh imannya, shalatnya, zakatnya, dan hatinya yang hanya takut kepada Allah. Dari ayat ini kita bisa bercermin, lalu berharap termasuk orang yang mendapat petunjuk. Yang bisa kita ambil: merawat masjid bisa dimulai siapa saja, tanpa menunggu jabatan atau dana besar. Satu shalat yang dijaga, satu lantai yang disapu, dan satu orang baru yang disapa sudah menjadi awal yang baik. Pekan ini, datanglah ke masjid terdekat sesanggupnya dan ajak satu tetangga berjalan bersama.",
+          "QS. At-Tawba: 18"
+        ],
+        "full": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=general-b&lang=id",
+        "small": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=general-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-aqidah-ibadah-general-b.png"
+      },
+      {
+        "name": "Perlindungan dari Setan Sampai Sore",
+        "kind": "Hook Konten",
+        "topic": "Aqidah & Ibadah",
+        "theme": "aqidah-ibadah",
+        "day": "24 Desember 2026",
+        "text": [
+          "Berapa kali jempol kita menggeser layar dalam sehari? Hadits ini menawarkan hitungan lain: satu kalimat tauhid, seratus kali dalam sehari. Di antara ganjarannya adalah perlindungan dari setan hari itu sampai sore. Nggak perlu alat khusus, cukup lidah yang mau bergerak dan hati yang ikut hadir, di angkot, di antrean, atau di sela tugas. Hari ini, ganti satu sesi scroll dengan mengulang kalimat itu pelan-pelan, mulai dari yang kita sanggupi, lalu tambah sedikit demi sedikit sampai genap seratus dalam sehari.",
+          "Sahih Muslim 2691"
+        ],
+        "full": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=genz-a&lang=id",
+        "small": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=genz-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-aqidah-ibadah-genz-a.png"
+      },
+      {
+        "name": "Bacalah yang Mudah dari Al-Qur'an",
+        "kind": "Refleksi Gen Z",
+        "topic": "Aqidah & Ibadah",
+        "theme": "aqidah-ibadah",
+        "day": "24 Desember 2026",
+        "text": [
+          "Kadang kamu berhenti ibadah bukan karena malas, tapi karena targetnya kebesaran. Ayat ini menyebut Allah mengetahui bahwa kita tidak dapat menentukan batas-batas waktu malam itu, maka Dia memberi keringanan: bacalah apa yang mudah dari Al-Qur'an. Yang bisa kita ambil: Dia tahu tenagamu hari ini, jadi kamu nggak perlu pura-pura kuat di hadapan-Nya. Mulailah dari sedikit yang sanggup kamu jaga, lalu biarkan ia tumbuh pelan-pelan. Malam ini, buka mushaf atau ponselmu, baca tiga ayat dengan tenang, lalu istirahat.",
+          "QS. Al-Muzzammil: 20"
+        ],
+        "full": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=genz-b&lang=id",
+        "small": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=genz-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-aqidah-ibadah-genz-b.png"
+      },
+      {
+        "name": "Berserah, Beriman, Bertawakal, dan Kembali",
+        "kind": "Ajakan Sunnah",
+        "topic": "Aqidah & Ibadah",
+        "theme": "aqidah-ibadah",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ لَكَ أَسْلَمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَإِلَيْكَ أَنَبْتُ",
+          "\"Ya Allah, kepada-Mu aku berserah diri, kepada-Mu aku beriman, kepada-Mu aku bertawakal, kepada-Mu aku kembali.\"",
+          "(HR. Muslim 769a)",
+          "Rasulullah ﷺ membaca rangkaian doa yang memuat kalimat ini ketika bangun untuk shalat di tengah malam. Empat pengakuannya pendek, tetapi menata ulang hidup kita: siapa yang kita percaya, siapa yang kita andalkan, dan ke mana kita pulang. Shalat malam dianjurkan, dan setiap orang memulainya sesuai tenaga yang Allah beri. Yang sedang sakit, menyusui, atau bekerja malam tetap bisa memanjatkannya dengan hati yang hadir. Pilih satu malam pekan ini, bangun sebentar di malam hari untuk shalat, lalu bacalah perlahan.",
+          "Sahih Muslim 769a"
+        ],
+        "full": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=sunnah-a&lang=id",
+        "small": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=sunnah-a&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-aqidah-ibadah-sunnah-a.png"
+      },
+      {
+        "name": "Sucikanlah Jiwaku, Engkaulah Pelindungnya",
+        "kind": "Doa Pekan Ini",
+        "topic": "Aqidah & Ibadah",
+        "theme": "aqidah-ibadah",
+        "day": "24 Desember 2026",
+        "text": [
+          "اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا أَنْتَ وَلِيُّهَا وَمَوْلاَهَا",
+          "\"Ya Allah, berikanlah kepada jiwaku ketakwaannya dan sucikanlah ia; Engkau sebaik-baik yang menyucikannya, Engkaulah Pelindung dan Pemiliknya.\"",
+          "(HR. Muslim 2722)",
+          "Sering kali kita sibuk merapikan yang terlihat, sementara jiwa kita biarkan menunggu. Doa ini meminta ketakwaan dan kesucian jiwa, lalu mengakui bahwa Allah sebaik-baik yang menyucikannya. Yang bisa kita ambil: memperbaiki diri tidak kita kerjakan sendirian, karena jiwa ini punya Pelindung. Ketika hati gelisah atau kebiasaan lama kembali menarik, mintalah kepada Pemiliknya dengan bahasa yang jujur. Hafalkan doa ini dan jadikan wirid, lalu iringi dengan meninggalkan satu kebiasaan yang mengotori hati.",
+          "Sahih Muslim 2722"
+        ],
+        "full": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=sunnah-b&lang=id",
+        "small": "/api/briefings/2026-12-24-aqidah-ibadah/flyer?variant=sunnah-b&lang=id&size=small",
+        "file": "dakwah-lens-flyer-2026-12-24-aqidah-ibadah-sunnah-b.png"
+      }
+    ]
+  }
+}

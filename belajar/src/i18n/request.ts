@@ -13,9 +13,18 @@ export default getRequestConfig(async ({ requestLocale }) => {
   // messages/{locale}.json. Shallow merge: a waris namespace never reuses a module namespace name.
   const base = (await import(`../../messages/${locale}.json`)).default;
   const waris = (await import(`../../messages/waris/${locale}.json`)).default;
+  // The front page's frame speaks with the main site's words (src/sky/messages, copied by scripts/sky-sync.mjs):
+  // "Sky", and a few more keys in "App" and "Footer".
+  const sky = (await import(`../sky/messages/${locale}.json`)).default;
 
   return {
     locale,
-    messages: { ...base, ...waris },
+    messages: {
+      ...base,
+      ...waris,
+      Sky: sky.Sky,
+      App: { ...sky.App, ...base.App },
+      Footer: { ...sky.Footer, ...base.Footer },
+    },
   };
 });

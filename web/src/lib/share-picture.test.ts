@@ -34,13 +34,14 @@ describe("every page a link can lead to", () => {
   const app = "src/app/[locale]/";
   const pages = readdirSync(app, { recursive: true, encoding: "utf8" })
     .filter((path) => path.endsWith("page.tsx"))
-    .map((path) => ({ path, text: readFileSync(app + path, "utf8") }));
+    // Without the route group: moving a page from one look to the other changes nothing here.
+    .map((path) => ({ path: path.replace(/^\([a-z]+\)\//, ""), text: readFileSync(app + path, "utf8") }));
 
   it("brings a picture when it says anything to other sites", () => {
     const own = pages.filter(({ text }) => /openGraph:/.test(text));
     expect(own.length).toBeGreaterThan(15);
     expect(own.filter(({ text }) => !/openGraph: shared\(|images: \[/.test(text)).map(({ path }) => path)).toEqual([]);
-    expect(readFileSync(`${app}layout.tsx`, "utf8")).toContain("openGraph: shared(");
+    expect(readFileSync("src/lib/site-metadata.ts", "utf8")).toContain("openGraph: shared(");
   });
 
   it("describes itself in its own words", () => {

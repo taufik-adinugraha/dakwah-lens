@@ -1,0 +1,1115 @@
+/* The basis of every sky page: letters, the four lights, what can be clicked, the header.
+   Rules of the look: only the Earth (and our emblem) is round. The light follows the clock of the reader's device
+   (pagi, siang, sore, malam) and is never named on the screen. Two inks: night blue or white. Everything is glossy:
+   glass, metal, water. Yellow = something to click, never anything else.
+   The fonts (--f-judul, --f-teks, --f-arab) come from ../fonts.ts through the layout. */
+@view-transition {
+  navigation: auto;
+}
+:root {
+  --m: 20px;
+  --huruf: var(--f-teks), system-ui, sans-serif;
+  --judul: var(--f-angka), var(--f-judul), var(--f-judul-luas), Optima, Candara, "Gill Sans", var(--f-teks), serif;
+  --wt: 370;
+  --wk: 560;
+  --wj: 400;
+  --sj: 0.004em;
+  --ar: var(--f-arab), "Amiri Quran", "Traditional Arabic", serif;
+  --atas: 64px;
+  --bawah: 0px;
+  --isi: 40rem;
+  color-scheme: light;
+}
+/* the ink and the water of each light; the colours of the sky itself are in lapang.css */
+:root,
+[data-cahaya="siang"] {
+  --tinta: #01070f;
+  --lawan: #fff;
+  --air1: rgb(165, 210, 239);
+  --air2: rgb(39, 103, 168);
+  --air3: rgb(10, 57, 108);
+  --tali: var(--tinta);
+}
+[data-cahaya="pagi"] {
+  --tinta: #01070f;
+  --lawan: #fff;
+  --air1: rgb(223, 192, 154);
+  --air2: rgb(67, 108, 153);
+  --air3: rgb(27, 63, 104);
+}
+[data-cahaya="sore"] {
+  --tinta: #fff;
+  --lawan: #01070f;
+  --air1: rgb(127, 74, 99);
+  --air2: rgb(60, 47, 91);
+  --air3: rgb(28, 29, 67);
+}
+[data-cahaya="malam"] {
+  --tinta: #fff;
+  --lawan: #01070f;
+  --air1: rgb(58, 103, 168);
+  --air2: rgb(16, 46, 95);
+  --air3: rgb(6, 24, 55);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  color: var(--tinta);
+  background: var(--l-atas);
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  scroll-padding: 84px 0 110px;
+}
+html::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -3;
+  background: var(--diam);
+}
+body {
+  font: var(--wt) 16.5px/1.65 var(--huruf);
+  letter-spacing: 0.002em;
+  font-synthesis: none;
+  overflow-x: clip;
+  min-height: 100vh;
+  min-height: 100svh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+#langit {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0;
+}
+.siap #langit {
+  opacity: 1;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.2px;
+}
+a:hover {
+  text-decoration-thickness: 2.6px;
+}
+a:active {
+  opacity: 0.68;
+}
+ul,
+ol {
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 0;
+}
+button {
+  cursor: pointer;
+}
+::selection {
+  background: #ffdf8a;
+  color: #01070f;
+}
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2.5px solid currentColor;
+  outline-offset: 5px;
+}
+h1:focus-visible,
+h2:focus-visible,
+main:focus-visible {
+  outline: none;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.u {
+  white-space: nowrap;
+}
+.lompat {
+  position: fixed;
+  left: var(--m);
+  top: -80px;
+  z-index: 20;
+  padding: 12px 0;
+}
+.lompat:focus {
+  top: 8px;
+  padding: 12px 18px;
+  border-radius: 12px;
+  color: #fff;
+  background: #06286f;
+}
+
+/* ---------- letters ---------- */
+.raksasa,
+.besar,
+.sedang,
+.semboyan {
+  font-family: var(--judul);
+  font-weight: var(--wj);
+  letter-spacing: var(--sj);
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.raksasa {
+  font-size: clamp(32px, 3.9vw, 55px);
+  line-height: 1.2;
+} /* the title of a page */
+.besar {
+  font-size: clamp(26px, 2.8vw, 40px);
+} /* the title of a part */
+.sedang {
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.35;
+} /* small title, item of a list */
+.kecil {
+  font-size: 15px;
+  line-height: 1.6;
+}
+.tebal {
+  font-weight: var(--wk);
+}
+.ar {
+  font-family: var(--ar);
+  direction: rtl;
+  text-align: right;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 2.15;
+  letter-spacing: 0;
+}
+.ar.agung {
+  font-size: clamp(40px, 11.5vw, 84px);
+  line-height: 2;
+}
+/* ---------- arrangement ---------- */
+main {
+  display: block;
+  position: relative;
+}
+.tepi {
+  padding-left: var(--m);
+  padding-right: var(--m);
+} /* as wide as the page, with its margin */
+.kolom {
+  max-width: calc(var(--isi) + var(--m) * 2);
+  padding-left: var(--m);
+  padding-right: var(--m);
+  margin-inline: auto;
+} /* the reading column */
+.kepala {
+  padding-top: calc(var(--atas) + 5vh);
+  padding-bottom: 5vh;
+}
+/* the start of a page: back, title, one sentence */
+.kepala .pengantar {
+  margin-top: 18px;
+  max-width: 34em;
+  text-wrap: pretty;
+}
+.baca {
+  font-size: 17px;
+  line-height: 1.75;
+}
+.baca > * + * {
+  margin-top: 1.05em;
+}
+.baca h2,
+.baca h3 {
+  margin-top: 2.1em;
+}
+.jeda {
+  height: 16vh;
+}
+/* ---------- what can be clicked ----------
+   Yellow = click, never for anything else. One main button on a screen, two at most. Other links: glass with a golden rim, or bold with a thick underline and an arrow. */
+.tombol {
+  --ka: #ffdc68;
+  --kb: #ffc21d;
+  --kc: #f6aa00;
+  --kd: #ffcb40;
+  --tepi-atas: rgba(255, 255, 255, 0.95);
+  --tepi-bawah: rgba(150, 84, 0, 0.38);
+  --pantul: rgba(255, 255, 255, 0.66);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 0 26px 1px;
+  border-radius: 12px;
+  color: #01070f;
+  font-size: 16.5px;
+  line-height: 1.2;
+  font-weight: var(--wk);
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  isolation: isolate;
+  transform: translateZ(0);
+  background:
+    radial-gradient(
+      84% 74% at var(--sx, 32%) var(--sy, -16%),
+      var(--pantul),
+      rgba(255, 255, 255, 0.2) 52%,
+      rgba(255, 255, 255, 0) 72%
+    ),
+    linear-gradient(180deg, var(--ka), var(--kb) 40%, var(--kc) 78%, var(--kd));
+  box-shadow:
+    inset 0 1.2px 0.5px var(--tepi-atas),
+    inset 0 -1.2px 0.5px var(--tepi-bawah),
+    inset 0 -9px 14px -9px rgba(255, 236, 170, 0.75),
+    0 12px 16px -13px rgba(1, 16, 40, 0.55);
+  transition:
+    transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 0.16s,
+    box-shadow 0.16s;
+}
+/* a narrow screen, or large letters: a long button takes a second line instead of leaving the screen */
+@media (max-width: 355px) {
+  .tombol {
+    flex-shrink: 0;
+    max-width: 100%;
+    padding-block: 8px 9px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+@supports (corner-shape: squircle) {
+  .tombol {
+    border-radius: 20px;
+    corner-shape: squircle;
+  }
+}
+.tombol:hover,
+.tombol:focus-visible {
+  transform: translateY(-2px);
+  filter: brightness(1.05) saturate(1.06);
+  box-shadow:
+    inset 0 1.2px 0.5px #fff,
+    inset 0 -1.2px 0.5px var(--tepi-bawah),
+    inset 0 -12px 18px -8px rgba(255, 244, 196, 0.95),
+    0 18px 20px -14px rgba(1, 16, 40, 0.6);
+  text-decoration: underline 2.4px;
+  text-underline-offset: 0.22em;
+}
+.tombol:active {
+  transform: translateY(2px);
+  filter: brightness(0.95);
+  opacity: 1;
+  --pantul: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 2px 5px rgba(120, 64, 0, 0.45),
+    inset 0 -1px 0.5px rgba(255, 255, 255, 0.4),
+    0 2px 4px -2px rgba(1, 16, 40, 0.5);
+  transition-duration: 0.05s;
+}
+.tombol.kecil {
+  min-height: 46px;
+  padding: 0 20px 1px;
+  font-size: 16px;
+  border-radius: 10px;
+}
+.tombol.putih {
+  --ka: #fff;
+  --kb: #f3f9fe;
+  --kc: #dcebf7;
+  --kd: #f7fbff;
+  --tepi-bawah: rgba(24, 78, 132, 0.34);
+  --pantul: rgba(255, 255, 255, 1);
+  color: #01070f;
+}
+.tombol:focus-visible {
+  outline: 3px solid var(--cincin, var(--tinta));
+  outline-offset: 4px;
+}
+.tombol[disabled],
+.tombol[aria-disabled="true"] {
+  filter: saturate(0.25) brightness(1.06);
+  cursor: default;
+}
+.panah::after,
+.taut::after,
+.daftar .j::after,
+.lanjut span::after {
+  content: "";
+  display: inline-block;
+  width: 0.92em;
+  height: 0.62em;
+  margin-left: 0.36em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 31'%3E%3Cpath fill='none' stroke='%23000' stroke-width='5.4' d='M1 15.5h41M28 2l14 13.5L28 29'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 31'%3E%3Cpath fill='none' stroke='%23000' stroke-width='5.4' d='M1 15.5h41M28 2l14 13.5L28 29'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* the second choice: a button of glass with a golden rim (owner 2027-01-01: a dot of light with a name did not look like
+   something to press). Its name takes the colour of the text around it; a link has an arrow after it, down for a place on
+   the same page. On paper --rim and --kaca are darker (reading/baca.css). */
+.taut {
+  --rim: #ffc53d;
+  --kaca: rgb(255 255 255/0.2);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 48px;
+  padding: 5px 20px 6px;
+  border-radius: 12px;
+  color: inherit;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--kaca), rgb(255 255 255/0.42) 60%),
+    var(--kaca) 46%,
+    color-mix(in srgb, var(--kaca), transparent 55%)
+  );
+  box-shadow:
+    inset 0 0 0 1.7px var(--rim),
+    inset 0 3px 1px -1px rgb(255 255 255/0.6),
+    0 12px 16px -13px rgb(1 16 40/0.6);
+  font-size: 16.5px;
+  line-height: 1.25;
+  font-weight: var(--wk);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 0.16s;
+}
+@supports (corner-shape: squircle) {
+  .taut {
+    border-radius: 20px;
+    corner-shape: squircle;
+  }
+}
+.taut:is(:hover, :focus-visible) {
+  transform: translateY(-2px);
+  background-color: color-mix(in srgb, var(--rim) 24%, transparent);
+  text-decoration: none;
+}
+.taut:active {
+  transform: translateY(1px);
+}
+.taut[disabled] {
+  opacity: 0.55;
+  cursor: default;
+}
+.taut:not(a)::after {
+  content: none;
+}
+.taut::after {
+  flex: none;
+  margin-left: 0.1em;
+}
+.taut[href^="#"]::after {
+  rotate: 90deg;
+}
+a:hover .panah::after,
+a.panah:hover::after,
+.taut:hover::after,
+.taut:focus-visible::after,
+.daftar a:hover .j::after,
+.daftar a:focus-visible .j::after,
+.lanjut:hover span::after {
+  transform: translateX(0.3em);
+}
+.deret {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 26px;
+  margin-top: 24px;
+}
+/* small controls: size of the letters, copy, filters. <div class="kendali"><button aria-pressed="true">. The chosen one = a piece of white glass */
+.kendali {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+.kendali > :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  min-width: 46px;
+  padding: 0 14px;
+  font-size: 16px;
+  line-height: 1.1;
+  font-weight: var(--wt);
+  border-radius: 10px;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.4em;
+  cursor: pointer;
+}
+.kendali > :is(button, a):hover,
+.kendali > :is(button, a):focus-visible {
+  text-decoration-thickness: 2.4px;
+}
+.kendali > :is(button, a):active {
+  transform: translateY(1px);
+}
+.kendali > :is([aria-pressed="true"], [aria-selected="true"], [aria-current]) {
+  color: #01070f;
+  font-weight: var(--wk);
+  text-decoration: none;
+  background:
+    radial-gradient(90% 80% at var(--sx, 32%) -14%, #fff, rgba(255, 255, 255, 0) 72%),
+    linear-gradient(#fff, #edf5fc 45%, #d6e7f5 82%, #f4faff);
+  box-shadow:
+    inset 0 1px 0.5px #fff,
+    inset 0 -1px 0.5px rgba(24, 78, 132, 0.34),
+    0 8px 12px -10px rgba(1, 16, 40, 0.6);
+}
+/* a list: <a><span class="sedang j">Title</span><small>note</small></a> */
+.daftar a:not(.tombol) {
+  padding-right: 42px;
+}
+.daftar .j::after {
+  margin-right: -1.3em;
+}
+.daftar a {
+  display: block;
+  padding: 13px 0;
+  min-height: 46px;
+  text-decoration: none;
+}
+.daftar .j {
+  text-decoration: underline 2.4px;
+  text-underline-offset: 0.2em;
+}
+.daftar a:hover .j,
+.daftar a:focus-visible .j {
+  text-decoration-thickness: 4.6px;
+}
+.daftar small {
+  display: block;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: var(--wt);
+  letter-spacing: 0;
+  margin-top: 5px;
+}
+.kembali {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-bottom: 10px;
+  font-weight: var(--wk);
+  text-decoration: underline 2.4px;
+  text-underline-offset: 0.26em;
+}
+.kembali::before {
+  content: "";
+  width: 0.92em;
+  height: 0.62em;
+  margin-right: 0.4em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 31'%3E%3Cpath fill='none' stroke='%23000' stroke-width='5.4' d='M45 15.5H4M18 2L4 15.5 18 29'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 31'%3E%3Cpath fill='none' stroke='%23000' stroke-width='5.4' d='M45 15.5H4M18 2L4 15.5 18 29'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+  transition: transform 0.2s;
+}
+.kembali:hover::before {
+  transform: translateX(-0.25em);
+}
+.lanjut {
+  display: block;
+  text-decoration: none;
+  padding-top: 12vh;
+  padding-bottom: 4vh;
+}
+.lanjut small {
+  display: block;
+  font-size: 15.81px;
+  font-weight: var(--wt);
+  margin-bottom: 10px;
+}
+.lanjut span {
+  text-decoration: underline 0.07em;
+  text-underline-offset: 0.13em;
+}
+.lanjut:hover span,
+.lanjut:focus-visible span {
+  text-decoration-thickness: 0.11em;
+}
+/* the white glass board to write on: <span class="papan"><input><button class="tombol">Cari</button></span> */
+.papan {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 72px;
+  padding: 7px 7px 7px 22px;
+  border-radius: 16px;
+  color: #01070f;
+  background:
+    radial-gradient(70% 90% at var(--sx, 24%) -20%, #fff, rgba(255, 255, 255, 0) 74%),
+    linear-gradient(
+      rgba(255, 255, 255, 0.97),
+      rgba(238, 247, 253, 0.95) 50%,
+      rgba(214, 232, 246, 0.95) 86%,
+      rgba(248, 252, 255, 0.97)
+    );
+  box-shadow:
+    inset 0 1.4px 0.5px #fff,
+    inset 0 -1.4px 0.5px rgba(24, 78, 132, 0.32),
+    0 22px 26px -22px rgba(1, 16, 40, 0.6);
+}
+.papan input {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  font-size: 17.67px;
+  font-weight: var(--wt);
+  letter-spacing: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  caret-color: #c77f00;
+  text-overflow: ellipsis;
+}
+.papan input::placeholder {
+  color: #2b3f55;
+  opacity: 1;
+  font-weight: var(--wt);
+}
+.papan input::-webkit-search-cancel-button {
+  display: none;
+}
+/* empties a search field with one tap; engine/ketik.js puts it there. The pages place their own search button with
+   "form button", so this one says everything about itself with more weight */
+.mengetik input::-webkit-search-cancel-button {
+  display: none;
+}
+.mengetik .kosongkan {
+  position: absolute !important;
+  z-index: 2;
+  left: calc(var(--kx) + var(--kw) - var(--kr, 0px) - 46px) !important;
+  right: auto !important;
+  top: calc(var(--ky) + (var(--kh) - 46px) / 2) !important;
+  width: 46px !important;
+  height: 46px !important;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+.mengetik .kosongkan[hidden] {
+  display: none;
+}
+.mengetik .kosongkan svg {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  filter: none;
+}
+.mengetik .kosongkan circle {
+  fill: currentColor;
+  fill-opacity: 0.2;
+  stroke: none;
+}
+.papan input:focus {
+  outline: none;
+}
+.papan:focus-within {
+  outline: 3px solid var(--tinta);
+  outline-offset: 4px;
+}
+@supports (corner-shape: squircle) {
+  .papan {
+    border-radius: 26px;
+    corner-shape: squircle;
+  }
+  .kendali > :is(button, a) {
+    border-radius: 16px;
+    corner-shape: squircle;
+  }
+  .tombol.kecil {
+    border-radius: 16px;
+  }
+}
+
+/* ---------- the header; on a phone its five names stand at the bottom of the screen ---------- */
+.atas {
+  position: relative;
+  z-index: 10;
+  color: var(--tinta-atas, var(--tinta));
+}
+.nama {
+  position: fixed;
+  left: var(--m);
+  top: 10px;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: none;
+  font-weight: var(--wk);
+  font-size: 16.74px;
+  letter-spacing: 0;
+}
+.nama img {
+  width: 44px;
+  height: 44px;
+}
+.alat {
+  position: fixed;
+  right: var(--m);
+  top: 10px;
+  z-index: 11;
+  display: flex;
+  gap: 18px;
+}
+.alat a,
+.bagian a {
+  text-decoration-color: transparent;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 2px;
+}
+.alat a {
+  display: block;
+  line-height: 44px;
+  font-size: 15px;
+  font-weight: var(--wt);
+}
+.alat a:hover,
+.bagian a:hover span,
+.alat a[aria-current] {
+  text-decoration: underline 2px;
+}
+.alat i {
+  display: none;
+  font-style: normal;
+}
+/* the drawings beside those two words: a magnifying glass, and the ring of progress with its lit arc. The colour follows the text */
+.alat a {
+  position: relative;
+  padding-left: 23px;
+}
+.alat a::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 29px;
+  height: 29px;
+  margin-top: -14px;
+  pointer-events: none;
+  background: currentColor;
+  -webkit-mask: var(--ik) center/contain no-repeat;
+  mask: var(--ik) center/contain no-repeat;
+  --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cfilter id='b' x='-40%25' y='-40%25' width='180%25' height='180%25'%3E%3CfeGaussianBlur stdDeviation='1.7'/%3E%3C/filter%3E%3Cg filter='url(%23b)' opacity='.5'%3E%3Cg fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12.6' cy='12.6' r='5.9'/%3E%3Cpath d='M17.1 17.1l4.9 4.9'/%3E%3C/g%3E%3C/g%3E%3Cg fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12.6' cy='12.6' r='5.9'/%3E%3Cpath d='M17.1 17.1l4.9 4.9'/%3E%3C/g%3E%3C/svg%3E");
+}
+.alat .progres::before {
+  --ik: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Ccircle cx='14.5' cy='14.5' r='7.3' fill='none' stroke='%23000' stroke-opacity='.5' stroke-width='1.8'/%3E%3C/svg%3E");
+}
+.alat .progres::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: 29px;
+  height: 29px;
+  margin-top: -14px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 29 29'%3E%3Cfilter id='b' x='-40%25' y='-40%25' width='180%25' height='180%25'%3E%3CfeGaussianBlur stdDeviation='1.7'/%3E%3C/filter%3E%3Cg filter='url(%23b)' opacity='.5'%3E%3Ccircle cx='14.5' cy='14.5' r='7.3' fill='none' stroke='%2393ec72' stroke-width='2.5' stroke-linecap='round' stroke-dasharray='32 99' transform='rotate(-90 14.5 14.5)'/%3E%3C/g%3E%3Ccircle cx='14.5' cy='14.5' r='7.3' fill='none' stroke='%2393ec72' stroke-width='2.5' stroke-linecap='round' stroke-dasharray='32 99' transform='rotate(-90 14.5 14.5)'/%3E%3C/svg%3E")
+    center/contain no-repeat;
+}
+.bagian {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 11;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 calc(var(--m) - 8px) calc(env(safe-area-inset-bottom) + 4px);
+  color: #fff;
+}
+.bagian a {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 52px;
+  height: 56px;
+  padding: 0 6px 15px;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: var(--wk);
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.bagian i {
+  display: none;
+  font-style: normal;
+}
+.bagian a[aria-current] {
+  font-weight: var(--wk);
+}
+.bagian a[aria-current] span {
+  text-decoration: underline 2.6px;
+  text-underline-offset: 0.3em;
+}
+.bumi-kecil {
+  position: absolute;
+  left: 50%;
+  bottom: 33px;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  background: url(/langit/bumi-kecil.webp) center/100% 100%;
+  transform-origin: 50% 50%;
+}
+.bumi-kecil.hidup {
+  background: none;
+}
+[aria-current] .bumi-kecil {
+  view-transition-name: bumi;
+}
+.bersama-bumi [aria-current] .bumi-kecil {
+  view-transition-name: none;
+}
+/* the sky itself behind the header, melting away, without a line */
+.atas::before,
+.atas::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+/* it ends where a jump puts a title (scroll-padding), so the title stands clear of it */
+.atas::before {
+  top: 0;
+  height: 86px;
+  background: linear-gradient(var(--l-atas) 64%, transparent);
+}
+.atas::after {
+  display: none;
+}
+.lewat .atas::before {
+  opacity: 1;
+}
+.turun .atas::before {
+  opacity: 0;
+}
+/* phone: a melting band behind the five names; the small Earth floats on its edge */
+.bagian::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      rgba(255, 255, 255, 0.85) 0,
+      rgba(255, 255, 255, 0.32) 1.5px,
+      rgba(255, 255, 255, 0) 15px
+    ),
+    linear-gradient(var(--air2), var(--air3));
+  transition: transform 0.32s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.turun .bagian::before {
+  transform: translateY(104%);
+}
+/* scrolling down (html.turun, set by situs.js): the words leave, and come back on the way up */
+.nama,
+.alat,
+.bagian span,
+.bumi-kecil {
+  transition:
+    transform 0.32s cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 0.2s;
+}
+.turun .nama,
+.turun .alat {
+  transform: translateY(-72px);
+  opacity: 0;
+}
+.turun .bagian span {
+  transform: translateY(46px);
+  opacity: 0;
+}
+.turun .bumi-kecil {
+  transform: translateY(70px);
+  opacity: 0;
+}
+/* what is out of sight can't be pressed: without this the finger that wants a line at the lower edge opens Video */
+.turun .atas:not(:focus-within) :is(.nama, .alat, .bagian),
+.turun .atas:not(:focus-within) :is(.nama, .alat, .bagian) :is(a, button) {
+  pointer-events: none;
+}
+.atas:focus-within :is(.nama, .alat, .bagian span, .bumi-kecil),
+.atas:focus-within .bagian::before {
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+/* to another page: the Earth flies to its place, the sky changes */
+::view-transition-group(bumi) {
+  animation-duration: 0.72s;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1);
+  z-index: 5;
+}
+::view-transition-old(bumi),
+::view-transition-new(bumi) {
+  height: 100%;
+  width: 100%;
+  animation-duration: 0.5s;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.42s;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --m: max(4.6vw, calc((100vw - 1560px) / 2));
+    --atas: 84px;
+  }
+  html {
+    scroll-padding: 110px 0 60px;
+  }
+  body {
+    font-size: 17px;
+  }
+  .kecil {
+    font-size: 15.5px;
+  }
+  .baca {
+    font-size: 18.5px;
+  }
+  .daftar small {
+    font-size: 15.5px;
+  }
+  .lanjut small {
+    font-size: 16.5px;
+  }
+  .tombol {
+    min-height: 50px;
+    padding-inline: 28px;
+  }
+  .papan {
+    min-height: 64px;
+    padding-left: 26px;
+  }
+  .papan input {
+    font-size: 17.5px;
+  }
+  .ar {
+    font-size: 46px;
+  }
+  .nama {
+    top: 16px;
+    min-height: 52px;
+    font-size: 17px;
+    gap: 12px;
+  }
+  .nama img {
+    width: 44px;
+    height: 44px;
+  }
+  .alat {
+    top: 20px;
+    gap: clamp(14px, 1.7vw, 26px);
+  }
+  .alat a {
+    font-size: 16px;
+  }
+  .alat i,
+  .bagian i {
+    display: inline;
+  }
+  .bagian {
+    left: calc(var(--m) + clamp(196px, 16.5vw, 236px));
+    right: calc(var(--m) + clamp(212px, 17vw, 256px));
+    top: 20px;
+    bottom: auto;
+    padding: 0;
+    justify-content: center;
+    gap: clamp(12px, 1.75vw, 30px);
+    color: var(--tinta-atas, var(--tinta));
+  }
+  .bagian::before {
+    display: none;
+  }
+  .bagian a {
+    height: 44px;
+    min-width: 0;
+    padding: 0;
+    align-items: center;
+    font-size: clamp(15px, 1.15vw, 16.5px);
+    font-weight: var(--wt);
+    line-height: 1.2;
+  }
+  .bagian a[aria-current] {
+    padding-left: 38px;
+    font-weight: var(--wk);
+  }
+  .bumi-kecil {
+    left: 0;
+    bottom: auto;
+    top: 7px;
+    margin: 0;
+  }
+  .atas::before {
+    height: 112px;
+    background: linear-gradient(var(--l-atas) 52%, transparent);
+  }
+  .atas::after {
+    display: none;
+  }
+  .turun .bagian span {
+    transform: translateY(-56px);
+  }
+  .turun .bumi-kecil {
+    transform: translateY(-70px);
+  }
+}
+@media (min-width: 900px) and (max-width: 1120px) {
+  .bagian {
+    left: calc(var(--m) + 56px);
+    right: calc(var(--m) + 206px);
+    gap: clamp(8px, 1.3vw, 14px);
+  }
+  .alat {
+    gap: 14px;
+  }
+}
+/* the search field with an example in it (engine/ketik.js). The field is seen without text too: a thin hollow of glass above one line of light */
+.mengetik {
+  position: relative;
+  cursor: text;
+  isolation: isolate;
+  --gk: 234 244 255;
+  --gt: 0.17;
+}
+.mengetik::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--kx);
+  top: var(--ky);
+  width: var(--kw);
+  height: var(--kh);
+  pointer-events: none;
+  background: linear-gradient(
+    rgb(var(--gk) / 0.03),
+    rgb(var(--gk) / calc(var(--gt) * 0.55)) 46%,
+    rgb(var(--gk) / var(--gt))
+  );
+  -webkit-mask: linear-gradient(90deg, transparent, #000 1.6% 98.4%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 1.6% 98.4%, transparent);
+  transition: opacity 0.25s;
+  opacity: 0.8;
+}
+.mengetik:focus-within::before {
+  opacity: 1;
+}
+.mengetik::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: var(--kx);
+  top: calc(var(--ky) + var(--kh) - 1px);
+  width: var(--kw);
+  height: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+  background: rgb(var(--gk) / 0.86);
+  box-shadow: 0 0 9px rgb(var(--gk) / 0.55);
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.mengetik:has(input:focus)::after {
+  background: var(--h, #ffd257);
+  box-shadow: 0 0 12px var(--h, #ffd257);
+}
+.cari-doa .mengetik::after,
+.lup.mengetik::after {
+  display: none;
+}
+.mengetik input::placeholder {
+  color: color-mix(in srgb, currentColor 74%, transparent);
+  opacity: 1;
+}
+/* the example makes room as soon as one goes into the field: it must not look like something already typed */
+.mengetik input:focus::placeholder {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+@media print {
+  #langit,
+  .atas,
+  .lompat {
+    display: none;
+  }
+  html * {
+    text-shadow: none !important;
+  }
+  html,
+  html::before {
+    background: #fff;
+    color: #000;
+  }
+}

@@ -96,7 +96,7 @@ import { chromium } from "playwright";
 // routed narration audio shared with screenshots.mjs; the workflow copies them next to this script.
 import { loadFixture } from "./linebreaks-fixture.mjs";
 import { INK_KINDS, inkMeasure, KINDS, measure } from "./linebreaks-measure.mjs";
-import { BELAJAR_DIR, isNarration, narrationIndex, narrationRoute } from "./narration-route.mjs";
+import { BELAJAR_DIR, isNarration, narrationIndex, narrationRoute, nothingCutOff } from "./narration-route.mjs";
 
 const BASE = process.env.BASE_URL ?? "http://127.0.0.1:3300";
 const SURAHS_ON = process.argv.includes("--surahs");
@@ -468,16 +468,15 @@ async function answerExercise(page, vp, label, key) {
  *  each size. A bentuk dasar's example comes inside its composition step, after its base frame's
  *  lines: on the narrated lesson the first one is waited for and its caption measured (and shot)
  *  too.
- *  BRIEF steps are measured PAUSED (operator 2026-10-13, plan L24): a word's opening step
- *  ("w3:recite": the imam says the word) now lasts as long as his word, about a second and a
- *  half, and a concept's example about three (they were 7.7 s and 5.8 s) — less than three sizes
- *  take to measure, and the lesson would move on under the measurement. "Jeda" keeps the step as
+ *  BRIEF steps are measured PAUSED (operator 2026-10-13, plan L24): a word with its meaning
+ *  ("w3:recite": the word, then one short line; plan L43) lasts a few seconds, and a
+ *  concept's example about three — less than three sizes take to measure, and the lesson would move on under the measurement. "Jeda" keeps the step as
  *  it is (its caption, the word card or the example card); "Lanjutkan" before the walk moves on,
  *  so the steps after it run as before (an exercise needs the lesson running). */
 /** How long the walk waits, inside a composition step, for its bentuk dasar's example to come. */
 const BASE_EXAMPLE_WAIT_MS = 45_000;
 const MIDDLE = '[data-autoplay="middle"]';
-/** A word's opening step, by the stage's data-step ("w1:recite"). */
+/** A word with its meaning, by the stage's data-step ("w1:recite"). */
 const WORD_RECITE_STEP = /^w\d+:recite$/;
 /** The middle control's mode ("pause" while the lesson runs, "resume" while it is paused). */
 const middleMode = (page) => page.locator(MIDDLE).first().getAttribute("data-mode").catch(() => null);
@@ -536,7 +535,7 @@ async function lessonPages(page, vp, index, composed) {
         const at = await stepOf(page);
         if (!at) break;
         let shot = null;
-        // A word's opening step and a concept's example step are brief: paused while measured.
+        // A word with its meaning and a concept's example step are brief: paused while measured.
         const stepId = await page.locator(STAGE).first().getAttribute("data-step").catch(() => null);
         // A concept's example step: its card is on screen at once, and only for a few seconds.
         const onExample = (await page.locator(`${STAGE} [data-autoplay="example"]`).count()) > 0;
@@ -824,7 +823,8 @@ async function selfTest(page, fixture) {
  *  .compose-ar, ar-clear): a case with data-expect must report those kinds, one without nothing.
  *  The operator's tile (label "isim" over رَبُّ at line height 1.8, as the composition drew it
  *  until 2026-10-17) and the same with ar-clear, outside and inside a composition figure (its own
- *  room, globals.css); a chip whose border the shaddah + dhammah cross, and with ar-clear; the
+ *  room, globals.css); a chip whose border the shaddah + dhammah cross, and with ar-clear, and both
+ *  drawn larger and smaller (the front page's chosen verse, its rising words); the
  *  tile's "rabbu · “Tuhan”" in a right-to-left row, without and with its LTR isolate; ٱلنَّفَّٰثَٰتِ
  *  inline under a line of Latin, without and with ar-tall (CI 2026-10-17); and two things a
  *  clipping ancestor hides, which must not count: a long ayah scrolled under a footer (the ayah
@@ -853,6 +853,12 @@ const INK_CASES = `
   </div>
   <div data-ink-case="chip-clear" style="padding:2rem 1rem;background:#fff">
     <bdi lang="ar" dir="rtl" class="arabic-inline ar-clear" style="display:inline-block;--ar-lh:1.6;line-height:1.6;font-size:24px;border:1px solid #0e5a3c;border-radius:6px;padding-inline:6px">{{BU}}</bdi>
+  </div>
+  <div data-ink-case="scaled-border" data-expect="ink-border" style="padding:3rem 2rem;background:#fff">
+    <bdi lang="ar" dir="rtl" class="arabic-inline" style="display:inline-block;scale:1.34;--ar-lh:1.6;line-height:1.6;font-size:24px;border:1px solid #0e5a3c;border-radius:6px;padding-inline:6px">{{BU}}</bdi>
+  </div>
+  <div data-ink-case="scaled-clear" style="padding:3rem 2rem;background:#fff">
+    <div style="transform:translateY(-3px) scale(0.5)"><bdi lang="ar" dir="rtl" class="arabic-inline ar-clear" style="display:inline-block;scale:1.34;--ar-lh:1.6;line-height:1.6;font-size:24px;border:1px solid #0e5a3c;border-radius:6px;padding-inline:6px">{{BU}}</bdi></div>
   </div>
   <div data-ink-case="quote-rtl" data-expect="quote-order" dir="rtl" style="font-size:16px"><span style="display:block">rabbu · “Tuhan”</span></div>
   <div data-ink-case="quote-ltr" dir="rtl" style="font-size:16px"><span dir="ltr" style="display:block">rabbu · “Tuhan”</span></div>
@@ -980,6 +986,7 @@ async function inkSelfTest(page, values) {
 
 async function runViewport(browser, vp, viewport, index, composed) {
   const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, locale: "id-ID" });
+  await ctx.addInitScript(nothingCutOff);
   const page = await ctx.newPage();
   try {
     await staticPages(page, vp);
@@ -999,6 +1006,7 @@ const browser = await chromium.launch();
 try {
   {
     const ctx = await browser.newContext({ viewport: VIEWPORTS[0][1], deviceScaleFactor: 1, locale: "id-ID" });
+    await ctx.addInitScript(nothingCutOff);
     try {
       await selfTest(await ctx.newPage(), fixture);
       await inkSelfTest(await ctx.newPage(), await inkFixture());

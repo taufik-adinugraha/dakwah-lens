@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 
 import { describe, expect, it } from "vitest";
 
-import { linesOf, revealBy, windowAt, wordsInSight } from "./captionWindow";
+import { clearAyah, clearExercise, linesOf, revealBy, windowAt, wordsInSight } from "./captionWindow";
 
 const read = (rel: string) => readFileSync(fileURLToPath(new URL(`../../../${rel}`, import.meta.url)), "utf8");
 
@@ -77,14 +77,59 @@ describe("the word a line is about, clear of the card and the panel", () => {
   });
 });
 
+describe("an exercise above the panel", () => {
+  const room = { top: 8, bottom: 508 };
+  const boxes = (top: number, bottom: number) => [top - 100, top, bottom - 180].map((t) => ({ top: t, bottom }));
+
+  it("shows the prompt, the question and its answers where they fit", () => {
+    expect(clearExercise(boxes(200, 560), room)).toBe(52);
+    expect(clearExercise(boxes(200, 500), room)).toBe(0);
+  });
+
+  it("lets the prompt go first, then the question: the answers are always in sight", () => {
+    expect(clearExercise(boxes(200, 680), room)).toBe(172);
+    expect(clearExercise(boxes(200, 800), room)).toBe(292);
+    expect(clearExercise([], room)).toBe(0);
+  });
+});
+
+describe("the ayah under the card", () => {
+  const room = { top: 8, bottom: 300 };
+  const two = { top: 191, bottom: 441 };
+  const long = { top: 191, bottom: 700 };
+
+  it("stands clear as a whole when it fits, whatever the line is about", () => {
+    expect(clearAyah(two, null, room, true)).toBe(141);
+    expect(clearAyah(two, { top: 191, bottom: 310 }, room, true)).toBe(141);
+    expect(clearAyah({ top: 20, bottom: 270 }, null, room, true)).toBe(0);
+  });
+
+  it("shows the words of a longer one, and ends above a card that is about no word", () => {
+    expect(clearAyah(long, { top: 191, bottom: 310 }, room, true)).toBe(10);
+    expect(clearAyah(long, null, room, true)).toBe(400);
+    expect(clearAyah({ top: -250, bottom: 259 }, null, room, true)).toBe(0);
+  });
+
+  it("comes back when the page is still down at the answers of the exercise before", () => {
+    expect(clearAyah({ top: -177, bottom: -58 }, null, room, true)).toBe(-185);
+    expect(clearAyah({ top: -600, bottom: -91 }, null, room, true)).toBe(-99);
+  });
+
+  it("moves nothing when there is neither a card nor a word", () => {
+    expect(clearAyah(long, null, room, false)).toBe(0);
+  });
+});
+
 describe("the stage", () => {
   const stage = read("src/components/lesson/LessonStage.tsx");
 
   it("keeps the caption to four lines, two on a phone on its side, and hands it to the window", () => {
     expect(stage).toContain("[--caption-lines:4]");
     expect(stage).toContain("low:[--caption-lines:2]");
-    expect(stage).toContain("useCaptionWindow(captionRef, ap.caption, state.activity, live && !spec);");
-    expect(read("src/app/globals.css")).toContain("@custom-variant low (@media (orientation: landscape) and (max-height: 30rem));");
+    expect(stage).toContain("useCaptionWindow(captionRef, ap.caption, state.activity, live);");
+    // An exercise's prompt: two lines at one height, so that nothing it says moves the answers under it.
+    expect(stage).toContain("h-[4.9em] min-h-[4.9em] [--caption-lines:2]");
+    expect(read("src/app/globals.css")).toContain("@custom-variant low (@media (orientation: landscape) and (max-height: 36rem));");
   });
 
   it("finds every word of the ayah by its place, playable or not", () => {

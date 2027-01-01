@@ -1,0 +1,525 @@
+{
+ "page": "khutbah-kultum",
+ "path": "/khutbah-kultum",
+ "props": {
+  "scroll": "khutbah",
+  "week": {
+   "start": "2026-12-21",
+   "name": "21–27 Des",
+   "now": true
+  },
+  "pinned": false,
+  "scripts": {
+   "khutbah": [
+    {
+     "slug": "hukum-keadilan",
+     "theme": "hukum-keadilan",
+     "name": "Hukum & Keadilan",
+     "special": false,
+     "href": "/d/2026-12-24-hukum-keadilan/khutbah",
+     "title": "Mengembalikan Amanat kepada yang Berhak",
+     "steps": [
+      "Periksalah satu titipan",
+      "Bacalah sebelum menandatangani",
+      "Beri anak-anak kita waktu untuk bercerita"
+     ],
+     "lead": null,
+     "words": 3394,
+     "passages": []
+    },
+    {
+     "slug": "sosial-keluarga",
+     "theme": "sosial-keluarga",
+     "name": "Sosial & Keluarga",
+     "special": false,
+     "href": "/d/2026-12-24-sosial-keluarga/khutbah",
+     "title": "Rumah yang Berat, Dipikul Bersama",
+     "steps": [
+      "Perbaiki satu kebiasaan dalam bergaul dengan pasangan",
+      "Hubungi satu kerabat yang sudah lama tidak kita sapa",
+      "Perhatikan anak-anak di sekitar kita pada jam sekolah"
+     ],
+     "lead": null,
+     "words": 3754,
+     "passages": []
+    },
+    {
+     "slug": "ekonomi-bisnis",
+     "theme": "ekonomi-bisnis",
+     "name": "Ekonomi & Bisnis",
+     "special": false,
+     "href": "/d/2026-12-24-ekonomi-bisnis/khutbah",
+     "title": "Nafkah Menurut Kemampuan, Hati Tetap Lapang",
+     "steps": [
+      "Duduklah bersama keluarga malam ini dan susunlah belanja satu pekan menurut kemampuan…",
+      "Bagi kita yang lapang, pilihlah satu pengeluaran yang sebenarnya tidak kita perlukan…",
+      "Bukalah catatan utang"
+     ],
+     "lead": null,
+     "words": 3442,
+     "passages": []
+    },
+    {
+     "slug": "aqidah-ibadah",
+     "theme": "aqidah-ibadah",
+     "name": "Aqidah & Ibadah",
+     "special": false,
+     "href": "/d/2026-12-24-aqidah-ibadah/khutbah",
+     "title": "Masjid yang Menyambut, Iman yang Ditemani",
+     "steps": [
+      "Kenali satu wajah baru di masjid ini",
+      "Hafalkan doa yang diajarkan Rasulullah ﷺ kepada orang yang baru masuk Islam",
+      "Tambah satu langkah ke masjid"
+     ],
+     "lead": null,
+     "words": 3453,
+     "passages": []
+    },
+    {
+     "slug": "kesehatan-kehidupan",
+     "theme": "kesehatan-kehidupan",
+     "name": "Kesehatan & Kehidupan",
+     "special": false,
+     "href": "/d/2026-12-24-kesehatan-kehidupan/khutbah",
+     "title": "Melawan Penyakit, Memuliakan Orang yang Sakit",
+     "steps": [
+      "Periksa satu keluhan yang selama ini kita tunda",
+      "Bersihkan lisan kita dari cap",
+      "Jenguk satu orang"
+     ],
+     "lead": null,
+     "words": 3369,
+     "passages": []
+    }
+   ],
+   "kultum": [
+    {
+     "slug": "hukum-keadilan",
+     "theme": "hukum-keadilan",
+     "name": "Hukum & Keadilan",
+     "special": false,
+     "href": "/d/2026-12-24-hukum-keadilan/kultum",
+     "title": "Tetangga Tenang karena Kita Menahan Diri",
+     "steps": [],
+     "lead": "Di antara kabar pekan ini ada satu yang membuat kita refleks menoleh ke jendela rumah sendiri: seorang warga diduga merekam tetangganya di ruang yang paling pribadi. Perkaranya kita serahkan kepada yang berwenang.…",
+     "words": 1073,
+     "passages": []
+    },
+    {
+     "slug": "sosial-keluarga",
+     "theme": "sosial-keluarga",
+     "name": "Sosial & Keluarga",
+     "special": false,
+     "href": "/d/2026-12-24-sosial-keluarga/kultum",
+     "title": "Jangan Menebak Isi Rumah Orang",
+     "steps": [],
+     "lead": "Pekan ini beberapa kabar tentang keluarga sampai kepada kita, dan beberapa di antaranya punya kesamaan yang menarik: judulnya menyisakan hal yang tidak disebutkan, entah sebabnya, entah peristiwanya. Malam ini saya…",
+     "words": 1037,
+     "passages": []
+    },
+    {
+     "slug": "ekonomi-bisnis",
+     "theme": "ekonomi-bisnis",
+     "name": "Ekonomi & Bisnis",
+     "special": false,
+     "href": "/d/2026-12-24-ekonomi-bisnis/kultum",
+     "title": "Derajat yang Tidak Dijual di Pasar",
+     "steps": [],
+     "lead": "Sepanjang pekan ini kabar yang sampai ke kita banyak berbicara tentang harga. Tepung, cabai, telur, daging ayam. Seorang pedagang bakso bahkan mencurahkan keluhannya karena harga tepung naik tajam sementara omzetnya…",
+     "words": 1070,
+     "passages": []
+    },
+    {
+     "slug": "aqidah-ibadah",
+     "theme": "aqidah-ibadah",
+     "name": "Aqidah & Ibadah",
+     "special": false,
+     "href": "/d/2026-12-24-aqidah-ibadah/kultum",
+     "title": "Duduk Sebentar Setelah Salam",
+     "steps": [],
+     "lead": "Pekan ini ada beberapa tulisan yang dekat sekali dengan sajadah kita. Ada yang mengingatkan supaya kita waspada terhadap waswas. Ada yang menuliskan panduan dzikir dan doa sesudah shalat fardhu. Berangkat dari dua…",
+     "words": 950,
+     "passages": []
+    },
+    {
+     "slug": "kesehatan-kehidupan",
+     "theme": "kesehatan-kehidupan",
+     "name": "Kesehatan & Kehidupan",
+     "special": false,
+     "href": "/d/2026-12-24-kesehatan-kehidupan/kultum",
+     "title": "Setiap Gerak Badan Adalah Nikmat",
+     "steps": [],
+     "lead": "Pekan ini ada kabar yang menarik perhatian saya. Sebuah festival mengajak anak muda merefleksikan perjalanan mereka di usia 20-an. Ajakan itu sebenarnya cocok juga untuk kita yang usianya sudah lewat jauh dari angka…",
+     "words": 1024,
+     "passages": []
+    }
+   ]
+  },
+  "others": [
+   {
+    "start": "2026-12-14",
+    "name": "14–20 Des",
+    "now": false
+   },
+   {
+    "start": "2026-12-07",
+    "name": "7–13 Des",
+    "now": false
+   },
+   {
+    "start": "2026-11-30",
+    "name": "30 Nov – 6 Des",
+    "now": false
+   },
+   {
+    "start": "2026-11-23",
+    "name": "23–29 Nov",
+    "now": false
+   }
+  ],
+  "shown": {
+   "asked": {
+    "week": "2026-12-21",
+    "theme": null,
+    "query": "",
+    "kind": "kajian"
+   },
+   "shelf": {
+    "mine": {
+     "total": 14,
+     "rows": [
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-hukum-keadilan/kajian",
+       "title": [
+        [
+         "Bereskan Selagi Masih Bisa Dibicarakan",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "hukum-keadilan",
+        "name": "Hukum & Keadilan",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-sosial-keluarga/kajian",
+       "title": [
+        [
+         "Mendampingi Anak, Menyapa Rumah Sebelah",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "sosial-keluarga",
+        "name": "Sosial & Keluarga",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-ekonomi-bisnis/kajian",
+       "title": [
+        [
+         "Menakar Dapur Tanpa Rasa Malu",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "ekonomi-bisnis",
+        "name": "Ekonomi & Bisnis",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-aqidah-ibadah/kajian",
+       "title": [
+        [
+         "Dapur yang Berdzikir, Pintu yang Menyambut",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "aqidah-ibadah",
+        "name": "Aqidah & Ibadah",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-kesehatan-kehidupan/kajian",
+       "title": [
+        [
+         "Dari Dapur sampai Kursi di Samping Anak",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "kesehatan-kehidupan",
+        "name": "Kesehatan & Kehidupan",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-pendidikan-sdm/kajian",
+       "title": [
+        [
+         "Bicara Pelan, Diulang, lalu Mendengar",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "pendidikan-sdm",
+        "name": "Pendidikan & SDM",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-lingkungan-bencana/kajian",
+       "title": [
+        [
+         "Rumah Aman, Tetangga Ikut Tenang",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "lingkungan-bencana",
+        "name": "Lingkungan & Bencana",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-pemerintahan-kebijakan/kajian",
+       "title": [
+        [
+         "Ibu Memimpin Rumah Tanpa Tinggi Hati",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "pemerintahan-kebijakan",
+        "name": "Pemerintahan & Kebijakan",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-patologi-sosial-digital/kajian",
+       "title": [
+        [
+         "Tautan, Tagihan, dan Meja Makan Kita",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "patologi-sosial-digital",
+        "name": "Patologi Sosial Digital",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-teknologi-ai/kajian",
+       "title": [
+        [
+         "Sebelum Layar Anak, Layar Kita Dulu",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "teknologi-ai",
+        "name": "Teknologi & AI",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-pekerja-pertanian-rakyat/kajian",
+       "title": [
+        [
+         "Dapur, Batik, dan Tetangga yang Menunggu",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "pekerja-pertanian-rakyat",
+        "name": "Pekerja & Pertanian Rakyat",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-konflik-geopolitik/kajian",
+       "title": [
+        [
+         "Selimut, Beras, dan Lidah yang Terjaga",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "konflik-geopolitik",
+        "name": "Konflik & Geopolitik",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-inspirasi-kisah-pribadi/kajian",
+       "title": [
+        [
+         "Memberi Tanpa Melukai, Menyapa Tanpa Mengasihani",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "inspirasi-kisah-pribadi",
+        "name": "Inspirasi & Kisah Pribadi",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      },
+      {
+       "kind": "kajian",
+       "href": "/d/2026-12-24-toleransi-lintas-iman/kajian",
+       "title": [
+        [
+         "Sepiring Kue, Sehelai Sarung, Satu Gang",
+         false
+        ]
+       ],
+       "theme": {
+        "slug": "toleransi-lintas-iman",
+        "name": "Toleransi & Lintas-Iman",
+        "special": false
+       },
+       "day": "24 Desember",
+       "question": null,
+       "why": null
+      }
+     ]
+    },
+    "rest": {
+     "total": 0,
+     "rows": []
+    },
+    "meant": null
+   }
+  },
+  "themes": [
+   {
+    "slug": "hukum-keadilan",
+    "name": "Hukum & Keadilan",
+    "special": false
+   },
+   {
+    "slug": "sosial-keluarga",
+    "name": "Sosial & Keluarga",
+    "special": false
+   },
+   {
+    "slug": "ekonomi-bisnis",
+    "name": "Ekonomi & Bisnis",
+    "special": false
+   },
+   {
+    "slug": "aqidah-ibadah",
+    "name": "Aqidah & Ibadah",
+    "special": false
+   },
+   {
+    "slug": "kesehatan-kehidupan",
+    "name": "Kesehatan & Kehidupan",
+    "special": false
+   },
+   {
+    "slug": "pendidikan-sdm",
+    "name": "Pendidikan & SDM",
+    "special": false
+   },
+   {
+    "slug": "lingkungan-bencana",
+    "name": "Lingkungan & Bencana",
+    "special": false
+   },
+   {
+    "slug": "pemerintahan-kebijakan",
+    "name": "Pemerintahan & Kebijakan",
+    "special": false
+   },
+   {
+    "slug": "patologi-sosial-digital",
+    "name": "Patologi Sosial Digital",
+    "special": false
+   },
+   {
+    "slug": "teknologi-ai",
+    "name": "Teknologi & AI",
+    "special": false
+   },
+   {
+    "slug": "pekerja-pertanian-rakyat",
+    "name": "Pekerja & Pertanian Rakyat",
+    "special": false
+   },
+   {
+    "slug": "konflik-geopolitik",
+    "name": "Konflik & Geopolitik",
+    "special": false
+   },
+   {
+    "slug": "inspirasi-kisah-pribadi",
+    "name": "Inspirasi & Kisah Pribadi",
+    "special": false
+   },
+   {
+    "slug": "toleransi-lintas-iman",
+    "name": "Toleransi & Lintas-Iman",
+    "special": false
+   }
+  ]
+ }
+}

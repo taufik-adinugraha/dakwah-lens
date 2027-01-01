@@ -1,0 +1,18 @@
+{
+ "page": "saved",
+ "path": "/saved",
+ "visitor": {
+  "email": "aisyah@example.id",
+  "name": "Aisyah Putri",
+  "role": "user"
+ },
+ "props": {
+  "items": [],
+  "only": null,
+  "counts": {
+   "kitab": 0,
+   "post": 0
+  },
+  "opened": false
+ }
+}

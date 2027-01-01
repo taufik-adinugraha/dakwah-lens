@@ -4,7 +4,7 @@ import createIntlMiddleware from "next-intl/middleware";
 import { routing } from "@/i18n/routing";
 import { englishOff, kosakataEnglishOn, kosakataPathListed, reachableSurahs, warisSwitchOn } from "@/lib/features";
 import { indexingRuntime, noindexReason } from "@/lib/indexing";
-import { kosakataPathHref, SURAH_SLUGS } from "@/lib/routes";
+import { INTRO_SEGMENT, kosakataPathHref, SURAH_AYAT, SURAH_SLUGS } from "@/lib/routes";
 import { NOINDEX_HEADER } from "@/lib/seo";
 
 // Locale routing, plus the runtime switches of what is hidden. The module has
@@ -17,6 +17,8 @@ const LOCALE = `(${routing.locales.join("|")})`;
 const WARIS = new RegExp(`^/${LOCALE}/waris(?:/|$)`);
 /** /{locale}/quran/{slug} and every path under it; not the track page /{locale}/quran itself. */
 const SURAH = new RegExp(`^/${LOCALE}/quran/([^/]+)(?:/|$)`);
+/** /{locale}/quran/{slug}/{ayah} and every path under it. */
+const AYAH = new RegExp(`^/${LOCALE}/quran/([^/]+)/([^/]+)(?:/|$)`);
 /**
  * The Kosakata list's own pages in English: /en/kosakata, and /kata and /bertahap under it. Not
  * /en/kosakata/{id}, a lesson word's full entry, which the English lessons link to.
@@ -24,8 +26,10 @@ const SURAH = new RegExp(`^/${LOCALE}/quran/([^/]+)(?:/|$)`);
 const KOSAKATA_EN = /^\/(en)\/kosakata(?:\/?$|\/(?:kata|bertahap)(?:\/|$))/;
 /** The Kosakata section's own address (Next has already answered a trailing "/" with its own 308). */
 const KOSAKATA_HOME = new RegExp(`^/${LOCALE}/kosakata$`);
-/** The surahs that have a lesson (an unknown slug is left to the lesson routes' own 404). */
+/** The surahs that have a lesson. */
 const LESSONS: ReadonlySet<string> = new Set(SURAH_SLUGS);
+/** The pages beside them under /{locale}/quran: the folders of app/[locale]/quran (proxy.test.ts compares the two). */
+const TRACK_PAGES: ReadonlySet<string> = new Set([INTRO_SEGMENT, "kurikulum", "rumus", "og"]);
 
 /**
  * Where a hidden page's URLs are rewritten: a path no page claims (a folder
@@ -71,9 +75,8 @@ export default function proxy(request: NextRequest) {
   if (indonesian) return indonesian;
   const response = intl(request);
   const hidden = hiddenNow();
-  const locale =
-    hiddenLocale(request.nextUrl.pathname, hidden) ??
-    hiddenLocale(rewrittenPathname(request, response), hidden);
+  const served = rewrittenPathname(request, response);
+  const locale = hiddenLocale(request.nextUrl.pathname, hidden) ?? hiddenLocale(served, hidden) ?? noLesson(served);
   if (!locale) return kosakataOpening(request) ?? withRobots(request, response);
   const url = request.nextUrl.clone();
   url.pathname = `/${locale}${NOT_FOUND}`;
@@ -155,7 +158,8 @@ function hiddenLocale(pathname: string, hidden: Hidden): string | null {
 /**
  * `path`'s locale when it is under the waris track while that is hidden, on the
  * Kosakata list's English pages while those are, or under the lesson of a surah
- * that is not published; null for any other path.
+ * that is not published, or when it names an ayah the surah does not have (Next answers that one with its
+ * own bare English page, without header or way back; the module's 404 has both); null for any other path.
  */
 function hiddenIn(path: string, hidden: Hidden): string | null {
   const waris = hidden.waris ? WARIS.exec(path) : null;
@@ -164,7 +168,29 @@ function hiddenIn(path: string, hidden: Hidden): string | null {
   if (kosakata) return kosakata[1];
   const surah = SURAH.exec(path);
   if (surah && LESSONS.has(surah[2]) && !hidden.published.has(surah[2])) return surah[1];
+  const ayah = AYAH.exec(path);
+  if (ayah && LESSONS.has(ayah[2]) && !isAyahOf(ayah[2], ayah[3])) return ayah[1];
   return null;
+}
+
+/**
+ * The locale of an address that names a surah without a lesson ("/quran/1"), for the same reason: Next's own
+ * page would answer it. Asked only for the path that is served.
+ */
+function noLesson(served: string): string | null {
+  let path = served;
+  try {
+    path = decodeURIComponent(served);
+  } catch {
+    // Malformed: judged as it is spelled.
+  }
+  const surah = SURAH.exec(path);
+  return surah && !LESSONS.has(surah[2]) && !TRACK_PAGES.has(surah[2]) ? surah[1] : null;
+}
+
+/** Whether the segment names an ayah of the surah, as its page writes it: "1" to "7", never "8" or "01". */
+function isAyahOf(slug: string, segment: string): boolean {
+  return /^[1-9]\d*$/.test(segment) && Number(segment) <= SURAH_AYAT[slug as keyof typeof SURAH_AYAT];
 }
 
 /**

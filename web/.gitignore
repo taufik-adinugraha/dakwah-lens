@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# scripts/sky-preview
+/.sky-preview/
+
 # production
 /build
 

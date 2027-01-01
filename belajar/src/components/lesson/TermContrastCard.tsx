@@ -24,7 +24,7 @@ export function TermContrastCard({ id, lead }: { id: string; lead: CurriculumLea
       data-autoplay="term-contrast"
       data-step={id}
       aria-label={t("lead_label")}
-      className="mx-auto flex max-w-xl flex-wrap items-stretch justify-center gap-2 rounded-2xl border-[1.5px] border-forest bg-forest-tint px-3 py-2 sm:gap-4 sm:px-5 sm:py-3"
+      className="mx-auto flex max-w-xl flex-wrap items-stretch justify-center gap-2 rounded-2xl bg-forest-tint px-3 py-2 sm:gap-4 sm:px-5 sm:py-3"
     >
       {lead.cards.map((c, i) => (
         <div key={i} className="flex min-w-[min(11rem,100%)] flex-1 flex-col items-center rounded-xl border-2 border-hairline bg-white px-3 py-1.5 text-center">

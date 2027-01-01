@@ -1,0 +1,27 @@
+/* Khutbah, kultum, kajian and the other texts made for a theme. All of its looks are those of every reading page
+   (src/sky/reading/baca.css); here stands only the list of the other articles of a Fiqh or Tafsir week. */
+:where([data-halaman="deliverable"]) {
+  .tulisan-l {
+    display: grid;
+    justify-content: center;
+    gap: 14px;
+    max-width: 44rem;
+    margin: 44px auto 0;
+    padding: 0;
+    list-style: none;
+    font-size: 18px;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+  .tulisan-l a {
+    display: inline-block;
+    padding: 6px 4px;
+    color: #fff;
+    text-decoration: underline 1.5px;
+    text-decoration-color: rgb(255 255 255/0.5);
+    text-underline-offset: 0.3em;
+  }
+  .tulisan-l a:hover {
+    text-decoration-color: currentColor;
+  }
+}

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
+import { PageHead, Sheet } from "@/components/frame/PageHead";
 import { JsonLd } from "@/components/JsonLd";
 import { ClipButton, ClipPlayerProvider } from "@/components/library/ClipButton";
 import { ClipNote } from "@/components/library/ClipNote";
@@ -75,137 +76,133 @@ export default async function KosakataWordPage({ params }: PageProps<"/[locale]/
           meaning: locale === "en" ? row.en : row.id,
         })}
       />
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-        <Link
-          href={`${kosakataHref()}?hal=${pageOfRank(rank)}`}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-forest"
+      <div className="[--kolom:44rem]">
+        <PageHead
+          up={{ href: `${kosakataHref()}?hal=${pageOfRank(rank)}`, label: t("back") }}
+          meta={t("word_eyebrow", { rank: nf.format(rank), total: nf.format(total) })}
+          title={
+            <span className="flex flex-wrap items-center justify-between gap-x-6">
+              <span>{word.translit}</span>
+              <span lang="ar" dir="rtl" className="arabic-inline ar-clear text-ar-xl">
+                {word.ar}
+              </span>
+            </span>
+          }
         >
-          <ArrowLeft aria-hidden className="size-4" />
-          {t("back")}
-        </Link>
+          <p className="text-right text-sm">{shown ? t("form_caption", { surah: names[shown.surah], ayah: shown.ayah }) : t("lemma_caption")}</p>
+        </PageHead>
 
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-sm font-semibold text-forest">
-              {t("word_eyebrow", { rank: nf.format(rank), total: nf.format(total) })}
-            </p>
-            <h1 className="mt-1 font-display text-3xl font-medium">{word.translit}</h1>
-          </div>
-          <div className="text-end">
-            {/* Its caption right under it: room for the marks (ar-clear, globals.css). */}
-            <p lang="ar" dir="rtl" className="arabic-inline ar-clear text-ar-xl text-ink">
-              {word.ar}
-            </p>
-            <p className="mt-1 text-sm text-ink-soft">
-              {shown ? t("form_caption", { surah: names[shown.surah], ayah: shown.ayah }) : t("lemma_caption")}
-            </p>
-          </div>
-        </div>
+        <Sheet>
+          <ClipPlayerProvider prefetch={[word.voice.url]}>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              <ClipButton
+                loc={word.voice.loc}
+                clip={wordClip(word.voice)}
+                word={word.translit}
+                noteId={word.voice.final ? "kosakata-voice-note" : undefined}
+              />
+              <p className="min-w-0 text-sm text-ink-muted">
+                {t("heard")}{" "}
+                <bdi lang="ar" dir="rtl" className="arabic-inline text-ar-sm text-ink">
+                  {word.voice.form}
+                </bdi>{" "}
+                <br />
+                {t("heard_place", { surah: names[place.surah], ayah: place.ayah, word: place.word })}
+              </p>
+              {word.voice.final ? <ClipNote id="kosakata-voice-note" kind="waqf" text={t("heard_final")} className="w-full" /> : null}
+            </div>
+          </ClipPlayerProvider>
 
-        <ClipPlayerProvider prefetch={[word.voice.url]}>
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-hairline bg-white p-4">
-            <ClipButton
-              loc={word.voice.loc}
-              clip={wordClip(word.voice)}
-              word={word.translit}
-              noteId={word.voice.final ? "kosakata-voice-note" : undefined}
-            />
-            <p className="min-w-0 text-sm text-ink-muted">
-              {t("heard")}{" "}
-              <bdi lang="ar" dir="rtl" className="arabic-inline text-ar-sm text-ink">
-                {word.voice.form}
-              </bdi>
-              <br />
-              {t("heard_place", { surah: names[place.surah], ayah: place.ayah, word: place.word })}
-            </p>
-            {word.voice.final ? <ClipNote id="kosakata-voice-note" kind="waqf" text={t("heard_final")} className="w-full" /> : null}
-          </div>
-        </ClipPlayerProvider>
+          <section className="mt-8" aria-labelledby="meanings">
+            <h2 id="meanings" className="font-display text-2xl text-ink">
+              {t("meanings")}
+            </h2>
+            <p className="mt-1 text-sm text-ink-soft">{t("meanings_hint")}</p>
+            <ul className="mt-3 divide-y divide-hairline">
+              {word.senses.map((s) => (
+                <li key={`${s.id}-${s.en}`} className="py-3">
+                  {/* A meaning is always green (plan L22). The Indonesian page has it in Indonesian only; the English one
+                      has the Indonesian under it. */}
+                  <p className="text-lg font-semibold text-forest">{locale === "en" ? s.en : s.id}</p>
+                  {locale === "en" ? <p className="text-sm text-ink-muted">{s.id}</p> : null}
+                  <div className="-ml-3.5 flex flex-wrap">
+                    {s.ayat.map((loc) => (
+                      <AyahChip key={loc} loc={loc} label={t("chip", { loc })} />
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        <section className="mt-6" aria-labelledby="meanings">
-          <h2 id="meanings" className="text-lg font-semibold text-ink">
-            {t("meanings")}
-          </h2>
-          <p className="mt-1 text-sm text-ink-soft">{t("meanings_hint")}</p>
-          <ul className="mt-3 space-y-3">
-            {word.senses.map((s) => (
-              <li key={`${s.id}-${s.en}`} className="rounded-2xl border border-hairline bg-white p-4">
-                {/* A meaning is always forest (plan L22); the other language under it. */}
-                <p className="text-lg font-semibold text-forest">{locale === "en" ? s.en : s.id}</p>
-                <p className="text-sm text-ink-muted">{locale === "en" ? s.id : s.en}</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {s.ayat.map((loc) => (
-                    <AyahChip key={loc} loc={loc} label={t("chip", { loc })} />
+          <dl className="mt-4 space-y-4 border-t border-hairline pt-5">
+            <div>
+              <dt className="text-sm text-ink-muted">{t("occurrences")}</dt>
+              <dd className="text-base text-ink">
+                {t("occurrences_value", { count: word.count, ayat: word.ayat, surahs: word.surahs })}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm text-ink-muted">{t("root")}</dt>
+              <dd className="text-base text-ink">
+                {word.root.length > 0 ? (
+                  <bdi lang="ar" dir="rtl" className="arabic-inline text-ar-sm">
+                    {word.root.join(" ")}
+                  </bdi>
+                ) : (
+                  <span className="text-ink-muted">{t("no_root")}</span>
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-sm text-ink-muted">{t("forms")}</dt>
+              <dd>
+                <ul className="flex flex-wrap justify-end gap-x-5" dir="rtl">
+                  {word.forms.map((f) => (
+                    <li key={f} lang="ar" className="arabic-inline text-ar-sm text-ink">
+                      {f}
+                    </li>
                   ))}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
+                </ul>
+              </dd>
+            </div>
+          </dl>
 
-        <dl className="mt-6 space-y-4 rounded-2xl border border-hairline bg-white p-5">
-          <div>
-            <dt className="text-sm font-semibold text-ink-muted">{t("occurrences")}</dt>
-            <dd className="text-base text-ink">
-              {t("occurrences_value", { count: word.count, ayat: word.ayat, surahs: word.surahs })}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm font-semibold text-ink-muted">{t("root")}</dt>
-            <dd className="text-base text-ink">
-              {word.root.length > 0 ? (
-                <bdi lang="ar" dir="rtl" className="arabic-inline text-ar-sm">
-                  {word.root.join(" ")}
-                </bdi>
-              ) : (
-                <span className="text-ink-muted">{t("no_root")}</span>
-              )}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm font-semibold text-ink-muted">{t("forms")}</dt>
-            <dd>
-              <ul className="flex flex-wrap gap-x-5" dir="rtl">
-                {word.forms.map((f) => (
-                  <li key={f} lang="ar" className="arabic-inline text-ar-sm text-ink">
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </dd>
-          </div>
-        </dl>
+          {word.lexeme ? (
+            <p className="mt-3">
+              <Link href={lexemeHref(word.lexeme)} className="link-text inline-flex min-h-12 items-center text-base">
+                {t("full_entry")}
+              </Link>
+            </p>
+          ) : null}
 
-        {word.lexeme ? (
-          <p className="mt-4">
-            <Link href={lexemeHref(word.lexeme)} className="font-semibold text-forest underline underline-offset-2">
-              {t("full_entry")}
-            </Link>
+          {/* It stays at the lower edge of the screen while the word is read, and comes to rest here (owner 2027-01-01). */}
+          <nav
+            aria-label={t("word_pager_label")}
+            className="ikut-bawah mt-6 flex flex-wrap items-center justify-between gap-x-3"
+          >
+            {rank > 1 ? (
+              <Link href={kosakataWordHref(rank - 1)} rel="prev" className="btn-nav -ml-3">
+                <ChevronLeft aria-hidden className="size-5" />
+                {t("prev_word")}
+              </Link>
+            ) : (
+              <span />
+            )}
+            {rank < total ? (
+              <Link href={kosakataWordHref(rank + 1)} rel="next" className="btn-nav -mr-3">
+                {t("next_word")}
+                <ChevronRight aria-hidden className="size-5" />
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
+
+          <p className="mt-8 max-w-prose text-sm text-ink-soft">
+            <MixedText text={t("source_note")} />
           </p>
-        ) : null}
-
-        <nav aria-label={t("word_pager_label")} className="mt-6 flex items-center justify-between gap-3">
-          {rank > 1 ? (
-            <Link href={kosakataWordHref(rank - 1)} rel="prev" className="chip-link min-h-12! bg-white">
-              <ChevronLeft aria-hidden className="size-4" />
-              {t("prev_word")}
-            </Link>
-          ) : (
-            <span />
-          )}
-          {rank < total ? (
-            <Link href={kosakataWordHref(rank + 1)} rel="next" className="chip-link min-h-12! bg-white">
-              {t("next_word")}
-              <ChevronRight aria-hidden className="size-4" />
-            </Link>
-          ) : (
-            <span />
-          )}
-        </nav>
-
-        <p className="mt-8 max-w-prose text-sm text-ink-soft">
-          <MixedText text={t("source_note")} />
-        </p>
+        </Sheet>
       </div>
     </AyahDialogProvider>
   );

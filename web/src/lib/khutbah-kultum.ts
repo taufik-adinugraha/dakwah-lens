@@ -38,7 +38,7 @@ export function sectionTitle(heading: string): string | null {
 }
 
 /** Share of letters that are Arabic script (0..1). */
-function arabicShare(s: string): number {
+export function arabicShare(s: string): number {
   const letters = s.replace(/[\s\d\p{P}\p{S}]/gu, "");
   if (!letters) return 0;
   return (letters.match(ARABIC_CHAR) ?? []).length / letters.length;
@@ -68,15 +68,18 @@ function capitalize(s: string): string {
   return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 }
 
+// Their period doesn't end the sentence ("QS. An-Nisaa: 36").
+const ABBREVIATION = /\b(QS|HR|No|no|Hlm|hlm)\.(?=\s)/g;
+
 /** Whole sentences from the start of `s`, as many as fit in `max`; the first one always. */
 export function openingSentences(s: string, max: number): string {
-  const sentences = s.match(/[^.!?]+(?:[.!?]+["”’)]*(?=\s|$)|[.!?]+|$)/g) ?? [s];
+  const sentences = s.replace(ABBREVIATION, "$1․").match(/[^.!?]+(?:[.!?]+["”’)]*(?=\s|$)|[.!?]+|$)/g) ?? [s];
   let out = "";
   for (const one of sentences) {
     if (out && (out + one).trimEnd().length > max) break;
     out += one;
   }
-  return out.trim();
+  return out.replaceAll("․", ".").trim();
 }
 
 /** Clip at a word boundary and close with an ellipsis. */
@@ -103,17 +106,17 @@ const VOCATIVE =
 // mulia ini …", "Di hari Jumat yang mulia ini, marilah kita memperbarui
 // takwa …" (measured: 21 of 118 step-less khutbah cards led with one).
 const FORMULAIC =
-  /^(?:assalamu|alhamdulillah|segala\s+puji|puji\s+syukur|shalawat|sholawat|salawat|all\s+praise|praise\s+be|peace\s+be|(?:marilah|mari|izinkan)\b[^.]{0,80}\b(?:membuka|buka|awali|mengawali|mulai|memulai)\b[^.]{0,40}\b(?:khutbah|mimbar|kultum|majelis|pertemuan)\b|marilah\s+pada\s+(?:kesempatan|jum)|(?:di|pada)\s+hari\s+jum['’]?at\s+yang|marilah\s+kita\s+(?:bertakwa|tingkatkan|perbarui|memperbarui|senantiasa|panjatkan|bersyukur)|(?:(?:malam|siang|pagi|sore)\s+ini\s+)?kita\s+(?:ber)?kumpul)/i;
+  /^(?:bismillah|assalamu|alhamdulillah|segala\s+puji|puji\s+syukur|shalawat|sholawat|salawat|all\s+praise|praise\s+be|peace\s+be|(?:marilah|mari|izinkan)\b[^.]{0,80}\b(?:membuka|buka|awali|mengawali|mulai|memulai)\b[^.]{0,40}\b(?:khutbah|mimbar|kultum|majelis|pertemuan)\b|marilah\s+pada\s+(?:kesempatan|jum)|(?:di|pada)\s+hari\s+jum['’]?at\s+yang|marilah\s+kita\s+(?:bertakwa|tingkatkan|perbarui|memperbarui|senantiasa|panjatkan|bersyukur)|(?:(?:malam|siang|pagi|sore)\s+ini\s+)?kita\s+(?:ber)?kumpul)/i;
 
 // A sentence that only introduces a quotation ("… Allah berfirman:",
 // "… Allah Ta'ala berfirman,").
-const QUOTE_INTRO =
+export const QUOTE_INTRO =
   /(?::|\b(?:berfirman|bersabda|berkata|bersyair|berdoa)\s*,?)\s*$/i;
 
 /** A citation of one of the retrieved corpora (the Qur'an and the kitab
  *  whitelist), as the composers print it. Anything else in bold — a
  *  "Khutbah Kedua" label, a step lead — is not a citation. */
-const CITATION =
+export const CITATION =
   /^(?:QS\.|Sahih\s|Riyad\s|Bulugh\s|Tafsir\s|Adab\s+al-|Bidayatul\s|Fath\s+al-|Ash-Shama|Nashaihul\s|['’]Aqidat\s|Thalathat\s|Al-Bidayah\s)/;
 
 /** First paragraph that reads as the section's own message: not a
@@ -149,14 +152,14 @@ export function leadParagraph(
 
 // Harakat, Qur'anic marks and tatweel, then the alef/ya variants — so a
 // formula matches however it was voweled ("لِيْ" / "لي", "اللّٰهُ" / "الله").
-function foldArabic(s: string): string {
+export function foldArabic(s: string): string {
   return s
     .replace(/[ً-ٰٟۖ-ۭـ]/g, "")
     .replace(/[أإآٱ]/g, "ا")
     .replace(/ى/g, "ي");
 }
 
-const CLOSING_FORMULA = /بارك\s*الله\s*لي\s*ولكم|اقول\s*قولي\s*هذا/;
+export const CLOSING_FORMULA = /بارك\s*الله\s*لي\s*ولكم|اقول\s*قولي\s*هذا/;
 
 /** A paragraph about the week, preferred over the first eligible one when
  *  summarising a khutbah: a khutbah's first paragraphs are takwa reminders
@@ -394,7 +397,7 @@ const PETITION =
 const REPORTS =
   /\b(?:berfirman|firman|bersabda|sabda|berkata|mengabadikan|diabadikan|mengisahkan|menceritakan)\b/i;
 
-function introducesDua(sentence: string): boolean {
+export function introducesDua(sentence: string): boolean {
   return PETITION.test(sentence) || (DUA_WORD.test(sentence) && !REPORTS.test(sentence));
 }
 
@@ -404,16 +407,16 @@ function introducesDua(sentence: string): boolean {
 const DUA_ARABIC_FOLDED = /^(?:اللهم|ربنا|الهي)/;
 const RABBI = /^رَ?ب(?:ِّ|ِّ)/;
 
-function opensAsDua(arabic: string): boolean {
+export function opensAsDua(arabic: string): boolean {
   const raw = arabic.replace(/ـ/g, "").replace(/^[^ء-ي]+/, "");
   return DUA_ARABIC_FOLDED.test(foldArabic(raw)) || RABBI.test(raw);
 }
 
 /** The last sentence of a block, without splitting at the "QS." / "HR."
  *  / "No." abbreviations ("… dalam QS. Ash-Shu'araa: 169:"). */
-function lastSentence(text: string): string {
+export function lastSentence(text: string): string {
   const parts = stripInlineMarkdown(text)
-    .replace(/\b(QS|HR|No|no|Hlm|hlm)\.(?=\s)/g, "$1․")
+    .replace(ABBREVIATION, "$1․")
     .split(/[.!?]["”’)]*\s+/);
   return (parts[parts.length - 1] ?? "").replace(/․/g, ".");
 }

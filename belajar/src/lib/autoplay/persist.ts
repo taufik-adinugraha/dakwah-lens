@@ -3,7 +3,8 @@
  * ("Lanjutkan dari langkah N"). House pattern: localStorage, every access in
  * try/catch (private mode, blocked storage), read through
  * useSyncExternalStore by the UI. The STEP ID is stored, not the index, so
- * a content change never resumes at the wrong step.
+ * a content change never resumes at the wrong step. A place kept before the
+ * meanings came first (owner 2026-12-30) is translated (fromOldOrder).
  *
  * Also the hand-off to the next ayah: the runner marks "continue" before it
  * navigates, and the next ayah's page starts by itself (start, reason
@@ -48,7 +49,20 @@ export function positionToSave(seq: AutoplaySequence, s: AutoplayState): string 
   if (!s.started) return undefined;
   if (s.phase === "finished") return null;
   if (s.idx === 0) return undefined;
-  return JSON.stringify({ v: 1, step: seq.steps[s.idx].id });
+  return JSON.stringify({ v: 2, step: seq.steps[s.idx].id });
+}
+
+/**
+ * Where a place kept in the order of before 2026-12-30 (`v` 1) is in today's: there the lesson map
+ * and the warm-up came before any word, and each word was heard right before it was taken apart.
+ * A step that opened the lesson then is now behind the meanings of the words, which that visitor
+ * has not heard: they begin with the first word. Word n's own recitation is that word in its parts,
+ * except the first, whose place is the same: nothing was explained before it.
+ */
+function fromOldOrder(step: string): string {
+  if (step.startsWith("map:") || step === "ex:word-kind") return "w1:recite";
+  const word = /^w([1-9][0-9]*):recite$/.exec(step)?.[1];
+  return word && word !== "1" ? `w${word}` : step;
 }
 
 /** Index of a stored position in this sequence, or null (none, unknown
@@ -57,8 +71,9 @@ export function restoreIndex(seq: AutoplaySequence, raw: string | null): number 
   if (!raw) return null;
   try {
     const v = JSON.parse(raw) as { v?: unknown; step?: unknown };
-    if (v?.v !== 1 || typeof v.step !== "string") return null;
-    const i = seq.steps.findIndex((x) => x.id === v.step);
+    if ((v?.v !== 1 && v?.v !== 2) || typeof v.step !== "string") return null;
+    const step = v.v === 1 ? fromOldOrder(v.step) : v.step;
+    const i = seq.steps.findIndex((x) => x.id === step);
     return i > 0 ? i : null;
   } catch {
     return null;

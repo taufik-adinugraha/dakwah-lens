@@ -1,0 +1,560 @@
+{
+ "page": "saved",
+ "path": "/saved",
+ "visitor": {
+  "email": "aisyah@example.id",
+  "name": "Aisyah Putri",
+  "role": "user"
+ },
+ "props": {
+  "items": [
+   {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "when": "2026-12-28",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "quran",
+     "citation": "QS. Ar-Rahman: 13",
+     "arabic": "فَبِأَىِّ ءَالَآءِ رَبِّكُمَا تُكَذِّبَانِ",
+     "translation": "Maka nikmat Tuhan kamu yang manakah yang kamu dustakan?",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS.+Ar-Rahman:+13",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "when": "2026-12-27",
+    "kind": "post",
+    "platform": "media",
+    "author": "Tribun Aceh",
+    "text": "Lawan Fatherlessness, Belasan Ayah dan Anak Motoran Bareng Keliling Banda Aceh",
+    "url": "https://aceh.tribunnews.com/nanggroe/1061273/lawan-fatherlessness-belasan-ayah-dan-anak-motoran-bareng-keliling-banda-aceh"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000003",
+    "when": "2026-12-27",
+    "kind": "post",
+    "platform": "media",
+    "author": "Republika",
+    "text": "Dua Tim Madrasah Asal Jaksel Ini Raih Medali Emas di Kompetisi Riset Internasional UGM",
+    "url": "https://news.republika.co.id/berita/tqpefv483/dua-tim-madrasah-asal-jaksel-ini-raih-medali-emas-di-kompetisi-riset-internasional-ugm"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000004",
+    "when": "2026-12-26",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 2564b",
+     "arabic": "حَدَّثَنِي أَبُو الطَّاهِرِ، أَحْمَدُ بْنُ عَمْرِو بْنِ سَرْحٍ حَدَّثَنَا ابْنُ وَهْبٍ، عَنْ أُسَامَةَ، - وَهُوَ ابْنُ زَيْدٍ - أَنَّهُ سَمِعَ أَبَا سَعِيدٍ، مَوْلَى عَبْدِ اللَّهِ بْنِ عَامِرِ بْنِ كُرَيْزٍ يَقُولُ سَمِعْتُ أَبَا، هُرَيْرَةَ يَقُولُ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم . فَذَكَرَ نَحْوَ حَدِيثِ دَاوُدَ وَزَادَ وَنَقَصَ وَمِمَّا زَادَ فِيهِ إِنَّ اللَّهَ لاَ يَنْظُرُ إِلَى أَجْسَادِكُمْ وَلاَ إِلَى صُوَرِكُمْ وَلَكِنْ يَنْظُرُ إِلَى قُلُوبِكُمْ . وَأَشَارَ بِأَصَابِعِهِ إِلَى صَدْرِهِ .",
+     "translation": "Hadits ini diriwayatkan dari Abu Hurairah dari Rasulullah ﷺ semisal hadits Dāwūd, dengan tambahan dan pengurangan. Di antara tambahannya: “Sesungguhnya Allah tidak melihat kepada jasad-jasad kalian dan tidak pula kepada rupa-rupa kalian, tetapi Dia melihat kepada hati-hati kalian.” Beliau berisyarat dengan jari-jarinya ke dadanya.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+2564b",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000005",
+    "when": "2026-12-25",
+    "kind": "post",
+    "platform": "youtube",
+    "author": "Dakwah-Lens",
+    "text": "Hajar Aswad Pernah Hilang Hampir 22 Tahun",
+    "url": "https://www.youtube.com/watch?v=W927M4I_sTE"
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000006",
+    "when": "2026-12-24",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 2586a",
+     "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ عَبْدِ اللَّهِ بْنِ نُمَيْرٍ، حَدَّثَنَا أَبِي، حَدَّثَنَا زَكَرِيَّاءُ، عَنِ الشَّعْبِيِّ، عَنِ النُّعْمَانِ بْنِ بَشِيرٍ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم مَثَلُ الْمُؤْمِنِينَ فِي تَوَادِّهِمْ وَتَرَاحُمِهِمْ وَتَعَاطُفِهِمْ مَثَلُ الْجَسَدِ إِذَا اشْتَكَى مِنْهُ عُضْوٌ تَدَاعَى لَهُ سَائِرُ الْجَسَدِ بِالسَّهَرِ وَالْحُمَّى .",
+     "translation": "An-Nu'mān bin Basyīr berkata: Rasulullah ﷺ bersabda: “Perumpamaan kaum mukminin dalam saling mencintai, saling menyayangi, dan saling berkasih sayang — adalah seperti satu jasad: apabila satu anggota mengeluh sakit, seluruh jasad turut merasakannya dengan tidak bisa tidur dan demam.”",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+2586a",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000007",
+    "when": "2026-12-23",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "quran",
+     "citation": "QS. Asy-Syarh: 6",
+     "arabic": "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا",
+     "translation": "sesungguhnya sesudah kesulitan itu ada kemudahan.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS.+Asy-Syarh:+6",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000008",
+    "when": "2026-12-22",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 223",
+     "arabic": "حَدَّثَنَا إِسْحَاقُ بْنُ مَنْصُورٍ، حَدَّثَنَا حَبَّانُ بْنُ هِلاَلٍ، حَدَّثَنَا أَبَانٌ، حَدَّثَنَا يَحْيَى، أَنَّ زَيْدًا، حَدَّثَهُ أَنَّ أَبَا سَلاَّمٍ حَدَّثَهُ عَنْ أَبِي مَالِكٍ الأَشْعَرِيِّ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم الطُّهُورُ شَطْرُ الإِيمَانِ وَالْحَمْدُ لِلَّهِ تَمْلأُ الْمِيزَانَ . وَسُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ تَمْلآنِ - أَوْ تَمْلأُ - مَا بَيْنَ السَّمَوَاتِ وَالأَرْضِ وَالصَّلاَةُ نُورٌ وَالصَّدَقَةُ بُرْهَانٌ وَالصَّبْرُ ضِيَاءٌ وَالْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ كُلُّ النَّاسِ يَغْدُو فَبَائِعٌ نَفْسَهُ فَمُعْتِقُهَا أَوْ مُوبِقُهَا",
+     "translation": "Telah menceritakan kepada kami Ishaq bin Manshur, telah menceritakan kepada kami Habban bin Hilal, telah menceritakan kepada kami Aban, telah menceritakan kepada kami Yahya, bahwasanya Zaid menceritakan kepadanya, bahwa Abu Sallam menceritakan kepadanya dari Abu Malik al-Asy'ari, ia berkata: Rasulullah ﷺ bersabda, “Bersuci itu setengah dari iman. Alhamdulillah memenuhi timbangan. Subhanallah dan alhamdulillah memenuhi (apa) antara langit dan bumi. Salat itu cahaya, sedekah itu bukti, sabar itu cahaya terang, dan al-Qur'an itu hujjah untukmu atau melawanmu. Setiap manusia berangkat di pagi hari sebagai penjual diri—ada yang memerdekakan dirinya, dan ada yang membinasakannya.”",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+223",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000009",
+    "when": "2026-12-22",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "quran",
+     "citation": "QS. Al-Baqarah: 153",
+     "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
+     "translation": "Hai orang-orang yang beriman, jadikanlah sabar dan shalat sebagai penolongmu, sesungguhnya Allah beserta orang-orang yang sabar.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS.+Al-Baqarah:+153",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000010",
+    "when": "2026-11-28",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "quran",
+     "citation": "QS. Al-Ma'aarij: 5",
+     "arabic": "فَٱصْبِرْ صَبْرًۭا جَمِيلًا",
+     "translation": "Maka bersabarlah kamu dengan sabar yang baik.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS.+Al-Ma'aarij:+5",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000011",
+    "when": "2026-11-27",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "quran",
+     "citation": "QS. Ash-Shura: 43",
+     "arabic": "وَلَمَن صَبَرَ وَغَفَرَ إِنَّ ذَٰلِكَ لَمِنْ عَزْمِ ٱلْأُمُورِ",
+     "translation": "Tetapi orang yang bersabar dan memaafkan, sesungguhnya (perbuatan) yang demikian itu termasuk hal-hal yang diutamakan.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS.+Ash-Shura:+43",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000012",
+    "when": "2026-11-27",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "quran",
+     "citation": "QS. An-Nahl: 127",
+     "arabic": "وَٱصْبِرْ وَمَا صَبْرُكَ إِلَّا بِٱللَّهِ ۚ وَلَا تَحْزَنْ عَلَيْهِمْ وَلَا تَكُ فِى ضَيْقٍۢ مِّمَّا يَمْكُرُونَ",
+     "translation": "Bersabarlah (hai Muhammad) dan tiadalah kesabaranmu itu melainkan dengan pertolongan Allah dan janganlah kamu bersedih hati terhadap (kekafiran) mereka dan janganlah kamu bersempit dada terhadap apa yang mereka tipu dayakan.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS.+An-Nahl:+127",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000013",
+    "when": "2026-11-26",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "quran",
+     "citation": "QS. Al-Muddaththir: 7",
+     "arabic": "وَلِرَبِّكَ فَٱصْبِرْ",
+     "translation": "Dan untuk (memenuhi perintah) Tuhanmu, bersabarlah.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS.+Al-Muddaththir:+7",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000014",
+    "when": "2026-11-26",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "quran",
+     "citation": "QS. Al-Baqara: 153",
+     "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱسْتَعِينُوا۟ بِٱلصَّبْرِ وَٱلصَّلَوٰةِ ۚ إِنَّ ٱللَّهَ مَعَ ٱلصَّٰبِرِينَ",
+     "translation": "Hai orang-orang yang beriman, jadikanlah sabar dan shalat sebagai penolongmu, sesungguhnya Allah beserta orang-orang yang sabar.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=QS.+Al-Baqara:+153",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000015",
+    "when": "2026-11-25",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "riyad",
+     "citation": "Riyad as-Salihin 632",
+     "arabic": "وعن عائشة رضي الله عنها قالت‏:‏ قال رسول الله صلى الله عليه وسلم‏:‏ “ إن الله رفيق يحب الرفق في الأمر كله” ‏(‏‏(‏متفق عليه‏)‏‏)‏‏.‏",
+     "translation": "'Aishah (May Allah be pleased with her) reported:\nThe Messenger of Allah (ﷺ) said, \"Allah is Forbearer and loves forbearance in all matters.\".",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Riyad+as-Salihin+632",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000016",
+    "when": "2026-11-25",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "bukhari",
+     "citation": "Sahih al-Bukhari 2833",
+     "arabic": "حَدَّثَنِي عَبْدُ اللَّهِ بْنُ مُحَمَّدٍ، حَدَّثَنَا مُعَاوِيَةُ بْنُ عَمْرٍو، حَدَّثَنَا أَبُو إِسْحَاقَ، عَنْ مُوسَى بْنِ عُقْبَةَ، عَنْ سَالِمٍ أَبِي النَّضْرِ، أَنَّ عَبْدَ اللَّهِ بْنَ أَبِي أَوْفَى، كَتَبَ فَقَرَأْتُهُ أَنَّ رَسُولَ اللَّهِ صلى الله عليه وسلم قَالَ ‏ \"‏ إِذَا لَقِيتُمُوهُمْ فَاصْبِرُوا ‏\"‏‏.‏",
+     "translation": "Narrated Salim Abu-An-Nadr:`Abdullah bin Abi `Aufa wrote and I read what he wrote that Allah's Messenger (ﷺ) said, \"When you face them ( i.e. your enemy) then be patient",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+al-Bukhari+2833",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000017",
+    "when": "2026-11-25",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 926a",
+     "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ الْعَبْدِيُّ، حَدَّثَنَا مُحَمَّدٌ، - يَعْنِي ابْنَ جَعْفَرٍ - حَدَّثَنَا شُعْبَةُ، عَنْ ثَابِتٍ، قَالَ سَمِعْتُ أَنَسَ بْنَ مَالِكٍ، يَقُولُ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى ‏\"‏ ‏.‏",
+     "translation": "Telah menceritakan kepada kami Muhammad bin Basysyar al-'Abdi, telah menceritakan kepada kami Muhammad — yaitu Ibnu Ja'far — telah menceritakan kepada kami Syu'bah, dari Tsabit, ia berkata: aku mendengar Anas bin Malik berkata: Rasulullah ﷺ bersabda, \"Kesabaran (yang sejati) adalah pada saat goncangan (musibah) pertama.\"",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+926a",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000018",
+    "when": "2026-11-24",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "bulugh",
+     "citation": "Bulugh al-Maram 1704",
+     "arabic": "وَعَنْ أَنَسٍ ‏- رضى الله عنه ‏- قَالَ: قَالَ رَسُولُ اَللَّهِ ‏- صلى الله عليه وسلم ‏-{ مَنْ كَفَّ غَضَبَهُ, كَفَّ اَللَّهُ عَنْهُ عَذَابَهُ }  أَخْرَجَهُ اَلطَّبَرَانِيُّ فِي\n\" اَلْأَوْسَطِ\".‏  1‏ .‏‏1 ‏- صحيح بشواهده، وحديث أنس عند أبي يعلى، والدولابي أيضا.‏",
+     "translation": "Anas (RAA) narrated that the Messenger of Allah (ﷺ) said:\n“If one restrained his anger, Allah will keep His punishment from him (on the Day of Resurrection).” Related by At-Tabarani in al-Awsat.",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Bulugh+al-Maram+1704",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000019",
+    "when": "2026-11-24",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "fs",
+     "citation": "Fiqh as-Sunnah",
+     "chapter": "الجنائز / التعزية",
+     "arabic": "> التعزية : العزاء: الصبر. والتعزية التصبير والحمل على الصبر بذكر ما يسلي المصاب ويخفف حزنه ويهون عليه مصيبته. حكمها: التعزية مستحبة ولو كان ذميا، لما رواه ابن ماجه والبيهقي بسند حسن عن عمرو بن حزم عن النبي صلى الله عليه وسلم قال: \" ما من مؤمن يعزي أخاه بمصيبة إلا كساه الله عز وجل من حلل الكرامة يوم القيامة \" وهي لا تستحب إلا مرة واحدة. وينبغي أن تكون التعزية لجميع أهل الميت وأقاربه الكبار والصغار والرجال والنساء (1) . سواء أكان ذلك قبل الدفن أم بعده، إلى ثلاثة أيام، إلا إذا كان المعزي أو المعزى غائبا، فلا بأس بالتعزية بعد الثلاث. ألفاظها: والتعزية تؤدى بأي لفظ يخفف المصيبة ويحمل الصبر والسلوان، فإن اقتصر على اللفظ الوارد كان أفضل. روى البخاري عن أسامة بن زيد رضي الله عنهما. قال: أرسلت ابنة النبي صلى الله عليه وسلم إليه إن ابنا لي قبض فأتنا. فأرسل يقرئ السلام ويقول: \" إن لله ما أخذ، وله ما أعطى، وكل شئ عنده بأجل مسمى، فلتصبر، ولتحتسب (2) \" وروى الطبراني والحاكم وابن مردويه بسند فيه رجل ضعيف عن معاذ (1) استثنى العلماء الشابة الفاتنة. فقالوا: لامعز بها الا محارمها. (2) قال النووي: هذا الحديث من أعظم قواعد الاسلام المشتملة على مهمات كثيرة من أصول الدين وفروعه وآدابه والصبر على النوازل كلها والهموم والاسقام، وغير ذلك من الاعراض. ومعنى أن لله تعالى ما أخذ: أن العالم كله ملك لله تعالى، فلم يأخذ ما هو لكم، بل أخذ ما هو له عندكم في معنى العارية. ومعنى له ما أعطى، أن ما وهبه لكم ليس خارجا عن ملكه، بل هو له سبحانه يفعل فيه ما يشاء، وكل شئ عنده بأجل مسمى، فلا تجزعوا، فان من قبضه قد انقضى أجله المسمى، فمحال تأخره أو تقدمه، فإذا علمتم هذا كله، فاصبروا، واحتسبوا ما نزل بكم",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000020",
+    "when": "2026-11-23",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "bn",
+     "citation": "Al-Bidayah wan-Nihayah",
+     "chapter": "فصل في شجاعته صلى الله عليه وسلم",
+     "arabic": "> [فَصْلٌ فِي شَجَاعَتِهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ] ذَكَرْتُ فِي \" التَّفْسِيرِ \" عَنْ بَعْضِ السَّلَفِ أَنَّهُ اسْتَنْبَطَ مِنْ قَوْلِهِ تَعَالَى: {فَقَاتِلْ فِي سَبِيلِ اللَّهِ لَا تُكَلَّفُ إِلَّا نَفْسَكَ وَحَرِّضِ الْمُؤْمِنِينَ} [النساء: 84] . أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ كَانَ مَأْمُورًا أَنْ لَا يَفِرَّ مِنَ الْمُشْرِكِينَ إِذَا وَاجَهُوهُ، وَلَوْ كَانَ وَحْدَهُ، مِنْ قَوْلِهِ: {لَا تُكَلَّفُ إِلَّا نَفْسَكَ} [النساء: 84] وَقَدْ كَانَ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ مِنْ أَشْجَعِ النَّاسِ وَأَصْبَرِ النَّاسِ وَأَجْلِدِهِمْ، مَا فَرَّ قَطُّ مِنْ مَصَافَّ وَلَوْ تَوَلَّى عَنْهُ أَصْحَابُهُ. قَالَ بَعْضُ الصَّحَابَةِ: كُنَّا إِذَا اشْتَدَّ الْحَرْبُ وَحَمِيَ الْبَأْسُ نَتَّقِي بِرَسُولِ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ. فَفِي يَوْمِ بَدْرٍ رَمَى أَلْفَ مُشْرِكٍ بِقَبْضَةٍ مِنْ حَصْبَاءَ، فَنَالَتْهُمْ أَجْمَعِينَ حِينَ قَالَ: ( «شَاهَتِ الْوُجُوهُ» وَكَذَلِكَ يَوْمَ حُنَيْنٍ كَمَا تَقَدَّمَ، وَفَرَّ أَكْثَرُ أَصْحَابِهِ فِي ثَانِي الْحَالِ يَوْمَ أُحُدٍ وَهُوَ ثَابِتٌ فِي مُقَامِهِ لَمْ يَبْرَحْ مِنْهُ، وَلَمْ يَبْقَ مَعَهُ إِلَّا اثْنَا عَشَرَ، قُتِلَ مِنْهُمْ سَبْعَةٌ، وَبَقِيَ الْخَمْسَةُ، وَفِي هَذَا الْوَقْتِ قُتِلَ أُبَيُّ بْنُ خَلَفٍ، لَعَنَهُ اللَّهُ، فَعَجَّلَهُ اللَّهُ إِلَى النَّارِ، وَيَوْمَ حُنَيْنٍ وَلَّى النَّاسُ كُلُّهُمْ، وَكَانُوا يَوْمَئِذٍ اثَّنَيْ عَشَرَ أَلْفًا، وَثَبَتَ هُوَ فِي نَحْوٍ مِنْ مِائَةٍ مِنْ أَصْحَابِهِ وَهُوَ رَاكِبٌ يَوْمَئِذٍ بَغْلَتَهُ، وَهُوَ يَرْكُضُ بِهَا إِلَى نَحْوِ الْعَدُوِّ، وَهُوَ يُنَوِّهُ بِاسْمِهِ الْكَرِيمِ وَيُعْلِنُ بِذَلِكَ",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000021",
+    "when": "2026-11-23",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "hs",
+     "citation": "Hayat as-Sahabah",
+     "chapter": "الباب العاشر باب أخلاق الصحابة وشمائلهم / جود أصحاب النبي صلى الله عليه وسلم / الإيثار / الصبر",
+     "arabic": "جود أصحاب النبي صلى الله عليه وسلم > أخرج الزبير بن بكار وابن عساكر عن ابن عمر رضي الله عنهما قال: جاءت امرأة إلى رسول الله صلى الله عليه وسلم فقالت: إني نويت أن أعطي هذا الثوب أكرم العرب، فقال: «أعطيه هذا الغلام» - يعني سعيد بن العاص رضي الله عنه - وهو واقف، فلذلك سميت الثياب السعيدية. كذا في المنتخب. وقد تقدمت قصص جود الصحابة وكرمهم في إنفاق الأموال. الإيثار أخرج الطبراني عن ابن عمرو رضي الله عنهما قال: أتى علينا زمان وما يري أحد منا أنّه أحق بالدينار والدرهم من أخيه المسلم، وإنا في زمان الدينار والدرهم أحبإلينا من أخينا المسلم - فذكر الحديث. قال الهيثمي: رواه الطبراني بأسانيد وبعضها حسن - اهـ. وقد تقدَّمت قصص الإيثار في شدَّة العطش، وفي قلة الثياب، وفي قصص الأنصار، وفي الإنفاق مع الحاجة. الصبر الصبر على الأمراض مطلقا صبر سيدنا محمد رسول الله صلى الله عليه وسلم عل شدة الحمى أخرج ابن ماجه وابن أبي الدينا والحاكم - واللفظ له وقال صحيح على شرط مسلم وله شواهد كثيرة - عن أبي سعيد رضي الله عنه أنه دخل على رسول الله صلى الله عليه وسلم وهو موعوك عليه قطيفة، فوضع يده فوق القطيفة، فقال: ما أشد حمَّاك يا رسول الله؟ قال: «إنا كذلك يُشددَّ علينا البلاء ويضاعف لنا الأجر» ، ثم قال: يا رسول الله مَنْ؟ أشد الناس بلاء؟ قال: «الأنبياء» ، قال: ثم مَنْ؟ قال: «العلماء» ، قال: ثم مَنْ؟ قال: «الصالحون» ، وكان أحدهم يُبتلى بالقمل حتى يقتله، ويُبتلى أحدهم بالفقر تحى ما يجد إلا العباءة يلبسها، ولأحدهم كان أشد فرحاً بالبلاء من أحدكم بالعطاء» . وكذا في الترغيب؛ وأخرجه البيهقي، كما في الكنزل وأبو نُعيم في الحلية نحوه. وأخرج البيهقي عن أبي عبيدة بن حذيفة رضي الله عنه عن عمته فاطمة رضي الله عنها قالت: أتينا رسول الله صلى الله عليه وسلم في نساء نعوده وقد حُمَّ، فأمر بسقاء فعُقِّ على شجرة ثم اضطجع تحته، فجعل يقطر على فواقه من شدة ما يجد من الحمى، فقلت: يا رسول الله لو دعوتَ الله أن يكشف عنك، فقال: «إنَّ أشد الناس بلاءً الأنبياء، ثم الذين يلونهم، ثم الذين يلونهم، ثم الذين يلونهم» . كذا في الكنزل؛ وأخرجه أحمد والطبراني في الكبير بنحوه، قال الهيثمي: وإسناد أحمد حسن. وأخرج ابن سعد والحاكم والبيهقي عن عائشة رضي الله عنها أن رسول الله صلى الله عليه وسلم طرقه وجع، فجعل يشتكي ويتقلَّب على فراشه، فقالت له عائشة: لو فعل هذا بعضنا جدتَ عليه فقال: «إنَّ المؤمنين ليشدَّد عليهم، وإنَّه ليس من مؤمن تصيبه نكبة شوكة ولا وجع إلا كفَّر الله عنه بها خطيئة ورفع له بها درجة» . كذا في الكنز، وأخرجه أحمد نحوه، قال الهيثمي: ورجاله ثقات.",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000022",
+    "when": "2026-11-22",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "hs",
+     "citation": "Hayat as-Sahabah",
+     "chapter": "الباب العاشر باب أخلاق الصحابة وشمائلهم / صبر المسلمين على موت عمر بن الخطاب",
+     "arabic": "صبر المسلمين على موت عمر بن الخطاب وأخرج ابن سعد وابن مَنِيع وابن عساكر عن الأحنف ابن قيس رضي الله عنه قال: سمعت عمر بن الخطاب رضي الله عنه يقول: إن قريشاً رؤوس الناس لا يدخل أحد منهم في باب إلا دخل معه فيه طائفة من الناس. فلم أدرِ ما تأويل قوله في ذات حتى طُعن، فلما احتُضر أمر صهيباً رضي الله عنه أن يصلي بالناس ثلاثة أيام، وأمر أن يُجعل للناس طعام فيطعموا حتى يستخلفوا إنساناً، فلما رجعوا من الجنازة جيء بالطعام، ووضعت الموائد، فأمسك الناس عنها للحزن الذي هم فيه، فقال العباس ابن عبد المطلب رضي الله عنه: يا أيها الناس إن رسول الله صلى الله عليه وسلم قد مات فأكلنا بعده وشربنا، ومات أبو بكر رضي الله عنه فأكلنا بعده وشربنا، وإنه لا بدَّ من الأكل فكلوا من هذا الطعام، ثم مص6 العباس يده فأكل ومدَّ الناس أيديهم فأكلوا، فعرفت قول عمر إنهم رؤوس الناس. كذا في الكنز؛ وأخرجه الطبراني نحوه، قال الهيثمي: وفيه علي بن زيد وحديثه حسن وبقية رجاله رجال الصحيح. أمر أبي بكر وعلي الناس بالصبر على فَقْد الأقارب وأخرج ابن أبي خيثمة والدينوري في المجالسة وابن عساكر عن أبي عُيينة رضي الله عنه قال: كان أبو بكر الصدضيق رضي الله عنه إذا عزَّى رجلاً قال: ليس مع العزاء مصيبة وليس مع الجزع فائدة. الموت أهون ما قبله وأشد ما بعده، اذكروا فَقْدَ رسول الله صلى الله عليه وسلم تصغر مصيبتكم وأعظمَ الله أجركم. كذا في الكنز. وأخرج ابن عساكر عن سفيان قال: عزّى علي بن أبي طالب رضي الله عنه الأشعث بن قيس رضي الله عنه على ابنه فقال: إن تحزن فقد استحقت منكم الرَّحِم، وإن تصبر ففي الله خَلَف من ابنك، إنك إن صبرت جرى عليك القدر وأنت مأجور، وإن جزعت جرى عليك وأنت مأثوم. كذا في الكنز.",
+     "translation": "",
+     "language": "ar",
+     "grade": null,
+     "more": false,
+     "address": "",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000023",
+    "when": "2026-11-22",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "riyad",
+     "citation": "Riyad as-Salihin 634",
+     "arabic": "وعنها أن النبى صلى الله عليه وسلم قال‏:‏ “إن الرفق لا يكون في شئ إلا زانه، ولا ينزع من شئ إلا شانه” ‏(‏‏(‏رواه مسلم‏)‏‏)‏‏.‏",
+     "translation": "'Aishah (May Allah be pleased with her) reported:\nThe Prophet (ﷺ) said, \"Whenever forbearance is added to something, it adorns it; and whenever it is withdrawn from something, it leaves it defective.\".",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Riyad+as-Salihin+634",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000024",
+    "when": "2026-11-21",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "riyad",
+     "citation": "Riyad as-Salihin 633",
+     "arabic": "وعنها أن النبى صلى الله عليه وسلم قال‏:‏ ‏\n\"‏ إن الله رفيق يحب الرفق، ويعطى على الرفق ما لا يعطى على العنف ومالا يعطى على ما سواه‏\"‏ ‏(‏‏(‏رواه مسلم‏)‏‏)‏‏.‏",
+     "translation": "'Aishah (May Allah be pleased with him) reported:\nThe Prophet (ﷺ) said, \"Allah is Forbearer and He loves forbearance, and rewards for forbearance while He does not reward severity, and does not give for any thing besides it (forbearance).\"",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Riyad+as-Salihin+633",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000025",
+    "when": "2026-11-21",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "riyad",
+     "citation": "Riyad as-Salihin 37",
+     "arabic": "وعن أبي سعيد وأبي هريرة رضي الله عنهما عن النبي صلى الله عليه وسلم قال‏:‏ ‏\n\"‏ما يصيب المسلم من نصب ولا وصب ولا هم ولا حزن ولا أذى ولا غم، حتى الشوكة يشاكها إلا كفر الله بها من خطاياه‏\"‏ ‏(‏‏(‏متفق عليه‏)‏‏)‏ ‏.‏ \n\n'‏و‏ ‏الوصب‏ ‏':‏ المرض .‏",
+     "translation": "Abu Sa'id and Abu Hurairah (May Allah be pleased with him) reported that the Prophet (ﷺ) said:\n\"Never a believer is stricken with a discomfort, an illness, an anxiety, a grief or mental worry or even the pricking of a thorn but Allah will expiate his sins on account of his patience\"..",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Riyad+as-Salihin+37",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000026",
+    "when": "2026-11-20",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "riyad",
+     "citation": "Riyad as-Salihin 637",
+     "arabic": "وعن جرير بن عبد الله رضي الله عنه قال‏:‏ سمعت رسول الله صلى الله عليه وسلم يقول‏:‏ “من يحرم الرفق يحرم الخير كله” ‏(‏‏(‏رواه مسلم‏)‏‏)‏‏.‏",
+     "translation": "Jarir bin 'Abdullah (May Allah be pleased with him) reported:\nMessenger of Allah (ﷺ) said, \"He who is deprived of forbearance and gentleness is, in fact, deprived of all good.\".",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Riyad+as-Salihin+637",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000027",
+    "when": "2026-11-20",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "bukhari",
+     "citation": "Sahih al-Bukhari 1302",
+     "arabic": "حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ، حَدَّثَنَا غُنْدَرٌ، حَدَّثَنَا شُعْبَةُ، عَنْ ثَابِتٍ، قَالَ سَمِعْتُ أَنَسًا ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ الصَّبْرُ عِنْدَ الصَّدْمَةِ الأُولَى ‏\"‏‏.‏",
+     "translation": "Narrated Anas:The Prophet (ﷺ) said, \"The real patience is at the first stroke of a calamity",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+al-Bukhari+1302",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000028",
+    "when": "2026-11-19",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "bukhari",
+     "citation": "Sahih al-Bukhari 6099",
+     "arabic": "حَدَّثَنَا مُسَدَّدٌ، حَدَّثَنَا يَحْيَى بْنُ سَعِيدٍ، عَنْ سُفْيَانَ، قَالَ حَدَّثَنِي الأَعْمَشُ، عَنْ سَعِيدِ بْنِ جُبَيْرٍ، عَنْ أَبِي عَبْدِ الرَّحْمَنِ السُّلَمِيِّ، عَنْ أَبِي مُوسَى ـ رضى الله عنه ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ \"‏ لَيْسَ أَحَدٌ ـ أَوْ لَيْسَ شَىْءٌ ـ أَصْبَرَ عَلَى أَذًى سَمِعَهُ مِنَ اللَّهِ، إِنَّهُمْ لَيَدْعُونَ لَهُ وَلَدًا، وَإِنَّهُ لَيُعَافِيهِمْ وَيَرْزُقُهُمْ ‏\"‏‏.‏",
+     "translation": "Narrated Abu Musa:The Prophet (ﷺ) said: None is more patient than Allah against the harmful saying. He hears from the people they ascribe children to Him, yet He gives them health and (supplies them with) provision",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+al-Bukhari+6099",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000029",
+    "when": "2026-11-19",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "bukhari",
+     "citation": "Sahih al-Bukhari 7378",
+     "arabic": "حَدَّثَنَا عَبْدَانُ، عَنْ أَبِي حَمْزَةَ، عَنِ الأَعْمَشِ، عَنْ سَعِيدِ بْنِ جُبَيْرٍ، عَنْ أَبِي عَبْدِ الرَّحْمَنِ السُّلَمِيِّ، عَنْ أَبِي مُوسَى الأَشْعَرِيِّ، قَالَ قَالَ النَّبِيُّ صلى الله عليه وسلم ‏ \"‏ مَا أَحَدٌ أَصْبَرُ عَلَى أَذًى سَمِعَهُ مِنَ اللَّهِ، يَدَّعُونَ لَهُ الْوَلَدَ، ثُمَّ يُعَافِيهِمْ وَيَرْزُقُهُمْ ‏\"‏‏.‏",
+     "translation": "Narrated Abu Musa Al-Ash`ari:The Prophet (ﷺ) said, \"None is more patient than Allah against the harmful and annoying words He hears (from the people): They ascribe children to Him, yet He bestows upon them health and provision",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+al-Bukhari+7378",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000030",
+    "when": "2026-11-19",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "bukhari",
+     "citation": "Sahih al-Bukhari 5644",
+     "arabic": "حَدَّثَنَا إِبْرَاهِيمُ بْنُ الْمُنْذِرِ، قَالَ حَدَّثَنِي مُحَمَّدُ بْنُ فُلَيْحٍ، قَالَ حَدَّثَنِي أَبِي، عَنْ هِلاَلِ بْنِ عَلِيٍّ، مِنْ بَنِي عَامِرِ بْنِ لُؤَىٍّ عَنْ عَطَاءِ بْنِ يَسَارٍ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ مَثَلُ الْمُؤْمِنِ كَمَثَلِ الْخَامَةِ مِنَ الزَّرْعِ مِنْ حَيْثُ أَتَتْهَا الرِّيحُ كَفَأَتْهَا، فَإِذَا اعْتَدَلَتْ تَكَفَّأُ بِالْبَلاَءِ، وَالْفَاجِرُ كَالأَرْزَةِ صَمَّاءَ مُعْتَدِلَةً حَتَّى يَقْصِمَهَا اللَّهُ إِذَا شَاءَ ‏\"‏‏.‏",
+     "translation": "Narrated Abu Huraira:Allah's Messenger (ﷺ) said, \"The example of a believer is that of a fresh tender plant; from whatever direction the wind comes, it bends it, but when the wind becomes quiet, it becomes straight again. Similarly, a believer is afflicted with calamities (but he remains patient till Allah removes his difficulties.) And an impious wicked person is like a pine tree which keeps hard and straight till Allah cuts (breaks) it down when He wishes.\" (See Hadith No. 558, Vol)",
+     "language": "en",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+al-Bukhari+5644",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000031",
+    "when": "2026-11-18",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 1377a",
+     "arabic": "حَدَّثَنِي زُهَيْرُ بْنُ حَرْبٍ، حَدَّثَنَا عُثْمَانُ بْنُ عُمَرَ، أَخْبَرَنَا عِيسَى بْنُ حَفْصِ بْنِ عَاصِمٍ، حَدَّثَنَا نَافِعٌ، عَنِ ابْنِ عُمَرَ، قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏ \"‏ مَنْ صَبَرَ عَلَى لأْوَائِهَا كُنْتُ لَهُ شَفِيعًا أَوْ شَهِيدًا يَوْمَ الْقِيَامَةِ ‏\"‏ ‏.‏",
+     "translation": "Telah menceritakan kepadaku Zuhair bin Harb, telah menceritakan kepada kami 'Utsman bin 'Umar, telah mengabarkan kepada kami 'Isa bin Hafsh bin 'Ashim, telah menceritakan kepada kami Nafi', dari Ibnu 'Umar, ia berkata: Aku mendengar Rasulullah ﷺ bersabda: \"Siapa yang sabar atas kesempitannya, aku menjadi pemberi syafaat atau saksi baginya pada hari Kiamat.\"",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+1377a",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000032",
+    "when": "2026-11-18",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 1378c",
+     "arabic": "وَحَدَّثَنَا يُوسُفُ بْنُ عِيسَى، حَدَّثَنَا الْفَضْلُ بْنُ مُوسَى، أَخْبَرَنَا هِشَامُ بْنُ عُرْوَةَ، عَنْ صَالِحِ بْنِ أَبِي صَالِحٍ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏ \"‏ لاَ يَصْبِرُ أَحَدٌ عَلَى لأْوَاءِ الْمَدِينَةِ ‏\"‏ ‏.‏ بِمِثْلِهِ ‏.‏",
+     "translation": "Dan telah menceritakan kepada kami Yusuf bin 'Isa, telah menceritakan kepada kami al-Fadhl bin Musa, telah mengabarkan kepada kami Hisyam bin 'Urwah, dari Shalih bin Abi Shalih, dari ayahnya, dari Abu Hurairah, ia berkata: Rasulullah ﷺ bersabda: \"Tidaklah seseorang bersabar atas kesempitan Madinah...\" semisalnya. (Matan: lihat riwayat 3347)",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+1378c",
+     "saved": true
+    }
+   },
+   {
+    "id": "00000000-0000-4000-8000-000000000033",
+    "when": "2026-11-17",
+    "kind": "kitab",
+    "passage": {
+     "key": "",
+     "corpus": "muslim",
+     "citation": "Sahih Muslim 1377c",
+     "arabic": "وَحَدَّثَنَا ابْنُ رَافِعٍ، حَدَّثَنَا ابْنُ أَبِي فُدَيْكٍ، أَخْبَرَنَا الضَّحَّاكُ، عَنْ قَطَنٍ الْخُزَاعِيِّ، عَنْ يُحَنِّسَ، مَوْلَى مُصْعَبٍ عَنْ عَبْدِ اللَّهِ بْنِ عُمَرَ، قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏ \"‏ مَنْ صَبَرَ عَلَى لأْوَائِهَا وَشِدَّتِهَا كُنْتُ لَهُ شَهِيدًا أَوْ شَفِيعًا يَوْمَ الْقِيَامَةِ ‏\"‏ ‏.‏ يَعْنِي الْمَدِينَةَ ‏.‏",
+     "translation": "Dan telah menceritakan kepada kami Ibnu Rafi', telah menceritakan kepada kami Ibnu Abi Fudaik, telah mengabarkan kepada kami adh-Dhahhak, dari Qathan al-Khuza'i, dari Yuhannis maula Mush'ab, dari 'Abdullah bin 'Umar, ia berkata: Aku mendengar Rasulullah ﷺ bersabda: \"Siapa yang sabar atas kesempitan dan kepayahannya, aku menjadi saksi atau pemberi syafaat baginya pada hari Kiamat.\" Yakni Madinah.",
+     "language": "id",
+     "grade": null,
+     "more": false,
+     "address": "/kitab?q=Sahih+Muslim+1377c",
+     "saved": true
+    }
+   }
+  ],
+  "only": null,
+  "counts": {
+   "kitab": 30,
+   "post": 3
+  },
+  "opened": false
+ }
+}
