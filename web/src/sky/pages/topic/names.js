@@ -49,11 +49,13 @@ export function placeNote({ w, top, note, numbers, object, from }) {
 export function placeNames({ w, floor, tops, names, numbers, object, until }) {
   const edge = tops.map(curve),
     ridge = edge.at(-1),
+    fade = Math.max(w * 0.05, 6), // the hill fades away at both ends (topic.css)
+    last = Math.min(until - 6, w - fade),
     placed = [];
   return names.map((name, i) => {
     const under = i ? edge[i - 1] : () => floor;
     let best = null;
-    for (let x = Math.max(w * 0.05, 6) + name.w / 2; x <= until - 6 - name.w / 2; x += 2) {
+    for (let x = fade + name.w / 2; x <= last - name.w / 2; x += 2) {
       const xs = span(x, name.w + 12),
         top = Math.max(...xs.map(edge[i])),
         room = Math.min(...xs.map(under)) - top;

@@ -51,6 +51,9 @@ function check(layers: number[][], hatched: number, phone: boolean) {
     expect(box.x + box.w / 2, said).toBeLessThanOrEqual(w);
     if (inside) {
       expect(box.x + box.w / 2, said).toBeLessThanOrEqual(until);
+      // The hill fades away at both ends (topic.css): dark letters on it would be lost there.
+      expect(box.x - box.w / 2, said).toBeGreaterThan(w * 0.05 - 0.01);
+      expect(box.x + box.w / 2, said).toBeLessThan(w * 0.95 + 0.01);
       for (const x of xs) {
         expect(box.y - box.h / 2, said).toBeGreaterThan(edges[i](x) + 2);
         expect(box.y + box.h / 2, said).toBeLessThan((i ? edges[i - 1](x) : floor) - 2);
@@ -78,6 +81,10 @@ describe("the names on the hill of a theme", () => {
     expect(wide.map((p) => p.inside)).toEqual([true, false]);
     // One steep day of a quiet week: beside it.
     expect(check([[0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 1]], 2, true).map((p) => p.inside)).toEqual([false, false]);
+  });
+
+  it("keeps a name out of the fading end of a hill that is highest there", () => {
+    expect(check([[0, 0, 0, 0, 2, 5, 7], [0, 0, 0, 0, 1, 0, 0]], 0, false).map((p) => p.inside)).toEqual([true, false]);
   });
 
   it("finds a readable place in every kind of week, on a phone and on a wide screen", () => {

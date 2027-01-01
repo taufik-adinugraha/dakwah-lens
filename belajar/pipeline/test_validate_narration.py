@@ -1210,17 +1210,21 @@ class NarrationValidation(unittest.TestCase):
     def test_compose_lines_follow_the_frames(self):
         lines = B.build_lines(LESSONS, LIBRARY, LEX, COMPOSE)["al-fatihah"]
         ids = [lid for lid in lines if lid.startswith("al-fatihah:1:")]
-        # recite → what the ayah brings (the lesson map, plan L23 and L26: one step per group of its
-        # card, one sentence per line since 2026-10-15) → each word: its gloss line, then its
-        # frames' lines (rule 14). The harakat primer stood between them until 2026-10-13; it is
+        # recite → what each word means, one after another (the meaning first, 2026-12-30) → what the
+        # ayah brings (the lesson map, plan L23 and L26: one step per group of its card, one sentence
+        # per line since 2026-10-15) → each word: its gloss line, then its frames' lines (rule 14). The harakat primer stood between them until 2026-10-13; it is
         # lesson zero's now.
         # … and, since the same day, the warm-up that opens the lesson stands before the first word.
         # (The learnt-so-far line "map:learnt" stood before map:again until 2026-10-17.)
-        self.assertEqual(ids[1:7], ["al-fatihah:1:recite", "al-fatihah:1:map:new", "al-fatihah:1:map:again",
-                                    "al-fatihah:1:map:later", "al-fatihah:1:map:focus", "al-fatihah:1:ex:word-kind:intro"])
+        # The warm-up itself begins with what the three kinds of word are, in this first ayah only.
+        opening = ["al-fatihah:1:recite", *[f"al-fatihah:1:meaning:{n}" for n in range(1, 5)], "al-fatihah:1:map:new",
+                   "al-fatihah:1:map:again", "al-fatihah:1:map:later", "al-fatihah:1:map:focus"]
         warm = [lid for lid in ids if ":ex:word-kind:" in lid]
-        self.assertEqual(warm, ["al-fatihah:1:ex:word-kind:intro", *[f"al-fatihah:1:ex:word-kind:{n}:why" for n in range(1, 6)]])
-        self.assertEqual(ids[6 + len(warm)], "al-fatihah:1:w1")
+        self.assertEqual(warm, ["al-fatihah:1:ex:word-kind:kinds", "al-fatihah:1:ex:word-kind:intro",
+                                *[f"al-fatihah:1:ex:word-kind:{n}:why" for n in range(1, 6)]])
+        self.assertEqual(ids[1:], [*opening, *warm, *ids[1 + len(opening) + len(warm):]])
+        self.assertEqual(ids[1 + len(opening) + len(warm)], "al-fatihah:1:w1")
+        self.assertEqual([lid for lid in lines if lid.endswith(":ex:word-kind:kinds")], warm[:1])
         # Every other exercise's lines still follow the structure.
         self.assertGreater(ids.index("al-fatihah:1:ex:tap-word:intro"), ids.index("al-fatihah:1:structure:4"))
         zero = [lid for lid in lines if lid.startswith("al-fatihah:0:")]
@@ -1543,9 +1547,12 @@ class LessonMapLines(unittest.TestCase):
                 self.assertNotIn("frame", ln)
                 self.assertLessEqual(len(ln["text"]), V.MAX_LINE)
                 self.assertEqual(V.held(ln["text"], LEX), [], "every Al-Fatihah map line is renderable")
-        # Where each sits: right after the imam's recitation, right before the recap.
+        # Where each sits: right after the imam's recitation and the words' meanings, right before the recap.
         order = [lid for lid in lines if lid.startswith("al-fatihah:2:")]
         at = order.index("al-fatihah:2:recite")
+        meanings = [f"al-fatihah:2:meaning:{n}" for n in range(1, 5)]
+        self.assertEqual(order[at + 1:at + 1 + len(meanings)], meanings)
+        at += len(meanings)
         self.assertEqual(order[at + 1:at + 1 + len(V.MAP_OPENING)], [f"al-fatihah:2:{p}" for p in V.MAP_OPENING])
         end = order.index("al-fatihah:2:recap")
         self.assertEqual(order[end - len(V.MAP_CLOSING):end], [f"al-fatihah:2:{p}" for p in V.MAP_CLOSING])
