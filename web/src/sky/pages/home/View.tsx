@@ -89,7 +89,7 @@ export function HomeView({
           {t("title")}
         </h1>
         <p className="ini-apa">
-          <span>{t.rich("what", nowrap)}</span> <span>{tSky("free")}</span>
+          <span>{t.rich("what", nowrap)}</span>
         </p>
         <canvas className="darat" aria-hidden="true" />
         {/* What moves can be stopped first: before the ring in the keyboard's order, in the corner to the eye. */}
