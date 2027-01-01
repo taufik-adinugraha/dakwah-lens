@@ -91,6 +91,12 @@
     opacity: var(--pudar, 1);
     pointer-events: none;
   }
+  /* the smallest phones: two lines, a third would touch the objects at the back */
+  @media (max-width: 340px) {
+    .ini-apa {
+      font-size: 16px;
+    }
+  }
   .cincin {
     position: absolute;
     left: 50%;
