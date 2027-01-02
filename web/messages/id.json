@@ -2274,6 +2274,22 @@
     "voice_note": "Bacaan Arabnya suara AI, bukan pengganti belajar dari guru.",
     "note": "Teks Arab dan terjemahan diambil dari kitab hadits yang dirujuk. Bacaan latin disediakan sebagai alat bantu, bukan pengganti belajar membaca Arab dari guru."
   },
+  "Dzikir": {
+    "title": "Dzikir pagi dan petang",
+    "heading": "Dzikir <b>pagi dan petang</b>",
+    "what": "Daftar dzikir",
+    "pagi": "Dzikir Pagi",
+    "petang": "Dzikir Petang",
+    "pagi_when": "Setelah Subuh",
+    "petang_when": "Setelah Ashar",
+    "times": "{n}×",
+    "count": "Hitung bacaan",
+    "done": "Alhamdulillah, {time} selesai.",
+    "again": "Ulangi dari awal",
+    "all": "Doa lainnya",
+    "voice_note": "Ayat Al-Qur'an dibaca Syekh Mishary Alafasy. Dzikir lain suara AI, bukan pengganti belajar dari guru.",
+    "note": "Teks Arab diambil dari Al-Qur'an dan kitab hadits yang disebut di tiap bacaan, lalu dicocokkan dengan Hisnul Muslim. Bacaan latin hanya alat bantu, bukan pengganti belajar membaca Arab dari guru."
+  },
   "Search": {
     "meta_title": "Cari di Dakwah-Lens",
     "title": "Mau cari <b>apa?</b>",

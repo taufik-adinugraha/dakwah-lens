@@ -4,8 +4,10 @@ import recordings from "@/data/doa-suara.json";
 
 import { anchorsOf, duasForTopic, PUBLISHED } from "./doa";
 import { DOA_MEDIA, doaVoice } from "./doa-voice";
+import { recordedDzikir } from "./dzikir";
 
-const byAnchor = new Map(PUBLISHED.map((d) => [anchorsOf(d)[0], d]));
+/** What each recording was read from: a du'a of the library, or a text of the two lists of dzikir. */
+const textOf = new Map([...PUBLISHED.map((d) => [anchorsOf(d)[0], d.arabic] as const), ...recordedDzikir()]);
 /** Only the letters, so that a vowel sign more or less hides nothing. */
 const letters = (t: string) =>
   t
@@ -17,10 +19,10 @@ const letters = (t: string) =>
 describe("the recordings of the du'a", () => {
   it("belong to a du'a of the site, and were read from the very text it shows", () => {
     for (const [anchor, { file }] of Object.entries(recordings)) {
-      const d = byAnchor.get(anchor);
-      expect(d, anchor).toBeDefined();
-      expect(doaVoice(anchor, d!.arabic), anchor).toBe(DOA_MEDIA + file);
-      expect(doaVoice(anchor, `${d!.arabic} `), anchor).toBeUndefined();
+      const arabic = textOf.get(anchor)!;
+      expect(arabic, anchor).toBeDefined();
+      expect(doaVoice(anchor, arabic), anchor).toBe(DOA_MEDIA + file);
+      expect(doaVoice(anchor, `${arabic} `), anchor).toBeUndefined();
       expect(file).toMatch(new RegExp(`^${anchor}\\.[0-9a-f]{10}\\.mp3$`));
     }
   });
@@ -37,9 +39,11 @@ describe("the recordings of the du'a", () => {
       "ربنا ظلمنا انفسنا",
       "حسبنا الله ونعم الوكيل",
       "لا اله الا انت سبحانك اني كنت",
+      "الله لا اله الا هو الحي القيوم",
+      "حسبي الله لا اله الا هو",
     ].map(letters);
     for (const anchor of Object.keys(recordings)) {
-      const text = letters(byAnchor.get(anchor)!.arabic);
+      const text = letters(textOf.get(anchor)!);
       expect(
         VERSES.filter((v) => text.includes(v)),
         anchor,
@@ -49,7 +53,6 @@ describe("the recordings of the du'a", () => {
 
   it("are there for the whole of a topic or for none of it, but for the verses", () => {
     for (const [slug, silent] of [
-      ["pagi-petang", ["riyadhus-shalihin-1461"]],
       ["rezeki", []],
       ["sakit-syifa", []],
     ] as const)

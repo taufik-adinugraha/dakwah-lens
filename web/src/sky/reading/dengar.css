@@ -1,5 +1,5 @@
 /* The sound of a du'a: a round button beside its heading, and while it is heard its Arabic stands in colour. */
-:where([data-halaman="doa-topic"]) {
+:where([data-baca]) {
   .atas-d {
     display: flex;
     align-items: center;

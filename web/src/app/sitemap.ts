@@ -10,6 +10,7 @@ import { SITE_URL } from "@/lib/seo";
 import { ENGLISH_ON } from "@/i18n/routing";
 import { videoPath } from "@/lib/video";
 import { DOA_LIBRARY_UPDATED, TOPICS } from "@/lib/doa";
+import { DZIKIR_TOPIC, DZIKIR_UPDATED, dzikirPath, TIMES } from "@/lib/dzikir";
 
 // Render at request time against the live DB. (As a build-time static
 // route the briefing query ran in the Docker build container, which has
@@ -148,10 +149,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
     alternates: alternates("/doa", false),
   });
+  const dzikirUpdated = new Date(`${DZIKIR_UPDATED}T00:00:00+07:00`);
+  for (const time of TIMES) {
+    entries.push({
+      url: `${SITE_URL}/id${dzikirPath(time)}`,
+      lastModified: dzikirUpdated,
+      changeFrequency: "monthly",
+      priority: 0.9,
+      alternates: alternates(dzikirPath(time), false),
+    });
+  }
   for (const t of TOPICS) {
     entries.push({
       url: `${SITE_URL}/id/doa/${t.slug}`,
-      lastModified: doaUpdated,
+      lastModified: t.slug === DZIKIR_TOPIC ? dzikirUpdated : doaUpdated,
       changeFrequency: "monthly",
       priority: 0.8,
       alternates: alternates(`/doa/${t.slug}`, false),

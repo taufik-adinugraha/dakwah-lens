@@ -5,6 +5,7 @@ import { setRequestLocale } from "next-intl/server";
 import { JsonLd } from "@/components/JsonLd";
 import { anchorsOf, duasForTopic, getTopic, hrCitation, joinId, sourceName, sourcesOf, TOPICS, type Topic } from "@/lib/doa";
 import { doaVoice } from "@/lib/doa-voice";
+import { DZIKIR_TOPIC } from "@/lib/dzikir";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/seo-schema";
 import { shared } from "@/lib/share";
@@ -13,12 +14,12 @@ import { lanterns } from "@/sky/pages/doa/topics";
 
 /**
  * One topic of the du'a library, what people search for: "doa minta rezeki". The library is a file of the build, so all
- * sixteen are made at build time.
+ * are made at build time; that of the dzikir has a page of its own (../pagi-petang).
  *
  * The canonical address is the Indonesian one: these texts are in Indonesian only, and /en/doa/<topic> has the same body.
  */
 export function generateStaticParams() {
-  return TOPICS.map((t) => ({ topic: t.slug }));
+  return TOPICS.filter((t) => t.slug !== DZIKIR_TOPIC).map((t) => ({ topic: t.slug }));
 }
 
 type Props = PageProps<"/[locale]/doa/[topic]">;

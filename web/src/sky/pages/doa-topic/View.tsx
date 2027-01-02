@@ -13,7 +13,7 @@ import {
 import { SkyLink } from "@/sky/SkyLink";
 
 import "@/sky/reading/baca.css";
-import "./doa-topic.css";
+import "@/sky/reading/dengar.css";
 import { DoaTopicScript } from "./DoaTopicScript";
 import { openings } from "./openings";
 
