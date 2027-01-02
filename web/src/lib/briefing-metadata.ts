@@ -6,7 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { briefingSlug, getBriefingBySlug, type DELIVERABLE_HEADING_PATTERNS } from "@/lib/briefing-data";
 import { isBriefingListed } from "@/lib/briefing-listing";
 import { localeAwareFormat } from "@/lib/date-id";
-import { clipWords, leadParagraph, openingSentences } from "@/lib/khutbah-kultum";
+import { clipWords, leadParagraph, openingSentences, sectionTitle } from "@/lib/khutbah-kultum";
 import { localeAlternates } from "@/lib/seo";
 import { shared } from "@/lib/share";
 
@@ -43,6 +43,26 @@ export async function partLine(locale: string, part: Part, publishedAt: Date): P
   if (part.startsWith("artikel-")) return t("part_fiqh", { date });
   if (part.startsWith("tafsir-")) return t("part_tafsir", { date });
   return t(`part_${part as Exclude<Part, `artikel-${number}` | `tafsir-${number}`>}`, { date });
+}
+
+/**
+ * The title of one part for search engines and shared links: what it is, in the words people search with, then
+ * its own title ("Khutbah Jumat 1 Januari 2027: Empat Pertanyaan yang Menunggu Jawaban Kita"). The heading in the
+ * briefing says "Artikel 1 — …" and "Tafsir 3 — …", which nobody types into Google. A heading without a title of its
+ * own stays. `friday`: the Friday a khutbah is written for (fridayOf, sky/pages/home/data.ts); people look for the
+ * khutbah of that day. An occasion's khutbah is saved long before its day, so it goes without.
+ */
+export async function partTitle(locale: string, part: Part, heading: string, friday?: Date | null): Promise<string> {
+  const title = sectionTitle(heading);
+  if (!title) return heading;
+  const t = await getTranslations({ locale, namespace: "Share" });
+  if (part === "khutbah" && friday) {
+    const date = localeAwareFormat(friday, locale, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    return t("title_khutbah_on", { date, title });
+  }
+  if (part.startsWith("artikel-")) return t("title_fiqh", { title });
+  if (part.startsWith("tafsir-")) return t("title_tafsir", { title });
+  return t(`title_${part as Exclude<Part, `artikel-${number}` | `tafsir-${number}`>}`, { title });
 }
 
 /**

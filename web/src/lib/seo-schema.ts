@@ -23,7 +23,8 @@ const PUBLISHER: Json = {
   },
 };
 
-const AUTHOR: Json = { "@type": "Organization", name: "Sukses & Berkah Group" };
+/** With a page about them (Google asks for a name and an address of the author). */
+const AUTHOR: Json = { "@type": "Organization", name: "Sukses & Berkah Group", url: `${SITE_URL}/id/about` };
 
 /** Strip markdown to readable plain text (keeps Arabic; collapses space). */
 export function stripMarkdown(md: string): string {
@@ -80,6 +81,8 @@ export function articleSchema(opts: {
   datePublished: Date;
   locale: string;
   section?: string | null;
+  /** The page's own share picture, 1200 x 630. */
+  image?: string;
 }): Json {
   return {
     "@context": "https://schema.org",
@@ -93,6 +96,7 @@ export function articleSchema(opts: {
     publisher: PUBLISHER,
     isAccessibleForFree: true,
     ...(opts.section ? { articleSection: opts.section } : {}),
+    ...(opts.image ? { image: [opts.image] } : {}),
     mainEntityOfPage: { "@type": "WebPage", "@id": opts.url },
     url: opts.url,
   };
@@ -199,7 +203,9 @@ export function websiteSchema(): Json {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Dakwah-Lens",
-    url: SITE_URL,
+    // Other ways people write it; Google may use one where the name itself is not clear enough.
+    alternateName: ["Dakwah Lens", "DakwahLens", "dakwah-lens.id"],
+    url: `${SITE_URL}/`,
     inLanguage: "id",
   };
 }

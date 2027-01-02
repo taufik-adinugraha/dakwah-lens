@@ -20,6 +20,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/media">)
   return {
     title,
     description,
+    // Two doors, to the videos and to the flyers: both are in the index themselves, this page has nothing of its own.
+    robots: { index: false, follow: true },
     alternates: localeAlternates({ locale, canonicalPath: "/media" }),
     openGraph: shared({ locale, picture: "/media", title, description }),
   };
