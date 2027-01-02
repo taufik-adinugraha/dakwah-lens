@@ -234,15 +234,21 @@ describe("newestVideos (the home page)", () => {
     expect((await newestVideos(2)).map((v) => v.youtubeId)).toEqual(["AAAAAAAAAA1", "BBBBBBBBBB2"]);
   });
 
-  it("is empty without the feed: the curated list is not the newest", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => { throw new Error("network down"); }));
-    expect(await newestVideos(4)).toEqual([]);
+  // 2 January 2027: YouTube's feeds answered 503 for everyone, and the home page's videos were an empty place.
+  it("is the newest of the curated list when YouTube does not answer", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 503 })));
+    expect(await newestVideos(3)).toEqual(CURATED.slice(0, 3));
+  });
+
+  it("has the curated list newest first, so that its first ones are the newest", () => {
+    const days = CURATED.map((v) => v.published);
+    expect(days).toEqual([...days].sort().reverse());
   });
 
   it("does not hold the page for a slow YouTube, and has the feed for the next visitor", async () => {
     let answer: (r: Response) => void = () => {};
     vi.stubGlobal("fetch", vi.fn(() => new Promise<Response>((done) => { answer = done; })));
-    expect(await newestVideos(4, 5)).toEqual([]);
+    expect(await newestVideos(4, 5)).toEqual(CURATED.slice(0, 4));
     answer(new Response(FEED, { status: 200 }));
     expect(await newestVideos(4)).toHaveLength(3);
   });
