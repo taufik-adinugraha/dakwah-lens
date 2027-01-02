@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   const t = await getTranslations({ locale, namespace: "Hub" });
   const ta = await getTranslations({ locale, namespace: "App" });
   const to = await getTranslations({ locale, namespace: "Og" });
-  const title = `${t("heading")} · Dakwah-Lens`;
+  const title = `${t("meta_title")} · Dakwah-Lens`;
   return {
     title: { absolute: title },
     description: ta("description"),

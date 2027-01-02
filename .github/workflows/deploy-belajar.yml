@@ -862,7 +862,7 @@ jobs:
             /tmp/shots-run/shots/*.json
             /tmp/shots-run/waris-plan.json
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 3
 
   # Line breaks, measured in Chromium at three text sizes on a phone and a desktop.
   linebreaks:
@@ -954,7 +954,7 @@ jobs:
             /tmp/shots-run/shots/*.json
             /tmp/shots-run/waris-plan.json
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 3
 
   # The Mu'awwidzat, on a container with every surah listed.
   surahs:
@@ -1068,7 +1068,7 @@ jobs:
             /tmp/shots-run/shots/*.json
             /tmp/shots-run/waris-plan.json
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 3
 
   # Ilmu Waris, on a container with the switch on.
   waris:
@@ -1177,7 +1177,7 @@ jobs:
             /tmp/shots-run/shots/*.json
             /tmp/shots-run/waris-plan.json
           if-no-files-found: warn
-          retention-days: 14
+          retention-days: 3
 
   # A pull-request run that passed everything leaves a marker named after the git TREE it tested;
   # the gate of the push to main that merges the same tree finds it and does not test it again.

@@ -2,11 +2,12 @@
   "App": {
     "name": "Belajar",
     "title_template": "%s · Belajar · Dakwah-Lens",
-    "description": "Pelajaran agama yang singkat dan bersumber dari kitab. Saat ini: bahasa Arab Al-Qur'an, kata demi kata, dengan ayat yang dibacakan imam sungguhan.",
+    "description": "Belajar bahasa Arab Al-Qur'an kata demi kata: arti setiap kata, akar katanya, kosakata yang paling sering muncul, dan ayat yang dibacakan imam sungguhan.",
     "nav_concepts": "Konsep tata bahasa"
   },
   "Hub": {
     "heading": "Belajar",
+    "meta_title": "Belajar Bahasa Arab Al-Qur'an, Kata demi Kata",
     "video_cta": "Video singkat 2 menit",
     "video_where": "(video di YouTube, terbuka di tab baru)"
   },
@@ -542,6 +543,7 @@
   },
   "KosakataPath": {
     "title": "Belajar bertahap",
+    "meta_title": "Hafalkan kosakata Al-Qur'an bertahap, 10 kata sekali belajar",
     "tab_all": "Semua kata",
     "tab_path": "Belajar bertahap",
     "tabs_label": "Cara belajar kosakata",
