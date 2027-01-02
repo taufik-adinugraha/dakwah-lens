@@ -1082,7 +1082,7 @@ a.panah:hover::after,
   opacity: 1;
 }
 /* the example makes room as soon as one goes into the field: it must not look like something already typed */
-.mengetik input:focus::placeholder {
+.mengetik:not(.contoh-jalan) input:focus::placeholder {
   opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {
