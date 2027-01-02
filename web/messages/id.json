@@ -47,7 +47,7 @@
     "close": "Tutup"
   },
   "Nav": {
-    "atlas": "Atlas Dunia Islam",
+    "atlas": "Atlas Sejarah Islam",
     "video": "Video",
     "dakwah_kit": "Bahan Dakwah",
     "kitab_doa": "Kitab & Doa",
@@ -72,7 +72,7 @@
     "skip": "Langsung ke isi",
     "parts": "Bagian utama",
     "part": {
-      "atlas": "Atlas<i> Dunia Islam</i>",
+      "atlas": "Atlas<i> Sejarah Islam</i>",
       "video": "Video",
       "bahan": "Bahan<i> Dakwah</i>",
       "belajar": "Belajar<i> Al-Qur'an</i>",
@@ -129,7 +129,7 @@
   },
   "Home": {
     "title": "Dakwah-Lens: jelajahi, pelajari, sampaikan. Sejarah Islam, video, Al-Qur'an, dan bahan dakwah.",
-    "what": "Ensiklopedi Islam, khutbah, kultum, doa, video, dan pelajaran <u>Al-Qur'an.</u>",
+    "what": "Ensiklopedi Islam, khutbah, kultum, <u>dzikir & doa,</u> video, dan pelajaran <u>Al-Qur'an.</u>",
     "previous": "Sebelumnya",
     "next": "Berikutnya",
     "pause": "Jeda",
@@ -2168,7 +2168,7 @@
     "not_opened": "belum dibuka",
     "left": "{n} lagi",
     "place_open": "Buka {name}",
-    "atlas_open": "Buka Atlas Dunia Islam",
+    "atlas_open": "Buka Atlas Sejarah Islam",
     "watch": "Tonton",
     "watch_again": "Tonton lagi",
     "resume": "Lanjut dari {time}",
