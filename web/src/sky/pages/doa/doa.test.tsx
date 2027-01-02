@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { anchorsOf, DUAS, duaAnchor, duasForTopic, PUBLISHED, sourceLine, sourceName, TOPICS } from "@/lib/doa";
+import { doaVoice } from "@/lib/doa-voice";
 import { parseReference } from "@/lib/kitab-reference";
 import { messages, renderSky, textOf } from "@/sky/test/render";
 
@@ -23,6 +24,7 @@ const topicPage = (slug: string) =>
         arabic: d.arabic,
         latin: d.transliteration,
         meaning: d.translation_id,
+        voice: doaVoice(anchorsOf(d)[0], d.arabic),
         sources: d.entries.map((e) => ({ name: sourceName(e), citation: e.citation })),
       }))}
     />,
@@ -82,7 +84,9 @@ describe("a topic page", () => {
     const d = duasForTopic("rezeki").find((one) => sourceLine(one) === "Sahih Muslim 2696 dan Riyadhus Shalihin 1414")!;
     const [place, old] = anchorsOf(d);
     const all = topicPage("rezeki").split('<li class="doa-d" ').slice(1);
-    const [one, ...more] = all.filter((li) => li.includes("Riyad%20as-Salihin%201414") && li.includes("Sahih%20Muslim%202696"));
+    const [one, ...more] = all.filter(
+      (li) => li.includes("Riyad%20as-Salihin%201414") && li.includes("Sahih%20Muslim%202696"),
+    );
     expect(more).toEqual([]);
     expect(one.startsWith(`id="${place}"><span id="${old}"></span>`)).toBe(true);
     const source = one.match(/<p class="sumber">([\s\S]*?)<\/p>/)![1];
@@ -110,6 +114,22 @@ describe("a topic page", () => {
     expect(own.length).toBeGreaterThan(4);
     expect(meanings.slice(0, own.length)).toEqual(own);
     expect(meanings.at(-1)).not.toMatch(/berilah aku rezeki/);
+  });
+
+  it("has a button for every recording and one for all of them, and says that the voice is an AI's", () => {
+    const html = topicPage("pagi-petang");
+    const voices = [...html.matchAll(/data-suara="([^"]+)"/g)].map(([, v]) => v);
+    expect(voices).toHaveLength(duasForTopic("pagi-petang").length - 1); // the three surahs have none
+    expect(new Set(voices).size).toBe(voices.length);
+    expect(html).toContain('id="dengar-semua"');
+    expect(textOf(html)).toContain(words.voice_note);
+    // a topic that shares a few du'a with another has their buttons, but no button for "all"
+    for (const { slug } of TOPICS) {
+      const page = topicPage(slug);
+      const heard = page.match(/data-suara=/g)?.length ?? 0;
+      expect(page.includes('id="dengar-semua"'), slug).toBe(heard > duasForTopic(slug).length / 2);
+      expect(textOf(page).includes(words.voice_note), slug).toBe(heard > 0);
+    }
   });
 
   it("leads to every other topic", () => {

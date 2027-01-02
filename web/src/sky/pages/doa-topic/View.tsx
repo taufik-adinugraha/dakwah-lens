@@ -13,6 +13,7 @@ import {
 import { SkyLink } from "@/sky/SkyLink";
 
 import "@/sky/reading/baca.css";
+import "./doa-topic.css";
 import { DoaTopicScript } from "./DoaTopicScript";
 import { openings } from "./openings";
 
@@ -24,6 +25,8 @@ export type DoaTopicProps = {
     arabic: string;
     latin?: string;
     meaning: string;
+    /** Where its recording lies, if it has one. */
+    voice?: string;
     /** Every place it stands in; `citation` as the kitab page looks it up. */
     sources: { name: string; citation: string }[];
   }[];
@@ -51,6 +54,7 @@ export function DoaTopicView({ topic, duas, topics, url }: DoaTopicProps) {
   const next = topics[(topics.findIndex(({ slug }) => slug === topic.slug) + 1) % topics.length];
   const others = topics.filter(({ slug }) => slug !== topic.slug && slug !== next.slug);
   const heads = openings(duas.map((d) => d.meaning));
+  const heard = duas.filter((d) => d.voice).length;
   const data: { reading: ReadingData } = {
     reading: {
       ref: `doa/${topic.slug}`,
@@ -70,6 +74,15 @@ export function DoaTopicView({ topic, duas, topics, url }: DoaTopicProps) {
         title={topic.name}
         parts={topic.parts}
         print
+        main={
+          // one recording that comes from another topic is no "all"
+          heard > duas.length / 2 && (
+            <button type="button" className="tombol perlu-skrip" id="dengar-semua" data-henti={t("stop")}>
+              {t("listen_all")}
+            </button>
+          )
+        }
+        notes={heard ? [t("voice_note")] : []}
       />
       <Sheet contents={[]} end={<SheetEnd>{t("note")}</SheetEnd>}>
         <ol className="naskah doa-b" id="naskah">
@@ -79,9 +92,16 @@ export function DoaTopicView({ topic, duas, topics, url }: DoaTopicProps) {
               {d.anchors.slice(1).map((id) => (
                 <span key={id} id={id} />
               ))}
-              <h2 className="untuk-d" data-tambahan="">
-                {i + 1}. {heads[i]}
-              </h2>
+              <div className="atas-d" data-tambahan="">
+                <h2 className="untuk-d">
+                  {i + 1}. {heads[i]}
+                </h2>
+                {d.voice && (
+                  <button type="button" className="taut dengar-d perlu-skrip" data-suara={d.voice} aria-pressed="false">
+                    <span>{t("listen")}</span>
+                  </button>
+                )}
+              </div>
               <ArabicText>{d.arabic}</ArabicText>
               {d.latin && <p className="latin">{d.latin}</p>}
               <p className="arti">“{d.meaning}”</p>
@@ -89,7 +109,12 @@ export function DoaTopicView({ topic, duas, topics, url }: DoaTopicProps) {
                 <p className="sumber">
                   {format.list(
                     d.sources.map(({ name, citation }) => (
-                      <SkyLink key={name} className="ke-dalil" href={`/kitab?q=${encodeURIComponent(citation)}`} rel="nofollow">
+                      <SkyLink
+                        key={name}
+                        className="ke-dalil"
+                        href={`/kitab?q=${encodeURIComponent(citation)}`}
+                        rel="nofollow"
+                      >
                         {name}
                       </SkyLink>
                     )),
