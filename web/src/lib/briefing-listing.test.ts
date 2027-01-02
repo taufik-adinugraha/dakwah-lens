@@ -8,7 +8,10 @@ import {
   BRIEFING_LISTED_DAYS,
   briefingListedSql,
   isBriefingListed,
+  isKeptInSearch,
+  keptInSearchSql,
   LIBRARY_LISTED_DAYS,
+  SEARCH_KEEPS_FROM,
 } from "./briefing-listing";
 import { routeFile } from "@/test/route-file";
 
@@ -78,10 +81,33 @@ const LIBRARY_USES: Array<[string, number]> = [
   ["./site-search/source.ts", 1],
 ];
 
+describe("what stays in the index after the lists", () => {
+  const row = (headlineStats: unknown = null, generatedAt = new Date("2026-12-31T04:00:00+07:00")) => ({ generatedAt, headlineStats });
+
+  it("is the piece chosen for the week, and the articles of fiqh and tafsir", () => {
+    const picked = row({ hub_pick: { khutbah: { quote: "x" } } });
+    expect(isKeptInSearch(picked, "khutbah")).toBe(true);
+    for (const part of ["kultum", "kisah", "content", "action", "constructor"]) expect(isKeptInSearch(picked, part), part).toBe(false);
+    for (const part of ["artikel-1", "tafsir-4"]) expect(isKeptInSearch(row(), part), part).toBe(true);
+    for (const stats of [null, {}, { hub_pick: null }, { hub_pick: "khutbah" }]) expect(isKeptInSearch(row(stats), "khutbah")).toBe(false);
+  });
+
+  it("is nothing from before the rule", () => {
+    expect(isKeptInSearch(row(null, new Date("2026-12-23T23:59:00+07:00")), "artikel-1")).toBe(false);
+  });
+
+  it("is asked of the database in the same words", () => {
+    const { sql, params } = new PgDialect().sqlToQuery(keptInSearchSql());
+    expect(params).toEqual([]);
+    expect(sql).toContain(`generated_at >= '${SEARCH_KEEPS_FROM}T00:00:00+07:00'::timestamptz`);
+    expect(sql).toContain("jsonb_typeof(headline_stats->'hub_pick') = 'object'");
+  });
+});
+
 describe("every briefing listing applies the listing window", () => {
   it.each(LISTING_USES)("%s", (rel, n) => {
     const src = readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
-    expect(src).toMatch(/import \{ briefingListedSql(, isBriefingListed)?(, LIBRARY_LISTED_DAYS)? \} from "@\/lib\/briefing-listing";/);
+    expect(src).toMatch(/import \{ briefingListedSql(, isBriefingListed)?(, isKeptInSearch, keptInSearchSql)?(, LIBRARY_LISTED_DAYS)? \} from "@\/lib\/briefing-listing";/);
     expect(src.match(/briefingListedSql\(/g)?.length ?? 0).toBe(n);
     // Another number of days than the site's is given by the library alone, by its name.
     const library = LIBRARY_USES.find(([file]) => file === rel)?.[1] ?? 0;
@@ -131,6 +157,6 @@ describe("every briefing listing applies the listing window", () => {
     routeFile("m/[id]/page.tsx"),
   ])("%s noindexes an unlisted briefing", (rel) => {
     const src = readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8");
-    expect(src).toMatch(/robots: isBriefingListed\(\w+\) \? undefined : \{ index: false, follow: true \}/);
+    expect(src).toMatch(/robots: isBriefingListed\(\w+\)(?: \|\| isKeptInSearch\(row, part\))? \? undefined : \{ index: false, follow: true \}/);
   });
 });

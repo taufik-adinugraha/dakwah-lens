@@ -8,7 +8,7 @@ import { routeFile } from "@/test/route-file";
 const known = vi.hoisted(() => ({ row: null as null | Record<string, unknown> }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/db", () => ({ db: {}, schema: {} }));
-vi.mock("next-intl/server", () => ({ setRequestLocale: () => {} }));
+vi.mock("next-intl/server", () => ({ setRequestLocale: () => {}, getTranslations: async () => (key: string) => key }));
 vi.mock("next/navigation", () => ({
   notFound: () => {
     throw new Error("404");

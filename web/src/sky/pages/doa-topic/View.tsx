@@ -32,8 +32,16 @@ export type DoaTopicProps = {
   url: string;
 };
 
-const Lamp = ({ slug, className }: { slug: string; className?: string }) => (
-  <img className={className} src={`/langit/lentera-${slug}.webp`} width={258} height={420} alt="" />
+/** `below`: one of the fifteen at the end of the page (276 KB together), fetched only when somebody gets there. */
+const Lamp = ({ slug, className, below }: { slug: string; className?: string; below?: boolean }) => (
+  <img
+    className={className}
+    src={`/langit/lentera-${slug}.webp`}
+    width={258}
+    height={420}
+    alt=""
+    loading={below ? "lazy" : undefined}
+  />
 );
 
 export function DoaTopicView({ topic, duas, topics, url }: DoaTopicProps) {
@@ -119,7 +127,7 @@ export function DoaTopicView({ topic, duas, topics, url }: DoaTopicProps) {
           {others.map((o) => (
             <li key={o.slug}>
               <SkyLink href={`/doa/${o.slug}`}>
-                <Lamp slug={o.slug} />
+                <Lamp slug={o.slug} below />
                 {o.short}
               </SkyLink>
             </li>

@@ -220,4 +220,14 @@ if [[ "$API_STATUS" != "200" ]]; then
   say "   ⚠ api health probe non-2xx — check 'docker compose logs api'"
 fi
 
+# A page can answer 200 and still be unreadable (2 January 2027: compressed twice, so browsers showed
+# the packed bytes). Read it the way a browser does, twice: the second one comes from the pages kept ready.
+for _ in 1 2; do
+  curl -s --compressed -m 30 -H 'Accept: text/html' -o /tmp/dakwah-page-probe http://127.0.0.1:3000/id || true
+  if ! head -c 200 /tmp/dakwah-page-probe | grep -aqi '<!doctype html'; then
+    say "✗ the front page is not readable text. Quick way out: READY_PAGES=off in .env, then restart web"
+    exit 1
+  fi
+done
+
 say "✓ deploy finished"

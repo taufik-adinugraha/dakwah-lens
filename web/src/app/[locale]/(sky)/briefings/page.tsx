@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: PageProps<"/[locale]/briefings">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "Briefing" });
-  const title = t("page_title");
+  const title = t("meta_title");
   const description = t("page_description");
   return {
     title,

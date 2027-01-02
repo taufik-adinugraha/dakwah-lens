@@ -35,6 +35,31 @@ export const BRIEFING_LISTED_DAYS = 10;
 /** How long the library lists a text; never less than the rest of the site. */
 export const LIBRARY_LISTED_DAYS = 30;
 
+/**
+ * What search engines may keep after a briefing has left the lists. A page needs weeks to find its place in Google, and
+ * ten days later it said `noindex`. So the pieces that are worth reading later stay in the index: the khutbah, kultum
+ * and story chosen for the week (`headline_stats.hub_pick`, manual_briefing.py hub-pick) and the eight articles of the
+ * weekly fiqh and tafsir. Everything else of a briefing leaves as before. Nothing comes back into the lists, and every
+ * such page still says of which week it is. Only from `SEARCH_KEEPS_FROM` on: older texts were made by older rules.
+ */
+export const SEARCH_KEEPS_FROM = "2026-12-24";
+
+/** SQL predicate: a briefing with at least one piece that stays in the index. */
+export function keptInSearchSql() {
+  return sql`(
+    generated_at >= ${sql.raw(`'${SEARCH_KEEPS_FROM}T00:00:00+07:00'::timestamptz`)}
+    AND (theme_group IN ('Fiqh Pekan Ini', 'Tafsir Pekan Ini') OR jsonb_typeof(headline_stats->'hub_pick') = 'object')
+  )`;
+}
+
+/** May this piece stay in the index after its briefing has left the lists? */
+export function isKeptInSearch(row: { generatedAt: Date; headlineStats?: unknown }, part: string): boolean {
+  if (new Date(row.generatedAt).getTime() < Date.parse(`${SEARCH_KEEPS_FROM}T00:00:00+07:00`)) return false;
+  if (/^(?:artikel|tafsir)-[1-4]$/.test(part)) return true;
+  const picks = (row.headlineStats as { hub_pick?: unknown } | null | undefined)?.hub_pick;
+  return !!picks && typeof picks === "object" && Object.hasOwn(picks, part);
+}
+
 /** SQL predicate: this briefings row is still listed. `alias` qualifies
  *  the columns when the query aliases the table (`FROM briefings i`).
  *  `days`: only the library passes its own. */

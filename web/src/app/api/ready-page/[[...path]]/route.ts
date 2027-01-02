@@ -63,7 +63,8 @@ async function draw(path: string): Promise<Page> {
     link: res.headers.get("link"),
     location: res.headers.get("location"),
     body: await zip(html),
-    tag: `"${createHash("sha256").update(html).digest("base64url").slice(0, 22)}"`,
+    // "p": a browser that kept a page from before (see `answer`) must not be told that its copy is still good.
+    tag: `"p${createHash("sha256").update(html).digest("base64url").slice(0, 22)}"`,
   };
   if (res.status !== 200 || failedPart(html)) throw new NotKept(page);
   return page;
@@ -75,7 +76,7 @@ async function answer(page: Page, request: Request): Promise<Response> {
     // The browser may keep it for "Back", but asks first (a 304 when unchanged). Not for anybody in
     // between, and not once the visitor's cookies are different: signing in gives another page.
     "Cache-Control": "private, no-cache",
-    Vary: "Accept-Encoding, Cookie, RSC",
+    Vary: "Cookie, RSC",
   });
   if (page.status === 200) headers.set("ETag", page.tag);
   if (page.link) headers.set("Link", page.link);
@@ -83,10 +84,10 @@ async function answer(page: Page, request: Request): Promise<Response> {
   if (page.status === 200 && request.headers.get("if-none-match") === page.tag) {
     return new Response(null, { status: 304, headers });
   }
-  const zipped = /\bgzip\b/.test(request.headers.get("accept-encoding") ?? "");
-  if (zipped) headers.set("Content-Encoding", "gzip");
-  const body = zipped ? page.body : await unzip(page.body);
-  return new Response(new Uint8Array(body), { status: page.status, headers });
+  // Always the plain page: Next compresses the answer itself. It does not let a route say that its body is compressed
+  // (server/send-response.js drops `Content-Encoding` since 16.4), and then compresses it once more: on 2 January 2027
+  // browsers showed the packed bytes as text for five minutes.
+  return new Response(new Uint8Array(await unzip(page.body)), { status: page.status, headers });
 }
 
 export async function GET(request: Request, { params }: { params: Promise<{ path?: string[] }> }) {
