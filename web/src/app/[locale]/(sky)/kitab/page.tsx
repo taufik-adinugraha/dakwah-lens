@@ -5,6 +5,7 @@ import { getSavedFlags } from "@/app/[locale]/(sky)/saved/actions";
 import { auth } from "@/auth";
 import { parseReference } from "@/lib/kitab-reference";
 import { getKitabCounts, getPassage, lookupReference, searchKitabBrowse, type KitabSearch } from "@/lib/kitab-retrieval";
+import { maySearchKitab } from "@/lib/kitab-search-limit";
 import { localeAlternates } from "@/lib/seo";
 import { shared } from "@/lib/share";
 import { answerOf, askedOf, savedRefs, searchAddress } from "@/sky/pages/kitab/data";
@@ -49,6 +50,8 @@ export default async function KitabPage({ params, searchParams }: Props) {
   async function passages(): Promise<KitabSearch> {
     if (open) return getPassage(open, lang);
     if (reference) return lookupReference(reference, lang);
+    // "Terganggu, coba lagi sebentar": true, and the page has the button for it.
+    if (!(await maySearchKitab())) return { hits: [], state: "broken" };
     return searchKitabBrowse(query, { corpora: kitab, locale: lang });
   }
 

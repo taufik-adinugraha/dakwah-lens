@@ -1,6 +1,7 @@
 import { getBriefingBySlug } from "@/lib/briefing-data";
 import { FlyerSlotMissingError } from "@/lib/flyer/compose";
-import { renderFlyerPng } from "@/lib/flyer/render-flyer";
+import { flyerKey, keptFlyer } from "@/lib/flyer/keep";
+import { renderFlyerPictures } from "@/lib/flyer/render-flyer";
 
 /**
  * Legacy alias for the unified flyer route — returns the `genz-a`
@@ -28,15 +29,16 @@ export async function GET(
   const body =
     lang === "en" && brief.summaryMdEn ? brief.summaryMdEn : brief.summaryMd;
 
+  const flyer = {
+    generatedAt: brief.generatedAt,
+    body,
+    daleelRefs: brief.daleelRefs,
+    slot: { kind: "genz", variant: "a", segment: brief.themeGroup },
+    locale: lang,
+  } as const;
   let png: Buffer;
   try {
-    png = await renderFlyerPng({
-      generatedAt: brief.generatedAt,
-      body,
-      daleelRefs: brief.daleelRefs,
-      slot: { kind: "genz", variant: "a", segment: brief.themeGroup },
-      locale: lang,
-    });
+    png = await keptFlyer(flyerKey(flyer), "full", () => renderFlyerPictures(flyer));
   } catch (err) {
     if (err instanceof FlyerSlotMissingError) {
       return new Response("Flyer slot not present in this briefing", {

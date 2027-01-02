@@ -10,11 +10,158 @@
     # when user clicked while alt-svc/h3 was advertised.
     servers {
         protocols h1 h2
+        # Somebody who opens a connection and sends nothing, or a byte now
+        # and then, is let go. Answers have no limit: a sound or a large
+        # building may take long on a slow phone.
+        timeouts {
+            read_header 15s
+            read_body 180s
+        }
     }
 }
 
 dakwah-lens.id, www.dakwah-lens.id {
     encode gzip zstd
+
+    # One address for one website: search engines saw all of it twice. Only for
+    # reading; something that is SENT to www (a form) still arrives.
+    @www {
+        host www.dakwah-lens.id
+        method GET HEAD
+    }
+    redir @www https://dakwah-lens.id{uri} permanent
+
+    # ── Who asks for what (OFF) ──────────────────────────────────
+    # Nothing is written down today, so nobody can say how much of the traffic
+    # is people. This is a log without the address, the cookies, or what
+    # follows the "?" (the words somebody searched): they are taken out
+    # BEFORE a line is written. A new file every day, none older than a week.
+    # Off until the owner says yes and the privacy page has a line about it;
+    # then take the first "#" of each line away.
+    #log {
+    #    output file /var/log/caddy/kunjungan.log {
+    #        roll_interval 24h
+    #        roll_size 20MiB
+    #        roll_keep 7
+    #        roll_keep_for 168h
+    #    }
+    #    format filter {
+    #        request>remote_ip delete
+    #        request>client_ip delete
+    #        request>remote_port delete
+    #        request>headers>Cookie delete
+    #        request>headers>Authorization delete
+    #        request>headers>X-Forwarded-For delete
+    #        request>headers>X-Real-Ip delete
+    #        request>headers>Cf-Connecting-Ip delete
+    #        request>headers>True-Client-Ip delete
+    #        request>headers>Forwarded delete
+    #        request>headers>Referer regexp `\?.*$` ""
+    #        request>uri regexp `\?.*$` ""
+    #        request>tls delete
+    #        resp_headers delete
+    #    }
+    #}
+    ## A page brings some fifty of these; the page itself is in the log.
+    #log_skip /_next/static/*
+    #log_skip /langit/*
+    #log_skip /atlas-globe/*
+
+    # ── Requests that never reach a program ──────────────────────
+    # Addresses nobody but a scanner asks for: this site has no PHP, no
+    # WordPress, and no file that starts with a dot. Checked against every
+    # address of the website, the learning module and the atlas
+    # (web/src/lib/caddy-doors.test.ts). An empty 404, not a cut connection:
+    # should a real search engine ever ask for one, it understands that.
+    @scanner {
+        not path /.well-known/*
+        path_regexp `(?i)(/\.|\.(php\d?|phtml|aspx?|ashx|jspx?|cgi|cfm|env|htaccess|htpasswd|pem|ppk)$|^/[^/]+\.(sql|bak|old|swp|ini|conf|cfg|ya?ml|toml|log|zip|rar|7z|tar|tgz|gz|bz2|dump|db|sqlite3?)$|^/(wp|wordpress|wp-[a-z]+|phpmyadmin|pma|adminer|mysql|cgi-bin|xmlrpc|vendor|_ignition|_profiler|actuator|solr|jenkins|hudson|manager|owa|ecp|autodiscover|boaform|hnap1|server-status|server-info|telescope|phpinfo|druid|geoserver|cfide|joomla|drupal|typo3|magento|node_modules|dockerfile|package(-lock)?\.json|composer\.(json|lock)|config\.json|appsettings\.json|id_rsa)(/|$))`
+    }
+    handle @scanner {
+        respond 404
+    }
+
+    # Next.js can make pictures smaller on request. Our pages don't use it,
+    # and it lets anybody run the picture library on the server
+    # (GHSA-2xp9-vwfh-vxw4, GHSA-2464-fhr4-w9xw). Also off in next.config.ts.
+    handle /_next/image* {
+        respond 404
+    }
+    handle /belajar/_next/image* {
+        respond 404
+    }
+
+    # Programs that say who they are and bring us nothing: collectors of
+    # links for SEO tools, and tools that look for holes. Whoever lies about
+    # the name gets through; the limits inside the website are for those.
+    # NOT here, and never to be put here: the search engines (Googlebot,
+    # Bingbot, Applebot, DuckDuckBot, YandexBot, and PetalBot of the Huawei
+    # phones), and the apps that show a sent link (WhatsApp,
+    # facebookexternalhit, TelegramBot, Twitterbot, TikTok, LinkedInBot).
+    @unwanted {
+        not path /robots.txt
+        header_regexp User-Agent `(?i)(ahrefsbot|ahrefssiteaudit|semrushbot|siteauditbot|mj12bot|dotbot|rogerbot|dataforseobot|blexbot|serpstatbot|barkrowler|seokicks|megaindex|zoominfobot|bytespider|zgrab|masscan|nuclei|nikto|sqlmap|wpscan|gobuster|feroxbuster|dirbuster|censysinspect|internetmeasurement|leakix|l9explore|l9tcpid|expanse|nmap scripting)`
+    }
+    handle @unwanted {
+        respond 403
+    }
+
+    # AI companies that collect texts to TRAIN a model (closed by the owner,
+    # 2 January 2027). Left open on purpose: the ones that look something up
+    # for a person or for an AI search and name the source (OAI-SearchBot,
+    # ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot,
+    # meta-webindexer). robots.txt says the same to all of them, and to
+    # Google and Apple, who have no crawler of their own for training
+    # (web/src/app/robots.ts).
+    @ai_training {
+        not path /robots.txt
+        header_regexp User-Agent `(?i)(gptbot|claudebot|anthropic-ai|ccbot|meta-externalagent|amazonbot|cohere-ai|cohere-training|diffbot|imagesiftbot|omgili|ai2bot|timpibot)`
+    }
+    handle @ai_training {
+        respond 403
+    }
+
+    # robots.txt says "not /api/" to every crawler. Meta's goes there all the
+    # same and had PDFs drawn. The apps that show a sent link may, and the
+    # large search engines keep to robots.txt by themselves. Cubot is a phone.
+    @crawler_in_api {
+        path /api/*
+        header_regexp User-Agent `(?i)(bot|crawl|spider|webindexer|externalagent)`
+        not header_regexp User-Agent `(?i)(googlebot|bingbot|applebot|cubot|facebookexternalhit|whatsapp|telegrambot|twitterbot|tiktok|linkedinbot|discordbot|slackbot|redditbot|pinterest|embedly|iframely)`
+    }
+    handle @crawler_in_api {
+        respond 403
+    }
+
+    # The atlas: programs that save a whole website, and other websites that
+    # want to use our sounds and lands as if they were theirs. A browser says
+    # by itself that another site is asking; the picture for shared links
+    # (/atlas/og.jpg) and the page stay open to everybody.
+    @atlas_copy {
+        path /atlas/* /belajar/media/*
+        header_regexp User-Agent `(?i)(httrack|webcopier|teleport|sitesucker|offline explorer|webzip|web ?downloader|cyotek|wget|scrapy|python-requests|python-urllib|aiohttp|libwww-perl|colly)`
+    }
+    handle @atlas_copy {
+        respond 403
+    }
+    @atlas_elsewhere {
+        path /atlas/suara/* /atlas/ruang/* /atlas/terrain/* /atlas/data/* /atlas/vendor/*
+        header Sec-Fetch-Site cross-site
+    }
+    handle @atlas_elsewhere {
+        respond 403
+    }
+
+    # Nobody sends us large things: an admin's receipt is 5 MB at most, and
+    # what a page tells us about a visit is a few lines. Without this the
+    # website program reads all of it into its memory first.
+    request_body {
+        max_size 8MB
+    }
+    @small_talk path /api/activity /api/atlas-view /api/internal/* /api/m/* /belajar/api/*
+    request_body @small_talk {
+        max_size 64KB
+    }
 
     # /belajar — the Belajar Al-Qur'an module, its own container
     # (deploy/belajar/, docs/belajar-plan.md §7.1). Routed HERE rather than
@@ -66,10 +213,14 @@ dakwah-lens.id, www.dakwah-lens.id {
             # when unchanged); lands, buildings and pictures may stay a day.
             header Cache-Control "no-cache"
             @heavy {
-                path /terrain/* /ruang/* /data/* /img/* /font/* /vendor/*
+                path /terrain/* /ruang/* /data/* /img/* /font/* /vendor/* /*/*/gambar.*
                 file
             }
             header @heavy Cache-Control "public, max-age=86400"
+            # Other websites may link to the atlas, not build its parts in.
+            @parts path /suara/* /ruang/* /terrain/* /data/* /vendor/* *.js
+            header @parts Cross-Origin-Resource-Policy "same-origin"
+            header X-Frame-Options "DENY"
             header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; frame-src https://www.youtube-nocookie.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
             file_server
         }
@@ -109,6 +260,11 @@ dakwah-lens.id, www.dakwah-lens.id {
         Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
         X-Content-Type-Options "nosniff"
         Referrer-Policy "strict-origin-when-cross-origin"
+        # Nothing here asks for the camera, the microphone or the place of a
+        # visitor. What a page may not use, a smuggled script can't either.
+        ?Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
         -Server
+        -Via
+        -X-Powered-By
     }
 }

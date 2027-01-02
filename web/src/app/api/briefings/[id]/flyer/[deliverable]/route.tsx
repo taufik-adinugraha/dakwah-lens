@@ -1,5 +1,6 @@
 import { getBriefingBySlug } from "@/lib/briefing-data";
-import { renderFlyerPng } from "@/lib/flyer/render-flyer";
+import { flyerKey, keptFlyer } from "@/lib/flyer/keep";
+import { renderFlyerPictures } from "@/lib/flyer/render-flyer";
 import { type DeliverableSlug } from "@/lib/flyer/design";
 
 /**
@@ -43,13 +44,14 @@ export async function GET(
   const body =
     lang === "en" && brief.summaryMdEn ? brief.summaryMdEn : brief.summaryMd;
 
-  const png = await renderFlyerPng({
+  const flyer = {
     generatedAt: brief.generatedAt,
     body,
     daleelRefs: brief.daleelRefs,
     slot: { kind: "deliverable", deliverable: slug, segment: brief.themeGroup },
     locale: lang,
-  });
+  } as const;
+  const png = await keptFlyer(flyerKey(flyer), "full", () => renderFlyerPictures(flyer));
 
   return new Response(new Uint8Array(png), {
     headers: {
