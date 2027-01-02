@@ -6,6 +6,7 @@ import { DELIVERABLE_HEADING_PATTERNS, extractDeliverableSection, getBriefingByS
 import { GROUP_BY_SLUG } from "@/lib/dashboard-metrics";
 import { localeAwareFormat } from "@/lib/date-id";
 import { getTopic } from "@/lib/doa";
+import { TIMES } from "@/lib/dzikir";
 import { extractMahasiswaContent } from "@/lib/flyer/content";
 import { clipWords, sectionTitle, stripInlineMarkdown } from "@/lib/khutbah-kultum";
 import type { PictureText } from "@/lib/share-picture";
@@ -45,6 +46,8 @@ export async function pictureText(locale: string, path: string): Promise<Picture
     return Object.hasOwn(GROUP_BY_SLUG, slug) ? { title: GROUP_BY_SLUG[slug] } : null;
   }
   if (kind === "doa" && !part) {
+    const time = TIMES.find((t) => slug === `dzikir-${t}`);
+    if (time) return { title: (await getTranslations({ locale, namespace: "Dzikir" }))(time) };
     const topic = getTopic(slug);
     return topic ? { title: topic.query } : null;
   }

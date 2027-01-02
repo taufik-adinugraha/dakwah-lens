@@ -63,8 +63,8 @@ describe("du'a library (web copy)", () => {
   it("pins the data's hash to DOA_LIBRARY_UPDATED", () => {
     const sha = createHash("sha256").update(readFileSync(webPath)).digest("hex");
     expect({ sha, updated: DOA_LIBRARY_UPDATED }).toEqual({
-      sha: "7b04ceda6bc81f6f7a1f72626934eb07dc31658b926769201fdfd52f80cda879",
-      updated: "2026-12-31",
+      sha: "9efce05b8e83bffd69565e4d8c57009c965747b125e244f427e7ff8ed030b191",
+      updated: "2027-01-02",
     });
   });
 

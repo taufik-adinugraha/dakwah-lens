@@ -1,5 +1,5 @@
-import { duasForTopic, PUBLISHED, TOPICS } from "@/lib/doa";
-import { lanternName } from "@/sky/pages/doa/topics";
+import { PUBLISHED, TOPICS } from "@/lib/doa";
+import { countOfTopic, lanternName } from "@/sky/pages/doa/topics";
 
 import type { KitabProps } from "./data";
 
@@ -12,7 +12,7 @@ export function lanterns(): KitabProps["doa"] {
       name: query,
       short: lanternName(slug),
       lead,
-      count: duasForTopic(slug).length,
+      count: countOfTopic(slug),
     })).sort((a, b) => b.count - a.count),
   };
 }

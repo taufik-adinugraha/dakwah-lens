@@ -39,7 +39,7 @@ export const DUAS = raw as Dua[];
  * changing the data without bumping both fails the suite. Last: the same prayer
  * from two books stands there once (`once`).
  */
-export const DOA_LIBRARY_UPDATED = "2026-12-31";
+export const DOA_LIBRARY_UPDATED = "2027-01-02";
 
 /**
  * A stable in-page anchor per du'a, from its citation: "Sahih Muslim 2714a"

@@ -1,4 +1,5 @@
 import { duasForTopic, TOPICS } from "@/lib/doa";
+import { DZIKIR_COUNT, DZIKIR_TOPIC } from "@/lib/dzikir";
 
 /** The lantern of a topic: its name in one or two words (the same on the home page, `Home.doa_*`, and at the foot of Pustaka
     Kitab), the colour of its glass, and that colour as ink on the sky. */
@@ -41,6 +42,10 @@ export function halvesOfTopic(name: string): [string, string] {
   return [first, name.slice(first.length)];
 }
 
+/** How much can be read behind a lantern: on its own page, or on the two of the dzikir. */
+export const countOfTopic = (slug: string): number =>
+  slug === DZIKIR_TOPIC ? DZIKIR_COUNT : duasForTopic(slug).length;
+
 export const lanterns = (): Lantern[] =>
   TOPICS.map(({ slug, query, lead }) => {
     const [short, glass, ink] = LANTERNS[slug];
@@ -52,6 +57,6 @@ export const lanterns = (): Lantern[] =>
       short,
       glass,
       ink,
-      count: duasForTopic(slug).length,
+      count: countOfTopic(slug),
     };
   });

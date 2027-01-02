@@ -988,6 +988,10 @@
   &[data-baca] .arah.ke-atas {
     bottom: 78px;
   }
+  /* the bead that counts the dzikir has its place */
+  &[data-baca]:has(.tasbih:not([hidden])) .arah.ke-atas {
+    display: none;
+  }
   @media (max-width: 1239px) {
     &.di-lembar.lembar-bawah .arah.ke-atas {
       right: calc(50% - 28px);

@@ -1,0 +1,204 @@
+{
+  "page": "dzikir-pintu",
+  "path": "/doa/pagi-petang",
+  "props": {
+    "lists": {
+      "pagi": [
+        {
+          "id": "ayat-kursi",
+          "name": "Ayat Kursi",
+          "times": 1
+        },
+        {
+          "id": "al-ikhlas",
+          "name": "Al-Ikhlas",
+          "times": 3
+        },
+        {
+          "id": "al-falaq",
+          "name": "Al-Falaq",
+          "times": 3
+        },
+        {
+          "id": "an-nas",
+          "name": "An-Nas",
+          "times": 3
+        },
+        {
+          "id": "sayyidul-istighfar",
+          "name": "Sayyidul Istighfar",
+          "times": 1
+        },
+        {
+          "id": "al-mulku-lillah",
+          "name": "Ashbahna wa ashbahal mulku lillah",
+          "times": 1
+        },
+        {
+          "id": "allahumma-bika",
+          "name": "Allahumma bika ashbahna",
+          "times": 1
+        },
+        {
+          "id": "fathiras-samawat",
+          "name": "Allahumma fathiras samawati",
+          "times": 1
+        },
+        {
+          "id": "al-afiyah",
+          "name": "Allahumma inni as'alukal 'afiyah",
+          "times": 1
+        },
+        {
+          "id": "bismillahilladzi",
+          "name": "Bismillahilladzi la yadhurru",
+          "times": 3
+        },
+        {
+          "id": "radhitu",
+          "name": "Radhitu billahi rabba",
+          "times": 3
+        },
+        {
+          "id": "afini-fi-badani",
+          "name": "Allahumma 'afini fi badani",
+          "times": 3
+        },
+        {
+          "id": "ya-hayyu-ya-qayyum",
+          "name": "Ya Hayyu ya Qayyum",
+          "times": 1
+        },
+        {
+          "id": "fitratil-islam",
+          "name": "Ashbahna 'ala fithratil Islam",
+          "times": 1
+        },
+        {
+          "id": "hasbiyallah",
+          "name": "Hasbiyallah",
+          "times": 7
+        },
+        {
+          "id": "adada-khalqih",
+          "name": "Subhanallah wa bihamdih, 'adada khalqih",
+          "times": 3
+        },
+        {
+          "id": "ilman-nafian",
+          "name": "Allahumma inni as'aluka 'ilman nafi'a",
+          "times": 1
+        },
+        {
+          "id": "tahlil",
+          "name": "La ilaha illallahu wahdah",
+          "times": 100
+        },
+        {
+          "id": "tasbih",
+          "name": "Subhanallah wa bihamdih",
+          "times": 100
+        },
+        {
+          "id": "istighfar",
+          "name": "Astaghfirullah wa atubu ilaih",
+          "times": 100
+        }
+      ],
+      "petang": [
+        {
+          "id": "ayat-kursi",
+          "name": "Ayat Kursi",
+          "times": 1
+        },
+        {
+          "id": "al-ikhlas",
+          "name": "Al-Ikhlas",
+          "times": 3
+        },
+        {
+          "id": "al-falaq",
+          "name": "Al-Falaq",
+          "times": 3
+        },
+        {
+          "id": "an-nas",
+          "name": "An-Nas",
+          "times": 3
+        },
+        {
+          "id": "sayyidul-istighfar",
+          "name": "Sayyidul Istighfar",
+          "times": 1
+        },
+        {
+          "id": "al-mulku-lillah",
+          "name": "Amsaina wa amsal mulku lillah",
+          "times": 1
+        },
+        {
+          "id": "allahumma-bika",
+          "name": "Allahumma bika amsaina",
+          "times": 1
+        },
+        {
+          "id": "fathiras-samawat",
+          "name": "Allahumma fathiras samawati",
+          "times": 1
+        },
+        {
+          "id": "al-afiyah",
+          "name": "Allahumma inni as'alukal 'afiyah",
+          "times": 1
+        },
+        {
+          "id": "bismillahilladzi",
+          "name": "Bismillahilladzi la yadhurru",
+          "times": 3
+        },
+        {
+          "id": "radhitu",
+          "name": "Radhitu billahi rabba",
+          "times": 3
+        },
+        {
+          "id": "afini-fi-badani",
+          "name": "Allahumma 'afini fi badani",
+          "times": 3
+        },
+        {
+          "id": "ya-hayyu-ya-qayyum",
+          "name": "Ya Hayyu ya Qayyum",
+          "times": 1
+        },
+        {
+          "id": "hasbiyallah",
+          "name": "Hasbiyallah",
+          "times": 7
+        },
+        {
+          "id": "kalimat-tammat",
+          "name": "A'udzu bikalimatillah",
+          "times": 3
+        },
+        {
+          "id": "tasbih",
+          "name": "Subhanallah wa bihamdih",
+          "times": 100
+        }
+      ]
+    },
+    "old": {
+      "riyadhus-shalihin-1461": "/doa/dzikir-pagi#al-ikhlas",
+      "bukhari-6306": "/doa/dzikir-pagi#sayyidul-istighfar",
+      "bukhari-6323": "/doa/dzikir-pagi#sayyidul-istighfar",
+      "riyadhus-shalihin-1875": "/doa/dzikir-pagi#sayyidul-istighfar",
+      "riyadhus-shalihin-1455": "/doa/dzikir-petang#al-mulku-lillah",
+      "riyadhus-shalihin-1455-2": "/doa/dzikir-petang#al-mulku-lillah",
+      "riyadhus-shalihin-1453": "/doa/dzikir-pagi#allahumma-bika",
+      "riyadhus-shalihin-1453-2": "/doa/dzikir-petang#allahumma-bika",
+      "riyadhus-shalihin-1454": "/doa/dzikir-pagi#fathiras-samawat",
+      "muslim-2708a": "/doa/dzikir-petang#kalimat-tammat"
+    }
+  }
+}

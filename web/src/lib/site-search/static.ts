@@ -11,6 +11,7 @@ import { BRIEFING_GROUPS } from "@/lib/briefing-data";
 import { slugifyGroup } from "@/lib/dashboard-metrics";
 import { formatIdDate } from "@/lib/date-id";
 import { type Dua, duaAnchor, PUBLISHED, sourceLine, TOPICS } from "@/lib/doa";
+import { DZIKIR_TOPIC, dzikirOf, dzikirPath, placeOfDzikir, standsUnder, TIMES } from "@/lib/dzikir";
 import { type KitabReference, MAX_AYAT, surahName, surahNames } from "@/lib/kitab-reference";
 import type { MediaVideo as Video } from "@/lib/media-videos";
 import { videoPath } from "@/lib/video";
@@ -18,7 +19,7 @@ import { SHELF } from "@/sky/pages/kitab/shelf";
 
 import type { SiteEntry } from "./things";
 
-const { About, Auth, Briefing, Contact, Discussion, Doa, Flyers, HowItWorks, Kitab, Media, MediaVideo } = messages;
+const { About, Auth, Briefing, Contact, Discussion, Doa, Dzikir, Flyers, HowItWorks, Kitab, Media, MediaVideo } = messages;
 const { KhutbahKultum, MyProgress, Privacy, SavedBook, Terms, Transparency } = messages;
 const plain = (words: string) => words.replace(/<[^>]+>/g, "");
 
@@ -120,9 +121,14 @@ function ofTheDoa(): SiteEntry[] {
     ...TOPICS.map((t): SiteEntry => {
       return { title: t.query, text: t.lead, boost: 1.4, thing: { group: "doa", kind: "doa_topic", object: t.slug, href: `/doa/${t.slug}` } };
     }),
+    ...TIMES.map((time): SiteEntry => {
+      const names = `zikir doa ${dzikirOf(time).map((d) => d.name).join(" ")}`;
+      return { title: Dzikir[time], names, text: Dzikir[`${time}_when`], boost: 1.5, thing: { group: "doa", kind: "doa_topic", object: `dzikir-${time}`, href: dzikirPath(time) } };
+    }),
     ...PUBLISHED.map((d): SiteEntry => {
-      const topic = TOPICS.find((t) => d.tags.includes(t.slug))!;
-      const href = `/doa/${topic.slug}#${duaAnchor(d.entries[0])}`;
+      const anchor = duaAnchor(d.entries[0]);
+      const topic = TOPICS.find((t) => d.tags.includes(t.slug) && standsUnder(t.slug, anchor))!;
+      const href = (topic.slug === DZIKIR_TOPIC && placeOfDzikir(anchor)) || `/doa/${topic.slug}#${anchor}`;
       // A prayer from two books is found by the words of both, and quoted as it stands on its page.
       const all = (of: (e: Dua) => string | undefined) => [...new Set(d.entries.map(of))].join(" ");
       return {

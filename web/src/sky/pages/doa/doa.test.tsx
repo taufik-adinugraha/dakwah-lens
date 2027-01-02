@@ -117,9 +117,9 @@ describe("a topic page", () => {
   });
 
   it("has a button for every recording and one for all of them, and says that the voice is an AI's", () => {
-    const html = topicPage("pagi-petang");
+    const html = topicPage("sakit-syifa");
     const voices = [...html.matchAll(/data-suara="([^"]+)"/g)].map(([, v]) => v);
-    expect(voices).toHaveLength(duasForTopic("pagi-petang").length - 1); // the three surahs have none
+    expect(voices).toHaveLength(duasForTopic("sakit-syifa").length);
     expect(new Set(voices).size).toBe(voices.length);
     expect(html).toContain('id="dengar-semua"');
     expect(textOf(html)).toContain(words.voice_note);

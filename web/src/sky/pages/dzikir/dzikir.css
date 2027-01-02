@@ -1,0 +1,204 @@
+/* The dzikir of the morning and of the evening: how many times, and the bead that counts them. */
+@keyframes tekan-t {
+  from {
+    scale: 0.9;
+  }
+}
+:where([data-halaman="dzikir"]) {
+  [hidden] {
+    display: none !important;
+  }
+  .dzikir .kali {
+    margin-left: 0.3em;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--b-aksen);
+  }
+  .dzikir .sudah .kali::before {
+    content: "✓ ";
+  }
+  .dzikir .sudah .untuk-d {
+    color: var(--b-redup);
+  }
+  .dzikir .kapan {
+    margin: 0 0 0.6em;
+    font-size: 0.9em;
+    color: var(--b-redup);
+  }
+  .dzikir .basmalah {
+    text-align: center;
+  }
+  .dzikir .ayat-d {
+    text-align: justify;
+    text-align-last: center;
+  }
+  .khatam {
+    margin-top: 2em;
+    text-align: center;
+  }
+  .khatam p {
+    margin: 0 0 0.6em;
+    font-size: 1.25em;
+  }
+  .tasbih {
+    --b: 0;
+    --pinggir: 7px;
+    position: fixed;
+    left: 50%;
+    bottom: calc(9px + env(safe-area-inset-bottom));
+    z-index: 11;
+    display: grid;
+    place-content: center;
+    grid-auto-flow: column;
+    align-items: baseline;
+    width: 88px;
+    height: 88px;
+    margin-left: -44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: #4a2600;
+    font: inherit;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+    isolation: isolate;
+    box-shadow: 0 6px 20px rgb(20 12 0/0.34);
+  }
+  .tasbih::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border: var(--pinggir) solid transparent;
+    border-radius: 50%;
+    /* the bead, and round it how far the count is */
+    background:
+      radial-gradient(60% 38% at 50% 16%, rgb(255 255 255/0.92), rgb(255 255 255/0.08) 92%, transparent) padding-box,
+      linear-gradient(170deg, #ffe9a6, #f5a20c 74%) padding-box,
+      conic-gradient(#12b76a calc(var(--b) * 1turn), #c9b583 0) border-box;
+    box-shadow:
+      inset 0 -3px 6px rgb(255 255 255/0.34),
+      inset 0 -9px 16px rgb(150 74 0/0.28);
+  }
+  .tasbih b {
+    font-size: 30px;
+    font-weight: 700;
+  }
+  .tasbih i {
+    font-size: 15px;
+    font-style: normal;
+    opacity: 0.8;
+  }
+  .tasbih.ratus b {
+    font-size: 23px;
+  }
+  .tasbih.ratus i {
+    font-size: 12px;
+  }
+  /* all are read: it goes */
+  .tasbih.usai {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s 0.5s,
+      visibility 0s 0.8s;
+  }
+  .tasbih:focus-visible {
+    outline: 3px solid var(--b-aksen);
+    outline-offset: 3px;
+  }
+  .tasbih:disabled {
+    cursor: default;
+  }
+  .tasbih.tekan::before,
+  .tasbih.tekan b {
+    animation: tekan-t 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  }
+  /* beside the one that is counted */
+  .dzikir > li {
+    position: relative;
+  }
+  .dzikir > li::before {
+    content: "";
+    position: absolute;
+    left: max(-20px, 7px - var(--m));
+    top: 1.5em;
+    bottom: 1.2em;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(#ffe08a, #f5a20c);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .dzikir > li:first-child::before {
+    top: 0;
+  }
+  &.hidup .dzikir > li.kini::before {
+    opacity: 1;
+  }
+  #naskah {
+    padding-bottom: 60px;
+  }
+  @media (max-width: 1239px) {
+    .tasbih:not(.usai) {
+      transition: bottom 0.25s;
+    }
+    /* above the menu, as long as that is there */
+    &:not(.di-lembar) .tasbih {
+      bottom: calc(70px + env(safe-area-inset-bottom));
+    }
+    /* the text goes out under it */
+    &.turun .tasbih::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: calc(-9px - env(safe-area-inset-bottom));
+      z-index: -2;
+      width: 100vw;
+      height: 128px;
+      margin-left: -50vw;
+      background: linear-gradient(transparent, var(--lembar) 74%);
+      pointer-events: none;
+    }
+  }
+  @media (min-width: 1240px) {
+    .tasbih {
+      left: calc(50% + var(--kolom) / 2 + 46px);
+      bottom: 12vh;
+      width: 112px;
+      height: 112px;
+      margin: 0;
+      --pinggir: 8px;
+    }
+    .tasbih b {
+      font-size: 38px;
+    }
+    .tasbih i {
+      font-size: 18px;
+    }
+    .tasbih.ratus b {
+      font-size: 31px;
+    }
+    .tasbih.ratus i {
+      font-size: 15px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tasbih.tekan::before,
+    .tasbih.tekan b {
+      animation: none;
+    }
+  }
+  @media print {
+    .tasbih,
+    .khatam {
+      display: none !important;
+    }
+  }
+}

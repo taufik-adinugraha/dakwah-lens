@@ -2274,6 +2274,22 @@
     "voice_note": "The Arabic is read by an AI voice, not a replacement for learning from a teacher.",
     "note": "The Arabic and the translation are taken from the hadith books named here. The Latin reading is a help, not a replacement for learning to read Arabic from a teacher."
   },
+  "Dzikir": {
+    "title": "Morning and evening dhikr",
+    "heading": "Morning and evening <b>dhikr</b>",
+    "what": "All dhikr",
+    "pagi": "Dzikir Pagi",
+    "petang": "Dzikir Petang",
+    "pagi_when": "After Fajr",
+    "petang_when": "After Asr",
+    "times": "{n}×",
+    "count": "Count",
+    "done": "Alhamdulillah, {time} completed.",
+    "again": "Start again",
+    "all": "Other du'a",
+    "voice_note": "The verses are recited by Sheikh Mishary Alafasy. The other dhikr are an AI voice, no substitute for a teacher.",
+    "note": "The Arabic is taken from the Qur'an and from the hadith collections named at each dhikr, and compared with Hisnul Muslim. The transliteration is only a help, no substitute for learning to read Arabic from a teacher."
+  },
   "Search": {
     "meta_title": "Search Dakwah-Lens",
     "title": "What are you <b>looking for?</b>",

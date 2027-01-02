@@ -1,4 +1,5 @@
 import { duaAnchor, PUBLISHED, sourceLine, TOPICS } from "@/lib/doa";
+import { standsUnder } from "@/lib/dzikir";
 
 /** Words without capitals, accents, apostrophes and Arabic vowel signs: what somebody types and what stands there meet. */
 export const plain = (text: string): string =>
@@ -41,7 +42,7 @@ const LIBRARY = PUBLISHED.map((d) => ({
   d,
   // A prayer from two books is found by the words of both, and shown as it stands on its page.
   own: oneSpelling(plain(d.entries.flatMap((e) => [e.translation_id, e.transliteration, e.arabic]).join(" "))),
-  topics: TOPIC_WORDS.filter((t) => d.tags.includes(t.topic.slug)),
+  topics: TOPIC_WORDS.filter((t) => d.tags.includes(t.topic.slug) && standsUnder(t.topic.slug, duaAnchor(d.entries[0]))),
 }));
 
 /** The words of a search; one letter alone finds nothing. */
