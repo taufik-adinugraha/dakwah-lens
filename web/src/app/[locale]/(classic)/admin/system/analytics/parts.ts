@@ -14,7 +14,7 @@ export const PART_OF_PATH = sql`
 
 export const PART_LABELS: Record<string, string> = {
   home: "Home page",
-  atlas: "Islamic World Atlas",
+  atlas: "Atlas of Islamic History",
   video: "Videos and media",
   kit: "Da'wah material (briefings, khutbah, flyers, discussions)",
   kitab: "Kitab & du'a",

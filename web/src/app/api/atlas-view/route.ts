@@ -2,7 +2,7 @@ import { trackPageView } from "@/lib/analytics";
 import { atlasView } from "@/lib/atlas-view";
 
 /**
- * Atlas Dunia Islam is a static page outside this app (Caddy serves it), so it cannot call the
+ * Atlas Sejarah Islam is a static page outside this app (Caddy serves it), so it cannot call the
  * page-view server action. It reports here instead; the same rules apply (lib/analytics.ts):
  * no IP kept, bots flagged, never a failure that a visitor would notice.
  */

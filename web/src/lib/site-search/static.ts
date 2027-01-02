@@ -34,7 +34,7 @@ const PAGES: [string, string, string, string][] = [
   ["/kitab", Kitab.page_title, Kitab.meta_description, "dalil ayat hadits tafsir rujukan"],
   ["/radar", Briefing.explore_page_title, Briefing.explore_subtitle, "statistik grafik angka sentimen trending viral berita"],
   ["/discussions", plain(Discussion.discussions_title), Discussion.discussions_index_subtitle, "forum komentar tanya jawab"],
-  [ATLAS_URL, "Atlas Dunia Islam", "", "peta globe sejarah kota"],
+  [ATLAS_URL, "Atlas Sejarah Islam", "", "peta globe dunia islam kota"],
   ["/dashboard", MyProgress.meta_title, "", "progress kemajuan riwayat tersimpan"],
   ["/saved", SavedBook.meta_title, "", "simpanan bookmark favorit tersimpan"],
   ["/about", About.page_title, "", "tentang kami siapa pembuat pendiri yayasan"],

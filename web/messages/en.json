@@ -47,7 +47,7 @@
     "close": "Close"
   },
   "Nav": {
-    "atlas": "Islamic World Atlas",
+    "atlas": "Atlas of Islamic History",
     "video": "Videos",
     "dakwah_kit": "Da'wah Material",
     "kitab_doa": "Kitab & Du'a",
@@ -72,7 +72,7 @@
     "skip": "Skip to the content",
     "parts": "Main parts",
     "part": {
-      "atlas": "Atlas<i> of the Islamic World</i>",
+      "atlas": "Atlas<i> of Islamic History</i>",
       "video": "Videos",
       "bahan": "Da'wah<i> Material</i>",
       "belajar": "Learn<i> the Qur'an</i>",
@@ -129,7 +129,7 @@
   },
   "Home": {
     "title": "Dakwah-Lens: explore, learn, share. Islamic history, videos, the Qur'an, and da'wah material.",
-    "what": "An Islamic encyclopedia, sermons, short talks, du'a, videos and lessons on the <u>Qur'an.</u>",
+    "what": "An Islamic encyclopedia, sermons, short talks, dhikr & du'a, videos and lessons on the <u>Qur'an.</u>",
     "previous": "Previous",
     "next": "Next",
     "pause": "Pause",
@@ -2168,7 +2168,7 @@
     "not_opened": "not opened",
     "left": "{n} to go",
     "place_open": "Open {name}",
-    "atlas_open": "Open the Atlas of the Islamic World",
+    "atlas_open": "Open the Atlas of Islamic History",
     "watch": "Watch",
     "watch_again": "Watch again",
     "resume": "Go on from {time}",

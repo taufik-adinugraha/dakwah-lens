@@ -122,7 +122,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // 1a) Atlas Dunia Islam: one static page outside Next (deploy/Caddyfile), Indonesian only.
+  // 1a) Atlas Sejarah Islam: one static page outside Next (deploy/Caddyfile), Indonesian only.
   entries.push({ url: `${SITE_URL}${ATLAS_URL}`, changeFrequency: "weekly", priority: 0.9 });
 
   // 1b) One page per video: Indonesian title and text, so no English alternate (as the du'a pages).
