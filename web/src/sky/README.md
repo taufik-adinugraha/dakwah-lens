@@ -68,7 +68,7 @@ other observers), `W.gl(canvas, "webgl", …)`, `W.atEnd(undo)`. `port.mjs` puts
 | `W.Situs` | `$`, `$$`, `W` `H` `y` (screen and scroll), `TENANG` (reduced motion), `saatUkur(fn)` (now and whenever sizes change), `atur(fn)` (every picture), `posisi(el)`, `minta()`, `ukur()`; `pasangBumi`, `lapisBumi` for a globe |
 | `W.Ruang` | `pasang({ rapat, awan, bulan, bulanRendah, bulanDi, diam, lukis })` once: the sky of this page; `tinta([...])`: texts whose colour follows the sky behind them |
 | `W.Lapang` | `lapis(Situs)`, `titip(canvas, …)`, `mendarat(…)`: objects, clouds and ground that stand in the page |
-| not started by itself | import and call it first: `ikon(W)`, `bagian(W)`, `b_bersama(W)` (copy, share, screen stays on), `ketik(W)` (search field with an example in it), `grafik(W)`, `batang(W)` (graphs), `bumi(W)` (large globe), `orbit(W)` (the home page's objects) |
+| not started by itself | import and call it first: `ikon(W)`, `bagian(W)`, `b_bersama(W)` (copy, share, screen stays on), `ketik(W)` (search field that types its own examples), `grafik(W)`, `batang(W)` (graphs), `bumi(W)` (large globe), `orbit(W)` (the home page's objects) |
 
 What belongs to a place on the page must never be painted by the canvas behind it (`#langit`): it comes one picture late
 and seems to shake. Give it a canvas in the page.
