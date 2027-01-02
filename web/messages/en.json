@@ -2268,6 +2268,10 @@
     "kitab": "Look for other passages, tafsir or fiqh <b>in the kitab</b>",
     "next": "Next",
     "others": "Other topics",
+    "listen": "Listen",
+    "listen_all": "Listen to all",
+    "stop": "Stop",
+    "voice_note": "The Arabic is read by an AI voice, not a replacement for learning from a teacher.",
     "note": "The Arabic and the translation are taken from the hadith books named here. The Latin reading is a help, not a replacement for learning to read Arabic from a teacher."
   },
   "Search": {

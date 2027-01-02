@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 
 import { JsonLd } from "@/components/JsonLd";
 import { anchorsOf, duasForTopic, getTopic, hrCitation, joinId, sourceName, sourcesOf, TOPICS, type Topic } from "@/lib/doa";
+import { doaVoice } from "@/lib/doa-voice";
 import { localeAlternates, SITE_URL } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/seo-schema";
 import { shared } from "@/lib/share";
@@ -103,6 +104,7 @@ export default async function DoaTopicPage({ params }: Props) {
           arabic: d.arabic,
           latin: d.transliteration,
           meaning: d.translation_id,
+          voice: doaVoice(anchorsOf(d)[0], d.arabic),
           sources: d.entries.map((e) => ({ name: sourceName(e), citation: e.citation })),
         }))}
       />

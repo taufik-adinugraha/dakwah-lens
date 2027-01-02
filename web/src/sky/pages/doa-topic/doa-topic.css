@@ -1,0 +1,78 @@
+/* The sound of a du'a: a round button beside its heading, and while it is heard its Arabic stands in colour. */
+:where([data-halaman="doa-topic"]) {
+  .atas-d {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 18px;
+    margin-bottom: 0.5em;
+  }
+  .atas-d .untuk-d {
+    margin: 0;
+  }
+  .dengar-d {
+    --ck: 38px;
+    --pl: 5px;
+    --wa: #ffe9a6;
+    --wb: #f5a20c;
+    --ti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 5.5v21L27 16z'/%3E%3C/svg%3E");
+    flex: none;
+    min-height: 48px;
+    padding: 0 16px 0 var(--pl);
+    gap: 9px;
+    font-size: 15.5px;
+  }
+  .dengar-d::before {
+    content: "";
+    flex: none;
+    width: var(--ck);
+    height: var(--ck);
+    border-radius: 50%;
+    background:
+      radial-gradient(62% 40% at 50% 17%, rgb(255 255 255/0.95), rgb(255 255 255/0.1) 92%, transparent),
+      linear-gradient(170deg, var(--wa), var(--wb) 72%) !important;
+    box-shadow:
+      0 2px 9px color-mix(in srgb, var(--wb) 46%, transparent),
+      inset 0 -2px 3px rgb(255 255 255/0.32);
+  }
+  .dengar-d::after {
+    content: "" !important;
+    position: absolute;
+    left: calc(var(--pl) + var(--ck) * 0.24);
+    top: 50%;
+    width: calc(var(--ck) * 0.52);
+    height: calc(var(--ck) * 0.52);
+    margin: 0;
+    translate: 0 -50%;
+    background: #4a2600;
+    -webkit-mask: var(--ti) center/contain no-repeat;
+    mask: var(--ti) center/contain no-repeat;
+  }
+  .dengar-d[aria-pressed="true"] {
+    --ti: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M8 6h6v20H8zM18 6h6v20h-6z'/%3E%3C/svg%3E");
+  }
+  .doa-b .ar {
+    transition: color 0.3s;
+  }
+  .doa-b .bunyi .ar {
+    color: var(--b-aksen);
+  }
+  @media (max-width: 560px) {
+    /* beside the heading there is room for the round alone */
+    .dengar-d {
+      padding-right: var(--pl);
+    }
+    .dengar-d span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media print {
+    .dengar-d {
+      display: none !important;
+    }
+  }
+}

@@ -2268,6 +2268,10 @@
     "kitab": "Cari dalil lain, tafsir, atau fiqh <b>di kitabnya</b>",
     "next": "Berikutnya",
     "others": "Topik doa yang lain",
+    "listen": "Dengarkan",
+    "listen_all": "Dengarkan semua",
+    "stop": "Berhenti",
+    "voice_note": "Bacaan Arabnya suara AI, bukan pengganti belajar dari guru.",
     "note": "Teks Arab dan terjemahan diambil dari kitab hadits yang dirujuk. Bacaan latin disediakan sebagai alat bantu, bukan pengganti belajar membaca Arab dari guru."
   },
   "Search": {
