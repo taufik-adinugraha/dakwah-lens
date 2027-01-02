@@ -70,6 +70,17 @@ const MADINAH = { id: "madinah", name: "Madinah" };
 
 export const CURATED: MediaVideo[] = [
   {
+    youtubeId: "ieOj2eyPlcs",
+    title: "Surat Minta Tolong dari Aceh untuk Istanbul",
+    blurb:
+      "Di sebuah museum di Istanbul tersimpan surat atas nama Sultan Aceh dari tahun 1566. Isinya permintaan tolong. Mengapa Aceh minta tolong sampai ke Istanbul?",
+    series: "tahukah",
+    published: "2027-01-01T23:18:27+00:00",
+    place: { id: "aceh", name: "Aceh" },
+    topics: ["dagang"],
+    shape: "vertical",
+  },
+  {
     youtubeId: "MmVI5xcTPMM",
     title: "Ribuan Orang Datang ke Pesta Membawa Sapu",
     blurb:
@@ -595,15 +606,16 @@ export async function mediaVideos(): Promise<MediaVideo[]> {
 }
 
 /**
- * The newest `n` uploads, for the home page. Empty when there is no feed: CURATED is not "the
- * newest". The home page does not wait for YouTube longer than `waitMs`; a feed that comes later
- * is there for the next visitor.
+ * The newest `n` uploads, for the pictures of the home page and the search page. Neither waits for YouTube longer than
+ * `waitMs`; a feed that comes later is there for the next visitor. Until then, and when YouTube does not answer at all
+ * (2 January 2027: its feeds answered 503 for everyone, just after a restart, and the home page had an empty place where
+ * its videos are), it is the newest of CURATED, to which each new video is added soon after it is posted.
  */
 export async function newestVideos(n: number, waitMs = 1_500): Promise<MediaVideo[]> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<MediaVideo[]>((done) => {
-    timer = setTimeout(() => done([]), waitMs);
+    timer = setTimeout(() => done(curatedVideos()), waitMs);
   });
-  const feed = feedVideos().catch(() => []);
+  const feed = feedVideos().catch(() => curatedVideos());
   return (await Promise.race([feed, late]).finally(() => clearTimeout(timer))).slice(0, n);
 }
