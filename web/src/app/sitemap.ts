@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { sql } from "drizzle-orm";
+import { or, sql } from "drizzle-orm";
 
 import { db, schema } from "@/db";
 import { briefingSlug } from "@/lib/briefing-data";
-import { briefingListedSql } from "@/lib/briefing-listing";
+import { briefingListedSql, isBriefingListed, isKeptInSearch, keptInSearchSql } from "@/lib/briefing-listing";
 import { ATLAS_URL } from "@/lib/atlas";
 import { mediaVideos } from "@/lib/media-videos";
 import { SITE_URL } from "@/lib/seo";
@@ -29,7 +29,7 @@ const STATIC_PATHS = [
   "/contact",
   "/discussions",
   "/flyers/public",
-  "/media",
+  // Not /media: two doors, to the videos and the flyers, and thirteen words. It says `noindex`.
   "/media/video",
   "/khutbah-kultum",
 ] as const;
@@ -75,6 +75,7 @@ type BriefingRow = {
   generatedAt: Date;
   themeGroup: string | null;
   occasionSlug: string | null;
+  headlineStats: unknown;
   hasEn: boolean;
 };
 
@@ -88,12 +89,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         generatedAt: schema.briefings.generatedAt,
         themeGroup: schema.briefings.themeGroup,
         occasionSlug: schema.briefings.occasionSlug,
+        headlineStats: schema.briefings.headlineStats,
         hasEn: sql<boolean>`${schema.briefings.summaryMdEn} is not null`,
       })
       .from(schema.briefings)
       // Unlisted briefings (older than BRIEFING_LISTED_DAYS) stay
-      // reachable but are noindexed, so they leave the sitemap too.
-      .where(briefingListedSql());
+      // reachable but are noindexed, so they leave the sitemap too, except
+      // for the pieces that stay in the index.
+      .where(or(briefingListedSql(), keptInSearchSql()));
   } catch {
     // Never let a DB hiccup 500 the whole sitemap — serve static routes.
   }
@@ -159,10 +162,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const r of rows) {
     const slug = briefingSlug(r.generatedAt, r.themeGroup, r.occasionSlug);
     const hub = `/d/${slug}`;
-    // The bare hub URL (`/d/<slug>`) is intentionally NOT emitted: it
-    // renders a thin, noindexed card-grid, so submitting it in the sitemap
-    // triggers a Google Search Console "Submitted URL marked noindex"
-    // exclusion. Only the indexable deliverable pages below belong here.
+    const listed = isBriefingListed(r);
+    // The briefing itself. Until the new design it was a thin, noindexed grid of cards and stayed out of the
+    // sitemap; now it is the whole briefing (summary, themes, numbers, daleel: thousands of words that stand on
+    // no other page) and it may be indexed while it is listed (lib/briefing-metadata.ts).
+    if (listed) {
+      entries.push({
+        url: `${SITE_URL}/id${hub}`,
+        lastModified: r.generatedAt,
+        changeFrequency: "monthly",
+        priority: 0.6,
+        alternates: alternates(hub, r.hasEn),
+      });
+    }
 
     const isWeekly =
       r.themeGroup !== "Fiqh Pekan Ini" && r.themeGroup !== "Tafsir Pekan Ini";
@@ -173,6 +185,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         : TAFSIR_DELIVERABLES;
 
     for (const d of deliverables) {
+      if (!listed && !isKeptInSearch(r, d)) continue;
       const path = `${hub}/${d}`;
       entries.push({
         url: `${SITE_URL}/id${path}`,
@@ -186,7 +199,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Mahasiswa pack's canonical home is `/m/{slug}`, not the
     // `/d/{slug}/genz` share URL (which now redirects there) —
     // submit the canonical page directly so it gets indexed.
-    if (isWeekly) {
+    if (isWeekly && listed) {
       entries.push({
         url: `${SITE_URL}/id/m/${slug}`,
         lastModified: r.generatedAt,

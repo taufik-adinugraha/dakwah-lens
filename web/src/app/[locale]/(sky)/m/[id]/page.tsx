@@ -45,8 +45,8 @@ async function describe(row: { themeGroup: string | null; generatedAt: Date }, q
   const theme = row.themeGroup ?? "Dakwah";
   const date = localeAwareFormat(row.generatedAt, locale, { month: "long", year: "numeric", timeZone: "Asia/Jakarta" });
   return {
-    title: t("m_seo_title", { theme, hook: trimAtWord(question, 60) }),
-    description: t("m_seo_description", { hook: trimAtWord(question, 110), theme, date }),
+    title: t("m_seo_title", { theme, hook: trimAtWord(question, 45) }),
+    description: t("m_seo_description", { hook: trimAtWord(question, 90), theme, date }),
   };
 }
 

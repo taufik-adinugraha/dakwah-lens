@@ -61,10 +61,12 @@ describe("a page kept ready", () => {
     }
   });
 
-  it("goes out compressed when the browser can read that, and not at all when it has it", async () => {
-    const zipped = await open("/id", { "accept-encoding": "gzip, br" });
-    expect(zipped.headers.get("content-encoding")).toBe("gzip");
-    const again = await open("/id", { "if-none-match": zipped.headers.get("etag")! });
+  // Next compresses the answer. A body that is compressed here goes out compressed twice (2 January 2027).
+  it("goes out plain also to a browser that reads gzip, and not at all when it has it", async () => {
+    const plain = await open("/id", { "accept-encoding": "gzip, br" });
+    expect(plain.headers.get("content-encoding")).toBeNull();
+    expect(await plain.text()).toBe("<h1>nomor 1, cookie: none</h1>");
+    const again = await open("/id", { "if-none-match": plain.headers.get("etag")! });
     expect(again.status).toBe(304);
     expect(await again.text()).toBe("");
   });

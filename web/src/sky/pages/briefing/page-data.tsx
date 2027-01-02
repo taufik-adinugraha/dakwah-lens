@@ -1,7 +1,7 @@
 import "server-only";
 
 import { notFound } from "next/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { BriefingOpened } from "@/components/BriefingOpened";
 import { JsonLd } from "@/components/JsonLd";
@@ -18,6 +18,7 @@ import { GROUP_BY_SLUG } from "@/lib/dashboard-metrics";
 import { localeAwareFormat, localeAwareFormatDateTime } from "@/lib/date-id";
 import { SITE_URL } from "@/lib/seo";
 import { articleSchema, breadcrumbSchema } from "@/lib/seo-schema";
+import { sharePicture } from "@/lib/share";
 
 import { briefingProps } from "./data";
 import { BriefingView } from "./View";
@@ -54,6 +55,7 @@ export async function BriefingPage({ locale, id }: { locale: string; id: string 
   });
   const slug = briefingSlug(row.generatedAt, row.themeGroup, row.occasionSlug);
   const name = briefingName(row);
+  const t = await getTranslations({ locale, namespace: "Share" });
   return (
     <>
       <JsonLd
@@ -65,10 +67,11 @@ export async function BriefingPage({ locale, id }: { locale: string; id: string 
             datePublished: row.generatedAt,
             locale,
             section: group,
+            image: `${SITE_URL}${sharePicture(locale, `/d/${slug}`)}`,
           }),
           breadcrumbSchema([
-            { name: "Home", url: `${SITE_URL}/${locale}` },
-            { name: "Briefing", url: `${SITE_URL}/${locale}/briefings` },
+            { name: "Dakwah-Lens", url: `${SITE_URL}/${locale}` },
+            { name: t("briefing"), url: `${SITE_URL}/${locale}/briefings` },
             { name, url: props.url },
           ]),
         ]}
