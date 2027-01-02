@@ -8,6 +8,8 @@ import type { KitabHit, KitabSearch } from "@/lib/kitab-retrieval";
 const kitab = vi.hoisted(() => ({ searchKitabBrowse: vi.fn(), lookupReference: vi.fn(), getPassage: vi.fn(), getKitabCounts: vi.fn() }));
 const session = vi.hoisted(() => ({ user: null as { id: string } | null, saved: {} as Record<string, boolean> }));
 vi.mock("@/lib/kitab-retrieval", () => kitab);
+const limit = vi.hoisted(() => ({ maySearchKitab: vi.fn() }));
+vi.mock("@/lib/kitab-search-limit", () => limit);
 vi.mock("@/auth", () => ({ auth: async () => (session.user ? { user: session.user } : null) }));
 vi.mock("@/app/[locale]/(sky)/saved/actions", () => ({ getSavedFlags: async () => session.saved, savePassage: async () => ({ saved: true }) }));
 vi.mock("@/sky/messages", () => ({ WithMessages: ({ children }: { children: React.ReactNode }) => children }));
@@ -47,6 +49,7 @@ const answer = (hits: KitabHit[], state: KitabSearch["state"] = "ok"): KitabSear
 beforeEach(() => {
   for (const f of Object.values(kitab)) f.mockReset();
   kitab.getKitabCounts.mockResolvedValue({ quran: 6236, bukhari: 7277, umm: 0 });
+  limit.maySearchKitab.mockReset().mockResolvedValue(true);
   session.user = null;
   session.saved = {};
 });
@@ -67,6 +70,14 @@ describe("the kitab page", () => {
     const html = await draw({});
     expect(html).toContain('aria-label="Al-Qur&#x27;an Al-Karim, bahasa Indonesia"');
     expect(html).not.toContain("null");
+  });
+
+  it("asks nobody when there are too many searches, and says so; a passage by its number stays open", async () => {
+    limit.maySearchKitab.mockResolvedValue(false);
+    expect(words(await draw({ q: "sabar" }))).toContain("Pencarian sedang terganggu, coba lagi sebentar.");
+    expect(kitab.searchKitabBrowse).not.toHaveBeenCalled();
+    kitab.lookupReference.mockResolvedValue(answer([hit("quran", "QS. Al-Baqara: 153", "نص", "Mohonlah pertolongan")]));
+    expect(words(await draw({ q: "QS 2:153" }))).toContain("Mohonlah pertolongan");
   });
 
   it("shows the answers with kitab, Arabic and meaning", async () => {

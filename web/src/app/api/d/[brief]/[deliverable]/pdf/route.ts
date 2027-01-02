@@ -1,7 +1,9 @@
 import "server-only";
 import { NextResponse } from "next/server";
 
+import { flyerKey } from "@/lib/flyer/keep";
 import { getBrowser } from "@/lib/flyer/render/browser";
+import { keptPdf, NoPdf } from "@/lib/pdf-keep";
 import { TEXT_SHEET } from "@/lib/pdf-page";
 import {
   DELIVERABLE_HEADING_PATTERNS,
@@ -16,9 +18,8 @@ import {
  * pipeline — no new infra. Output is A4 portrait so the printed PDF
  * maps cleanly to a campus bulletin board print job.
  *
- * Cached 1h with the `?lang=` and `?print=1` cache key — repeated
- * downloads of the same brief don't pay the Chromium launch tax
- * (singleton browser reuses the running instance anyway).
+ * Drawn once and kept for an hour, one sheet at a time, and not for
+ * crawlers (lib/pdf-keep.ts).
  */
 export const runtime = "nodejs";
 export const maxDuration = 45;
@@ -58,21 +59,30 @@ export async function GET(
     process.env.INTERNAL_BASE_URL ?? "http://localhost:3000";
   const pageUrl = `${internalBase}/${lang}/d/${brief}/${deliverable}?print=1`;
 
-  const browser = await getBrowser();
-  const page = await browser.newPage();
+  const draw = async () => {
+    const browser = await getBrowser();
+    const page = await browser.newPage();
+    try {
+      await page.setViewport({ width: 1280, height: 1800, deviceScaleFactor: 2 });
+      // Use media type 'print' so the print: tailwind variants kick in
+      // (we hide buttons / chrome under @media print).
+      await page.emulateMediaType("print");
+      await page.goto(pageUrl, {
+        waitUntil: "networkidle0",
+        timeout: 25_000,
+      });
+      return Buffer.from(await page.pdf(TEXT_SHEET));
+    } finally {
+      await page.close();
+    }
+  };
   let pdf: Buffer;
   try {
-    await page.setViewport({ width: 1280, height: 1800, deviceScaleFactor: 2 });
-    // Use media type 'print' so the print: tailwind variants kick in
-    // (we hide buttons / chrome under @media print).
-    await page.emulateMediaType("print");
-    await page.goto(pageUrl, {
-      waitUntil: "networkidle0",
-      timeout: 25_000,
-    });
-    pdf = Buffer.from(await page.pdf(TEXT_SHEET));
-  } finally {
-    await page.close();
+    // The text is in the key, so a corrected briefing is drawn again.
+    pdf = await keptPdf(request, flyerKey(["d", brief, deliverable, lang, row.summaryMd, row.summaryMdEn]), draw);
+  } catch (err) {
+    if (err instanceof NoPdf) return err.answer();
+    throw err;
   }
 
   const filename = `dakwah-lens_${brief}_${deliverable}.pdf`;

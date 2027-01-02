@@ -25,6 +25,13 @@ const MOST_FILES = 400;
 const drawing = new Map<string, Promise<FlyerPictures>>();
 let line: Promise<unknown> = Promise.resolve();
 
+/** One after another, whatever is drawn: a flyer here, a PDF in lib/pdf-keep.ts. */
+export function inLine<T>(draw: () => Promise<T>): Promise<T> {
+  const one = line.then(draw);
+  line = one.catch(() => {});
+  return one;
+}
+
 /** Everything the picture is drawn from, in one short name. */
 export const flyerKey = (from: unknown) =>
   createHash("sha256").update(JSON.stringify(from)).digest("hex").slice(0, 32);
@@ -43,8 +50,7 @@ export async function keptFlyer(
   }
   let one = drawing.get(key);
   if (!one) {
-    one = line.then(draw);
-    line = one.catch(() => {});
+    one = inLine(draw);
     drawing.set(key, one);
     void one
       .then((pictures) => keep(folder, key, pictures))

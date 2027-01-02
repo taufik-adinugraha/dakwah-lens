@@ -62,6 +62,12 @@ const nextConfig: NextConfig = {
   // ~700 MB if we'd shipped the full node_modules. Server runs via
   // `node server.js` — no `npm run start` needed.
   output: "standalone",
+  // No "x-powered-by: Next.js" on the answers: it only helps who looks for a hole.
+  poweredByHeader: false,
+  // The address that makes pictures smaller (/_next/image) is off: only the logo on the admin's pages used it,
+  // and it let anybody run the picture library on the server (GHSA-2xp9-vwfh-vxw4, GHSA-2464-fhr4-w9xw).
+  // deploy/Caddyfile closes the address too.
+  images: { unoptimized: true },
   // geoip-lite ships its lookup data in .dat files that the Next.js
   // file tracer doesn't pick up automatically (it only follows JS
   // imports). Without this we get ENOENT at runtime when

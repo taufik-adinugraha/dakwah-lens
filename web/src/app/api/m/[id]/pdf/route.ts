@@ -1,7 +1,9 @@
 import "server-only";
 import { NextResponse } from "next/server";
 
+import { flyerKey } from "@/lib/flyer/keep";
 import { getBrowser } from "@/lib/flyer/render/browser";
+import { keptPdf, NoPdf } from "@/lib/pdf-keep";
 import { TEXT_SHEET } from "@/lib/pdf-page";
 import { getBriefingBySlug } from "@/lib/briefing-data";
 
@@ -10,7 +12,8 @@ import { getBriefingBySlug } from "@/lib/briefing-data";
  *
  * Server-side PDF render of the Mahasiswa article page at /m/{slug}.
  * Same Puppeteer-based pipeline as /api/d/{brief}/{deliverable}/pdf.
- * A4 portrait, print-media CSS applied, 12mm margins.
+ * A4 portrait, print-media CSS applied, 12mm margins. Drawn once and
+ * kept for an hour, not for crawlers (lib/pdf-keep.ts).
  */
 export const runtime = "nodejs";
 export const maxDuration = 45;
@@ -35,16 +38,25 @@ export async function GET(
     process.env.INTERNAL_BASE_URL ?? "http://localhost:3000";
   const pageUrl = `${internalBase}/${lang}/m/${id}?print=1`;
 
-  const browser = await getBrowser();
-  const page = await browser.newPage();
+  const draw = async () => {
+    const browser = await getBrowser();
+    const page = await browser.newPage();
+    try {
+      await page.setViewport({ width: 1280, height: 1800, deviceScaleFactor: 2 });
+      await page.emulateMediaType("print");
+      await page.goto(pageUrl, { waitUntil: "networkidle0", timeout: 25_000 });
+      return Buffer.from(await page.pdf(TEXT_SHEET));
+    } finally {
+      await page.close();
+    }
+  };
   let pdf: Buffer;
   try {
-    await page.setViewport({ width: 1280, height: 1800, deviceScaleFactor: 2 });
-    await page.emulateMediaType("print");
-    await page.goto(pageUrl, { waitUntil: "networkidle0", timeout: 25_000 });
-    pdf = Buffer.from(await page.pdf(TEXT_SHEET));
-  } finally {
-    await page.close();
+    // The text is in the key, so a corrected article is drawn again.
+    pdf = await keptPdf(request, flyerKey(["m", id, lang, row.summaryMd, row.summaryMdEn]), draw);
+  } catch (err) {
+    if (err instanceof NoPdf) return err.answer();
+    throw err;
   }
 
   const filename = `dakwah-lens_${id}_mahasiswa-article.pdf`;

@@ -2,6 +2,7 @@ import { getBriefingBySlug } from "@/lib/briefing-data";
 import { FlyerSlotMissingError } from "@/lib/flyer/compose";
 import { flyerKey, keptFlyer } from "@/lib/flyer/keep";
 import { renderFlyerPictures, renderPosterPdf } from "@/lib/flyer/render-flyer";
+import { keptPdf, NoPdf } from "@/lib/pdf-keep";
 
 /**
  * Briefing flyer endpoint — 4 message-driven variants behind one route.
@@ -99,14 +100,21 @@ export async function GET(
   // PDF branch — only for the poster variant; A4 portrait with
   // clickable URL + QR annotations.
   if (wantPdf && variant === "poster") {
-    const pdf = await renderPosterPdf({
+    const poster = {
       generatedAt: brief.generatedAt,
       body,
       daleelRefs: brief.daleelRefs,
       adhkarRefs: brief.adhkarRefs,
       slot,
       locale: lang,
-    });
+    } as const;
+    let pdf: Buffer;
+    try {
+      pdf = await keptPdf(req, flyerKey(["poster", poster]), () => renderPosterPdf(poster));
+    } catch (err) {
+      if (err instanceof NoPdf) return err.answer();
+      throw err;
+    }
     return new Response(new Uint8Array(pdf), {
       headers: {
         "Content-Type": "application/pdf",
