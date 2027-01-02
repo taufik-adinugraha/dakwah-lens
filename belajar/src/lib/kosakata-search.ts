@@ -17,6 +17,12 @@ import { foldSearch } from "./kosakata-core";
 /** At most this many search results: the list is for browsing, the page stays light. */
 export const SEARCH_LIMIT = 50;
 
+/** What the empty search field types by itself: every one of them finds words (kosakata-search.test.ts). */
+export const SEARCH_EXAMPLES = {
+  id: ["air", "sabar", "rahim", "langit", "يد", "cahaya", "ilmu"],
+  en: ["water", "patience", "rahim", "heaven", "يد", "light", "knowledge"],
+} as const;
+
 const ARABIC = /[\u0600-\u06ff]/;
 
 /** Each of `values` changed by each of `ways`, without repeats. */

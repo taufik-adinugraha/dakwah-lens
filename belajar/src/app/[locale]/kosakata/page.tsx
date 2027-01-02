@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { PageHead, Sheet } from "@/components/frame/PageHead";
 import { JsonLd } from "@/components/JsonLd";
+import { KosakataSearchInput } from "@/components/kosakata/KosakataSearchInput";
 import { KosakataTabs } from "@/components/kosakata/KosakataTabs";
 import { ClipButton, ClipPageStatus, ClipPlayerProvider } from "@/components/library/ClipButton";
 import { MixedText } from "@/components/library/MixedText";
@@ -12,7 +13,7 @@ import { kosakataPathListed } from "@/lib/features";
 import { listSetLd } from "@/lib/jsonld";
 import { kosakataIndex } from "@/lib/kosakata";
 import { listAddress, MILESTONES, PAGE_SIZE, pageCount, pageOfRank, pageRows, parsePage, percent, rowVoice } from "@/lib/kosakata-core";
-import { searchRows } from "@/lib/kosakata-search";
+import { SEARCH_EXAMPLES, searchRows } from "@/lib/kosakata-search";
 import { kosakataHref, kosakataWordHref } from "@/lib/routes";
 import { NOINDEX } from "@/lib/seo";
 import { alternatesFor } from "@/lib/share";
@@ -116,15 +117,7 @@ export default async function KosakataPage({ params, searchParams }: PageProps<"
             {t("search_label")}
           </label>
           <div className="mt-2 flex flex-wrap gap-3">
-            <input
-              id="kosakata-q"
-              name="q"
-              type="search"
-              defaultValue={query}
-              maxLength={60}
-              placeholder={t("search_placeholder")}
-              className="min-h-14 min-w-0 flex-[1_1_14rem] rounded-xl white-card px-4 text-base text-ink"
-            />
+            <KosakataSearchInput query={query} placeholder={t("search_placeholder")} examples={SEARCH_EXAMPLES[locale === "en" ? "en" : "id"]} />
             <button type="submit" className="btn-primary">
               {t("search_button")}
             </button>

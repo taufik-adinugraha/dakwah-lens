@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 
 import { KosakataIndex } from "@/content/kosakata-schema";
 
-import { arabicForms, latinForms, SEARCH_LIMIT, searchRows } from "./kosakata-search";
+import { arabicForms, latinForms, SEARCH_EXAMPLES, SEARCH_LIMIT, searchRows } from "./kosakata-search";
 
 const { rows } = KosakataIndex.parse(JSON.parse(readFileSync(join(fileURLToPath(new URL("../../content/kosakata/", import.meta.url)), "index.json"), "utf8")));
 
@@ -130,5 +130,11 @@ describe("the vocabulary search", () => {
     expect(latinForms("dzikir")).toContain("zikir");
     expect(latinForms("tsawab")).toContain("sawab");
     expect(latinForms("dhuha")).toEqual(expect.arrayContaining(["zuha", "duha"]));
+  });
+});
+
+describe("the examples the empty field types by itself", () => {
+  it.each(["id", "en"] as const)("each of them finds words (%s)", (locale) => {
+    for (const example of SEARCH_EXAMPLES[locale]) expect(searchRows(rows, example, locale).rows.length, example).toBeGreaterThan(0);
   });
 });

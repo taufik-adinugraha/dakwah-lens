@@ -2,11 +2,12 @@
   "App": {
     "name": "Learn",
     "title_template": "%s · Learn · Dakwah-Lens",
-    "description": "Short lessons on the faith, drawn from named kitabs. Available now: Qur'anic Arabic, word by word, with every ayah recited by a real imam.",
+    "description": "Learn Qur'anic Arabic word by word: what each word means, its root, the words that come most often, and the ayahs recited by a real imam.",
     "nav_concepts": "Grammar concepts"
   },
   "Hub": {
     "heading": "Learn",
+    "meta_title": "Learn Qur'anic Arabic, Word by Word",
     "video_cta": "Short video, 2 minutes (in Indonesian)",
     "video_where": "(video on YouTube, opens in a new tab)"
   },
@@ -542,6 +543,7 @@
   },
   "KosakataPath": {
     "title": "Learn step by step",
+    "meta_title": "Learn the words of the Qur'an step by step, ten at a time",
     "tab_all": "All words",
     "tab_path": "Learn step by step",
     "tabs_label": "Ways to learn the vocabulary",

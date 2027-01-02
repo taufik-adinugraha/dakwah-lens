@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/kosakata
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "KosakataPath" });
   return {
-    title: t("title"),
+    title: t("meta_title"),
     description: t("intro"),
     alternates: alternatesFor(locale, kosakataPathHref()),
     // While the path is not listed (BELAJAR_KOSAKATA_BERTAHAP) it answers at its address but is linked
